@@ -5703,6 +5703,52 @@ var workbenchEn = {
   "workbench.createAndSend": "Create and send"
 };
 
+// src/i18n/vscode.en.ts
+var vscodeEn = {
+  "vscode.tab": "VS Code",
+  "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.",
+  "vscode.title": "Remote Tunnel",
+  "vscode.securityNote": "The tunnel goes through Microsoft's relay. The GitHub or Microsoft account you sign in with gets full access to this device as the user the Supervisor runs as. People you share threads, workspaces or the device with get nothing from it.",
+  "vscode.licenseIntro": "Pockymoe downloads Microsoft's VS Code CLI from Microsoft onto this device. Using it means accepting Microsoft's terms:",
+  "vscode.licenseTerms": "Visual Studio Code Server License Terms",
+  "vscode.privacyStatement": "Microsoft Privacy Statement",
+  "vscode.acceptLicense": "I accept the Visual Studio Code Server License Terms and the Microsoft Privacy Statement",
+  "vscode.licenseAccepted": "Terms accepted {{value1}}",
+  "vscode.unsupported": "Microsoft publishes no VS Code CLI for this device's platform.",
+  "vscode.olderDevice": "Update this device's Supervisor to use VS Code Remote Tunnels.",
+  "vscode.install": "Install",
+  "vscode.installing": "Downloading from Microsoft\u2026",
+  "vscode.installFailed": "Install failed",
+  "vscode.update": "Update",
+  "vscode.remove": "Remove\u2026",
+  "vscode.removeTitle": "Remove the VS Code CLI?",
+  "vscode.removeDescription": "The tunnel stops and its registration is removed from your account. The CLI, its sign-in and the accepted terms are deleted from this device.",
+  "vscode.removeConfirm": "Remove",
+  "vscode.version": "Version",
+  "vscode.checksum": "SHA-256",
+  "vscode.checksumCopy": "Copy SHA-256",
+  "vscode.checksumNote": "Matches the checksum Microsoft published for this build.",
+  "vscode.stateNotInstalled": "Not installed",
+  "vscode.stateSignedOut": "Not signed in",
+  "vscode.stateStopped": "Stopped",
+  "vscode.stateStarting": "Starting\u2026",
+  "vscode.stateRunning": "Running as {{value1}}",
+  "vscode.stateError": "Stopped after an error",
+  "vscode.signInGithub": "Sign in with GitHub",
+  "vscode.signInMicrosoft": "Sign in with Microsoft",
+  "vscode.signInName": "VS Code Remote Tunnels",
+  "vscode.signInNoTerminal": "This device has no Web terminal. On the device, run {{value1}}.",
+  "vscode.signedInWith": "Signed in with {{value1}}",
+  "vscode.signedInAccount": "Signed in",
+  "vscode.signOut": "Sign out",
+  "vscode.start": "Start",
+  "vscode.stop": "Stop",
+  "vscode.startsWithSupervisor": "Starts again with the Supervisor until you stop it.",
+  "vscode.openTunnel": "Open vscode.dev",
+  "vscode.openInVsCode": "Open in VS Code",
+  "vscode.openInVsCodeTitle": "Open {{value1}} in VS Code (vscode.dev, new tab)"
+};
+
 // src/i18n/en.ts
 var en = {
   ...adminEn,
@@ -5717,6 +5763,7 @@ var en = {
   ...settingsEn,
   ...sharingEn,
   ...workbenchEn,
+  ...vscodeEn,
   ...searchEn,
   ...tourEn,
   "desktopShell.updatePendingTitle": "Update and restart?",
@@ -11275,6 +11322,52 @@ var workbenchZhCN = {
   "workbench.createAndSend": "\u521B\u5EFA\u5E76\u53D1\u9001"
 };
 
+// src/i18n/vscode.zh-CN.ts
+var vscodeZhCN = {
+  "vscode.tab": "VS Code",
+  "vscode.tabDescription": "\u901A\u8FC7\u5FAE\u8F6F\u7684 Remote Tunnels\uFF0C\u7528\u5B98\u65B9 VS Code \u6253\u5F00\u8FD9\u53F0\u8BBE\u5907\u4E0A\u7684\u6587\u4EF6\u5939\u3002",
+  "vscode.title": "\u8FDC\u7A0B\u96A7\u9053",
+  "vscode.securityNote": "\u96A7\u9053\u7ECF\u8FC7\u5FAE\u8F6F\u7684\u4E2D\u8F6C\u670D\u52A1\u3002\u4F60\u767B\u5F55\u7684 GitHub \u6216\u5FAE\u8F6F\u8D26\u53F7\u4F1A\u4EE5 Supervisor \u8FD0\u884C\u7528\u6237\u7684\u8EAB\u4EFD\u5B8C\u5168\u8BBF\u95EE\u8FD9\u53F0\u8BBE\u5907\u3002\u4F60\u5171\u4EAB\u7EBF\u7A0B\u3001\u5DE5\u4F5C\u533A\u6216\u8BBE\u5907\u7684\u5BF9\u8C61\u4ECE\u4E2D\u5F97\u4E0D\u5230\u4EFB\u4F55\u8BBF\u95EE\u3002",
+  "vscode.licenseIntro": "Pockymoe \u4F1A\u4ECE\u5FAE\u8F6F\u628A VS Code CLI \u4E0B\u8F7D\u5230\u8FD9\u53F0\u8BBE\u5907\u4E0A\u3002\u4F7F\u7528\u5B83\u5373\u8868\u793A\u63A5\u53D7\u5FAE\u8F6F\u7684\u6761\u6B3E\uFF1A",
+  "vscode.licenseTerms": "Visual Studio Code Server \u8BB8\u53EF\u6761\u6B3E",
+  "vscode.privacyStatement": "\u5FAE\u8F6F\u9690\u79C1\u58F0\u660E",
+  "vscode.acceptLicense": "\u6211\u63A5\u53D7 Visual Studio Code Server \u8BB8\u53EF\u6761\u6B3E\u548C\u5FAE\u8F6F\u9690\u79C1\u58F0\u660E",
+  "vscode.licenseAccepted": "\u5DF2\u4E8E {{value1}} \u63A5\u53D7\u6761\u6B3E",
+  "vscode.unsupported": "\u5FAE\u8F6F\u6CA1\u6709\u4E3A\u8FD9\u53F0\u8BBE\u5907\u7684\u5E73\u53F0\u63D0\u4F9B VS Code CLI\u3002",
+  "vscode.olderDevice": "\u66F4\u65B0\u8FD9\u53F0\u8BBE\u5907\u7684 Supervisor \u540E\u624D\u80FD\u4F7F\u7528 VS Code \u8FDC\u7A0B\u96A7\u9053\u3002",
+  "vscode.install": "\u5B89\u88C5",
+  "vscode.installing": "\u6B63\u5728\u4ECE\u5FAE\u8F6F\u4E0B\u8F7D\u2026",
+  "vscode.installFailed": "\u5B89\u88C5\u5931\u8D25",
+  "vscode.update": "\u66F4\u65B0",
+  "vscode.remove": "\u79FB\u9664\u2026",
+  "vscode.removeTitle": "\u79FB\u9664 VS Code CLI\uFF1F",
+  "vscode.removeDescription": "\u96A7\u9053\u4F1A\u505C\u6B62\uFF0C\u5E76\u4ECE\u4F60\u7684\u8D26\u53F7\u4E2D\u6CE8\u9500\u3002\u8FD9\u53F0\u8BBE\u5907\u4E0A\u7684 CLI\u3001\u5B83\u7684\u767B\u5F55\u548C\u5DF2\u63A5\u53D7\u7684\u6761\u6B3E\u90FD\u4F1A\u88AB\u5220\u9664\u3002",
+  "vscode.removeConfirm": "\u79FB\u9664",
+  "vscode.version": "\u7248\u672C",
+  "vscode.checksum": "SHA-256",
+  "vscode.checksumCopy": "\u590D\u5236 SHA-256",
+  "vscode.checksumNote": "\u4E0E\u5FAE\u8F6F\u4E3A\u8FD9\u4E2A\u7248\u672C\u53D1\u5E03\u7684\u6821\u9A8C\u503C\u4E00\u81F4\u3002",
+  "vscode.stateNotInstalled": "\u672A\u5B89\u88C5",
+  "vscode.stateSignedOut": "\u672A\u767B\u5F55",
+  "vscode.stateStopped": "\u5DF2\u505C\u6B62",
+  "vscode.stateStarting": "\u6B63\u5728\u542F\u52A8\u2026",
+  "vscode.stateRunning": "\u8FD0\u884C\u4E2D\uFF1A{{value1}}",
+  "vscode.stateError": "\u51FA\u9519\u540E\u5DF2\u505C\u6B62",
+  "vscode.signInGithub": "\u7528 GitHub \u767B\u5F55",
+  "vscode.signInMicrosoft": "\u7528\u5FAE\u8F6F\u8D26\u53F7\u767B\u5F55",
+  "vscode.signInName": "VS Code \u8FDC\u7A0B\u96A7\u9053",
+  "vscode.signInNoTerminal": "\u8FD9\u53F0\u8BBE\u5907\u6CA1\u6709\u7F51\u9875\u7EC8\u7AEF\u3002\u8BF7\u5728\u8BBE\u5907\u4E0A\u8FD0\u884C {{value1}}\u3002",
+  "vscode.signedInWith": "\u5DF2\u7528 {{value1}} \u767B\u5F55",
+  "vscode.signedInAccount": "\u5DF2\u767B\u5F55",
+  "vscode.signOut": "\u9000\u51FA\u767B\u5F55",
+  "vscode.start": "\u542F\u52A8",
+  "vscode.stop": "\u505C\u6B62",
+  "vscode.startsWithSupervisor": "\u505C\u6B62\u4E4B\u524D\uFF0CSupervisor \u91CD\u542F\u540E\u4F1A\u81EA\u52A8\u542F\u52A8\u3002",
+  "vscode.openTunnel": "\u6253\u5F00 vscode.dev",
+  "vscode.openInVsCode": "\u5728 VS Code \u4E2D\u6253\u5F00",
+  "vscode.openInVsCodeTitle": "\u5728 VS Code \u4E2D\u6253\u5F00 {{value1}}\uFF08vscode.dev\uFF0C\u65B0\u6807\u7B7E\u9875\uFF09"
+};
+
 // src/i18n/zh-CN.ts
 var zhCN = {
   ...adminZhCN,
@@ -11289,6 +11382,7 @@ var zhCN = {
   ...settingsZhCN,
   ...sharingZhCN,
   ...workbenchZhCN,
+  ...vscodeZhCN,
   ...searchZhCN,
   ...tourZhCN,
   "desktopShell.updatePendingTitle": "\u66F4\u65B0\u5E76\u91CD\u542F\uFF1F",

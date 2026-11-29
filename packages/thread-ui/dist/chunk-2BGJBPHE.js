@@ -6,7 +6,7 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-2CNDVE2I.js";
+} from "./chunk-ZX3TNYT5.js";
 
 // src/components/shell/terminalClipboard.ts
 async function copyText(text) {

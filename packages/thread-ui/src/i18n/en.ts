@@ -1,3 +1,4 @@
+import { schedulesEn } from './schedules.en';
 import { adminEn } from './admin.en';
 import { automationEn } from './automation.en';
 import { contentQualityEn } from './content-quality.en';
@@ -14,6 +15,7 @@ import { workbenchEn } from './workbench.en';
 export const en = {
   ...adminEn,
   ...automationEn,
+  ...schedulesEn,
   ...contentQualityEn,
   ...authEn,
   ...chatEn,

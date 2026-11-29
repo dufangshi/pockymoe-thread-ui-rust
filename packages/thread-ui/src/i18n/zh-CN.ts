@@ -1,3 +1,4 @@
+import { schedulesZhCN } from './schedules.zh-CN';
 import { adminZhCN } from './admin.zh-CN';
 import { automationZhCN } from './automation.zh-CN';
 import { contentQualityZhCN } from './content-quality.zh-CN';
@@ -15,6 +16,7 @@ import { workbenchZhCN } from './workbench.zh-CN';
 export const zhCN = {
   ...adminZhCN,
   ...automationZhCN,
+  ...schedulesZhCN,
   ...contentQualityZhCN,
   ...authZhCN,
   ...chatZhCN,

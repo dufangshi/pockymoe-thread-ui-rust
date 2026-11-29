@@ -129,4 +129,5 @@ export const automationEn = {
   "automation.historyHelp": "About execution history",
   "automation.everyMinute": "Every minute",
   "automation.everyHour": "Every hour",
+  "automation.cron": "Cron schedule",
 } as const;

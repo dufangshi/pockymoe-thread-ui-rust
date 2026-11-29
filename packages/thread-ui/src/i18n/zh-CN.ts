@@ -15,6 +15,7 @@ import { sharingZhCN } from './sharing.zh-CN';
 import { workbenchZhCN } from './workbench.zh-CN';
 import { vscodeZhCN } from './vscode.zh-CN';
 import { orgsZhCN } from './orgs.zh-CN';
+import { projectsZhCN } from './projects.zh-CN';
 export const zhCN = {
   ...adminZhCN,
   ...automationZhCN,
@@ -30,6 +31,7 @@ export const zhCN = {
   ...workbenchZhCN,
   ...vscodeZhCN,
   ...orgsZhCN,
+  ...projectsZhCN,
   ...searchZhCN,
   ...tourZhCN,
 

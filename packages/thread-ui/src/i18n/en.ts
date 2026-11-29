@@ -14,6 +14,7 @@ import { sharingEn } from './sharing.en';
 import { workbenchEn } from './workbench.en';
 import { vscodeEn } from './vscode.en';
 import { orgsEn } from './orgs.en';
+import { projectsEn } from './projects.en';
 export const en = {
   ...adminEn,
   ...automationEn,
@@ -29,6 +30,7 @@ export const en = {
   ...workbenchEn,
   ...vscodeEn,
   ...orgsEn,
+  ...projectsEn,
   ...searchEn,
   ...tourEn,
 

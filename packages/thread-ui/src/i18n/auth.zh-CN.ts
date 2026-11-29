@@ -52,6 +52,7 @@ export const authZhCN = {
   "auth.unlockAction.recoveryCode": "生成新的恢复码",
   "auth.unlockAction.orgSign": "签署组织的变更",
   "auth.unlockAction.orgJoin": "加入组织并固定其管理员名单",
+  "auth.unlockAction.projectAttach": "签署项目能在你的设备上使用的内容",
   "auth.unlockCause.copy": "复制诊断信息",
   "auth.ui.unlockBodyOAuth": "输入密码以连接你的设备。",
   "auth.ui.unlockPasswordLabel": "密码",

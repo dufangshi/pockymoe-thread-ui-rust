@@ -355,6 +355,7 @@ export const chatZhCN = {
   "chat.active": "活跃",
   "chat.full": "完整",
   "chat.resetTimeUnavailable": "重置时间不可用",
+  "chat.resetNotStarted": "未开始计时",
   "chat.resets": "重置于 {{value1}}",
   "chat.subscriptionUsageDetails": "用量窗口详情",
   "chat.resetsInDays": "{{days}} 天 {{hours}} 小时后重置",

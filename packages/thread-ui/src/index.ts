@@ -61,6 +61,7 @@ export {
   type ComposerSendShortcut,
 } from './components/ThreadComposer';
 export type { ThreadContextInspector } from './components/composer/ComposerContextControl';
+export type { SubscriptionUsageModel } from './components/composer/ComposerSubscriptionUsage';
 export {
   modelFactsFromCatalog,
   type ComposerModelPickerSource,

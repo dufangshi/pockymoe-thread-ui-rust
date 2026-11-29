@@ -40,7 +40,11 @@ import { PhoneDockContext } from './workbench/phoneDockContext';
 import { ShortcutList } from './workbench/ShortcutList';
 import { inOrder, useDragReorder, usePendingOrder } from './workbench/useDragReorder';
 import type { WorkbenchPaneSwitch } from './workbench/paneSwitch';
-import { ComposerSubscriptionUsage, visibleSubscriptionWindows } from './composer/ComposerSubscriptionUsage';
+import {
+  ComposerSubscriptionUsage,
+  visibleSubscriptionWindows,
+  type SubscriptionUsageModel,
+} from './composer/ComposerSubscriptionUsage';
 import type { AgentSubscriptionUsageDto } from '@pockymoe/shared';
 import { useAppShellNav } from '../app-shell/AppShellNavContext';
 import { formatShortcut, matchesModKey } from './shortcuts';
@@ -139,6 +143,7 @@ export interface MatterWorkbenchOptions {
   statusActions?: ReactNode;
   /** Subscription usage windows (5-hour, weekly); the phone dock shows them in its status bar. */
   subscriptionUsage?: AgentSubscriptionUsageDto | null;
+  subscriptionUsageModel?: SubscriptionUsageModel | null;
   emptyWorkspace?: boolean;
   /** False on host pages without a workspace; browser behavior defaults to enabled. */
   workspaceControlsEnabled?: boolean;
@@ -1005,7 +1010,7 @@ export function MatterWorkbench({
         {o.searchOpen && <div className="matter-topbar-search">{o.search}</div>}
         <span className="matter-topbar-spacer" />
         {/* Usage windows are read, rarely touched: they live in the status bar. */}
-        {visibleSubscriptionWindows(o.subscriptionUsage).length > 0 && <div className="matter-topbar-usage"><ComposerSubscriptionUsage usage={o.subscriptionUsage} /></div>}
+        {visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && <div className="matter-topbar-usage"><ComposerSubscriptionUsage usage={o.subscriptionUsage} model={o.subscriptionUsageModel} /></div>}
         {runningCount > 0 && <button className="matter-running-chip" aria-expanded={runningOpen}
           aria-label={translate('workbench.runningChip', { count: runningCount })} title={translate('workbench.runningChip', { count: runningCount })}
           onClick={() => { setThreadsOpen(false); setMoreOpen(false); setRunningOpen(true); }}>

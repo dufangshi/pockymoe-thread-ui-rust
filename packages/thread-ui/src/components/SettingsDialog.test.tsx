@@ -46,3 +46,21 @@ it.each(['session', 'advanced'])('renders the first panel for an obsolete link: 
   expect(document.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe('Harness');
   expect(document.querySelector('[role="tabpanel"]')?.textContent).toContain('Harness body');
 });
+
+it('renders a rich description node and custom empty body when provided', () => {
+  act(() => root.render(
+    <SettingsDialog
+      open
+      sections={[]}
+      title="Device settings · Mac"
+      description={<span data-testid="state-mark">Online</span>}
+      body={<p data-testid="empty-body">No device yet</p>}
+      dialogClassName="device-settings-dialog"
+      overlayClassName="device-settings-overlay"
+    />,
+  ));
+  expect(document.querySelector('[data-testid="state-mark"]')?.textContent).toBe('Online');
+  expect(document.querySelector('[data-testid="empty-body"]')?.textContent).toBe('No device yet');
+  expect(document.querySelector('.device-settings-dialog')).not.toBeNull();
+  expect(document.querySelector('.device-settings-overlay')).not.toBeNull();
+});

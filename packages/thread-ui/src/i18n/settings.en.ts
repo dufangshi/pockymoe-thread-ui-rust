@@ -716,7 +716,9 @@ export const settingsEn = {
   "settings.deviceScope": "Device these settings apply to",
   "settings.deviceScopeChoose": "These settings belong to one device. Choose the device to manage.",
   "settings.deviceScopeNone": "No device to manage yet.",
-  // The settings window names the device settings that left it for the device page (issue #115).
+  // The settings window opens a device's own settings in a second-level window.
+  "settings.deviceSettingsTitle": "Device settings",
   "settings.deviceSettingsLink": "Device settings · {{device}}",
+  "settings.openDevicePage": "Open device page",
   "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins. A device's settings are on its own page.",
 } as const;

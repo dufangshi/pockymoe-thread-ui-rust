@@ -79,11 +79,14 @@ interface ScopePlugins { plugins: PluginDto[]; settingsPluginIds: Set<string>; d
 export function PluginProvider({
   adapter = DEFAULT_PLUGIN_PROVIDER_ADAPTER,
   builtinPlugins = DEFAULT_BUILTIN_PLUGINS,
+  initialPlugins,
   scope = null,
   children,
 }: {
   adapter?: PluginProviderAdapter;
   builtinPlugins?: FrontendPluginModule[];
+  /** Previously cached device plugins so remounting a panel renders them at once. */
+  initialPlugins?: PluginDto[] | undefined;
   /**
    * Whose plugins these are (a device). Moving to another scope swaps the plugin
    * state in place, from what that scope last answered, instead of remounting
@@ -94,9 +97,11 @@ export function PluginProvider({
 }) {
   useI18n();
   const [plugins, setPlugins] = useState<PluginDto[]>(() =>
-    mergePluginState(builtinPlugins, []),
+    mergePluginState(builtinPlugins, initialPlugins ?? []),
   );
-  const [settingsPluginIds, setSettingsPluginIds] = useState<Set<string>>(new Set());
+  const [settingsPluginIds, setSettingsPluginIds] = useState<Set<string>>(() =>
+    new Set((initialPlugins ?? []).filter(plugin => plugin.available !== false).map(plugin => plugin.id)),
+  );
   const known = useRef(new Map<string | null, ScopePlugins>());
   const current = useRef({ scope, adapter });
   current.current = { scope, adapter };
@@ -108,7 +113,7 @@ export function PluginProvider({
   const [error, setError] = useState<string | null>(null);
   // True only once the device answered with its plugins; module defaults alone
   // (for example when a view-only share cannot read them) are not authoritative.
-  const [devicePluginsKnown, setDevicePluginsKnown] = useState(false);
+  const [devicePluginsKnown, setDevicePluginsKnown] = useState(Boolean(initialPlugins));
   // Another scope: show what it answered last (or the built-in defaults) until it
   // answers again; never the previous device's plugins.
   const [shownScope, setShownScope] = useState(scope);

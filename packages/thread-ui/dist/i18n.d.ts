@@ -467,6 +467,243 @@ declare const en: {
     readonly 'search.assistant': "Assistant";
     readonly 'search.title': "Title";
     readonly 'search.localDevice': "Local device";
+    readonly "orgs.title": "Organizations";
+    readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
+    readonly "orgs.waitingForYou": "Waiting for you";
+    readonly "orgs.waitingCount": {
+        readonly one: "{{count}} waiting for you";
+        readonly other: "{{count}} waiting for you";
+    };
+    readonly "orgs.yourOrgs": "Your organizations";
+    readonly "orgs.noOrgs": "You are not in any organization yet.";
+    readonly "orgs.allOrgs": "All organizations";
+    readonly "orgs.orgPage": "Organization";
+    readonly "orgs.unavailable": "Could not load this.";
+    readonly "orgs.roleAdmin": "Admin";
+    readonly "orgs.roleMember": "Member";
+    readonly "orgs.viewer": "Viewer";
+    readonly "orgs.contributor": "Contributor";
+    readonly "orgs.you": "you";
+    readonly "orgs.someone": "someone";
+    readonly "orgs.aProject": "a project";
+    readonly "orgs.stateFrozen": "Frozen";
+    readonly "orgs.stateClosed": "Closed";
+    readonly "orgs.stateDisabled": "Disabled";
+    readonly "orgs.stateAwaitingGenesis": "Waiting for its first admin";
+    readonly "orgs.tabProjects": "Projects";
+    readonly "orgs.tabMembers": "Members";
+    readonly "orgs.tabActivity": "Activity";
+    readonly "orgs.cancel": "Cancel";
+    readonly "orgs.signing": "Signing…";
+    readonly "orgs.signAgain": "Sign again";
+    readonly "orgs.revoke": "Revoke";
+    readonly "orgs.genesisTitle": "{{org}} is waiting for its first admin list";
+    readonly "orgs.genesisText": "The relay operator named you the first admin. Sign the admin list with your account key: devices check every later change against it, so the relay cannot choose who the admins are.";
+    readonly "orgs.genesisSign": "Sign as first admin";
+    readonly "orgs.invitationTo": "Invitation to {{org}}";
+    readonly "orgs.invitedBy": "{{name}} invited you to {{org}}";
+    readonly "orgs.acceptLead": "Before you join, compare one admin's safety code with them, in person or over a channel you trust. Matching codes prove the relay shows you that admin's real account key.";
+    readonly "orgs.checkWhichAdmin": "Compare the code of";
+    readonly "orgs.adminCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not join, and tell them.";
+    readonly "orgs.acceptedWaiting": "You accepted, and your browser pinned the organization's admin list. An admin now compares your safety code with you; then you join.";
+    readonly "orgs.yourCodeForAdmins": "The admin who approves you compares this code with you.";
+    readonly "orgs.decline": "Decline";
+    readonly "orgs.declineTitle": "Decline the invitation to {{org}}?";
+    readonly "orgs.declineBody": "An admin can invite you again later.";
+    readonly "orgs.frozenTitle": "This organization is frozen";
+    readonly "orgs.frozenText": "Two different admin lists were signed for revision {{revision}}, for example by an admin who had just been removed. Devices accept neither as the next list.";
+    readonly "orgs.frozenAdmin": "Until it is resolved, nobody can be added to a project, promoted or demoted. Removing people, closing projects and other revocations still work, and devices keep only memberships that admins of both lists signed.";
+    readonly "orgs.frozenMember": "Your memberships keep working only if admins of both lists signed them. Ask an admin what happened.";
+    readonly "orgs.frozenOwners": "Each device owner chooses which list to follow when they attach their device again.";
+    readonly "orgs.frozenLearnMore": "How forks work";
+    readonly "orgs.frozenNoGrants": "The organization is frozen: no new memberships can be signed.";
+    readonly "orgs.frozenNoRoster": "The organization is frozen: the admin list cannot change.";
+    readonly "orgs.pinMismatchTitle": "Do not sign anything for this organization";
+    readonly "orgs.pinRollbackText": "The relay served an admin list older than revision {{revision}}, which you already checked. Tell the organization's admins.";
+    readonly "orgs.pinMismatchText": "The relay served an admin list that does not contain revision {{revision}} as you checked it. Tell the organization's admins.";
+    readonly "orgs.chainInvalidTitle": "The admin list does not verify";
+    readonly "orgs.chainInvalidText": "Its signatures or links do not check out in this browser, so nothing here can be trusted or signed. Tell the organization's admins.";
+    readonly "orgs.closedTitle": "This organization is closed";
+    readonly "orgs.closedText": "Its projects give nobody access any more.";
+    readonly "orgs.disabledTitle": "The relay operator disabled this organization";
+    readonly "orgs.disabledText": "The relay forwards nothing for its projects and refuses changes until the operator enables it again.";
+    readonly "orgs.pendingRevocationsTitle": {
+        readonly one: "{{count}} revocation was signed by a former admin";
+        readonly other: "{{count}} revocations were signed by former admins";
+    };
+    readonly "orgs.pendingRevocationsText": "Devices that do not hold them yet refuse them, because only current admins can add revocations. Sign them again so every device applies them.";
+    readonly "orgs.newProject": "New project";
+    readonly "orgs.newProjectTitle": "New project";
+    readonly "orgs.renameProjectTitle": "Rename project";
+    readonly "orgs.projectName": "Project name";
+    readonly "orgs.create": "Create";
+    readonly "orgs.rename": "Rename";
+    readonly "orgs.renameMenu": "Rename…";
+    readonly "orgs.closeProjectMenu": "Close project…";
+    readonly "orgs.closeProject": "Close project";
+    readonly "orgs.closeProjectTitle": "Close {{project}}?";
+    readonly "orgs.closeProjectBody": "Every device attached to it stops giving its members access, and its memberships end. You sign the closing with your account key; it cannot be undone.";
+    readonly "orgs.projectClosed": "Closed";
+    readonly "orgs.closedProjects": "Closed projects";
+    readonly "orgs.noProjects": "No projects yet.";
+    readonly "orgs.noProjectsAdmin": "No projects yet. Create one, then add members to it.";
+    readonly "orgs.memberCount": {
+        readonly one: "{{count}} member";
+        readonly other: "{{count}} members";
+    };
+    readonly "orgs.projectMembersHidden": "Only the project's members and the organization's admins see who is in it.";
+    readonly "orgs.projectEmpty": "Nobody is in this project yet.";
+    readonly "orgs.roleIn": "Role of {{name}} in {{project}}";
+    readonly "orgs.chooseMember": "Choose a member";
+    readonly "orgs.addMemberWho": "Member to add to {{project}}";
+    readonly "orgs.newMemberRole": "Role";
+    readonly "orgs.addToProject": "Add";
+    readonly "orgs.removeFromProjectMenu": "Remove from project…";
+    readonly "orgs.removeFromProject": "Remove";
+    readonly "orgs.removeFromProjectTitle": "Remove {{name}} from {{project}}?";
+    readonly "orgs.removeFromProjectBody": "You sign a revocation that ends {{name}}'s membership on every device attached to the project.";
+    readonly "orgs.revocationPending": "Left the organization. Devices still count this membership until an admin revokes it.";
+    readonly "orgs.signerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep this member.";
+    readonly "orgs.makeAdmin": "Make admin";
+    readonly "orgs.removeAdminMenu": "Remove as admin…";
+    readonly "orgs.removeFromOrgMenu": "Remove from organization…";
+    readonly "orgs.removeAdmin": "Remove as admin";
+    readonly "orgs.removeFromOrg": "Remove";
+    readonly "orgs.removeAdminTitle": "Remove {{name}} as admin?";
+    readonly "orgs.removeAdminFromOrgTitle": "Remove {{name}} from the organization?";
+    readonly "orgs.removeAdminLead": "{{name}} stays a member. You sign a new admin list without them, so their signature stops counting on devices.";
+    readonly "orgs.removeAdminFromOrgLead": "{{name}} is an admin. You sign a new admin list without them and revoke their own project memberships.";
+    readonly "orgs.whatTheyAdded": "The project memberships {{name}} signed";
+    readonly "orgs.keepTheirMembers": "Keep them";
+    readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access.";
+    readonly "orgs.revokeTheirMembers": "Also revoke what they added";
+    readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership.";
+    readonly "orgs.resignTheirRevocations": {
+        readonly one: "You also sign again the {{count}} revocation they signed, so devices that do not have it yet still apply it.";
+        readonly other: "You also sign again the {{count}} revocations they signed, so devices that do not have them yet still apply them.";
+    };
+    readonly "orgs.removeMemberTitle": "Remove {{name}} from the organization?";
+    readonly "orgs.removeMemberBody": "You sign revocations that end {{name}}'s project memberships on every attached device.";
+    readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Compare their new safety code before you add them to projects.";
+    readonly "orgs.memberCodeMismatch": "This safety code does not match the one {{name}} sees. Do not confirm it; their account may not be theirs.";
+    readonly "orgs.invitations": "Invitations";
+    readonly "orgs.inviteLead": "An invitation reaches the account with this username or email. The answer is the same whether such an account exists, so nobody learns who has one here. Both sides then compare safety codes.";
+    readonly "orgs.inviteWho": "Username or email";
+    readonly "orgs.invitePlaceholder": "username or email";
+    readonly "orgs.inviteAs": "Invite as";
+    readonly "orgs.invite": "Invite";
+    readonly "orgs.inviteSent": "Invitation sent to {{login}}, if that account exists. It waits in their Organizations.";
+    readonly "orgs.invitationSent": "Waiting for them to accept";
+    readonly "orgs.invitationAccepted": "Accepted, waiting for you";
+    readonly "orgs.approveLead": "{{name}} accepted. Compare their safety code with them; when it matches, they join as a member.";
+    readonly "orgs.inviteeCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not approve, and cancel the invitation.";
+    readonly "orgs.cancelInvitation": "Cancel invitation";
+    readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
+    readonly "orgs.cancelInvitationTitle": "Cancel the invitation of {{name}}?";
+    readonly "orgs.cancelInvitationBody": "They can no longer accept it. You can invite them again.";
+    readonly "orgs.yourCodeForInvitees": "People you invite compare this code with you before they join.";
+    readonly "orgs.leave": "Leave organization";
+    readonly "orgs.leaveTitle": "Leave {{org}}?";
+    readonly "orgs.leaveBody": "You leave every project of the organization. An admin must invite you again to come back.";
+    readonly "orgs.leaveBodyAdmin": "You sign a new admin list without yourself and leave every project. Memberships you signed stop counting until another admin signs them again.";
+    readonly "orgs.activityLead": "Who did what in this organization, newest first. Only admins see it.";
+    readonly "orgs.noActivity": "Nothing yet.";
+    readonly "orgs.loadMore": "Show older";
+    readonly "orgs.audit.org_created": "The relay operator created the organization";
+    readonly "orgs.audit.org_updated": "{{actor}} changed the organization's settings";
+    readonly "orgs.audit.org_disabled": "The relay operator disabled the organization";
+    readonly "orgs.audit.org_enabled": "The relay operator enabled the organization";
+    readonly "orgs.audit.org_closed": "{{actor}} closed the organization";
+    readonly "orgs.audit.roster_genesis": "{{actor}} signed the first admin list";
+    readonly "orgs.audit.roster_revision": "{{actor}} signed admin list revision {{revision}}";
+    readonly "orgs.audit.roster_added": "{{actor}} made {{added}} admin (revision {{revision}})";
+    readonly "orgs.audit.roster_removed": "{{actor}} removed {{removed}} as admin (revision {{revision}})";
+    readonly "orgs.audit.roster_changed": "{{actor}} made {{added}} admin and removed {{removed}} (revision {{revision}})";
+    readonly "orgs.audit.roster_fork": "{{actor}} sent a second admin list for revision {{revision}}: the organization is frozen";
+    readonly "orgs.audit.invitation_sent": "{{actor}} sent an invitation as {{role}}";
+    readonly "orgs.audit.invitation_accepted": "{{actor}} accepted an invitation";
+    readonly "orgs.audit.invitation_declined": "{{actor}} declined an invitation";
+    readonly "orgs.audit.invitation_cancelled": "{{actor}} cancelled an invitation";
+    readonly "orgs.audit.invitation_approved": "{{actor}} approved an invitation";
+    readonly "orgs.audit.member_added": "{{actor}} added {{subject}} to the organization";
+    readonly "orgs.audit.member_removed": "{{actor}} removed {{subject}} from the organization";
+    readonly "orgs.audit.member_left": "{{subject}} left the organization";
+    readonly "orgs.audit.member_key_confirmed": "{{actor}} confirmed {{subject}}'s new account key";
+    readonly "orgs.audit.project_created": "{{actor}} created {{subject}}";
+    readonly "orgs.audit.project_renamed": "{{actor}} renamed {{subject}}";
+    readonly "orgs.audit.project_closed": "{{actor}} closed {{subject}}";
+    readonly "orgs.audit.project_member_added": "{{actor}} added {{member}} to {{project}} as {{role}}";
+    readonly "orgs.audit.project_member_self": "{{actor}} added themselves to {{project}} as {{role}}";
+    readonly "orgs.audit.project_member_role_changed": "{{actor}} made {{member}} {{role}} in {{project}}";
+    readonly "orgs.audit.project_member_resigned": "{{actor}} signed {{member}}'s membership of {{project}} again";
+    readonly "orgs.audit.project_member_removed": "{{actor}} removed {{member}} from {{project}}";
+    readonly "orgs.audit.revocation_stored": "{{actor}} signed a revocation ({{kind}})";
+    readonly "orgs.audit.attachment_created": "{{actor}} attached a device to {{project}}";
+    readonly "orgs.audit.attachment_changed": "{{actor}} changed a device's attachment to {{project}}";
+    readonly "orgs.audit.attachment_detached": "{{actor}} detached a device from {{project}}";
+    readonly "orgs.audit.attachment_approved": "{{actor}} approved a member on their device in {{project}}";
+    readonly "orgs.audit.other": "{{actor}}: {{event}}";
+    readonly "orgs.error.failed": "That did not work. Try again.";
+    readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Compare the new safety code first.";
+    readonly "orgs.error.admin_not_member": "Only a member whose key an admin confirmed can be an admin.";
+    readonly "orgs.error.already_member": "This person is already a member.";
+    readonly "orgs.error.genesis_signer_mismatch": "Only the first admin the relay operator named can sign the first admin list.";
+    readonly "orgs.error.invitation_limit": "Too many invitations are waiting. Cancel some first.";
+    readonly "orgs.error.last_admin": "The last admin cannot leave or step down. Make someone else admin first.";
+    readonly "orgs.error.member_unconfirmed": "Confirm this member's safety code first.";
+    readonly "orgs.error.not_an_admin": "That key is not one of the organization's admins.";
+    readonly "orgs.error.org_admin_required": "Only the organization's admins can do this.";
+    readonly "orgs.error.org_awaiting_genesis": "The first admin has not signed the admin list yet.";
+    readonly "orgs.error.org_closed": "This organization is closed.";
+    readonly "orgs.error.org_disabled": "The relay operator disabled this organization.";
+    readonly "orgs.error.org_fork": "Two admin lists were signed for the same revision. The organization is frozen.";
+    readonly "orgs.error.org_frozen": "The organization is frozen: this would need a new signed grant or admin list.";
+    readonly "orgs.error.project_closed": "This project is closed.";
+    readonly "orgs.error.project_limit": "This organization has the most projects it can have.";
+    readonly "orgs.error.project_name_taken": "Another project of this organization has that name.";
+    readonly "orgs.error.recipient_account_missing": "This account has no account key.";
+    readonly "orgs.error.revocation_limit": "This organization holds the most revocations a device accepts.";
+    readonly "orgs.error.roster_changed": "The organization's admins changed. Check their safety codes again.";
+    readonly "orgs.error.roster_pin_mismatch": "The relay served an admin list that does not match the one you checked. Nothing was signed.";
+    readonly "orgs.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+    readonly "orgs.error.safety_code_mismatch": "The safety code does not match.";
+    readonly "orgs.error.safety_code_required": "Compare a safety code first.";
+    readonly "orgs.error.stale_certificate": "A newer membership is already stored. Reload and try again.";
+    readonly "orgs.error.org_signer_not_admin": "The signer is not an admin of the current admin list.";
+    readonly "orgs.error.org_bad_signature": "A signature does not verify.";
+    readonly "orgs.error.key_unverified": "The public key the relay sent does not match the confirmed account key. Nothing was signed.";
+    readonly "orgs.error.chain_invalid": "The admin list the relay sent does not verify in this browser. Nothing was pinned.";
+    readonly "orgs.error.not_admin_here": "Your account key is not an admin in the verified admin list.";
+    readonly "orgsAdmin.title": "Organizations";
+    readonly "orgsAdmin.subtitle": "Create organizations and name their first admin; disable one to stop the relay forwarding for it.";
+    readonly "orgsAdmin.search": "Search organizations";
+    readonly "orgsAdmin.create": "Create organization";
+    readonly "orgsAdmin.createTitle": "Create organization";
+    readonly "orgsAdmin.createLead": "Name the organization and its first admin. You sign nothing and do not become a member.";
+    readonly "orgsAdmin.name": "Name";
+    readonly "orgsAdmin.firstAdmin": "First admin";
+    readonly "orgsAdmin.firstAdminPlaceholder": "username or email";
+    readonly "orgsAdmin.firstAdminNote": "They need an account key. The organization waits until they sign its first admin list in their browser; until then only they see it.";
+    readonly "orgsAdmin.state": "State";
+    readonly "orgsAdmin.stateActive": "Active";
+    readonly "orgsAdmin.atRevision": "revision {{revision}}";
+    readonly "orgsAdmin.members": "Members";
+    readonly "orgsAdmin.admins": "Admins";
+    readonly "orgsAdmin.membersCell": "{{members}} members, {{admins}} admins";
+    readonly "orgsAdmin.projects": "Projects";
+    readonly "orgsAdmin.invitations": "Invitations";
+    readonly "orgsAdmin.revision": "Admin list";
+    readonly "orgsAdmin.lastActive": "Last active";
+    readonly "orgsAdmin.created": "Created";
+    readonly "orgsAdmin.empty": "No organizations.";
+    readonly "orgsAdmin.actionsFor": "Actions for {{org}}";
+    readonly "orgsAdmin.disable": "Disable";
+    readonly "orgsAdmin.enable": "Enable";
+    readonly "orgsAdmin.disableTitle": "Disable {{org}}?";
+    readonly "orgsAdmin.disableBody": "The relay stops forwarding for its projects at once and refuses its admins' changes. Protected devices keep the signed records they hold; this cannot remove them.";
+    readonly "orgsAdmin.enableTitle": "Enable {{org}}?";
+    readonly "orgsAdmin.enableBody": "Its projects work through the relay again.";
+    readonly "orgsAdmin.footnote": "Org admins and members manage everything else themselves, signed with their own account keys. The console never shows their projects' devices or content.";
     readonly "vscode.tab": "VS Code";
     readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
     readonly "vscode.title": "Remote Tunnel";
@@ -4325,6 +4562,8 @@ declare const en: {
     readonly "auth.unlockAction.revoke": "remove a browser or device";
     readonly "auth.unlockAction.changePassword": "change your password";
     readonly "auth.unlockAction.recoveryCode": "create a new recovery code";
+    readonly "auth.unlockAction.orgSign": "sign a change to an organization";
+    readonly "auth.unlockAction.orgJoin": "join an organization and pin its admin list";
     readonly "auth.unlockCause.copy": "Copy details for support";
     readonly "auth.ui.unlockBodyOAuth": "Enter your password to connect to your devices.";
     readonly "auth.ui.unlockPasswordLabel": "Password";
@@ -6211,6 +6450,906 @@ declare const zhCN: {
     'search.assistant': "助手";
     'search.title': "标题";
     'search.localDevice': "本地设备";
+    "orgs.title": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.lead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.waitingForYou": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.waitingCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.yourOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.allOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.orgPage": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.roleAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.roleMember": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.viewer": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.contributor": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.you": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.someone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.aProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateFrozen": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateClosed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateAwaitingGenesis": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabActivity": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.signing": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.signAgain": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revoke": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.genesisTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.genesisText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.genesisSign": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationTo": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitedBy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.acceptLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.checkWhichAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.adminCodeMismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.acceptedWaiting": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.yourCodeForAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.decline": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.declineTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.declineBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenMember": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenOwners": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenLearnMore": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenNoGrants": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenNoRoster": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pinMismatchTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pinRollbackText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pinMismatchText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.chainInvalidTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.chainInvalidText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closedTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closedText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.disabledTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.disabledText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pendingRevocationsTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pendingRevocationsText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.newProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.newProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.renameProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectName": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.create": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.rename": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.renameMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProjectMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProjectBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectClosed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closedProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noProjectsAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.memberCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectMembersHidden": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectEmpty": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.roleIn": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.chooseMember": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.addMemberWho": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.newMemberRole": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.addToProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProjectMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProjectBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revocationPending": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.signerNotCurrent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.makeAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromOrgMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminFromOrgTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminFromOrgLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.whatTheyAdded": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.keepTheirMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.keepTheirMembersHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeTheirMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeTheirMembersHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.resignTheirRevocations": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeMemberTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeMemberBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.memberKeyChanged": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.memberCodeMismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitations": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteWho": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitePlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteAs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invite": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteSent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationSent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationAccepted": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.approveLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteeCodeMismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitation": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitationFor": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitationTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitationBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.yourCodeForInvitees": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leave": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leaveTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leaveBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leaveBodyAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activityLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noActivity": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.loadMore": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_enabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_genesis": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_revision": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_fork": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_sent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_accepted": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_declined": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_cancelled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_approved": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_left": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_key_confirmed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_renamed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_self": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_role_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_resigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.revocation_stored": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_detached": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_approved": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.other": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.failed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.account_key_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.admin_not_member": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_member": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.genesis_signer_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.invitation_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.last_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.member_unconfirmed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.not_an_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_admin_required": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_awaiting_genesis": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_fork": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_frozen": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.project_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.project_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.project_name_taken": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.recipient_account_missing": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.revocation_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.roster_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.roster_pin_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.roster_below_pin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.safety_code_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.safety_code_required": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.stale_certificate": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_signer_not_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_bad_signature": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.key_unverified": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.chain_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.not_admin_here": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.title": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.subtitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.search": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.create": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.createTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.createLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.name": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.firstAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.firstAdminPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.firstAdminNote": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.state": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.stateActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.atRevision": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.members": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.admins": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.membersCell": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.projects": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.invitations": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.revision": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.lastActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.created": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.empty": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.actionsFor": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.disable": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.enable": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.disableTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.disableBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.enableTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.enableBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.footnote": string | {
+        one: string;
+        other: string;
+    };
     "vscode.tab": string;
     "vscode.tabDescription": string;
     "vscode.title": string;
@@ -10069,6 +11208,8 @@ declare const zhCN: {
     "auth.unlockAction.revoke": "移除浏览器或设备";
     "auth.unlockAction.changePassword": "修改密码";
     "auth.unlockAction.recoveryCode": "生成新的恢复码";
+    "auth.unlockAction.orgSign": "签署组织的变更";
+    "auth.unlockAction.orgJoin": "加入组织并固定其管理员名单";
     "auth.unlockCause.copy": "复制诊断信息";
     "auth.ui.unlockBodyOAuth": "输入密码以连接你的设备。";
     "auth.ui.unlockPasswordLabel": "密码";
@@ -11977,6 +13118,243 @@ declare const resources: {
         readonly 'search.assistant': "Assistant";
         readonly 'search.title': "Title";
         readonly 'search.localDevice': "Local device";
+        readonly "orgs.title": "Organizations";
+        readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
+        readonly "orgs.waitingForYou": "Waiting for you";
+        readonly "orgs.waitingCount": {
+            readonly one: "{{count}} waiting for you";
+            readonly other: "{{count}} waiting for you";
+        };
+        readonly "orgs.yourOrgs": "Your organizations";
+        readonly "orgs.noOrgs": "You are not in any organization yet.";
+        readonly "orgs.allOrgs": "All organizations";
+        readonly "orgs.orgPage": "Organization";
+        readonly "orgs.unavailable": "Could not load this.";
+        readonly "orgs.roleAdmin": "Admin";
+        readonly "orgs.roleMember": "Member";
+        readonly "orgs.viewer": "Viewer";
+        readonly "orgs.contributor": "Contributor";
+        readonly "orgs.you": "you";
+        readonly "orgs.someone": "someone";
+        readonly "orgs.aProject": "a project";
+        readonly "orgs.stateFrozen": "Frozen";
+        readonly "orgs.stateClosed": "Closed";
+        readonly "orgs.stateDisabled": "Disabled";
+        readonly "orgs.stateAwaitingGenesis": "Waiting for its first admin";
+        readonly "orgs.tabProjects": "Projects";
+        readonly "orgs.tabMembers": "Members";
+        readonly "orgs.tabActivity": "Activity";
+        readonly "orgs.cancel": "Cancel";
+        readonly "orgs.signing": "Signing…";
+        readonly "orgs.signAgain": "Sign again";
+        readonly "orgs.revoke": "Revoke";
+        readonly "orgs.genesisTitle": "{{org}} is waiting for its first admin list";
+        readonly "orgs.genesisText": "The relay operator named you the first admin. Sign the admin list with your account key: devices check every later change against it, so the relay cannot choose who the admins are.";
+        readonly "orgs.genesisSign": "Sign as first admin";
+        readonly "orgs.invitationTo": "Invitation to {{org}}";
+        readonly "orgs.invitedBy": "{{name}} invited you to {{org}}";
+        readonly "orgs.acceptLead": "Before you join, compare one admin's safety code with them, in person or over a channel you trust. Matching codes prove the relay shows you that admin's real account key.";
+        readonly "orgs.checkWhichAdmin": "Compare the code of";
+        readonly "orgs.adminCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not join, and tell them.";
+        readonly "orgs.acceptedWaiting": "You accepted, and your browser pinned the organization's admin list. An admin now compares your safety code with you; then you join.";
+        readonly "orgs.yourCodeForAdmins": "The admin who approves you compares this code with you.";
+        readonly "orgs.decline": "Decline";
+        readonly "orgs.declineTitle": "Decline the invitation to {{org}}?";
+        readonly "orgs.declineBody": "An admin can invite you again later.";
+        readonly "orgs.frozenTitle": "This organization is frozen";
+        readonly "orgs.frozenText": "Two different admin lists were signed for revision {{revision}}, for example by an admin who had just been removed. Devices accept neither as the next list.";
+        readonly "orgs.frozenAdmin": "Until it is resolved, nobody can be added to a project, promoted or demoted. Removing people, closing projects and other revocations still work, and devices keep only memberships that admins of both lists signed.";
+        readonly "orgs.frozenMember": "Your memberships keep working only if admins of both lists signed them. Ask an admin what happened.";
+        readonly "orgs.frozenOwners": "Each device owner chooses which list to follow when they attach their device again.";
+        readonly "orgs.frozenLearnMore": "How forks work";
+        readonly "orgs.frozenNoGrants": "The organization is frozen: no new memberships can be signed.";
+        readonly "orgs.frozenNoRoster": "The organization is frozen: the admin list cannot change.";
+        readonly "orgs.pinMismatchTitle": "Do not sign anything for this organization";
+        readonly "orgs.pinRollbackText": "The relay served an admin list older than revision {{revision}}, which you already checked. Tell the organization's admins.";
+        readonly "orgs.pinMismatchText": "The relay served an admin list that does not contain revision {{revision}} as you checked it. Tell the organization's admins.";
+        readonly "orgs.chainInvalidTitle": "The admin list does not verify";
+        readonly "orgs.chainInvalidText": "Its signatures or links do not check out in this browser, so nothing here can be trusted or signed. Tell the organization's admins.";
+        readonly "orgs.closedTitle": "This organization is closed";
+        readonly "orgs.closedText": "Its projects give nobody access any more.";
+        readonly "orgs.disabledTitle": "The relay operator disabled this organization";
+        readonly "orgs.disabledText": "The relay forwards nothing for its projects and refuses changes until the operator enables it again.";
+        readonly "orgs.pendingRevocationsTitle": {
+            readonly one: "{{count}} revocation was signed by a former admin";
+            readonly other: "{{count}} revocations were signed by former admins";
+        };
+        readonly "orgs.pendingRevocationsText": "Devices that do not hold them yet refuse them, because only current admins can add revocations. Sign them again so every device applies them.";
+        readonly "orgs.newProject": "New project";
+        readonly "orgs.newProjectTitle": "New project";
+        readonly "orgs.renameProjectTitle": "Rename project";
+        readonly "orgs.projectName": "Project name";
+        readonly "orgs.create": "Create";
+        readonly "orgs.rename": "Rename";
+        readonly "orgs.renameMenu": "Rename…";
+        readonly "orgs.closeProjectMenu": "Close project…";
+        readonly "orgs.closeProject": "Close project";
+        readonly "orgs.closeProjectTitle": "Close {{project}}?";
+        readonly "orgs.closeProjectBody": "Every device attached to it stops giving its members access, and its memberships end. You sign the closing with your account key; it cannot be undone.";
+        readonly "orgs.projectClosed": "Closed";
+        readonly "orgs.closedProjects": "Closed projects";
+        readonly "orgs.noProjects": "No projects yet.";
+        readonly "orgs.noProjectsAdmin": "No projects yet. Create one, then add members to it.";
+        readonly "orgs.memberCount": {
+            readonly one: "{{count}} member";
+            readonly other: "{{count}} members";
+        };
+        readonly "orgs.projectMembersHidden": "Only the project's members and the organization's admins see who is in it.";
+        readonly "orgs.projectEmpty": "Nobody is in this project yet.";
+        readonly "orgs.roleIn": "Role of {{name}} in {{project}}";
+        readonly "orgs.chooseMember": "Choose a member";
+        readonly "orgs.addMemberWho": "Member to add to {{project}}";
+        readonly "orgs.newMemberRole": "Role";
+        readonly "orgs.addToProject": "Add";
+        readonly "orgs.removeFromProjectMenu": "Remove from project…";
+        readonly "orgs.removeFromProject": "Remove";
+        readonly "orgs.removeFromProjectTitle": "Remove {{name}} from {{project}}?";
+        readonly "orgs.removeFromProjectBody": "You sign a revocation that ends {{name}}'s membership on every device attached to the project.";
+        readonly "orgs.revocationPending": "Left the organization. Devices still count this membership until an admin revokes it.";
+        readonly "orgs.signerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep this member.";
+        readonly "orgs.makeAdmin": "Make admin";
+        readonly "orgs.removeAdminMenu": "Remove as admin…";
+        readonly "orgs.removeFromOrgMenu": "Remove from organization…";
+        readonly "orgs.removeAdmin": "Remove as admin";
+        readonly "orgs.removeFromOrg": "Remove";
+        readonly "orgs.removeAdminTitle": "Remove {{name}} as admin?";
+        readonly "orgs.removeAdminFromOrgTitle": "Remove {{name}} from the organization?";
+        readonly "orgs.removeAdminLead": "{{name}} stays a member. You sign a new admin list without them, so their signature stops counting on devices.";
+        readonly "orgs.removeAdminFromOrgLead": "{{name}} is an admin. You sign a new admin list without them and revoke their own project memberships.";
+        readonly "orgs.whatTheyAdded": "The project memberships {{name}} signed";
+        readonly "orgs.keepTheirMembers": "Keep them";
+        readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access.";
+        readonly "orgs.revokeTheirMembers": "Also revoke what they added";
+        readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership.";
+        readonly "orgs.resignTheirRevocations": {
+            readonly one: "You also sign again the {{count}} revocation they signed, so devices that do not have it yet still apply it.";
+            readonly other: "You also sign again the {{count}} revocations they signed, so devices that do not have them yet still apply them.";
+        };
+        readonly "orgs.removeMemberTitle": "Remove {{name}} from the organization?";
+        readonly "orgs.removeMemberBody": "You sign revocations that end {{name}}'s project memberships on every attached device.";
+        readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Compare their new safety code before you add them to projects.";
+        readonly "orgs.memberCodeMismatch": "This safety code does not match the one {{name}} sees. Do not confirm it; their account may not be theirs.";
+        readonly "orgs.invitations": "Invitations";
+        readonly "orgs.inviteLead": "An invitation reaches the account with this username or email. The answer is the same whether such an account exists, so nobody learns who has one here. Both sides then compare safety codes.";
+        readonly "orgs.inviteWho": "Username or email";
+        readonly "orgs.invitePlaceholder": "username or email";
+        readonly "orgs.inviteAs": "Invite as";
+        readonly "orgs.invite": "Invite";
+        readonly "orgs.inviteSent": "Invitation sent to {{login}}, if that account exists. It waits in their Organizations.";
+        readonly "orgs.invitationSent": "Waiting for them to accept";
+        readonly "orgs.invitationAccepted": "Accepted, waiting for you";
+        readonly "orgs.approveLead": "{{name}} accepted. Compare their safety code with them; when it matches, they join as a member.";
+        readonly "orgs.inviteeCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not approve, and cancel the invitation.";
+        readonly "orgs.cancelInvitation": "Cancel invitation";
+        readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
+        readonly "orgs.cancelInvitationTitle": "Cancel the invitation of {{name}}?";
+        readonly "orgs.cancelInvitationBody": "They can no longer accept it. You can invite them again.";
+        readonly "orgs.yourCodeForInvitees": "People you invite compare this code with you before they join.";
+        readonly "orgs.leave": "Leave organization";
+        readonly "orgs.leaveTitle": "Leave {{org}}?";
+        readonly "orgs.leaveBody": "You leave every project of the organization. An admin must invite you again to come back.";
+        readonly "orgs.leaveBodyAdmin": "You sign a new admin list without yourself and leave every project. Memberships you signed stop counting until another admin signs them again.";
+        readonly "orgs.activityLead": "Who did what in this organization, newest first. Only admins see it.";
+        readonly "orgs.noActivity": "Nothing yet.";
+        readonly "orgs.loadMore": "Show older";
+        readonly "orgs.audit.org_created": "The relay operator created the organization";
+        readonly "orgs.audit.org_updated": "{{actor}} changed the organization's settings";
+        readonly "orgs.audit.org_disabled": "The relay operator disabled the organization";
+        readonly "orgs.audit.org_enabled": "The relay operator enabled the organization";
+        readonly "orgs.audit.org_closed": "{{actor}} closed the organization";
+        readonly "orgs.audit.roster_genesis": "{{actor}} signed the first admin list";
+        readonly "orgs.audit.roster_revision": "{{actor}} signed admin list revision {{revision}}";
+        readonly "orgs.audit.roster_added": "{{actor}} made {{added}} admin (revision {{revision}})";
+        readonly "orgs.audit.roster_removed": "{{actor}} removed {{removed}} as admin (revision {{revision}})";
+        readonly "orgs.audit.roster_changed": "{{actor}} made {{added}} admin and removed {{removed}} (revision {{revision}})";
+        readonly "orgs.audit.roster_fork": "{{actor}} sent a second admin list for revision {{revision}}: the organization is frozen";
+        readonly "orgs.audit.invitation_sent": "{{actor}} sent an invitation as {{role}}";
+        readonly "orgs.audit.invitation_accepted": "{{actor}} accepted an invitation";
+        readonly "orgs.audit.invitation_declined": "{{actor}} declined an invitation";
+        readonly "orgs.audit.invitation_cancelled": "{{actor}} cancelled an invitation";
+        readonly "orgs.audit.invitation_approved": "{{actor}} approved an invitation";
+        readonly "orgs.audit.member_added": "{{actor}} added {{subject}} to the organization";
+        readonly "orgs.audit.member_removed": "{{actor}} removed {{subject}} from the organization";
+        readonly "orgs.audit.member_left": "{{subject}} left the organization";
+        readonly "orgs.audit.member_key_confirmed": "{{actor}} confirmed {{subject}}'s new account key";
+        readonly "orgs.audit.project_created": "{{actor}} created {{subject}}";
+        readonly "orgs.audit.project_renamed": "{{actor}} renamed {{subject}}";
+        readonly "orgs.audit.project_closed": "{{actor}} closed {{subject}}";
+        readonly "orgs.audit.project_member_added": "{{actor}} added {{member}} to {{project}} as {{role}}";
+        readonly "orgs.audit.project_member_self": "{{actor}} added themselves to {{project}} as {{role}}";
+        readonly "orgs.audit.project_member_role_changed": "{{actor}} made {{member}} {{role}} in {{project}}";
+        readonly "orgs.audit.project_member_resigned": "{{actor}} signed {{member}}'s membership of {{project}} again";
+        readonly "orgs.audit.project_member_removed": "{{actor}} removed {{member}} from {{project}}";
+        readonly "orgs.audit.revocation_stored": "{{actor}} signed a revocation ({{kind}})";
+        readonly "orgs.audit.attachment_created": "{{actor}} attached a device to {{project}}";
+        readonly "orgs.audit.attachment_changed": "{{actor}} changed a device's attachment to {{project}}";
+        readonly "orgs.audit.attachment_detached": "{{actor}} detached a device from {{project}}";
+        readonly "orgs.audit.attachment_approved": "{{actor}} approved a member on their device in {{project}}";
+        readonly "orgs.audit.other": "{{actor}}: {{event}}";
+        readonly "orgs.error.failed": "That did not work. Try again.";
+        readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Compare the new safety code first.";
+        readonly "orgs.error.admin_not_member": "Only a member whose key an admin confirmed can be an admin.";
+        readonly "orgs.error.already_member": "This person is already a member.";
+        readonly "orgs.error.genesis_signer_mismatch": "Only the first admin the relay operator named can sign the first admin list.";
+        readonly "orgs.error.invitation_limit": "Too many invitations are waiting. Cancel some first.";
+        readonly "orgs.error.last_admin": "The last admin cannot leave or step down. Make someone else admin first.";
+        readonly "orgs.error.member_unconfirmed": "Confirm this member's safety code first.";
+        readonly "orgs.error.not_an_admin": "That key is not one of the organization's admins.";
+        readonly "orgs.error.org_admin_required": "Only the organization's admins can do this.";
+        readonly "orgs.error.org_awaiting_genesis": "The first admin has not signed the admin list yet.";
+        readonly "orgs.error.org_closed": "This organization is closed.";
+        readonly "orgs.error.org_disabled": "The relay operator disabled this organization.";
+        readonly "orgs.error.org_fork": "Two admin lists were signed for the same revision. The organization is frozen.";
+        readonly "orgs.error.org_frozen": "The organization is frozen: this would need a new signed grant or admin list.";
+        readonly "orgs.error.project_closed": "This project is closed.";
+        readonly "orgs.error.project_limit": "This organization has the most projects it can have.";
+        readonly "orgs.error.project_name_taken": "Another project of this organization has that name.";
+        readonly "orgs.error.recipient_account_missing": "This account has no account key.";
+        readonly "orgs.error.revocation_limit": "This organization holds the most revocations a device accepts.";
+        readonly "orgs.error.roster_changed": "The organization's admins changed. Check their safety codes again.";
+        readonly "orgs.error.roster_pin_mismatch": "The relay served an admin list that does not match the one you checked. Nothing was signed.";
+        readonly "orgs.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+        readonly "orgs.error.safety_code_mismatch": "The safety code does not match.";
+        readonly "orgs.error.safety_code_required": "Compare a safety code first.";
+        readonly "orgs.error.stale_certificate": "A newer membership is already stored. Reload and try again.";
+        readonly "orgs.error.org_signer_not_admin": "The signer is not an admin of the current admin list.";
+        readonly "orgs.error.org_bad_signature": "A signature does not verify.";
+        readonly "orgs.error.key_unverified": "The public key the relay sent does not match the confirmed account key. Nothing was signed.";
+        readonly "orgs.error.chain_invalid": "The admin list the relay sent does not verify in this browser. Nothing was pinned.";
+        readonly "orgs.error.not_admin_here": "Your account key is not an admin in the verified admin list.";
+        readonly "orgsAdmin.title": "Organizations";
+        readonly "orgsAdmin.subtitle": "Create organizations and name their first admin; disable one to stop the relay forwarding for it.";
+        readonly "orgsAdmin.search": "Search organizations";
+        readonly "orgsAdmin.create": "Create organization";
+        readonly "orgsAdmin.createTitle": "Create organization";
+        readonly "orgsAdmin.createLead": "Name the organization and its first admin. You sign nothing and do not become a member.";
+        readonly "orgsAdmin.name": "Name";
+        readonly "orgsAdmin.firstAdmin": "First admin";
+        readonly "orgsAdmin.firstAdminPlaceholder": "username or email";
+        readonly "orgsAdmin.firstAdminNote": "They need an account key. The organization waits until they sign its first admin list in their browser; until then only they see it.";
+        readonly "orgsAdmin.state": "State";
+        readonly "orgsAdmin.stateActive": "Active";
+        readonly "orgsAdmin.atRevision": "revision {{revision}}";
+        readonly "orgsAdmin.members": "Members";
+        readonly "orgsAdmin.admins": "Admins";
+        readonly "orgsAdmin.membersCell": "{{members}} members, {{admins}} admins";
+        readonly "orgsAdmin.projects": "Projects";
+        readonly "orgsAdmin.invitations": "Invitations";
+        readonly "orgsAdmin.revision": "Admin list";
+        readonly "orgsAdmin.lastActive": "Last active";
+        readonly "orgsAdmin.created": "Created";
+        readonly "orgsAdmin.empty": "No organizations.";
+        readonly "orgsAdmin.actionsFor": "Actions for {{org}}";
+        readonly "orgsAdmin.disable": "Disable";
+        readonly "orgsAdmin.enable": "Enable";
+        readonly "orgsAdmin.disableTitle": "Disable {{org}}?";
+        readonly "orgsAdmin.disableBody": "The relay stops forwarding for its projects at once and refuses its admins' changes. Protected devices keep the signed records they hold; this cannot remove them.";
+        readonly "orgsAdmin.enableTitle": "Enable {{org}}?";
+        readonly "orgsAdmin.enableBody": "Its projects work through the relay again.";
+        readonly "orgsAdmin.footnote": "Org admins and members manage everything else themselves, signed with their own account keys. The console never shows their projects' devices or content.";
         readonly "vscode.tab": "VS Code";
         readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
         readonly "vscode.title": "Remote Tunnel";
@@ -15835,6 +17213,8 @@ declare const resources: {
         readonly "auth.unlockAction.revoke": "remove a browser or device";
         readonly "auth.unlockAction.changePassword": "change your password";
         readonly "auth.unlockAction.recoveryCode": "create a new recovery code";
+        readonly "auth.unlockAction.orgSign": "sign a change to an organization";
+        readonly "auth.unlockAction.orgJoin": "join an organization and pin its admin list";
         readonly "auth.unlockCause.copy": "Copy details for support";
         readonly "auth.ui.unlockBodyOAuth": "Enter your password to connect to your devices.";
         readonly "auth.ui.unlockPasswordLabel": "Password";
@@ -17720,6 +19100,906 @@ declare const resources: {
         'search.assistant': "助手";
         'search.title': "标题";
         'search.localDevice': "本地设备";
+        "orgs.title": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.lead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.waitingForYou": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.waitingCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.yourOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.allOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.orgPage": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.roleAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.roleMember": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.viewer": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.contributor": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.you": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.someone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.aProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateFrozen": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateClosed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateAwaitingGenesis": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabActivity": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.signing": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.signAgain": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revoke": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.genesisTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.genesisText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.genesisSign": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationTo": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitedBy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.acceptLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.checkWhichAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.adminCodeMismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.acceptedWaiting": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.yourCodeForAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.decline": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.declineTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.declineBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenMember": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenOwners": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenLearnMore": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenNoGrants": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenNoRoster": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pinMismatchTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pinRollbackText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pinMismatchText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.chainInvalidTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.chainInvalidText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closedTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closedText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.disabledTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.disabledText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pendingRevocationsTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pendingRevocationsText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.newProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.newProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.renameProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectName": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.create": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.rename": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.renameMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProjectMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProjectBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectClosed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closedProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noProjectsAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.memberCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectMembersHidden": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectEmpty": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.roleIn": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.chooseMember": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.addMemberWho": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.newMemberRole": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.addToProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProjectMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProjectBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revocationPending": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.signerNotCurrent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.makeAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromOrgMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminFromOrgTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminFromOrgLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.whatTheyAdded": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.keepTheirMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.keepTheirMembersHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeTheirMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeTheirMembersHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.resignTheirRevocations": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeMemberTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeMemberBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.memberKeyChanged": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.memberCodeMismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitations": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteWho": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitePlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteAs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invite": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteSent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationSent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationAccepted": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.approveLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteeCodeMismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitation": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitationFor": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitationTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitationBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.yourCodeForInvitees": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leave": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leaveTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leaveBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leaveBodyAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activityLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noActivity": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.loadMore": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_enabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_genesis": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_revision": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_fork": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_sent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_accepted": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_declined": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_cancelled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_approved": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_left": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_key_confirmed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_renamed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_self": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_role_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_resigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.revocation_stored": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_detached": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_approved": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.other": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.failed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.account_key_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.admin_not_member": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_member": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.genesis_signer_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.invitation_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.last_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.member_unconfirmed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.not_an_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_admin_required": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_awaiting_genesis": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_fork": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_frozen": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.project_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.project_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.project_name_taken": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.recipient_account_missing": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.revocation_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.roster_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.roster_pin_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.roster_below_pin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.safety_code_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.safety_code_required": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.stale_certificate": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_signer_not_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_bad_signature": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.key_unverified": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.chain_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.not_admin_here": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.title": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.subtitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.search": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.create": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.createTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.createLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.name": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.firstAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.firstAdminPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.firstAdminNote": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.state": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.stateActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.atRevision": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.members": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.admins": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.membersCell": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.projects": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.invitations": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.revision": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.lastActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.created": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.empty": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.actionsFor": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.disable": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.enable": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.disableTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.disableBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.enableTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.enableBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.footnote": string | {
+            one: string;
+            other: string;
+        };
         "vscode.tab": string;
         "vscode.tabDescription": string;
         "vscode.title": string;
@@ -21578,6 +23858,8 @@ declare const resources: {
         "auth.unlockAction.revoke": "移除浏览器或设备";
         "auth.unlockAction.changePassword": "修改密码";
         "auth.unlockAction.recoveryCode": "生成新的恢复码";
+        "auth.unlockAction.orgSign": "签署组织的变更";
+        "auth.unlockAction.orgJoin": "加入组织并固定其管理员名单";
         "auth.unlockCause.copy": "复制诊断信息";
         "auth.ui.unlockBodyOAuth": "输入密码以连接你的设备。";
         "auth.ui.unlockPasswordLabel": "密码";

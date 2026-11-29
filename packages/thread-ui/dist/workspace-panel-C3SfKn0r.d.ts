@@ -2,7 +2,7 @@ import * as react from 'react';
 import { ReactNode, MutableRefObject } from 'react';
 import * as _pockymoe_shared from '@pockymoe/shared';
 import { PromptAttachmentManifestEntryDto, ThreadDto, UpdateThreadSettingsInput, ThreadHistoryItemDetailDto, ThreadTurnDto, ThreadShellStateDto, ShellSessionDto, UpdateShellInput, ShellEventEnvelope, PluginDto, ImportPluginInput, UpdatePluginInput, PluginRunDto, ThreadArtifactDto, ThreadDetailDto, AgentRuntimeStatusDto } from '@pockymoe/shared';
-import { U as UpstreamConnectionHost, T as ThreadPluginAdapter, d as PluginSettingsSnapshot, F as FrontendPluginModule, A as ArtifactRenderContext, I as InlineCodeRenderContext, e as ThreadPanelContribution, a as MessagePresentationContext, M as MessagePresentation, P as PluginActionOutputContext, f as ThreadPluginDto, h as ThreadPluginSettingsSnapshot, g as ThreadPluginSettingsInput } from './plugin-types-gLBkjCue.js';
+import { U as UpstreamConnectionHost, T as ThreadPluginAdapter, d as PluginSettingsSnapshot, F as FrontendPluginModule, A as ArtifactRenderContext, I as InlineCodeRenderContext, e as ThreadPanelContribution, W as WebPanelContribution, a as MessagePresentationContext, M as MessagePresentation, P as PluginActionOutputContext, f as ThreadPluginDto, h as ThreadPluginSettingsSnapshot, g as ThreadPluginSettingsInput } from './plugin-types-D-lYbQIO.js';
 
 /**
  * Quotes in a prompt: passages of earlier messages the person refers to. In the
@@ -430,6 +430,8 @@ interface PluginContextValue {
     renderInlineCode: (context: InlineCodeRenderContext) => ReactNode | null;
     hasRendererForArtifact: (artifact: ThreadArtifactDto) => boolean;
     getThreadPanels: () => ThreadPanelContribution[];
+    /** Web panels of the plugins enabled in this scope (in a conversation: there). */
+    getWebPanels: () => WebPanelContribution[];
     /** Sections are ids `plugin:<pluginId>:<sectionId>`; pass a plugin id for one plugin's sections. */
     getSettingsSections: (pluginId?: string) => SettingsSection[];
     presentMessage: (context: MessagePresentationContext) => MessagePresentation | null;
@@ -464,6 +466,13 @@ interface ThreadPluginScopeState {
     loadSettings: (pluginId: string) => Promise<ThreadPluginSettingsSnapshot>;
     saveSettings: (pluginId: string, input: ThreadPluginSettingsInput) => Promise<ThreadPluginSettingsSnapshot>;
 }
+type PluginCapabilities = Pick<PluginContextValue, 'renderArtifact' | 'renderInlineCode' | 'hasRendererForArtifact' | 'getThreadPanels' | 'getWebPanels' | 'presentMessage' | 'renderActionOutput'>;
+/**
+ * Renderers and panels for the plugins enabled in a scope. Stored results (such as a
+ * polished reply) are presented by any shipped module, so turning a plugin off stops
+ * new work without hiding what it already produced.
+ */
+declare function pluginCapabilities(modules: FrontendPluginModule[], plugins: PluginDto[]): PluginCapabilities;
 declare function mergePluginState(modules: FrontendPluginModule[], serverPlugins: PluginDto[]): PluginDto[];
 declare function createDefaultPluginContextValue(modules?: FrontendPluginModule[]): PluginContextValue;
 declare const PluginContext: react.Context<PluginContextValue>;
@@ -497,4 +506,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { type DescribeThread as D, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteScope as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type SendPromptInput as m, type ShellSocketConnection as n, type ShellSocketHandlers as o, type ThreadImageAssetVariant as p, type ThreadLinkInfo as q, type WorkspaceDocumentSnapshot as r, type WorkspaceSaveReceipt as s, type WorkspaceTab as t, createDefaultPluginContextValue as u, mergePluginState as v, ThreadGraphWorkspacePanel as w };
+export { type DescribeThread as D, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteScope as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type SendPromptInput as m, type ShellSocketConnection as n, type ShellSocketHandlers as o, type ThreadImageAssetVariant as p, type ThreadLinkInfo as q, type WorkspaceDocumentSnapshot as r, type WorkspaceSaveReceipt as s, type WorkspaceTab as t, createDefaultPluginContextValue as u, mergePluginState as v, pluginCapabilities as w, ThreadGraphWorkspacePanel as x };

@@ -1,4 +1,4 @@
-import { F as FrontendPluginModule } from './plugin-types-gLBkjCue.js';
+import { F as FrontendPluginModule } from './plugin-types-D-lYbQIO.js';
 import 'react';
 import '@pockymoe/shared';
 

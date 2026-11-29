@@ -1,12 +1,12 @@
 import {
-  shellThemeProps,
-  surfaceBehind
-} from "./chunk-JIPNJR2N.js";
+  ErrorMark,
+  useModalFocus
+} from "./chunk-3RSO7NER.js";
 import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-3AIQSHKO.js";
+} from "./chunk-LCQHXCCK.js";
 
 // src/components/shell/terminalClipboard.ts
 async function copyText(text) {
@@ -155,204 +155,12 @@ function MiddleName({ name, className, ranges }) {
   ] });
 }
 
-// src/components/copy/ErrorMark.tsx
-import { useCallback, useEffect as useEffect2, useId, useLayoutEffect, useRef as useRef2, useState as useState3 } from "react";
-import { createPortal } from "react-dom";
-import { CircleAlert, RotateCw } from "lucide-react";
-import { Fragment, jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
-function ErrorMark({
-  message,
-  detail,
-  kind = "error",
-  label,
-  onRetry,
-  retryLabel,
-  retryDisabled = false,
-  secondaryAction,
-  className = "",
-  announce = true,
-  tabIndex
-}) {
-  useI18n();
-  const id = useId();
-  const trigger = useRef2(null);
-  const bubble = useRef2(null);
-  const [open, setOpen] = useState3(false);
-  const [place, setPlace] = useState3({ left: -9999, top: -9999 });
-  const name = label ?? translate(kind === "unavailable" ? "common.whyUnavailable" : "common.whyFailed");
-  const placeBubble = useCallback(() => {
-    const button = trigger.current?.getBoundingClientRect();
-    const box = bubble.current?.getBoundingClientRect();
-    if (!button || !box) return;
-    const width = Math.min(box.width, window.innerWidth - 16);
-    const left = Math.max(8, Math.min(button.left + button.width / 2 - width / 2, window.innerWidth - width - 8));
-    const below = button.bottom + 6 + box.height <= window.innerHeight - 8 || button.top - 6 - box.height < 8;
-    setPlace((current) => ({ ...current, left, top: below ? button.bottom + 6 : button.top - 6 - box.height }));
-  }, []);
-  useLayoutEffect(() => {
-    if (!open) return;
-    const host = trigger.current?.parentElement ?? trigger.current;
-    const ink = host ? getComputedStyle(host).color : void 0;
-    setPlace((current) => ({
-      ...current,
-      ...ink ? { color: ink, borderColor: `color-mix(in srgb, ${ink} 22%, transparent)` } : {},
-      // The mark's hover tint may be translucent; the popup needs its parent surface.
-      background: surfaceBehind(trigger.current?.parentElement)
-    }));
-    placeBubble();
-  }, [open, message, detail, placeBubble]);
-  useEffect2(() => {
-    if (!open) return;
-    const outside = (event) => {
-      const target = event.target;
-      if (!bubble.current?.contains(target) && !trigger.current?.contains(target)) setOpen(false);
-    };
-    const key = (event) => {
-      if (event.key !== "Escape") return;
-      event.stopImmediatePropagation();
-      event.preventDefault();
-      setOpen(false);
-      trigger.current?.focus();
-    };
-    const follow = (event) => {
-      if (event.target instanceof Node && bubble.current?.contains(event.target)) return;
-      const button = trigger.current?.getBoundingClientRect();
-      if (!button || button.bottom < 0 || button.top > window.innerHeight) setOpen(false);
-      else placeBubble();
-    };
-    const own = bubble.current;
-    const keep = (event) => event.stopPropagation();
-    own?.addEventListener("pointerdown", keep);
-    own?.addEventListener("mousedown", keep);
-    document.addEventListener("pointerdown", outside, true);
-    window.addEventListener("keydown", key, true);
-    window.addEventListener("resize", follow);
-    window.addEventListener("scroll", follow, true);
-    return () => {
-      document.removeEventListener("pointerdown", outside, true);
-      window.removeEventListener("keydown", key, true);
-      window.removeEventListener("resize", follow);
-      window.removeEventListener("scroll", follow, true);
-      own?.removeEventListener("pointerdown", keep);
-      own?.removeEventListener("mousedown", keep);
-    };
-  }, [open, placeBubble]);
-  const theme = shellThemeProps(trigger.current);
-  return /* @__PURE__ */ jsxs4(Fragment, { children: [
-    /* @__PURE__ */ jsx4(
-      "button",
-      {
-        ref: trigger,
-        type: "button",
-        className: `error-mark ${className}`.trim(),
-        "data-kind": kind,
-        "aria-label": name,
-        title: name,
-        "aria-expanded": open,
-        "aria-controls": open ? id : void 0,
-        tabIndex,
-        onClick: (event) => {
-          event.stopPropagation();
-          setOpen((current) => !current);
-        },
-        children: /* @__PURE__ */ jsx4(CircleAlert, { "aria-hidden": "true" })
-      }
-    ),
-    kind === "error" && announce ? /* @__PURE__ */ jsx4("span", { className: "sr-only", role: "alert", children: message }) : null,
-    open ? createPortal(
-      /* @__PURE__ */ jsxs4(
-        "div",
-        {
-          ref: bubble,
-          id,
-          role: "dialog",
-          "aria-label": name,
-          className: `thread-ui-shell error-mark-bubble ${theme.themeClass}`.trim(),
-          "data-theme-effective": theme["data-theme-effective"],
-          "data-kind": kind,
-          style: place,
-          children: [
-            /* @__PURE__ */ jsx4("p", { className: "error-mark-message", children: message }),
-            detail ? /* @__PURE__ */ jsx4("pre", { className: "error-mark-detail", children: detail }) : null,
-            onRetry ? /* @__PURE__ */ jsxs4("button", { type: "button", className: "error-mark-retry", disabled: retryDisabled, onClick: () => {
-              setOpen(false);
-              onRetry();
-            }, children: [
-              /* @__PURE__ */ jsx4(RotateCw, { "aria-hidden": "true" }),
-              retryLabel ?? translate("common.retry")
-            ] }) : null,
-            secondaryAction ? /* @__PURE__ */ jsx4("button", { type: "button", className: "error-mark-retry", onClick: () => {
-              setOpen(false);
-              secondaryAction.onClick();
-            }, children: secondaryAction.label }) : null
-          ]
-        }
-      ),
-      // Inside a menu on the browser's top layer, the page's body would paint under it.
-      trigger.current?.closest("[popover]") ?? document.body
-    ) : null
-  ] });
-}
-
-// src/components/menu/useModalFocus.ts
-import { useEffect as useEffect3, useRef as useRef3 } from "react";
-var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-function useModalFocus(windowRef, open, onClose, initial) {
-  const close = useRef3(onClose);
-  close.current = onClose;
-  useEffect3(() => {
-    if (!open) return;
-    const root = windowRef.current;
-    if (!root) return;
-    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const visible = (element) => element.offsetParent !== null || element.getClientRects().length > 0;
-    const focusables = () => [...root.querySelectorAll(FOCUSABLE)].filter(visible);
-    const frame = requestAnimationFrame(() => {
-      if (root.contains(document.activeElement)) return;
-      const target = (initial ? root.querySelector(initial) : null) ?? focusables()[0] ?? root;
-      target.focus();
-    });
-    const key = (event) => {
-      const active = document.activeElement;
-      if (active && !root.contains(active) && active.closest('[role="dialog"], [role="alertdialog"], [role="menu"]')) return;
-      if (event.key === "Escape" && document.querySelector(".error-mark-bubble")) return;
-      if (event.key === "Escape" && close.current) {
-        event.preventDefault();
-        event.stopPropagation();
-        close.current();
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const list = focusables();
-      if (!list.length) {
-        event.preventDefault();
-        return;
-      }
-      const first = list[0], last = list[list.length - 1];
-      const inside = root.contains(document.activeElement);
-      if (event.shiftKey && (document.activeElement === first || !inside)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !inside)) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener("keydown", key, true);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("keydown", key, true);
-      if (before?.isConnected) before.focus({ preventScroll: true });
-    };
-  }, [windowRef, open, initial]);
-}
-
 // src/components/menu/useLongPress.ts
-import { useRef as useRef4 } from "react";
+import { useRef as useRef2 } from "react";
 function useLongPress(onLongPress, delay = 500) {
-  const timer = useRef4(void 0);
-  const start = useRef4(null);
-  const fired = useRef4(false);
+  const timer = useRef2(void 0);
+  const start = useRef2(null);
+  const fired = useRef2(false);
   const cancel = () => {
     window.clearTimeout(timer.current);
     start.current = null;
@@ -385,156 +193,10 @@ function useLongPress(onLongPress, delay = 500) {
   };
 }
 
-// src/components/ConfirmDialog.tsx
-import { useRef as useRef5 } from "react";
-import { createPortal as createPortal2 } from "react-dom";
-import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
-function ConfirmDialog({
-  open,
-  title,
-  description,
-  confirmLabel = translate("workbench.delete"),
-  busyLabel = translate("workbench.deleting"),
-  busy = false,
-  error,
-  onCancel,
-  onConfirm,
-  secondaryLabel,
-  onSecondary,
-  cancelLabel,
-  tone = "danger"
-}) {
-  useI18n();
-  const windowRef = useRef5(null);
-  useModalFocus(windowRef, open, busy ? void 0 : onCancel, "[data-initial-focus]");
-  if (!open) {
-    return null;
-  }
-  return createPortal2(
-    /* @__PURE__ */ jsxs5("div", { className: "fixed inset-0 z-[95] flex items-end justify-center p-0 sm:items-center sm:p-6", children: [
-      /* @__PURE__ */ jsx5(
-        "button",
-        {
-          type: "button",
-          "aria-label": translate("workbench.closeConfirmationDialog"),
-          onClick: onCancel,
-          disabled: busy,
-          className: "absolute inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm disabled:cursor-not-allowed"
-        }
-      ),
-      /* @__PURE__ */ jsxs5(
-        "div",
-        {
-          ref: windowRef,
-          role: "dialog",
-          "aria-modal": "true",
-          "aria-label": title,
-          className: "relative z-[1] w-full max-w-md rounded-t-2xl border border-b-0 border-[var(--theme-border)] bg-[var(--theme-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--theme-fg)] shadow-[var(--theme-shadow)] sm:rounded-xl sm:border-b sm:p-6",
-          children: [
-            /* @__PURE__ */ jsxs5("div", { className: "flex items-start justify-between gap-3", children: [
-              /* @__PURE__ */ jsxs5("div", { className: "min-w-0 flex-1", children: [
-                /* @__PURE__ */ jsx5("p", { className: "text-sm font-medium", children: title }),
-                /* @__PURE__ */ jsx5("p", { tabIndex: 0, className: "mt-2 max-h-[min(45dvh,20rem)] overflow-y-auto whitespace-pre-line text-sm leading-6 text-[var(--theme-fg-muted)]", style: { overflowWrap: "anywhere" }, children: description })
-              ] }),
-              /* @__PURE__ */ jsx5(
-                "button",
-                {
-                  type: "button",
-                  "aria-label": translate("workbench.closeDialog"),
-                  onClick: onCancel,
-                  disabled: busy,
-                  className: "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: /* @__PURE__ */ jsx5("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx5("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
-                }
-              )
-            ] }),
-            /* @__PURE__ */ jsxs5("div", { className: "mt-5 flex flex-wrap items-center justify-end gap-2", children: [
-              /* @__PURE__ */ jsx5(
-                "button",
-                {
-                  type: "button",
-                  "data-initial-focus": "",
-                  onClick: onCancel,
-                  disabled: busy,
-                  className: "min-h-10 rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg-soft)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: cancelLabel ?? translate("workbench.cancel")
-                }
-              ),
-              secondaryLabel && onSecondary ? /* @__PURE__ */ jsx5(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => void onSecondary(),
-                  disabled: busy,
-                  className: "min-h-10 rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: secondaryLabel
-                }
-              ) : null,
-              /* @__PURE__ */ jsx5(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => void onConfirm(),
-                  disabled: busy,
-                  className: `${tone === "primary" ? "ui-action-primary" : "ui-action-danger"} min-h-10 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed`,
-                  children: busy ? busyLabel : confirmLabel
-                }
-              ),
-              error ? /* @__PURE__ */ jsx5(ErrorMark, { message: error }) : null
-            ] })
-          ]
-        }
-      )
-    ] }),
-    document.body
-  );
-}
-
-// src/components/menu/confirmAsync.tsx
-import { createRoot } from "react-dom/client";
-import { jsx as jsx6 } from "react/jsx-runtime";
-function confirmAsync({ title, description, confirmLabel, cancelLabel, tone, signal }) {
-  return new Promise((resolve) => {
-    if (signal?.aborted) {
-      resolve(false);
-      return;
-    }
-    let settled = false;
-    const host = document.createElement("div");
-    document.body.append(host);
-    const root = createRoot(host);
-    const finish = (value) => {
-      if (settled) return;
-      settled = true;
-      signal?.removeEventListener("abort", abort);
-      root.unmount();
-      host.remove();
-      resolve(value);
-    };
-    const abort = () => finish(false);
-    signal?.addEventListener("abort", abort, { once: true });
-    root.render(
-      /* @__PURE__ */ jsx6(
-        ConfirmDialog,
-        {
-          open: true,
-          title,
-          description,
-          confirmLabel,
-          ...cancelLabel ? { cancelLabel } : {},
-          ...tone ? { tone } : {},
-          onCancel: () => finish(false),
-          onConfirm: () => finish(true)
-        }
-      )
-    );
-  });
-}
-
 // src/components/RecoverableImage.tsx
-import { createContext, useContext, useEffect as useEffect4, useLayoutEffect as useLayoutEffect2, useRef as useRef6, useState as useState4 } from "react";
+import { createContext, useContext, useEffect as useEffect2, useLayoutEffect, useRef as useRef3, useState as useState3 } from "react";
 import { ImageOff } from "lucide-react";
-import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
 import { createElement } from "react";
 var ImageRecoveryContext = createContext((src) => src);
 var ImageRecoveryProvider = ImageRecoveryContext.Provider;
@@ -543,25 +205,25 @@ var ImageFallbackProvider = ImageBlobContext.Provider;
 var ImageDiagnosisContext = createContext(void 0);
 var ImageDiagnosisProvider = ImageDiagnosisContext.Provider;
 function RecoverableImage(props) {
-  return /* @__PURE__ */ jsx7(ImageAttempt, { ...props }, props.src);
+  return /* @__PURE__ */ jsx4(ImageAttempt, { ...props }, props.src);
 }
 function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) => image, labelledPlaceholder, ...props }) {
   useI18n();
   const refresh = useContext(ImageRecoveryContext);
   const diagnose = useContext(ImageDiagnosisContext);
   const readBlob = useContext(ImageBlobContext);
-  const latest = useRef6({ resolveSrc, resolveFallback, refresh, diagnose, readBlob });
+  const latest = useRef3({ resolveSrc, resolveFallback, refresh, diagnose, readBlob });
   latest.current = { resolveSrc, resolveFallback, refresh, diagnose, readBlob };
-  const [state, setState] = useState4({ url: src, attempt: 0, generation: 0, phase: "loading" });
-  const [cycle, setCycle] = useState4(0);
-  const [reason, setReason] = useState4(null);
-  const ownedUrl = useRef6(null);
+  const [state, setState] = useState3({ url: src, attempt: 0, generation: 0, phase: "loading" });
+  const [cycle, setCycle] = useState3(0);
+  const [reason, setReason] = useState3(null);
+  const ownedUrl = useRef3(null);
   const releaseBlob = () => {
     if (ownedUrl.current) URL.revokeObjectURL(ownedUrl.current);
     ownedUrl.current = null;
   };
-  useEffect4(() => releaseBlob, []);
-  const failed = useRef6(false);
+  useEffect2(() => releaseBlob, []);
+  const failed = useRef3(false);
   failed.current = state.phase === "waiting" || state.phase === "failed";
   const retry = () => {
     if (!failed.current) return;
@@ -569,7 +231,7 @@ function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) 
     setCycle((value) => value + 1);
     setState((current) => ({ ...current, url: "", attempt: 0, phase: "waiting" }));
   };
-  useEffect4(() => {
+  useEffect2(() => {
     window.addEventListener("online", retry);
     window.addEventListener("pockymoe-images-reconnected", retry);
     return () => {
@@ -577,7 +239,7 @@ function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) 
       window.removeEventListener("pockymoe-images-reconnected", retry);
     };
   }, []);
-  useEffect4(() => {
+  useEffect2(() => {
     if (state.phase !== "waiting") return;
     if (state.attempt >= 2) {
       setState((current) => ({ ...current, phase: "failed" }));
@@ -619,7 +281,7 @@ function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) 
       clearTimeout(timer);
     };
   }, [src, state.phase, state.attempt, cycle]);
-  useEffect4(() => {
+  useEffect2(() => {
     if (state.phase !== "failed" || !latest.current.diagnose) return;
     let cancelled = false;
     void latest.current.diagnose(state.url).then((value) => {
@@ -630,18 +292,18 @@ function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) 
       cancelled = true;
     };
   }, [state.phase, state.url]);
-  const imageRef = useRef6(null);
-  useLayoutEffect2(() => {
+  const imageRef = useRef3(null);
+  useLayoutEffect(() => {
     const image = imageRef.current;
     if (state.phase === "loading" && image?.complete && image.naturalWidth > 0) {
       setState((current) => current.phase === "loading" ? { ...current, phase: "ready" } : current);
     }
   }, [state.phase, state.url, state.generation]);
   const unavailable = state.phase === "failed";
-  return /* @__PURE__ */ jsxs6("span", { className: "recoverable-image", "data-image-state": state.phase, children: [
-    renderImage(unavailable || !state.url ? /* @__PURE__ */ jsxs6("span", { className: `image-unavailable${labelledPlaceholder ? " is-labelled" : ""}`, role: "img", "aria-label": props.alt || translate("chat.imageUnavailable"), children: [
-      /* @__PURE__ */ jsx7(ImageOff, { "aria-hidden": "true" }),
-      props.alt ? /* @__PURE__ */ jsx7("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageAltUnavailable", { alt: props.alt }) }) : labelledPlaceholder ? /* @__PURE__ */ jsx7("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageUnavailable") }) : null
+  return /* @__PURE__ */ jsxs4("span", { className: "recoverable-image", "data-image-state": state.phase, children: [
+    renderImage(unavailable || !state.url ? /* @__PURE__ */ jsxs4("span", { className: `image-unavailable${labelledPlaceholder ? " is-labelled" : ""}`, role: "img", "aria-label": props.alt || translate("chat.imageUnavailable"), children: [
+      /* @__PURE__ */ jsx4(ImageOff, { "aria-hidden": "true" }),
+      props.alt ? /* @__PURE__ */ jsx4("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageAltUnavailable", { alt: props.alt }) }) : labelledPlaceholder ? /* @__PURE__ */ jsx4("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageUnavailable") }) : null
     ] }) : /* @__PURE__ */ createElement(
       "img",
       {
@@ -654,7 +316,7 @@ function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) 
         onError: () => setState((current) => current.phase === "waiting" || current.phase === "failed" ? current : { ...current, phase: "waiting" })
       }
     )),
-    unavailable ? /* @__PURE__ */ jsx7("span", { className: "image-recovery-error", onPointerDown: (event) => event.stopPropagation(), children: /* @__PURE__ */ jsx7(ErrorMark, { message: reason ?? translate("chat.imageUnavailable"), onRetry: retry }) }) : null
+    unavailable ? /* @__PURE__ */ jsx4("span", { className: "image-recovery-error", onPointerDown: (event) => event.stopPropagation(), children: /* @__PURE__ */ jsx4(ErrorMark, { message: reason ?? translate("chat.imageUnavailable"), onRetry: retry }) }) : null
   ] });
 }
 
@@ -670,35 +332,35 @@ function cn(...inputs) {
 }
 
 // src/components/graph-ui/Dialog.tsx
-import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
 function Dialog({ ...props }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(DialogPrimitive.Root, { "data-slot": "dialog", ...props });
+  return /* @__PURE__ */ jsx5(DialogPrimitive.Root, { "data-slot": "dialog", ...props });
 }
 function DialogTrigger({
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(DialogPrimitive.Trigger, { "data-slot": "dialog-trigger", ...props });
+  return /* @__PURE__ */ jsx5(DialogPrimitive.Trigger, { "data-slot": "dialog-trigger", ...props });
 }
 function DialogPortal({
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(DialogPrimitive.Portal, { "data-slot": "dialog-portal", ...props });
+  return /* @__PURE__ */ jsx5(DialogPrimitive.Portal, { "data-slot": "dialog-portal", ...props });
 }
 function DialogClose({
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(DialogPrimitive.Close, { "data-slot": "dialog-close", ...props });
+  return /* @__PURE__ */ jsx5(DialogPrimitive.Close, { "data-slot": "dialog-close", ...props });
 }
 function DialogOverlay({
   className,
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsx5(
     DialogPrimitive.Overlay,
     {
       "data-slot": "dialog-overlay",
@@ -718,9 +380,9 @@ function DialogContent({
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs7(DialogPortal, { "data-slot": "dialog-portal", children: [
-    /* @__PURE__ */ jsx8(DialogOverlay, { className: overlayClassName }),
-    /* @__PURE__ */ jsxs7(
+  return /* @__PURE__ */ jsxs5(DialogPortal, { "data-slot": "dialog-portal", children: [
+    /* @__PURE__ */ jsx5(DialogOverlay, { className: overlayClassName }),
+    /* @__PURE__ */ jsxs5(
       DialogPrimitive.Content,
       {
         "data-slot": "dialog-content",
@@ -731,14 +393,14 @@ function DialogContent({
         ...props,
         children: [
           children,
-          showCloseButton ? /* @__PURE__ */ jsxs7(
+          showCloseButton ? /* @__PURE__ */ jsxs5(
             DialogPrimitive.Close,
             {
               "data-slot": "dialog-close",
               className: "absolute right-4 top-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
               children: [
-                /* @__PURE__ */ jsx8(XIcon, { "data-icon": "close" }),
-                /* @__PURE__ */ jsx8("span", { className: "sr-only", children: translate("workbench.close") })
+                /* @__PURE__ */ jsx5(XIcon, { "data-icon": "close" }),
+                /* @__PURE__ */ jsx5("span", { className: "sr-only", children: translate("workbench.close") })
               ]
             }
           ) : null
@@ -749,7 +411,7 @@ function DialogContent({
 }
 function DialogHeader({ className, ...props }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsx5(
     "div",
     {
       "data-slot": "dialog-header",
@@ -763,7 +425,7 @@ function DialogTitle({
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsx5(
     DialogPrimitive.Title,
     {
       "data-slot": "dialog-title",
@@ -777,7 +439,7 @@ function DialogDescription({
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsx5(
     DialogPrimitive.Description,
     {
       "data-slot": "dialog-description",
@@ -1013,12 +675,12 @@ function relativeWorkspacePath(value, workspaceRoot) {
 
 // src/components/graph-ui/Tooltip.tsx
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
 function TooltipProvider({
   delayDuration = 0,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx6(
     TooltipPrimitive.Provider,
     {
       "data-slot": "tooltip-provider",
@@ -1028,12 +690,12 @@ function TooltipProvider({
   );
 }
 function Tooltip({ ...props }) {
-  return /* @__PURE__ */ jsx9(TooltipProvider, { children: /* @__PURE__ */ jsx9(TooltipPrimitive.Root, { "data-slot": "tooltip", ...props }) });
+  return /* @__PURE__ */ jsx6(TooltipProvider, { children: /* @__PURE__ */ jsx6(TooltipPrimitive.Root, { "data-slot": "tooltip", ...props }) });
 }
 function TooltipTrigger({
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(TooltipPrimitive.Trigger, { "data-slot": "tooltip-trigger", ...props });
+  return /* @__PURE__ */ jsx6(TooltipPrimitive.Trigger, { "data-slot": "tooltip-trigger", ...props });
 }
 function TooltipContent({
   children,
@@ -1042,7 +704,7 @@ function TooltipContent({
   arrowStyle,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(TooltipPrimitive.Portal, { children: /* @__PURE__ */ jsxs8(
+  return /* @__PURE__ */ jsx6(TooltipPrimitive.Portal, { children: /* @__PURE__ */ jsxs6(
     TooltipPrimitive.Content,
     {
       "data-slot": "tooltip-content",
@@ -1054,16 +716,16 @@ function TooltipContent({
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsx9(TooltipPrimitive.Arrow, { "data-slot": "tooltip-arrow", width: 10, height: 5, className: "fill-foreground", style: arrowStyle })
+        /* @__PURE__ */ jsx6(TooltipPrimitive.Arrow, { "data-slot": "tooltip-arrow", width: 10, height: 5, className: "fill-foreground", style: arrowStyle })
       ]
     }
   ) });
 }
 
 // src/components/RenameDialog.tsx
-import { useRef as useRef7 } from "react";
-import { createPortal as createPortal3 } from "react-dom";
-import { jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
+import { useRef as useRef4 } from "react";
+import { createPortal } from "react-dom";
+import { jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
 function RenameDialog({
   open,
   title,
@@ -1078,7 +740,7 @@ function RenameDialog({
   onSubmit
 }) {
   useI18n();
-  const windowRef = useRef7(null);
+  const windowRef = useRef4(null);
   useModalFocus(windowRef, open, busy ? void 0 : onCancel, "input");
   if (!open) {
     return null;
@@ -1087,9 +749,9 @@ function RenameDialog({
     event.preventDefault();
     void onSubmit();
   }
-  return createPortal3(
-    /* @__PURE__ */ jsxs9("div", { className: "fixed inset-0 z-[95] flex items-end justify-center p-0 sm:items-center sm:p-6", children: [
-      /* @__PURE__ */ jsx10(
+  return createPortal(
+    /* @__PURE__ */ jsxs7("div", { className: "fixed inset-0 z-[95] flex items-end justify-center p-0 sm:items-center sm:p-6", children: [
+      /* @__PURE__ */ jsx7(
         "button",
         {
           type: "button",
@@ -1099,7 +761,7 @@ function RenameDialog({
           className: "absolute inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm disabled:cursor-not-allowed"
         }
       ),
-      /* @__PURE__ */ jsxs9(
+      /* @__PURE__ */ jsxs7(
         "form",
         {
           ref: windowRef,
@@ -1115,12 +777,12 @@ function RenameDialog({
           },
           className: "relative z-[1] w-full max-w-md rounded-t-2xl border border-b-0 border-[var(--theme-border)] bg-[var(--theme-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--theme-fg)] shadow-[var(--theme-shadow)] sm:rounded-xl sm:border-b sm:p-6",
           children: [
-            /* @__PURE__ */ jsxs9("div", { className: "flex items-start justify-between gap-3", children: [
-              /* @__PURE__ */ jsxs9("div", { className: "min-w-0 flex-1", children: [
-                /* @__PURE__ */ jsx10("p", { className: "text-sm font-medium", children: title }),
-                description ? /* @__PURE__ */ jsx10("p", { className: "mt-1 text-sm text-[var(--theme-fg-muted)]", children: description }) : null
+            /* @__PURE__ */ jsxs7("div", { className: "flex items-start justify-between gap-3", children: [
+              /* @__PURE__ */ jsxs7("div", { className: "min-w-0 flex-1", children: [
+                /* @__PURE__ */ jsx7("p", { className: "text-sm font-medium", children: title }),
+                description ? /* @__PURE__ */ jsx7("p", { className: "mt-1 text-sm text-[var(--theme-fg-muted)]", children: description }) : null
               ] }),
-              /* @__PURE__ */ jsx10(
+              /* @__PURE__ */ jsx7(
                 "button",
                 {
                   type: "button",
@@ -1128,13 +790,13 @@ function RenameDialog({
                   onClick: onCancel,
                   disabled: busy,
                   className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: /* @__PURE__ */ jsx10("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx10("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                  children: /* @__PURE__ */ jsx7("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx7("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
                 }
               )
             ] }),
-            /* @__PURE__ */ jsxs9("div", { className: "mt-5", children: [
-              /* @__PURE__ */ jsx10("label", { htmlFor: "rename-dialog-input", className: "text-sm font-medium", children: label }),
-              /* @__PURE__ */ jsx10(
+            /* @__PURE__ */ jsxs7("div", { className: "mt-5", children: [
+              /* @__PURE__ */ jsx7("label", { htmlFor: "rename-dialog-input", className: "text-sm font-medium", children: label }),
+              /* @__PURE__ */ jsx7(
                 "input",
                 {
                   id: "rename-dialog-input",
@@ -1146,8 +808,8 @@ function RenameDialog({
                 }
               )
             ] }),
-            /* @__PURE__ */ jsxs9("div", { className: "mt-5 flex items-center justify-end gap-2", children: [
-              /* @__PURE__ */ jsx10(
+            /* @__PURE__ */ jsxs7("div", { className: "mt-5 flex items-center justify-end gap-2", children: [
+              /* @__PURE__ */ jsx7(
                 "button",
                 {
                   type: "button",
@@ -1157,7 +819,7 @@ function RenameDialog({
                   children: translate("workbench.cancel")
                 }
               ),
-              /* @__PURE__ */ jsx10(
+              /* @__PURE__ */ jsx7(
                 "button",
                 {
                   type: "submit",
@@ -1166,7 +828,7 @@ function RenameDialog({
                   children: submitLabel ?? translate("workbench.save")
                 }
               ),
-              error ? /* @__PURE__ */ jsx10(ErrorMark, { message: error }) : null
+              error ? /* @__PURE__ */ jsx7(ErrorMark, { message: error }) : null
             ] })
           ]
         }
@@ -1177,10 +839,10 @@ function RenameDialog({
 }
 
 // src/components/useTabScrollEdges.ts
-import { useLayoutEffect as useLayoutEffect3, useState as useState5 } from "react";
+import { useLayoutEffect as useLayoutEffect2, useState as useState4 } from "react";
 function useTabScrollEdges(ref) {
-  const [edges, setEdges] = useState5({ start: false, end: false });
-  useLayoutEffect3(() => {
+  const [edges, setEdges] = useState4({ start: false, end: false });
+  useLayoutEffect2(() => {
     const element = ref.current;
     if (!element) return;
     const update = () => {
@@ -1207,7 +869,7 @@ function useTabScrollEdges(ref) {
 
 // src/components/TabScrollButtons.tsx
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Fragment as Fragment2, jsx as jsx11, jsxs as jsxs10 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx8, jsxs as jsxs8 } from "react/jsx-runtime";
 function TabScrollButtons({ targetRef, edges }) {
   useI18n();
   const page = (direction) => {
@@ -1216,8 +878,8 @@ function TabScrollButtons({ targetRef, edges }) {
     const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     strip.scrollBy({ left: direction * Math.max(80, strip.clientWidth * 0.8), behavior: smooth ? "smooth" : "auto" });
   };
-  return /* @__PURE__ */ jsxs10(Fragment2, { children: [
-    edges["data-overflow-start"] ? /* @__PURE__ */ jsx11(
+  return /* @__PURE__ */ jsxs8(Fragment, { children: [
+    edges["data-overflow-start"] ? /* @__PURE__ */ jsx8(
       "button",
       {
         type: "button",
@@ -1227,10 +889,10 @@ function TabScrollButtons({ targetRef, edges }) {
         "aria-label": translate("workbench.scrollTabsBack"),
         title: translate("workbench.scrollTabsBack"),
         onClick: () => page(-1),
-        children: /* @__PURE__ */ jsx11(ChevronLeft, { "aria-hidden": "true" })
+        children: /* @__PURE__ */ jsx8(ChevronLeft, { "aria-hidden": "true" })
       }
     ) : null,
-    edges["data-overflow-end"] ? /* @__PURE__ */ jsx11(
+    edges["data-overflow-end"] ? /* @__PURE__ */ jsx8(
       "button",
       {
         type: "button",
@@ -1240,7 +902,7 @@ function TabScrollButtons({ targetRef, edges }) {
         "aria-label": translate("workbench.scrollTabsForward"),
         title: translate("workbench.scrollTabsForward"),
         onClick: () => page(1),
-        children: /* @__PURE__ */ jsx11(ChevronRight, { "aria-hidden": "true" })
+        children: /* @__PURE__ */ jsx8(ChevronRight, { "aria-hidden": "true" })
       }
     ) : null
   ] });
@@ -1249,7 +911,7 @@ function TabScrollButtons({ targetRef, edges }) {
 // src/components/graph-workspace/GraphResizablePanels.tsx
 import { GripVerticalIcon } from "lucide-react";
 import * as ResizablePrimitive from "react-resizable-panels";
-import { jsx as jsx12 } from "react/jsx-runtime";
+import { jsx as jsx9 } from "react/jsx-runtime";
 function classNames(...values) {
   return values.filter(Boolean).join(" ");
 }
@@ -1257,7 +919,7 @@ function ResizablePanelGroup({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx12(
+  return /* @__PURE__ */ jsx9(
     ResizablePrimitive.PanelGroup,
     {
       "data-slot": "resizable-panel-group",
@@ -1272,14 +934,14 @@ function ResizablePanelGroup({
 function ResizablePanel({
   ...props
 }) {
-  return /* @__PURE__ */ jsx12(ResizablePrimitive.Panel, { "data-slot": "resizable-panel", ...props });
+  return /* @__PURE__ */ jsx9(ResizablePrimitive.Panel, { "data-slot": "resizable-panel", ...props });
 }
 function ResizableHandle({
   withHandle,
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx12(
+  return /* @__PURE__ */ jsx9(
     ResizablePrimitive.PanelResizeHandle,
     {
       "data-slot": "resizable-handle",
@@ -1288,7 +950,7 @@ function ResizableHandle({
         className
       ),
       ...props,
-      children: withHandle ? /* @__PURE__ */ jsx12("div", { className: "bg-border z-10 flex h-4 w-3 items-center justify-center rounded-xs border", children: /* @__PURE__ */ jsx12(GripVerticalIcon, { className: "size-2.5" }) }) : null
+      children: withHandle ? /* @__PURE__ */ jsx9("div", { className: "bg-border z-10 flex h-4 w-3 items-center justify-center rounded-xs border", children: /* @__PURE__ */ jsx9(GripVerticalIcon, { className: "size-2.5" }) }) : null
     }
   );
 }
@@ -1574,22 +1236,22 @@ function collectAncestorPaths(path) {
 }
 
 // src/components/ZoomableImage.tsx
-import { createContext as createContext2, useContext as useContext2, useEffect as useEffect5, useRef as useRef9, useState as useState7 } from "react";
-import { createPortal as createPortal4 } from "react-dom";
+import { createContext as createContext2, useContext as useContext2, useEffect as useEffect3, useRef as useRef6, useState as useState6 } from "react";
+import { createPortal as createPortal2 } from "react-dom";
 
 // src/components/useImageViewport.ts
-import { useRef as useRef8, useState as useState6 } from "react";
+import { useRef as useRef5, useState as useState5 } from "react";
 var MIN_SCALE = 0.5;
 var MAX_SCALE = 5;
 var clamp = (scale) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 function useImageViewport() {
-  const viewportRef = useRef8(null);
-  const [view, setView] = useState6({ x: 0, y: 0, scale: 1 });
-  const current = useRef8(view);
-  const pointers = useRef8(/* @__PURE__ */ new Map());
-  const baseline = useRef8(null);
-  const moved = useRef8(false);
-  const [dragging, setDragging] = useState6(false);
+  const viewportRef = useRef5(null);
+  const [view, setView] = useState5({ x: 0, y: 0, scale: 1 });
+  const current = useRef5(view);
+  const pointers = useRef5(/* @__PURE__ */ new Map());
+  const baseline = useRef5(null);
+  const moved = useRef5(false);
+  const [dragging, setDragging] = useState5(false);
   const commit = (next) => {
     current.current = next;
     setView(next);
@@ -1680,7 +1342,7 @@ function useImageViewport() {
 
 // src/components/ZoomableImage.tsx
 import { ChevronLeft as ChevronLeft2, ChevronRight as ChevronRight2, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
-import { Fragment as Fragment3, jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
 var MarkdownImageLinkContext = createContext2(false);
 function galleryAround(image) {
   const scope = image?.closest("[data-image-gallery]");
@@ -1694,8 +1356,8 @@ var IMAGE_LIGHTBOX_MIN_SCALE = 0.5;
 var IMAGE_LIGHTBOX_MAX_SCALE = 5;
 var IMAGE_LIGHTBOX_SCALE_STEP = 0.25;
 function useFitRatio(viewportRef) {
-  const [fit, setFit] = useState7(1);
-  useEffect5(() => {
+  const [fit, setFit] = useState6(1);
+  useEffect3(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const measure = () => {
@@ -1725,16 +1387,16 @@ function GraphWorkspaceImageLightbox({
   resolveSrc,
   gallery
 }) {
-  const [position, setPosition] = useState7(gallery?.index ?? 0);
+  const [position, setPosition] = useState6(gallery?.index ?? 0);
   const shown = gallery?.images[position];
   const src = shown?.src ?? firstSrc;
   const alt = shown?.alt ?? firstAlt;
   const { locale: i18nLocale } = useI18n();
   const { viewportRef, scale, dragging, transform, reset: resetView, updateScale, handlers, moved } = useImageViewport();
   const fit = useFitRatio(viewportRef);
-  const closeButtonRef = useRef9(null);
-  const backdropPointer = useRef9(true);
-  const windowRef = useRef9(null);
+  const closeButtonRef = useRef6(null);
+  const backdropPointer = useRef6(true);
+  const windowRef = useRef6(null);
   useModalFocus(windowRef, true, onClose, ".thread-graph-image-lightbox-close");
   const count = gallery?.images.length ?? 0;
   const step = (direction) => {
@@ -1744,9 +1406,9 @@ function GraphWorkspaceImageLightbox({
     setPosition(next);
     resetView();
   };
-  const stepRef = useRef9(step);
+  const stepRef = useRef6(step);
   stepRef.current = step;
-  useEffect5(() => {
+  useEffect3(() => {
     if (!gallery) return;
     const onKey = (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -1762,15 +1424,15 @@ function GraphWorkspaceImageLightbox({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [gallery]);
-  useEffect5(() => {
+  useEffect3(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
     };
   }, []);
-  return createPortal4(
-    /* @__PURE__ */ jsxs11(
+  return createPortal2(
+    /* @__PURE__ */ jsxs9(
       "div",
       {
         ref: windowRef,
@@ -1780,18 +1442,18 @@ function GraphWorkspaceImageLightbox({
         "aria-modal": "true",
         "aria-label": translate("files.imagePreview", { value1: alt || translate("files.workspaceImage") }),
         children: [
-          /* @__PURE__ */ jsxs11(
+          /* @__PURE__ */ jsxs9(
             "div",
             {
               className: "thread-graph-image-lightbox-toolbar",
               role: "toolbar",
               "aria-label": translate("files.imageZoomControls"),
               children: [
-                gallery ? /* @__PURE__ */ jsxs11(Fragment3, { children: [
-                  /* @__PURE__ */ jsx13("span", { className: "thread-graph-image-lightbox-position", "aria-live": "polite", children: translate("files.imagePosition", { value1: position + 1, value2: count }) }),
-                  /* @__PURE__ */ jsx13("span", { className: "thread-graph-image-lightbox-divider", "aria-hidden": "true" })
+                gallery ? /* @__PURE__ */ jsxs9(Fragment2, { children: [
+                  /* @__PURE__ */ jsx10("span", { className: "thread-graph-image-lightbox-position", "aria-live": "polite", children: translate("files.imagePosition", { value1: position + 1, value2: count }) }),
+                  /* @__PURE__ */ jsx10("span", { className: "thread-graph-image-lightbox-divider", "aria-hidden": "true" })
                 ] }) : null,
-                /* @__PURE__ */ jsx13(
+                /* @__PURE__ */ jsx10(
                   "button",
                   {
                     type: "button",
@@ -1799,10 +1461,10 @@ function GraphWorkspaceImageLightbox({
                     disabled: scale <= IMAGE_LIGHTBOX_MIN_SCALE,
                     title: translate("files.zoomOut"),
                     "aria-label": translate("files.zoomOut"),
-                    children: /* @__PURE__ */ jsx13(Minus, { className: "h-4 w-4" })
+                    children: /* @__PURE__ */ jsx10(Minus, { className: "h-4 w-4" })
                   }
                 ),
-                /* @__PURE__ */ jsxs11(
+                /* @__PURE__ */ jsxs9(
                   "button",
                   {
                     type: "button",
@@ -1811,12 +1473,12 @@ function GraphWorkspaceImageLightbox({
                     title: translate("files.resetZoom"),
                     "aria-label": translate("files.resetZoomCurrently", { value1: zoomLabel(scale, fit) }),
                     children: [
-                      /* @__PURE__ */ jsx13(RotateCcw, { className: "h-3.5 w-3.5" }),
-                      /* @__PURE__ */ jsx13("span", { children: zoomLabel(scale, fit) })
+                      /* @__PURE__ */ jsx10(RotateCcw, { className: "h-3.5 w-3.5" }),
+                      /* @__PURE__ */ jsx10("span", { children: zoomLabel(scale, fit) })
                     ]
                   }
                 ),
-                /* @__PURE__ */ jsx13(
+                /* @__PURE__ */ jsx10(
                   "button",
                   {
                     type: "button",
@@ -1824,17 +1486,17 @@ function GraphWorkspaceImageLightbox({
                     disabled: scale >= IMAGE_LIGHTBOX_MAX_SCALE,
                     title: translate("files.zoomIn"),
                     "aria-label": translate("files.zoomIn"),
-                    children: /* @__PURE__ */ jsx13(Plus, { className: "h-4 w-4" })
+                    children: /* @__PURE__ */ jsx10(Plus, { className: "h-4 w-4" })
                   }
                 ),
-                /* @__PURE__ */ jsx13(
+                /* @__PURE__ */ jsx10(
                   "span",
                   {
                     className: "thread-graph-image-lightbox-divider",
                     "aria-hidden": "true"
                   }
                 ),
-                /* @__PURE__ */ jsx13(
+                /* @__PURE__ */ jsx10(
                   "button",
                   {
                     ref: closeButtonRef,
@@ -1842,13 +1504,13 @@ function GraphWorkspaceImageLightbox({
                     onClick: onClose,
                     title: translate("files.closeImagePreview"),
                     "aria-label": translate("files.closeImagePreview"),
-                    children: /* @__PURE__ */ jsx13(X, { className: "h-4 w-4" })
+                    children: /* @__PURE__ */ jsx10(X, { className: "h-4 w-4" })
                   }
                 )
               ]
             }
           ),
-          /* @__PURE__ */ jsx13(
+          /* @__PURE__ */ jsx10(
             "div",
             {
               ref: viewportRef,
@@ -1863,7 +1525,7 @@ function GraphWorkspaceImageLightbox({
                 backdropPointer.current = event.target === event.currentTarget;
                 handlers.onPointerDown(event);
               },
-              children: /* @__PURE__ */ jsx13(
+              children: /* @__PURE__ */ jsx10(
                 RecoverableImage,
                 {
                   resolveSrc: gallery && position !== gallery.index ? void 0 : resolveSrc,
@@ -1878,8 +1540,8 @@ function GraphWorkspaceImageLightbox({
               )
             }
           ),
-          gallery ? /* @__PURE__ */ jsxs11(Fragment3, { children: [
-            /* @__PURE__ */ jsx13(
+          gallery ? /* @__PURE__ */ jsxs9(Fragment2, { children: [
+            /* @__PURE__ */ jsx10(
               "button",
               {
                 type: "button",
@@ -1889,10 +1551,10 @@ function GraphWorkspaceImageLightbox({
                 onClick: () => step(-1),
                 "aria-label": translate("files.previousImage"),
                 title: translate("files.previousImage"),
-                children: /* @__PURE__ */ jsx13(ChevronLeft2, { "aria-hidden": "true" })
+                children: /* @__PURE__ */ jsx10(ChevronLeft2, { "aria-hidden": "true" })
               }
             ),
-            /* @__PURE__ */ jsx13(
+            /* @__PURE__ */ jsx10(
               "button",
               {
                 type: "button",
@@ -1902,7 +1564,7 @@ function GraphWorkspaceImageLightbox({
                 onClick: () => step(1),
                 "aria-label": translate("files.nextImage"),
                 title: translate("files.nextImage"),
-                children: /* @__PURE__ */ jsx13(ChevronRight2, { "aria-hidden": "true" })
+                children: /* @__PURE__ */ jsx10(ChevronRight2, { "aria-hidden": "true" })
               }
             )
           ] }) : null
@@ -1922,9 +1584,9 @@ function ZoomableImage({
   height
 }) {
   const { locale: i18nLocale } = useI18n();
-  const triggerRef = useRef9(null);
-  const [open, setOpen] = useState7(false);
-  const [gallery, setGallery] = useState7();
+  const triggerRef = useRef6(null);
+  const [open, setOpen] = useState6(false);
+  const [gallery, setGallery] = useState6();
   const insideLink = useContext2(MarkdownImageLinkContext);
   const dimension = (value) => typeof value === "number" ? value : value && /^\d+(?:\.\d+)?%?$/.test(value) ? value.endsWith("%") ? value : Number(value) : void 0;
   const imageStyle = { width: dimension(width), height: dimension(height) };
@@ -1933,9 +1595,9 @@ function ZoomableImage({
     setOpen(false);
     window.requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
   }
-  if (insideLink) return /* @__PURE__ */ jsx13(RecoverableImage, { ...imageProps });
-  return /* @__PURE__ */ jsxs11(Fragment3, { children: [
-    /* @__PURE__ */ jsx13(RecoverableImage, { ...imageProps, renderImage: (image) => /* @__PURE__ */ jsx13(
+  if (insideLink) return /* @__PURE__ */ jsx10(RecoverableImage, { ...imageProps });
+  return /* @__PURE__ */ jsxs9(Fragment2, { children: [
+    /* @__PURE__ */ jsx10(RecoverableImage, { ...imageProps, renderImage: (image) => /* @__PURE__ */ jsx10(
       "button",
       {
         ref: triggerRef,
@@ -1951,7 +1613,7 @@ function ZoomableImage({
         children: image
       }
     ) }),
-    open ? /* @__PURE__ */ jsx13(
+    open ? /* @__PURE__ */ jsx10(
       GraphWorkspaceImageLightbox,
       {
         src: fullSrc || src,
@@ -1966,16 +1628,16 @@ function WorkspaceImagePreview({ src, alt }) {
   useI18n();
   const { viewportRef, scale, dragging, transform, reset, updateScale, handlers } = useImageViewport();
   const fit = useFitRatio(viewportRef);
-  const [open, setOpen] = useState7(false);
-  return /* @__PURE__ */ jsxs11("div", { className: "workspace-image-preview", children: [
-    /* @__PURE__ */ jsxs11("div", { className: "workspace-image-controls", role: "toolbar", "aria-label": translate("files.imageZoomControls"), children: [
-      /* @__PURE__ */ jsx13("button", { type: "button", onClick: () => updateScale(scale - 0.25), disabled: scale <= IMAGE_LIGHTBOX_MIN_SCALE, "aria-label": translate("files.zoomOut"), children: /* @__PURE__ */ jsx13(Minus, { size: 14 }) }),
-      /* @__PURE__ */ jsx13("button", { type: "button", onClick: reset, "aria-label": translate("files.resetZoomCurrently", { value1: zoomLabel(scale, fit) }), title: translate("files.resetZoom"), children: /* @__PURE__ */ jsx13("span", { children: zoomLabel(scale, fit) }) }),
-      /* @__PURE__ */ jsx13("button", { type: "button", onClick: () => updateScale(scale + 0.25), disabled: scale >= IMAGE_LIGHTBOX_MAX_SCALE, "aria-label": translate("files.zoomIn"), children: /* @__PURE__ */ jsx13(Plus, { size: 14 }) }),
-      /* @__PURE__ */ jsx13("button", { type: "button", onClick: () => setOpen(true), "aria-label": translate("files.openImagePreview"), children: /* @__PURE__ */ jsx13(Maximize2, { size: 14 }) })
+  const [open, setOpen] = useState6(false);
+  return /* @__PURE__ */ jsxs9("div", { className: "workspace-image-preview", children: [
+    /* @__PURE__ */ jsxs9("div", { className: "workspace-image-controls", role: "toolbar", "aria-label": translate("files.imageZoomControls"), children: [
+      /* @__PURE__ */ jsx10("button", { type: "button", onClick: () => updateScale(scale - 0.25), disabled: scale <= IMAGE_LIGHTBOX_MIN_SCALE, "aria-label": translate("files.zoomOut"), children: /* @__PURE__ */ jsx10(Minus, { size: 14 }) }),
+      /* @__PURE__ */ jsx10("button", { type: "button", onClick: reset, "aria-label": translate("files.resetZoomCurrently", { value1: zoomLabel(scale, fit) }), title: translate("files.resetZoom"), children: /* @__PURE__ */ jsx10("span", { children: zoomLabel(scale, fit) }) }),
+      /* @__PURE__ */ jsx10("button", { type: "button", onClick: () => updateScale(scale + 0.25), disabled: scale >= IMAGE_LIGHTBOX_MAX_SCALE, "aria-label": translate("files.zoomIn"), children: /* @__PURE__ */ jsx10(Plus, { size: 14 }) }),
+      /* @__PURE__ */ jsx10("button", { type: "button", onClick: () => setOpen(true), "aria-label": translate("files.openImagePreview"), children: /* @__PURE__ */ jsx10(Maximize2, { size: 14 }) })
     ] }),
-    /* @__PURE__ */ jsx13("div", { ref: viewportRef, className: "workspace-image-viewport", ...handlers, children: /* @__PURE__ */ jsx13(RecoverableImage, { src, alt, draggable: false, className: dragging ? "is-dragging" : "", style: { transform }, labelledPlaceholder: true }) }),
-    open && /* @__PURE__ */ jsx13(GraphWorkspaceImageLightbox, { src, alt, onClose: () => setOpen(false) })
+    /* @__PURE__ */ jsx10("div", { ref: viewportRef, className: "workspace-image-viewport", ...handlers, children: /* @__PURE__ */ jsx10(RecoverableImage, { src, alt, draggable: false, className: dragging ? "is-dragging" : "", style: { transform }, labelledPlaceholder: true }) }),
+    open && /* @__PURE__ */ jsx10(GraphWorkspaceImageLightbox, { src, alt, onClose: () => setOpen(false) })
   ] });
 }
 
@@ -2015,16 +1677,16 @@ var schema = {
 var markdownHtmlPlugins = [rehypeRaw, [rehypeSanitize, schema]];
 
 // src/components/WorkspaceFileLink.tsx
-import { useEffect as useEffect6, useRef as useRef10, useState as useState8 } from "react";
-import { createPortal as createPortal5 } from "react-dom";
+import { useEffect as useEffect4, useRef as useRef7, useState as useState7 } from "react";
+import { createPortal as createPortal3 } from "react-dom";
 import { Check as Check2, TriangleAlert as TriangleAlert2 } from "lucide-react";
-import { Fragment as Fragment4, jsx as jsx14, jsxs as jsxs12 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx11, jsxs as jsxs10 } from "react/jsx-runtime";
 function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-inline-link" }) {
   useI18n();
-  const [menu, setMenu] = useState8(null);
-  const [copy, setCopy] = useState8(null);
-  const menuRef = useRef10(null);
-  const linkRef = useRef10(null);
+  const [menu, setMenu] = useState7(null);
+  const [copy, setCopy] = useState7(null);
+  const menuRef = useRef7(null);
+  const linkRef = useRef7(null);
   const displayPath = path.startsWith("/") || /^[a-z]:/i.test(path) ? path : `./${path.replace(/^\.\//, "")}`;
   const copyValue = path.replace(/^\.\//, "") + (line ? `:${line}` : "");
   const close = (restoreFocus) => {
@@ -2033,7 +1695,7 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
     if (restoreFocus) linkRef.current?.focus();
   };
   useMenuKeyboard(menuRef, Boolean(menu), close);
-  useEffect6(() => {
+  useEffect4(() => {
     if (!menu) return;
     const dismiss = (event) => {
       if (!menuRef.current?.contains(event.target)) close(false);
@@ -2054,8 +1716,8 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
     setMenu(null);
     onOpen({ path, ...line ? { line } : {} });
   };
-  return /* @__PURE__ */ jsxs12(Fragment4, { children: [
-    /* @__PURE__ */ jsx14(
+  return /* @__PURE__ */ jsxs10(Fragment3, { children: [
+    /* @__PURE__ */ jsx11(
       "a",
       {
         ref: linkRef,
@@ -2075,17 +1737,17 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
         children
       }
     ),
-    menu && createPortal5(/* @__PURE__ */ jsxs12("div", { ref: menuRef, role: "menu", "aria-label": translate("files.fileLink"), className: "thread-workspace-link-menu", style: { left: Math.max(8, menu.x), top: Math.max(8, menu.y) }, children: [
-      /* @__PURE__ */ jsx14("button", { type: "button", role: "menuitem", onClick: open, children: translate("files.openFile") }),
-      /* @__PURE__ */ jsxs12("button", { type: "button", role: "menuitem", "data-copy-state": copy ?? void 0, onClick: async () => {
+    menu && createPortal3(/* @__PURE__ */ jsxs10("div", { ref: menuRef, role: "menu", "aria-label": translate("files.fileLink"), className: "thread-workspace-link-menu", style: { left: Math.max(8, menu.x), top: Math.max(8, menu.y) }, children: [
+      /* @__PURE__ */ jsx11("button", { type: "button", role: "menuitem", onClick: open, children: translate("files.openFile") }),
+      /* @__PURE__ */ jsxs10("button", { type: "button", role: "menuitem", "data-copy-state": copy ?? void 0, onClick: async () => {
         const ok = await copyText(copyValue);
         setCopy(ok ? "copied" : "failed");
         if (ok) window.setTimeout(() => close(true), 700);
       }, children: [
-        copy === "copied" ? /* @__PURE__ */ jsx14(Check2, { "aria-hidden": "true" }) : copy === "failed" ? /* @__PURE__ */ jsx14(TriangleAlert2, { "aria-hidden": "true" }) : null,
+        copy === "copied" ? /* @__PURE__ */ jsx11(Check2, { "aria-hidden": "true" }) : copy === "failed" ? /* @__PURE__ */ jsx11(TriangleAlert2, { "aria-hidden": "true" }) : null,
         copy === "copied" ? translate("common.copied") : copy === "failed" ? translate("common.copyFailed") : translate("common.copyPath")
       ] }),
-      /* @__PURE__ */ jsx14("span", { className: "copy-button-status", role: "status", children: copy === "copied" ? translate("common.copied") : copy === "failed" ? translate("common.copyFailed") : "" })
+      /* @__PURE__ */ jsx11("span", { className: "copy-button-status", role: "status", children: copy === "copied" ? translate("common.copied") : copy === "failed" ? translate("common.copyFailed") : "" })
     ] }), linkRef.current?.closest(".thread-ui-shell") ?? document.body)
   ] });
 }
@@ -2225,7 +1887,7 @@ var useFilePanel = () => useContext3(FilePanelContext);
 // src/components/graph-ui/Button.tsx
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
-import { jsx as jsx15 } from "react/jsx-runtime";
+import { jsx as jsx12 } from "react/jsx-runtime";
 var buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
   {
@@ -2259,7 +1921,7 @@ function Button({
   ...props
 }) {
   const Comp = asChild ? Slot : "button";
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx12(
     Comp,
     {
       "data-slot": "button",
@@ -2279,11 +1941,7 @@ export {
   splitPath,
   PathChip,
   MiddleName,
-  ErrorMark,
-  useModalFocus,
   useLongPress,
-  ConfirmDialog,
-  confirmAsync,
   cn,
   Button,
   normalizeFileSystemPath,

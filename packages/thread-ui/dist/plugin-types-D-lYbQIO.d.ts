@@ -17,6 +17,16 @@ interface ThreadPanelContribution {
     kind: string;
     label: string;
 }
+/**
+ * A plugin's local web page in a thread's dock, declared by the device
+ * (`capabilities.webPanels`). The host opens it as an embedded preview.
+ */
+interface WebPanelContribution {
+    pluginId: string;
+    id: string;
+    label: string;
+    icon: string;
+}
 interface PluginSettingsSnapshot {
     revision: number;
     values: Record<string, unknown>;
@@ -125,4 +135,4 @@ interface ThreadPluginAdapter {
     saveSettings: (threadId: string, pluginId: string, input: ThreadPluginSettingsInput) => Promise<ThreadPluginSettingsSnapshot>;
 }
 
-export type { ArtifactRenderContext as A, FrontendPluginModule as F, InlineCodeRenderContext as I, MessagePresentation as M, PluginActionOutputContext as P, ThreadPluginAdapter as T, UpstreamConnectionHost as U, MessagePresentationContext as a, PluginSettingsContext as b, PluginSettingsContribution as c, PluginSettingsSnapshot as d, ThreadPanelContribution as e, ThreadPluginDto as f, ThreadPluginSettingsInput as g, ThreadPluginSettingsSnapshot as h, UpstreamConnectionPickerProps as i, UpstreamConnectionPickerValue as j, UpstreamConnectionProtocol as k };
+export type { ArtifactRenderContext as A, FrontendPluginModule as F, InlineCodeRenderContext as I, MessagePresentation as M, PluginActionOutputContext as P, ThreadPluginAdapter as T, UpstreamConnectionHost as U, WebPanelContribution as W, MessagePresentationContext as a, PluginSettingsContext as b, PluginSettingsContribution as c, PluginSettingsSnapshot as d, ThreadPanelContribution as e, ThreadPluginDto as f, ThreadPluginSettingsInput as g, ThreadPluginSettingsSnapshot as h, UpstreamConnectionPickerProps as i, UpstreamConnectionPickerValue as j, UpstreamConnectionProtocol as k };

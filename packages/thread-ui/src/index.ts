@@ -120,6 +120,7 @@ export {
   createDefaultPluginContextValue,
   PluginContext,
   mergePluginState,
+  pluginCapabilities,
   type PluginContextValue,
 } from './plugins/plugin-context';
 export { PluginProvider } from './plugins/PluginProvider';
@@ -142,6 +143,7 @@ export type {
   PluginActionOutputContext,
   InlineCodeRenderContext,
   ThreadPanelContribution,
+  WebPanelContribution,
   UpstreamConnectionHost,
   UpstreamConnectionPickerProps,
   UpstreamConnectionPickerValue,

@@ -12,6 +12,7 @@ import { filesEn } from './files.en';
 import { settingsEn } from './settings.en';
 import { sharingEn } from './sharing.en';
 import { workbenchEn } from './workbench.en';
+import { vscodeEn } from './vscode.en';
 export const en = {
   ...adminEn,
   ...automationEn,
@@ -25,6 +26,7 @@ export const en = {
   ...settingsEn,
   ...sharingEn,
   ...workbenchEn,
+  ...vscodeEn,
   ...searchEn,
   ...tourEn,
 

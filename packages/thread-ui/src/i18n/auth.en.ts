@@ -50,6 +50,8 @@ export const authEn = {
   "auth.unlockAction.revoke": "remove a browser or device",
   "auth.unlockAction.changePassword": "change your password",
   "auth.unlockAction.recoveryCode": "create a new recovery code",
+  "auth.unlockAction.orgSign": "sign a change to an organization",
+  "auth.unlockAction.orgJoin": "join an organization and pin its admin list",
   "auth.unlockCause.copy": "Copy details for support",
   "auth.ui.unlockBodyOAuth": "Enter your password to connect to your devices.",
   "auth.ui.unlockPasswordLabel": "Password",

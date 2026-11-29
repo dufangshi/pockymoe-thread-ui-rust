@@ -355,6 +355,7 @@ export const chatEn = {
   "chat.active": "Active",
   "chat.full": "Full",
   "chat.resetTimeUnavailable": "reset time unavailable",
+  "chat.resetNotStarted": "Not started",
   "chat.resets": "resets {{value1}}",
   "chat.subscriptionUsageDetails": "Usage window details",
   "chat.resetsInDays": "resets in {{days}}d {{hours}}h",

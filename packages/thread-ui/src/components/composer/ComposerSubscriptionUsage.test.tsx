@@ -3,13 +3,22 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { AgentSubscriptionUsageDto } from '@pockymoe/shared';
 
-import { ComposerSubscriptionUsage, resetLabel } from './ComposerSubscriptionUsage';
+import { setLocale } from '../../i18n';
+import {
+  ComposerSubscriptionUsage,
+  resetLabel,
+  selectSubscriptionUsageGroups,
+  visibleSubscriptionWindows,
+  type SubscriptionUsageModel,
+} from './ComposerSubscriptionUsage';
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const roots: Root[] = [];
 afterEach(async () => {
   await act(async () => { roots.splice(0).forEach(root => root.unmount()); });
+  setLocale('en');
   document.body.innerHTML = '';
 });
 
@@ -100,6 +109,11 @@ describe('reset times', () => {
     expect(resetLabel('2026-10-19T10:07:00Z', false, now)).toBe('resets in 7m');
     expect(resetLabel('2026-10-21T15:30:00Z', true, now)).toMatch(/^resets /);
     expect(resetLabel(null)).toBe('reset time unavailable');
+    expect(resetLabel(null, false, now, 0)).toBe('Not started');
+    expect(resetLabel(null, false, now, 25)).toBe('reset time unavailable');
+    setLocale('zh-CN');
+    expect(resetLabel(null, false, now, 0)).toBe('未开始计时');
+    expect(resetLabel(null, false, now, 25)).toBe('重置时间不可用');
   });
 
   it('switch to the date and back when tapped', async () => {
@@ -112,5 +126,125 @@ describe('reset times', () => {
     expect(reset.textContent).not.toMatch(/resets in/);
     await act(async () => { reset.click(); });
     expect(reset.textContent).toMatch(/^resets in/);
+  });
+});
+
+function antigravityUsage(reverseOrder = false): AgentSubscriptionUsageDto {
+  const geminiGroup = {
+    id: 'gemini',
+    label: 'Gemini Models',
+    models: ['Gemini 4 Neon', 'Orchestrator (Neon)', 'Gemini 3.8 Flash'],
+  };
+  const thirdPartyGroup = {
+    id: '3p',
+    label: 'Claude and GPT models',
+    models: ['Claude Opus 5.5', 'Claude Sonnet 5.5', 'GPT-OSS 120B'],
+  };
+  const geminiWindows = [
+    { id: 'gemini-5h', durationMinutes: 300, label: '5h', usedPercent: 1.2, resetsAt: '2030-01-01T05:00:00Z', group: 'gemini', groupLabel: 'Gemini Models' },
+    { id: 'gemini-weekly', durationMinutes: 10080, label: '7d', usedPercent: 0.3, resetsAt: '2030-01-07T00:00:00Z', group: 'gemini', groupLabel: 'Gemini Models' },
+  ];
+  const thirdPartyWindows = [
+    { id: '3p-5h', durationMinutes: 300, label: '5h', usedPercent: 0, resetsAt: null, group: '3p', groupLabel: 'Claude and GPT models' },
+    { id: '3p-weekly', durationMinutes: 10080, label: '7d', usedPercent: 0, resetsAt: null, group: '3p', groupLabel: 'Claude and GPT models' },
+  ];
+  return {
+    provider: 'antigravity',
+    authKind: 'subscription',
+    observedAt: new Date().toISOString(),
+    stale: false,
+    groups: reverseOrder ? [thirdPartyGroup, geminiGroup] : [geminiGroup, thirdPartyGroup],
+    windows: reverseOrder ? [...thirdPartyWindows, ...geminiWindows] : [...geminiWindows, ...thirdPartyWindows],
+  };
+}
+
+async function renderGroupedUsage(usage: AgentSubscriptionUsageDto, model?: SubscriptionUsageModel | null) {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  roots.push(root);
+  await act(async () => {
+    root.render(<ComposerSubscriptionUsage usage={usage} model={model} />);
+  });
+  return host;
+}
+
+describe('grouped subscription usage', () => {
+  it('selects the active group by display name, effort-stripped name, id prefix, then first group', () => {
+    const usage = antigravityUsage();
+    expect(selectSubscriptionUsageGroups(usage, { id: 'claude-opus-5-5', displayName: 'claude opus 5.5' })?.map(g => [g.id, g.active])).toEqual([
+      ['3p', true],
+      ['gemini', false],
+    ]);
+    expect(visibleSubscriptionWindows(usage, { id: 'gpt-oss-120b-medium', displayName: 'GPT-OSS 120B (Medium)' }).map(w => w.id)).toEqual([
+      '3p-5h',
+      '3p-weekly',
+    ]);
+    expect(selectSubscriptionUsageGroups(usage, { id: 'gemini-pro-orchestrator-neon', displayName: 'Orchestrator (Neon)' })?.[0]?.id).toBe('gemini');
+
+    // Model ID prefix fallback works even when Gemini is not the first group.
+    const reversed = antigravityUsage(true);
+    expect(selectSubscriptionUsageGroups(reversed, { id: 'gemini-9-experimental' })?.[0]?.id).toBe('gemini');
+    expect(selectSubscriptionUsageGroups(reversed, { id: 'custom-orchestrator-v2' })?.[0]?.id).toBe('gemini');
+    expect(selectSubscriptionUsageGroups(reversed, { id: 'unknown-model' })?.[0]?.id).toBe('3p');
+    expect(selectSubscriptionUsageGroups(reversed, null)?.[0]?.id).toBe('3p');
+
+    // Ungrouped usage returns null from selectSubscriptionUsageGroups.
+    expect(selectSubscriptionUsageGroups({
+      provider: 'codex',
+      authKind: 'subscription',
+      observedAt: new Date().toISOString(),
+      stale: false,
+      windows: [{ id: 'primary', durationMinutes: 300, label: '5h', usedPercent: 20, resetsAt: '2030-01-01T00:00:00Z' }],
+    })).toBeNull();
+  });
+
+  it('shows the active group in the badge and orders groups in the details popup', async () => {
+    const host = await renderGroupedUsage(antigravityUsage(), { id: 'gemini-4-neon', displayName: 'Gemini 4 Neon' });
+    const control = host.querySelector<HTMLButtonElement>('.thread-subscription-usage')!;
+    expect(control.querySelectorAll('.thread-subscription-usage-window')).toHaveLength(2);
+    expect(control.getAttribute('aria-label')).toContain('Antigravity · Gemini Models');
+    expect(control.getAttribute('aria-label')).toContain('99%');
+
+    await act(async () => { control.click(); });
+    const sections = Array.from(host.querySelectorAll<HTMLElement>('.thread-subscription-usage-detail-group'));
+    expect(sections).toHaveLength(2);
+    expect(sections[0]!.dataset.usageGroupActive).toBe('true');
+    expect(sections[0]!.querySelector('.thread-subscription-usage-detail-group-heading')?.textContent).toBe('Gemini Models');
+    expect(sections[0]!.textContent).toContain('99% remaining');
+
+    expect(sections[1]!.dataset.usageGroupActive).toBe('false');
+    expect(sections[1]!.querySelector('.thread-subscription-usage-detail-group-heading')?.textContent).toBe('Claude and GPT models');
+    expect(sections[1]!.textContent).toContain('100% remaining');
+    expect(sections[1]!.textContent).toContain('Not started');
+    expect(sections[1]!.querySelector('button.thread-subscription-usage-detail-reset')).toBeNull();
+  });
+
+  it('switches badge group when a third-party model is active and shows localized labels', async () => {
+    setLocale('zh-CN');
+    const host = await renderGroupedUsage(antigravityUsage(), { id: 'claude-opus-5-5', displayName: 'Claude Opus 5.5' });
+    const control = host.querySelector<HTMLButtonElement>('.thread-subscription-usage')!;
+    expect(control.getAttribute('aria-label')).toContain('Antigravity · Claude and GPT models');
+    expect(control.getAttribute('aria-label')).toContain('未开始计时');
+
+    await act(async () => { control.click(); });
+    const sections = Array.from(host.querySelectorAll<HTMLElement>('.thread-subscription-usage-detail-group'));
+    expect(sections[0]!.querySelector('.thread-subscription-usage-detail-group-heading')?.textContent).toBe('Claude and GPT models');
+    expect(sections[0]!.dataset.usageGroupActive).toBe('true');
+    expect(sections[1]!.querySelector('.thread-subscription-usage-detail-group-heading')?.textContent).toBe('Gemini Models');
+    expect(sections[1]!.dataset.usageGroupActive).toBe('false');
+  });
+
+  it('keeps ungrouped popups flat without group headings', async () => {
+    const host = await renderUsage('subscription');
+    await act(async () => { host.querySelector<HTMLButtonElement>('.thread-subscription-usage')!.click(); });
+    expect(host.querySelectorAll('.thread-subscription-usage-detail-group')).toHaveLength(0);
+    expect(host.querySelectorAll('.thread-subscription-usage-detail-window')).toHaveLength(1);
+  });
+
+  it('keeps reset time unavailable wording for used windows without a reset timestamp', async () => {
+    const host = await renderUsage('subscription', false, null as unknown as string);
+    await act(async () => { host.querySelector<HTMLButtonElement>('.thread-subscription-usage')!.click(); });
+    expect(host.querySelector('.thread-subscription-usage-detail-reset')?.textContent).toBe('reset time unavailable');
   });
 });

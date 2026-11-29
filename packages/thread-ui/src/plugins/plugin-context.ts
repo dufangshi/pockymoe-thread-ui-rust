@@ -15,6 +15,7 @@ import type {
   PluginActionOutputContext,
   ThreadPanelContribution,
   ThreadPluginDto,
+  WebPanelContribution,
   ThreadPluginSettingsInput,
   ThreadPluginSettingsSnapshot,
 } from './plugin-types';
@@ -34,6 +35,8 @@ export interface PluginContextValue {
   renderInlineCode: (context: InlineCodeRenderContext) => ReactNode | null;
   hasRendererForArtifact: (artifact: ThreadArtifactDto) => boolean;
   getThreadPanels: () => ThreadPanelContribution[];
+  /** Web panels of the plugins enabled in this scope (in a conversation: there). */
+  getWebPanels: () => WebPanelContribution[];
   /** Sections are ids `plugin:<pluginId>:<sectionId>`; pass a plugin id for one plugin's sections. */
   getSettingsSections: (pluginId?: string) => SettingsSection[];
   presentMessage: (
@@ -90,6 +93,7 @@ type PluginCapabilities = Pick<
   | 'renderInlineCode'
   | 'hasRendererForArtifact'
   | 'getThreadPanels'
+  | 'getWebPanels'
   | 'presentMessage'
   | 'renderActionOutput'
 >;
@@ -139,6 +143,18 @@ export function pluginCapabilities(
       Boolean(artifactModule(artifact.type)),
     getThreadPanels: () =>
       enabledModules.flatMap((module) => module.threadPanels ?? []),
+    // From the device's descriptors: a panel needs no Web module of its own.
+    getWebPanels: () =>
+      plugins
+        .filter((plugin) => enabledIds.has(plugin.id))
+        .flatMap((plugin) =>
+          (plugin.capabilities?.webPanels ?? []).map((panel) => ({
+            pluginId: plugin.id,
+            id: panel.id,
+            label: panel.label,
+            icon: panel.icon,
+          })),
+        ),
     presentMessage: (context) => {
       for (const module of modules) {
         const presentation = module.presentMessage?.(context);

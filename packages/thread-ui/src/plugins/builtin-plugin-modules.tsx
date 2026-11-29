@@ -2,6 +2,7 @@ import { translate } from '../i18n';
 import { terminalPluginManifest } from '@pockymoe/plugin-terminal';
 import { deepseekHarnessPlugin } from './deepseek-harness-plugin';
 import { contentQualityPlugin } from './content-quality-plugin';
+import { vscodePlugin } from './vscode-plugin';
 import type { FrontendPluginModule } from './plugin-types';
 import { TerminalSettings } from '../components/shell/TerminalSettings';
 
@@ -24,4 +25,5 @@ export const builtinFrontendPlugins: FrontendPluginModule[] = [
   },
   deepseekHarnessPlugin,
   contentQualityPlugin,
+  vscodePlugin,
 ];

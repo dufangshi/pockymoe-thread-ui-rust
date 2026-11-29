@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { PluginDto } from '@pockymoe/shared';
 import { builtinFrontendPlugins } from '../builtin-plugins';
-import { createDefaultPluginContextValue, mergePluginState } from './plugin-context';
+import { createDefaultPluginContextValue, mergePluginState, pluginCapabilities } from './plugin-context';
 
 describe('built-in plugin rendering', () => {
   it('registers built-in plugins with Content Quality disabled by default', () => {
@@ -14,8 +14,11 @@ describe('built-in plugin rendering', () => {
       'remote-codex.terminal',
       'remote-codex.deepseek-harness',
       'pockymoe.content-quality',
+      'pockymoe.vscode',
     ]);
     expect(plugins.plugins.find(plugin => plugin.id === 'pockymoe.content-quality')?.enabled).toBe(false);
+    expect(plugins.plugins.find(plugin => plugin.id === 'pockymoe.vscode')?.enabled).toBe(false);
+    expect(plugins.getWebPanels()).toEqual([]);
     expect(plugins.getThreadPanels()).toEqual([
       { id: 'terminal', kind: 'terminal', label: 'Terminal' },
       { id: 'deepseek-harness', kind: 'harness:deepseek', label: 'DeepSeek Harness' },
@@ -42,6 +45,27 @@ describe('built-in plugin rendering', () => {
     expect(dsh).toMatchObject({ name: 'DeepSeek Harness', enabled: false, available: false });
     expect(dsh.unavailableReason).toMatch(/Install DeepSeek Harness/);
     expect(dsh.capabilities.threadPanels[0]?.kind).toBe('harness:deepseek');
+  });
+
+  it('lists the web panels the device declares, for enabled and available plugins only', () => {
+    const vscode = builtinFrontendPlugins.find(plugin => plugin.manifest.id === 'pockymoe.vscode')!;
+    const panel = { id: 'editor', label: 'VS Code', icon: 'code' };
+    const reported = (enabled: boolean, available = true): PluginDto => ({
+      ...vscode.manifest, enabled, available,
+      capabilities: { ...vscode.manifest.capabilities, webPanels: [panel] },
+    });
+    const scope = (plugin: PluginDto) => {
+      const merged = mergePluginState(builtinFrontendPlugins, [plugin]);
+      return { ...createDefaultPluginContextValue(builtinFrontendPlugins), ...pluginCapabilities(builtinFrontendPlugins, merged) };
+    };
+    expect(scope(reported(true)).getWebPanels()).toEqual([{ pluginId: 'pockymoe.vscode', ...panel }]);
+    expect(scope(reported(false)).getWebPanels()).toEqual([]);
+    expect(scope(reported(true, false)).getWebPanels()).toEqual([]);
+    // An installed plugin needs no Web module for its panel.
+    const external: PluginDto = { id: 'owner.notebook', name: 'Notebook', version: '1', description: '', remoteCodex: '*', enabled: true,
+      capabilities: { artifactTypes: [], timelineRenderers: [], threadPanels: [], webPanels: [{ id: 'lab', label: 'Lab', icon: 'notebook' }] } };
+    expect(pluginCapabilities(builtinFrontendPlugins, mergePluginState(builtinFrontendPlugins, [external])).getWebPanels())
+      .toEqual([{ pluginId: 'owner.notebook', id: 'lab', label: 'Lab', icon: 'notebook' }]);
   });
 
   it('retains backend action capabilities alongside frontend metadata', () => {

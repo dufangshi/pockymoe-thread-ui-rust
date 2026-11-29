@@ -44,6 +44,8 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
 .plugin-settings-actions button { min-height: 40px; padding: 9px 14px; border: 1px solid var(--theme-border); border-radius: 8px; font-size: 13px; background: var(--theme-panel); }
 .plugin-settings-actions .plugin-settings-save { background: var(--theme-accent-solid); color: var(--theme-accent-solid-fg); border-color: transparent; }
 .plugin-settings-form :disabled { cursor: default; opacity: .55; }
+.vscode-settings-state { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--theme-fg) !important; font-size: 13px !important; }
+.plugin-settings-actions .vscode-settings-remove { color: var(--status-danger-fg, #d65353); border-color: currentColor; }
 .plugin-settings-error { color: var(--theme-danger, #d85b64); font-size: 13px; line-height: 1.6; }
 .thread-graph-dialog.thread-graph-settings-dialog[data-slot='dialog-content'] { display: flex; flex-direction: column; gap: 0; width: min(940px, calc(100vw - 40px)); max-width: 940px; height: min(740px, calc(100dvh - 64px)); max-height: calc(100dvh - 32px); padding: 0; overflow: clip; border-radius: 18px; }
 .thread-graph-dialog.thread-graph-settings-dialog > [data-slot='dialog-header'] { padding: 22px 54px 18px 26px; border-bottom: 1px solid var(--theme-border); text-align: left; }

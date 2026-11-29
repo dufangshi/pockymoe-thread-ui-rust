@@ -26,6 +26,17 @@ export interface ThreadPanelContribution {
   label: string;
 }
 
+/**
+ * A plugin's local web page in a thread's dock, declared by the device
+ * (`capabilities.webPanels`). The host opens it as an embedded preview.
+ */
+export interface WebPanelContribution {
+  pluginId: string;
+  id: string;
+  label: string;
+  icon: string;
+}
+
 export interface PluginSettingsSnapshot {
   revision: number;
   values: Record<string, unknown>;

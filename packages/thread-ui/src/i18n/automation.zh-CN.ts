@@ -129,4 +129,5 @@ export const automationZhCN = {
   "automation.historyHelp": "关于执行历史",
   "automation.everyMinute": "每分钟",
   "automation.everyHour": "每小时",
+  "automation.cron": "Cron 定时",
 } as const;

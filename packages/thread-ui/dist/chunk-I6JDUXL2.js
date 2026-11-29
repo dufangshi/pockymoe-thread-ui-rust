@@ -5,7 +5,7 @@ import {
 import {
   translate,
   useI18n
-} from "./chunk-TYEH5CJX.js";
+} from "./chunk-7GZIK734.js";
 import {
   KeyCode,
   KeyMod,

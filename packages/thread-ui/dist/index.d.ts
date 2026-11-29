@@ -567,6 +567,8 @@ interface WorkbenchNotification {
     rootHref?: string;
     /** How the turn ended: a completed one is marked like an unread thread. */
     status?: 'unread' | 'failed' | 'interrupted';
+    /** Not about a thread: someone joined a project one of your devices is attached to. It has no thread status mark. */
+    kind?: 'projectMember';
 }
 /** A plugin's thread panel in the workbench rail (it opens in the tools drawer). */
 interface WorkbenchToolPanel {

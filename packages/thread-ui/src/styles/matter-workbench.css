@@ -2012,12 +2012,26 @@
 .workbench-inspector { outline: none; }
 .workbench-inspector:focus-visible { box-shadow: inset 0 0 0 2px var(--theme-accent-soft, var(--theme-accent-solid)); }
 .workbench-inspector > header {
-  flex-wrap: wrap; gap: 6px 8px; padding: 6px 8px 6px 12px;
+  flex-wrap: nowrap; gap: 6px; min-height: 40px; padding: 4px 6px 4px 10px;
   container-type: inline-size; container-name: inspector-header;
 }
-.workbench-inspector > header > div { order: 1; flex: 1 1 0; min-width: 0; }
-.workbench-inspector > header > button:last-child { order: 3; flex: none; }
-.workbench-inspector > header strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.workbench-inspector > header[data-compact] {
+  min-height: 38px; padding: 4px 6px 4px 8px;
+}
+.workbench-inspector > header[data-compact] > button:last-child {
+  width: 28px; height: 28px;
+}
+.workbench-inspector > header > div:not(.inspector-switch) { flex: 1 1 0; min-width: 0; }
+.workbench-inspector > header > button:last-child { flex: none; }
+.workbench-inspector > header strong:not(.sr-only) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+@media (max-width: 639px) {
+  .workbench-inspector > header[data-compact] {
+    min-height: 48px; padding: 3px 6px;
+  }
+  .workbench-inspector > header[data-compact] > button:last-child {
+    width: 40px; height: 40px;
+  }
+}
 .workbench-inspector-body { overflow: hidden; }
 /* A narrow workbench still docks the inspector while a usable conversation
    fits beside it; below that it covers the conversation like Files. */

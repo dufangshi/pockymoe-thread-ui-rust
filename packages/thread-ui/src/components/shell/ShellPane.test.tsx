@@ -630,5 +630,67 @@ describe('ShellPane', () => {
       flushSync(() => { container!.querySelector<HTMLButtonElement>('.terminal-paste-field button[type="submit"]')!.click(); });
       expect(terminal.pastes).toEqual(['git status']);
     });
+
+    it('tracks PTY vs delivered byte diagnostics across replay and live output', async () => {
+      const { adapter, sockets } = makeShellAdapter();
+      const { handleRef } = renderShellPane({ adapter });
+      await waitForConnect(adapter);
+      const socket = sockets[0]!;
+      flushSync(() => {
+        socket.handlers.onShellEvent?.({
+          type: 'shell.connected',
+          shellId: 'shell-1',
+          timestamp: '2026-06-10T00:00:00.000Z',
+          payload: {
+            viewerId: 'viewer-1',
+            diagnostics: {
+              ptyBytesRead: 120,
+              ptyChunksRead: 2,
+              replayBytes: 120,
+              replayTrimmed: false,
+              laggedChunks: 0,
+            },
+          },
+        });
+        socket.handlers.onShellEvent?.({
+          type: 'shell.output',
+          shellId: 'shell-1',
+          timestamp: '2026-06-10T00:00:01.000Z',
+          payload: {
+            data: '$ pwd\r\n/repo\r\n',
+            replay: true,
+            ptyBytesRead: 120,
+            ptyChunksRead: 2,
+            replayBytes: 120,
+            replayTrimmed: false,
+            laggedChunks: 0,
+          },
+        });
+        socket.handlers.onShellEvent?.({
+          type: 'shell.output',
+          shellId: 'shell-1',
+          timestamp: '2026-06-10T00:00:02.000Z',
+          payload: {
+            data: 'pockymoe-api-key\r\n',
+            ptyBytesRead: 138,
+            ptyChunksRead: 3,
+            replayBytes: 138,
+            replayTrimmed: false,
+            laggedChunks: 0,
+          },
+        });
+      });
+
+      const diag = handleRef.current!.getDiagnostics();
+      expect(diag.attachCount).toBe(1);
+      expect(diag.ptyBytesRead).toBe(138);
+      expect(diag.ptyChunksRead).toBe(3);
+      expect(diag.deliveredReplayBytes).toBe(14);
+      expect(diag.deliveredLiveBytes).toBe(18);
+      expect(diag.deliveredBytes).toBe(32);
+      expect(diag.deliveredChunks).toBe(2);
+      expect(diag.cols).toBe(100);
+      expect(diag.rows).toBe(30);
+    });
   });
 });

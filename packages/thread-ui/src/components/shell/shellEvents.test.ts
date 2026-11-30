@@ -20,6 +20,7 @@ import {
   SHELL_ATTACH_TIMEOUT_MS,
   SHELL_RECONNECT_DELAY_MS,
   SHELL_RECONNECT_PROMISE_TIMEOUT_MS,
+  SHELL_SNAPSHOT_MAX_CHARS,
   shouldScheduleAttachRetry,
   shouldScheduleShellReconnect,
   updateShellSnapshotFromOutput,
@@ -143,6 +144,31 @@ describe('shellEvents utilities', () => {
       nextPendingCommand: pendingCommand,
       lastCommandOutput: null,
     });
+  });
+
+  it('replaces stale snapshot on replay and bounds streamed snapshot size', () => {
+    const replayed = updateShellSnapshotFromOutput({
+      currentSnapshot: 'stale-before-reconnect\n',
+      data: 'fresh-replay\r\n',
+      replace: false,
+      replay: true,
+      isCommandRunning: false,
+      pendingCommand: null,
+    });
+    expect(replayed.nextSnapshot).toBe('fresh-replay\n');
+
+    const head = 'x'.repeat(SHELL_SNAPSHOT_MAX_CHARS - 10);
+    const tail = 'latest-pwd-output\n';
+    const bounded = updateShellSnapshotFromOutput({
+      currentSnapshot: head,
+      data: tail,
+      replace: false,
+      replay: false,
+      isCommandRunning: false,
+      pendingCommand: null,
+    });
+    expect(bounded.nextSnapshot.length).toBe(SHELL_SNAPSHOT_MAX_CHARS);
+    expect(bounded.nextSnapshot.endsWith(tail)).toBe(true);
   });
 
   it('derives connected lifecycle actions', () => {

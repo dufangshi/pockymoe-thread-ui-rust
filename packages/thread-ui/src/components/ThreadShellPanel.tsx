@@ -3,6 +3,7 @@ import {
   ChevronDown,
   ChevronUp,
   Ellipsis,
+  Info,
   MessageSquare,
   PanelBottomClose,
   PanelBottomOpen,
@@ -52,6 +53,7 @@ import {
 import { ShellTouchControls } from './shell/ShellTouchControls';
 import { controlSequenceForLetter } from './shell/shellSnapshot';
 import { TerminalMenu } from './shell/TerminalMenu';
+import { TerminalDetailsDialog } from './shell/TerminalDetailsDialog';
 import { confirmAsync } from './menu/confirmAsync';
 import { ErrorMark } from './copy/ErrorMark';
 import { isSplitPaneKey } from './shell/splitPaneKey';
@@ -206,6 +208,7 @@ export const ThreadShellPanel = forwardRef<
   const renamingRef = useRef<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [menu, setMenu] = useState<TerminalMenuState | null>(null);
+  const [detailsShellId, setDetailsShellId] = useState<string | null>(null);
   const [tabsWidth, setTabsWidth] = useState(readTabsWidth);
   const [groupsSize, setGroupsSize] = useState({ width: 0, height: 0 });
   const [focusArmed, setFocusArmed] = useState(false);
@@ -265,8 +268,21 @@ export const ThreadShellPanel = forwardRef<
   }, [runtime]);
   const entries = useMemo(() => new Map<string, TerminalTabEntry>(liveShells.map(shell => [
     shell.id,
-    { id: shell.id, label: labels.get(shell.id) ?? shell.id, status: terminalStatus(shell), detail: `${shell.cwd} · ${shell.id.slice(0, 8)}` },
+    {
+      id: shell.id,
+      label: labels.get(shell.id) ?? shell.id,
+      status: terminalStatus(shell),
+      detail: shell.diagnostics
+        ? `${shell.cwd} · ${shell.id.slice(0, 8)} · PTY ${shell.diagnostics.ptyBytesRead.toLocaleString('en-US')} B`
+        : `${shell.cwd} · ${shell.id.slice(0, 8)}`,
+    },
   ])), [labels, liveShells, terminalStatus]);
+  const detailsShell = detailsShellId
+    ? liveShells.find(shell => shell.id === detailsShellId) ?? null
+    : null;
+  useEffect(() => {
+    if (detailsShellId && !detailsShell) setDetailsShellId(null);
+  }, [detailsShell, detailsShellId]);
   const activeLabel = activeShell ? labels.get(activeShell.id) ?? null : null;
   // Read when a terminal is killed, without recreating the kill action on each output.
   const runtimeRef = useRef(runtime);
@@ -644,6 +660,7 @@ export const ThreadShellPanel = forwardRef<
           {menuItem('connection', attached ? t('workbench.disconnectShell') : t('workbench.terminalReconnect'),
             attached ? <Unplug size={15} /> : <RotateCw size={15} />,
             () => { if (attached) pane?.disconnect(); else void pane?.reconnect(); }, { disabled: !pane })}
+          {menuItem('details', t('workbench.terminalDetails'), <Info size={15} />, () => setDetailsShellId(menu.shellId))}
           {panelControls && menuItem('collapse', panelControls.collapsed ? t('workbench.terminalExpand') : t('workbench.terminalCollapse'),
             panelControls.collapsed ? <PanelBottomOpen size={15} /> : <PanelBottomClose size={15} />, panelControls.toggleCollapsed)}
           {menuItem('kill', t('workbench.terminalKillNamed', { value1: label }), <Trash2 size={15} />, () => void killTerminal(menu.shellId), { danger: true, disabled: busy })}
@@ -947,6 +964,27 @@ export const ThreadShellPanel = forwardRef<
         />
       )}
       {renderMenu()}
+      <TerminalDetailsDialog
+        open={Boolean(detailsShell)}
+        shell={detailsShell}
+        label={detailsShell ? labels.get(detailsShell.id) ?? detailsShell.id : ''}
+        status={detailsShell ? terminalStatus(detailsShell) : 'disconnected'}
+        getDiagnostics={() =>
+          detailsShell
+            ? paneRefs.current.get(detailsShell.id)?.getDiagnostics() ?? null
+            : null
+        }
+        onReconnect={() => {
+          if (!detailsShell) return;
+          const pane = paneRefs.current.get(detailsShell.id);
+          if (!pane) return;
+          if (runtimeRef.current[detailsShell.id]?.shellInputEnabled) {
+            pane.disconnect();
+          }
+          void pane.reconnect();
+        }}
+        onClose={() => setDetailsShellId(null)}
+      />
     </div>
   );
 });

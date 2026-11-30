@@ -1,4 +1,6 @@
-import type { HighlighterCore } from 'shiki/core';
+import type { HighlighterCore, ThemedToken } from 'shiki/core';
+
+export type { HighlighterCore, ThemedToken };
 
 /** Shiki theme whose token colors are CSS variables (`--shiki-token-*`), so a theme
  *  preset can define its syntax palette in CSS for both color modes. */
@@ -38,18 +40,20 @@ const GRAMMARS: Record<string, () => Promise<{ default: unknown }>> = {
   csharp: () => import('shiki/langs/csharp.mjs'),
   xml: () => import('shiki/langs/xml.mjs'),
 };
-/** The names people write after a fence, for the grammars above. */
+/** The names people write after a fence or file extension, for the grammars above. */
 const ALIASES: Record<string, string> = {
   js: 'javascript', mjs: 'javascript', cjs: 'javascript', ts: 'typescript', mts: 'typescript', cts: 'typescript',
-  py: 'python', sh: 'bash', shell: 'bash', zsh: 'bash', yml: 'yaml', md: 'markdown', htm: 'html',
-  rb: 'ruby', rs: 'rust', golang: 'go', 'c++': 'cpp', cc: 'cpp', hpp: 'cpp', h: 'c', cs: 'csharp', 'c#': 'csharp',
+  py: 'python', pyi: 'python', sh: 'bash', shell: 'bash', zsh: 'bash', yml: 'yaml', md: 'markdown', mdx: 'markdown',
+  htm: 'html', scss: 'css', less: 'css', rb: 'ruby', rs: 'rust', golang: 'go',
+  'c++': 'cpp', cc: 'cpp', cxx: 'cpp', hpp: 'cpp', h: 'c', cs: 'csharp', 'c#': 'csharp',
   svg: 'xml', jsonc: 'json', json5: 'json',
 };
-const grammarOf = (language: string) => {
+export const grammarForLanguage = (language: string): string | null => {
   const name = language.trim().toLowerCase();
   const known = ALIASES[name] ?? name;
   return known in GRAMMARS ? known : null;
 };
+const grammarOf = grammarForLanguage;
 
 let corePromise: Promise<HighlighterCore> | null = null;
 const loading = new Map<string, Promise<void>>();

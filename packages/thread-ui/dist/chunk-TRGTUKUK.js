@@ -6638,7 +6638,10 @@ var sandboxesEn = {
   "sandboxes.connectionManaged": "An org sandbox's device token goes only to its provisioner: it has no setup command here and its token is not replaced here.",
   "sandboxes.cappedByConnection": "lowered to the connection's limits",
   "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.",
-  "sandboxes.previousAssignee": "a previous assignee"
+  "sandboxes.previousAssignee": "a previous assignee",
+  "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.",
+  "sandboxes.review.baseNoProjects": "It stays in no project.",
+  "sandboxes.review.baseSize": "It keeps size {{size}}."
 };
 
 // src/i18n/projects.en.ts
@@ -13438,7 +13441,10 @@ var sandboxesZhCN = {
   "sandboxes.connectionManaged": "\u7EC4\u7EC7\u6C99\u76D2\u7684\u8BBE\u5907\u4EE4\u724C\u53EA\u4EA4\u7ED9\u5B83\u7684\u4F9B\u5E94\u8BBE\u5907\uFF1A\u8FD9\u91CC\u6CA1\u6709\u5B89\u88C5\u547D\u4EE4\uFF0C\u4E5F\u4E0D\u80FD\u5728\u8FD9\u91CC\u66FF\u6362\u4EE4\u724C\u3002",
   "sandboxes.cappedByConnection": "\u5DF2\u6309\u8FDE\u63A5\u7684\u4E0A\u9650\u8C03\u4F4E",
   "sandboxes.workspaceInherited": "\u8FD9\u4E9B\u4ED3\u5E93\u662F\u4ECE {{name}} \u90A3\u91CC\u7EE7\u627F\u7684\uFF0C\u53EF\u80FD\u542B\u6709\u5176\u672A\u63D0\u4EA4\u7684\u5DE5\u4F5C\u3001.git/config \u6216 .env \u6587\u4EF6\u91CC\u7684\u51ED\u636E\uFF0C\u4EE5\u53CA\u4F1A\u4EE5\u4F60\u7684\u8EAB\u4EFD\u8FD0\u884C\u7684 git hooks\u3002\u4F7F\u7528\u524D\u8BF7\u5148\u68C0\u67E5\u3002",
-  "sandboxes.previousAssignee": "\u4E4B\u524D\u7684\u4F7F\u7528\u8005"
+  "sandboxes.previousAssignee": "\u4E4B\u524D\u7684\u4F7F\u7528\u8005",
+  "sandboxes.review.baseUnverified": "\u5B83\u5F53\u524D\u7684\u8BB0\u5F55\u7531\u4E00\u4F4D\u5DF2\u79BB\u5F00\u7684\u7BA1\u7406\u5458\u7B7E\u7F72\uFF0C\u53EA\u6838\u5BF9\u4E86\u7B7E\u540D\uFF1A\u7B7E\u540D\u524D\u8BF7\u786E\u8BA4\u4E0B\u9762\u7684\u9879\u76EE\u3001\u89C4\u683C\u548C\u955C\u50CF\u3002",
+  "sandboxes.review.baseNoProjects": "\u5B83\u4ECD\u4E0D\u5728\u4EFB\u4F55\u9879\u76EE\u91CC\u3002",
+  "sandboxes.review.baseSize": "\u89C4\u683C\u4FDD\u6301 {{size}}\u3002"
 };
 
 // src/i18n/projects.zh-CN.ts

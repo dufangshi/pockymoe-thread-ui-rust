@@ -1068,6 +1068,9 @@ declare const en: {
     readonly "sandboxes.cappedByConnection": "lowered to the connection's limits";
     readonly "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.";
     readonly "sandboxes.previousAssignee": "a previous assignee";
+    readonly "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.";
+    readonly "sandboxes.review.baseNoProjects": "It stays in no project.";
+    readonly "sandboxes.review.baseSize": "It keeps size {{size}}.";
     readonly "orgs.title": "Organizations";
     readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
     readonly "orgs.waitingForYou": "Waiting for you";
@@ -9387,6 +9390,18 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "sandboxes.review.baseUnverified": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.baseNoProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.baseSize": string | {
+        one: string;
+        other: string;
+    };
     "orgs.title": string | {
         one: string;
         other: string;
@@ -17107,6 +17122,9 @@ declare const resources: {
         readonly "sandboxes.cappedByConnection": "lowered to the connection's limits";
         readonly "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.";
         readonly "sandboxes.previousAssignee": "a previous assignee";
+        readonly "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.";
+        readonly "sandboxes.review.baseNoProjects": "It stays in no project.";
+        readonly "sandboxes.review.baseSize": "It keeps size {{size}}.";
         readonly "orgs.title": "Organizations";
         readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
         readonly "orgs.waitingForYou": "Waiting for you";
@@ -25422,6 +25440,18 @@ declare const resources: {
             other: string;
         };
         "sandboxes.previousAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.baseUnverified": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.baseNoProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.baseSize": string | {
             one: string;
             other: string;
         };

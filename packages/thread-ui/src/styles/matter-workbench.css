@@ -2024,3 +2024,26 @@
 .thread-ui-shell .matter-tab-draft { flex: none; width: 12px; height: 12px; margin-left: 2px; color: var(--theme-accent-strong, var(--theme-accent)); }
 .thread-ui-shell .matter-thread-draft { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-ui-shell .matter-thread-draft > b { margin-right: 3px; font-weight: 600; color: var(--theme-accent-strong, var(--theme-accent)); }
+
+/* Immediate pressed/opening feedback on sidebar rows, tabs, and notifications. */
+.matter-thread-row[data-opening],
+.matter-group-tab[data-opening],
+.matter-agent-threads-item[data-opening],
+.matter-notifications a[data-opening] {
+  background: color-mix(in srgb, var(--theme-accent-solid) 12%, var(--theme-hover));
+  color: var(--theme-fg);
+  cursor: progress;
+}
+.matter-group-tab[data-opening] {
+  box-shadow: inset 0 -2px 0 var(--theme-accent-solid);
+}
+.matter-thread-group:not([data-avatar]) > .matter-group-tab[data-opening] > .matter-status-dot {
+  display: none;
+}
+.matter-tab-opening-ring {
+  width: 11px;
+  height: 11px;
+}
+:is(.matter-thread-row, .matter-agent-threads-item) > .thread-opening-ring {
+  margin-inline: 1px;
+}

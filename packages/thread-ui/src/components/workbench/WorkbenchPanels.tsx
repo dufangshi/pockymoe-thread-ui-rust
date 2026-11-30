@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { ChevronLeft, FolderOpen, Maximize2, Minus, X } from 'lucide-react';
 import { translate as t, useI18n } from '../../i18n';
+import { ThreadOpeningBar } from '../ThreadOpeningIndicator';
 import { closeFilesPatch, openFilesPatch, splitShown, type WorkbenchPresentation } from './presentation';
 import { FilePanelContext } from './FilePanelContext';
 import { useTerminalKeyboardInset } from './useTerminalKeyboardInset';
@@ -63,6 +64,8 @@ export interface WorkbenchPanelsOptions {
       isolation). It takes the files drawer's place, width and resize handle;
       Files replaces it while open. Not modal: the conversation stays usable. */
   inspector?: WorkbenchInspector | null | undefined;
+  /** True while another thread is opening, so the top progress bar appears. */
+  openingActive?: boolean;
 }
 export interface WorkbenchInspector {
   /** Changing it is a new opening: focus moves into the panel. */
@@ -401,6 +404,7 @@ export function WorkbenchPanels({
       data-inspector-covers={inspectorCovers || undefined}
       style={{ '--primary-ratio': `${ratio}%`, '--workbench-tool-width': `${visibleDrawerWidth}px`, paddingBottom: keyboardInset || undefined } as CSSProperties}
     >
+      <ThreadOpeningBar active={Boolean(o.openingActive)} />
       {o.storageFailed && (
         <p role="status" className="workbench-persistence-notice">
           {t('workbench.layoutSessionOnly')}

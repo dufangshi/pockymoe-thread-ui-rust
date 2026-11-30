@@ -47,6 +47,7 @@ interface DenseTileProps {
   box: DenseBox['rect'];
   node: MapNode;
   current: boolean;
+  opening: boolean;
   dimmed: boolean;
   onOpen: ReadableMapProps['onOpen'];
   onQuickLook: ReadableMapProps['onQuickLook'];
@@ -62,6 +63,7 @@ const DenseTileContent = memo(
   function DenseTileContent({
     node,
     current,
+    opening,
     onOpen,
     onQuickLook,
     hover,
@@ -79,12 +81,17 @@ const DenseTileContent = memo(
           href={t.href}
           className="thread-map-tile-link"
           aria-current={current ? 'page' : undefined}
-          aria-label={[t.title, navigationStatusLabel(mark)].join(' · ')}
+          aria-busy={opening || undefined}
+          aria-label={[t.title, opening ? translate('workbench.openingThread') : navigationStatusLabel(mark)].join(' · ')}
           onClick={onOpen(t)}
           {...hover(() => threadDetails(node, hours))}
         />
         <span className="thread-map-dense-head">
-          <StatusMark status={mark} />
+          {opening ? (
+            <span className="thread-opening-ring" aria-hidden="true" />
+          ) : (
+            <StatusMark status={mark} />
+          )}
           <AgentChip agent={t.agent} />
           <span className="thread-map-tile-title">{t.title}</span>
         </span>
@@ -163,6 +170,7 @@ const DenseTileContent = memo(
     a.node.thread === b.node.thread &&
     a.node.parent?.label === b.node.parent?.label &&
     a.current === b.current &&
+    a.opening === b.opening &&
     a.hours === b.hours &&
     a.contentTier === b.contentTier &&
     a.onQuickLook === b.onQuickLook,
@@ -170,7 +178,7 @@ const DenseTileContent = memo(
 
 const DenseTile = memo(
   function DenseTile(props: DenseTileProps) {
-    const { box, node, current, dimmed, ...content } = props,
+    const { box, node, current, opening, dimmed, ...content } = props,
       t = node.thread!,
       mark = status(node);
     // The content thresholds are independent of the rectangle's position and of
@@ -196,6 +204,8 @@ const DenseTile = memo(
         }
         data-heat={heatLevel(t.activeMs)}
         data-current={current || undefined}
+        data-opening={opening || undefined}
+        aria-busy={opening || undefined}
         data-dimmed={dimmed || undefined}
         data-running={mark === 'running' || undefined}
         data-waiting={mark === 'waiting' || undefined}
@@ -212,6 +222,7 @@ const DenseTile = memo(
           {...content}
           node={node}
           current={current}
+          opening={opening}
           contentTier={contentTier}
         />
       </div>
@@ -226,6 +237,7 @@ const DenseTile = memo(
     a.box.width === b.box.width &&
     a.box.height === b.box.height &&
     a.current === b.current &&
+    a.opening === b.opening &&
     a.dimmed === b.dimmed &&
     a.onQuickLook === b.onQuickLook,
 );
@@ -411,6 +423,7 @@ export function DenseMap(props: ReadableMapProps) {
             box={rect}
             node={node}
             current={node.thread.key === props.currentKey}
+            opening={node.thread.key === props.openingKey}
             dimmed={Boolean(query.trim()) && !matches(node)}
             onOpen={props.onOpen}
             onQuickLook={props.onQuickLook}

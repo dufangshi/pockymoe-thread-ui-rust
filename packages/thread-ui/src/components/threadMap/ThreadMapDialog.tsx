@@ -3,6 +3,7 @@ import { mapPresentation } from './phone';
 import { X } from 'lucide-react';
 import { translate, useI18n } from '../../i18n';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '../graph-ui/Dialog';
+import { ThreadOpeningBar } from '../ThreadOpeningIndicator';
 import { ThreadMap } from './ThreadMap';
 
 /** Phones retain the zoomable tile map; desktops retain the dense page map. */
@@ -29,6 +30,7 @@ export function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme,
         data-theme-effective={effectiveTheme} data-theme-mode={themeMode}
         className="thread-graph-dialog matter-settings-dialog thread-map-dialog" overlayClassName="matter-settings-overlay">
         <DialogTitle className="sr-only">{translate('workbench.threadMap')}</DialogTitle>
+        <ThreadOpeningBar active={Boolean(map.openingKey)} />
         <ThreadMap {...map} presentation={presentation} phone={phone} heading={phone ? <span className="thread-map-title">{translate('workbench.threadMap')}</span> : undefined} onDismiss={() => onOpenChange(false)}
           actions={<DialogClose className="thread-map-icon-button thread-map-close" aria-label={translate('workbench.close')}><X aria-hidden="true" /></DialogClose>} />
       </DialogContent>

@@ -3,12 +3,12 @@ import {
   ErrorMark,
   copyText,
   useModalFocus
-} from "./chunk-WAAIUBJ2.js";
+} from "./chunk-K3SBWWAP.js";
 import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-TRGTUKUK.js";
+} from "./chunk-JIHCNENW.js";
 
 // src/components/copy/PathChip.tsx
 import { useState } from "react";
@@ -58,7 +58,16 @@ function MiddleName({ name, className, ranges }) {
     if (at < end) out.push(name.slice(at, end));
     return out;
   };
-  const dot = name.lastIndexOf(".");
+  const trimmed = name.replace(/[\\/]+$/, "");
+  const sep = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
+  if (name.length > 8 && sep > 0 && name.length - sep <= 24) {
+    return /* @__PURE__ */ jsxs2("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
+      /* @__PURE__ */ jsx2("span", { className: "middle-name-head", children: part(0, sep) }),
+      /* @__PURE__ */ jsx2("span", { className: "middle-name-tail", children: part(sep, name.length) })
+    ] });
+  }
+  const rawDot = name.lastIndexOf(".");
+  const dot = rawDot > Math.max(0, sep) ? rawDot : -1;
   const keep = Math.min(name.length, dot > 0 && name.length - dot <= 12 ? Math.max(8, name.length - dot + 5) : 8);
   if (name.length <= keep + 2) {
     const split = dot > 0 && name.length > 8 && name.length - dot <= 12 ? dot : name.length;
@@ -109,423 +118,6 @@ function useLongPress(onLongPress, delay = 500) {
       }
     }
   };
-}
-
-// src/components/RecoverableImage.tsx
-import { createContext, useContext, useEffect, useLayoutEffect, useRef as useRef2, useState as useState2 } from "react";
-import { ImageOff } from "lucide-react";
-import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
-import { createElement } from "react";
-var ImageRecoveryContext = createContext((src) => src);
-var ImageRecoveryProvider = ImageRecoveryContext.Provider;
-var ImageBlobContext = createContext(void 0);
-var ImageFallbackProvider = ImageBlobContext.Provider;
-var ImageDiagnosisContext = createContext(void 0);
-var ImageDiagnosisProvider = ImageDiagnosisContext.Provider;
-function RecoverableImage(props) {
-  return /* @__PURE__ */ jsx3(ImageAttempt, { ...props }, props.src);
-}
-function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) => image, labelledPlaceholder, ...props }) {
-  useI18n();
-  const refresh = useContext(ImageRecoveryContext);
-  const diagnose = useContext(ImageDiagnosisContext);
-  const readBlob = useContext(ImageBlobContext);
-  const latest = useRef2({ resolveSrc, resolveFallback, refresh, diagnose, readBlob });
-  latest.current = { resolveSrc, resolveFallback, refresh, diagnose, readBlob };
-  const [state, setState] = useState2({ url: src, attempt: 0, generation: 0, phase: "loading" });
-  const [cycle, setCycle] = useState2(0);
-  const [reason, setReason] = useState2(null);
-  const ownedUrl = useRef2(null);
-  const releaseBlob = () => {
-    if (ownedUrl.current) URL.revokeObjectURL(ownedUrl.current);
-    ownedUrl.current = null;
-  };
-  useEffect(() => releaseBlob, []);
-  const failed = useRef2(false);
-  failed.current = state.phase === "waiting" || state.phase === "failed";
-  const retry = () => {
-    if (!failed.current) return;
-    setReason(null);
-    setCycle((value) => value + 1);
-    setState((current) => ({ ...current, url: "", attempt: 0, phase: "waiting" }));
-  };
-  useEffect(() => {
-    window.addEventListener("online", retry);
-    window.addEventListener("pockymoe-images-reconnected", retry);
-    return () => {
-      window.removeEventListener("online", retry);
-      window.removeEventListener("pockymoe-images-reconnected", retry);
-    };
-  }, []);
-  useEffect(() => {
-    if (state.phase !== "waiting") return;
-    if (state.attempt >= 2) {
-      setState((current) => ({ ...current, phase: "failed" }));
-      return;
-    }
-    let cancelled = false;
-    const abort = new AbortController();
-    const timer = window.setTimeout(async () => {
-      try {
-        const resolver = state.attempt > 0 ? latest.current.resolveFallback ?? latest.current.resolveSrc : latest.current.resolveSrc;
-        const resolved = await (resolver?.(src) ?? src);
-        let fresh = resolved;
-        if (latest.current.readBlob) {
-          void Promise.resolve().then(() => latest.current.refresh(resolved)).catch(() => {
-          });
-          const blob = await latest.current.readBlob(resolved, abort.signal);
-          if (cancelled) return;
-          if (blob) {
-            releaseBlob();
-            ownedUrl.current = URL.createObjectURL(blob);
-            fresh = ownedUrl.current;
-          } else fresh = await latest.current.refresh(resolved);
-        } else fresh = await latest.current.refresh(resolved);
-        if (fresh.startsWith("blob:") && fresh !== ownedUrl.current) throw new Error("Attachment URL is not available yet");
-        let url = fresh;
-        const parsed = new URL(fresh, window.location.href);
-        if (["http:", "https:"].includes(parsed.protocol)) {
-          parsed.searchParams.set("_imageRetry", `${Date.now()}-${cycle}-${state.attempt + 1}`);
-          url = parsed.href;
-        }
-        if (!cancelled) setState((current) => ({ url, attempt: state.attempt + 1, generation: current.generation + 1, phase: "loading" }));
-      } catch {
-        if (!cancelled) setState((current) => ({ ...current, attempt: current.attempt + 1 }));
-      }
-    }, [300, 900][state.attempt]);
-    return () => {
-      cancelled = true;
-      abort.abort();
-      clearTimeout(timer);
-    };
-  }, [src, state.phase, state.attempt, cycle]);
-  useEffect(() => {
-    if (state.phase !== "failed" || !latest.current.diagnose) return;
-    let cancelled = false;
-    void latest.current.diagnose(state.url).then((value) => {
-      if (!cancelled) setReason(value);
-    }).catch(() => {
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [state.phase, state.url]);
-  const imageRef = useRef2(null);
-  useLayoutEffect(() => {
-    const image = imageRef.current;
-    if (state.phase === "loading" && image?.complete && image.naturalWidth > 0) {
-      setState((current) => current.phase === "loading" ? { ...current, phase: "ready" } : current);
-    }
-  }, [state.phase, state.url, state.generation]);
-  const unavailable = state.phase === "failed";
-  return /* @__PURE__ */ jsxs3("span", { className: "recoverable-image", "data-image-state": state.phase, children: [
-    renderImage(unavailable || !state.url ? /* @__PURE__ */ jsxs3("span", { className: `image-unavailable${labelledPlaceholder ? " is-labelled" : ""}`, role: "img", "aria-label": props.alt || translate("chat.imageUnavailable"), children: [
-      /* @__PURE__ */ jsx3(ImageOff, { "aria-hidden": "true" }),
-      props.alt ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageAltUnavailable", { alt: props.alt }) }) : labelledPlaceholder ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageUnavailable") }) : null
-    ] }) : /* @__PURE__ */ createElement(
-      "img",
-      {
-        ...props,
-        key: state.generation,
-        ref: imageRef,
-        src: state.url,
-        style: { ...props.style, visibility: state.phase === "ready" ? props.style?.visibility : "hidden" },
-        onLoad: () => setState((current) => ({ ...current, phase: "ready" })),
-        onError: () => setState((current) => current.phase === "waiting" || current.phase === "failed" ? current : { ...current, phase: "waiting" })
-      }
-    )),
-    unavailable ? /* @__PURE__ */ jsx3("span", { className: "image-recovery-error", onPointerDown: (event) => event.stopPropagation(), children: /* @__PURE__ */ jsx3(ErrorMark, { message: reason ?? translate("chat.imageUnavailable"), onRetry: retry }) }) : null
-  ] });
-}
-
-// src/components/graph-ui/Dialog.tsx
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { XIcon } from "lucide-react";
-
-// src/components/graph-ui/utils.ts
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-function cn(...inputs) {
-  return twMerge(clsx(inputs));
-}
-
-// src/components/graph-ui/Dialog.tsx
-import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
-function Dialog({ ...props }) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Root, { "data-slot": "dialog", ...props });
-}
-function DialogTrigger({
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Trigger, { "data-slot": "dialog-trigger", ...props });
-}
-function DialogPortal({
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Portal, { "data-slot": "dialog-portal", ...props });
-}
-function DialogClose({
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Close, { "data-slot": "dialog-close", ...props });
-}
-function DialogOverlay({
-  className,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    DialogPrimitive.Overlay,
-    {
-      "data-slot": "dialog-overlay",
-      className: cn(
-        "fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
-        className
-      ),
-      ...props
-    }
-  );
-}
-function DialogContent({
-  children,
-  className,
-  showCloseButton = true,
-  overlayClassName,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs4(DialogPortal, { "data-slot": "dialog-portal", children: [
-    /* @__PURE__ */ jsx4(DialogOverlay, { className: overlayClassName }),
-    /* @__PURE__ */ jsxs4(
-      DialogPrimitive.Content,
-      {
-        "data-slot": "dialog-content",
-        className: cn(
-          "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg",
-          className
-        ),
-        ...props,
-        children: [
-          children,
-          showCloseButton ? /* @__PURE__ */ jsxs4(
-            DialogPrimitive.Close,
-            {
-              "data-slot": "dialog-close",
-              className: "absolute right-4 top-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-              children: [
-                /* @__PURE__ */ jsx4(XIcon, { "data-icon": "close" }),
-                /* @__PURE__ */ jsx4("span", { className: "sr-only", children: translate("workbench.close") })
-              ]
-            }
-          ) : null
-        ]
-      }
-    )
-  ] });
-}
-function DialogHeader({ className, ...props }) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    "div",
-    {
-      "data-slot": "dialog-header",
-      className: cn("flex flex-col gap-2 text-center sm:text-left", className),
-      ...props
-    }
-  );
-}
-function DialogTitle({
-  className,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    DialogPrimitive.Title,
-    {
-      "data-slot": "dialog-title",
-      className: cn("text-lg font-semibold leading-none", className),
-      ...props
-    }
-  );
-}
-function DialogDescription({
-  className,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    DialogPrimitive.Description,
-    {
-      "data-slot": "dialog-description",
-      className: cn("text-sm text-muted-foreground", className),
-      ...props
-    }
-  );
-}
-
-// src/components/graph-workspace/explorer/workspaceDocuments.ts
-var storeKey = /* @__PURE__ */ Symbol.for("remote-codex.workspace-documents");
-var documentGlobal = globalThis;
-var memory = documentGlobal[storeKey] ??= {
-  stores: /* @__PURE__ */ new Map(),
-  listeners: /* @__PURE__ */ new Set()
-};
-var documentStores = memory.stores;
-var documentListeners = memory.listeners;
-if (typeof window !== "undefined" && !memory.unloadInstalled) {
-  memory.unloadInstalled = true;
-  window.addEventListener("beforeunload", (event) => {
-    const protectedDocs = protectedWorkspaceDocuments();
-    const approval = memory.unloadApproval;
-    const approved = approval && approvalMatches(approval, protectedDocs);
-    if (approved) {
-      if (event.isTrusted) delete memory.unloadApproval;
-      return;
-    }
-    if (protectedDocs.length) {
-      event.preventDefault();
-      event.returnValue = "";
-    }
-  });
-}
-function protectedWorkspaceDocuments() {
-  return [...documentStores.values()].flatMap((store) => [...store.values()]).filter(isProtected);
-}
-function getDirtyWorkspaceDocumentCount() {
-  return protectedWorkspaceDocuments().length;
-}
-function snapshotProtectedDocuments() {
-  return protectedWorkspaceDocuments().map((doc) => ({ doc, revision: doc.revision, content: doc.content, baseContent: doc.baseContent, phase: doc.phase }));
-}
-function approvalMatches(approval, documents = protectedWorkspaceDocuments()) {
-  return approval.length === documents.length && documents.every((doc) => approval.some((saved) => saved.doc === doc && saved.revision === doc.revision && saved.content === doc.content && saved.baseContent === doc.baseContent && saved.phase === doc.phase));
-}
-function approveWorkspaceDocumentUnloadOnce() {
-  memory.unloadApproval = snapshotProtectedDocuments();
-}
-function prepareWorkspaceDocumentUnloadApproval() {
-  const snapshot = snapshotProtectedDocuments();
-  return () => {
-    if (!approvalMatches(snapshot)) return false;
-    memory.unloadApproval = snapshot;
-    return true;
-  };
-}
-function revokeWorkspaceDocumentUnloadApproval() {
-  delete memory.unloadApproval;
-}
-function isProtected(doc) {
-  return doc.content !== doc.baseContent || ["saving", "unknown", "conflict"].includes(doc.phase);
-}
-function newDraft(key, snapshot) {
-  return {
-    key,
-    snapshot,
-    content: snapshot.content ?? "",
-    baseContent: snapshot.content ?? "",
-    revision: 0,
-    editing: false,
-    phase: "clean",
-    error: null
-  };
-}
-function editDraft(doc, content) {
-  return {
-    ...doc,
-    content,
-    revision: doc.revision + 1,
-    phase: ["saving", "conflict", "unknown"].includes(doc.phase) ? doc.phase : content === doc.baseContent ? "clean" : "dirty"
-  };
-}
-function settleSave(doc, receipt) {
-  const submitted = doc.submitted;
-  if (!submitted || submitted.operationId !== receipt.operationId || submitted.revision !== receipt.draftRevision)
-    return doc;
-  if (receipt.status === "saved" && receipt.contentHash && receipt.fileIdentity) {
-    return {
-      ...doc,
-      baseContent: submitted.content,
-      snapshot: {
-        ...doc.snapshot,
-        content: submitted.content,
-        contentHash: receipt.contentHash,
-        fileIdentity: receipt.fileIdentity,
-        size: receipt.size ?? doc.snapshot.size,
-        workspaceRevision: receipt.workspaceRevision ?? doc.snapshot.workspaceRevision,
-        encoding: receipt.encoding ?? doc.snapshot.encoding,
-        bom: receipt.bom ?? doc.snapshot.bom,
-        eol: receipt.eol ?? doc.snapshot.eol
-      },
-      phase: doc.content === submitted.content ? "clean" : "dirty",
-      submitted: void 0,
-      conflict: void 0,
-      needsVerification: false,
-      operationPending: false,
-      error: null
-    };
-  }
-  if (receipt.status === "conflict")
-    return {
-      ...doc,
-      phase: "conflict",
-      conflict: receipt.snapshot,
-      conflictFrom: "save",
-      submitted: void 0,
-      error: receipt.snapshot ? null : translate("files.safeMissing")
-    };
-  if (receipt.status === "failedBeforeWrite")
-    return {
-      ...doc,
-      phase: "error",
-      submitted: void 0,
-      snapshot: receipt.code === "forbidden" ? { ...doc.snapshot, readOnlyReason: "permissionDenied" } : doc.snapshot,
-      error: receipt.message ?? translate("files.failedToSaveFile")
-    };
-  return {
-    ...doc,
-    phase: "unknown",
-    operationPending: receipt.status === "pending",
-    error: translate(
-      receipt.status === "pending" ? "files.safeWaitBeforeLeave" : "files.safeUnknown"
-    )
-  };
-}
-function confirmWorkspaceDocumentLeave() {
-  const protectedDocs = [...documentStores.values()].flatMap((store) => [...store.values()]).filter(isProtected);
-  if (!protectedDocs.length) return true;
-  if (protectedDocs.some(
-    (doc) => doc.phase === "saving" || doc.phase === "unknown"
-  )) {
-    window.alert(translate("files.safeWaitBeforeLeave"));
-    return false;
-  }
-  if (!window.confirm(translate("files.safeLeave"))) return false;
-  for (const store of documentStores.values())
-    for (const [path, doc] of store)
-      if (isProtected(doc)) {
-        store.delete(path);
-        window.dispatchEvent(
-          new CustomEvent("workspace-model-release", { detail: doc.key })
-        );
-      }
-  for (const listener of documentListeners) listener();
-  return true;
-}
-function downloadDraft(doc, disk = false) {
-  const content = disk ? doc.conflict?.content : doc.content;
-  if (content == null) return;
-  const url = URL.createObjectURL(
-    new Blob([content], { type: "text/plain;charset=utf-8" })
-  );
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${doc.snapshot.name}.${disk ? "disk-snapshot" : "draft"}.txt`;
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 // src/components/workspacePaths.ts
@@ -591,284 +183,504 @@ function relativeWorkspacePath(value, workspaceRoot) {
   return segments.join("/");
 }
 
-// src/components/graph-ui/Tooltip.tsx
-import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
-function TooltipProvider({
-  delayDuration = 0,
-  ...props
-}) {
-  return /* @__PURE__ */ jsx5(
-    TooltipPrimitive.Provider,
-    {
-      "data-slot": "tooltip-provider",
-      delayDuration,
-      ...props
-    }
-  );
+// src/components/RecoverableImage.tsx
+import { createContext, useContext, useEffect, useLayoutEffect, useRef as useRef2, useState as useState2 } from "react";
+import { ImageOff } from "lucide-react";
+import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+import { createElement } from "react";
+var ImageRecoveryContext = createContext((src) => src);
+var ImageRecoveryProvider = ImageRecoveryContext.Provider;
+var ImageBlobContext = createContext(void 0);
+var ImageFallbackProvider = ImageBlobContext.Provider;
+var ImageDiagnosisContext = createContext(void 0);
+var ImageDiagnosisProvider = ImageDiagnosisContext.Provider;
+function RecoverableImage(props) {
+  return /* @__PURE__ */ jsx3(ImageAttempt, { ...props }, props.src);
 }
-function Tooltip({ ...props }) {
-  return /* @__PURE__ */ jsx5(TooltipProvider, { children: /* @__PURE__ */ jsx5(TooltipPrimitive.Root, { "data-slot": "tooltip", ...props }) });
+var RETRY_DELAYS_MS = [300, 900, 2e3, 4e3, 8e3];
+var DEFINITIVE_FAILURE_ATTEMPTS = 2;
+function isDefinitiveHttpFailure(error) {
+  if (!error || typeof error !== "object") return false;
+  const status = "statusCode" in error && typeof error.statusCode === "number" ? error.statusCode : "status" in error && typeof error.status === "number" ? error.status : null;
+  return status !== null && [400, 404, 410].includes(status);
 }
-function TooltipTrigger({
-  ...props
-}) {
-  return /* @__PURE__ */ jsx5(TooltipPrimitive.Trigger, { "data-slot": "tooltip-trigger", ...props });
-}
-function TooltipContent({
-  children,
-  className,
-  sideOffset = 0,
-  arrowStyle,
-  ...props
-}) {
-  return /* @__PURE__ */ jsx5(TooltipPrimitive.Portal, { children: /* @__PURE__ */ jsxs5(
-    TooltipPrimitive.Content,
-    {
-      "data-slot": "tooltip-content",
-      sideOffset,
-      className: cn(
-        "z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md bg-foreground px-3 py-1.5 text-balance text-xs text-background animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-        className
-      ),
-      ...props,
-      children: [
-        children,
-        /* @__PURE__ */ jsx5(TooltipPrimitive.Arrow, { "data-slot": "tooltip-arrow", width: 10, height: 5, className: "fill-foreground", style: arrowStyle })
-      ]
-    }
-  ) });
-}
-
-// src/components/RenameDialog.tsx
-import { useRef as useRef3 } from "react";
-import { createPortal } from "react-dom";
-import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
-function RenameDialog({
-  open,
-  title,
-  label,
-  value,
-  busy = false,
-  error,
-  description,
-  submitLabel,
-  onChange,
-  onCancel,
-  onSubmit
-}) {
-  useI18n();
-  const windowRef = useRef3(null);
-  useModalFocus(windowRef, open, busy ? void 0 : onCancel, "input");
-  if (!open) {
-    return null;
+function isHttpUrl(value) {
+  if (!value || value.startsWith("blob:") || value.startsWith("data:")) return false;
+  try {
+    const parsed = new URL(value, typeof window !== "undefined" ? window.location.href : "http://localhost");
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
   }
-  function handleSubmit(event) {
-    event.preventDefault();
-    void onSubmit();
-  }
-  return createPortal(
-    /* @__PURE__ */ jsxs6("div", { className: "fixed inset-0 z-[95] flex items-end justify-center p-0 sm:items-center sm:p-6", children: [
-      /* @__PURE__ */ jsx6(
-        "button",
-        {
-          type: "button",
-          "aria-label": translate("workbench.closeRenameDialog"),
-          onClick: onCancel,
-          disabled: busy,
-          className: "absolute inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm disabled:cursor-not-allowed"
-        }
-      ),
-      /* @__PURE__ */ jsxs6(
-        "form",
-        {
-          ref: windowRef,
-          role: "dialog",
-          "aria-modal": "true",
-          "aria-label": title,
-          onSubmit: handleSubmit,
-          onKeyDown: (event) => {
-            if (event.key === "Escape") {
-              event.stopPropagation();
-              if (!busy) onCancel();
-            }
-          },
-          className: "relative z-[1] w-full max-w-md rounded-t-2xl border border-b-0 border-[var(--theme-border)] bg-[var(--theme-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--theme-fg)] shadow-[var(--theme-shadow)] sm:rounded-xl sm:border-b sm:p-6",
-          children: [
-            /* @__PURE__ */ jsxs6("div", { className: "flex items-start justify-between gap-3", children: [
-              /* @__PURE__ */ jsxs6("div", { className: "min-w-0 flex-1", children: [
-                /* @__PURE__ */ jsx6("p", { className: "text-sm font-medium", children: title }),
-                description ? /* @__PURE__ */ jsx6("p", { className: "mt-1 text-sm text-[var(--theme-fg-muted)]", children: description }) : null
-              ] }),
-              /* @__PURE__ */ jsx6(
-                "button",
-                {
-                  type: "button",
-                  "aria-label": translate("workbench.closeDialog"),
-                  onClick: onCancel,
-                  disabled: busy,
-                  className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: /* @__PURE__ */ jsx6("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx6("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
-                }
-              )
-            ] }),
-            /* @__PURE__ */ jsxs6("div", { className: "mt-5", children: [
-              /* @__PURE__ */ jsx6("label", { htmlFor: "rename-dialog-input", className: "text-sm font-medium", children: label }),
-              /* @__PURE__ */ jsx6(
-                "input",
-                {
-                  id: "rename-dialog-input",
-                  "aria-label": label,
-                  autoFocus: true,
-                  value,
-                  onChange: (event) => onChange(event.target.value),
-                  className: "mt-2 w-full rounded-md border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-3 text-[var(--theme-fg)] outline-none transition focus:border-[var(--theme-accent-solid)]"
-                }
-              )
-            ] }),
-            /* @__PURE__ */ jsxs6("div", { className: "mt-5 flex items-center justify-end gap-2", children: [
-              /* @__PURE__ */ jsx6(
-                "button",
-                {
-                  type: "button",
-                  onClick: onCancel,
-                  disabled: busy,
-                  className: "rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg-soft)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: translate("workbench.cancel")
-                }
-              ),
-              /* @__PURE__ */ jsx6(
-                "button",
-                {
-                  type: "submit",
-                  disabled: busy || !value.trim(),
-                  className: "ui-action-success rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed",
-                  children: submitLabel ?? translate("workbench.save")
-                }
-              ),
-              error ? /* @__PURE__ */ jsx6(ErrorMark, { message: error }) : null
-            ] })
-          ]
-        }
-      )
-    ] }),
-    document.body
-  );
 }
-
-// src/components/useTabScrollEdges.ts
-import { useLayoutEffect as useLayoutEffect2, useState as useState3 } from "react";
-function useTabScrollEdges(ref) {
-  const [edges, setEdges] = useState3({ start: false, end: false });
-  useLayoutEffect2(() => {
-    const element = ref.current;
-    if (!element) return;
-    const update = () => {
-      const start = element.scrollLeft > 2;
-      const end = element.scrollWidth - element.clientWidth - element.scrollLeft > 2;
-      setEdges((current) => current.start === start && current.end === end ? current : { start, end });
-    };
-    update();
-    element.addEventListener("scroll", update, { passive: true });
-    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
-    resize?.observe(element);
-    const mutation = new MutationObserver(update);
-    mutation.observe(element, { childList: true, subtree: true, characterData: true });
-    window.addEventListener("resize", update);
-    return () => {
-      element.removeEventListener("scroll", update);
-      resize?.disconnect();
-      mutation.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, [ref]);
-  return { "data-overflow-start": edges.start, "data-overflow-end": edges.end };
-}
-
-// src/components/TabScrollButtons.tsx
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Fragment, jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
-function TabScrollButtons({ targetRef, edges }) {
+function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) => image, labelledPlaceholder, ...props }) {
   useI18n();
-  const page = (direction) => {
-    const strip = targetRef.current;
-    if (!strip) return;
-    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    strip.scrollBy({ left: direction * Math.max(80, strip.clientWidth * 0.8), behavior: smooth ? "smooth" : "auto" });
+  const refresh = useContext(ImageRecoveryContext);
+  const diagnose = useContext(ImageDiagnosisContext);
+  const readBlob = useContext(ImageBlobContext);
+  const latest = useRef2({ resolveSrc, resolveFallback, refresh, diagnose, readBlob });
+  latest.current = { resolveSrc, resolveFallback, refresh, diagnose, readBlob };
+  const [state, setState] = useState2({
+    url: src,
+    attempt: 0,
+    generation: 0,
+    phase: "loading",
+    immediate: false
+  });
+  const [cycle, setCycle] = useState2(0);
+  const [reason, setReason] = useState2(null);
+  const ownedUrl = useRef2(null);
+  const lastHttpUrl = useRef2(isHttpUrl(src) ? src : "");
+  const lastFailedResolved = useRef2(null);
+  const releaseBlob = () => {
+    if (ownedUrl.current) URL.revokeObjectURL(ownedUrl.current);
+    ownedUrl.current = null;
   };
-  return /* @__PURE__ */ jsxs7(Fragment, { children: [
-    edges["data-overflow-start"] ? /* @__PURE__ */ jsx7(
-      "button",
-      {
-        type: "button",
-        className: "tab-scroll-button",
-        "data-edge": "start",
-        tabIndex: -1,
-        "aria-label": translate("workbench.scrollTabsBack"),
-        title: translate("workbench.scrollTabsBack"),
-        onClick: () => page(-1),
-        children: /* @__PURE__ */ jsx7(ChevronLeft, { "aria-hidden": "true" })
+  useEffect(() => releaseBlob, []);
+  const failed = useRef2(false);
+  failed.current = state.phase === "waiting" || state.phase === "failed";
+  const retry = (immediate = false) => {
+    if (!failed.current) return;
+    setReason(null);
+    lastFailedResolved.current = null;
+    setCycle((value) => value + 1);
+    setState((current) => ({ ...current, url: "", attempt: 0, phase: "waiting", immediate }));
+  };
+  useEffect(() => {
+    const onRetry = () => retry(false);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") retry(false);
+    };
+    window.addEventListener("online", onRetry);
+    window.addEventListener("pockymoe-images-reconnected", onRetry);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("online", onRetry);
+      window.removeEventListener("pockymoe-images-reconnected", onRetry);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
+  const prevResolvers = useRef2({ resolveSrc, resolveFallback });
+  useEffect(() => {
+    const prev = prevResolvers.current;
+    prevResolvers.current = { resolveSrc, resolveFallback };
+    if (prev.resolveSrc === resolveSrc && prev.resolveFallback === resolveFallback) return;
+    if (!failed.current) return;
+    if (state.phase === "waiting") {
+      retry(true);
+      return;
+    }
+    const probe = resolveSrc ?? resolveFallback;
+    if (!probe) return;
+    let cancelled = false;
+    void Promise.resolve().then(() => probe(src)).then((next) => {
+      if (cancelled || !next) return;
+      if (lastFailedResolved.current !== null && next === lastFailedResolved.current) return;
+      retry(true);
+    }).catch(() => {
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [resolveSrc, resolveFallback, src, state.phase]);
+  useEffect(() => {
+    if (state.phase !== "waiting") return;
+    if (state.attempt >= RETRY_DELAYS_MS.length) {
+      setState((current) => ({ ...current, phase: "failed", immediate: false }));
+      return;
+    }
+    let cancelled = false;
+    const abort = new AbortController();
+    const delay = state.attempt === 0 && state.immediate ? 0 : RETRY_DELAYS_MS[state.attempt];
+    const run = async () => {
+      try {
+        const resolver = state.attempt > 0 ? latest.current.resolveFallback ?? latest.current.resolveSrc : latest.current.resolveSrc;
+        const resolved = await (resolver?.(src) ?? src);
+        if (!resolved) throw new Error("Image URL is not available yet");
+        lastFailedResolved.current = resolved;
+        if (isHttpUrl(resolved)) lastHttpUrl.current = resolved;
+        let fresh = resolved;
+        if (latest.current.readBlob) {
+          void Promise.resolve().then(() => latest.current.refresh(resolved)).catch(() => {
+          });
+          const blob = await latest.current.readBlob(resolved, abort.signal);
+          if (cancelled) return;
+          if (blob) {
+            releaseBlob();
+            ownedUrl.current = URL.createObjectURL(blob);
+            fresh = ownedUrl.current;
+          } else fresh = await latest.current.refresh(resolved);
+        } else fresh = await latest.current.refresh(resolved);
+        if (fresh.startsWith("blob:") && fresh !== ownedUrl.current) throw new Error("Attachment URL is not available yet");
+        let url = fresh;
+        const parsed = new URL(fresh, window.location.href);
+        if (["http:", "https:"].includes(parsed.protocol)) {
+          parsed.searchParams.set("_imageRetry", `${Date.now()}-${cycle}-${state.attempt + 1}`);
+          url = parsed.href;
+          lastHttpUrl.current = url;
+        }
+        if (!cancelled) setState((current) => ({ url, attempt: state.attempt + 1, generation: current.generation + 1, phase: "loading", immediate: false }));
+      } catch (caught) {
+        if (cancelled) return;
+        const nextAttempt = state.attempt + 1;
+        if (isDefinitiveHttpFailure(caught) && nextAttempt >= DEFINITIVE_FAILURE_ATTEMPTS) {
+          setState((current) => ({ ...current, attempt: RETRY_DELAYS_MS.length, phase: "failed", immediate: false }));
+        } else {
+          setState((current) => ({ ...current, attempt: nextAttempt, immediate: false }));
+        }
       }
-    ) : null,
-    edges["data-overflow-end"] ? /* @__PURE__ */ jsx7(
-      "button",
+    };
+    if (delay === 0) {
+      void run();
+      return () => {
+        cancelled = true;
+        abort.abort();
+      };
+    }
+    const timer = window.setTimeout(() => {
+      void run();
+    }, delay);
+    return () => {
+      cancelled = true;
+      abort.abort();
+      clearTimeout(timer);
+    };
+  }, [src, state.phase, state.attempt, state.immediate, cycle]);
+  useEffect(() => {
+    if (state.phase !== "failed" || !latest.current.diagnose) return;
+    let cancelled = false;
+    const target = isHttpUrl(state.url) ? state.url : lastHttpUrl.current || src;
+    void latest.current.diagnose(target).then((value) => {
+      if (!cancelled) setReason(value);
+    }).catch(() => {
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [state.phase, state.url, src]);
+  const imageRef = useRef2(null);
+  useLayoutEffect(() => {
+    const image = imageRef.current;
+    if (state.phase === "loading" && image?.complete && image.naturalWidth > 0) {
+      setState((current) => current.phase === "loading" ? { ...current, phase: "ready" } : current);
+    }
+  }, [state.phase, state.url, state.generation]);
+  const unavailable = state.phase === "failed";
+  return /* @__PURE__ */ jsxs3("span", { className: "recoverable-image", "data-image-state": state.phase, children: [
+    renderImage(unavailable || !state.url ? /* @__PURE__ */ jsxs3("span", { className: `image-unavailable${labelledPlaceholder ? " is-labelled" : ""}`, role: "img", "aria-label": props.alt || translate("chat.imageUnavailable"), children: [
+      /* @__PURE__ */ jsx3(ImageOff, { "aria-hidden": "true" }),
+      props.alt ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageAltUnavailable", { alt: props.alt }) }) : labelledPlaceholder ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageUnavailable") }) : null
+    ] }) : /* @__PURE__ */ createElement(
+      "img",
       {
-        type: "button",
-        className: "tab-scroll-button",
-        "data-edge": "end",
-        tabIndex: -1,
-        "aria-label": translate("workbench.scrollTabsForward"),
-        title: translate("workbench.scrollTabsForward"),
-        onClick: () => page(1),
-        children: /* @__PURE__ */ jsx7(ChevronRight, { "aria-hidden": "true" })
+        ...props,
+        key: state.generation,
+        ref: imageRef,
+        src: state.url,
+        style: { ...props.style, visibility: state.phase === "ready" ? props.style?.visibility : "hidden" },
+        onLoad: () => setState((current) => ({ ...current, phase: "ready" })),
+        onError: () => setState((current) => current.phase === "waiting" || current.phase === "failed" ? current : { ...current, phase: "waiting" })
       }
-    ) : null
+    )),
+    unavailable ? /* @__PURE__ */ jsx3("span", { className: "image-recovery-error", onPointerDown: (event) => event.stopPropagation(), children: /* @__PURE__ */ jsx3(ErrorMark, { message: reason ?? translate("chat.imageUnavailable"), onRetry: () => retry(false) }) }) : null
   ] });
 }
 
-// src/components/graph-workspace/GraphResizablePanels.tsx
-import { GripVerticalIcon } from "lucide-react";
-import * as ResizablePrimitive from "react-resizable-panels";
-import { jsx as jsx8 } from "react/jsx-runtime";
-function classNames(...values) {
-  return values.filter(Boolean).join(" ");
+// src/components/graph-chat/graphChatShiki.ts
+var CSS_VARIABLES_SYNTAX_THEME = "pockymoe-css-variables";
+function syntaxThemeFor(dark, cssPalette) {
+  if (cssPalette) return CSS_VARIABLES_SYNTAX_THEME;
+  return dark ? "ayu-dark" : "github-light-default";
 }
-function ResizablePanelGroup({
+var GRAMMARS = {
+  javascript: () => import("shiki/langs/javascript.mjs"),
+  typescript: () => import("shiki/langs/typescript.mjs"),
+  tsx: () => import("shiki/langs/tsx.mjs"),
+  jsx: () => import("shiki/langs/jsx.mjs"),
+  python: () => import("shiki/langs/python.mjs"),
+  json: () => import("shiki/langs/json.mjs"),
+  bash: () => import("shiki/langs/bash.mjs"),
+  shellscript: () => import("shiki/langs/shellscript.mjs"),
+  yaml: () => import("shiki/langs/yaml.mjs"),
+  toml: () => import("shiki/langs/toml.mjs"),
+  markdown: () => import("shiki/langs/markdown.mjs"),
+  html: () => import("shiki/langs/html.mjs"),
+  css: () => import("shiki/langs/css.mjs"),
+  sql: () => import("shiki/langs/sql.mjs"),
+  csv: () => import("shiki/langs/csv.mjs"),
+  ruby: () => import("shiki/langs/ruby.mjs"),
+  rust: () => import("shiki/langs/rust.mjs"),
+  go: () => import("shiki/langs/go.mjs"),
+  java: () => import("shiki/langs/java.mjs"),
+  c: () => import("shiki/langs/c.mjs"),
+  cpp: () => import("shiki/langs/cpp.mjs"),
+  csharp: () => import("shiki/langs/csharp.mjs"),
+  xml: () => import("shiki/langs/xml.mjs")
+};
+var ALIASES = {
+  js: "javascript",
+  mjs: "javascript",
+  cjs: "javascript",
+  ts: "typescript",
+  mts: "typescript",
+  cts: "typescript",
+  py: "python",
+  pyi: "python",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  yml: "yaml",
+  md: "markdown",
+  mdx: "markdown",
+  htm: "html",
+  scss: "css",
+  less: "css",
+  rb: "ruby",
+  rs: "rust",
+  golang: "go",
+  "c++": "cpp",
+  cc: "cpp",
+  cxx: "cpp",
+  hpp: "cpp",
+  h: "c",
+  cs: "csharp",
+  "c#": "csharp",
+  svg: "xml",
+  jsonc: "json",
+  json5: "json"
+};
+var grammarForLanguage = (language) => {
+  const name = language.trim().toLowerCase();
+  const known = ALIASES[name] ?? name;
+  return known in GRAMMARS ? known : null;
+};
+var grammarOf = grammarForLanguage;
+var corePromise = null;
+var loading = /* @__PURE__ */ new Map();
+function core() {
+  corePromise ??= Promise.all([
+    import("shiki/core"),
+    import("shiki/engine/javascript"),
+    import("shiki/themes/github-light-default.mjs"),
+    import("shiki/themes/ayu-dark.mjs")
+  ]).then(([{ createHighlighterCore, createCssVariablesTheme }, { createJavaScriptRegexEngine }, light, dark]) => createHighlighterCore({
+    engine: createJavaScriptRegexEngine(),
+    themes: [
+      light.default,
+      dark.default,
+      createCssVariablesTheme({ name: CSS_VARIABLES_SYNTAX_THEME, variablePrefix: "--shiki-", fontStyle: true })
+    ],
+    langs: []
+  }));
+  return corePromise;
+}
+async function getGraphChatHighlighter(languages) {
+  const highlighter = await core();
+  const wanted = languages ? [...new Set(languages.map(grammarOf).filter((name) => name !== null))] : Object.keys(GRAMMARS);
+  await Promise.all(wanted.map((name) => {
+    let pending = loading.get(name);
+    if (!pending) {
+      pending = GRAMMARS[name]().then((grammar) => highlighter.loadLanguage(grammar.default)).catch(() => {
+        loading.delete(name);
+      });
+      loading.set(name, pending);
+    }
+    return pending;
+  }));
+  return highlighter;
+}
+function fencedLanguages(markdown) {
+  const names = /* @__PURE__ */ new Set();
+  for (const match of markdown.matchAll(/^[ \t]{0,3}(?:`{3,}|~{3,})[ \t]*([\w#+.-]+)/gm)) names.add(match[1]);
+  return [...names];
+}
+var hasFence = (markdown) => /^[ \t]{0,3}(?:`{3,}|~{3,})/m.test(markdown);
+var highlighted = /* @__PURE__ */ new Map();
+function highlightCode(highlighter, code, lang, theme) {
+  const key = `${theme}
+${lang}
+${code}`;
+  const known = highlighted.get(key);
+  if (known !== void 0) {
+    highlighted.delete(key);
+    highlighted.set(key, known);
+    return known;
+  }
+  let html;
+  try {
+    html = highlighter.codeToHtml(code, { lang, theme });
+  } catch {
+    html = highlighter.codeToHtml(code, { lang: "text", theme });
+  }
+  if (code.length < 2e5) {
+    highlighted.set(key, html);
+    if (highlighted.size > 300) highlighted.delete(highlighted.keys().next().value);
+  }
+  return html;
+}
+
+// src/components/graph-ui/Dialog.tsx
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { XIcon } from "lucide-react";
+
+// src/components/graph-ui/utils.ts
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+function cn(...inputs) {
+  return twMerge(clsx(inputs));
+}
+
+// src/components/graph-ui/Dialog.tsx
+import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+function Dialog({ ...props }) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Root, { "data-slot": "dialog", ...props });
+}
+function DialogTrigger({
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Trigger, { "data-slot": "dialog-trigger", ...props });
+}
+function DialogPortal({
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Portal, { "data-slot": "dialog-portal", ...props });
+}
+function DialogClose({
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Close, { "data-slot": "dialog-close", ...props });
+}
+function DialogOverlay({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx8(
-    ResizablePrimitive.PanelGroup,
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    DialogPrimitive.Overlay,
     {
-      "data-slot": "resizable-panel-group",
-      className: classNames(
-        "flex h-full w-full data-[panel-group-direction=vertical]:flex-col",
+      "data-slot": "dialog-overlay",
+      className: cn(
+        "fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
         className
       ),
       ...props
     }
   );
 }
-function ResizablePanel({
+function hasOpenConfirmDialog(target) {
+  return typeof document !== "undefined" && Boolean(
+    document.querySelector("[data-confirm-dialog]") || target instanceof Element && target.closest("[data-confirm-dialog]")
+  );
+}
+function DialogContent({
+  children,
+  className,
+  showCloseButton = true,
+  overlayClassName,
+  onPointerDownOutside,
+  onFocusOutside,
+  onInteractOutside,
+  onEscapeKeyDown,
   ...props
 }) {
-  return /* @__PURE__ */ jsx8(ResizablePrimitive.Panel, { "data-slot": "resizable-panel", ...props });
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsxs4(DialogPortal, { "data-slot": "dialog-portal", children: [
+    /* @__PURE__ */ jsx4(DialogOverlay, { className: overlayClassName }),
+    /* @__PURE__ */ jsxs4(
+      DialogPrimitive.Content,
+      {
+        "data-slot": "dialog-content",
+        className: cn(
+          "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg",
+          className
+        ),
+        onPointerDownOutside: (event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onPointerDownOutside?.(event);
+        },
+        onFocusOutside: (event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onFocusOutside?.(event);
+        },
+        onInteractOutside: (event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onInteractOutside?.(event);
+        },
+        onEscapeKeyDown: (event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onEscapeKeyDown?.(event);
+        },
+        ...props,
+        children: [
+          children,
+          showCloseButton ? /* @__PURE__ */ jsxs4(
+            DialogPrimitive.Close,
+            {
+              "data-slot": "dialog-close",
+              className: "absolute right-4 top-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              children: [
+                /* @__PURE__ */ jsx4(XIcon, { "data-icon": "close" }),
+                /* @__PURE__ */ jsx4("span", { className: "sr-only", children: translate("workbench.close") })
+              ]
+            }
+          ) : null
+        ]
+      }
+    )
+  ] });
 }
-function ResizableHandle({
-  withHandle,
+function DialogHeader({ className, ...props }) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    "div",
+    {
+      "data-slot": "dialog-header",
+      className: cn("flex flex-col gap-2 text-center sm:text-left", className),
+      ...props
+    }
+  );
+}
+function DialogTitle({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx8(
-    ResizablePrimitive.PanelResizeHandle,
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    DialogPrimitive.Title,
     {
-      "data-slot": "resizable-handle",
-      className: classNames(
-        "bg-border focus-visible:ring-ring relative flex w-px items-center justify-center after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:outline-hidden data-[panel-group-direction=vertical]:h-px data-[panel-group-direction=vertical]:w-full data-[panel-group-direction=vertical]:after:left-0 data-[panel-group-direction=vertical]:after:h-1 data-[panel-group-direction=vertical]:after:w-full data-[panel-group-direction=vertical]:after:translate-x-0 data-[panel-group-direction=vertical]:after:-translate-y-1/2 [&[data-panel-group-direction=vertical]>div]:rotate-90",
-        className
-      ),
-      ...props,
-      children: withHandle ? /* @__PURE__ */ jsx8("div", { className: "bg-border z-10 flex h-4 w-3 items-center justify-center rounded-xs border", children: /* @__PURE__ */ jsx8(GripVerticalIcon, { className: "size-2.5" }) }) : null
+      "data-slot": "dialog-title",
+      className: cn("text-lg font-semibold leading-none", className),
+      ...props
+    }
+  );
+}
+function DialogDescription({
+  className,
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    DialogPrimitive.Description,
+    {
+      "data-slot": "dialog-description",
+      className: cn("text-sm text-muted-foreground", className),
+      ...props
     }
   );
 }
@@ -1151,6 +963,449 @@ function collectAncestorPaths(path) {
     paths.push(segments.slice(0, index).join("/"));
   }
   return paths;
+}
+
+// src/components/graph-workspace/explorer/workspaceDocuments.ts
+var storeKey = /* @__PURE__ */ Symbol.for("remote-codex.workspace-documents");
+var documentGlobal = globalThis;
+var memory = documentGlobal[storeKey] ??= {
+  stores: /* @__PURE__ */ new Map(),
+  listeners: /* @__PURE__ */ new Set()
+};
+var documentStores = memory.stores;
+var documentListeners = memory.listeners;
+if (typeof window !== "undefined" && !memory.unloadInstalled) {
+  memory.unloadInstalled = true;
+  window.addEventListener("beforeunload", (event) => {
+    const protectedDocs = protectedWorkspaceDocuments();
+    const approval = memory.unloadApproval;
+    const approved = approval && approvalMatches(approval, protectedDocs);
+    if (approved) {
+      if (event.isTrusted) delete memory.unloadApproval;
+      return;
+    }
+    if (protectedDocs.length) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
+}
+function protectedWorkspaceDocuments() {
+  return [...documentStores.values()].flatMap((store) => [...store.values()]).filter(isProtected);
+}
+function getDirtyWorkspaceDocumentCount() {
+  return protectedWorkspaceDocuments().length;
+}
+function snapshotProtectedDocuments() {
+  return protectedWorkspaceDocuments().map((doc) => ({ doc, revision: doc.revision, content: doc.content, baseContent: doc.baseContent, phase: doc.phase }));
+}
+function approvalMatches(approval, documents = protectedWorkspaceDocuments()) {
+  return approval.length === documents.length && documents.every((doc) => approval.some((saved) => saved.doc === doc && saved.revision === doc.revision && saved.content === doc.content && saved.baseContent === doc.baseContent && saved.phase === doc.phase));
+}
+function approveWorkspaceDocumentUnloadOnce() {
+  memory.unloadApproval = snapshotProtectedDocuments();
+}
+function prepareWorkspaceDocumentUnloadApproval() {
+  const snapshot = snapshotProtectedDocuments();
+  return () => {
+    if (!approvalMatches(snapshot)) return false;
+    memory.unloadApproval = snapshot;
+    return true;
+  };
+}
+function revokeWorkspaceDocumentUnloadApproval() {
+  delete memory.unloadApproval;
+}
+function isProtected(doc) {
+  return doc.content !== doc.baseContent || ["saving", "unknown", "conflict"].includes(doc.phase);
+}
+function newDraft(key, snapshot) {
+  return {
+    key,
+    snapshot,
+    content: snapshot.content ?? "",
+    baseContent: snapshot.content ?? "",
+    revision: 0,
+    editing: false,
+    phase: "clean",
+    error: null
+  };
+}
+function editDraft(doc, content) {
+  return {
+    ...doc,
+    content,
+    revision: doc.revision + 1,
+    phase: ["saving", "conflict", "unknown"].includes(doc.phase) ? doc.phase : content === doc.baseContent ? "clean" : "dirty"
+  };
+}
+function settleSave(doc, receipt) {
+  const submitted = doc.submitted;
+  if (!submitted || submitted.operationId !== receipt.operationId || submitted.revision !== receipt.draftRevision)
+    return doc;
+  if (receipt.status === "saved" && receipt.contentHash && receipt.fileIdentity) {
+    return {
+      ...doc,
+      baseContent: submitted.content,
+      snapshot: {
+        ...doc.snapshot,
+        content: submitted.content,
+        contentHash: receipt.contentHash,
+        fileIdentity: receipt.fileIdentity,
+        size: receipt.size ?? doc.snapshot.size,
+        workspaceRevision: receipt.workspaceRevision ?? doc.snapshot.workspaceRevision,
+        encoding: receipt.encoding ?? doc.snapshot.encoding,
+        bom: receipt.bom ?? doc.snapshot.bom,
+        eol: receipt.eol ?? doc.snapshot.eol
+      },
+      phase: doc.content === submitted.content ? "clean" : "dirty",
+      submitted: void 0,
+      conflict: void 0,
+      needsVerification: false,
+      operationPending: false,
+      error: null
+    };
+  }
+  if (receipt.status === "conflict")
+    return {
+      ...doc,
+      phase: "conflict",
+      conflict: receipt.snapshot,
+      conflictFrom: "save",
+      submitted: void 0,
+      error: receipt.snapshot ? null : translate("files.safeMissing")
+    };
+  if (receipt.status === "failedBeforeWrite")
+    return {
+      ...doc,
+      phase: "error",
+      submitted: void 0,
+      snapshot: receipt.code === "forbidden" ? { ...doc.snapshot, readOnlyReason: "permissionDenied" } : doc.snapshot,
+      error: receipt.message ?? translate("files.failedToSaveFile")
+    };
+  return {
+    ...doc,
+    phase: "unknown",
+    operationPending: receipt.status === "pending",
+    error: translate(
+      receipt.status === "pending" ? "files.safeWaitBeforeLeave" : "files.safeUnknown"
+    )
+  };
+}
+function confirmWorkspaceDocumentLeave() {
+  const protectedDocs = [...documentStores.values()].flatMap((store) => [...store.values()]).filter(isProtected);
+  if (!protectedDocs.length) return true;
+  if (protectedDocs.some(
+    (doc) => doc.phase === "saving" || doc.phase === "unknown"
+  )) {
+    window.alert(translate("files.safeWaitBeforeLeave"));
+    return false;
+  }
+  if (!window.confirm(translate("files.safeLeave"))) return false;
+  for (const store of documentStores.values())
+    for (const [path, doc] of store)
+      if (isProtected(doc)) {
+        store.delete(path);
+        window.dispatchEvent(
+          new CustomEvent("workspace-model-release", { detail: doc.key })
+        );
+      }
+  for (const listener of documentListeners) listener();
+  return true;
+}
+function downloadDraft(doc, disk = false) {
+  const content = disk ? doc.conflict?.content : doc.content;
+  if (content == null) return;
+  const url = URL.createObjectURL(
+    new Blob([content], { type: "text/plain;charset=utf-8" })
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${doc.snapshot.name}.${disk ? "disk-snapshot" : "draft"}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// src/components/graph-ui/Tooltip.tsx
+import * as TooltipPrimitive from "@radix-ui/react-tooltip";
+import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+function TooltipProvider({
+  delayDuration = 0,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx5(
+    TooltipPrimitive.Provider,
+    {
+      "data-slot": "tooltip-provider",
+      delayDuration,
+      ...props
+    }
+  );
+}
+function Tooltip({ ...props }) {
+  return /* @__PURE__ */ jsx5(TooltipProvider, { children: /* @__PURE__ */ jsx5(TooltipPrimitive.Root, { "data-slot": "tooltip", ...props }) });
+}
+function TooltipTrigger({
+  ...props
+}) {
+  return /* @__PURE__ */ jsx5(TooltipPrimitive.Trigger, { "data-slot": "tooltip-trigger", ...props });
+}
+function TooltipContent({
+  children,
+  className,
+  sideOffset = 0,
+  arrowStyle,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx5(TooltipPrimitive.Portal, { children: /* @__PURE__ */ jsxs5(
+    TooltipPrimitive.Content,
+    {
+      "data-slot": "tooltip-content",
+      sideOffset,
+      className: cn(
+        "z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md bg-foreground px-3 py-1.5 text-balance text-xs text-background animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+        className
+      ),
+      ...props,
+      children: [
+        children,
+        /* @__PURE__ */ jsx5(TooltipPrimitive.Arrow, { "data-slot": "tooltip-arrow", width: 10, height: 5, className: "fill-foreground", style: arrowStyle })
+      ]
+    }
+  ) });
+}
+
+// src/components/RenameDialog.tsx
+import { useRef as useRef3 } from "react";
+import { createPortal } from "react-dom";
+import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
+function RenameDialog({
+  open,
+  title,
+  label,
+  value,
+  busy = false,
+  error,
+  description,
+  submitLabel,
+  onChange,
+  onCancel,
+  onSubmit
+}) {
+  useI18n();
+  const windowRef = useRef3(null);
+  useModalFocus(windowRef, open, busy ? void 0 : onCancel, "input");
+  if (!open) {
+    return null;
+  }
+  function handleSubmit(event) {
+    event.preventDefault();
+    void onSubmit();
+  }
+  return createPortal(
+    /* @__PURE__ */ jsxs6("div", { className: "fixed inset-0 z-[95] flex items-end justify-center p-0 sm:items-center sm:p-6", children: [
+      /* @__PURE__ */ jsx6(
+        "button",
+        {
+          type: "button",
+          "aria-label": translate("workbench.closeRenameDialog"),
+          onClick: onCancel,
+          disabled: busy,
+          className: "absolute inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm disabled:cursor-not-allowed"
+        }
+      ),
+      /* @__PURE__ */ jsxs6(
+        "form",
+        {
+          ref: windowRef,
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-label": title,
+          onSubmit: handleSubmit,
+          onKeyDown: (event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              if (!busy) onCancel();
+            }
+          },
+          className: "relative z-[1] w-full max-w-md rounded-t-2xl border border-b-0 border-[var(--theme-border)] bg-[var(--theme-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--theme-fg)] shadow-[var(--theme-shadow)] sm:rounded-xl sm:border-b sm:p-6",
+          children: [
+            /* @__PURE__ */ jsxs6("div", { className: "flex items-start justify-between gap-3", children: [
+              /* @__PURE__ */ jsxs6("div", { className: "min-w-0 flex-1", children: [
+                /* @__PURE__ */ jsx6("p", { className: "text-sm font-medium", children: title }),
+                description ? /* @__PURE__ */ jsx6("p", { className: "mt-1 text-sm text-[var(--theme-fg-muted)]", children: description }) : null
+              ] }),
+              /* @__PURE__ */ jsx6(
+                "button",
+                {
+                  type: "button",
+                  "aria-label": translate("workbench.closeDialog"),
+                  onClick: onCancel,
+                  disabled: busy,
+                  className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
+                  children: /* @__PURE__ */ jsx6("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx6("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsxs6("div", { className: "mt-5", children: [
+              /* @__PURE__ */ jsx6("label", { htmlFor: "rename-dialog-input", className: "text-sm font-medium", children: label }),
+              /* @__PURE__ */ jsx6(
+                "input",
+                {
+                  id: "rename-dialog-input",
+                  "aria-label": label,
+                  autoFocus: true,
+                  value,
+                  onChange: (event) => onChange(event.target.value),
+                  className: "mt-2 w-full rounded-md border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-3 text-[var(--theme-fg)] outline-none transition focus:border-[var(--theme-accent-solid)]"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsxs6("div", { className: "mt-5 flex items-center justify-end gap-2", children: [
+              /* @__PURE__ */ jsx6(
+                "button",
+                {
+                  type: "button",
+                  onClick: onCancel,
+                  disabled: busy,
+                  className: "rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg-soft)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
+                  children: translate("workbench.cancel")
+                }
+              ),
+              /* @__PURE__ */ jsx6(
+                "button",
+                {
+                  type: "submit",
+                  disabled: busy || !value.trim(),
+                  className: "ui-action-success rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed",
+                  children: submitLabel ?? translate("workbench.save")
+                }
+              ),
+              error ? /* @__PURE__ */ jsx6(ErrorMark, { message: error }) : null
+            ] })
+          ]
+        }
+      )
+    ] }),
+    document.body
+  );
+}
+
+// src/components/useTabScrollEdges.ts
+import { useLayoutEffect as useLayoutEffect2, useState as useState3 } from "react";
+function useTabScrollEdges(ref) {
+  const [edges, setEdges] = useState3({ start: false, end: false });
+  useLayoutEffect2(() => {
+    const element = ref.current;
+    if (!element) return;
+    const update = () => {
+      const start = element.scrollLeft > 2;
+      const end = element.scrollWidth - element.clientWidth - element.scrollLeft > 2;
+      setEdges((current) => current.start === start && current.end === end ? current : { start, end });
+    };
+    update();
+    element.addEventListener("scroll", update, { passive: true });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    resize?.observe(element);
+    const mutation = new MutationObserver(update);
+    mutation.observe(element, { childList: true, subtree: true, characterData: true });
+    window.addEventListener("resize", update);
+    return () => {
+      element.removeEventListener("scroll", update);
+      resize?.disconnect();
+      mutation.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [ref]);
+  return { "data-overflow-start": edges.start, "data-overflow-end": edges.end };
+}
+
+// src/components/TabScrollButtons.tsx
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Fragment, jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
+function TabScrollButtons({ targetRef, edges }) {
+  useI18n();
+  const page = (direction) => {
+    const strip = targetRef.current;
+    if (!strip) return;
+    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    strip.scrollBy({ left: direction * Math.max(80, strip.clientWidth * 0.8), behavior: smooth ? "smooth" : "auto" });
+  };
+  return /* @__PURE__ */ jsxs7(Fragment, { children: [
+    edges["data-overflow-start"] ? /* @__PURE__ */ jsx7(
+      "button",
+      {
+        type: "button",
+        className: "tab-scroll-button",
+        "data-edge": "start",
+        tabIndex: -1,
+        "aria-label": translate("workbench.scrollTabsBack"),
+        title: translate("workbench.scrollTabsBack"),
+        onClick: () => page(-1),
+        children: /* @__PURE__ */ jsx7(ChevronLeft, { "aria-hidden": "true" })
+      }
+    ) : null,
+    edges["data-overflow-end"] ? /* @__PURE__ */ jsx7(
+      "button",
+      {
+        type: "button",
+        className: "tab-scroll-button",
+        "data-edge": "end",
+        tabIndex: -1,
+        "aria-label": translate("workbench.scrollTabsForward"),
+        title: translate("workbench.scrollTabsForward"),
+        onClick: () => page(1),
+        children: /* @__PURE__ */ jsx7(ChevronRight, { "aria-hidden": "true" })
+      }
+    ) : null
+  ] });
+}
+
+// src/components/graph-workspace/GraphResizablePanels.tsx
+import { GripVerticalIcon } from "lucide-react";
+import * as ResizablePrimitive from "react-resizable-panels";
+import { jsx as jsx8 } from "react/jsx-runtime";
+function classNames(...values) {
+  return values.filter(Boolean).join(" ");
+}
+function ResizablePanelGroup({
+  className,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx8(
+    ResizablePrimitive.PanelGroup,
+    {
+      "data-slot": "resizable-panel-group",
+      className: classNames(
+        "flex h-full w-full data-[panel-group-direction=vertical]:flex-col",
+        className
+      ),
+      ...props
+    }
+  );
+}
+function ResizablePanel({
+  ...props
+}) {
+  return /* @__PURE__ */ jsx8(ResizablePrimitive.Panel, { "data-slot": "resizable-panel", ...props });
+}
+function ResizableHandle({
+  withHandle,
+  className,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx8(
+    ResizablePrimitive.PanelResizeHandle,
+    {
+      "data-slot": "resizable-handle",
+      className: classNames(
+        "bg-border focus-visible:ring-ring relative flex w-px items-center justify-center after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:outline-hidden data-[panel-group-direction=vertical]:h-px data-[panel-group-direction=vertical]:w-full data-[panel-group-direction=vertical]:after:left-0 data-[panel-group-direction=vertical]:after:h-1 data-[panel-group-direction=vertical]:after:w-full data-[panel-group-direction=vertical]:after:translate-x-0 data-[panel-group-direction=vertical]:after:-translate-y-1/2 [&[data-panel-group-direction=vertical]>div]:rotate-90",
+        className
+      ),
+      ...props,
+      children: withHandle ? /* @__PURE__ */ jsx8("div", { className: "bg-border z-10 flex h-4 w-3 items-center justify-center rounded-xs border", children: /* @__PURE__ */ jsx8(GripVerticalIcon, { className: "size-2.5" }) }) : null
+    }
+  );
 }
 
 // src/components/ZoomableImage.tsx
@@ -1497,6 +1752,7 @@ function ZoomableImage({
   className,
   fullSrc,
   loading: loading2,
+  resolveSrc,
   src,
   width,
   height
@@ -1508,7 +1764,7 @@ function ZoomableImage({
   const insideLink = useContext2(MarkdownImageLinkContext);
   const dimension = (value) => typeof value === "number" ? value : value && /^\d+(?:\.\d+)?%?$/.test(value) ? value.endsWith("%") ? value : Number(value) : void 0;
   const imageStyle = { width: dimension(width), height: dimension(height) };
-  const imageProps = { src, alt, className, loading: loading2, style: imageStyle };
+  const imageProps = { src, resolveSrc, alt, className, loading: loading2, style: imageStyle };
   function closeLightbox() {
     setOpen(false);
     window.requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
@@ -1535,6 +1791,7 @@ function ZoomableImage({
       GraphWorkspaceImageLightbox,
       {
         src: fullSrc || src,
+        resolveSrc: fullSrc ? void 0 : resolveSrc,
         alt,
         gallery,
         onClose: closeLightbox
@@ -1670,133 +1927,6 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
   ] });
 }
 
-// src/components/graph-chat/graphChatShiki.ts
-var CSS_VARIABLES_SYNTAX_THEME = "pockymoe-css-variables";
-function syntaxThemeFor(dark, cssPalette) {
-  if (cssPalette) return CSS_VARIABLES_SYNTAX_THEME;
-  return dark ? "ayu-dark" : "github-light-default";
-}
-var GRAMMARS = {
-  javascript: () => import("shiki/langs/javascript.mjs"),
-  typescript: () => import("shiki/langs/typescript.mjs"),
-  tsx: () => import("shiki/langs/tsx.mjs"),
-  jsx: () => import("shiki/langs/jsx.mjs"),
-  python: () => import("shiki/langs/python.mjs"),
-  json: () => import("shiki/langs/json.mjs"),
-  bash: () => import("shiki/langs/bash.mjs"),
-  shellscript: () => import("shiki/langs/shellscript.mjs"),
-  yaml: () => import("shiki/langs/yaml.mjs"),
-  toml: () => import("shiki/langs/toml.mjs"),
-  markdown: () => import("shiki/langs/markdown.mjs"),
-  html: () => import("shiki/langs/html.mjs"),
-  css: () => import("shiki/langs/css.mjs"),
-  sql: () => import("shiki/langs/sql.mjs"),
-  csv: () => import("shiki/langs/csv.mjs"),
-  ruby: () => import("shiki/langs/ruby.mjs"),
-  rust: () => import("shiki/langs/rust.mjs"),
-  go: () => import("shiki/langs/go.mjs"),
-  java: () => import("shiki/langs/java.mjs"),
-  c: () => import("shiki/langs/c.mjs"),
-  cpp: () => import("shiki/langs/cpp.mjs"),
-  csharp: () => import("shiki/langs/csharp.mjs"),
-  xml: () => import("shiki/langs/xml.mjs")
-};
-var ALIASES = {
-  js: "javascript",
-  mjs: "javascript",
-  cjs: "javascript",
-  ts: "typescript",
-  mts: "typescript",
-  cts: "typescript",
-  py: "python",
-  sh: "bash",
-  shell: "bash",
-  zsh: "bash",
-  yml: "yaml",
-  md: "markdown",
-  htm: "html",
-  rb: "ruby",
-  rs: "rust",
-  golang: "go",
-  "c++": "cpp",
-  cc: "cpp",
-  hpp: "cpp",
-  h: "c",
-  cs: "csharp",
-  "c#": "csharp",
-  svg: "xml",
-  jsonc: "json",
-  json5: "json"
-};
-var grammarOf = (language) => {
-  const name = language.trim().toLowerCase();
-  const known = ALIASES[name] ?? name;
-  return known in GRAMMARS ? known : null;
-};
-var corePromise = null;
-var loading = /* @__PURE__ */ new Map();
-function core() {
-  corePromise ??= Promise.all([
-    import("shiki/core"),
-    import("shiki/engine/javascript"),
-    import("shiki/themes/github-light-default.mjs"),
-    import("shiki/themes/ayu-dark.mjs")
-  ]).then(([{ createHighlighterCore, createCssVariablesTheme }, { createJavaScriptRegexEngine }, light, dark]) => createHighlighterCore({
-    engine: createJavaScriptRegexEngine(),
-    themes: [
-      light.default,
-      dark.default,
-      createCssVariablesTheme({ name: CSS_VARIABLES_SYNTAX_THEME, variablePrefix: "--shiki-", fontStyle: true })
-    ],
-    langs: []
-  }));
-  return corePromise;
-}
-async function getGraphChatHighlighter(languages) {
-  const highlighter = await core();
-  const wanted = languages ? [...new Set(languages.map(grammarOf).filter((name) => name !== null))] : Object.keys(GRAMMARS);
-  await Promise.all(wanted.map((name) => {
-    let pending = loading.get(name);
-    if (!pending) {
-      pending = GRAMMARS[name]().then((grammar) => highlighter.loadLanguage(grammar.default)).catch(() => {
-        loading.delete(name);
-      });
-      loading.set(name, pending);
-    }
-    return pending;
-  }));
-  return highlighter;
-}
-function fencedLanguages(markdown) {
-  const names = /* @__PURE__ */ new Set();
-  for (const match of markdown.matchAll(/^[ \t]{0,3}(?:`{3,}|~{3,})[ \t]*([\w#+.-]+)/gm)) names.add(match[1]);
-  return [...names];
-}
-var hasFence = (markdown) => /^[ \t]{0,3}(?:`{3,}|~{3,})/m.test(markdown);
-var highlighted = /* @__PURE__ */ new Map();
-function highlightCode(highlighter, code, lang, theme) {
-  const key = `${theme}
-${lang}
-${code}`;
-  const known = highlighted.get(key);
-  if (known !== void 0) {
-    highlighted.delete(key);
-    highlighted.set(key, known);
-    return known;
-  }
-  let html;
-  try {
-    html = highlighter.codeToHtml(code, { lang, theme });
-  } catch {
-    html = highlighter.codeToHtml(code, { lang: "text", theme });
-  }
-  if (code.length < 2e5) {
-    highlighted.set(key, html);
-    if (highlighted.size > 300) highlighted.delete(highlighted.keys().next().value);
-  }
-  return html;
-}
-
 // src/components/workbench/FilePanelContext.tsx
 import { createContext as createContext3, useContext as useContext3 } from "react";
 var FilePanelContext = createContext3(null);
@@ -1870,7 +2000,9 @@ export {
   externalLinkProps,
   markdownHtmlPlugins,
   WorkspaceFileLink,
+  CSS_VARIABLES_SYNTAX_THEME,
   syntaxThemeFor,
+  grammarForLanguage,
   getGraphChatHighlighter,
   fencedLanguages,
   hasFence,

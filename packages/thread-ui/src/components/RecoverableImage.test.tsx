@@ -84,7 +84,7 @@ it('falls back to a freshly resolved original after thumbnail decoding fails', a
 });
 it('diagnoses the actual final URL once per failure and shows the short reason', async () => {
   vi.useFakeTimers();
-  const diagnose = vi.fn(async () => 'File not found');
+  const diagnose = vi.fn(async (_url: string) => 'File not found');
   act(() => root.render(<ImageDiagnosisProvider value={diagnose}><RecoverableImage src="/missing.png" alt="Photo" /></ImageDiagnosisProvider>));
   await exhaustImageErrors();
   expect(diagnose).toHaveBeenCalledOnce();
@@ -177,7 +177,7 @@ it('recovers across extended backoff on transient 429 errors while keeping one o
 it('stops after two attempts on definitive 404 errors and diagnoses the real HTTP URL', async () => {
   vi.useFakeTimers();
   const read = vi.fn(async () => { throw Object.assign(new Error('Not found'), { statusCode: 404 }); });
-  const diagnose = vi.fn(async () => 'File not found');
+  const diagnose = vi.fn(async (_url: string) => 'File not found');
   act(() => root.render(
     <ImageDiagnosisProvider value={diagnose}>
       <ImageFallbackProvider value={read}>

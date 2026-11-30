@@ -130,6 +130,8 @@ interface ThreadTimelineAdapter {
         variant?: ThreadImageAssetVariant;
     }) => string;
     resolveHref?: (href: string) => string;
+    /** True while local file/image permissions are still loading. */
+    resolveHrefPending?: boolean;
     onOpenLinkedThread?: (threadId: string) => void;
     /** An address for a thread on this device, so links to it can open in a new tab. */
     getThreadHref?: (threadId: string) => string;
@@ -355,6 +357,8 @@ interface ThreadDetailUiAdapter {
         line?: number;
     }) => void;
     workspace?: ThreadWorkspaceAdapter | null;
+    /** True while workspace/linked-file permissions are still loading, so local images wait instead of requesting raw paths. */
+    workspacePending?: boolean;
     shell?: ThreadShellAdapter | null;
 }
 /** Safe small-file editing is an explicit capability, never a legacy PUT option. */

@@ -5,7 +5,7 @@ import {
 import {
   translate,
   useI18n
-} from "./chunk-TRGTUKUK.js";
+} from "./chunk-JIHCNENW.js";
 
 // src/components/copy/ErrorMark.tsx
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -159,18 +159,27 @@ function useModalFocus(windowRef, open, onClose, initial) {
     const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const visible = (element) => element.offsetParent !== null || element.getClientRects().length > 0;
     const focusables = () => [...root.querySelectorAll(FOCUSABLE)].filter(visible);
-    const frame = requestAnimationFrame(() => {
+    const moveInitialFocus = () => {
       if (root.contains(document.activeElement)) return;
       const target = (initial ? root.querySelector(initial) : null) ?? focusables()[0] ?? root;
       target.focus();
-    });
+    };
+    moveInitialFocus();
+    const frame = requestAnimationFrame(moveInitialFocus);
     const key = (event) => {
       const active = document.activeElement;
-      if (active && !root.contains(active) && active.closest('[role="dialog"], [role="alertdialog"], [role="menu"]')) return;
+      const activeLayer = active && !root.contains(active) ? active.closest('[role="dialog"], [role="alertdialog"], [role="menu"]') : null;
+      if (activeLayer) {
+        const rootIsConfirm = Boolean(root.closest("[data-confirm-dialog]"));
+        const activeIsConfirm = Boolean(activeLayer.closest("[data-confirm-dialog]"));
+        const activeIsAbove = activeIsConfirm && !rootIsConfirm || rootIsConfirm === activeIsConfirm && Boolean(root.compareDocumentPosition(activeLayer) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (activeIsAbove) return;
+      }
       if (event.key === "Escape" && document.querySelector(".error-mark-bubble")) return;
       if (event.key === "Escape" && close.current) {
         event.preventDefault();
         event.stopPropagation();
+        event.stopImmediatePropagation();
         close.current();
         return;
       }
@@ -200,6 +209,7 @@ function useModalFocus(windowRef, open, onClose, initial) {
 }
 
 // src/components/ConfirmDialog.tsx
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useRef as useRef3 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
@@ -225,81 +235,106 @@ function ConfirmDialog({
     return null;
   }
   return createPortal2(
-    /* @__PURE__ */ jsxs2("div", { className: "fixed inset-0 z-[95] flex items-end justify-center p-0 sm:items-center sm:p-6", children: [
-      /* @__PURE__ */ jsx2(
-        "button",
-        {
-          type: "button",
-          "aria-label": translate("workbench.closeConfirmationDialog"),
-          onClick: onCancel,
-          disabled: busy,
-          className: "absolute inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm disabled:cursor-not-allowed"
-        }
-      ),
-      /* @__PURE__ */ jsxs2(
-        "div",
-        {
-          ref: windowRef,
-          role: "dialog",
-          "aria-modal": "true",
-          "aria-label": title,
-          className: "relative z-[1] w-full max-w-md rounded-t-2xl border border-b-0 border-[var(--theme-border)] bg-[var(--theme-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--theme-fg)] shadow-[var(--theme-shadow)] sm:rounded-xl sm:border-b sm:p-6",
-          children: [
-            /* @__PURE__ */ jsxs2("div", { className: "flex items-start justify-between gap-3", children: [
-              /* @__PURE__ */ jsxs2("div", { className: "min-w-0 flex-1", children: [
-                /* @__PURE__ */ jsx2("p", { className: "text-sm font-medium", children: title }),
-                /* @__PURE__ */ jsx2("p", { tabIndex: 0, className: "mt-2 max-h-[min(45dvh,20rem)] overflow-y-auto whitespace-pre-line text-sm leading-6 text-[var(--theme-fg-muted)]", style: { overflowWrap: "anywhere" }, children: description })
-              ] }),
-              /* @__PURE__ */ jsx2(
-                "button",
+    /* @__PURE__ */ jsx2(DialogPrimitive.Root, { open, modal: false, children: /* @__PURE__ */ jsxs2(
+      "div",
+      {
+        "data-confirm-dialog": "true",
+        className: "fixed inset-0 z-[250] pointer-events-auto flex items-end justify-center p-0 sm:items-center sm:p-6",
+        style: { zIndex: 250, pointerEvents: "auto" },
+        children: [
+          /* @__PURE__ */ jsx2(
+            "button",
+            {
+              type: "button",
+              tabIndex: -1,
+              "aria-label": translate("workbench.closeConfirmationDialog"),
+              onClick: onCancel,
+              disabled: busy,
+              className: "absolute inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm disabled:cursor-not-allowed"
+            }
+          ),
+          /* @__PURE__ */ jsx2(
+            DialogPrimitive.Content,
+            {
+              asChild: true,
+              onOpenAutoFocus: (event) => {
+                event.preventDefault();
+                const target = windowRef.current?.querySelector("[data-initial-focus]:not(:disabled)");
+                (target ?? windowRef.current)?.focus();
+              },
+              onCloseAutoFocus: (event) => event.preventDefault(),
+              onPointerDownOutside: (event) => event.preventDefault(),
+              onFocusOutside: (event) => event.preventDefault(),
+              onInteractOutside: (event) => event.preventDefault(),
+              onEscapeKeyDown: (event) => event.preventDefault(),
+              children: /* @__PURE__ */ jsxs2(
+                "div",
                 {
-                  type: "button",
-                  "aria-label": translate("workbench.closeDialog"),
-                  onClick: onCancel,
-                  disabled: busy,
-                  className: "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: /* @__PURE__ */ jsx2("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx2("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                  ref: windowRef,
+                  role: "dialog",
+                  "aria-modal": "true",
+                  "aria-label": title,
+                  className: "relative z-[1] w-full max-w-md rounded-t-2xl border border-b-0 border-[var(--theme-border)] bg-[var(--theme-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--theme-fg)] shadow-[var(--theme-shadow)] sm:rounded-xl sm:border-b sm:p-6",
+                  children: [
+                    /* @__PURE__ */ jsxs2("div", { className: "flex items-start justify-between gap-3", children: [
+                      /* @__PURE__ */ jsxs2("div", { className: "min-w-0 flex-1", children: [
+                        /* @__PURE__ */ jsx2(DialogPrimitive.Title, { asChild: true, children: /* @__PURE__ */ jsx2("p", { className: "text-sm font-medium", children: title }) }),
+                        /* @__PURE__ */ jsx2(DialogPrimitive.Description, { asChild: true, children: /* @__PURE__ */ jsx2("p", { tabIndex: 0, className: "mt-2 max-h-[min(45dvh,20rem)] overflow-y-auto whitespace-pre-line text-sm leading-6 text-[var(--theme-fg-muted)]", style: { overflowWrap: "anywhere" }, children: description }) })
+                      ] }),
+                      /* @__PURE__ */ jsx2(
+                        "button",
+                        {
+                          type: "button",
+                          "aria-label": translate("workbench.closeDialog"),
+                          onClick: onCancel,
+                          disabled: busy,
+                          className: "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
+                          children: /* @__PURE__ */ jsx2("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx2("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsxs2("div", { className: "mt-5 flex flex-wrap items-center justify-end gap-2", children: [
+                      /* @__PURE__ */ jsx2(
+                        "button",
+                        {
+                          type: "button",
+                          "data-initial-focus": "",
+                          onClick: onCancel,
+                          disabled: busy,
+                          className: "min-h-10 rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg-soft)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
+                          children: cancelLabel ?? translate("workbench.cancel")
+                        }
+                      ),
+                      secondaryLabel && onSecondary ? /* @__PURE__ */ jsx2(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => void onSecondary(),
+                          disabled: busy,
+                          className: "min-h-10 rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
+                          children: secondaryLabel
+                        }
+                      ) : null,
+                      /* @__PURE__ */ jsx2(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => void onConfirm(),
+                          disabled: busy,
+                          className: `${tone === "primary" ? "ui-action-primary" : "ui-action-danger"} min-h-10 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed`,
+                          children: busy ? busyLabel : confirmLabel
+                        }
+                      ),
+                      error ? /* @__PURE__ */ jsx2(ErrorMark, { message: error }) : null
+                    ] })
+                  ]
                 }
               )
-            ] }),
-            /* @__PURE__ */ jsxs2("div", { className: "mt-5 flex flex-wrap items-center justify-end gap-2", children: [
-              /* @__PURE__ */ jsx2(
-                "button",
-                {
-                  type: "button",
-                  "data-initial-focus": "",
-                  onClick: onCancel,
-                  disabled: busy,
-                  className: "min-h-10 rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg-soft)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: cancelLabel ?? translate("workbench.cancel")
-                }
-              ),
-              secondaryLabel && onSecondary ? /* @__PURE__ */ jsx2(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => void onSecondary(),
-                  disabled: busy,
-                  className: "min-h-10 rounded-md border border-[var(--theme-border)] px-4 py-2 text-sm font-medium text-[var(--theme-fg)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: secondaryLabel
-                }
-              ) : null,
-              /* @__PURE__ */ jsx2(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => void onConfirm(),
-                  disabled: busy,
-                  className: `${tone === "primary" ? "ui-action-primary" : "ui-action-danger"} min-h-10 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed`,
-                  children: busy ? busyLabel : confirmLabel
-                }
-              ),
-              error ? /* @__PURE__ */ jsx2(ErrorMark, { message: error }) : null
-            ] })
-          ]
-        }
-      )
-    ] }),
+            }
+          )
+        ]
+      }
+    ) }),
     document.body
   );
 }

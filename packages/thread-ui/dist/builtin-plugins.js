@@ -2,20 +2,20 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-KRLT4X3S.js";
+} from "./chunk-JDS2HRP2.js";
 import {
   CopyButton,
   ErrorMark,
   confirmAsync,
   isMacPlatform
-} from "./chunk-WAAIUBJ2.js";
+} from "./chunk-K3SBWWAP.js";
 import "./chunk-JIPNJR2N.js";
 import {
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-TRGTUKUK.js";
+} from "./chunk-JIHCNENW.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
@@ -1909,7 +1909,7 @@ function TerminalSettings() {
       /* @__PURE__ */ jsx11("b", { children: label }),
       /* @__PURE__ */ jsx11("small", { children: hint })
     ] }),
-    /* @__PURE__ */ jsx11("input", { type: "checkbox", checked: preferences[key], onChange: (event) => setTerminalPreferences({ [key]: event.target.checked }) })
+    /* @__PURE__ */ jsx11("input", { type: "checkbox", "data-switch": "", checked: preferences[key], onChange: (event) => setTerminalPreferences({ [key]: event.target.checked }) })
   ] });
   return /* @__PURE__ */ jsxs8("div", { className: "terminal-settings", children: [
     toggle("copyOnSelect", translate("files.terminalCopyOnSelect"), translate("files.terminalCopyOnSelectHint")),

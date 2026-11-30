@@ -2,20 +2,20 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-57RH57UL.js";
+} from "./chunk-Y4DBGCJK.js";
 import {
   CopyButton,
   ErrorMark,
   confirmAsync,
   isMacPlatform
-} from "./chunk-PYQKACYL.js";
+} from "./chunk-VPE2O2XB.js";
 import "./chunk-JIPNJR2N.js";
 import {
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-U6YUOMBH.js";
+} from "./chunk-FCTFNSB7.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
@@ -926,7 +926,7 @@ var KINDS = ["status", "result", "question", "task"];
 var MAX_RULES = 50;
 var MAX_PATTERN = 500;
 var TEMPLATE_MAX = 4e3;
-var DEFAULT_SUBJECT = "Plane {identifier}: {title}";
+var DEFAULT_SUBJECT = "Plane {identifier}: {event}";
 var DEFAULT_BODY = 'Plane work item {identifier} matched rule "{rule}" ({event}). Link: {url}';
 var BODY_FIELDS = ["identifier", "url", "project", "priority", "stateGroup", "event", "rule", "workItemId", "changedFields", "origin"];
 var FREE_TEXT_FIELDS = ["title", "state", "labels", "assignees", "actor", "projectName"];
@@ -1309,9 +1309,24 @@ function PlaneStatus({ status, failed, refreshing, onRefresh }) {
           /* @__PURE__ */ jsxs5("dd", { children: [
             t("plane.budget", { used: api.requestsLastCycle ?? 0, perMinute: api.requestsPerMinute ?? 0, interval: api.intervalSeconds ?? 0 }),
             api.nextPollAt ? ` \xB7 ${t("plane.nextPoll", { time: when(api.nextPollAt) })}` : "",
-            api.backoffUntil ? ` \xB7 ${t("plane.rateLimited", { time: when(api.backoffUntil) })}` : ""
+            api.backoffUntil ? ` \xB7 ${t("plane.rateLimited", { time: when(api.backoffUntil) })}` : "",
+            api.sweeping ? ` \xB7 ${t("plane.sweeping")}` : ""
           ] })
-        ] })
+        ] }),
+        api?.projectErrors?.length ? /* @__PURE__ */ jsxs5("div", { children: [
+          /* @__PURE__ */ jsx7("dt", { children: t("plane.statusProjects") }),
+          /* @__PURE__ */ jsxs5("dd", { children: [
+            /* @__PURE__ */ jsx7("span", { children: t("plane.projectsUnreadable", { count: api.projectErrors.length }) }),
+            /* @__PURE__ */ jsx7(
+              ErrorMark,
+              {
+                message: t("plane.projectsUnreadable", { count: api.projectErrors.length }),
+                detail: api.projectErrors.map((p) => `${p.project}: ${p.error}`).join("\n"),
+                announce: false
+              }
+            )
+          ] })
+        ] }) : null
       ] }),
       status.rules.length > 0 && /* @__PURE__ */ jsx7("ul", { className: "plane-status-rules", "aria-label": t("plane.statusRules"), children: status.rules.map((rule) => /* @__PURE__ */ jsxs5("li", { children: [
         /* @__PURE__ */ jsx7("span", { className: "plane-status-rule-name", children: rule.name }),

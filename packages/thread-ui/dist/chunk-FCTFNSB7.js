@@ -5991,7 +5991,10 @@ var planeEn = {
   "plane.dryRunSkip": "matches, but would not send: {{reason}}",
   "plane.dryRunNoMatch": "no match: {{reason}}",
   "plane.dryRunSubject": "Subject:",
-  "plane.dryRunCopy": "Copy message"
+  "plane.dryRunCopy": "Copy message",
+  "plane.sweeping": "catching up on many changes",
+  "plane.statusProjects": "Projects",
+  "plane.projectsUnreadable": "{{count}} not readable with this key"
 };
 
 // src/i18n/orgs.en.ts
@@ -12304,7 +12307,10 @@ var planeZhCN = {
   "plane.dryRunSkip": "\u547D\u4E2D\uFF0C\u4F46\u4E0D\u4F1A\u53D1\u51FA\uFF1A{{reason}}",
   "plane.dryRunNoMatch": "\u4E0D\u547D\u4E2D\uFF1A{{reason}}",
   "plane.dryRunSubject": "\u4E3B\u9898\uFF1A",
-  "plane.dryRunCopy": "\u590D\u5236\u6D88\u606F"
+  "plane.dryRunCopy": "\u590D\u5236\u6D88\u606F",
+  "plane.sweeping": "\u6B63\u5728\u8865\u8BFB\u5927\u91CF\u53D8\u5316",
+  "plane.statusProjects": "\u9879\u76EE",
+  "plane.projectsUnreadable": "{{count}} \u4E2A\u9879\u76EE\u8FD9\u4E2A\u5BC6\u94A5\u8BFB\u4E0D\u5230"
 };
 
 // src/i18n/orgs.zh-CN.ts

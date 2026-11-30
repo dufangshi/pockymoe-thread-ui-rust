@@ -1136,6 +1136,9 @@ declare const en: {
     readonly "plane.dryRunNoMatch": string;
     readonly "plane.dryRunSubject": string;
     readonly "plane.dryRunCopy": string;
+    readonly "plane.sweeping": string;
+    readonly "plane.statusProjects": string;
+    readonly "plane.projectsUnreadable": string;
     readonly "vscode.tab": "VS Code";
     readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
     readonly "vscode.title": "Remote Tunnel";
@@ -8842,6 +8845,9 @@ declare const zhCN: {
     "plane.dryRunNoMatch": string;
     "plane.dryRunSubject": string;
     "plane.dryRunCopy": string;
+    "plane.sweeping": string;
+    "plane.statusProjects": string;
+    "plane.projectsUnreadable": string;
     "vscode.tab": string;
     "vscode.tabDescription": string;
     "vscode.title": string;
@@ -15286,6 +15292,9 @@ declare const resources: {
         readonly "plane.dryRunNoMatch": string;
         readonly "plane.dryRunSubject": string;
         readonly "plane.dryRunCopy": string;
+        readonly "plane.sweeping": string;
+        readonly "plane.statusProjects": string;
+        readonly "plane.projectsUnreadable": string;
         readonly "vscode.tab": "VS Code";
         readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
         readonly "vscode.title": "Remote Tunnel";
@@ -22991,6 +23000,9 @@ declare const resources: {
         "plane.dryRunNoMatch": string;
         "plane.dryRunSubject": string;
         "plane.dryRunCopy": string;
+        "plane.sweeping": string;
+        "plane.statusProjects": string;
+        "plane.projectsUnreadable": string;
         "vscode.tab": string;
         "vscode.tabDescription": string;
         "vscode.title": string;

@@ -717,4 +717,6 @@ export const workbenchZhCN = {
   "workbench.firstPrompt": "首条提示词（可选）",
   "workbench.firstPromptPlaceholder": "写下第一条提示词，创建后立即发送；也可以留空",
   "workbench.createAndSend": "创建并发送",
+  "workbench.openingThread": "正在打开…",
+  "workbench.openingThreadTitle": "正在打开 {{title}}…",
 } as const;

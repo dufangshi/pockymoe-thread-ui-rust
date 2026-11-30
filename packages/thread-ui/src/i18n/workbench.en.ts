@@ -717,4 +717,6 @@ export const workbenchEn = {
   "workbench.firstPrompt": "First prompt (optional)",
   "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty",
   "workbench.createAndSend": "Create and send",
+  "workbench.openingThread": "Opening…",
+  "workbench.openingThreadTitle": "Opening {{title}}…",
 } as const;

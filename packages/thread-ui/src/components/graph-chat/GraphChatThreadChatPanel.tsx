@@ -41,7 +41,7 @@ export interface GraphChatThreadUsageSummary {
 }
 
 interface GraphChatThreadChatPanelProps {
-  detail: ThreadDetailDto;
+  detail: ThreadDetailDto | null;
   adapter: ThreadDetailUiAdapter;
   timelineAdapter: ThreadTimelineAdapter;
   TimelineComponent?: ComponentType<ThreadTimelineProps>;
@@ -89,7 +89,7 @@ export function GraphChatThreadChatPanel({
   // The keyboard covers that space first; only the rest overlaps this chat.
   const [panelBottomGap, setPanelBottomGap] = useState(0);
   const timelineTailVisibilityChange = timelineProps?.onTailVisibilityChange;
-  const hasPendingRequests = detail.pendingRequests.length > 0;
+  const hasPendingRequests = (detail?.pendingRequests.length ?? 0) > 0;
   // Queued is what waits for the running turn to end. A prompt being sent shows
   // once, where it is going: a prompt starting a turn as that turn, a steer in
   // the conversation, a queued prompt here; never here for the moment its row
@@ -97,7 +97,7 @@ export function GraphChatThreadChatPanel({
   const sendingRequestId = timelineProps?.optimisticTurn?.clientRequestId ?? null;
   const optimisticSteers = timelineProps?.optimisticSteers;
   const queuedPrompts = useMemo(() => {
-    const rows = detail.pendingSteers ?? [];
+    const rows = detail?.pendingSteers ?? [];
     const elsewhere = new Set(
       (optimisticSteers ?? [])
         .filter((prompt) => prompt.delivery !== "continuation")
@@ -121,13 +121,13 @@ export function GraphChatThreadChatPanel({
         .filter((prompt) => prompt.delivery === "continuation" && !held.has(prompt.clientRequestId))
         .map((prompt) => ({ id: prompt.id, prompt: prompt.prompt, optimistic: true })),
     ];
-  }, [detail.pendingSteers, optimisticSteers, sendingRequestId]);
+  }, [detail?.pendingSteers, optimisticSteers, sendingRequestId]);
   const steeredPrompts = useMemo(
     () =>
-      (detail.pendingSteers ?? []).filter(
+      (detail?.pendingSteers ?? []).filter(
         (prompt) => prompt.delivery === "steer",
       ),
-    [detail.pendingSteers],
+    [detail?.pendingSteers],
   );
   const resolvedComposerProps = useMemo(
     () =>
@@ -135,8 +135,9 @@ export function GraphChatThreadChatPanel({
         ? {
             ...composerProps,
             pendingPrompts: queuedPrompts,
-            pendingWakes: detail.pendingWakes ?? [],
-            ...(adapter.steerPendingPrompt &&
+            pendingWakes: detail?.pendingWakes ?? [],
+            ...(detail &&
+            adapter.steerPendingPrompt &&
             composerProps.capabilities?.turns.steer
               ? {
                   onSteerPendingPrompt: (pendingPromptId: string) =>
@@ -146,7 +147,7 @@ export function GraphChatThreadChatPanel({
                     ),
                 }
               : {}),
-            ...(adapter.cancelPendingSteer
+            ...(detail && adapter.cancelPendingSteer
               ? {
                   onCancelPendingPrompt: (pendingPromptId: string) =>
                     adapter.cancelPendingSteer?.(
@@ -161,7 +162,7 @@ export function GraphChatThreadChatPanel({
       adapter.cancelPendingSteer,
       adapter.steerPendingPrompt,
       composerProps,
-      detail.thread.id,
+      detail,
       queuedPrompts,
     ],
   );
@@ -382,11 +383,12 @@ export function GraphChatThreadChatPanel({
         }
       : undefined;
   const transcriptAgent = useMemo(
-    () => transcriptAgentFor(detail.thread),
-    [detail.thread],
+    () => (detail ? transcriptAgentFor(detail.thread) : null),
+    [detail],
   );
-  const parentThreadId = detail.thread.parentThreadId;
+  const parentThreadId = detail?.thread.parentThreadId ?? null;
   const timelineElement = useMemo(() => {
+    if (!detail) return null;
     const threadRunning =
       detail.thread.status === 'running' || detail.thread.activeTurnId !== null;
 
@@ -412,12 +414,7 @@ export function GraphChatThreadChatPanel({
   }, [
     TimelineComponent,
     adapter.openThread,
-    detail.pendingRequests,
-    detail.thread.activeTurnId,
-    detail.thread.id,
-    detail.thread.status,
-    detail.totalTurnCount,
-    detail.turns,
+    detail,
     handleTailVisibilityChange,
     liveOutput,
     timelineAdapter,
@@ -437,7 +434,9 @@ export function GraphChatThreadChatPanel({
   const turnsRef = useRef(detail);
   turnsRef.current = detail;
   const turnNumber = useCallback((turnId: string) => {
-    const { turns, totalTurnCount } = turnsRef.current;
+    const current = turnsRef.current;
+    if (!current) return null;
+    const { turns, totalTurnCount } = current;
     const index = turns.findIndex((turn) => turn.id === turnId);
     return index < 0 ? null : (totalTurnCount ?? turns.length) - turns.length + index + 1;
   }, []);
@@ -451,7 +450,7 @@ export function GraphChatThreadChatPanel({
       style={panelStyle}
     >
       {/* A sub-thread names the thread that started it, pinned above its conversation. */}
-      {!timelinePending && parentThreadId && adapter.describeThread ? (
+      {!timelinePending && detail && parentThreadId && adapter.describeThread ? (
         <ThreadRelationBar
           parentThreadId={parentThreadId}
           parent={adapter.describeThread(parentThreadId)}
@@ -461,16 +460,16 @@ export function GraphChatThreadChatPanel({
         />
       ) : null}
       {beforeTimelineContent}
-      {timelinePending ? (
+      {timelinePending || !detail ? (
         <div className="thread-timeline-surface thread-timeline-pending flex min-h-0 flex-1 flex-col">{timelinePending}</div>
       ) : (
-        <TranscriptAgentProvider agent={transcriptAgent}>
+        <TranscriptAgentProvider agent={transcriptAgent!}>
           {timelineElement}
         </TranscriptAgentProvider>
       )}
-      <div className={`thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending ? '' : 'sm:flex'}`}>
+      <div className={`thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending || !detail ? '' : 'sm:flex'}`}>
         <span className="min-w-0">
-          {detail.turns.length} {translate("chat.turn_b09c73")}{detail.turns.length !== 1 ? translate("chat.s") : ''}
+          {detail?.turns.length ?? 0} {translate("chat.turn_b09c73")}{(detail?.turns.length ?? 0) !== 1 ? translate("chat.s") : ''}
           <span className="mx-1 text-[var(--theme-border-contrast)]">|</span>
           {transcriptItemCount} {translate("chat.item")}{transcriptItemCount !== 1 ? translate("chat.s") : ''}
         </span>
@@ -508,7 +507,7 @@ export function GraphChatThreadChatPanel({
           </div>
         )
       ) : null}
-      {resolvedComposerProps && !timelinePending ? (
+      {resolvedComposerProps && !timelinePending && detail ? (
         <QuoteSelectionPill root={panelRootRef} composerRef={internalComposerHostRef} turnNumber={turnNumber}
           onQuote={(quote) => { quoteScope.insert(quote); }} />
       ) : null}

@@ -1,6 +1,6 @@
 import { createWorkspacePathResolver } from './components/workspacePathLinks';
 import { displayThreadTitle } from './components/threadTitle';
-import { ThreadLoadingIndicator } from './components/ThreadLoadingIndicator';
+import { ThreadOpeningSkeleton, type ThreadOpeningMeta } from './components/ThreadOpeningIndicator';
 import { ErrorMark } from './components/copy/ErrorMark';
 import { translate, useI18n } from './i18n';
 import {
@@ -243,6 +243,7 @@ export interface ThreadDetailSurfaceProps {
     } & RefAttributes<ThreadShellPanelHandle>
   >;
   shellContent?: ReactNode;
+  openingMeta?: ThreadOpeningMeta | null;
   loadingContent?: ReactNode;
   emptyContent?: ReactNode;
 }
@@ -311,6 +312,7 @@ export function ThreadDetailSurface({
   timelineComponent: TimelineComponent = ThreadTimeline,
   shellPanelComponent: ShellPanelComponent = ThreadShellPanel,
   shellContent,
+  openingMeta,
   loadingContent,
   emptyContent,
 }: ThreadDetailSurfaceProps) {
@@ -444,23 +446,20 @@ export function ThreadDetailSurface({
       />
     ) : null);
 
-  // Switching to a conversation that is still loading keeps the last one's frame
-  // mounted (composer, layout) with the loading state in the transcript's place,
-  // rather than replacing the whole panel and flashing it back.
-  const lastDetail = useRef(detail);
-  if (detail) lastDetail.current = detail;
-  const pending = !detail && loading && lastDetail.current !== null;
-  const shownDetail = detail ?? (pending ? lastDetail.current : null);
-  const pendingContent = loadingContent ?? <ThreadLoadingIndicator />;
+  // While a thread loads, keep the real chat panel frame and composer mounted
+  // with the transcript skeleton in place, without leaking a prior thread's
+  // detail or flashing when the real detail arrives.
+  const pending = !detail && loading;
+  const pendingContent = loadingContent ?? <ThreadOpeningSkeleton meta={openingMeta} />;
   // The page's failure and a missing workspace folder are not banners over the
   // conversation: a quiet mark on the composer's edge says why on a tap. Without
   // a composer in view (the terminal view) the mark keeps a slim row instead.
   // A host's own `errorContent`/`workspaceMissingContent` still renders as given.
-  const workspaceMissing = !pending && shownDetail?.workspacePathStatus === "missing";
+  const workspaceMissing = !pending && detail?.workspacePathStatus === "missing";
   const pageMark = [
     error && !loading && !errorContent ? error : null,
-    workspaceMissing && !workspaceMissingContent && shownDetail
-      ? `${translate("workbench.workspacePathMissing")}\n${shownDetail.workspace.absPath}`
+    workspaceMissing && !workspaceMissingContent && detail
+      ? `${translate("workbench.workspacePathMissing")}\n${detail.workspace.absPath}`
       : null,
   ].filter(Boolean).join("\n\n") || null;
   const pageMarkOnComposer = Boolean(pageMark && composerProps && activeView === "chat");
@@ -470,9 +469,7 @@ export function ThreadDetailSurface({
       : composerProps,
     [composerProps, pageMark, pageMarkOnComposer],
   );
-  const defaultContent = loading && !shownDetail ? (
-    pendingContent
-  ) : shownDetail ? (
+  const defaultContent = detail || pending ? (
     <div className={className}>
       {floatingPanel ? (
         <div className="fixed right-3 top-20 z-50 lg:absolute lg:right-4 lg:top-16">
@@ -492,7 +489,7 @@ export function ThreadDetailSurface({
         }
       >
         <GraphChatThreadChatPanel
-          detail={shownDetail}
+          detail={detail}
           {...(pending ? { timelinePending: pendingContent } : {})}
           adapter={adapter}
           timelineAdapter={timelineAdapter}
@@ -515,11 +512,11 @@ export function ThreadDetailSurface({
           activeView === "shell" ? "flex min-h-0 flex-1 flex-col" : "hidden"
         }
       >
-        {pending ? pendingContent : shellContent ??
-          (shownDetail.thread.isLoaded && terminalPanelEnabled && adapter.shell ? (
+        {pending || !detail ? (activeView === "shell" ? pendingContent : null) : shellContent ??
+          (detail.thread.isLoaded && terminalPanelEnabled && adapter.shell ? (
             <ShellPanelComponent
               ref={shellPanelRef}
-              threadId={shownDetail.thread.id}
+              threadId={detail.thread.id}
               shellAdapter={adapter.shell}
               effectiveTheme={shellEffectiveTheme}
               isVisible={activeView === "shell"}
@@ -530,7 +527,7 @@ export function ThreadDetailSurface({
                 ? { onStateChange: onShellStateChange }
                 : {})}
             />
-          ) : shownDetail.thread.isLoaded && !terminalPanelEnabled ? (
+          ) : detail.thread.isLoaded && !terminalPanelEnabled ? (
             (shellUnavailableContent ?? (
               <div className="flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6">
                 <div className="thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center">
@@ -573,10 +570,10 @@ export function ThreadDetailSurface({
       error={loading ? null : error}
       viewportConstrained
       currentThreadId={currentThreadId ?? detail?.thread.id}
-      // While a thread loads, its title from the list rather than "New thread".
-      currentThreadLabel={displayThreadTitle(detail?.thread.title ?? threads.find(thread => thread.id === (currentThreadId ?? detail?.thread.id))?.title)}
+      // While a thread loads, its title from the index/list rather than "New thread".
+      currentThreadLabel={displayThreadTitle(detail?.thread.title ?? openingMeta?.title ?? threads.find(thread => thread.id === (currentThreadId ?? detail?.thread.id))?.title)}
       currentWorkspaceId={currentWorkspaceId ?? detail?.thread.workspaceId}
-      currentWorkspaceLabel={currentWorkspaceLabel ?? detail?.workspace.label}
+      currentWorkspaceLabel={currentWorkspaceLabel ?? detail?.workspace.label ?? openingMeta?.workspaceLabel}
       harnessLabel={composerProps?.agentLabel}
       sessionLabel={detail?.thread.providerSessionId ?? detail?.thread.id}
       usageLabel={topbarUsageLabel}

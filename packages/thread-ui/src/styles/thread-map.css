@@ -1021,5 +1021,43 @@
 .thread-map-phone-list { position: relative; }
 .thread-map[data-phone] .thread-map-scroll-list { height: 100%; }
 .thread-map[data-phone] .thread-map-canvas:has(.thread-map-phone-list) { touch-action: pan-y; }
-.thread-map-phone-list button { display: block; width: 100%; min-height: 44px; padding: 8px; border: 0; border-bottom: 1px solid var(--theme-border); background: var(--theme-panel); color: var(--theme-fg); text-align: start; }
+.thread-map-phone-list button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px; border: 0; border-bottom: 1px solid var(--theme-border); background: var(--theme-panel); color: var(--theme-fg); text-align: start; }
+.thread-map-phone-list button > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-map[data-phone] .thread-map-empty button { min-height: 44px; padding: 0 16px; }
+
+/* Immediate pressed/opening state on a clicked map tile or row. */
+.thread-map .thread-map-tile[data-opening] {
+  border-color: var(--theme-accent-solid);
+  box-shadow: inset 0 0 0 1.5px var(--theme-accent-solid);
+  filter: brightness(0.94);
+}
+.thread-map-dialog[data-theme-effective='dark'] .thread-map .thread-map-tile[data-opening],
+:root[data-theme-effective='dark'] .thread-map .thread-map-tile[data-opening] {
+  filter: brightness(1.14);
+}
+.thread-map .thread-map-dense-tile[data-opening] {
+  box-shadow: inset 0 0 0 1.5px var(--theme-accent-solid);
+  background: color-mix(in oklab, var(--theme-accent-solid) 14%, var(--thread-map-fill, var(--theme-panel)));
+}
+.thread-map-dense-head > .thread-opening-ring {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+}
+.thread-map-tile[data-opening] > .thread-map-tile-link,
+.thread-map-list-row[data-opening] > .thread-map-tile-link,
+.thread-map-overflow-row[data-opening],
+.thread-map-group-open[data-opening],
+.thread-map-phone-list button[data-opening] {
+  cursor: progress;
+}
+.thread-map-list-row[data-opening],
+.thread-map-overflow-row[data-opening],
+.thread-map-group-open[data-opening],
+.thread-map-phone-list button[data-opening] {
+  background: color-mix(in srgb, var(--theme-accent-solid) 12%, var(--theme-hover));
+  color: var(--theme-fg);
+}
+.thread-map-list-row[data-opening] {
+  box-shadow: inset 0 0 0 1px var(--theme-accent-solid);
+}

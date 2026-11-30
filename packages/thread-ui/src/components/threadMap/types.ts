@@ -20,6 +20,8 @@ export interface MapDeviceExtras {
 export interface ThreadMapProps {
   devices: ThreadMapDevice[];
   currentKey?: string | undefined;
+  /** Thread key currently being opened, shown with an immediate pressed/busy ring. */
+  openingKey?: string | null;
   hours?: number;
   /** Dialog heading. Page mode uses its breadcrumb in the single chrome row. */
   heading?: ReactNode;

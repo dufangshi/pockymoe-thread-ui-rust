@@ -17,6 +17,7 @@ export interface ReadableMapProps {
   bounds: MapRect;
   hours: number;
   currentKey?: string;
+  openingKey?: string | null;
   frozen: boolean;
   version: string;
   query: string;
@@ -48,8 +49,8 @@ function overflowLabel(overflow: MapOverflow) {
 }
 
 /** Dense workspace rows keep one line for the title and align metadata at the end. */
-const ThreadRow = memo(function ThreadRow({ node, dimmed, current, onOpen, onQuickLook, hover }: {
-  node: MapNode; dimmed: boolean; current: boolean; onOpen: ReadableMapProps['onOpen']; onQuickLook: ReadableMapProps['onQuickLook']; hover: ReadableMapProps['hover'];
+const ThreadRow = memo(function ThreadRow({ node, dimmed, current, opening, onOpen, onQuickLook, hover }: {
+  node: MapNode; dimmed: boolean; current: boolean; opening: boolean; onOpen: ReadableMapProps['onOpen']; onQuickLook: ReadableMapProps['onQuickLook']; hover: ReadableMapProps['hover'];
 }) {
   useI18n();
   const thread = node.thread!;
@@ -57,21 +58,21 @@ const ThreadRow = memo(function ThreadRow({ node, dimmed, current, onOpen, onQui
   const metadata = [thread.modelDisplayName?.trim() || thread.model, thread.priceEstimate ? formatCompactUsd(thread.priceEstimate.totalUsd) : null,
     at ? relativeCache(at) : null].filter(Boolean).join(' · ');
   return <div className="thread-map-list-row" data-map-id={node.id} data-waiting={isWaiting(thread) || undefined}
-    data-current={current || undefined} data-dimmed={dimmed || undefined}>
-    <a className="thread-map-tile-link" href={thread.href} aria-label={[thread.title, navigationStatusLabel(status(node)), metadata].filter(Boolean).join(' · ')} aria-current={current ? 'page' : undefined} onClick={onOpen(thread)} {...hover([thread.title])} />
+    data-current={current || undefined} data-opening={opening || undefined} aria-busy={opening || undefined} data-dimmed={dimmed || undefined}>
+    <a className="thread-map-tile-link" href={thread.href} aria-label={[thread.title, opening ? translate('workbench.openingThread') : navigationStatusLabel(status(node)), metadata].filter(Boolean).join(' · ')} aria-current={current ? 'page' : undefined} aria-busy={opening || undefined} onClick={onOpen(thread)} {...hover([thread.title])} />
     <span className="thread-map-list-agent-slot"><AgentChip agent={thread.agent} /></span>
-    <span className="thread-map-list-status-slot"><StatusMark status={status(node)} /></span>
+    <span className="thread-map-list-status-slot">{opening ? <span className="thread-opening-ring" aria-hidden="true" /> : <StatusMark status={status(node)} />}</span>
     <b className="thread-map-list-title">{thread.title}</b>
     <span className="thread-map-list-row-meta" title={metadata}>{metadata}</span>
     {onQuickLook && <button type="button" className="thread-map-list-info" onClick={() => onQuickLook(thread.key)} aria-label={translate('workbench.threadMapQuickLook', { title: thread.title })}>ⓘ</button>}
   </div>;
-}, (a, b) => a.node.thread === b.node.thread && a.dimmed === b.dimmed && a.current === b.current && a.onQuickLook === b.onQuickLook && a.onOpen === b.onOpen);
+}, (a, b) => a.node.thread === b.node.thread && a.dimmed === b.dimmed && a.current === b.current && a.opening === b.opening && a.onQuickLook === b.onQuickLook && a.onOpen === b.onOpen);
 
 /** Page-only renderer. Each level budgets readable rectangles before mounting
  * children. Dialogs retain the original all-thread treemap renderer. */
 export function ReadableMap(props: ReadableMapProps) {
   useI18n();
-  const { current, bounds, hours, currentKey, frozen, version, query, matches, extras, cached, navigate, expand, onOpen, onQuickLook, hover } = props;
+  const { current, bounds, hours, currentKey, openingKey, frozen, version, query, matches, extras, cached, navigate, expand, onOpen, onQuickLook, hover } = props;
   const cache = useRef(new ReadableSelection());
   const previousVersion = useRef(version);
   if (previousVersion.current !== version) { cache.current.clear(); previousVersion.current = version; }
@@ -107,7 +108,7 @@ export function ReadableMap(props: ReadableMapProps) {
               <h3 className="thread-map-list-status-heading"><span>{group.label}</span><small>{group.items.length}</small></h3>
               {group.items.map(item => {
                 addTarget(item.id, { x: rect.x + 8, y, width: rect.width - 16, height: 40 }, offset); y += 40;
-                return <ThreadRow key={item.id} node={item} dimmed={dim(item)} current={item.thread!.key === currentKey} onOpen={rowOpen.current} onQuickLook={onQuickLook} hover={hover} />;
+                return <ThreadRow key={item.id} node={item} dimmed={dim(item)} current={item.thread!.key === currentKey} opening={item.thread!.key === openingKey} onOpen={rowOpen.current} onQuickLook={onQuickLook} hover={hover} />;
               })}
             </div>;
           });
@@ -134,7 +135,7 @@ export function ReadableMap(props: ReadableMapProps) {
       const box = inset(rect);
       if (node.thread) {
         addTarget(node.id, box, offset);
-        return <ThreadTile key={node.id} node={node} box={box} hours={hours} current={node.thread.key === currentKey} readable
+        return <ThreadTile key={node.id} node={node} box={box} hours={hours} current={node.thread.key === currentKey} opening={node.thread.key === openingKey} readable
           onOpen={onOpen(node.thread)} onQuickLook={onQuickLook} hover={hover(() => [node.label])} dimmed={dim(node)}
           onShowChildren={node.thread.children?.length ? () => navigate(node) : undefined} />;
       }
@@ -192,8 +193,12 @@ export function ReadableMap(props: ReadableMapProps) {
             if (next) { event.preventDefault(); event.stopPropagation(); next.focus(); }
           }}>
             {cache.current.ordered(`${version}:${parent.id}`, overflow.nodes).map(item => item.thread
-              ? <a key={item.id} className="thread-map-overflow-row" data-map-id={item.id} href={item.thread.href} onClick={onOpen(item.thread)} {...hover([item.label])}>
-                <StatusMark status={status(item)} /><span>{item.label}</span>{item.usd > 0 && <small>{formatCompactUsd(item.usd)}</small>}
+              ? <a key={item.id} className="thread-map-overflow-row" data-map-id={item.id}
+                data-opening={item.thread.key === openingKey || undefined}
+                aria-busy={item.thread.key === openingKey || undefined}
+                href={item.thread.href} onClick={onOpen(item.thread)} {...hover([item.label])}>
+                {item.thread.key === openingKey ? <span className="thread-opening-ring" aria-hidden="true" /> : <StatusMark status={status(item)} />}
+                <span>{item.label}</span>{item.usd > 0 && <small>{formatCompactUsd(item.usd)}</small>}
               </a>
               : <button key={item.id} type="button" className="thread-map-overflow-row" data-map-id={item.id} onClick={() => {
                 for (const child of parent.children) if (child.kind === 'compressed' && child.hiddenNodes?.some(hidden => hidden.id === item.id)) expand(child);

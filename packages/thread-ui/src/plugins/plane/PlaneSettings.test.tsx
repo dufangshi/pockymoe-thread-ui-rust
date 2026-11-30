@@ -1,0 +1,124 @@
+/** @vitest-environment jsdom */
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { setLocale } from '../../i18n';
+import { PluginProvider } from '../PluginProvider';
+import { PlaneSettings } from './PlaneSettings';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+let root: ReturnType<typeof createRoot>;
+let container: HTMLDivElement;
+beforeEach(() => {
+  setLocale('en', false);
+  container = document.createElement('div');
+  document.body.appendChild(container);
+  root = createRoot(container);
+});
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  document.body.innerHTML = '';
+});
+
+const THREAD = '11111111-2222-3333-4444-555555555555';
+const statusOutput = (migration: Record<string, unknown> = {}) => ({
+  enabled: true, source: 'api', connection: null, connectionMissing: false, activity: { state: 'polling' },
+  feed: { status: 'ok', error: null, lastPollAt: '2026-11-29T18:00:00Z', lastPollOk: '2026-11-29T18:00:00Z', cursor: 3, head: 3, lastEventId: 3, lastEventAt: '2026-11-29T18:00:00Z' },
+  sourceStatus: { kind: 'api', requestsPerMinute: 30, intervalSeconds: 30, requestsLastCycle: 2 },
+  pending: 0,
+  rules: [{ name: 'bugs', enabled: true, thread: THREAD, mode: 'inbox', once: false, matched: 4, delivered: 3, failedAttempts: 1, gaveUp: 0, onceSkipped: 1, lastError: null, lastDeliveredAt: null, retrying: 0 }],
+  invalidRules: [], warnings: [], errors: [],
+  migration: { pluginId: 'matterlab.plane-issues', installed: false, enabled: false, dataFound: false, importedAt: null, ...migration },
+});
+const settings = {
+  source: 'api', connectionId: '', workspace: 'acme', projects: [], apiPollSeconds: 30, apiRequestsPerMinute: 30, pollWaitSeconds: 45, maxAttempts: 5,
+  rules: [{ name: 'bugs', enabled: true, events: ['created'], match: {}, deliver: { thread: THREAD, mode: 'inbox', kind: 'status' } }],
+};
+
+async function show(run: ReturnType<typeof vi.fn>) {
+  const load = vi.fn().mockResolvedValue({ revision: 4, values: settings });
+  const save = vi.fn().mockImplementation(async (s: { revision: number; values: Record<string, unknown> }) => ({ revision: s.revision + 1, values: s.values }));
+  await act(async () => root.render(
+    <PluginProvider adapter={{ fetchPlugins: () => [], runPluginAction: run }} builtinPlugins={[]}>
+      <PlaneSettings pluginId="pockymoe.plane" load={load} save={save} />
+    </PluginProvider>,
+  ));
+  await act(async () => {});
+  return { load, save };
+}
+const button = (name: string) => [...document.querySelectorAll('button')].find(b => b.textContent === name) as HTMLButtonElement | undefined;
+const labelled = (text: string) => {
+  const label = [...container.querySelectorAll('label')].find(l => l.textContent === text)!;
+  return document.getElementById(label.htmlFor) as HTMLInputElement;
+};
+async function type(input: HTMLInputElement | HTMLTextAreaElement, value: string) {
+  await act(async () => {
+    const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value')!.set!.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+const runner = (outputs: Record<string, unknown>) => vi.fn(async (_id: string, action: string) => ({ output: outputs[action] }));
+
+it('shows the status with per-rule counts and the request budget', async () => {
+  await show(runner({ status: statusOutput() }));
+  expect(container.textContent).toContain('Watching for changes');
+  expect(container.textContent).toContain('4 matched · 3 delivered · 0 given up · 1 skipped (once)');
+  expect(container.textContent).toContain('Requests in the last poll: 2 · 30 a minute · every 30 s');
+});
+
+it('validates a new rule before it joins the list, then saves the list', async () => {
+  const { save } = await show(runner({ status: statusOutput() }));
+  await act(async () => button('Add')!.click());
+  await type(labelled('Name'), 'agent label');
+  await act(async () => button('Done')!.click());
+  // No thread yet: the rule is not taken and the problem is named.
+  expect(container.textContent).toContain('Enter a thread ID or name.');
+  await type(labelled('Thread'), THREAD);
+  await type(container.querySelector('textarea')!, 'Fix {title}');
+  await act(async () => button('Done')!.click());
+  expect(container.textContent).toContain('{title} is text written by issue authors');
+  await type(container.querySelector('textarea')!, 'Investigate {identifier} ({url}).');
+  await act(async () => button('Done')!.click());
+  expect(container.textContent).toContain('agent label');
+  expect(container.textContent).toContain('Unsaved changes');
+  await act(async () => button('Save')!.click());
+  const body = save.mock.calls[0]![0] as { revision: number; values: { rules: Array<Record<string, unknown>> } };
+  expect(body.revision).toBe(4);
+  expect(body.values.rules.map(r => r.name)).toEqual(['bugs', 'agent label']);
+  expect(body.values.rules[1]!.deliver).toEqual({ thread: THREAD, mode: 'inbox', kind: 'status', body: 'Investigate {identifier} ({url}).' });
+  expect(container.textContent).toContain('Saved');
+});
+
+it('tries the unsaved rules on the device and shows the exact message', async () => {
+  const run = runner({
+    status: statusOutput(),
+    test: {
+      source: 'api', event: { id: null, key: 'plane-api:activity:a1', type: 'work_item.created', identifier: 'PROJ-12' }, invalidRules: [],
+      results: [{ rule: 'bugs', enabled: true, matched: true, reason: 'matched', wouldSend: true, skipReason: null,
+        send: { thread: THREAD, kind: 'status', delivery: 'inbox', requestId: 'plane-issues-x', subject: 'Plane PROJ-12: Crash', text: '[Plane issue-push, rule "bugs"] …' } }],
+    },
+  });
+  await show(run);
+  await type(labelled('Work item'), 'PROJ-12');
+  await act(async () => button('Try')!.click());
+  expect(run).toHaveBeenCalledWith('pockymoe.plane', 'test', { identifier: 'PROJ-12', rules: [settings.rules[0]] });
+  expect(container.textContent).toContain('matches; would send to the Inbox');
+  expect(container.textContent).toContain('Plane PROJ-12: Crash');
+  expect(container.querySelector('pre')?.textContent).toContain('[Plane issue-push, rule "bugs"]');
+});
+
+it('offers the import from the external plugin and asks first', async () => {
+  const run = runner({ status: statusOutput({ installed: true, enabled: true }), import: { rules: 2, skippedRules: [{ name: 'broken', index: 2 }], legacyDisabled: true } });
+  await show(run);
+  expect(container.textContent).toContain('is running on this device');
+  await act(async () => button('Import from the Plane issue push plugin')!.click());
+  const dialog = document.querySelector('[role="alertdialog"], [role="dialog"]');
+  expect(dialog?.textContent).toContain('Import from the Plane issue push plugin?');
+  await act(async () => ([...document.querySelectorAll('button')].filter(b => b.textContent === 'Import').pop() as HTMLButtonElement).click());
+  await act(async () => {});
+  expect(run).toHaveBeenCalledWith('pockymoe.plane', 'import', {});
+  expect(container.textContent).toContain('Imported 2 rules. The old plugin is off and this one is on.');
+  expect(container.textContent).toContain('Not imported (invalid): broken.');
+});

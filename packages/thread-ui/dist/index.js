@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-SXFKIGNO.js";
+} from "./chunk-DQP37CAX.js";
 import {
   Button,
   CopyButton,
@@ -61,7 +61,7 @@ import {
   useCopy,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-7Q7NOBZ3.js";
+} from "./chunk-FSBXA3JB.js";
 import {
   ConfirmDialog,
   ErrorMark,
@@ -72,7 +72,7 @@ import {
   matchesSendModKey,
   setHostPlatform,
   useModalFocus
-} from "./chunk-WEVQQ3FB.js";
+} from "./chunk-NZPO2HP5.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -102,7 +102,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-7GZIK734.js";
+} from "./chunk-PKSFA7SG.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -8009,12 +8009,7 @@ function wakeEntries(body) {
   return [...body.matchAll(/^- (.+) \(([0-9a-f-]{36})\): ([^\n]*)$/gmi)];
 }
 function mailWakeEntries(body) {
-  return [...body.matchAll(/^- (\w+) "(.*)" from (.+?) · message (\S+)$/gm)].map((entry) => ({
-    kind: entry[1],
-    subject: entry[2],
-    from: entry[3].replace(/ \[[^\]]*\]$/, ""),
-    id: entry[4]
-  }));
+  return [...body.matchAll(/^- (\w+) (?:"(.*)" from (.+?)|project mail from (\S+)) · message (\S+)$/gm)].map((entry) => entry[4] !== void 0 ? { kind: entry[1], subject: "", from: entry[4], id: entry[5], project: true } : { kind: entry[1], subject: entry[2], from: entry[3].replace(/ \[[^\]]*\]$/, ""), id: entry[5], project: false });
 }
 function wakeState(state) {
   switch (state) {
@@ -8086,7 +8081,7 @@ function parsePromptEnvelope(text) {
     return { type: "notice", notice: "inbox", preview: shortIds(first), body: rest.trim() };
   }
   if (inner.startsWith("wake: mail ")) {
-    const preview = mailWakeEntries(rest).map((entry) => `${shortIds(entry.from)}: ${entry.subject}`).join(" \xB7 ");
+    const preview = mailWakeEntries(rest).map((entry) => entry.project ? translate("chat.envelopeProjectMail", { from: shortIds(entry.from.replace(/^project:/, "")) }) : `${shortIds(entry.from)}: ${entry.subject}`).join(" \xB7 ");
     return { type: "notice", notice: "mailWake", preview, body: rest.trim() };
   }
   if (inner.startsWith("wake: ")) {

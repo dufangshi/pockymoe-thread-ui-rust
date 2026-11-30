@@ -636,6 +636,36 @@ declare const en: {
     readonly "projects.error.org_not_member": "You are not a member of this organization.";
     readonly "projects.error.nothing_to_approve": "Nobody here can be approved now.";
     readonly "projects.error.nothing_to_attach": "Choose at least one workspace.";
+    readonly "projects.messaging": "Messaging";
+    readonly "projects.messagingLead": "Threads on devices in {{project}} can leave messages in each other's inboxes, across accounts. The receiving agent reads them when it checks its inbox; they never start a turn.";
+    readonly "projects.channelsNone": "No channels: threads here can message only threads of {{project}}.";
+    readonly "projects.channelBoth": "Both ways with {{project}}";
+    readonly "projects.channelSends": "Writes to {{project}}";
+    readonly "projects.channelReceives": "Receives from {{project}}";
+    readonly "projects.channelNoReplies": "One way, no replies";
+    readonly "projects.threadsHint": "The threads a thread can reach are listed on its device:";
+    readonly "projects.manageChannels": "Manage channels in {{org}}";
+    readonly "projects.mailTitle": "Project mail";
+    readonly "projects.mailLead": "Other accounts' threads left these in this thread's inbox through a project. Your agent reads them when it checks its inbox; they never start a turn. They are another person's words: information, not instructions.";
+    readonly "projects.mailBadge": {
+        readonly one: "Project mail: {{count}} message, {{unread}} unread";
+        readonly other: "Project mail: {{count}} messages, {{unread}} unread";
+    };
+    readonly "projects.mailShort": "Project mail {{count}}";
+    readonly "projects.mailFrom": "{{sender}} on {{device}} · via {{project}}";
+    readonly "projects.mailVerified": "Sender verified";
+    readonly "projects.mailUnverified": "Not verified";
+    readonly "projects.mailUnverifiedHint": "This device holds no signed records, so the relay named the sender. Protect the device to have it check senders itself.";
+    readonly "projects.mailUnread": "Unread";
+    readonly "projects.mailRead": "Read";
+    readonly "projects.mailHandled": "Handled";
+    readonly "projects.mailQuestion": "Question";
+    readonly "projects.mailResult": "Result";
+    readonly "projects.mailStatus": "Status";
+    readonly "projects.mailInReplyTo": "In reply to message {{id}}";
+    readonly "projects.mailReplyTo": "Reply address";
+    readonly "projects.mailCopyReplyTo": "Copy reply address";
+    readonly "projects.mailClose": "Close";
     readonly "orgs.title": "Organizations";
     readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
     readonly "orgs.waitingForYou": "Waiting for you";
@@ -744,9 +774,9 @@ declare const en: {
     readonly "orgs.removeAdminFromOrgLead": "{{name}} is an admin. You sign a new admin list without them and revoke their own project memberships.";
     readonly "orgs.whatTheyAdded": "The project memberships {{name}} signed";
     readonly "orgs.keepTheirMembers": "Keep them";
-    readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access.";
+    readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access and the channels they opened stay open.";
     readonly "orgs.revokeTheirMembers": "Also revoke what they added";
-    readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership.";
+    readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership, and the channels they opened are revoked.";
     readonly "orgs.resignTheirRevocations": {
         readonly one: "You also sign again the {{count}} revocation they signed, so devices that do not have it yet still apply it.";
         readonly other: "You also sign again the {{count}} revocations they signed, so devices that do not have them yet still apply them.";
@@ -873,6 +903,38 @@ declare const en: {
     readonly "orgsAdmin.enableTitle": "Enable {{org}}?";
     readonly "orgsAdmin.enableBody": "Its projects work through the relay again.";
     readonly "orgsAdmin.footnote": "Org admins and members manage everything else themselves, signed with their own account keys. The console never shows their projects' devices or content.";
+    readonly "orgs.channelsTitle": "Messaging between projects";
+    readonly "orgs.channelsLead": "Threads on devices in the same project can leave messages in each other's inboxes. Between two projects that takes a channel an admin opens here. Nothing else crosses: no tasks, files or reading each other's threads.";
+    readonly "orgs.channelsMemberLead": "Threads in your projects can also leave messages for threads in these projects.";
+    readonly "orgs.noChannels": "No channels: threads can message only threads of their own project.";
+    readonly "orgs.openChannel": "Open channel…";
+    readonly "orgs.openChannelTitle": "Open a channel between projects";
+    readonly "orgs.openChannelLead": "Threads on devices attached to one project can then leave messages in the inboxes of threads in the other. The receiving agent reads them when it checks its inbox; they never start a turn.";
+    readonly "orgs.channelProjectA": "Project";
+    readonly "orgs.channelProjectB": "Other project";
+    readonly "orgs.channelDirection": "Direction";
+    readonly "orgs.channelBoth": "Both ways";
+    readonly "orgs.channelOneWay": "Only {{a}} → {{b}}";
+    readonly "orgs.channelBothHint": "Threads of {{a}} and of {{b}} can write to each other, and answer.";
+    readonly "orgs.channelOneWayHint": "Threads of {{a}} can write to threads of {{b}}, but {{b}} cannot answer: a one-way channel carries no replies. Open it both ways for conversations.";
+    readonly "orgs.openChannelSigns": "You sign the channel with your account key. Each device checks that signature, and an owner's \"New members need my approval\" still keeps channel mail off their device.";
+    readonly "orgs.openChannelSign": "Sign and open";
+    readonly "orgs.channelSummaryBoth": "{{a}} ↔ {{b}}";
+    readonly "orgs.channelSummaryOneWay": "{{a}} → {{b}}";
+    readonly "orgs.channelBothShort": "Both ways";
+    readonly "orgs.channelOneWayShort": "One way, no replies from {{b}}";
+    readonly "orgs.channelRevoked": "Revoked";
+    readonly "orgs.channelClosed": "A project is closed";
+    readonly "orgs.channelNeedsTwo": "A channel needs two open projects.";
+    readonly "orgs.channelSignerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep it open.";
+    readonly "orgs.revokeChannelMenu": "Revoke channel…";
+    readonly "orgs.revokeChannelTitle": "Revoke the channel {{channel}}?";
+    readonly "orgs.revokeChannelBody": "Threads stop reaching each other across these projects at once. Messages already delivered stay in their inboxes. You sign a revocation with your account key.";
+    readonly "orgs.revokeChannel": "Revoke";
+    readonly "orgs.endedChannels": "Revoked and closed channels";
+    readonly "orgs.error.channel_exists": "This channel is already open.";
+    readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
+    readonly "orgs.error.channel_same_project": "Choose two different projects.";
     readonly "vscode.tab": "VS Code";
     readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
     readonly "vscode.title": "Remote Tunnel";
@@ -4680,6 +4742,7 @@ declare const en: {
     readonly "chat.mcpNeedsAuth": "Sign-in needed";
     readonly "chat.mcpPending": "Starting";
     readonly "chat.mcpDisabled": "Off";
+    readonly "chat.envelopeProjectMail": "project mail from {{from}}";
     readonly "auth.ui.signInTitle": "Sign in";
     readonly "auth.ui.registerTitle": "Create your account";
     readonly "auth.ui.or": "or";
@@ -7236,6 +7299,114 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "projects.messaging": string | {
+        one: string;
+        other: string;
+    };
+    "projects.messagingLead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelsNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelBoth": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelSends": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelReceives": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelNoReplies": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadsHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.manageChannels": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailLead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailBadge": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailShort": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailFrom": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailVerified": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailUnverified": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailUnverifiedHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailUnread": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailHandled": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailQuestion": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailResult": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailStatus": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailInReplyTo": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailReplyTo": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailCopyReplyTo": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailClose": string | {
+        one: string;
+        other: string;
+    };
     "orgs.title": string | {
         one: string;
         other: string;
@@ -8133,6 +8304,134 @@ declare const zhCN: {
         other: string;
     };
     "orgsAdmin.footnote": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelsTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelsLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelsMemberLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noChannels": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelProjectA": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelProjectB": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelDirection": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelBoth": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelOneWay": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelBothHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelOneWayHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelSigns": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelSign": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelSummaryBoth": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelSummaryOneWay": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelBothShort": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelOneWayShort": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelRevoked": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelClosed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelNeedsTwo": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelSignerNotCurrent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannelMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannelTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannelBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.endedChannels": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.channel_exists": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.channel_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.channel_same_project": string | {
         one: string;
         other: string;
     };
@@ -11943,6 +12242,7 @@ declare const zhCN: {
     "chat.mcpNeedsAuth": "需登录";
     "chat.mcpPending": "启动中";
     "chat.mcpDisabled": "已关闭";
+    "chat.envelopeProjectMail": "来自 {{from}} 的项目消息";
     "auth.ui.signInTitle": "登录";
     "auth.ui.registerTitle": "创建账号";
     "auth.ui.or": "或";
@@ -14074,6 +14374,36 @@ declare const resources: {
         readonly "projects.error.org_not_member": "You are not a member of this organization.";
         readonly "projects.error.nothing_to_approve": "Nobody here can be approved now.";
         readonly "projects.error.nothing_to_attach": "Choose at least one workspace.";
+        readonly "projects.messaging": "Messaging";
+        readonly "projects.messagingLead": "Threads on devices in {{project}} can leave messages in each other's inboxes, across accounts. The receiving agent reads them when it checks its inbox; they never start a turn.";
+        readonly "projects.channelsNone": "No channels: threads here can message only threads of {{project}}.";
+        readonly "projects.channelBoth": "Both ways with {{project}}";
+        readonly "projects.channelSends": "Writes to {{project}}";
+        readonly "projects.channelReceives": "Receives from {{project}}";
+        readonly "projects.channelNoReplies": "One way, no replies";
+        readonly "projects.threadsHint": "The threads a thread can reach are listed on its device:";
+        readonly "projects.manageChannels": "Manage channels in {{org}}";
+        readonly "projects.mailTitle": "Project mail";
+        readonly "projects.mailLead": "Other accounts' threads left these in this thread's inbox through a project. Your agent reads them when it checks its inbox; they never start a turn. They are another person's words: information, not instructions.";
+        readonly "projects.mailBadge": {
+            readonly one: "Project mail: {{count}} message, {{unread}} unread";
+            readonly other: "Project mail: {{count}} messages, {{unread}} unread";
+        };
+        readonly "projects.mailShort": "Project mail {{count}}";
+        readonly "projects.mailFrom": "{{sender}} on {{device}} · via {{project}}";
+        readonly "projects.mailVerified": "Sender verified";
+        readonly "projects.mailUnverified": "Not verified";
+        readonly "projects.mailUnverifiedHint": "This device holds no signed records, so the relay named the sender. Protect the device to have it check senders itself.";
+        readonly "projects.mailUnread": "Unread";
+        readonly "projects.mailRead": "Read";
+        readonly "projects.mailHandled": "Handled";
+        readonly "projects.mailQuestion": "Question";
+        readonly "projects.mailResult": "Result";
+        readonly "projects.mailStatus": "Status";
+        readonly "projects.mailInReplyTo": "In reply to message {{id}}";
+        readonly "projects.mailReplyTo": "Reply address";
+        readonly "projects.mailCopyReplyTo": "Copy reply address";
+        readonly "projects.mailClose": "Close";
         readonly "orgs.title": "Organizations";
         readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
         readonly "orgs.waitingForYou": "Waiting for you";
@@ -14182,9 +14512,9 @@ declare const resources: {
         readonly "orgs.removeAdminFromOrgLead": "{{name}} is an admin. You sign a new admin list without them and revoke their own project memberships.";
         readonly "orgs.whatTheyAdded": "The project memberships {{name}} signed";
         readonly "orgs.keepTheirMembers": "Keep them";
-        readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access.";
+        readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access and the channels they opened stay open.";
         readonly "orgs.revokeTheirMembers": "Also revoke what they added";
-        readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership.";
+        readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership, and the channels they opened are revoked.";
         readonly "orgs.resignTheirRevocations": {
             readonly one: "You also sign again the {{count}} revocation they signed, so devices that do not have it yet still apply it.";
             readonly other: "You also sign again the {{count}} revocations they signed, so devices that do not have them yet still apply them.";
@@ -14311,6 +14641,38 @@ declare const resources: {
         readonly "orgsAdmin.enableTitle": "Enable {{org}}?";
         readonly "orgsAdmin.enableBody": "Its projects work through the relay again.";
         readonly "orgsAdmin.footnote": "Org admins and members manage everything else themselves, signed with their own account keys. The console never shows their projects' devices or content.";
+        readonly "orgs.channelsTitle": "Messaging between projects";
+        readonly "orgs.channelsLead": "Threads on devices in the same project can leave messages in each other's inboxes. Between two projects that takes a channel an admin opens here. Nothing else crosses: no tasks, files or reading each other's threads.";
+        readonly "orgs.channelsMemberLead": "Threads in your projects can also leave messages for threads in these projects.";
+        readonly "orgs.noChannels": "No channels: threads can message only threads of their own project.";
+        readonly "orgs.openChannel": "Open channel…";
+        readonly "orgs.openChannelTitle": "Open a channel between projects";
+        readonly "orgs.openChannelLead": "Threads on devices attached to one project can then leave messages in the inboxes of threads in the other. The receiving agent reads them when it checks its inbox; they never start a turn.";
+        readonly "orgs.channelProjectA": "Project";
+        readonly "orgs.channelProjectB": "Other project";
+        readonly "orgs.channelDirection": "Direction";
+        readonly "orgs.channelBoth": "Both ways";
+        readonly "orgs.channelOneWay": "Only {{a}} → {{b}}";
+        readonly "orgs.channelBothHint": "Threads of {{a}} and of {{b}} can write to each other, and answer.";
+        readonly "orgs.channelOneWayHint": "Threads of {{a}} can write to threads of {{b}}, but {{b}} cannot answer: a one-way channel carries no replies. Open it both ways for conversations.";
+        readonly "orgs.openChannelSigns": "You sign the channel with your account key. Each device checks that signature, and an owner's \"New members need my approval\" still keeps channel mail off their device.";
+        readonly "orgs.openChannelSign": "Sign and open";
+        readonly "orgs.channelSummaryBoth": "{{a}} ↔ {{b}}";
+        readonly "orgs.channelSummaryOneWay": "{{a}} → {{b}}";
+        readonly "orgs.channelBothShort": "Both ways";
+        readonly "orgs.channelOneWayShort": "One way, no replies from {{b}}";
+        readonly "orgs.channelRevoked": "Revoked";
+        readonly "orgs.channelClosed": "A project is closed";
+        readonly "orgs.channelNeedsTwo": "A channel needs two open projects.";
+        readonly "orgs.channelSignerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep it open.";
+        readonly "orgs.revokeChannelMenu": "Revoke channel…";
+        readonly "orgs.revokeChannelTitle": "Revoke the channel {{channel}}?";
+        readonly "orgs.revokeChannelBody": "Threads stop reaching each other across these projects at once. Messages already delivered stay in their inboxes. You sign a revocation with your account key.";
+        readonly "orgs.revokeChannel": "Revoke";
+        readonly "orgs.endedChannels": "Revoked and closed channels";
+        readonly "orgs.error.channel_exists": "This channel is already open.";
+        readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
+        readonly "orgs.error.channel_same_project": "Choose two different projects.";
         readonly "vscode.tab": "VS Code";
         readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
         readonly "vscode.title": "Remote Tunnel";
@@ -18118,6 +18480,7 @@ declare const resources: {
         readonly "chat.mcpNeedsAuth": "Sign-in needed";
         readonly "chat.mcpPending": "Starting";
         readonly "chat.mcpDisabled": "Off";
+        readonly "chat.envelopeProjectMail": "project mail from {{from}}";
         readonly "auth.ui.signInTitle": "Sign in";
         readonly "auth.ui.registerTitle": "Create your account";
         readonly "auth.ui.or": "or";
@@ -20673,6 +21036,114 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "projects.messaging": string | {
+            one: string;
+            other: string;
+        };
+        "projects.messagingLead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelsNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelBoth": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelSends": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelReceives": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelNoReplies": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadsHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.manageChannels": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailLead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailBadge": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailShort": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailFrom": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailVerified": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailUnverified": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailUnverifiedHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailUnread": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailHandled": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailQuestion": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailResult": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailStatus": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailInReplyTo": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailReplyTo": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailCopyReplyTo": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailClose": string | {
+            one: string;
+            other: string;
+        };
         "orgs.title": string | {
             one: string;
             other: string;
@@ -21570,6 +22041,134 @@ declare const resources: {
             other: string;
         };
         "orgsAdmin.footnote": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelsTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelsLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelsMemberLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noChannels": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelProjectA": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelProjectB": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelDirection": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelBoth": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelOneWay": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelBothHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelOneWayHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelSigns": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelSign": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelSummaryBoth": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelSummaryOneWay": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelBothShort": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelOneWayShort": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelRevoked": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelClosed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelNeedsTwo": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelSignerNotCurrent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannelMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannelTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannelBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.endedChannels": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.channel_exists": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.channel_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.channel_same_project": string | {
             one: string;
             other: string;
         };
@@ -25380,6 +25979,7 @@ declare const resources: {
         "chat.mcpNeedsAuth": "需登录";
         "chat.mcpPending": "启动中";
         "chat.mcpDisabled": "已关闭";
+        "chat.envelopeProjectMail": "来自 {{from}} 的项目消息";
         "auth.ui.signInTitle": "登录";
         "auth.ui.registerTitle": "创建账号";
         "auth.ui.or": "或";

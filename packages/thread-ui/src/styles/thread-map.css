@@ -728,12 +728,12 @@
 .thread-map[data-presentation='page'] .thread-map-canvas { margin: 8px 14px 0; }
 .thread-map-filter { position: relative; display: flex; align-items: center; flex: 0 1 260px; min-width: 120px; height: 30px; border: 1px solid var(--theme-border); border-radius: 7px; background: var(--theme-bg); }
 .thread-map-filter:has(input:focus-visible) { outline: 2px solid var(--theme-accent-solid); outline-offset: 1px; }
-.thread-map-filter input { width: 100%; min-width: 0; height: 100%; padding: 0 28px 0 10px; border: 0; outline: none; background: transparent; color: var(--theme-fg); font: inherit; font-size: 12px; }
+.thread-map-filter input:not([type='checkbox']):not([type='radio']) { width: 100%; min-width: 0; height: 100%; padding: 0 28px 0 10px; border: 0; outline: none; background: transparent; color: var(--theme-fg); font: inherit; font-size: 12px; }
 .thread-map-filter input::-webkit-search-cancel-button { display: none; }
 .thread-map-filter input::placeholder { color: var(--theme-fg-muted); }
 .thread-map-filter kbd { position: absolute; right: 8px; font-size: 11px; color: var(--theme-fg-muted); }
 .thread-map-filter > span { flex: none; padding-right: 8px; white-space: nowrap; color: var(--theme-fg-muted); font-size: 11px; }
-.thread-map-filter:has(> span) input { padding-right: 5px; }
+.thread-map-filter:has(> span) input:not([type='checkbox']):not([type='radio']) { padding-right: 5px; }
 .thread-map-scope { display: flex; flex: none; gap: 2px; padding: 3px; border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-bg); }
 .thread-map-scope button { height: 25px; padding: 0 12px; border: 0; border-radius: 5px; background: none; color: var(--theme-fg-muted); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
 .thread-map-scope button[aria-pressed='true'] { background: var(--theme-panel); box-shadow: 0 1px 3px rgb(0 0 0 / .08); color: var(--theme-fg); font-weight: 650; }
@@ -994,7 +994,7 @@
 .thread-map-phone-title small { font-size: 10px; font-weight: 400; line-height: 13px; color: var(--theme-fg-muted); }
 .thread-map-phone-title small .thread-map-running-dot { margin-right: 3px; }
 .thread-map[data-phone] .thread-map-phone-search { display: flex; flex: none; align-items: center; margin: 4px 8px 8px; height: 36px; min-height: 36px; width: auto; }
-.thread-map-phone-search input { flex: 1; min-width: 0; width: 0; height: 36px; }
+.thread-map-phone-search input:not([type='checkbox']):not([type='radio']) { flex: 1; min-width: 0; width: 0; height: 36px; }
 .thread-map-phone-search input::-webkit-search-cancel-button { display: none; }
 .thread-map-phone-search button { display: grid; place-items: center; position: relative; width: 44px; height: 44px; flex: none; border: 0; background: transparent; color: inherit; }
 .thread-map-phone-search button svg { width: 16px; }
@@ -1004,7 +1004,7 @@
 .thread-map-phone-menu button[aria-checked='true'] { color: var(--theme-accent-solid); font-weight: 650; }
 .thread-map-phone-info { padding: 12px; color: var(--theme-fg-muted); font-size: 12px; }
 .thread-map-phone-menu-backdrop { pointer-events: auto; z-index: 1000; }
-.thread-map[data-phone] .thread-map-phone-search input { height: 44px; }
+.thread-map[data-phone] .thread-map-phone-search input:not([type='checkbox']):not([type='radio']) { height: 44px; }
 .thread-map[data-phone] .thread-map-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; overflow-wrap: anywhere; }
 .thread-map[data-phone] .thread-map-empty button { flex: none; margin: 0; border: 1px solid var(--theme-border); border-radius: 6px; background: var(--theme-surface); color: var(--theme-fg); }
 

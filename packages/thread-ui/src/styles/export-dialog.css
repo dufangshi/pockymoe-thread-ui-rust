@@ -232,7 +232,7 @@
 .thread-export-dialog-root.matter-actions-dialog .thread-export-dialog-panel { background: var(--export-panel); color: var(--export-fg); }
 .thread-export-dialog-root.matter-actions-dialog :is(.thread-export-dialog-box, .thread-export-dialog-box-header, .thread-export-dialog-secondary-button) { background: var(--export-surface); border-color: var(--export-border); color: var(--export-fg); }
 .matter-share-scope { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--export-border); font-size: 13px; }
-.matter-share-scope input { margin-top: 3px; width: 16px; height: 16px; }
+.matter-share-scope :is(input[type='checkbox'], input[type='radio']) { margin-top: 3px; width: 16px; height: 16px; }
 .matter-share-scope small { display: block; margin-top: 4px; color: var(--export-fg-soft); line-height: 1.5; }
 /* Thread, workspace or whole device; new threads only for the wider two. */
 .matter-share-scopes { min-width: 0; margin: 0; padding: 0; border: 0; }

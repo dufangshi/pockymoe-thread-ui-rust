@@ -293,6 +293,8 @@ export const chatEn = {
   "chat.imageSessionExpired": "Session expired",
   "chat.imageFileMissing": "File not found",
   "chat.imageDeviceOffline": "Device offline",
+  "chat.imageDeviceBusy": "Device busy",
+  "chat.imageTimedOut": "Request timed out",
   "chat.imageAccessDenied": "Image access denied",
   "chat.imageCannotDisplay": "Image could not be displayed",
   "chat.turn_b09c73": "turn",

@@ -209,6 +209,7 @@ export { SettingsDialog } from './components/SettingsDialog';
 export { useSheetViewport } from './components/useSheetViewport';
 
 export { createWorkspacePathResolver } from './components/workspacePathLinks';
+export { localFileHref, relativeWorkspacePath } from './components/workspacePaths';
 
 export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThreadChatPanel';
 

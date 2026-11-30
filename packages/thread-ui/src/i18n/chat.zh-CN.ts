@@ -293,6 +293,8 @@ export const chatZhCN = {
   "chat.imageSessionExpired": "会话已过期",
   "chat.imageFileMissing": "文件不存在",
   "chat.imageDeviceOffline": "设备离线",
+  "chat.imageDeviceBusy": "设备繁忙",
+  "chat.imageTimedOut": "请求超时",
   "chat.imageAccessDenied": "无权读取图片",
   "chat.imageCannotDisplay": "图片无法显示",
   "chat.turn_b09c73": "轮次",

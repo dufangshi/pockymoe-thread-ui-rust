@@ -25,6 +25,7 @@ import 'katex/dist/katex.min.css';
 
 import { localFileHref, relativeWorkspacePath } from '../workspacePaths';
 import { ZoomableImage, MarkdownImageLinkContext } from '../ZoomableImage';
+import type { ImageResolver } from '../RecoverableImage';
 import { markdownHtmlPlugins } from '../markdownHtml';
 import { WorkspaceFileLink } from '../WorkspaceFileLink';
 import { VerifiedWorkspacePath } from '../VerifiedWorkspacePath';
@@ -176,6 +177,7 @@ function useSteadyText(text: string) {
 type MarkdownRenderOptions = {
   readOnly: boolean;
   resolveHref?: ((href: string) => string) | undefined;
+  resolveHrefPending?: boolean | undefined;
   workspaceRootPath?: string | undefined;
   resolveWorkspacePath?: WorkspacePathResolver | undefined;
   onOpenWorkspaceFile?: OpenWorkspaceFileHandler | undefined;
@@ -218,10 +220,20 @@ function MarkdownLink({ href, children: originalChildren, node: _node, ...props 
 }
 
 function MarkdownImage({ src, alt, width, height }: ComponentProps<'img'> & ExtraProps) {
-  const { readOnly, resolveHref } = useContext(MarkdownRenderContext);
+  const { readOnly, resolveHref, resolveHrefPending } = useContext(MarkdownRenderContext);
   const resolved = src ? (resolveHref?.(src) ?? src) : undefined;
+  const resolveSrc = useMemo<ImageResolver | undefined>(
+    () => (src && resolveHref ? () => resolveHref(src) || resolved || '' : undefined),
+    [src, resolveHref, resolved],
+  );
   if (readOnly && !resolved?.startsWith('data:image/') && !/^https?:\/\//i.test(resolved ?? '')) return <span>{alt || translate("chat.imageUnavailable")}</span>;
-  return resolved ? <ZoomableImage src={resolved} alt={alt ?? ''} width={width} height={height} /> : <span>{alt || translate("chat.imageUnavailable")}</span>;
+  if (!resolved) {
+    if (!readOnly && resolveHrefPending && src) {
+      return <span className="recoverable-image" data-image-state="loading" aria-busy="true" aria-label={alt || undefined} />;
+    }
+    return <span>{alt || translate("chat.imageUnavailable")}</span>;
+  }
+  return <ZoomableImage src={resolved} resolveSrc={resolveSrc} alt={alt ?? ''} width={width} height={height} />;
 }
 
 const chatMarkdownComponents: Components = {
@@ -243,6 +255,7 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
   resolveWorkspacePath,
   workspaceRootPath,
   resolveHref,
+  resolveHrefPending,
 }: {
   className?: string;
   content: string;
@@ -252,6 +265,7 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
   resolveWorkspacePath?: WorkspacePathResolver | undefined;
   workspaceRootPath?: string | undefined;
   resolveHref?: ((href: string) => string) | undefined;
+  resolveHrefPending?: boolean | undefined;
 }) {
   const { locale: i18nLocale } = useI18n();
   const content = useSteadyText(latestContent);
@@ -480,8 +494,8 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
   };
 
   const markdownRender = useMemo(
-    () => ({ readOnly, resolveHref, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile }),
-    [readOnly, resolveHref, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile],
+    () => ({ readOnly, resolveHref, resolveHrefPending, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile }),
+    [readOnly, resolveHref, resolveHrefPending, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile],
   );
 
   return (

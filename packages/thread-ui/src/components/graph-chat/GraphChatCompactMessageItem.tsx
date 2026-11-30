@@ -230,6 +230,9 @@ export const GraphChatCompactMessageItem = memo(
             {...(adapter?.resolveHref
               ? { resolveHref: adapter.resolveHref }
               : {})}
+            {...(adapter?.resolveHrefPending
+              ? { resolveHrefPending: adapter.resolveHrefPending }
+              : {})}
           />
         ) : (
           <>

@@ -5,7 +5,7 @@ import {
 import {
   translate,
   useI18n
-} from "./chunk-O4DA7BEQ.js";
+} from "./chunk-X5LSE7CE.js";
 
 // src/components/copy/ErrorMark.tsx
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";

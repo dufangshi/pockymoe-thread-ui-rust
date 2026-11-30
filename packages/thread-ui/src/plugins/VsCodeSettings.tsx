@@ -7,11 +7,11 @@ import { useDevicePlugins } from './ThreadPluginScope';
 import type { PluginSettingsContext } from './plugin-types';
 
 const STATE_LABEL: Record<PluginServiceDto['state'], TranslationKey> = {
-  notInstalled: 'vscode.state.notInstalled',
-  installing: 'vscode.state.installing',
-  stopped: 'vscode.state.stopped',
-  running: 'vscode.state.running',
-  error: 'vscode.state.error',
+  notInstalled: 'vscodeServer.state.notInstalled',
+  installing: 'vscodeServer.state.installing',
+  stopped: 'vscodeServer.state.stopped',
+  running: 'vscodeServer.state.running',
+  error: 'vscodeServer.state.error',
 };
 const POLL_MS = 2000;
 
@@ -77,9 +77,9 @@ export function VsCodeSettings({ pluginId, load, save, plugin }: PluginSettingsC
   const act = async (action: 'install' | 'remove') => {
     if (!run) return;
     if (action === 'remove' && !(await confirmAsync({
-      title: t('vscode.removeTitle'),
-      description: t('vscode.removeDescription'),
-      confirmLabel: t('vscode.remove'),
+      title: t('vscodeServer.removeTitle'),
+      description: t('vscodeServer.removeDescription'),
+      confirmLabel: t('vscodeServer.remove'),
       tone: 'danger',
     }))) return;
     setBusy(true);
@@ -112,37 +112,37 @@ export function VsCodeSettings({ pluginId, load, save, plugin }: PluginSettingsC
   const installed = service?.installed ?? (state === 'stopped' || state === 'running');
   return <div className="plugin-settings-form vscode-settings">
     <div className="plugin-settings-field">
-      <span id={`${pluginId}-state`}>{t('vscode.state')}</span>
+      <span id={`${pluginId}-state`}>{t('vscodeServer.state')}</span>
       <p className="vscode-settings-state" aria-labelledby={`${pluginId}-state`} role="status" data-state={state ?? 'unknown'}>
         <span>{state ? t(STATE_LABEL[state]) : '…'}</span>
-        {state === 'error' && service?.error ? <ErrorMark message={t('vscode.state.error')} detail={service.error} onRetry={() => void act('install')} /> : null}
-        {statusError ? <ErrorMark message={t('vscode.stateFailed')} detail={statusError} onRetry={() => void refresh()} /> : null}
+        {state === 'error' && service?.error ? <ErrorMark message={t('vscodeServer.state.error')} detail={service.error} onRetry={() => void act('install')} /> : null}
+        {statusError ? <ErrorMark message={t('vscodeServer.stateFailed')} detail={statusError} onRetry={() => void refresh()} /> : null}
       </p>
-      {service?.version ? <p>{t('vscode.version', { version: service.version })}</p> : null}
+      {service?.version ? <p>{t('vscodeServer.version', { version: service.version })}</p> : null}
     </div>
     <div className="plugin-settings-actions">
       {!installed && <button type="button" className="plugin-settings-save" disabled={busy || !run || state === 'installing'} onClick={() => void act('install')}>
-        {t(state === 'error' ? 'vscode.retry' : 'vscode.install')}
+        {t(state === 'error' ? 'vscodeServer.retry' : 'vscodeServer.install')}
       </button>}
       {installed && <button type="button" className="vscode-settings-remove" disabled={busy || !run} onClick={() => void act('remove')}>
-        {t('vscode.remove')}
+        {t('vscodeServer.remove')}
       </button>}
-      {actionError ? <ErrorMark message={t('vscode.actionFailed')} detail={actionError} /> : null}
+      {actionError ? <ErrorMark message={t('vscodeServer.actionFailed')} detail={actionError} /> : null}
     </div>
     <form className="plugin-settings-field" onSubmit={event => { event.preventDefault(); void saveIdle(); }}>
-      <label htmlFor={`${pluginId}-idle`}>{t('vscode.idleMinutes')}</label>
+      <label htmlFor={`${pluginId}-idle`}>{t('vscodeServer.idleMinutes')}</label>
       <input id={`${pluginId}-idle`} type="number" min={1} max={1440} step={1} required aria-describedby={`${pluginId}-idle-hint`}
         disabled={revision === null || saveState === 'saving'} value={Number.isNaN(idle) ? '' : idle}
         onChange={event => { setIdle(event.target.valueAsNumber); setSaveState('idle'); }} />
-      <p id={`${pluginId}-idle-hint`}>{t('vscode.idleMinutesHint')}</p>
-      {loadError ? <ErrorMark message={t('vscode.loadFailed')} detail={loadError} onRetry={() => setLoadAttempt(value => value + 1)} /> : null}
+      <p id={`${pluginId}-idle-hint`}>{t('vscodeServer.idleMinutesHint')}</p>
+      {loadError ? <ErrorMark message={t('vscodeServer.loadFailed')} detail={loadError} onRetry={() => setLoadAttempt(value => value + 1)} /> : null}
       <div className="plugin-settings-actions">
-        <button type="submit" className="plugin-settings-save" disabled={revision === null || saveState === 'saving' || idle === stored || !Number.isInteger(idle)}>{t('vscode.save')}</button>
-        {saveState === 'saved' ? <span role="status" className="plugin-settings-hint">{t('vscode.saved')}</span> : null}
-        {saveState === 'failed' ? <ErrorMark message={t('vscode.saveFailed')} onRetry={() => void saveIdle()} /> : null}
+        <button type="submit" className="plugin-settings-save" disabled={revision === null || saveState === 'saving' || idle === stored || !Number.isInteger(idle)}>{t('vscodeServer.save')}</button>
+        {saveState === 'saved' ? <span role="status" className="plugin-settings-hint">{t('vscodeServer.saved')}</span> : null}
+        {saveState === 'failed' ? <ErrorMark message={t('vscodeServer.saveFailed')} onRetry={() => void saveIdle()} /> : null}
       </div>
     </form>
-    <p className="settings-note plugin-settings-hint">{t('vscode.resources')}</p>
-    <p className="settings-note plugin-settings-hint">{t('vscode.access')}</p>
+    <p className="settings-note plugin-settings-hint">{t('vscodeServer.resources')}</p>
+    <p className="settings-note plugin-settings-hint">{t('vscodeServer.access')}</p>
   </div>;
 }

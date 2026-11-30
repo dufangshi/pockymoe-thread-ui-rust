@@ -42,7 +42,10 @@ export function formatRelativeTime(value: string | number | null | undefined, no
   if (abs < 45) {
     return translate('admin.justNow');
   }
-  const format = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const format = new Intl.RelativeTimeFormat(locale, {
+    numeric: 'auto',
+    style: locale.startsWith('zh') ? 'long' : 'narrow',
+  });
   if (abs < 3600) {
     return format.format(Math.round(seconds / 60), 'minute');
   }

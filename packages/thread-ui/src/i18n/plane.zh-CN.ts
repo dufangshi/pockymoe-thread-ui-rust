@@ -201,4 +201,7 @@ export const planeZhCN = {
   "plane.dryRunNoMatch": "不命中：{{reason}}",
   "plane.dryRunSubject": "主题：",
   "plane.dryRunCopy": "复制消息",
+  "plane.sweeping": "正在补读大量变化",
+  "plane.statusProjects": "项目",
+  "plane.projectsUnreadable": "{{count}} 个项目这个密钥读不到",
 };

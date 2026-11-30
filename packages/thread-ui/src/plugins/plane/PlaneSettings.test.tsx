@@ -25,7 +25,7 @@ const THREAD = '11111111-2222-3333-4444-555555555555';
 const statusOutput = (migration: Record<string, unknown> = {}) => ({
   enabled: true, source: 'api', connection: null, connectionMissing: false, activity: { state: 'polling' },
   feed: { status: 'ok', error: null, lastPollAt: '2026-11-29T18:00:00Z', lastPollOk: '2026-11-29T18:00:00Z', cursor: 3, head: 3, lastEventId: 3, lastEventAt: '2026-11-29T18:00:00Z' },
-  sourceStatus: { kind: 'api', requestsPerMinute: 30, intervalSeconds: 30, requestsLastCycle: 2 },
+  sourceStatus: { kind: 'api', requestsPerMinute: 30, intervalSeconds: 30, requestsLastCycle: 2, projectErrors: [{ project: 'p2', error: 'Plane refused access (403)' }] },
   pending: 0,
   rules: [{ name: 'bugs', enabled: true, thread: THREAD, mode: 'inbox', once: false, matched: 4, delivered: 3, failedAttempts: 1, gaveUp: 0, onceSkipped: 1, lastError: null, lastDeliveredAt: null, retrying: 0 }],
   invalidRules: [], warnings: [], errors: [],
@@ -66,6 +66,7 @@ it('shows the status with per-rule counts and the request budget', async () => {
   expect(container.textContent).toContain('Watching for changes');
   expect(container.textContent).toContain('4 matched · 3 delivered · 0 given up · 1 skipped (once)');
   expect(container.textContent).toContain('Requests in the last poll: 2 · 30 a minute · every 30 s');
+  expect(container.textContent).toContain('1 not readable with this key');
 });
 
 it('validates a new rule before it joins the list, then saves the list', async () => {

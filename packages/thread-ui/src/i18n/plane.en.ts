@@ -201,4 +201,7 @@ export const planeEn = {
   "plane.dryRunNoMatch": "no match: {{reason}}",
   "plane.dryRunSubject": "Subject:",
   "plane.dryRunCopy": "Copy message",
+  "plane.sweeping": "catching up on many changes",
+  "plane.statusProjects": "Projects",
+  "plane.projectsUnreadable": "{{count}} not readable with this key",
 };

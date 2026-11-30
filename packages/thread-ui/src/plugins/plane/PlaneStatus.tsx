@@ -10,7 +10,7 @@ export interface PlaneStatusDto {
   connectionMissing: boolean;
   activity: { state?: string; error?: string; until?: string } | null;
   feed: { status: string; error: string | null; lastPollAt: string | null; lastPollOk: string | null; cursor: number | null; head: number | null; lastEventId: number | null; lastEventAt: string | null };
-  sourceStatus: { kind?: string; requestsPerMinute?: number; intervalSeconds?: number; requestsLastCycle?: number; lastPlanePollAt?: string | null; nextPollAt?: string | null; backoffUntil?: string | null };
+  sourceStatus: { kind?: string; requestsPerMinute?: number; intervalSeconds?: number; requestsLastCycle?: number; lastPlanePollAt?: string | null; nextPollAt?: string | null; backoffUntil?: string | null; projectErrors?: Array<{ project: string; error: string }>; sweeping?: boolean };
   pending: number;
   rules: Array<{ name: string; enabled: boolean; thread: string; mode: string; once: boolean; matched: number; delivered: number; failedAttempts: number; gaveUp: number; onceSkipped: number; lastError: string | null; lastDeliveredAt: string | null; retrying: number }>;
   invalidRules: Array<{ index: number | null; name: string | null; errors: string[] }>;
@@ -95,9 +95,20 @@ export function PlaneStatus({ status, failed, refreshing, onRefresh }: {
                   {t('plane.budget', { used: api.requestsLastCycle ?? 0, perMinute: api.requestsPerMinute ?? 0, interval: api.intervalSeconds ?? 0 })}
                   {api.nextPollAt ? ` · ${t('plane.nextPoll', { time: when(api.nextPollAt) })}` : ''}
                   {api.backoffUntil ? ` · ${t('plane.rateLimited', { time: when(api.backoffUntil) })}` : ''}
+                  {api.sweeping ? ` · ${t('plane.sweeping')}` : ''}
                 </dd>
               </div>
             )}
+            {api?.projectErrors?.length ? (
+              <div>
+                <dt>{t('plane.statusProjects')}</dt>
+                <dd>
+                  <span>{t('plane.projectsUnreadable', { count: api.projectErrors.length })}</span>
+                  <ErrorMark message={t('plane.projectsUnreadable', { count: api.projectErrors.length })}
+                    detail={api.projectErrors.map(p => `${p.project}: ${p.error}`).join('\n')} announce={false} />
+                </dd>
+              </div>
+            ) : null}
           </dl>
           {status.rules.length > 0 && (
             <ul className="plane-status-rules" aria-label={t('plane.statusRules')}>

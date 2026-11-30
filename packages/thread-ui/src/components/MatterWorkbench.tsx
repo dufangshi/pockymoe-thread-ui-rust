@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronRight,
   Home,
+  Box,
   FolderKanban,
   FolderOpen,
   Hand,
@@ -118,8 +119,9 @@ export interface WorkbenchNotification {
   rootHref?: string;
   /** How the turn ended: a completed one is marked like an unread thread. */
   status?: 'unread' | 'failed' | 'interrupted';
-  /** Not about a thread: someone joined a project one of your devices is attached to. It has no thread status mark. */
-  kind?: 'projectMember';
+  /** Not about a thread, so no thread status mark: someone joined a project one of your devices is attached to
+      (`projectMember`), or an org assigned you a sandbox whose setup you finish (`sandboxSetup`). */
+  kind?: 'projectMember' | 'sandboxSetup';
 }
 /** A plugin's thread panel in the workbench rail (it opens in the tools drawer). */
 export interface WorkbenchToolPanel {
@@ -868,7 +870,8 @@ export function MatterWorkbench({
       {/* A thread's status mark belongs to threads only (ui-principles §6); a project entry has the project icon. */}
       {isOpening
         ? <span className="thread-opening-ring" role="img" aria-label={translate('workbench.openingThread')} />
-        : n.kind === 'projectMember' ? <FolderKanban className="matter-notification-kind" aria-hidden data-icon="project" /> : <StatusMark status={n.status ?? 'unread'} />}
+        : n.kind === 'projectMember' ? <FolderKanban className="matter-notification-kind" aria-hidden data-icon="project" />
+          : n.kind === 'sandboxSetup' ? <Box className="matter-notification-kind" aria-hidden data-icon="sandbox" /> : <StatusMark status={n.status ?? 'unread'} />}
       <span>
         {n.title}
         {n.summary && <p className="matter-notification-summary">{n.summary}</p>}

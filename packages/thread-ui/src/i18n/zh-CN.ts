@@ -16,6 +16,7 @@ import { workbenchZhCN } from './workbench.zh-CN';
 import { vscodeZhCN } from './vscode.zh-CN';
 import { planeZhCN } from './plane.zh-CN';
 import { orgsZhCN } from './orgs.zh-CN';
+import { sandboxesZhCN } from './sandboxes.zh-CN';
 import { projectsZhCN } from './projects.zh-CN';
 import { environmentsZhCN } from './environments.zh-CN';
 export const zhCN = {
@@ -34,6 +35,7 @@ export const zhCN = {
   ...vscodeZhCN,
   ...planeZhCN,
   ...orgsZhCN,
+  ...sandboxesZhCN,
   ...projectsZhCN,
   ...environmentsZhCN,
   ...searchZhCN,

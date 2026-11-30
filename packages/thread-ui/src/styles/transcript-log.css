@@ -432,8 +432,11 @@
   .thread-ui-shell { --tlog-row-height: 32px; }
   /* A phone keeps the work line on one row: the edits read "±N" (named in full
      for screen readers and on the file list it opens). */
-  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-full { display: none; }
+  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-full,
+  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-lead-sep { display: none; }
   .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-compact { display: inline; font-variant-numeric: tabular-nums; }
+  .thread-ui-shell .tlog-summary-git-label { display: none; }
+  .thread-ui-shell .tlog-summary-git { min-width: 32px; min-height: 32px; justify-content: center; padding: 0 6px; }
   .tlog-run-body, .tlog-run-live { margin-left: 4px; padding-left: 10px; }
   .tlog-detail { margin-left: 0; }
 }
@@ -490,6 +493,9 @@
 /* The work line's edit counts open the changed files on their own. */
 .thread-ui-shell .tlog-files-toggle > .tlog-files-compact { display: none; }
 .thread-ui-shell .tlog-files-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -500,6 +506,26 @@
   font-variant-numeric: tabular-nums;
   text-decoration: underline dotted var(--tlog-rule);
   text-underline-offset: 3px;
+}
+.thread-ui-shell .tlog-files-chev {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--theme-fg-muted);
+  transition: transform 140ms ease;
+}
+.thread-ui-shell .tlog-files-toggle[aria-expanded='true'] .tlog-files-chev {
+  transform: rotate(90deg);
+}
+.thread-ui-shell .tlog-files-full {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thread-ui-shell .tlog-summary-git {
+  flex: none;
+  margin-left: 2px;
 }
 .thread-ui-shell .tlog-files-toggle:active,
 .thread-ui-shell .tlog-files-toggle[aria-expanded='true'] { color: var(--theme-fg); text-decoration-style: solid; }

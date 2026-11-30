@@ -1796,18 +1796,29 @@ it('unfolds checkpoint turn changes in the turn work line, loads diffs on demand
   flushSync(() => editBtn!.click());
   expect(edit).toHaveBeenCalledWith('turn-1');
 
-  // No separate grey pill after the turn; the work line holds the one toggle with coloured counts.
+  // No separate grey pill after the turn; the work line holds the one toggle with coloured counts,
+  // a disclosure chevron, and a direct quiet "View in Git" affordance before expanding (G1-26).
   expect(node.querySelector('.thread-git-turn-chip')).toBeNull();
   const toggle = node.querySelector<HTMLButtonElement>('.tlog-files-toggle')!;
   expect(toggle).toBeTruthy();
+  expect(toggle.querySelector('.tlog-files-chev')).toBeTruthy();
   expect(toggle.textContent).toContain('edited 4 files');
   expect(toggle.textContent).toContain('+2');
   expect(toggle.textContent).toContain('−55');
   expect(loadFiles).not.toHaveBeenCalled();
 
-  // Clicking unfolds in place and does NOT jump to Git.
+  const collapsedGitBtn = node.querySelector<HTMLButtonElement>('.tlog-summary-git')!;
+  expect(collapsedGitBtn).toBeTruthy();
+  expect(collapsedGitBtn.textContent).toContain('View in Git');
+  flushSync(() => collapsedGitBtn.click());
+  expect(openGit).toHaveBeenCalledTimes(1);
+  expect(openGit).toHaveBeenCalledWith('turn-1');
+  openGit.mockClear();
+
+  // Clicking the summary toggle unfolds in place and does NOT jump to Git (hiding duplicate summary button).
   flushSync(() => toggle.click());
   expect(openGit).not.toHaveBeenCalled();
+  expect(node.querySelector('.tlog-summary-git')).toBeNull();
   await vi.waitFor(() => expect(node.querySelectorAll('.tlog-files .tlog-row')).toHaveLength(4));
   expect(loadFiles).toHaveBeenCalledTimes(1);
 

@@ -31,6 +31,12 @@
 .thread-ui-shell .composer-quote-mark svg { width: 11px; height: 11px; flex: none; }
 .thread-ui-shell .composer-quote-mark-number { font-weight: 700; }
 .thread-ui-shell .composer-quote-mark-text { max-width: 10em; overflow: hidden; text-overflow: ellipsis; }
+.thread-ui-shell .composer-quote-mark[data-file-quote='true'] .composer-quote-mark-text { max-width: 18em; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
+.thread-ui-shell .composer-quote-mark[data-just-added='true'] {
+  border-color: var(--theme-accent-solid, var(--theme-accent));
+  background: color-mix(in srgb, var(--theme-accent-solid, var(--theme-accent)) 14%, transparent);
+  color: var(--theme-fg);
+}
 .thread-ui-shell .composer-quote-mark[aria-expanded='true'] { color: var(--theme-fg); border-color: var(--theme-fg-muted); }
 @media (hover: hover) { .thread-ui-shell .composer-quote-mark:hover { background: var(--theme-hover); color: var(--theme-fg); } }
 

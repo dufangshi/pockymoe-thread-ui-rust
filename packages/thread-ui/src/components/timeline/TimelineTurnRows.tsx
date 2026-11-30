@@ -12,7 +12,7 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, GitBranch } from 'lucide-react';
 
 import type { ThreadHistoryItemDto, ThreadTurnActivitySegmentDto } from '@pockymoe/shared';
 
@@ -859,12 +859,26 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       aria-label={fileParts.map(part => part.text).join(' ')}
       onClick={(event) => { onBeforeMessageResize?.(event.currentTarget); setFilesOpen(value => !value); }}
     >
-      <span className="tlog-files-full"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
+      <span className="tlog-sep tlog-files-lead-sep" aria-hidden="true">·</span>
+      <ChevronRight className="tlog-files-chev" aria-hidden="true" />
+      <span className="tlog-files-full"><Parts parts={fileParts} /></span>
       {/* A phone keeps the line to one row: the edits shrink to "±N" like the other counts. */}
       <span className="tlog-files-compact" aria-hidden="true">±{resolvedFiles.compactCount}</span>
     </button>
   ) : fileParts.length ? (
     <span className="tlog-summary"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
+  ) : null;
+  const summaryGitButton = fileParts.length && resolvedFiles.canExpand && openTurnInGit && !filesOpen ? (
+    <button
+      type="button"
+      className="tlog-open-git tlog-summary-git"
+      aria-label={translate('chat.logViewInGit')}
+      title={translate('chat.logViewInGit')}
+      onClick={openTurnInGit}
+    >
+      <GitBranch aria-hidden="true" />
+      <span className="tlog-summary-git-label">{translate('chat.logViewInGit')}</span>
+    </button>
   ) : null;
   const changedFilesNode = (
     <Collapse open={filesOpen}>
@@ -931,6 +945,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
           {interruptedMark}
           <ActivitySummary parts={workParts} />
           {fileToggleNode}
+          {summaryGitButton}
           {(workParts.length || fileParts.length) ? (
             <span
               className="thread-graph-worked-rule h-px min-w-0 flex-1"
@@ -1027,6 +1042,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
           </button>
           {interruptedMark}
           {fileToggleNode}
+          {summaryGitButton}
           {/* The turn's full history did not load: the line keeps its summary and
               a mark says why; the line, or the mark's Retry, loads it again. */}
           {deferredItemsError ? (

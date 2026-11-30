@@ -1,4 +1,5 @@
 import './styles/usage-colors.css';
+import './styles/agent-art.css';
 import './styles/base.css';
 import './styles/form-controls.css';
 import './styles/timeline-shell.css';
@@ -206,7 +207,7 @@ export { createWorkspacePathResolver } from './components/workspacePathLinks';
 export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThreadChatPanel';
 
 export { THEME_FEATURES, isThemeFeature, useThemeFeature, documentThemeFeatures, type ThemeFeature } from './components/themeHooks';
-export { THEME_AGENT_KEY_PATTERN, agentDisplayName, agentKeyBase, agentKeyOf, isAcpAgentKey, themeAgentKey, themeAgentName, threadAgentKey, threadThemeAgentKey, type HarnessProtocol } from './components/themeAgent';
+export { THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, agentDisplayName, agentKeyBase, agentKeyOf, isAcpAgentKey, themeAgentKey, themeAgentName, threadAgentKey, threadThemeAgentKey, type HarnessProtocol } from './components/themeAgent';
 export { ThreadLoadingIndicator } from './components/ThreadLoadingIndicator';
 
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';

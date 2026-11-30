@@ -1,8 +1,12 @@
 /** @vitest-environment jsdom */
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { GroupedThreadTabs, agentThreadCounts, groupThreads, threadGroupActivity } from './GroupedThreadTabs';
+import { AgentChip, useAgentArt } from './AgentChip';
+import { useRef } from 'react';
 import type { WorkbenchThread } from './MatterWorkbench';
 const thread = (key: string, rootKey?: string): WorkbenchThread => ({key, rootKey, title: key, href: `/threads/${key}`, status: 'running', subtitle: '', favorite: false});
 
@@ -108,4 +112,84 @@ it('counts every agent thread, closed ones too, names how many run and lists clo
 it('agentThreadCounts counts closed agent threads and only open running ones', () => {
   expect(agentThreadCounts([{ status: 'idle', closedAt: '2026-11-01' }, { status: 'running' }, { status: 'idle' }])).toEqual({ total: 3, running: 1 });
   expect(agentThreadCounts([])).toEqual({ total: 0, running: 0 });
+});
+
+describe('Classic harness avatars', () => {
+  it('renders decorative harness avatar tiles in Classic tabs and grouped children menus', () => {
+    const css = readFileSync(path.resolve(__dirname, '../styles/matter-workbench.css'), 'utf8');
+    expect(css).toMatch(/\.matter-thread-avatar\s*\{[^}]*display:\s*inline-block;[^}]*flex:\s*none;[^}]*width:\s*16px;[^}]*height:\s*16px;/s);
+
+    const container = document.createElement('nav');
+    document.body.append(container);
+    const root = createRoot(container);
+    const originalRect = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function () {
+      if (this.classList.contains('matter-thread-avatar')) {
+        return { x: 10, y: 9, left: 10, top: 9, right: 26, bottom: 25, width: 16, height: 16, toJSON: () => ({}) } as DOMRect;
+      }
+      return { x: 0, y: 0, left: 0, top: 0, right: 160, bottom: 34, width: 160, height: 34, toJSON: () => ({}) } as DOMRect;
+    };
+    try {
+      const parent: WorkbenchThread = { ...thread('root'), agent: 'antigravity', status: 'running' };
+      const child: WorkbenchThread = { ...thread('child', 'root'), agent: 'qwen', status: 'idle' };
+      flushSync(() => root.render(<GroupedThreadTabs threads={[parent, child]} currentKey="root" onNavigate={vi.fn()} />));
+
+      const group = container.querySelector('.matter-thread-group')!;
+      const avatar = group.querySelector('.matter-group-tab > .matter-thread-avatar')!;
+      expect(avatar).not.toBeNull();
+      expect(avatar.getAttribute('data-agent')).toBe('antigravity');
+      expect(avatar.getAttribute('aria-hidden')).toBe('true');
+      expect(group.hasAttribute('data-avatar')).toBe(true);
+
+      const toggle = group.querySelector<HTMLButtonElement>('.matter-group-toggle')!;
+      flushSync(() => toggle.click());
+      const childAvatars = [...document.querySelectorAll('#matter-agent-threads .matter-thread-avatar')];
+      expect(childAvatars.map(node => [node.getAttribute('data-agent'), node.getAttribute('aria-hidden')])).toEqual([
+        ['antigravity', 'true'],
+        ['qwen', 'true'],
+      ]);
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = originalRect;
+      flushSync(() => root.unmount());
+      container.remove();
+    }
+  });
+
+  it('activates AgentChip art from built-in agent-art.css and falls back to monogram when disabled', async () => {
+    const artStyle = document.createElement('style');
+    artStyle.textContent = readFileSync(path.resolve(__dirname, '../styles/agent-art.css'), 'utf8');
+    document.head.append(artStyle);
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    const disable = document.createElement('style');
+    function Harness() {
+      const ref = useRef<HTMLDivElement>(null);
+      useAgentArt(ref, []);
+      return <div ref={ref}><AgentChip agent="antigravity" /><AgentChip agent="unknown-agent" /></div>;
+    }
+    try {
+      flushSync(() => root.render(<Harness />));
+      const chips = [...host.querySelectorAll<HTMLElement>('.thread-map-agent')];
+      expect(chips.map(chip => chip.hasAttribute('data-art'))).toEqual([true, true]);
+      expect(getComputedStyle(chips[0]!).getPropertyValue('--theme-agent-avatar')).toContain('data:image/svg+xml');
+      expect(getComputedStyle(chips[1]!).getPropertyValue('--theme-agent-avatar')).toContain('data:image/svg+xml');
+      expect(getComputedStyle(chips[0]!).getPropertyValue('--theme-agent-avatar')).not.toBe(
+        getComputedStyle(chips[1]!).getPropertyValue('--theme-agent-avatar'),
+      );
+
+      disable.textContent = ':root[data-theme-preset="no-art"] [data-agent] { --theme-agent-avatar: none; }';
+      document.head.append(disable);
+      document.documentElement.dataset.themePreset = 'no-art';
+      await new Promise(resolve => setTimeout(resolve, 0));
+      expect(chips.map(chip => chip.hasAttribute('data-art'))).toEqual([false, false]);
+      expect(chips.map(chip => chip.textContent)).toEqual(['AG', 'Un']);
+    } finally {
+      delete document.documentElement.dataset.themePreset;
+      disable.remove();
+      artStyle.remove();
+      flushSync(() => root.unmount());
+      host.remove();
+    }
+  });
 });

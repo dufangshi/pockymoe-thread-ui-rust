@@ -648,7 +648,7 @@
 .thread-map-agent[data-agent='kimi'] { --thread-map-agent: #0b84c6; }
 .thread-map-agent[data-art] {
   color: transparent;
-  background: var(--theme-panel) var(--theme-agent-avatar) center / cover no-repeat;
+  background: var(--theme-panel) var(--theme-agent-avatar) center / 100% 100% no-repeat;
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--theme-border) 80%, transparent);
 }
 
@@ -924,7 +924,7 @@
 .thread-map .thread-map-dense-tile[data-heat='4'] { --thread-map-fill:color-mix(in oklab,var(--thread-map-heat) 17%,var(--thread-map-tile)); }
 .thread-map-dense-head { display:flex; align-items:center; gap:4px; min-width:0; }
 .thread-map-dense-head > .matter-status-dot { flex:none; width:9px; height:9px; margin:0; }
-.thread-map-dense-head > .thread-map-agent { flex:none; width:14px; height:14px; margin:0; border-radius:3px; font-size:8px; }
+.thread-map-dense-head > .thread-map-agent { flex:none; width:14px; height:14px; margin:0; border-radius:3.5px; font-size:8px; }
 .thread-map-dense-tile .thread-map-tile-title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden; min-width:0; font-size:11px; font-weight:500; line-height:15px; overflow-wrap:anywhere; }
 .thread-map-dense-tile:is([data-tier='two'],[data-tier='stats']) .thread-map-tile-title { -webkit-line-clamp:2; }
 .thread-map-dense-stats { display:flex; gap:7px; min-width:0; overflow:hidden; color:var(--theme-fg-muted); font-size:10px; line-height:13px; font-variant-numeric:tabular-nums; }

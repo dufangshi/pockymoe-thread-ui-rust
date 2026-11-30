@@ -101,7 +101,9 @@ export function GroupedThreadTabs({ threads, currentKey, onNavigate, onClose, on
     measure();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     for (const group of groupNodes.current.values()) observer?.observe(group);
-    return () => observer?.disconnect();
+    const theme = typeof MutationObserver === 'undefined' ? null : new MutationObserver(measure);
+    theme?.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme-preset', 'data-theme-effective'] });
+    return () => { observer?.disconnect(); theme?.disconnect(); };
   });
   return <>
     {groups.map(({ root, children }) => {

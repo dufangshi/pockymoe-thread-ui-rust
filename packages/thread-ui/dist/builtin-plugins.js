@@ -2,20 +2,20 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-OTH3AFJF.js";
+} from "./chunk-V3HVRMXO.js";
 import {
   CopyButton,
   ErrorMark,
   confirmAsync,
   isMacPlatform
-} from "./chunk-GKIDLW4T.js";
+} from "./chunk-BIXYGZXM.js";
 import "./chunk-JIPNJR2N.js";
 import {
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-DYDVNPVY.js";
+} from "./chunk-4AGPEFPS.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
@@ -736,11 +736,11 @@ var contentQualityPlugin = {
 import { useCallback as useCallback2, useEffect as useEffect2, useRef as useRef2, useState as useState2 } from "react";
 import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 var STATE_LABEL = {
-  notInstalled: "vscode.state.notInstalled",
-  installing: "vscode.state.installing",
-  stopped: "vscode.state.stopped",
-  running: "vscode.state.running",
-  error: "vscode.state.error"
+  notInstalled: "vscodeServer.state.notInstalled",
+  installing: "vscodeServer.state.installing",
+  stopped: "vscodeServer.state.stopped",
+  running: "vscodeServer.state.running",
+  error: "vscodeServer.state.error"
 };
 var POLL_MS = 2e3;
 function serviceOf(output) {
@@ -801,9 +801,9 @@ function VsCodeSettings({ pluginId, load, save, plugin }) {
   const act = async (action) => {
     if (!run) return;
     if (action === "remove" && !await confirmAsync({
-      title: t("vscode.removeTitle"),
-      description: t("vscode.removeDescription"),
-      confirmLabel: t("vscode.remove"),
+      title: t("vscodeServer.removeTitle"),
+      description: t("vscodeServer.removeDescription"),
+      confirmLabel: t("vscodeServer.remove"),
       tone: "danger"
     })) return;
     setBusy(true);
@@ -834,24 +834,24 @@ function VsCodeSettings({ pluginId, load, save, plugin }) {
   const installed = service?.installed ?? (state === "stopped" || state === "running");
   return /* @__PURE__ */ jsxs3("div", { className: "plugin-settings-form vscode-settings", children: [
     /* @__PURE__ */ jsxs3("div", { className: "plugin-settings-field", children: [
-      /* @__PURE__ */ jsx4("span", { id: `${pluginId}-state`, children: t("vscode.state") }),
+      /* @__PURE__ */ jsx4("span", { id: `${pluginId}-state`, children: t("vscodeServer.state") }),
       /* @__PURE__ */ jsxs3("p", { className: "vscode-settings-state", "aria-labelledby": `${pluginId}-state`, role: "status", "data-state": state ?? "unknown", children: [
         /* @__PURE__ */ jsx4("span", { children: state ? t(STATE_LABEL[state]) : "\u2026" }),
-        state === "error" && service?.error ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscode.state.error"), detail: service.error, onRetry: () => void act("install") }) : null,
-        statusError ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscode.stateFailed"), detail: statusError, onRetry: () => void refresh() }) : null
+        state === "error" && service?.error ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscodeServer.state.error"), detail: service.error, onRetry: () => void act("install") }) : null,
+        statusError ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscodeServer.stateFailed"), detail: statusError, onRetry: () => void refresh() }) : null
       ] }),
-      service?.version ? /* @__PURE__ */ jsx4("p", { children: t("vscode.version", { version: service.version }) }) : null
+      service?.version ? /* @__PURE__ */ jsx4("p", { children: t("vscodeServer.version", { version: service.version }) }) : null
     ] }),
     /* @__PURE__ */ jsxs3("div", { className: "plugin-settings-actions", children: [
-      !installed && /* @__PURE__ */ jsx4("button", { type: "button", className: "plugin-settings-save", disabled: busy || !run || state === "installing", onClick: () => void act("install"), children: t(state === "error" ? "vscode.retry" : "vscode.install") }),
-      installed && /* @__PURE__ */ jsx4("button", { type: "button", className: "vscode-settings-remove", disabled: busy || !run, onClick: () => void act("remove"), children: t("vscode.remove") }),
-      actionError ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscode.actionFailed"), detail: actionError }) : null
+      !installed && /* @__PURE__ */ jsx4("button", { type: "button", className: "plugin-settings-save", disabled: busy || !run || state === "installing", onClick: () => void act("install"), children: t(state === "error" ? "vscodeServer.retry" : "vscodeServer.install") }),
+      installed && /* @__PURE__ */ jsx4("button", { type: "button", className: "vscode-settings-remove", disabled: busy || !run, onClick: () => void act("remove"), children: t("vscodeServer.remove") }),
+      actionError ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscodeServer.actionFailed"), detail: actionError }) : null
     ] }),
     /* @__PURE__ */ jsxs3("form", { className: "plugin-settings-field", onSubmit: (event) => {
       event.preventDefault();
       void saveIdle();
     }, children: [
-      /* @__PURE__ */ jsx4("label", { htmlFor: `${pluginId}-idle`, children: t("vscode.idleMinutes") }),
+      /* @__PURE__ */ jsx4("label", { htmlFor: `${pluginId}-idle`, children: t("vscodeServer.idleMinutes") }),
       /* @__PURE__ */ jsx4(
         "input",
         {
@@ -870,16 +870,16 @@ function VsCodeSettings({ pluginId, load, save, plugin }) {
           }
         }
       ),
-      /* @__PURE__ */ jsx4("p", { id: `${pluginId}-idle-hint`, children: t("vscode.idleMinutesHint") }),
-      loadError ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscode.loadFailed"), detail: loadError, onRetry: () => setLoadAttempt((value) => value + 1) }) : null,
+      /* @__PURE__ */ jsx4("p", { id: `${pluginId}-idle-hint`, children: t("vscodeServer.idleMinutesHint") }),
+      loadError ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscodeServer.loadFailed"), detail: loadError, onRetry: () => setLoadAttempt((value) => value + 1) }) : null,
       /* @__PURE__ */ jsxs3("div", { className: "plugin-settings-actions", children: [
-        /* @__PURE__ */ jsx4("button", { type: "submit", className: "plugin-settings-save", disabled: revision === null || saveState === "saving" || idle === stored || !Number.isInteger(idle), children: t("vscode.save") }),
-        saveState === "saved" ? /* @__PURE__ */ jsx4("span", { role: "status", className: "plugin-settings-hint", children: t("vscode.saved") }) : null,
-        saveState === "failed" ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscode.saveFailed"), onRetry: () => void saveIdle() }) : null
+        /* @__PURE__ */ jsx4("button", { type: "submit", className: "plugin-settings-save", disabled: revision === null || saveState === "saving" || idle === stored || !Number.isInteger(idle), children: t("vscodeServer.save") }),
+        saveState === "saved" ? /* @__PURE__ */ jsx4("span", { role: "status", className: "plugin-settings-hint", children: t("vscodeServer.saved") }) : null,
+        saveState === "failed" ? /* @__PURE__ */ jsx4(ErrorMark, { message: t("vscodeServer.saveFailed"), onRetry: () => void saveIdle() }) : null
       ] })
     ] }),
-    /* @__PURE__ */ jsx4("p", { className: "settings-note plugin-settings-hint", children: t("vscode.resources") }),
-    /* @__PURE__ */ jsx4("p", { className: "settings-note plugin-settings-hint", children: t("vscode.access") })
+    /* @__PURE__ */ jsx4("p", { className: "settings-note plugin-settings-hint", children: t("vscodeServer.resources") }),
+    /* @__PURE__ */ jsx4("p", { className: "settings-note plugin-settings-hint", children: t("vscodeServer.access") })
   ] });
 }
 
@@ -893,7 +893,7 @@ var vscodePlugin = {
     name: "VS Code",
     version: "0.1.0",
     get description() {
-      return translate("vscode.description");
+      return translate("vscodeServer.description");
     },
     remoteCodex: ">=0.14.6",
     capabilities: { artifactTypes: [], timelineRenderers: [], threadPanels: [] }
@@ -901,10 +901,10 @@ var vscodePlugin = {
   settingsSections: [{
     id: "editor",
     get label() {
-      return translate("vscode.name");
+      return translate("vscodeServer.name");
     },
     get description() {
-      return translate("vscode.description");
+      return translate("vscodeServer.description");
     },
     render: (context) => /* @__PURE__ */ jsx5(VsCodeSettings, { ...context })
   }]

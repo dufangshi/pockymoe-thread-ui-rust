@@ -75,6 +75,10 @@ export interface WorkbenchInspector {
   subtitle?: string | undefined;
   /** Header controls before Close, such as a view switch or refresh. */
   actions?: ReactNode;
+  /** When true and `actions` is present (e.g. a view switch whose active tab
+      already names the panel), omit the redundant title row so the switch and
+      Close share one compact header row in DOM order. */
+  compactHeader?: boolean | undefined;
   content: ReactNode;
   onClose: () => void;
 }
@@ -621,11 +625,15 @@ export function WorkbenchPanels({
           }}
         >
           {drawerResizeHandle(inspectorDocked)}
-          <header>
-            <div>
-              <strong id={inspectorTitleId}>{inspector.title}</strong>
-              {inspector.subtitle && <small>{inspector.subtitle}</small>}
-            </div>
+          <header data-compact={Boolean(inspector.compactHeader && inspector.actions) || undefined}>
+            {inspector.compactHeader && inspector.actions ? (
+              <strong id={inspectorTitleId} className="sr-only">{inspector.title}</strong>
+            ) : (
+              <div>
+                <strong id={inspectorTitleId}>{inspector.title}</strong>
+                {inspector.subtitle && <small>{inspector.subtitle}</small>}
+              </div>
+            )}
             {inspector.actions}
             <button
               type="button"

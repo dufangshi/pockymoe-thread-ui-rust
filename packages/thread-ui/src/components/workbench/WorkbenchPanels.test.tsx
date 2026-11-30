@@ -464,6 +464,25 @@ describe('host inspector dock', () => {
     render();
     expect(document.activeElement).toBe(envBtn);
   });
+  it('merges the header into one compact row in DOM order when compactHeader is set', () => {
+    const onClose = vi.fn();
+    const headerActions = <div className="inspector-switch" role="group"><button data-view="git">Git</button><button data-view="isolation">Environments</button></div>;
+    options = { ...options, inspector: { id: 'git', title: 'Git', subtitle: 'Primary', compactHeader: true, actions: headerActions, content: <p>git</p>, onClose } };
+    render();
+    const panel = host.querySelector<HTMLElement>('[data-testid="workbench-inspector"]')!;
+    const header = panel.querySelector('header')!;
+    expect(header.hasAttribute('data-compact')).toBe(true);
+    // Accessible title still labels the complementary region via sr-only heading.
+    const titleEl = document.getElementById(panel.getAttribute('aria-labelledby')!)!;
+    expect(titleEl.textContent).toBe('Git');
+    expect(titleEl.classList.contains('sr-only')).toBe(true);
+    // Redundant visible title+subtitle wrapper is omitted; switch precedes Close in DOM order.
+    expect(header.querySelector('small')).toBeNull();
+    const children = [...header.children];
+    expect(children[0]).toBe(titleEl);
+    expect(children[1]!.classList.contains('inspector-switch')).toBe(true);
+    expect(children[2]!.getAttribute('data-testid')).toBe('workbench-close-inspector');
+  });
 });
 describe('host inspector in a narrow workbench', () => {
   it('stays docked beside the conversation while both fit and leaves Back to the page', () => {

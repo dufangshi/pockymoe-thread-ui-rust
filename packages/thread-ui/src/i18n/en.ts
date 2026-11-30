@@ -15,6 +15,7 @@ import { workbenchEn } from './workbench.en';
 import { vscodeEn } from './vscode.en';
 import { planeEn } from './plane.en';
 import { orgsEn } from './orgs.en';
+import { sandboxesEn } from './sandboxes.en';
 import { projectsEn } from './projects.en';
 export const en = {
   ...adminEn,
@@ -32,6 +33,7 @@ export const en = {
   ...vscodeEn,
   ...planeEn,
   ...orgsEn,
+  ...sandboxesEn,
   ...projectsEn,
   ...searchEn,
   ...tourEn,

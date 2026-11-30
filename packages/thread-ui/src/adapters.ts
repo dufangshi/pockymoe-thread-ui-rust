@@ -34,9 +34,36 @@ export interface ThreadLinkInfo {
  */
 export type DescribeThread = (threadId: string) => ThreadLinkInfo | null | undefined;
 
+export type TurnFileChangeKind = 'added' | 'modified' | 'deleted' | 'renamed' | 'copied' | 'untracked' | 'changed';
+
+export interface TurnChangedFileEntry {
+  path: string;
+  oldPath?: string | undefined;
+  change?: TurnFileChangeKind | undefined;
+  added?: number | null | undefined;
+  removed?: number | null | undefined;
+  binary?: boolean | undefined;
+  /** Pre-extracted unified diff text for this file when already available. */
+  patch?: string | undefined;
+}
+
+/**
+ * Checkpoint-backed file changes for a completed turn. Totals are provided up
+ * front from the thread's checkpoint summary; per-file details and diffs load
+ * on demand only when the reader unfolds the list or a row.
+ */
+export interface TurnChangesData {
+  totals: { files: number; additions: number; deletions: number };
+  files?: TurnChangedFileEntry[] | undefined;
+  loadFiles?: (() => Promise<TurnChangedFileEntry[]>) | undefined;
+  loadDiff?: ((path: string) => Promise<string>) | undefined;
+  openInGit?: (() => void) | undefined;
+}
+
 export interface ThreadTimelineAdapter {
   onEditTurn?: (turnId: string) => void;
-  renderTurnChanges?: (turnId: string) => ReactNode;
+  turnChanges?: (turnId: string) => TurnChangesData | null;
+  onOpenTurnInGit?: (turnId: string) => void;
   resolveWorkspacePath?: (path: string) => Promise<boolean>;
   workspaceRootPath?: string | undefined;
   getImageAssetUrl?: (input: {
@@ -225,7 +252,8 @@ export interface ThreadShellAdapter {
 
 export interface ThreadDetailUiAdapter {
   editTurn?: (turnId: string) => void;
-  renderTurnChanges?: (turnId: string) => ReactNode;
+  turnChanges?: (turnId: string) => TurnChangesData | null;
+  openTurnInGit?: (turnId: string) => void;
   onQuoteScope?: (scope: QuoteScope | null) => void;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */

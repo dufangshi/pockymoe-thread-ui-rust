@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-JDS2HRP2.js";
+} from "./chunk-3SL5KPDM.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-YPRPAHTK.js";
+} from "./chunk-VWHCGOAG.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -74,7 +74,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-K3SBWWAP.js";
+} from "./chunk-BSMTP2OI.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -104,7 +104,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-JIHCNENW.js";
+} from "./chunk-O4DA7BEQ.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -3906,7 +3906,7 @@ styleInject(".thread-graph-message-markdown .thread-graph-mermaid {\n  min-width
 styleInject('.plugin-action-output {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n  font-size: 12px;\n  line-height: 1.55;\n  color: var(--theme-fg);\n}\n.plugin-report-line {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 8px;\n  color: var(--theme-fg-muted);\n}\n.plugin-report-meta {\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.plugin-report-note {\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.plugin-report-error {\n  padding: 6px 9px;\n  border-radius: 7px;\n  border: 1px solid var(--status-danger-border, color-mix(in srgb, #d85b64 35%, transparent));\n  background: var(--status-danger-bg, color-mix(in srgb, #d85b64 10%, transparent));\n  color: var(--status-danger-fg, #b4323d);\n  overflow-wrap: anywhere;\n  white-space: pre-wrap;\n}\n.plugin-report-tag {\n  display: inline-flex;\n  align-items: center;\n  min-height: 18px;\n  padding: 0 6px;\n  border-radius: 5px;\n  font-size: 10.5px;\n  font-weight: 500;\n  line-height: 1;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  background: var(--theme-hover);\n}\n.plugin-report-tag.is-success {\n  color: var(--status-success-fg, var(--theme-accent-strong));\n  background: var(--status-success-bg, var(--theme-accent-soft));\n}\n.plugin-report-tag.is-accent {\n  color: var(--theme-accent-strong);\n  background: var(--theme-accent-soft);\n}\n.plugin-report-tag.is-danger {\n  color: var(--status-danger-fg, #b4323d);\n  background: var(--status-danger-bg, color-mix(in srgb, #d85b64 12%, transparent));\n}\n.plugin-report-pre {\n  max-height: 16rem;\n  margin-top: 6px;\n  padding: 8px 10px;\n  overflow: auto;\n  border-radius: 7px;\n  background: color-mix(in srgb, var(--theme-fg) 5%, transparent);\n  font:\n    11px/1.6 ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  color: var(--theme-fg);\n}\n.plugin-report-disclosure > summary {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  cursor: pointer;\n  list-style: none;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.plugin-report-disclosure > summary::-webkit-details-marker {\n  display: none;\n}\n.plugin-report-disclosure > summary::before {\n  content: "";\n  width: 5px;\n  height: 5px;\n  margin: 0 2px 0 1px;\n  border-right: 1.5px solid currentColor;\n  border-bottom: 1.5px solid currentColor;\n  transform: rotate(-45deg);\n  transition: transform .15s;\n}\n.plugin-report-disclosure[open] > summary::before {\n  transform: rotate(45deg);\n}\n.plugin-report-disclosure > summary:active {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .plugin-report-disclosure > summary:hover {\n    color: var(--theme-fg);\n  }\n}\n.plugin-report-disclosure > summary:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 2px;\n  border-radius: 4px;\n}\n.quality-report {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n}\n.quality-report-reply {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 10px;\n}\n.quality-report-reply > div {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 8px;\n  min-width: 0;\n}\n.quality-report-label {\n  font-size: 11px;\n  font-weight: 500;\n  color: var(--theme-fg-soft, var(--theme-fg-muted));\n}\n.quality-docs {\n  display: grid;\n  min-width: 0;\n  border: 1px solid var(--theme-border);\n  border-radius: 9px;\n  overflow: hidden;\n}\n.quality-doc {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 10px 12px;\n}\n.quality-doc + .quality-doc {\n  border-top: 1px solid var(--theme-border);\n}\n.quality-doc[data-status=failed] {\n  box-shadow: inset 2px 0 0 var(--status-danger-fg, #b4323d);\n}\n.quality-doc-header {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 4px 10px;\n  min-width: 0;\n}\n.quality-doc-path {\n  min-width: 0;\n  font:\n    500 12px/1.4 ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  color: var(--theme-fg);\n  overflow-wrap: anywhere;\n}\n.quality-doc-tags {\n  display: inline-flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n.quality-doc-findings {\n  display: grid;\n  gap: 3px;\n  padding-left: 14px;\n  list-style: disc;\n  color: var(--theme-fg);\n}\n.quality-doc-findings li {\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.quality-doc-findings li::marker {\n  color: var(--theme-fg-muted);\n}\n.quality-doc-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 2px 14px;\n}\n.quality-doc-actions:empty {\n  display: none;\n}\n.quality-doc-actions > details[open] {\n  flex-basis: 100%;\n}\n.quality-doc-actions > .plugin-report-meta {\n  margin-left: auto;\n}\n.quality-diff .is-add {\n  color: var(--status-success-fg, #1d7a4c);\n}\n.quality-diff .is-del {\n  color: var(--status-danger-fg, #b4323d);\n}\n.quality-diff .is-hunk {\n  color: var(--theme-fg-muted);\n}\n.plugin-settings-dialog:focus-visible {\n  outline: none;\n}\n');
 
 // src/styles/terminal-panel.css
-styleInject('.terminal-panel {\n  --terminal-bg: #0f1317;\n  --terminal-header-height: 35px;\n  --terminal-tab-height: 26px;\n  --terminal-target-size: 26px;\n  position: relative;\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  color: var(--theme-fg);\n  background: var(--terminal-bg);\n}\n.terminal-panel[data-terminal-theme=light] {\n  --terminal-bg: #ebeeeb;\n}\n.terminal-panel [hidden] {\n  display: none !important;\n}\n.terminal-panel button {\n  font: inherit;\n  color: inherit;\n  background: transparent;\n  border: 0;\n  cursor: pointer;\n}\n.terminal-panel button:disabled {\n  cursor: default;\n  opacity: .42;\n}\n.terminal-panel button:focus-visible,\n.terminal-panel [role=separator]:focus-visible,\n.terminal-tab:focus-visible {\n  outline: 2px solid var(--theme-accent-strong);\n  outline-offset: -2px;\n}\n.terminal-header {\n  display: flex;\n  flex: 0 0 var(--terminal-header-height);\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  padding: 0 4px 0 12px;\n  background: var(--theme-panel);\n  border-bottom: 1px solid var(--theme-border);\n  user-select: none;\n}\n.terminal-title {\n  flex-shrink: 0;\n  margin: 0;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: .06em;\n  text-transform: uppercase;\n  color: var(--theme-fg-soft);\n}\n.terminal-header-active {\n  display: inline-flex;\n  flex-shrink: 1;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--theme-fg);\n}\n.terminal-header-active > span:last-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-target {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.terminal-feedback[data-tone=failed] {\n  color: var(--theme-danger, #e5484d);\n}\n.terminal-feedback > svg {\n  flex: none;\n}\n.terminal-feedback {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 4px;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-align: right;\n  white-space: nowrap;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.terminal-actions {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 1px;\n  margin-left: auto;\n}\n.terminal-actions-separator {\n  width: 1px;\n  height: 16px;\n  margin: 0 4px;\n  background: var(--theme-border-strong);\n}\n.terminal-icon-button {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: center;\n  width: var(--terminal-target-size);\n  height: var(--terminal-target-size);\n  border-radius: 6px;\n  color: var(--theme-fg-muted) !important;\n}\n.terminal-icon-button:not(:disabled):active,\n.terminal-icon-button[aria-expanded=true] {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .terminal-icon-button:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.terminal-switcher {\n  display: inline-flex;\n  flex: 0 1 auto;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  height: 32px;\n  padding: 0 8px;\n  margin-left: -6px;\n  border-radius: 7px;\n  font-size: 13px;\n  font-weight: 500;\n}\n.terminal-switcher > span:first-of-type {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-switcher:not(:disabled):active,\n.terminal-switcher[aria-expanded=true] {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-switcher:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n  }\n}\n.terminal-banner {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 4px 4px 4px 12px;\n  font-size: 12px;\n  color: var(--theme-fg);\n  background: color-mix(in oklch, #d1555f 14%, var(--theme-panel));\n  border-bottom: 1px solid color-mix(in oklch, #d1555f 30%, var(--theme-border));\n}\n.terminal-banner > span {\n  flex: 1;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.terminal-body {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n}\n.terminal-groups {\n  position: relative;\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n}\n.terminal-groups[data-orientation=vertical] {\n  flex-direction: column;\n}\n.terminal-pane {\n  position: relative;\n  display: flex;\n  flex-basis: 0;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n.terminal-pane > .shell-pane {\n  flex: 1;\n}\n.terminal-pane.is-split.is-active::after {\n  content: "";\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--theme-accent-solid) 45%, transparent);\n}\n.terminal-panel.is-compact .terminal-pane.is-split.is-active::after {\n  display: none;\n}\n.terminal-panel .shell-pane-host {\n  padding: 0;\n  background: var(--terminal-bg);\n}\n.terminal-panel .shell-pane-host .xterm {\n  height: 100%;\n  padding: 4px 0 2px 10px;\n}\n.terminal-pane-sash {\n  position: relative;\n  flex: 0 0 1px;\n  background: var(--theme-border);\n  touch-action: none;\n  cursor: col-resize;\n}\n.terminal-groups[data-orientation=vertical] > .terminal-pane-sash {\n  cursor: row-resize;\n}\n.terminal-pane-sash::before {\n  content: "";\n  position: absolute;\n  inset: 0 -4px;\n  z-index: 2;\n}\n.terminal-groups[data-orientation=vertical] > .terminal-pane-sash::before {\n  inset: -4px 0;\n}\n.terminal-pane-sash:active,\n.terminal-pane-sash:active,\n.terminal-pane-sash:focus-visible {\n  background: var(--theme-accent-solid);\n}\n@media (hover: hover) {\n  .terminal-pane-sash:hover {\n    background: var(--theme-accent-solid);\n  }\n}\n.terminal-pane-status {\n  position: absolute;\n  top: 6px;\n  right: 10px;\n  z-index: 3;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  max-width: calc(100% - 20px);\n  padding: 3px 4px 3px 10px;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 999px;\n  font-size: 11px;\n  color: var(--theme-fg-soft);\n  background: var(--theme-panel);\n  box-shadow: 0 4px 14px rgb(0 0 0 / .14);\n}\n.terminal-pane-status > span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-pane-status.is-connecting {\n  padding-right: 10px;\n  opacity: 0;\n  animation: terminal-status-in .2s ease-out .6s forwards;\n}\n.terminal-pane-status button {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 4px;\n  padding: 3px 8px;\n  border-radius: 999px !important;\n  color: var(--theme-accent-strong) !important;\n}\n.terminal-pane-status button:active {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-pane-status button:hover {\n    background: var(--theme-hover) !important;\n  }\n}\n@keyframes terminal-status-in {\n  to {\n    opacity: 1;\n  }\n}\n.terminal-empty {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  padding: 16px;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.terminal-empty button {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  border: 1px solid var(--theme-border-strong) !important;\n  border-radius: 7px;\n  font-size: 12px;\n  color: var(--theme-fg) !important;\n  background: var(--theme-panel) !important;\n}\n.terminal-empty button:active {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-empty button:hover {\n    background: var(--theme-hover) !important;\n  }\n}\n.terminal-tabs-sash {\n  position: relative;\n  flex: 0 0 1px;\n  background: var(--theme-border);\n  cursor: col-resize;\n  touch-action: none;\n}\n.terminal-tabs-sash::before {\n  content: "";\n  position: absolute;\n  inset: 0 -4px;\n  z-index: 2;\n}\n.terminal-tabs-sash:active,\n.terminal-tabs-sash:active,\n.terminal-tabs-sash:focus-visible {\n  background: var(--theme-accent-solid);\n}\n@media (hover: hover) {\n  .terminal-tabs-sash:hover {\n    background: var(--theme-accent-solid);\n  }\n}\n.terminal-tabs-host {\n  flex-shrink: 0;\n  min-width: 0;\n  overflow: hidden;\n  background: var(--theme-panel);\n}\n.terminal-tabs {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  padding: 4px 0;\n  overflow-y: auto;\n}\n.terminal-tab {\n  position: relative;\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 6px;\n  height: var(--terminal-tab-height);\n  padding: 0 4px 0 10px;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  cursor: pointer;\n  outline: none;\n}\n.terminal-tabs.is-narrow .terminal-tab {\n  justify-content: center;\n  padding: 0;\n}\n.terminal-tab:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .terminal-tab:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.terminal-tab.is-active {\n  background: var(--theme-accent-soft);\n  color: var(--theme-fg);\n}\n.terminal-tab.is-active::before {\n  content: "";\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 2px;\n  background: var(--theme-accent-solid);\n}\n.terminal-tab-prefix {\n  flex-shrink: 0;\n  width: 1ch;\n  font-family:\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  color: var(--theme-fg-muted);\n}\n.terminal-tab-icon {\n  flex-shrink: 0;\n  color: var(--theme-fg-muted);\n}\n.terminal-tab.is-active .terminal-tab-icon {\n  color: var(--theme-accent-strong);\n}\n.terminal-tab-label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-tab-actions {\n  display: none;\n  flex-shrink: 0;\n  align-items: center;\n}\n.terminal-tab:is(:focus-visible, :has(:focus-visible)) .terminal-tab-actions,\n.terminal-tab.is-active .terminal-tab-actions {\n  display: inline-flex;\n}\n@media (hover: hover) {\n  .terminal-tab:hover .terminal-tab-actions {\n    display: inline-flex;\n  }\n}\n.terminal-tab:is(:focus-visible, :has(:focus-visible)) .terminal-status-dot,\n.terminal-tab.is-active .terminal-status-dot {\n  display: none;\n}\n@media (hover: hover) {\n  .terminal-tab:hover .terminal-status-dot {\n    display: none;\n  }\n}\n.terminal-tab-actions button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 22px;\n  height: 22px;\n  border-radius: 5px;\n  color: var(--theme-fg-muted) !important;\n}\n.terminal-tab-actions button:not(:disabled):active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .terminal-tab-actions button:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.terminal-tab-rename {\n  flex: 1;\n  min-width: 0;\n}\n.terminal-tab-rename input:not([type=checkbox]):not([type=radio]) {\n  width: 100%;\n  height: 20px;\n  padding: 0 4px;\n  border: 1px solid var(--theme-accent-solid);\n  border-radius: 4px;\n  font-size: 12px;\n  color: var(--theme-fg);\n  background: var(--theme-bg);\n  outline: none;\n}\n.terminal-status-dot {\n  flex-shrink: 0;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--theme-fg-muted);\n  opacity: .6;\n}\n.terminal-status-dot[data-status=connected] {\n  background: var(--theme-accent-solid);\n  opacity: 1;\n}\n.terminal-status-dot[data-status=connecting] {\n  background: #d29b2c;\n  opacity: 1;\n}\n.terminal-status-dot[data-status=disconnected] {\n  background: transparent;\n  box-shadow: inset 0 0 0 1.5px #d1555f;\n  opacity: 1;\n}\n.terminal-menu {\n  position: fixed;\n  z-index: 260;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 200px;\n  max-width: min(320px, calc(100vw - 16px));\n  max-height: min(60vh, 420px);\n  padding: 5px;\n  overflow-y: auto;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 10px;\n  color: var(--theme-fg);\n  background: var(--theme-panel);\n  box-shadow: 0 14px 40px rgb(0 0 0 / .22), 0 2px 8px rgb(0 0 0 / .08);\n}\n.terminal-menu-item {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: 30px;\n  padding: 4px 8px;\n  border-radius: 6px;\n  font-size: 12px;\n  text-align: left;\n}\n.terminal-menu-item > span:not(.terminal-status-dot):not(.terminal-tab-prefix) {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-menu-item:not(:disabled):active,\n.terminal-menu-item:focus-visible {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .terminal-menu-item:not(:disabled):hover {\n    background: var(--theme-hover);\n  }\n}\n.terminal-menu-item.is-danger {\n  color: #d1555f;\n}\n.terminal-icon-button.is-danger,\n.terminal-tab-actions button.is-danger {\n  color: #d1555f !important;\n}\n.terminal-icon-button.is-danger:not(:disabled):active,\n.terminal-tab-actions button.is-danger:not(:disabled):active {\n  background: color-mix(in srgb, #d1555f 14%, transparent) !important;\n  color: #d1555f !important;\n}\n@media (hover: hover) {\n  .terminal-icon-button.is-danger:not(:disabled):hover,\n  .terminal-tab-actions button.is-danger:not(:disabled):hover {\n    background: color-mix(in srgb, #d1555f 14%, transparent) !important;\n    color: #d1555f !important;\n  }\n}\n.terminal-menu-item[aria-checked=true] {\n  background: var(--theme-accent-soft);\n}\n.terminal-menu-row {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.terminal-menu-rename {\n  display: flex;\n  flex: 1;\n  gap: 4px;\n  padding: 2px;\n}\n.terminal-menu-rename input:not([type=checkbox]):not([type=radio]) {\n  flex: 1;\n  min-width: 0;\n  height: 32px;\n  padding: 0 8px;\n  border: 1px solid var(--theme-accent-solid);\n  border-radius: 6px;\n  font-size: 16px;\n  color: var(--theme-fg);\n  background: var(--theme-bg);\n  outline: none;\n}\n.terminal-panel.is-compact {\n  --terminal-header-height: 40px;\n  --terminal-target-size: 36px;\n}\n.terminal-panel.is-compact .terminal-header {\n  gap: 4px;\n  padding: 0 2px 0 10px;\n}\n.terminal-panel.is-compact .terminal-target {\n  display: none;\n}\n.terminal-panel.is-compact .terminal-feedback {\n  flex: 0 1 auto;\n}\n.terminal-panel.is-compact .shell-pane-host .xterm {\n  padding-left: 6px;\n}\n@media (pointer: coarse) {\n  .terminal-panel {\n    --terminal-tab-height: 40px;\n    --terminal-target-size: 36px;\n  }\n  .terminal-tab-actions {\n    display: inline-flex;\n  }\n  .terminal-tab .terminal-status-dot {\n    display: inline-block !important;\n  }\n  .terminal-tab-actions button {\n    width: 32px;\n    height: 32px;\n  }\n  .terminal-menu-item {\n    min-height: 44px;\n    font-size: 14px;\n  }\n  .terminal-pane-sash::before {\n    inset: 0 -10px;\n  }\n  .terminal-groups[data-orientation=vertical] > .terminal-pane-sash::before {\n    inset: -10px 0;\n  }\n  .terminal-tabs-sash::before {\n    inset: 0 -10px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .terminal-pane-status.is-connecting {\n    animation: none;\n    opacity: 1;\n  }\n}\n.terminal-selection {\n  position: absolute;\n  inset: 0;\n  z-index: 20;\n  display: flex;\n  flex-direction: column;\n  background: var(--terminal-bg, var(--theme-panel));\n  color: var(--terminal-fg, var(--theme-fg));\n}\n.terminal-selection-bar {\n  position: absolute;\n  inset: auto 6px 6px;\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 6px 5px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--theme-panel) 94%, transparent);\n  color: var(--theme-fg);\n  box-shadow: 0 6px 20px rgb(0 0 0 / 22%);\n  font-size: 13px;\n}\n.terminal-selection-bar > span {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-panel .terminal-selection-bar > button,\n.terminal-selection-bar > button {\n  min-width: 44px;\n  min-height: 36px;\n  padding: 0 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font-size: 13px;\n}\n.terminal-selection-bar > button.is-primary,\n.terminal-paste-confirm > button.is-primary,\n.terminal-paste-field button.is-primary {\n  border-color: transparent;\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.terminal-selection-bar > button:disabled {\n  opacity: .45;\n}\n.terminal-selection-text {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 0 4px 56px 0;\n  font-family:\n    "IBM Plex Mono",\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  font-size: 13px;\n  line-height: 1.25;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  -webkit-user-select: text;\n  user-select: text;\n  -webkit-touch-callout: default;\n}\n.terminal-paste-confirm,\n.terminal-paste-field {\n  position: absolute;\n  inset: auto 8px 8px;\n  z-index: 21;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 12px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);\n  font-size: 13px;\n}\n.terminal-paste-confirm > span {\n  flex: 1 1 200px;\n  min-width: 0;\n}\n.terminal-paste-confirm > button,\n.terminal-paste-field button {\n  min-height: 36px;\n  padding: 0 14px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.terminal-paste-field {\n  flex-direction: column;\n  align-items: stretch;\n}\n.terminal-paste-field textarea {\n  width: 100%;\n  min-height: 72px;\n  padding: 8px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font:\n    16px/1.4 "IBM Plex Mono",\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  resize: vertical;\n}\n.terminal-paste-field > div {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.terminal-paste-field button:disabled {\n  opacity: .45;\n}\n.single-shell-terminal {\n  height: 100%;\n  min-height: 0;\n}\n');
+styleInject('.terminal-panel {\n  --terminal-bg: #0f1317;\n  --terminal-header-height: 35px;\n  --terminal-tab-height: 26px;\n  --terminal-target-size: 26px;\n  position: relative;\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  color: var(--theme-fg);\n  background: var(--terminal-bg);\n}\n.terminal-panel[data-terminal-theme=light] {\n  --terminal-bg: #ebeeeb;\n}\n.terminal-panel [hidden] {\n  display: none !important;\n}\n.terminal-panel button {\n  font: inherit;\n  color: inherit;\n  background: transparent;\n  border: 0;\n  cursor: pointer;\n}\n.terminal-panel button:disabled {\n  cursor: default;\n  opacity: .42;\n}\n.terminal-panel button:focus-visible,\n.terminal-panel [role=separator]:focus-visible,\n.terminal-tab:focus-visible {\n  outline: 2px solid var(--theme-accent-strong);\n  outline-offset: -2px;\n}\n.terminal-header {\n  display: flex;\n  flex: 0 0 var(--terminal-header-height);\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  padding: 0 4px 0 12px;\n  background: var(--theme-panel);\n  border-bottom: 1px solid var(--theme-border);\n  user-select: none;\n}\n.terminal-title {\n  flex-shrink: 0;\n  margin: 0;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: .06em;\n  text-transform: uppercase;\n  color: var(--theme-fg-soft);\n}\n.terminal-header-active {\n  display: inline-flex;\n  flex-shrink: 1;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--theme-fg);\n}\n.terminal-header-active > span:last-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-target {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.terminal-feedback[data-tone=failed] {\n  color: var(--theme-danger, #e5484d);\n}\n.terminal-feedback > svg {\n  flex: none;\n}\n.terminal-feedback {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 4px;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-align: right;\n  white-space: nowrap;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.terminal-actions {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 1px;\n  margin-left: auto;\n}\n.terminal-actions-separator {\n  width: 1px;\n  height: 16px;\n  margin: 0 4px;\n  background: var(--theme-border-strong);\n}\n.terminal-icon-button {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: center;\n  width: var(--terminal-target-size);\n  height: var(--terminal-target-size);\n  border-radius: 6px;\n  color: var(--theme-fg-muted) !important;\n}\n.terminal-icon-button:not(:disabled):active,\n.terminal-icon-button[aria-expanded=true] {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .terminal-icon-button:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.terminal-switcher {\n  display: inline-flex;\n  flex: 0 1 auto;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  height: 32px;\n  padding: 0 8px;\n  margin-left: -6px;\n  border-radius: 7px;\n  font-size: 13px;\n  font-weight: 500;\n}\n.terminal-switcher > span:first-of-type {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-switcher:not(:disabled):active,\n.terminal-switcher[aria-expanded=true] {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-switcher:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n  }\n}\n.terminal-banner {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 4px 4px 4px 12px;\n  font-size: 12px;\n  color: var(--theme-fg);\n  background: color-mix(in oklch, #d1555f 14%, var(--theme-panel));\n  border-bottom: 1px solid color-mix(in oklch, #d1555f 30%, var(--theme-border));\n}\n.terminal-banner > span {\n  flex: 1;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.terminal-body {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n}\n.terminal-groups {\n  position: relative;\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n}\n.terminal-groups[data-orientation=vertical] {\n  flex-direction: column;\n}\n.terminal-pane {\n  position: relative;\n  display: flex;\n  flex-basis: 0;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n.terminal-pane > .shell-pane {\n  flex: 1;\n}\n.terminal-pane.is-split.is-active::after {\n  content: "";\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--theme-accent-solid) 45%, transparent);\n}\n.terminal-panel.is-compact .terminal-pane.is-split.is-active::after {\n  display: none;\n}\n.terminal-panel .shell-pane-host {\n  padding: 0;\n  background: var(--terminal-bg);\n}\n.terminal-panel .shell-pane-host .xterm {\n  height: 100%;\n  padding: 4px 0 2px 10px;\n}\n.terminal-pane-sash {\n  position: relative;\n  flex: 0 0 1px;\n  background: var(--theme-border);\n  touch-action: none;\n  cursor: col-resize;\n}\n.terminal-groups[data-orientation=vertical] > .terminal-pane-sash {\n  cursor: row-resize;\n}\n.terminal-pane-sash::before {\n  content: "";\n  position: absolute;\n  inset: 0 -4px;\n  z-index: 2;\n}\n.terminal-groups[data-orientation=vertical] > .terminal-pane-sash::before {\n  inset: -4px 0;\n}\n.terminal-pane-sash:active,\n.terminal-pane-sash:active,\n.terminal-pane-sash:focus-visible {\n  background: var(--theme-accent-solid);\n}\n@media (hover: hover) {\n  .terminal-pane-sash:hover {\n    background: var(--theme-accent-solid);\n  }\n}\n.terminal-pane-status {\n  position: absolute;\n  top: 6px;\n  right: 10px;\n  z-index: 3;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  max-width: calc(100% - 20px);\n  padding: 3px 4px 3px 10px;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 999px;\n  font-size: 11px;\n  color: var(--theme-fg-soft);\n  background: var(--theme-panel);\n  box-shadow: 0 4px 14px rgb(0 0 0 / .14);\n}\n.terminal-pane-status > span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-pane-status.is-connecting {\n  padding-right: 10px;\n  opacity: 0;\n  animation: terminal-status-in .2s ease-out .6s forwards;\n}\n.terminal-pane-status button {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 4px;\n  padding: 3px 8px;\n  border-radius: 999px !important;\n  color: var(--theme-accent-strong) !important;\n}\n.terminal-pane-status button:active {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-pane-status button:hover {\n    background: var(--theme-hover) !important;\n  }\n}\n@keyframes terminal-status-in {\n  to {\n    opacity: 1;\n  }\n}\n.terminal-empty {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  padding: 16px;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.terminal-empty button {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  border: 1px solid var(--theme-border-strong) !important;\n  border-radius: 7px;\n  font-size: 12px;\n  color: var(--theme-fg) !important;\n  background: var(--theme-panel) !important;\n}\n.terminal-empty button:active {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-empty button:hover {\n    background: var(--theme-hover) !important;\n  }\n}\n.terminal-tabs-sash {\n  position: relative;\n  flex: 0 0 1px;\n  background: var(--theme-border);\n  cursor: col-resize;\n  touch-action: none;\n}\n.terminal-tabs-sash::before {\n  content: "";\n  position: absolute;\n  inset: 0 -4px;\n  z-index: 2;\n}\n.terminal-tabs-sash:active,\n.terminal-tabs-sash:active,\n.terminal-tabs-sash:focus-visible {\n  background: var(--theme-accent-solid);\n}\n@media (hover: hover) {\n  .terminal-tabs-sash:hover {\n    background: var(--theme-accent-solid);\n  }\n}\n.terminal-tabs-host {\n  flex-shrink: 0;\n  min-width: 0;\n  overflow: hidden;\n  background: var(--theme-panel);\n}\n.terminal-tabs {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  padding: 4px 0;\n  overflow-y: auto;\n}\n.terminal-tab {\n  position: relative;\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 6px;\n  height: var(--terminal-tab-height);\n  padding: 0 4px 0 10px;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  cursor: pointer;\n  outline: none;\n}\n.terminal-tabs.is-narrow .terminal-tab {\n  justify-content: center;\n  padding: 0;\n}\n.terminal-tab:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .terminal-tab:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.terminal-tab.is-active {\n  background: var(--theme-accent-soft);\n  color: var(--theme-fg);\n}\n.terminal-tab.is-active::before {\n  content: "";\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 2px;\n  background: var(--theme-accent-solid);\n}\n.terminal-tab-prefix {\n  flex-shrink: 0;\n  width: 1ch;\n  font-family:\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  color: var(--theme-fg-muted);\n}\n.terminal-tab-icon {\n  flex-shrink: 0;\n  color: var(--theme-fg-muted);\n}\n.terminal-tab.is-active .terminal-tab-icon {\n  color: var(--theme-accent-strong);\n}\n.terminal-tab-label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-tab-actions {\n  display: none;\n  flex-shrink: 0;\n  align-items: center;\n}\n.terminal-tab:is(:focus-visible, :has(:focus-visible)) .terminal-tab-actions,\n.terminal-tab.is-active .terminal-tab-actions {\n  display: inline-flex;\n}\n@media (hover: hover) {\n  .terminal-tab:hover .terminal-tab-actions {\n    display: inline-flex;\n  }\n}\n.terminal-tab:is(:focus-visible, :has(:focus-visible)) .terminal-status-dot,\n.terminal-tab.is-active .terminal-status-dot {\n  display: none;\n}\n@media (hover: hover) {\n  .terminal-tab:hover .terminal-status-dot {\n    display: none;\n  }\n}\n.terminal-tab-actions button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 22px;\n  height: 22px;\n  border-radius: 5px;\n  color: var(--theme-fg-muted) !important;\n}\n.terminal-tab-actions button:not(:disabled):active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .terminal-tab-actions button:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.terminal-tab-rename {\n  flex: 1;\n  min-width: 0;\n}\n.terminal-tab-rename input:not([type=checkbox]):not([type=radio]) {\n  width: 100%;\n  height: 20px;\n  padding: 0 4px;\n  border: 1px solid var(--theme-accent-solid);\n  border-radius: 4px;\n  font-size: 12px;\n  color: var(--theme-fg);\n  background: var(--theme-bg);\n  outline: none;\n}\n.terminal-status-dot {\n  flex-shrink: 0;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--theme-fg-muted);\n  opacity: .6;\n}\n.terminal-status-dot[data-status=connected] {\n  background: var(--theme-accent-solid);\n  opacity: 1;\n}\n.terminal-status-dot[data-status=connecting] {\n  background: #d29b2c;\n  opacity: 1;\n}\n.terminal-status-dot[data-status=disconnected] {\n  background: transparent;\n  box-shadow: inset 0 0 0 1.5px #d1555f;\n  opacity: 1;\n}\n.terminal-menu {\n  position: fixed;\n  z-index: 260;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 200px;\n  max-width: min(320px, calc(100vw - 16px));\n  max-height: min(60vh, 420px);\n  padding: 5px;\n  overflow-y: auto;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 10px;\n  color: var(--theme-fg);\n  background: var(--theme-panel);\n  box-shadow: 0 14px 40px rgb(0 0 0 / .22), 0 2px 8px rgb(0 0 0 / .08);\n}\n.terminal-menu-item {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: 30px;\n  padding: 4px 8px;\n  border-radius: 6px;\n  font-size: 12px;\n  text-align: left;\n}\n.terminal-menu-item > span:not(.terminal-status-dot):not(.terminal-tab-prefix) {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-menu-item:not(:disabled):active,\n.terminal-menu-item:focus-visible {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .terminal-menu-item:not(:disabled):hover {\n    background: var(--theme-hover);\n  }\n}\n.terminal-menu-item.is-danger {\n  color: #d1555f;\n}\n.terminal-icon-button.is-danger,\n.terminal-tab-actions button.is-danger {\n  color: #d1555f !important;\n}\n.terminal-icon-button.is-danger:not(:disabled):active,\n.terminal-tab-actions button.is-danger:not(:disabled):active {\n  background: color-mix(in srgb, #d1555f 14%, transparent) !important;\n  color: #d1555f !important;\n}\n@media (hover: hover) {\n  .terminal-icon-button.is-danger:not(:disabled):hover,\n  .terminal-tab-actions button.is-danger:not(:disabled):hover {\n    background: color-mix(in srgb, #d1555f 14%, transparent) !important;\n    color: #d1555f !important;\n  }\n}\n.terminal-menu-item[aria-checked=true] {\n  background: var(--theme-accent-soft);\n}\n.terminal-menu-row {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.terminal-menu-rename {\n  display: flex;\n  flex: 1;\n  gap: 4px;\n  padding: 2px;\n}\n.terminal-menu-rename input:not([type=checkbox]):not([type=radio]) {\n  flex: 1;\n  min-width: 0;\n  height: 32px;\n  padding: 0 8px;\n  border: 1px solid var(--theme-accent-solid);\n  border-radius: 6px;\n  font-size: 16px;\n  color: var(--theme-fg);\n  background: var(--theme-bg);\n  outline: none;\n}\n.terminal-panel.is-compact {\n  --terminal-header-height: 40px;\n  --terminal-target-size: 36px;\n}\n.terminal-panel.is-compact .terminal-header {\n  gap: 4px;\n  padding: 0 2px 0 10px;\n}\n.terminal-panel.is-compact .terminal-target {\n  display: none;\n}\n.terminal-panel.is-compact .terminal-feedback {\n  flex: 0 1 auto;\n}\n.terminal-panel.is-compact .shell-pane-host .xterm {\n  padding-left: 6px;\n}\n@media (pointer: coarse) {\n  .terminal-panel {\n    --terminal-tab-height: 40px;\n    --terminal-target-size: 36px;\n  }\n  .terminal-tab-actions {\n    display: inline-flex;\n  }\n  .terminal-tab .terminal-status-dot {\n    display: inline-block !important;\n  }\n  .terminal-tab-actions button {\n    width: 32px;\n    height: 32px;\n  }\n  .terminal-menu-item {\n    min-height: 44px;\n    font-size: 14px;\n  }\n  .terminal-pane-sash::before {\n    inset: 0 -10px;\n  }\n  .terminal-groups[data-orientation=vertical] > .terminal-pane-sash::before {\n    inset: -10px 0;\n  }\n  .terminal-tabs-sash::before {\n    inset: 0 -10px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .terminal-pane-status.is-connecting {\n    animation: none;\n    opacity: 1;\n  }\n}\n.terminal-selection {\n  position: absolute;\n  inset: 0;\n  z-index: 20;\n  display: flex;\n  flex-direction: column;\n  background: var(--terminal-bg, var(--theme-panel));\n  color: var(--terminal-fg, var(--theme-fg));\n}\n.terminal-selection-bar {\n  position: absolute;\n  inset: auto 6px 6px;\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 6px 5px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--theme-panel) 94%, transparent);\n  color: var(--theme-fg);\n  box-shadow: 0 6px 20px rgb(0 0 0 / 22%);\n  font-size: 13px;\n}\n.terminal-selection-bar > span {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-panel .terminal-selection-bar > button,\n.terminal-selection-bar > button {\n  min-width: 44px;\n  min-height: 36px;\n  padding: 0 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font-size: 13px;\n}\n.terminal-selection-bar > button.is-primary,\n.terminal-paste-confirm > button.is-primary,\n.terminal-paste-field button.is-primary {\n  border-color: transparent;\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.terminal-selection-bar > button:disabled {\n  opacity: .45;\n}\n.terminal-selection-text {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 0 4px 56px 0;\n  font-family:\n    "IBM Plex Mono",\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  font-size: 13px;\n  line-height: 1.25;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  -webkit-user-select: text;\n  user-select: text;\n  -webkit-touch-callout: default;\n}\n.terminal-paste-confirm,\n.terminal-paste-field {\n  position: absolute;\n  inset: auto 8px 8px;\n  z-index: 21;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 12px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);\n  font-size: 13px;\n}\n.terminal-paste-confirm > span {\n  flex: 1 1 200px;\n  min-width: 0;\n}\n.terminal-paste-confirm > button,\n.terminal-paste-field button {\n  min-height: 36px;\n  padding: 0 14px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.terminal-paste-field {\n  flex-direction: column;\n  align-items: stretch;\n}\n.terminal-paste-field textarea {\n  width: 100%;\n  min-height: 72px;\n  padding: 8px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font:\n    16px/1.4 "IBM Plex Mono",\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  resize: vertical;\n}\n.terminal-paste-field > div {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.terminal-paste-field button:disabled {\n  opacity: .45;\n}\n.single-shell-terminal {\n  height: 100%;\n  min-height: 0;\n}\n.terminal-details-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 265;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  padding: 0;\n  pointer-events: auto;\n}\n.terminal-details-scrim {\n  position: absolute;\n  inset: 0;\n  border: 0;\n  background: var(--overlay-scrim);\n  backdrop-filter: blur(4px);\n  cursor: default;\n}\n.terminal-details-window {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  width: 100%;\n  max-width: 29rem;\n  max-height: min(86dvh, 40rem);\n  overflow-y: auto;\n  padding: 18px 18px calc(18px + env(safe-area-inset-bottom));\n  border: 1px solid var(--theme-border);\n  border-bottom: 0;\n  border-radius: 16px 16px 0 0;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: var(--theme-shadow);\n}\n@media (min-width: 640px) {\n  .terminal-details-backdrop {\n    align-items: center;\n    padding: 24px;\n  }\n  .terminal-details-window {\n    padding: 20px;\n    border-bottom: 1px solid var(--theme-border);\n    border-radius: 12px;\n  }\n}\n.terminal-details-header {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n}\n.terminal-details-heading {\n  min-width: 0;\n  flex: 1;\n}\n.terminal-details-title {\n  margin: 0;\n  font-size: 15px;\n  font-weight: 600;\n  line-height: 1.3;\n  color: var(--theme-fg);\n}\n.terminal-details-subtitle {\n  margin: 2px 0 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-details-close {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: center;\n  width: 36px;\n  height: 36px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--theme-fg-muted);\n  cursor: pointer;\n}\n.terminal-details-close:focus-visible,\n.terminal-details-action:focus-visible {\n  outline: 2px solid var(--theme-accent-strong);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .terminal-details-close:hover,\n  .terminal-details-action:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.terminal-details-meta {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin: 0;\n  font-size: 13px;\n}\n.terminal-details-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-width: 0;\n}\n.terminal-details-row.is-stacked {\n  flex-direction: column;\n  align-items: stretch;\n  gap: 4px;\n}\n.terminal-details-row dt {\n  flex-shrink: 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.terminal-details-row dd {\n  margin: 0;\n  min-width: 0;\n  color: var(--theme-fg);\n}\n.terminal-details-status {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n.terminal-details-num {\n  font-variant-numeric: tabular-nums;\n  font-family:\n    "IBM Plex Mono",\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  font-size: 12px;\n}\n.terminal-details-path {\n  max-width: 100%;\n  font-size: 12px;\n}\n.terminal-details-id {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.terminal-details-id code {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  padding: 4px 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-family:\n    "IBM Plex Mono",\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  font-size: 11px;\n  color: var(--theme-fg-soft);\n}\n.terminal-details-counters {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n}\n.terminal-details-section-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.terminal-details-section-head h3 {\n  margin: 0;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n  color: var(--theme-fg-muted);\n}\n.terminal-details-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin: 0;\n}\n.terminal-details-metric {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 12px;\n  min-width: 0;\n}\n.terminal-details-metric dt {\n  flex-shrink: 0;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n}\n.terminal-details-metric dd {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 2px;\n  margin: 0;\n  min-width: 0;\n  text-align: right;\n  color: var(--theme-fg);\n}\n.terminal-details-metric dd small {\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.terminal-details-metric dd[data-warn=true] {\n  color: var(--theme-danger, #d1555f);\n}\n.terminal-details-footer {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.terminal-details-action {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 36px;\n  padding: 0 14px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  font-size: 13px;\n  font-weight: 500;\n  cursor: pointer;\n}\n.terminal-details-action.is-close {\n  color: var(--theme-fg);\n}\n:root[data-theme-preset=terminal] .terminal-details-counters,\n:root[data-theme-preset=terminal] .terminal-details-id code {\n  border-radius: 0;\n}\n');
 
 // src/styles/transcript-log.css
 styleInject('.thread-ui-shell {\n  --tlog-font-mono:\n    ui-monospace,\n    "SF Mono",\n    "Cascadia Mono",\n    "JetBrains Mono",\n    Menlo,\n    Consolas,\n    "Liberation Mono",\n    monospace;\n  --tlog-add: light-dark(oklch(45% 0.13 150), oklch(78% 0.14 150));\n  --tlog-remove: light-dark(oklch(50% 0.17 25), oklch(76% 0.13 25));\n  --tlog-failed: light-dark(#b3302c, #f0847f);\n  --tlog-rule: color-mix(in srgb, var(--theme-fg-muted) 45%, transparent);\n  --tlog-row-height: 26px;\n}\n.thread-ui-shell .thread-graph-worked-summary {\n  min-width: 0;\n}\n.thread-ui-shell .thread-worked-toggle {\n  flex: 0 1 auto;\n  min-width: 0;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-worked-toggle:active,\n.thread-ui-shell .thread-worked-toggle:focus-visible {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-worked-toggle:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-worked-chevron {\n  width: 14px;\n  height: 14px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-worked-summary .thread-graph-worked-rule,\n.thread-ui-shell .matter-workbench .thread-graph-worked-summary .thread-graph-worked-rule {\n  display: block;\n  height: 0;\n  background: none;\n  border-top: 1px dashed var(--tlog-rule);\n  min-width: 16px;\n}\n.tlog-summary {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.tlog-part.is-add {\n  color: var(--tlog-add);\n}\n.tlog-part.is-remove {\n  color: var(--tlog-remove);\n}\n.tlog-part.is-failed {\n  color: inherit;\n  font-weight: inherit;\n}\n.tlog-sep {\n  margin: 0 0.4em;\n  color: var(--theme-fg-muted);\n}\n.tlog-sep.is-lead {\n  margin-left: 0;\n}\n.thread-ui-shell .thread-turn-head {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-width: 0;\n  margin: 4px 0 2px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n  cursor: pointer;\n}\n.thread-ui-shell .thread-turn-head::before,\n.thread-ui-shell .thread-turn-head::after {\n  content: "";\n  flex: 1 1 0;\n  min-width: 12px;\n  height: 1px;\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-turn-head-main {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 0 3px;\n  border-radius: 5px;\n  color: inherit;\n  white-space: nowrap;\n}\n.thread-ui-shell .thread-turn-head:active .thread-turn-head-main,\n.thread-ui-shell .thread-turn-head-main[aria-expanded=true],\n.thread-ui-shell .thread-turn-head[data-active] .thread-turn-head-main {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-turn-head:hover .thread-turn-head-main {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-turn-head-main:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-turn-head-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--turn-head-dot, #2fb37a);\n  opacity: 0.55;\n}\n.thread-ui-shell .thread-turn-head[data-active] .thread-turn-head-dot {\n  opacity: 1;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--turn-head-dot, #2fb37a) 20%, transparent);\n  animation: none;\n}\n.thread-ui-shell .thread-turn-head[data-status=failed]:not([data-active]) .thread-turn-head-dot {\n  background: var(--theme-danger, #d56b62);\n  opacity: 1;\n  border-radius: 1.5px;\n  transform: rotate(45deg) scale(0.9);\n}\n.thread-ui-shell .thread-turn-head[data-status=interrupted]:not([data-active]) .thread-turn-head-dot {\n  background: var(--status-interrupted, #c08a3e);\n  opacity: 1;\n  border-radius: 1.5px;\n}\n.thread-ui-shell .thread-turn-head .thread-usage-cost {\n  flex: none;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-price {\n  font-size: 11px;\n  line-height: 16px;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-unavailable {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  font-size: 11px;\n  line-height: 16px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-unavailable svg {\n  width: 12px;\n  height: 12px;\n}\n.thread-ui-shell .thread-turn-head-more {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 2px 12px;\n  min-width: 0;\n  margin: 0 0 6px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > * {\n  flex: none;\n  white-space: nowrap;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > .thread-turn-head-model {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > .thread-turn-head-models {\n  display: inline-flex;\n  overflow: visible;\n}\n.thread-ui-shell .thread-turn-head-models > span {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models) {\n  padding: 0 2px;\n  border-radius: 4px;\n  color: inherit;\n  text-decoration: underline dotted;\n  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);\n  text-underline-offset: 3px;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):is(:active, [aria-expanded=true], [aria-pressed=true]) {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):is(:hover, [aria-expanded=true], [aria-pressed=true]) {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-turn-head.is-wide {\n  gap: 12px;\n  cursor: default;\n}\n.thread-ui-shell .thread-turn-head.is-wide .thread-turn-head-main {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-turn-head-added {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.thread-ui-shell .thread-added-prompt-icon {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) svg {\n  width: 14px;\n  height: 14px;\n}\n.thread-ui-shell .thread-wait-mark svg {\n  animation: none;\n}\n.thread-ui-shell .thread-background-agent-status svg {\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  animation: none;\n}\n.thread-ui-shell .thread-background-agent-status b {\n  font-weight: 600;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-ui-shell :is(.thread-turn-head-dot, .thread-wait-mark svg, .thread-background-agent-status svg) {\n    animation: none;\n  }\n}\n.thread-ui-shell .thread-graph-message-kicker {\n  margin: 0 4px 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 14px;\n}\n.thread-ui-shell .thread-graph-message-kicker .thread-added-prompt {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-execution-timeline {\n  margin: 0 0 4px;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.thread-ui-shell .thread-execution-timeline > * {\n  margin: 0;\n}\n.tlog-run {\n  min-width: 0;\n}\n.tlog-run-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  padding: 0;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  text-align: left;\n}\n.tlog-run-head:active .tlog-summary,\n.tlog-run-head:focus-visible .tlog-summary {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-run-head:hover .tlog-summary {\n    color: var(--theme-fg);\n  }\n}\n.tlog-run-head .tlog-summary {\n  flex: 0 1 auto;\n  color: var(--theme-fg-soft);\n}\n.tlog-chev {\n  width: 13px;\n  height: 13px;\n  flex: none;\n  color: var(--theme-fg-muted);\n  transition: transform 120ms;\n}\n.tlog-run[data-open] > .tlog-run-head .tlog-chev {\n  transform: rotate(90deg);\n}\n.tlog-rule {\n  flex: 1;\n  min-width: 16px;\n  border-top: 1px dashed var(--tlog-rule);\n}\n.tlog-run-body,\n.tlog-run-live {\n  display: flex;\n  flex-direction: column;\n  margin: 2px 0 6px 6px;\n  padding-left: 13px;\n  border-left: 1px solid var(--theme-border);\n}\n.tlog-row {\n  min-width: 0;\n}\n.tlog-row-line {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  margin-left: -6px;\n  border-radius: 5px;\n}\n.tlog-row-line:active {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .tlog-row-line:hover {\n    background: var(--theme-hover);\n  }\n}\n.tlog-row-head {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  padding: 0 6px;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  text-align: left;\n}\n.tlog-row-line:active .tlog-row-head {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-row-line:hover .tlog-row-head {\n    color: var(--theme-fg);\n  }\n}\n.tlog-copy {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 24px;\n  height: 22px;\n  margin-right: 2px;\n  border-radius: 4px;\n  color: var(--theme-fg-muted);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 120ms;\n}\n.tlog-copy svg {\n  width: 13px;\n  height: 13px;\n}\n.tlog-row[data-open] .tlog-copy,\n.tlog-copy:focus-visible {\n  opacity: 0.55;\n  pointer-events: auto;\n}\n@media (hover: hover) {\n  .tlog-row-line:hover .tlog-copy {\n    opacity: 0.55;\n    pointer-events: auto;\n  }\n}\n.tlog-copy:active {\n  opacity: 1;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-copy:hover {\n    opacity: 1;\n    background: var(--theme-surface);\n    color: var(--theme-fg);\n  }\n}\n.tlog-glyph {\n  flex: none;\n  width: 1.6ch;\n  font: 700 12px/1 var(--tlog-font-mono);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  text-align: center;\n}\n.tlog-row[data-kind=reasoning] .tlog-glyph,\n.tlog-row[data-kind=fileRead] .tlog-glyph,\n.tlog-row[data-kind=webSearch] .tlog-glyph {\n  color: var(--theme-fg-muted);\n}\n.tlog-row[data-status=failed] .tlog-glyph {\n  color: var(--tlog-failed);\n}\n.tlog-title {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.tlog-title.is-mono {\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n}\n.tlog-row[data-kind=reasoning] .tlog-title {\n  font-style: italic;\n  color: var(--theme-fg-muted);\n}\n.tlog-row[data-kind=fileRead][data-batch] .tlog-title {\n  flex: none;\n}\n.tlog-batch-names {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font: 11px var(--tlog-font-mono);\n  color: var(--theme-fg-muted);\n}\n.tlog-delta {\n  display: inline-flex;\n  flex: none;\n  gap: 6px;\n  font: 600 11px var(--tlog-font-mono);\n}\n.tlog-delta .is-add {\n  color: var(--tlog-add);\n}\n.tlog-delta .is-remove {\n  color: var(--tlog-remove);\n}\n.tlog-tag {\n  flex: none;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-tag.is-failed {\n  color: var(--tlog-failed);\n  font-weight: 600;\n}\n.tlog-spinner {\n  flex: none;\n  width: 11px;\n  height: 11px;\n  border: 1.5px solid var(--theme-accent-solid);\n  border-top-color: transparent;\n  border-radius: 50%;\n  animation: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-spinner {\n    animation: none;\n  }\n}\n.tlog-batch {\n  padding-left: 14px;\n}\n.tlog-more {\n  align-self: flex-start;\n  margin: 2px 0;\n  font-size: 11.5px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-more:active {\n  text-decoration: underline;\n}\n@media (hover: hover) {\n  .tlog-more:hover {\n    text-decoration: underline;\n  }\n}\n.tlog-single {\n  min-width: 0;\n}\n.tlog-other {\n  min-width: 0;\n  margin: 2px 0;\n}\n.tlog-detail {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  margin: 2px 0 8px 1.6ch;\n  min-width: 0;\n}\n.tlog-detail.is-loading,\n.tlog-empty {\n  margin: 0;\n  font-size: 11.5px;\n  color: var(--theme-fg-muted);\n}\n.tlog-detail.is-loading {\n  margin: 2px 0 6px calc(1.6ch + 8px);\n}\n.tlog-detail.is-prose {\n  margin-left: calc(1.6ch + 8px);\n  font-size: 12.5px;\n  line-height: 1.6;\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n}\n.tlog-command,\n.tlog-output pre,\n.tlog-output {\n  margin: 0;\n  max-height: calc(16 * 1.55em);\n  overflow: auto;\n  padding: 6px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font: 11.5px/1.55 var(--tlog-font-mono);\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.tlog-command {\n  max-height: calc(5 * 1.55em);\n  color: var(--theme-fg);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.tlog-output.is-error {\n  color: var(--tlog-failed);\n}\n.tlog-diff {\n  max-height: calc(12 * 1.6em * 11.5 / 12 + 6px);\n  overflow: auto;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel);\n}\n.tlog-diff .thread-diff {\n  font-size: 11.5px;\n  padding: 2px 0;\n}\n.tlog-diff .thread-diff-line {\n  min-height: 1.6em;\n}\n.thread-diff-line.is-file {\n  position: sticky;\n  left: 0;\n  padding: 2px 10px;\n  border-block: 1px solid var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg-soft);\n  font-weight: 600;\n}\n.thread-diff-line.is-file:first-child {\n  border-top: 0;\n}\n.thread-diff-line.is-file .thread-diff-number,\n.thread-diff-line.is-file .thread-diff-sign {\n  display: none;\n}\n.tlog-detail-foot {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-open {\n  font-size: 11px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-open:active {\n  text-decoration: underline;\n}\n@media (hover: hover) {\n  .tlog-open:hover {\n    text-decoration: underline;\n  }\n}\n.thread-ui-shell .thread-execution-timeline .thread-graph-message[data-role=assistant] .thread-graph-message-content {\n  color: var(--theme-fg-soft);\n}\n@media (max-width: 639px) {\n  .thread-ui-shell {\n    --tlog-row-height: 32px;\n  }\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-full,\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-lead-sep {\n    display: none;\n  }\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-compact {\n    display: inline;\n    font-variant-numeric: tabular-nums;\n  }\n  .thread-ui-shell .tlog-summary-git-label {\n    display: none;\n  }\n  .thread-ui-shell .tlog-summary-git {\n    min-width: 32px;\n    min-height: 32px;\n    justify-content: center;\n    padding: 0 6px;\n  }\n  .tlog-run-body,\n  .tlog-run-live {\n    margin-left: 4px;\n    padding-left: 10px;\n  }\n  .tlog-detail {\n    margin-left: 0;\n  }\n}\n.tlog-current {\n  min-width: 0;\n  margin-top: -4px;\n}\n.tlog-current.is-thought .tlog-row:not([data-open]) .tlog-title {\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-current.is-thought .tlog-row:not([data-open]) .tlog-title {\n    color: var(--theme-accent-strong, var(--theme-accent-solid));\n  }\n}\n.thread-ui-shell .tlog-plan {\n  padding: 8px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n}\n.tlog-plan-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  margin-bottom: 4px;\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-title {\n  font-weight: 600;\n}\n.tlog-plan-count {\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0;\n}\n.tlog-plan-note {\n  margin: 0 0 4px;\n  font-size: 12.5px;\n  color: var(--theme-fg-soft);\n}\n.tlog-plan-list {\n  display: grid;\n  gap: 2px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.thread-ui-shell .tlog-plan .tlog-plan-step {\n  padding: 0;\n  border: 0;\n  border-radius: 0;\n  background: none;\n}\n.tlog-plan-step {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  font-size: 13px;\n  line-height: 1.6;\n  color: var(--theme-fg);\n}\n.tlog-plan-mark {\n  flex: none;\n  width: 1.6ch;\n  font: 700 12px/1 var(--tlog-font-mono);\n  text-align: center;\n}\n.tlog-plan-mark::before {\n  content: "\\25cb";\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-step[data-status=completed] {\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-step[data-status=completed] .tlog-plan-mark::before {\n  content: "\\2713";\n  color: var(--tlog-add);\n}\n.tlog-plan-step[data-status=in_progress] {\n  font-weight: 600;\n}\n.tlog-plan-step[data-status=in_progress] .tlog-plan-mark::before {\n  content: "\\25b8";\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-plan-step[data-status=failed] .tlog-plan-mark::before {\n  content: "\\2715";\n  color: var(--tlog-failed);\n}\n@media (max-width: 639px) {\n  .tlog-output {\n    max-height: calc(10 * 1.55em);\n  }\n  .tlog-diff .thread-diff-line > .thread-diff-number:first-child {\n    display: none;\n  }\n}\n.thread-ui-shell .tlog-files-toggle > .tlog-files-compact {\n  display: none;\n}\n.thread-ui-shell .tlog-files-toggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  font-variant-numeric: tabular-nums;\n  text-decoration: underline dotted var(--tlog-rule);\n  text-underline-offset: 3px;\n}\n.thread-ui-shell .tlog-files-chev {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  color: var(--theme-fg-muted);\n  transition: transform 140ms ease;\n}\n.thread-ui-shell .tlog-files-toggle[aria-expanded=true] .tlog-files-chev {\n  transform: rotate(90deg);\n}\n.thread-ui-shell .tlog-files-full {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell .tlog-summary-git {\n  flex: none;\n  margin-left: 2px;\n}\n.thread-ui-shell .tlog-files-toggle:active,\n.thread-ui-shell .tlog-files-toggle[aria-expanded=true] {\n  color: var(--theme-fg);\n  text-decoration-style: solid;\n}\n@media (hover: hover) {\n  .thread-ui-shell .tlog-files-toggle:hover {\n    color: var(--theme-fg);\n    text-decoration-style: solid;\n  }\n}\n.tlog-files {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  margin: -4px 0 4px 6px;\n  padding-left: 13px;\n  border-left: 1px solid var(--theme-border);\n}\n.tlog-files-more {\n  margin: 2px 0;\n  font-size: 11.5px;\n  color: var(--theme-fg-muted);\n}\n.tlog-files-status-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  min-height: var(--tlog-row-height);\n}\n.tlog-change-letter {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 15px;\n  height: 15px;\n  border-radius: 3px;\n  background: var(--theme-surface-strong, var(--theme-surface));\n  color: var(--theme-fg-soft);\n  font: 600 10px/1 var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);\n}\n.tlog-change-letter[data-change=added],\n.tlog-change-letter[data-change=untracked] {\n  background: var(--status-success-bg);\n  color: var(--status-success-fg);\n}\n.tlog-change-letter[data-change=modified],\n.tlog-change-letter[data-change=changed] {\n  background: var(--status-warning-bg);\n  color: var(--status-warning-fg);\n}\n.tlog-change-letter[data-change=deleted] {\n  background: var(--status-danger-bg);\n  color: var(--status-danger-fg);\n}\n.tlog-change-letter[data-change=renamed],\n.tlog-change-letter[data-change=copied] {\n  background: var(--status-info-bg, var(--theme-surface-strong));\n  color: var(--status-info-fg, var(--theme-fg-soft));\n}\n.tlog-rename-from {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-binary {\n  flex: none;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-open-git {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  flex: none;\n  min-height: 24px;\n  padding: 0 7px;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--theme-fg-muted);\n  font-size: 11.5px;\n  white-space: nowrap;\n}\n.tlog-open-git svg {\n  width: 12px;\n  height: 12px;\n  flex: none;\n}\n.tlog-open-git:active,\n.tlog-open-git:focus-visible {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-open-git:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n@media (max-width: 639px) {\n  .tlog-open-git {\n    min-height: 36px;\n    padding: 0 8px;\n  }\n}\n.tlog-file-skeleton {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  gap: 6px;\n  padding: 6px 0;\n}\n.tlog-file-skeleton > span {\n  display: block;\n  height: 11px;\n  width: 62%;\n  border-radius: 4px;\n  background: var(--theme-surface-strong, var(--theme-surface));\n}\n.tlog-file-skeleton > span:last-child {\n  width: 42%;\n}\n.thread-ui-shell .thread-graph-message:is([data-variant=envelope], [data-variant=notice]) {\n  justify-content: flex-start;\n}\n.thread-ui-shell .thread-graph-message:is([data-variant=envelope], [data-variant=notice]) :is(.thread-graph-message-stack, .thread-graph-message-bubble, .thread-graph-message-content) {\n  max-width: 100%;\n  width: 100%;\n  margin-left: 0;\n  align-items: stretch;\n}\n.thread-ui-shell.thread-ui-shell .thread-graph-message[data-variant=envelope] .thread-graph-message-bubble {\n  padding: 8px 12px;\n  border: 1px solid var(--theme-border);\n  border-left: 3px solid var(--theme-accent-solid);\n  border-radius: 6px;\n  background: var(--theme-panel);\n  box-shadow: none;\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-message[data-variant=envelope] .thread-graph-message-prose {\n  font-size: 13.5px;\n  line-height: 1.6;\n}\n.thread-ui-shell.thread-ui-shell .thread-graph-message[data-variant=notice] .thread-graph-message-bubble {\n  padding: 0;\n  border: 0;\n  background: none;\n  box-shadow: none;\n}\n.prompt-envelope-head,\n.prompt-notice-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.prompt-envelope-head {\n  margin-bottom: 4px;\n}\n.prompt-envelope-glyph {\n  flex: none;\n  width: 1.6ch;\n  text-align: center;\n  font: 700 12px var(--tlog-font-mono);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.prompt-envelope-icon {\n  width: 12px;\n  height: 12px;\n  vertical-align: -1px;\n}\n.prompt-envelope-kind {\n  flex: none;\n  font-weight: 600;\n  color: var(--theme-fg-soft);\n}\n.prompt-envelope-from {\n  flex: none;\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n}\n.prompt-envelope-from[data-titled] {\n  flex: 0 1 auto;\n  min-width: 0;\n  max-width: min(45%, 20em);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-family: inherit;\n  font-size: 12px;\n}\n.prompt-envelope-link {\n  color: inherit;\n  text-decoration: underline dotted var(--tlog-rule);\n  text-underline-offset: 3px;\n  border-radius: 3px;\n}\n.prompt-envelope-link:active {\n  color: var(--theme-accent-strong, var(--theme-fg));\n  text-decoration-style: solid;\n}\n@media (hover: hover) {\n  .prompt-envelope-link:hover {\n    color: var(--theme-accent-strong, var(--theme-fg));\n    text-decoration-style: solid;\n  }\n}\n.prompt-envelope-link:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n.prompt-envelope-subject {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg);\n  font-weight: 600;\n}\n.prompt-envelope-head[data-kind=result] .prompt-envelope-glyph {\n  color: var(--tlog-add);\n}\n.prompt-envelope-head[data-kind=question] .prompt-envelope-glyph {\n  color: var(--tlog-failed);\n}\n.prompt-envelope-urgent {\n  margin: 0 0 4px;\n  font-size: 12px;\n  color: var(--tlog-failed);\n}\n.prompt-notice-head {\n  width: 100%;\n  min-height: var(--tlog-row-height);\n  text-align: left;\n}\n.prompt-notice-head:active .prompt-notice-preview {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .prompt-notice-head:hover .prompt-notice-preview {\n    color: var(--theme-fg);\n  }\n}\n.prompt-notice-preview {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.prompt-notice-chev {\n  flex: none;\n  width: 12px;\n  height: 12px;\n  align-self: center;\n  transition: transform 120ms;\n}\n.prompt-notice[data-open] .prompt-notice-chev {\n  transform: rotate(90deg);\n}\n.prompt-notice-body {\n  margin: 2px 0 6px calc(1.6ch + 8px);\n  padding: 6px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-size: 12px;\n  line-height: 1.6;\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n}\n.tlog-notice {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.tlog-notice .tlog-glyph {\n  color: var(--theme-fg-muted);\n}\n.tlog-notice .tlog-title {\n  flex: 0 1 auto;\n}\n.tlog-notice-detail {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  opacity: 0.8;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.tlog-notice:has(> .tlog-notice-detail.is-open) {\n  flex-wrap: wrap;\n}\n.tlog-notice-detail.is-open {\n  flex-basis: 100%;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow: visible;\n}\n.thread-ui-shell .thread-graph-message-hover-time {\n  align-self: center;\n  margin-right: 6px;\n  padding: 0 4px;\n  border-radius: 4px;\n  background: none;\n  font-size: 10.5px;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.tlog-output:has(> pre) {\n  padding: 0;\n  overflow: hidden;\n  max-height: none;\n}\n.tlog-output > pre {\n  border: 0;\n  border-radius: 0;\n  background: none;\n}\n.tlog-viewable {\n  position: relative;\n}\n.tlog-viewable:active {\n  border-color: var(--theme-border-strong);\n}\n@media (hover: hover) {\n  .tlog-viewable:hover {\n    border-color: var(--theme-border-strong);\n  }\n}\n.tlog-viewable:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.tlog-more-lines {\n  position: sticky;\n  bottom: 0;\n  display: block;\n  padding: 2px 10px;\n  border-top: 1px solid var(--theme-border);\n  background: var(--theme-surface);\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  text-align: right;\n}\n.tlog-collapse {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  grid-template-rows: 1fr;\n  opacity: 1;\n  transition:\n    grid-template-rows 260ms cubic-bezier(0.2, 0, 0, 1),\n    margin 260ms cubic-bezier(0.2, 0, 0, 1),\n    opacity 200ms ease;\n}\n.tlog-collapse[data-state=closed] {\n  grid-template-rows: 0fr;\n  opacity: 0;\n  margin-block: 0 !important;\n}\n.tlog-collapse-inner {\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n.tlog-collapse[data-settled] > .tlog-collapse-inner {\n  overflow: visible;\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-collapse {\n    transition: none;\n  }\n  .tlog-collapse[data-state=open] > .tlog-collapse-inner {\n    overflow: visible;\n  }\n}\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true] {\n  position: sticky;\n  bottom: calc(var(--sticky-inset, var(--timeline-bottom-inset, 0px)) + 6px);\n  z-index: 6;\n  display: flex;\n  margin-left: 0;\n  min-height: 24px;\n  padding: 0 9px 0 6px;\n  border: 1px solid color-mix(in srgb, var(--theme-border) 70%, transparent);\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--theme-bg) 72%, transparent);\n  -webkit-backdrop-filter: blur(3px);\n  backdrop-filter: blur(3px);\n  font-size: 11.5px;\n  opacity: 1;\n}\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true]:active,\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true]:focus-visible {\n  background: color-mix(in srgb, var(--theme-bg) 92%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-show-more[aria-expanded=true]:hover {\n    background: color-mix(in srgb, var(--theme-bg) 92%, transparent);\n  }\n}\n.tlog-part.is-count {\n  display: inline-flex;\n  align-items: baseline;\n}\n.tlog-part.is-count + .tlog-part.is-count {\n  margin-left: 0.7em;\n}\n.tlog-count {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 3px;\n  font-variant-numeric: tabular-nums;\n  cursor: default;\n}\n.tlog-count-icon {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  align-self: center;\n  opacity: 0.75;\n}\n.tlog-count-icon.is-kind {\n  margin-right: 2px;\n  opacity: 0.6;\n}\n.tlog-part.is-count + .tlog-part.is-count:has(> .tlog-count[data-kind=failed]) {\n  margin-left: 0.45em;\n}\n.tlog-count[data-kind=failed] .tlog-count-icon {\n  stroke-width: 2.5;\n}\n.tlog-count[data-kind=failed] {\n  color: var(--tlog-failed, var(--theme-danger));\n}\n.tlog-hint {\n  position: fixed;\n  z-index: 1000;\n  display: grid;\n  gap: 3px;\n  width: max-content;\n  max-width: 240px;\n  padding: 8px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);\n  font-size: 12px;\n  line-height: 1.45;\n  white-space: normal;\n  text-align: left;\n  pointer-events: none;\n  transform: translate(-50%, -100%);\n  animation: tlog-hint-in 140ms ease-out;\n}\n.tlog-hint[data-below] {\n  transform: translate(-50%, 0);\n}\n.tlog-hint-title {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  font-weight: 600;\n}\n.tlog-hint-body {\n  color: var(--theme-fg-soft);\n}\n.tlog-hint-example {\n  color: var(--theme-fg-muted);\n  font-family: var(--tlog-font-mono);\n  font-size: 11px;\n}\n@keyframes tlog-hint-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-hint {\n    animation: none;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary:has(> .thread-worked-toggle[aria-expanded=true]) {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  background: color-mix(in srgb, var(--theme-bg) 94%, transparent);\n  -webkit-backdrop-filter: blur(10px);\n  backdrop-filter: blur(10px);\n}\n.thread-worked-spinner {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  margin: 2px;\n}\n.thread-ui-shell .workspace-missing-file {\n  display: flex;\n  flex: 1;\n  min-height: 0;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 24px 20px;\n  text-align: center;\n  color: var(--theme-fg-soft);\n}\n.workspace-missing-file-icon {\n  width: 28px;\n  height: 28px;\n  color: var(--theme-fg-muted);\n  opacity: 0.8;\n}\n.workspace-missing-file-title {\n  margin: 4px 0 0;\n  color: var(--theme-fg);\n  font-size: 14px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n.workspace-missing-file-hint {\n  margin: 0;\n  max-width: 34ch;\n  font-size: 13px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .workspace-missing-file-path {\n  max-width: min(100%, 56ch);\n  padding: 6px 10px;\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n  user-select: all;\n}\n.thread-ui-shell .workspace-missing-file-copy {\n  margin-top: 2px;\n  padding: 4px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  font-size: 12px;\n}\n.thread-ui-shell .workspace-missing-file-copy:active {\n  color: var(--theme-fg);\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-missing-file-copy:hover {\n    color: var(--theme-fg);\n    background: var(--theme-hover);\n  }\n}\n.thread-ui-shell .workspace-file-alert-download {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 5px;\n  min-height: 30px;\n  padding: 3px 12px;\n  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--theme-fg);\n  font-size: 12.5px;\n}\n.thread-ui-shell .workspace-file-alert-download:active:not(:disabled) {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-file-alert-download:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.workspace-loading-skeleton {\n  animation: workspace-skeleton-in 160ms ease-out 120ms both;\n}\n.workspace-loading-skeleton-bar {\n  height: 41px;\n  flex: none;\n  border-bottom: 1px solid var(--theme-border);\n}\n@keyframes workspace-skeleton-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .workspace-loading-skeleton {\n    animation: none;\n  }\n}\n.tlog-row-chev {\n  width: 11px;\n  height: 11px;\n  margin-right: -4px;\n  opacity: .7;\n}\n.tlog-row[data-open] > .tlog-row-line .tlog-row-chev {\n  transform: rotate(90deg);\n}\n.tlog-viewable {\n  position: relative;\n}\n.tlog-open-full {\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  width: 26px;\n  height: 26px;\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n  opacity: .75;\n  box-shadow: 0 0 0 1px var(--theme-border);\n}\n.tlog-open-full:active,\n.tlog-open-full:focus-visible {\n  opacity: 1;\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-open-full:hover {\n    opacity: 1;\n    color: var(--theme-fg);\n  }\n}\n.tlog-open-full > svg {\n  width: 13px;\n  height: 13px;\n}\n.tlog-open-full::after {\n  content: "";\n  position: absolute;\n  inset: -6px;\n}\n.tlog-viewable > :is(pre, div):not(.tlog-more-lines) {\n  padding-right: 36px;\n}\n.tlog-detail-error {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 8px;\n  padding: 6px 8px;\n  border: 1px solid color-mix(in srgb, var(--tlog-failed) 40%, transparent);\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--tlog-failed) 8%, transparent);\n  color: var(--tlog-failed);\n  font-size: 12px;\n}\n.tlog-detail-error > svg {\n  flex: none;\n  width: 14px;\n  height: 14px;\n}\n.tlog-detail-error > span {\n  min-width: 0;\n  flex: 1;\n  overflow-wrap: anywhere;\n}\n.tlog-detail-retry {\n  flex: none;\n  min-height: 28px;\n  padding: 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 6px;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n.tlog-detail-retry:active {\n  background: color-mix(in srgb, var(--tlog-failed) 14%, transparent);\n}\n@media (hover: hover) {\n  .tlog-detail-retry:hover {\n    background: color-mix(in srgb, var(--tlog-failed) 14%, transparent);\n  }\n}\n.thread-ui-shell .tlog-row .tlog-wake-icon {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .tlog-wake-label {\n  flex: none;\n  margin-right: 6px;\n  color: var(--theme-fg-muted);\n  font-weight: 600;\n}\n.thread-ui-shell .tlog-wake-label.is-failed {\n  color: var(--tlog-failed);\n}\n.thread-ui-shell .tlog-wake-detail {\n  display: grid;\n  gap: 6px;\n  padding: 6px 0 8px 28px;\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  line-height: 1.5;\n}\n.thread-ui-shell .thread-earlier-answers {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-height: 28px;\n  margin: 2px 0 6px;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  text-align: left;\n}\n.thread-ui-shell .thread-earlier-answers .tlog-chev {\n  width: 14px;\n  height: 14px;\n  flex: none;\n  transition: transform 160ms ease;\n}\n.thread-ui-shell .thread-earlier-answers[aria-expanded=true] .tlog-chev {\n  transform: rotate(90deg);\n}\n.thread-ui-shell .thread-earlier-answers .tlog-rule {\n  flex: 1;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-earlier-answers:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-live-progress-dot {\n  background: var(--theme-accent-strong, var(--theme-accent));\n}\n.thread-ui-shell .thread-progress-indicator[data-progress-freshness=quiet] .thread-live-progress-dot {\n  background: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-progress-indicator:is([data-progress-freshness=stale], [data-progress-freshness=unknown]) .thread-live-progress-dot {\n  background: transparent;\n  box-shadow: inset 0 0 0 1.25px var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-progress-quiet {\n  margin-left: 6px;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  white-space: nowrap;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-progress-quiet {\n    display: none;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary[data-plain] .thread-graph-worked-label {\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n}\n');
@@ -28378,29 +28378,30 @@ import {
   ChevronDown as ChevronDown6,
   ChevronUp as ChevronUp4,
   Ellipsis as Ellipsis2,
+  Info as Info3,
   MessageSquare as MessageSquare5,
   PanelBottomClose,
   PanelBottomOpen,
   Check as Check6,
   Pencil as Pencil3,
   Plus as Plus2,
-  RotateCw,
+  RotateCw as RotateCw2,
   SquareSplitHorizontal as SquareSplitHorizontal2,
   SquareSplitVertical,
   SquareTerminal as SquareTerminal3,
   Trash2 as Trash23,
   TriangleAlert as TriangleAlert3,
   Unplug,
-  X as X14
+  X as X15
 } from "lucide-react";
 import {
   forwardRef as forwardRef2,
   useCallback as useCallback25,
-  useEffect as useEffect54,
+  useEffect as useEffect55,
   useImperativeHandle as useImperativeHandle2,
   useMemo as useMemo18,
-  useRef as useRef56,
-  useState as useState74
+  useRef as useRef57,
+  useState as useState75
 } from "react";
 
 // src/components/shell/ShellPane.tsx
@@ -28829,10 +28830,12 @@ function normalizeShellOutputEvent(payload, fallbackCwd) {
     isCommandRunning: payload.isCommandRunning === true
   };
 }
+var SHELL_SNAPSHOT_MAX_CHARS = 256 * 1024;
 function updateShellSnapshotFromOutput({
   currentSnapshot,
   data,
   replace,
+  replay = false,
   isCommandRunning,
   pendingCommand
 }) {
@@ -28843,7 +28846,15 @@ function updateShellSnapshotFromOutput({
       lastCommandOutput: null
     };
   }
-  const nextSnapshot = replace ? normalizeShellSnapshot(data) : normalizeShellSnapshot(`${currentSnapshot}${data}`);
+  const normalizedChunk = normalizeShellSnapshot(data);
+  let combined;
+  if (replace || replay) {
+    combined = normalizedChunk;
+  } else {
+    const normalizedCurrent = currentSnapshot.includes("\r\n") ? normalizeShellSnapshot(currentSnapshot) : currentSnapshot;
+    combined = normalizedCurrent.endsWith("\r") && normalizedChunk.startsWith("\n") ? `${normalizedCurrent.slice(0, -1)}${normalizedChunk}` : `${normalizedCurrent}${normalizedChunk}`;
+  }
+  const nextSnapshot = combined.length > SHELL_SNAPSHOT_MAX_CHARS ? combined.slice(combined.length - SHELL_SNAPSHOT_MAX_CHARS) : combined;
   if (!replace || isCommandRunning || !pendingCommand) {
     return {
       nextSnapshot,
@@ -29194,6 +29205,107 @@ import {
   useEffect as useEffect50
 } from "react";
 
+// src/components/shell/shellDiagnostics.ts
+var SHELL_REPLAY_LIMIT_BYTES = 256 * 1024;
+var utf8Encoder = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+function utf8ByteLength(text) {
+  if (!text) return 0;
+  let ascii = true;
+  for (let index = 0; index < text.length; index += 1) {
+    if (text.charCodeAt(index) > 127) {
+      ascii = false;
+      break;
+    }
+  }
+  if (ascii) return text.length;
+  if (utf8Encoder) return utf8Encoder.encode(text).length;
+  return unescape(encodeURIComponent(text)).length;
+}
+function createShellDiagnostics(shell) {
+  const seed = shell?.diagnostics;
+  return {
+    ptyBytesRead: typeof seed?.ptyBytesRead === "number" ? seed.ptyBytesRead : null,
+    ptyChunksRead: typeof seed?.ptyChunksRead === "number" ? seed.ptyChunksRead : null,
+    replayBytes: typeof seed?.replayBytes === "number" ? seed.replayBytes : null,
+    replayTrimmed: typeof seed?.replayTrimmed === "boolean" ? seed.replayTrimmed : null,
+    laggedChunks: typeof seed?.laggedChunks === "number" ? seed.laggedChunks : null,
+    deliveredBytes: 0,
+    deliveredReplayBytes: 0,
+    deliveredLiveBytes: 0,
+    deliveredChunks: 0,
+    attachCount: 0,
+    lastOutputAt: null,
+    cols: typeof shell?.cols === "number" ? shell.cols : null,
+    rows: typeof shell?.rows === "number" ? shell.rows : null
+  };
+}
+function mergeServerShellDiagnostics(current, seed) {
+  if (!seed) return current;
+  const seedIsAtLeastAsNew = current.ptyBytesRead === null || typeof seed.ptyBytesRead === "number" && seed.ptyBytesRead >= current.ptyBytesRead && (current.ptyChunksRead === null || typeof seed.ptyChunksRead === "number" && seed.ptyChunksRead >= current.ptyChunksRead);
+  return {
+    ...current,
+    ptyBytesRead: seedIsAtLeastAsNew && typeof seed.ptyBytesRead === "number" ? seed.ptyBytesRead : current.ptyBytesRead,
+    ptyChunksRead: seedIsAtLeastAsNew && typeof seed.ptyChunksRead === "number" ? seed.ptyChunksRead : current.ptyChunksRead,
+    replayBytes: seedIsAtLeastAsNew && typeof seed.replayBytes === "number" ? seed.replayBytes : current.replayBytes,
+    replayTrimmed: seedIsAtLeastAsNew && typeof seed.replayTrimmed === "boolean" ? seed.replayTrimmed : current.replayTrimmed,
+    laggedChunks: typeof seed.laggedChunks === "number" ? Math.max(current.laggedChunks ?? 0, seed.laggedChunks) : current.laggedChunks
+  };
+}
+function applyShellConnectedDiagnostics(current, payload) {
+  const merged = mergeServerShellDiagnostics(current, payload.diagnostics);
+  return {
+    ...merged,
+    attachCount: merged.attachCount + 1
+  };
+}
+function applyShellOutputDiagnostics(current, payload, now = Date.now()) {
+  const data = typeof payload.data === "string" ? payload.data : "";
+  const bytes = utf8ByteLength(data);
+  const isReplay = payload.replay === true || payload.replace === true;
+  return {
+    ...current,
+    ptyBytesRead: typeof payload.ptyBytesRead === "number" ? payload.ptyBytesRead : current.ptyBytesRead,
+    ptyChunksRead: typeof payload.ptyChunksRead === "number" ? payload.ptyChunksRead : current.ptyChunksRead,
+    replayBytes: typeof payload.replayBytes === "number" ? payload.replayBytes : current.replayBytes,
+    replayTrimmed: typeof payload.replayTrimmed === "boolean" ? payload.replayTrimmed : current.replayTrimmed,
+    laggedChunks: typeof payload.laggedChunks === "number" ? payload.laggedChunks : current.laggedChunks,
+    deliveredBytes: current.deliveredBytes + bytes,
+    deliveredReplayBytes: current.deliveredReplayBytes + (isReplay ? bytes : 0),
+    deliveredLiveBytes: current.deliveredLiveBytes + (isReplay ? 0 : bytes),
+    deliveredChunks: current.deliveredChunks + (bytes > 0 ? 1 : 0),
+    lastOutputAt: bytes > 0 ? now : current.lastOutputAt
+  };
+}
+function formatByteCount(bytes) {
+  const exact = `${bytes.toLocaleString("en-US")} B`;
+  if (bytes < 1024) return exact;
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KiB (${exact})`;
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MiB (${exact})`;
+}
+function formatShellDiagnosticsReport({
+  shell,
+  label,
+  status: status3,
+  diagnostics
+}) {
+  const size = diagnostics.cols && diagnostics.rows ? `${diagnostics.cols}x${diagnostics.rows}` : shell.cols && shell.rows ? `${shell.cols}x${shell.rows}` : "unknown";
+  const lines = [
+    `Terminal: ${label}`,
+    `Shell ID: ${shell.id}`,
+    `Status: ${status3}`,
+    `Size: ${size}`,
+    `Working directory: ${shell.cwd}`,
+    `PTY bytes read: ${diagnostics.ptyBytesRead ?? "unavailable"} (chunks: ${diagnostics.ptyChunksRead ?? "unavailable"})`,
+    `Delivered to browser: ${diagnostics.deliveredBytes} B (live: ${diagnostics.deliveredLiveBytes} B, replay: ${diagnostics.deliveredReplayBytes} B, chunks: ${diagnostics.deliveredChunks})`,
+    `Replay buffer: ${diagnostics.replayBytes ?? "unavailable"} / ${SHELL_REPLAY_LIMIT_BYTES} B${diagnostics.replayTrimmed ? " (trimmed)" : ""}`,
+    `Lagged chunks: ${diagnostics.laggedChunks ?? "unavailable"}`,
+    `Attachments: ${diagnostics.attachCount}`
+  ];
+  return lines.join("\n");
+}
+
 // src/components/shell/shellSocketSideEffects.ts
 function clearWindowTimerRef(ref) {
   if (ref.current === null) {
@@ -29419,6 +29531,7 @@ function deriveShellOutputEventApplication({
     currentSnapshot,
     data: output.data,
     replace: output.replace,
+    replay: output.replay,
     isCommandRunning: output.isCommandRunning,
     pendingCommand
   }) : null;
@@ -29483,6 +29596,7 @@ function useShellSocketLifecycle({
   intentionalDisconnectRef,
   userDisconnectedShellIdRef,
   shellSnapshotRef,
+  diagnosticsRef,
   pendingCommandRef,
   lastCommandOutputRef,
   snapshotCursorRef,
@@ -29546,6 +29660,7 @@ function useShellSocketLifecycle({
     }
     const nextAttachSize = attachStartAction.attachSize;
     shellIdRef.current = shellId;
+    shellSnapshotRef.current = "";
     terminal.reset();
     setConnectionError(null);
     setViewerId(null);
@@ -29592,6 +29707,12 @@ function useShellSocketLifecycle({
         }
         if (event.type === "shell.connected") {
           clearWindowTimerRef(attachTimeoutRef);
+          if (diagnosticsRef) {
+            diagnosticsRef.current = applyShellConnectedDiagnostics(
+              diagnosticsRef.current,
+              event.payload
+            );
+          }
           const connectedAction = deriveShellConnectedEventAction(event);
           setViewerId(connectedAction.viewerId);
           setIsConnecting(false);
@@ -29604,6 +29725,12 @@ function useShellSocketLifecycle({
           return;
         }
         if (event.type === "shell.output") {
+          if (diagnosticsRef) {
+            diagnosticsRef.current = applyShellOutputDiagnostics(
+              diagnosticsRef.current,
+              event.payload
+            );
+          }
           const { output, snapshotUpdate } = deriveShellOutputEventApplication({
             event,
             shellCwd,
@@ -30104,6 +30231,10 @@ var ShellPane = forwardRef(
     const intentionalDisconnectRef = useRef54(false);
     const userDisconnectedShellIdRef = useRef54(null);
     const shellSnapshotRef = useRef54("");
+    const diagnosticsShellIdRef = useRef54(shell?.id ?? null);
+    const diagnosticsRef = useRef54(
+      createShellDiagnostics(shell)
+    );
     const pendingCommandRef = useRef54(null);
     const lastCommandOutputRef = useRef54("");
     const resizeObserverRef = useRef54(null);
@@ -30200,7 +30331,16 @@ var ShellPane = forwardRef(
     }, [isMobileShell]);
     useEffect53(() => {
       shellIdRef.current = shell?.id ?? null;
-    }, [shell?.id]);
+      if (diagnosticsShellIdRef.current !== (shell?.id ?? null)) {
+        diagnosticsShellIdRef.current = shell?.id ?? null;
+        diagnosticsRef.current = createShellDiagnostics(shell);
+      } else if (shell?.diagnostics) {
+        diagnosticsRef.current = mergeServerShellDiagnostics(
+          diagnosticsRef.current,
+          shell.diagnostics
+        );
+      }
+    }, [shell]);
     const sendShellInput = useCallback24((data) => {
       const socket = socketRef.current;
       const shellId = shellIdRef.current;
@@ -30682,6 +30822,7 @@ var ShellPane = forwardRef(
       intentionalDisconnectRef,
       userDisconnectedShellIdRef,
       shellSnapshotRef,
+      diagnosticsRef,
       pendingCommandRef,
       lastCommandOutputRef,
       snapshotCursorRef,
@@ -30844,6 +30985,14 @@ var ShellPane = forwardRef(
         focus() {
           terminalRef.current?.focus();
         },
+        getDiagnostics() {
+          const terminal = terminalRef.current;
+          return {
+            ...diagnosticsRef.current,
+            cols: terminal?.cols ?? diagnosticsRef.current.cols ?? shell?.cols ?? null,
+            rows: terminal?.rows ?? diagnosticsRef.current.rows ?? shell?.rows ?? null
+          };
+        },
         refreshLayout(options) {
           refreshTerminalLayout(options);
         }
@@ -30858,6 +31007,8 @@ var ShellPane = forwardRef(
         sendShellInput,
         setViewerId,
         settleAttachPromise,
+        shell?.cols,
+        shell?.rows,
         terminalHostNode,
         terminalReady,
         workspacePathMissing
@@ -31007,12 +31158,11 @@ function ShellTouchControls({ enabled, ctrl, onCtrl, onInput, onFocus, onPaste, 
   ] });
 }
 
-// src/components/shell/splitPaneKey.ts
-function isSplitPaneKey(event) {
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return false;
-  if (isMacPlatform()) return event.altKey && !event.shiftKey && matchesModKey(event);
-  return event.altKey && !event.shiftKey && !event.ctrlKey && !event.metaKey;
-}
+// src/components/shell/TerminalDetailsDialog.tsx
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { RotateCw, X as X14 } from "lucide-react";
+import { useEffect as useEffect54, useRef as useRef56, useState as useState74 } from "react";
+import { createPortal as createPortal7 } from "react-dom";
 
 // src/components/shell/TerminalTabs.tsx
 import { SquareSplitHorizontal, SquareTerminal as SquareTerminal2, Trash2 as Trash22 } from "lucide-react";
@@ -31176,6 +31326,247 @@ ${entry.detail}`,
   );
 }
 
+// src/components/shell/TerminalDetailsDialog.tsx
+import { jsx as jsx95, jsxs as jsxs83 } from "react/jsx-runtime";
+function statusTextFor(status3) {
+  if (status3 === "connected") return translate("workbench.terminalStatusConnected");
+  if (status3 === "connecting") return translate("workbench.terminalConnecting");
+  if (status3 === "running") return statusLabel2("running");
+  return translate("workbench.terminalDisconnected");
+}
+function TerminalDetailsDialog({
+  open,
+  shell,
+  label,
+  status: status3,
+  getDiagnostics,
+  onReconnect,
+  onClose
+}) {
+  useI18n();
+  const windowRef = useRef56(null);
+  useModalFocus(windowRef, open, onClose, "[data-initial-focus]");
+  const [diagnostics, setDiagnostics] = useState74(
+    () => getDiagnostics() ?? createShellDiagnostics(shell)
+  );
+  const getDiagnosticsRef = useRef56(getDiagnostics);
+  getDiagnosticsRef.current = getDiagnostics;
+  useEffect54(() => {
+    if (!open || !shell) return;
+    const refresh = () => {
+      setDiagnostics(
+        getDiagnosticsRef.current() ?? createShellDiagnostics(shell)
+      );
+    };
+    refresh();
+    const timer = window.setInterval(refresh, 500);
+    return () => window.clearInterval(timer);
+  }, [open, shell]);
+  if (!open || !shell) {
+    return null;
+  }
+  const statusText = statusTextFor(status3);
+  const cols = diagnostics.cols ?? shell.cols ?? null;
+  const rows = diagnostics.rows ?? shell.rows ?? null;
+  const sizeText = cols && rows ? `${cols} \xD7 ${rows}` : "\u2014";
+  const ptyValue = diagnostics.ptyBytesRead !== null ? formatByteCount(diagnostics.ptyBytesRead) : translate("workbench.terminalDetailsUnavailable");
+  const ptySub = diagnostics.ptyChunksRead !== null ? translate("workbench.terminalDetailsChunks", { count: diagnostics.ptyChunksRead }) : null;
+  const deliveredValue = formatByteCount(diagnostics.deliveredBytes);
+  const deliveredSub = [
+    translate("workbench.terminalDetailsChunks", { count: diagnostics.deliveredChunks }),
+    translate("workbench.terminalDetailsDeliveredSplit", {
+      value1: formatByteCount(diagnostics.deliveredLiveBytes),
+      value2: formatByteCount(diagnostics.deliveredReplayBytes)
+    })
+  ].join(" \xB7 ");
+  const replayValue = diagnostics.replayBytes !== null ? `${formatByteCount(diagnostics.replayBytes)} / 256 KiB` : translate("workbench.terminalDetailsUnavailable");
+  const laggedValue = diagnostics.laggedChunks !== null ? translate("workbench.terminalDetailsChunks", { count: diagnostics.laggedChunks }) : translate("workbench.terminalDetailsUnavailable");
+  return createPortal7(
+    /* @__PURE__ */ jsx95(DialogPrimitive.Root, { open, modal: false, children: /* @__PURE__ */ jsxs83(
+      "div",
+      {
+        className: "terminal-details-backdrop",
+        "data-testid": "terminal-details-dialog",
+        children: [
+          /* @__PURE__ */ jsx95(
+            "button",
+            {
+              type: "button",
+              tabIndex: -1,
+              "aria-label": translate("workbench.closeDialog"),
+              onClick: onClose,
+              className: "terminal-details-scrim"
+            }
+          ),
+          /* @__PURE__ */ jsx95(
+            DialogPrimitive.Content,
+            {
+              asChild: true,
+              onOpenAutoFocus: (event) => {
+                event.preventDefault();
+                const target = windowRef.current?.querySelector(
+                  "[data-initial-focus]:not(:disabled)"
+                );
+                (target ?? windowRef.current)?.focus();
+              },
+              onCloseAutoFocus: (event) => event.preventDefault(),
+              onPointerDownOutside: (event) => event.preventDefault(),
+              onFocusOutside: (event) => event.preventDefault(),
+              onInteractOutside: (event) => event.preventDefault(),
+              onEscapeKeyDown: (event) => event.preventDefault(),
+              children: /* @__PURE__ */ jsxs83(
+                "div",
+                {
+                  ref: windowRef,
+                  role: "dialog",
+                  "aria-modal": "true",
+                  "aria-label": translate("workbench.terminalDetailsTitle"),
+                  className: "terminal-details-window",
+                  children: [
+                    /* @__PURE__ */ jsxs83("div", { className: "terminal-details-header", children: [
+                      /* @__PURE__ */ jsxs83("div", { className: "terminal-details-heading", children: [
+                        /* @__PURE__ */ jsx95(DialogPrimitive.Title, { asChild: true, children: /* @__PURE__ */ jsx95("h2", { className: "terminal-details-title", children: translate("workbench.terminalDetailsTitle") }) }),
+                        /* @__PURE__ */ jsx95(DialogPrimitive.Description, { asChild: true, children: /* @__PURE__ */ jsx95("p", { className: "terminal-details-subtitle", children: label }) })
+                      ] }),
+                      /* @__PURE__ */ jsx95(
+                        "button",
+                        {
+                          type: "button",
+                          "aria-label": translate("workbench.closeDialog"),
+                          onClick: onClose,
+                          className: "terminal-details-close",
+                          children: /* @__PURE__ */ jsx95(X14, { size: 16, "aria-hidden": "true" })
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsxs83("dl", { className: "terminal-details-meta", children: [
+                      /* @__PURE__ */ jsxs83("div", { className: "terminal-details-row", children: [
+                        /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsStatus") }),
+                        /* @__PURE__ */ jsxs83("dd", { className: "terminal-details-status", children: [
+                          /* @__PURE__ */ jsx95(TerminalStatusDot, { status: status3 }),
+                          /* @__PURE__ */ jsx95("span", { children: statusText })
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ jsxs83("div", { className: "terminal-details-row", children: [
+                        /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsSize") }),
+                        /* @__PURE__ */ jsx95("dd", { className: "terminal-details-num", children: sizeText })
+                      ] }),
+                      /* @__PURE__ */ jsxs83("div", { className: "terminal-details-row is-stacked", children: [
+                        /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsCwd") }),
+                        /* @__PURE__ */ jsx95("dd", { children: /* @__PURE__ */ jsx95(PathChip, { path: shell.cwd, className: "terminal-details-path" }) })
+                      ] }),
+                      /* @__PURE__ */ jsxs83("div", { className: "terminal-details-row is-stacked", children: [
+                        /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsShellId") }),
+                        /* @__PURE__ */ jsxs83("dd", { className: "terminal-details-id", children: [
+                          /* @__PURE__ */ jsx95("code", { children: shell.id }),
+                          /* @__PURE__ */ jsx95(
+                            CopyButton,
+                            {
+                              value: shell.id,
+                              label: translate("workbench.terminalDetailsCopyId")
+                            }
+                          )
+                        ] })
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ jsxs83("section", { className: "terminal-details-counters", children: [
+                      /* @__PURE__ */ jsxs83("div", { className: "terminal-details-section-head", children: [
+                        /* @__PURE__ */ jsx95("h3", { children: translate("workbench.terminalDetailsOutputHeading") }),
+                        /* @__PURE__ */ jsx95(
+                          CopyButton,
+                          {
+                            value: () => formatShellDiagnosticsReport({
+                              shell,
+                              label,
+                              status: statusText,
+                              diagnostics: getDiagnosticsRef.current() ?? diagnostics
+                            }),
+                            label: translate("workbench.terminalDetailsCopyReport")
+                          }
+                        )
+                      ] }),
+                      /* @__PURE__ */ jsxs83("dl", { className: "terminal-details-list", children: [
+                        /* @__PURE__ */ jsxs83("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsPtyRead") }),
+                          /* @__PURE__ */ jsxs83("dd", { "data-testid": "terminal-details-pty-bytes", children: [
+                            /* @__PURE__ */ jsx95("span", { className: "terminal-details-num", children: ptyValue }),
+                            ptySub && /* @__PURE__ */ jsx95("small", { children: ptySub })
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsxs83("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsDelivered") }),
+                          /* @__PURE__ */ jsxs83("dd", { "data-testid": "terminal-details-delivered-bytes", children: [
+                            /* @__PURE__ */ jsx95("span", { className: "terminal-details-num", children: deliveredValue }),
+                            /* @__PURE__ */ jsx95("small", { children: deliveredSub })
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsxs83("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsReplayBuffer") }),
+                          /* @__PURE__ */ jsxs83("dd", { "data-testid": "terminal-details-replay-bytes", children: [
+                            /* @__PURE__ */ jsx95("span", { className: "terminal-details-num", children: replayValue }),
+                            diagnostics.replayTrimmed && /* @__PURE__ */ jsx95("small", { children: translate("workbench.terminalDetailsTrimmed") })
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsxs83("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsLagged") }),
+                          /* @__PURE__ */ jsx95(
+                            "dd",
+                            {
+                              "data-testid": "terminal-details-lagged-chunks",
+                              "data-warn": diagnostics.laggedChunks && diagnostics.laggedChunks > 0 ? "true" : void 0,
+                              children: /* @__PURE__ */ jsx95("span", { className: "terminal-details-num", children: laggedValue })
+                            }
+                          )
+                        ] }),
+                        /* @__PURE__ */ jsxs83("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx95("dt", { children: translate("workbench.terminalDetailsAttachments") }),
+                          /* @__PURE__ */ jsx95("dd", { "data-testid": "terminal-details-attachments", children: /* @__PURE__ */ jsx95("span", { className: "terminal-details-num", children: diagnostics.attachCount }) })
+                        ] })
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ jsxs83("div", { className: "terminal-details-footer", children: [
+                      /* @__PURE__ */ jsxs83(
+                        "button",
+                        {
+                          type: "button",
+                          className: "terminal-details-action",
+                          onClick: onReconnect,
+                          children: [
+                            /* @__PURE__ */ jsx95(RotateCw, { size: 14, "aria-hidden": "true" }),
+                            /* @__PURE__ */ jsx95("span", { children: translate("workbench.terminalReconnect") })
+                          ]
+                        }
+                      ),
+                      /* @__PURE__ */ jsx95(
+                        "button",
+                        {
+                          type: "button",
+                          "data-initial-focus": "",
+                          className: "terminal-details-action is-close",
+                          onClick: onClose,
+                          children: translate("workbench.close")
+                        }
+                      )
+                    ] })
+                  ]
+                }
+              )
+            }
+          )
+        ]
+      }
+    ) }),
+    document.body
+  );
+}
+
+// src/components/shell/splitPaneKey.ts
+function isSplitPaneKey(event) {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return false;
+  if (isMacPlatform()) return event.altKey && !event.shiftKey && matchesModKey(event);
+  return event.altKey && !event.shiftKey && !event.ctrlKey && !event.metaKey;
+}
+
 // src/components/shell/terminalLayout.ts
 var EMPTY_TERMINAL_LAYOUT = { groups: [], activeShellId: null };
 var TERMINAL_PANE_MIN_SIZE = 80;
@@ -31274,7 +31665,7 @@ function saveTerminalLayout(key, layout) {
 }
 
 // src/components/ThreadShellPanel.tsx
-import { Fragment as Fragment38, jsx as jsx95, jsxs as jsxs83 } from "react/jsx-runtime";
+import { Fragment as Fragment38, jsx as jsx96, jsxs as jsxs84 } from "react/jsx-runtime";
 var TABS_WIDTH_KEY = "remote-codex.terminal-tabs-width";
 var SASH_SIZE = 1;
 function readTabsWidth() {
@@ -31286,7 +31677,7 @@ function readTabsWidth() {
   }
 }
 function IconButton({ label, onClick, disabled, pressed, expanded, children: children2, testId, keepFocus, danger }) {
-  return /* @__PURE__ */ jsx95(
+  return /* @__PURE__ */ jsx96(
     "button",
     {
       type: "button",
@@ -31321,34 +31712,35 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
 }, ref) {
   const { locale } = useI18n();
   const layoutKey = layoutStorageKey ?? `pockymoe:terminal-layout:${threadId}`;
-  const [shellState, setShellState] = useState74(null);
-  const [loading, setLoading] = useState74(true);
-  const [busy, setBusy] = useState74(false);
-  const [error, setError] = useState74(null);
-  const [storedLayout, setStoredLayout] = useState74(() => loadTerminalLayout(layoutKey));
-  const [runtime, setRuntime] = useState74({});
-  const [renamingId, setRenamingId] = useState74(null);
-  const renamingRef = useRef56(null);
-  const [renameDraft, setRenameDraft] = useState74("");
-  const [menu, setMenu] = useState74(null);
-  const [tabsWidth, setTabsWidth] = useState74(readTabsWidth);
-  const [groupsSize, setGroupsSize] = useState74({ width: 0, height: 0 });
-  const [focusArmed, setFocusArmed] = useState74(false);
-  const [isMobileShell, setIsMobileShell] = useState74(false);
-  const [feedback, setFeedback] = useState74(null);
-  const groupsRef = useRef56(null);
-  const paneRefs = useRef56(/* @__PURE__ */ new Map());
-  const createInFlight = useRef56(false);
-  const handledOpenRequest = useRef56(void 0);
-  const pendingAutoCreate = useRef56(openRequest === void 0);
-  const hadLiveShells = useRef56(false);
-  const feedbackTimer = useRef56(null);
+  const [shellState, setShellState] = useState75(null);
+  const [loading, setLoading] = useState75(true);
+  const [busy, setBusy] = useState75(false);
+  const [error, setError] = useState75(null);
+  const [storedLayout, setStoredLayout] = useState75(() => loadTerminalLayout(layoutKey));
+  const [runtime, setRuntime] = useState75({});
+  const [renamingId, setRenamingId] = useState75(null);
+  const renamingRef = useRef57(null);
+  const [renameDraft, setRenameDraft] = useState75("");
+  const [menu, setMenu] = useState75(null);
+  const [detailsShellId, setDetailsShellId] = useState75(null);
+  const [tabsWidth, setTabsWidth] = useState75(readTabsWidth);
+  const [groupsSize, setGroupsSize] = useState75({ width: 0, height: 0 });
+  const [focusArmed, setFocusArmed] = useState75(false);
+  const [isMobileShell, setIsMobileShell] = useState75(false);
+  const [feedback, setFeedback] = useState75(null);
+  const groupsRef = useRef57(null);
+  const paneRefs = useRef57(/* @__PURE__ */ new Map());
+  const createInFlight = useRef57(false);
+  const handledOpenRequest = useRef57(void 0);
+  const pendingAutoCreate = useRef57(openRequest === void 0);
+  const hadLiveShells = useRef57(false);
+  const feedbackTimer = useRef57(null);
   const compact = panelControls?.compact ?? isMobileShell;
   const collapsed = panelControls?.collapsed ?? false;
   const panelVisible = isVisible && !collapsed;
-  const panelRef = useRef56(null);
-  const [ctrlPressed, setCtrlPressed] = useState74(false);
-  const ctrlRef = useRef56(false);
+  const panelRef = useRef57(null);
+  const [ctrlPressed, setCtrlPressed] = useState75(false);
+  const ctrlRef = useRef57(false);
   const transformInput = useCallback25((data) => {
     if (!ctrlRef.current) return data;
     ctrlRef.current = false;
@@ -31361,7 +31753,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
   );
   const liveShells = useMemo18(() => shells.filter(isLiveShell), [shells]);
   const liveIds = useMemo18(() => liveShells.map((shell) => shell.id), [liveShells]);
-  const liveIdsRef = useRef56(liveIds);
+  const liveIdsRef = useRef57(liveIds);
   liveIdsRef.current = liveIds;
   const layout = useMemo18(
     () => shellState ? reconcileTerminalLayout(storedLayout, liveIds) : storedLayout,
@@ -31387,14 +31779,23 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
   }, [runtime]);
   const entries2 = useMemo18(() => new Map(liveShells.map((shell) => [
     shell.id,
-    { id: shell.id, label: labels.get(shell.id) ?? shell.id, status: terminalStatus(shell), detail: `${shell.cwd} \xB7 ${shell.id.slice(0, 8)}` }
+    {
+      id: shell.id,
+      label: labels.get(shell.id) ?? shell.id,
+      status: terminalStatus(shell),
+      detail: shell.diagnostics ? `${shell.cwd} \xB7 ${shell.id.slice(0, 8)} \xB7 PTY ${shell.diagnostics.ptyBytesRead.toLocaleString("en-US")} B` : `${shell.cwd} \xB7 ${shell.id.slice(0, 8)}`
+    }
   ])), [labels, liveShells, terminalStatus]);
+  const detailsShell = detailsShellId ? liveShells.find((shell) => shell.id === detailsShellId) ?? null : null;
+  useEffect55(() => {
+    if (detailsShellId && !detailsShell) setDetailsShellId(null);
+  }, [detailsShell, detailsShellId]);
   const activeLabel = activeShell ? labels.get(activeShell.id) ?? null : null;
-  const runtimeRef = useRef56(runtime);
+  const runtimeRef = useRef57(runtime);
   runtimeRef.current = runtime;
-  const labelsRef = useRef56(labels);
+  const labelsRef = useRef57(labels);
   labelsRef.current = labels;
-  useEffect54(() => {
+  useEffect55(() => {
     if (shellState) saveTerminalLayout(layoutKey, layout);
   }, [layout, layoutKey, shellState]);
   const showFeedback = useCallback25((tone, text) => {
@@ -31405,7 +31806,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       feedbackTimer.current = null;
     }, tone === "failed" ? 3e3 : 1500);
   }, []);
-  useEffect54(() => () => {
+  useEffect55(() => () => {
     if (feedbackTimer.current !== null) window.clearTimeout(feedbackTimer.current);
   }, []);
   const loadShellState = useCallback25(async () => {
@@ -31419,7 +31820,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       setLoading(false);
     }
   }, [shellAdapter, threadId]);
-  useEffect54(() => {
+  useEffect55(() => {
     setLoading(true);
     void loadShellState();
   }, [loadShellState]);
@@ -31439,7 +31840,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     },
     [loadShellState]
   );
-  const runtimeHandlers = useRef56(/* @__PURE__ */ new Map());
+  const runtimeHandlers = useRef57(/* @__PURE__ */ new Map());
   const runtimeHandler = useCallback25((shellId) => {
     let handler = runtimeHandlers.current.get(shellId);
     if (!handler) {
@@ -31448,7 +31849,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     }
     return handler;
   }, []);
-  const paneRefHandlers = useRef56(/* @__PURE__ */ new Map());
+  const paneRefHandlers = useRef57(/* @__PURE__ */ new Map());
   const paneRef = useCallback25((shellId) => {
     let handler = paneRefHandlers.current.get(shellId);
     if (!handler) {
@@ -31550,23 +31951,23 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       setError(caught instanceof Error ? caught.message : translate("files.unableToRenameShell"));
     }
   }, [renameDraft, shellAdapter, updateShellEntry]);
-  useEffect54(() => {
+  useEffect55(() => {
     if (!openRequest || openRequest === handledOpenRequest.current) return;
     handledOpenRequest.current = openRequest;
     pendingAutoCreate.current = true;
     setFocusArmed(true);
   }, [openRequest]);
-  useEffect54(() => {
+  useEffect55(() => {
     if (!pendingAutoCreate.current || !panelVisible || !shellState || loading || busy || workspacePathMissing || status3 === "creating") return;
     pendingAutoCreate.current = false;
     if (liveShells.length === 0) void createTerminal("group");
   }, [busy, createTerminal, liveShells.length, loading, openRequest, panelVisible, shellState, status3, workspacePathMissing]);
-  useEffect54(() => {
+  useEffect55(() => {
     if (!shellState || loading) return;
     if (hadLiveShells.current && liveShells.length === 0) onLastTerminalClosed?.();
     hadLiveShells.current = liveShells.length > 0;
   }, [liveShells.length, loading, onLastTerminalClosed, shellState]);
-  useEffect54(() => {
+  useEffect55(() => {
     if (!focusArmed) return;
     const leave = (event) => {
       if (!panelRef.current?.contains(event.target)) setFocusArmed(false);
@@ -31574,12 +31975,12 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     document.addEventListener("focusin", leave);
     return () => document.removeEventListener("focusin", leave);
   }, [focusArmed, panelRef]);
-  useEffect54(() => {
+  useEffect55(() => {
     if (!focusArmed || !panelVisible || isMobileShell || !layout.activeShellId) return;
     const frame = window.requestAnimationFrame(() => paneRefs.current.get(layout.activeShellId)?.focus());
     return () => window.cancelAnimationFrame(frame);
   }, [focusArmed, isMobileShell, layout.activeShellId, panelVisible]);
-  useEffect54(() => {
+  useEffect55(() => {
     if (typeof window.matchMedia !== "function") return;
     const query = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
     const update = () => setIsMobileShell(query.matches);
@@ -31587,7 +31988,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
-  useEffect54(() => {
+  useEffect55(() => {
     const node = groupsRef.current;
     if (!node) return;
     const observer = new ResizeObserver((entries3) => {
@@ -31623,7 +32024,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     }
     await activePane()?.reconnect();
   };
-  useEffect54(() => {
+  useEffect55(() => {
     onStateChange?.(buildShellControlState({
       activeRuntime,
       activeShell,
@@ -31684,7 +32085,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       ...current,
       groups: current.groups.map((group) => group.shellIds.includes(shellId) ? { ...group, sizes: resizeTerminalPanes(from, index, delta, total) } : group)
     }));
-    return /* @__PURE__ */ jsx95(
+    return /* @__PURE__ */ jsx96(
       "div",
       {
         role: "separator",
@@ -31727,7 +32128,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     const anchor = "clientX" in event && event.clientX ? { x: event.clientX, y: event.clientY } : event.currentTarget.getBoundingClientRect();
     setMenu({ kind: "actions", anchor, shellId });
   };
-  const menuItem = (key, label, icon, onSelect, options = {}) => /* @__PURE__ */ jsxs83(
+  const menuItem = (key, label, icon, onSelect, options = {}) => /* @__PURE__ */ jsxs84(
     "button",
     {
       type: "button",
@@ -31740,7 +32141,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       },
       children: [
         icon,
-        /* @__PURE__ */ jsx95("span", { children: label })
+        /* @__PURE__ */ jsx96("span", { children: label })
       ]
     },
     key
@@ -31752,29 +32153,30 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       const label = labels.get(menu.shellId) ?? "";
       const attached = Boolean(runtime[menu.shellId]?.shellInputEnabled);
       const pane = paneRefs.current.get(menu.shellId);
-      return /* @__PURE__ */ jsxs83(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalMore"), onClose: () => setMenu(null), children: [
-        menuItem("split", translate("workbench.terminalSplit"), /* @__PURE__ */ jsx95(SplitIcon, { size: 15 }), () => void createTerminal("split", menu.shellId), { disabled: busy || !canSplit(menu.shellId) }),
-        menuItem("rename", translate("workbench.terminalRenameNamed", { value1: label }), /* @__PURE__ */ jsx95(Pencil3, { size: 15 }), () => startRename(menu.shellId)),
+      return /* @__PURE__ */ jsxs84(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalMore"), onClose: () => setMenu(null), children: [
+        menuItem("split", translate("workbench.terminalSplit"), /* @__PURE__ */ jsx96(SplitIcon, { size: 15 }), () => void createTerminal("split", menu.shellId), { disabled: busy || !canSplit(menu.shellId) }),
+        menuItem("rename", translate("workbench.terminalRenameNamed", { value1: label }), /* @__PURE__ */ jsx96(Pencil3, { size: 15 }), () => startRename(menu.shellId)),
         menuItem(
           "connection",
           attached ? translate("workbench.disconnectShell") : translate("workbench.terminalReconnect"),
-          attached ? /* @__PURE__ */ jsx95(Unplug, { size: 15 }) : /* @__PURE__ */ jsx95(RotateCw, { size: 15 }),
+          attached ? /* @__PURE__ */ jsx96(Unplug, { size: 15 }) : /* @__PURE__ */ jsx96(RotateCw2, { size: 15 }),
           () => {
             if (attached) pane?.disconnect();
             else void pane?.reconnect();
           },
           { disabled: !pane }
         ),
+        menuItem("details", translate("workbench.terminalDetails"), /* @__PURE__ */ jsx96(Info3, { size: 15 }), () => setDetailsShellId(menu.shellId)),
         panelControls && menuItem(
           "collapse",
           panelControls.collapsed ? translate("workbench.terminalExpand") : translate("workbench.terminalCollapse"),
-          panelControls.collapsed ? /* @__PURE__ */ jsx95(PanelBottomOpen, { size: 15 }) : /* @__PURE__ */ jsx95(PanelBottomClose, { size: 15 }),
+          panelControls.collapsed ? /* @__PURE__ */ jsx96(PanelBottomOpen, { size: 15 }) : /* @__PURE__ */ jsx96(PanelBottomClose, { size: 15 }),
           panelControls.toggleCollapsed
         ),
-        menuItem("kill", translate("workbench.terminalKillNamed", { value1: label }), /* @__PURE__ */ jsx95(Trash23, { size: 15 }), () => void killTerminal(menu.shellId), { danger: true, disabled: busy })
+        menuItem("kill", translate("workbench.terminalKillNamed", { value1: label }), /* @__PURE__ */ jsx96(Trash23, { size: 15 }), () => void killTerminal(menu.shellId), { danger: true, disabled: busy })
       ] });
     }
-    return /* @__PURE__ */ jsxs83(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalSwitch"), onClose: () => {
+    return /* @__PURE__ */ jsxs84(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalSwitch"), onClose: () => {
       cancelRename();
       setMenu(null);
     }, children: [
@@ -31782,14 +32184,14 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
         const entry = entries2.get(shellId);
         if (!entry) return null;
         const prefix = group.shellIds.length > 1 ? index === 0 ? "\u250C " : index === group.shellIds.length - 1 ? "\u2514 " : "\u251C " : "";
-        return /* @__PURE__ */ jsx95("div", { className: "terminal-menu-row", "data-shell-id": shellId, children: renamingId === shellId ? /* @__PURE__ */ jsxs83("form", { className: "terminal-menu-rename", onSubmit: (event) => {
+        return /* @__PURE__ */ jsx96("div", { className: "terminal-menu-row", "data-shell-id": shellId, children: renamingId === shellId ? /* @__PURE__ */ jsxs84("form", { className: "terminal-menu-rename", onSubmit: (event) => {
           event.preventDefault();
           void submitRename();
         }, children: [
-          /* @__PURE__ */ jsx95("input", { "aria-label": translate("workbench.terminalName"), value: renameDraft, autoFocus: true, onChange: (event) => setRenameDraft(event.currentTarget.value) }),
-          /* @__PURE__ */ jsx95("button", { type: "submit", className: "terminal-icon-button", "aria-label": translate("files.save"), title: translate("files.save"), children: /* @__PURE__ */ jsx95(Check6, { size: 15 }) })
-        ] }) : /* @__PURE__ */ jsxs83(Fragment38, { children: [
-          /* @__PURE__ */ jsxs83(
+          /* @__PURE__ */ jsx96("input", { "aria-label": translate("workbench.terminalName"), value: renameDraft, autoFocus: true, onChange: (event) => setRenameDraft(event.currentTarget.value) }),
+          /* @__PURE__ */ jsx96("button", { type: "submit", className: "terminal-icon-button", "aria-label": translate("files.save"), title: translate("files.save"), children: /* @__PURE__ */ jsx96(Check6, { size: 15 }) })
+        ] }) : /* @__PURE__ */ jsxs84(Fragment38, { children: [
+          /* @__PURE__ */ jsxs84(
             "button",
             {
               type: "button",
@@ -31801,18 +32203,18 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                 updateLayout((current) => ({ ...current, activeShellId: shellId }));
               },
               children: [
-                /* @__PURE__ */ jsx95("span", { className: "terminal-tab-prefix", "aria-hidden": "true", children: prefix }),
-                /* @__PURE__ */ jsx95(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx95("span", { children: entry.label }),
-                /* @__PURE__ */ jsx95(TerminalStatusDot, { status: entry.status })
+                /* @__PURE__ */ jsx96("span", { className: "terminal-tab-prefix", "aria-hidden": "true", children: prefix }),
+                /* @__PURE__ */ jsx96(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx96("span", { children: entry.label }),
+                /* @__PURE__ */ jsx96(TerminalStatusDot, { status: entry.status })
               ]
             }
           ),
-          /* @__PURE__ */ jsx95("button", { type: "button", className: "terminal-icon-button", "aria-label": translate("workbench.terminalRenameNamed", { value1: entry.label }), onClick: () => startRename(shellId), children: /* @__PURE__ */ jsx95(Pencil3, { size: 15 }) }),
-          /* @__PURE__ */ jsx95("button", { type: "button", className: "terminal-icon-button is-danger", "aria-label": translate("workbench.terminalKillNamed", { value1: entry.label }), disabled: busy, onClick: () => void killTerminal(shellId), children: /* @__PURE__ */ jsx95(Trash23, { size: 15 }) })
+          /* @__PURE__ */ jsx96("button", { type: "button", className: "terminal-icon-button", "aria-label": translate("workbench.terminalRenameNamed", { value1: entry.label }), onClick: () => startRename(shellId), children: /* @__PURE__ */ jsx96(Pencil3, { size: 15 }) }),
+          /* @__PURE__ */ jsx96("button", { type: "button", className: "terminal-icon-button is-danger", "aria-label": translate("workbench.terminalKillNamed", { value1: entry.label }), disabled: busy, onClick: () => void killTerminal(shellId), children: /* @__PURE__ */ jsx96(Trash23, { size: 15 }) })
         ] }) }, shellId);
       })),
-      menuItem("new", translate("workbench.terminalNew"), /* @__PURE__ */ jsx95(Plus2, { size: 15 }), () => void createTerminal("group"), { disabled: busy || loading || workspacePathMissing })
+      menuItem("new", translate("workbench.terminalNew"), /* @__PURE__ */ jsx96(Plus2, { size: 15 }), () => void createTerminal("group"), { disabled: busy || loading || workspacePathMissing })
     ] });
   };
   const statusText = (shell) => {
@@ -31822,15 +32224,15 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     if (state.error || shell.status === "detached") return { connecting: false, text: state.error ?? translate("workbench.terminalDisconnected") };
     return null;
   };
-  const errorMark = error ? /* @__PURE__ */ jsx95(ErrorMark, { message: error, onRetry: shellState ? void 0 : () => {
+  const errorMark = error ? /* @__PURE__ */ jsx96(ErrorMark, { message: error, onRetry: shellState ? void 0 : () => {
     setLoading(true);
     void loadShellState();
   } }) : null;
-  const missingMark = workspacePathMissing ? /* @__PURE__ */ jsx95(ErrorMark, { kind: "unavailable", message: translate("files.workspacePathIsMissingOnThisMachine") }) : null;
-  const header2 = showHeader && /* @__PURE__ */ jsxs83("div", { className: "terminal-header", onDoubleClick: (event) => {
+  const missingMark = workspacePathMissing ? /* @__PURE__ */ jsx96(ErrorMark, { kind: "unavailable", message: translate("files.workspacePathIsMissingOnThisMachine") }) : null;
+  const header2 = showHeader && /* @__PURE__ */ jsxs84("div", { className: "terminal-header", onDoubleClick: (event) => {
     if (panelControls && event.target === event.currentTarget) panelControls.toggleMaximized();
   }, children: [
-    compact ? /* @__PURE__ */ jsxs83(
+    compact ? /* @__PURE__ */ jsxs84(
       "button",
       {
         type: "button",
@@ -31841,42 +32243,42 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
         disabled: !liveShells.length,
         onClick: (event) => setMenu({ kind: "switcher", anchor: event.currentTarget.getBoundingClientRect() }),
         children: [
-          /* @__PURE__ */ jsx95(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx95("span", { children: activeLabel ?? translate("workbench.terminal") }),
-          activeShell && /* @__PURE__ */ jsx95(TerminalStatusDot, { status: terminalStatus(activeShell) }),
-          /* @__PURE__ */ jsx95(ChevronDown6, { size: 14, "aria-hidden": "true" })
+          /* @__PURE__ */ jsx96(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx96("span", { children: activeLabel ?? translate("workbench.terminal") }),
+          activeShell && /* @__PURE__ */ jsx96(TerminalStatusDot, { status: terminalStatus(activeShell) }),
+          /* @__PURE__ */ jsx96(ChevronDown6, { size: 14, "aria-hidden": "true" })
         ]
       }
-    ) : /* @__PURE__ */ jsxs83(Fragment38, { children: [
-      /* @__PURE__ */ jsx95("h2", { className: "terminal-title", children: translate("workbench.terminal") }),
-      !showTabs && activeShell && /* @__PURE__ */ jsxs83("span", { className: "terminal-header-active", title: entries2.get(activeShell.id)?.detail, children: [
-        /* @__PURE__ */ jsx95(TerminalStatusDot, { status: terminalStatus(activeShell) }),
-        /* @__PURE__ */ jsx95("span", { children: activeLabel })
+    ) : /* @__PURE__ */ jsxs84(Fragment38, { children: [
+      /* @__PURE__ */ jsx96("h2", { className: "terminal-title", children: translate("workbench.terminal") }),
+      !showTabs && activeShell && /* @__PURE__ */ jsxs84("span", { className: "terminal-header-active", title: entries2.get(activeShell.id)?.detail, children: [
+        /* @__PURE__ */ jsx96(TerminalStatusDot, { status: terminalStatus(activeShell) }),
+        /* @__PURE__ */ jsx96("span", { children: activeLabel })
       ] })
     ] }),
-    targetLabel && /* @__PURE__ */ jsx95("span", { className: "terminal-target", title: translate("workbench.terminalRunsIn", { value1: targetLabel }), "data-testid": "terminal-target", children: targetLabel }),
-    /* @__PURE__ */ jsxs83("span", { className: "terminal-feedback", role: "status", "data-tone": feedback?.tone, children: [
-      feedback?.tone === "failed" ? /* @__PURE__ */ jsx95(TriangleAlert3, { "aria-hidden": "true", size: 14 }) : feedback?.tone === "done" ? /* @__PURE__ */ jsx95(Check6, { "aria-hidden": "true", size: 14 }) : null,
+    targetLabel && /* @__PURE__ */ jsx96("span", { className: "terminal-target", title: translate("workbench.terminalRunsIn", { value1: targetLabel }), "data-testid": "terminal-target", children: targetLabel }),
+    /* @__PURE__ */ jsxs84("span", { className: "terminal-feedback", role: "status", "data-tone": feedback?.tone, children: [
+      feedback?.tone === "failed" ? /* @__PURE__ */ jsx96(TriangleAlert3, { "aria-hidden": "true", size: 14 }) : feedback?.tone === "done" ? /* @__PURE__ */ jsx96(Check6, { "aria-hidden": "true", size: 14 }) : null,
       feedback?.text
     ] }),
     errorMark,
-    /* @__PURE__ */ jsxs83("div", { className: "terminal-actions", role: "toolbar", "aria-label": translate("workbench.terminal"), children: [
-      /* @__PURE__ */ jsx95(IconButton, { label: translate("workbench.terminalNew"), disabled: busy || loading || workspacePathMissing, onClick: () => void createTerminal("group"), testId: "terminal-new", children: /* @__PURE__ */ jsx95(Plus2, { size: 16 }) }),
+    /* @__PURE__ */ jsxs84("div", { className: "terminal-actions", role: "toolbar", "aria-label": translate("workbench.terminal"), children: [
+      /* @__PURE__ */ jsx96(IconButton, { label: translate("workbench.terminalNew"), disabled: busy || loading || workspacePathMissing, onClick: () => void createTerminal("group"), testId: "terminal-new", children: /* @__PURE__ */ jsx96(Plus2, { size: 16 }) }),
       missingMark,
-      !compact && /* @__PURE__ */ jsx95(IconButton, { label: translate("workbench.terminalSplit"), disabled: busy || !activeShell || !canSplit(activeShell.id), onClick: () => void createTerminal("split", activeShell?.id), testId: "terminal-split", children: /* @__PURE__ */ jsx95(SplitIcon, { size: 16 }) }),
-      !compact && /* @__PURE__ */ jsx95(IconButton, { label: translate("workbench.terminalKill"), disabled: busy || !activeShell, onClick: () => void killTerminal(activeShell?.id), testId: "terminal-kill", danger: true, children: /* @__PURE__ */ jsx95(Trash23, { size: 16 }) }),
-      (compact || !showTabs) && activeShell && /* @__PURE__ */ jsx95(IconButton, { label: translate("workbench.terminalMore"), expanded: menu?.kind === "actions", onClick: (event) => openActions(activeShell.id, event), testId: "terminal-more", children: /* @__PURE__ */ jsx95(Ellipsis2, { size: 16 }) }),
-      panelControls && /* @__PURE__ */ jsxs83(Fragment38, { children: [
-        /* @__PURE__ */ jsx95("span", { className: "terminal-actions-separator", "aria-hidden": "true" }),
-        !compact && /* @__PURE__ */ jsx95(IconButton, { label: panelControls.collapsed ? translate("workbench.terminalExpand") : translate("workbench.terminalCollapse"), pressed: panelControls.collapsed, onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", children: panelControls.collapsed ? /* @__PURE__ */ jsx95(PanelBottomOpen, { size: 16 }) : /* @__PURE__ */ jsx95(PanelBottomClose, { size: 16 }) }),
-        (!compact || !panelControls.collapsed) && /* @__PURE__ */ jsx95(IconButton, { label: panelControls.maximized ? translate("workbench.terminalRestore") : translate("workbench.terminalMaximize"), pressed: panelControls.maximized, onClick: panelControls.toggleMaximized, testId: "terminal-maximize", keepFocus: true, children: panelControls.maximized ? /* @__PURE__ */ jsx95(ChevronDown6, { size: 16 }) : /* @__PURE__ */ jsx95(ChevronUp4, { size: 16 }) }),
-        compact && panelControls.collapsed && /* @__PURE__ */ jsx95(IconButton, { label: translate("workbench.terminalExpand"), onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", keepFocus: true, children: /* @__PURE__ */ jsx95(PanelBottomOpen, { size: 16 }) }),
-        /* @__PURE__ */ jsx95(IconButton, { label: translate("workbench.terminalHide"), onClick: panelControls.close, testId: "workbench-close-tools", children: /* @__PURE__ */ jsx95(X14, { size: 16 }) })
+      !compact && /* @__PURE__ */ jsx96(IconButton, { label: translate("workbench.terminalSplit"), disabled: busy || !activeShell || !canSplit(activeShell.id), onClick: () => void createTerminal("split", activeShell?.id), testId: "terminal-split", children: /* @__PURE__ */ jsx96(SplitIcon, { size: 16 }) }),
+      !compact && /* @__PURE__ */ jsx96(IconButton, { label: translate("workbench.terminalKill"), disabled: busy || !activeShell, onClick: () => void killTerminal(activeShell?.id), testId: "terminal-kill", danger: true, children: /* @__PURE__ */ jsx96(Trash23, { size: 16 }) }),
+      (compact || !showTabs) && activeShell && /* @__PURE__ */ jsx96(IconButton, { label: translate("workbench.terminalMore"), expanded: menu?.kind === "actions", onClick: (event) => openActions(activeShell.id, event), testId: "terminal-more", children: /* @__PURE__ */ jsx96(Ellipsis2, { size: 16 }) }),
+      panelControls && /* @__PURE__ */ jsxs84(Fragment38, { children: [
+        /* @__PURE__ */ jsx96("span", { className: "terminal-actions-separator", "aria-hidden": "true" }),
+        !compact && /* @__PURE__ */ jsx96(IconButton, { label: panelControls.collapsed ? translate("workbench.terminalExpand") : translate("workbench.terminalCollapse"), pressed: panelControls.collapsed, onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", children: panelControls.collapsed ? /* @__PURE__ */ jsx96(PanelBottomOpen, { size: 16 }) : /* @__PURE__ */ jsx96(PanelBottomClose, { size: 16 }) }),
+        (!compact || !panelControls.collapsed) && /* @__PURE__ */ jsx96(IconButton, { label: panelControls.maximized ? translate("workbench.terminalRestore") : translate("workbench.terminalMaximize"), pressed: panelControls.maximized, onClick: panelControls.toggleMaximized, testId: "terminal-maximize", keepFocus: true, children: panelControls.maximized ? /* @__PURE__ */ jsx96(ChevronDown6, { size: 16 }) : /* @__PURE__ */ jsx96(ChevronUp4, { size: 16 }) }),
+        compact && panelControls.collapsed && /* @__PURE__ */ jsx96(IconButton, { label: translate("workbench.terminalExpand"), onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", keepFocus: true, children: /* @__PURE__ */ jsx96(PanelBottomOpen, { size: 16 }) }),
+        /* @__PURE__ */ jsx96(IconButton, { label: translate("workbench.terminalHide"), onClick: panelControls.close, testId: "workbench-close-tools", children: /* @__PURE__ */ jsx96(X15, { size: 16 }) })
       ] }),
-      !panelControls && onBackToChat && /* @__PURE__ */ jsx95(IconButton, { label: translate("workbench.terminalBackToChat"), onClick: onBackToChat, children: /* @__PURE__ */ jsx95(MessageSquare5, { size: 16 }) })
+      !panelControls && onBackToChat && /* @__PURE__ */ jsx96(IconButton, { label: translate("workbench.terminalBackToChat"), onClick: onBackToChat, children: /* @__PURE__ */ jsx96(MessageSquare5, { size: 16 }) })
     ] })
   ] });
-  return /* @__PURE__ */ jsxs83(
+  return /* @__PURE__ */ jsxs84(
     "div",
     {
       ref: panelRef,
@@ -31885,12 +32287,12 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       "data-testid": "terminal-panel",
       children: [
         header2,
-        !header2 && (errorMark || missingMark) && !collapsed && /* @__PURE__ */ jsxs83("div", { className: "terminal-marks flex shrink-0 items-center justify-end gap-1 px-2 py-1", children: [
+        !header2 && (errorMark || missingMark) && !collapsed && /* @__PURE__ */ jsxs84("div", { className: "terminal-marks flex shrink-0 items-center justify-end gap-1 px-2 py-1", children: [
           errorMark,
           missingMark
         ] }),
-        /* @__PURE__ */ jsxs83("div", { className: "terminal-body", hidden: collapsed, children: [
-          /* @__PURE__ */ jsxs83(
+        /* @__PURE__ */ jsxs84("div", { className: "terminal-body", hidden: collapsed, children: [
+          /* @__PURE__ */ jsxs84(
             "div",
             {
               ref: groupsRef,
@@ -31909,7 +32311,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                   const index = activeGroup?.shellIds.indexOf(shell.id) ?? -1;
                   const active = layout.activeShellId === shell.id;
                   const state = statusText(shell);
-                  return /* @__PURE__ */ jsxs83(
+                  return /* @__PURE__ */ jsxs84(
                     "div",
                     {
                       className: `terminal-pane ${active ? "is-active" : ""} ${(activeGroup?.shellIds.length ?? 0) > 1 ? "is-split" : ""}`,
@@ -31920,7 +32322,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                       onPointerDownCapture: () => activate(shell.id),
                       onFocusCapture: () => activate(shell.id),
                       children: [
-                        /* @__PURE__ */ jsx95(
+                        /* @__PURE__ */ jsx96(
                           ShellPane,
                           {
                             ref: paneRef(shell.id),
@@ -31940,10 +32342,10 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                             onFeedback: showFeedback
                           }
                         ),
-                        state && /* @__PURE__ */ jsxs83("div", { className: `terminal-pane-status ${state.connecting ? "is-connecting" : ""}`, role: "status", children: [
-                          /* @__PURE__ */ jsx95("span", { children: state.text }),
-                          !state.connecting && /* @__PURE__ */ jsxs83("button", { type: "button", onClick: () => void paneRefs.current.get(shell.id)?.reconnect(), children: [
-                            /* @__PURE__ */ jsx95(RotateCw, { size: 13, "aria-hidden": "true" }),
+                        state && /* @__PURE__ */ jsxs84("div", { className: `terminal-pane-status ${state.connecting ? "is-connecting" : ""}`, role: "status", children: [
+                          /* @__PURE__ */ jsx96("span", { children: state.text }),
+                          !state.connecting && /* @__PURE__ */ jsxs84("button", { type: "button", onClick: () => void paneRefs.current.get(shell.id)?.reconnect(), children: [
+                            /* @__PURE__ */ jsx96(RotateCw2, { size: 13, "aria-hidden": "true" }),
                             translate("workbench.terminalReconnect")
                           ] })
                         ] })
@@ -31953,18 +32355,18 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                   );
                 }),
                 paneSashes,
-                !liveShells.length && /* @__PURE__ */ jsx95("div", { className: "terminal-empty", children: loading || busy ? /* @__PURE__ */ jsx95("span", { children: loading ? translate("files.loadingShellState") : translate("chat.creating") }) : /* @__PURE__ */ jsxs83(Fragment38, { children: [
-                  /* @__PURE__ */ jsx95("span", { children: translate("workbench.terminalEmpty") }),
-                  !workspacePathMissing && /* @__PURE__ */ jsxs83("button", { type: "button", onClick: () => void createTerminal("group"), children: [
-                    /* @__PURE__ */ jsx95(Plus2, { size: 15, "aria-hidden": "true" }),
+                !liveShells.length && /* @__PURE__ */ jsx96("div", { className: "terminal-empty", children: loading || busy ? /* @__PURE__ */ jsx96("span", { children: loading ? translate("files.loadingShellState") : translate("chat.creating") }) : /* @__PURE__ */ jsxs84(Fragment38, { children: [
+                  /* @__PURE__ */ jsx96("span", { children: translate("workbench.terminalEmpty") }),
+                  !workspacePathMissing && /* @__PURE__ */ jsxs84("button", { type: "button", onClick: () => void createTerminal("group"), children: [
+                    /* @__PURE__ */ jsx96(Plus2, { size: 15, "aria-hidden": "true" }),
                     translate("workbench.terminalNew")
                   ] })
                 ] }) })
               ]
             }
           ),
-          showTabs && /* @__PURE__ */ jsxs83(Fragment38, { children: [
-            /* @__PURE__ */ jsx95(
+          showTabs && /* @__PURE__ */ jsxs84(Fragment38, { children: [
+            /* @__PURE__ */ jsx96(
               "div",
               {
                 role: "separator",
@@ -31991,7 +32393,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                 }
               }
             ),
-            /* @__PURE__ */ jsx95("div", { className: "terminal-tabs-host", style: { width: tabsWidth }, children: /* @__PURE__ */ jsx95(
+            /* @__PURE__ */ jsx96("div", { className: "terminal-tabs-host", style: { width: tabsWidth }, children: /* @__PURE__ */ jsx96(
               TerminalTabs,
               {
                 layout,
@@ -32017,7 +32419,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
             ) })
           ] })
         ] }),
-        isMobileShell && panelVisible && activeShell && /* @__PURE__ */ jsx95(
+        isMobileShell && panelVisible && activeShell && /* @__PURE__ */ jsx96(
           ShellTouchControls,
           {
             enabled: activeRuntime.shellInputEnabled,
@@ -32036,16 +32438,36 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
             onSelect: () => activePane()?.startSelection()
           }
         ),
-        renderMenu()
+        renderMenu(),
+        /* @__PURE__ */ jsx96(
+          TerminalDetailsDialog,
+          {
+            open: Boolean(detailsShell),
+            shell: detailsShell,
+            label: detailsShell ? labels.get(detailsShell.id) ?? detailsShell.id : "",
+            status: detailsShell ? terminalStatus(detailsShell) : "disconnected",
+            getDiagnostics: () => detailsShell ? paneRefs.current.get(detailsShell.id)?.getDiagnostics() ?? null : null,
+            onReconnect: () => {
+              if (!detailsShell) return;
+              const pane = paneRefs.current.get(detailsShell.id);
+              if (!pane) return;
+              if (runtimeRef.current[detailsShell.id]?.shellInputEnabled) {
+                pane.disconnect();
+              }
+              void pane.reconnect();
+            },
+            onClose: () => setDetailsShellId(null)
+          }
+        )
       ]
     }
   );
 });
 
 // src/components/shell/SingleShellTerminal.tsx
-import { RotateCw as RotateCw2 } from "lucide-react";
-import { useCallback as useCallback26, useEffect as useEffect55, useRef as useRef57, useState as useState75 } from "react";
-import { jsx as jsx96, jsxs as jsxs84 } from "react/jsx-runtime";
+import { RotateCw as RotateCw3 } from "lucide-react";
+import { useCallback as useCallback26, useEffect as useEffect56, useRef as useRef58, useState as useState76 } from "react";
+import { jsx as jsx97, jsxs as jsxs85 } from "react/jsx-runtime";
 function SingleShellTerminal({
   shell: initialShell,
   shellAdapter,
@@ -32053,16 +32475,16 @@ function SingleShellTerminal({
   onExit
 }) {
   useI18n();
-  const [shell, setShell] = useState75(initialShell);
-  const [runtime, setRuntime] = useState75(EMPTY_SHELL_PANE_RUNTIME_STATE);
-  const [isMobileShell, setIsMobileShell] = useState75(false);
-  const [ctrlPressed, setCtrlPressed] = useState75(false);
-  const ctrlRef = useRef57(false);
-  const pane = useRef57(null);
-  const exited = useRef57(false);
-  const onExitRef = useRef57(onExit);
+  const [shell, setShell] = useState76(initialShell);
+  const [runtime, setRuntime] = useState76(EMPTY_SHELL_PANE_RUNTIME_STATE);
+  const [isMobileShell, setIsMobileShell] = useState76(false);
+  const [ctrlPressed, setCtrlPressed] = useState76(false);
+  const ctrlRef = useRef58(false);
+  const pane = useRef58(null);
+  const exited = useRef58(false);
+  const onExitRef = useRef58(onExit);
   onExitRef.current = onExit;
-  const adapter = useRef57({
+  const adapter = useRef58({
     connectSocket: (handlers) => shellAdapter.connectSocket(handlers),
     fetchState: () => Promise.reject(new Error("unsupported")),
     createShell: () => Promise.reject(new Error("unsupported")),
@@ -32070,7 +32492,7 @@ function SingleShellTerminal({
     updateShell: () => Promise.reject(new Error("unsupported"))
   });
   adapter.current.connectSocket = (handlers) => shellAdapter.connectSocket(handlers);
-  useEffect55(() => {
+  useEffect56(() => {
     if (typeof window.matchMedia !== "function") return;
     const query = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
     const update = () => setIsMobileShell(query.matches);
@@ -32096,15 +32518,15 @@ function SingleShellTerminal({
   );
   const ended = shell.status === "exited" || shell.status === "not_found";
   const status3 = ended || !runtime.hasShell || runtime.shellInputEnabled ? null : runtime.isConnecting ? { connecting: true, text: translate("workbench.terminalConnecting") } : runtime.error || shell.status === "detached" ? { connecting: false, text: runtime.error ?? translate("workbench.terminalDisconnected") } : null;
-  return /* @__PURE__ */ jsxs84(
+  return /* @__PURE__ */ jsxs85(
     "div",
     {
       className: `terminal-panel shell-direct-input single-shell-terminal ${isMobileShell ? "shell-is-mobile is-compact" : ""}`,
       "data-terminal-theme": effectiveTheme,
       "data-testid": "single-shell-terminal",
       children: [
-        /* @__PURE__ */ jsx96("div", { className: "terminal-body", children: /* @__PURE__ */ jsx96("div", { className: "terminal-groups", "data-orientation": "horizontal", children: /* @__PURE__ */ jsxs84("div", { className: "terminal-pane is-active", style: { flexGrow: 1 }, "data-shell-id": shell.id, "data-testid": "terminal-pane", children: [
-          /* @__PURE__ */ jsx96(
+        /* @__PURE__ */ jsx97("div", { className: "terminal-body", children: /* @__PURE__ */ jsx97("div", { className: "terminal-groups", "data-orientation": "horizontal", children: /* @__PURE__ */ jsxs85("div", { className: "terminal-pane is-active", style: { flexGrow: 1 }, "data-shell-id": shell.id, "data-testid": "terminal-pane", children: [
+          /* @__PURE__ */ jsx97(
             ShellPane,
             {
               ref: pane,
@@ -32124,15 +32546,15 @@ function SingleShellTerminal({
               onRuntimeStateChange: setRuntime
             }
           ),
-          status3 && /* @__PURE__ */ jsxs84("div", { className: `terminal-pane-status ${status3.connecting ? "is-connecting" : ""}`, role: "status", children: [
-            /* @__PURE__ */ jsx96("span", { children: status3.text }),
-            !status3.connecting && /* @__PURE__ */ jsxs84("button", { type: "button", onClick: () => void pane.current?.reconnect(), children: [
-              /* @__PURE__ */ jsx96(RotateCw2, { size: 13, "aria-hidden": "true" }),
+          status3 && /* @__PURE__ */ jsxs85("div", { className: `terminal-pane-status ${status3.connecting ? "is-connecting" : ""}`, role: "status", children: [
+            /* @__PURE__ */ jsx97("span", { children: status3.text }),
+            !status3.connecting && /* @__PURE__ */ jsxs85("button", { type: "button", onClick: () => void pane.current?.reconnect(), children: [
+              /* @__PURE__ */ jsx97(RotateCw3, { size: 13, "aria-hidden": "true" }),
               translate("workbench.terminalReconnect")
             ] })
           ] })
         ] }) }) }),
-        isMobileShell && !ended && /* @__PURE__ */ jsx96(
+        isMobileShell && !ended && /* @__PURE__ */ jsx97(
           ShellTouchControls,
           {
             enabled: runtime.shellInputEnabled,
@@ -32165,7 +32587,7 @@ import {
 
 // src/components/RenderErrorBoundary.tsx
 import { Component } from "react";
-import { jsx as jsx97, jsxs as jsxs85 } from "react/jsx-runtime";
+import { jsx as jsx98, jsxs as jsxs86 } from "react/jsx-runtime";
 function isStaleBuildError(error) {
   const message2 = error instanceof Error ? error.message : String(error ?? "");
   return /dynamically imported module|Importing a module script failed|Unable to preload CSS|ChunkLoadError/i.test(message2);
@@ -32173,10 +32595,10 @@ function isStaleBuildError(error) {
 function RenderErrorFallback({ error, className = "" }) {
   useI18n();
   const stale = isStaleBuildError(error);
-  return /* @__PURE__ */ jsxs85("div", { className: `render-error-fallback flex flex-col items-center justify-center gap-2 px-4 py-8 text-center text-sm ${className}`, role: "alert", children: [
-    /* @__PURE__ */ jsx97("p", { className: "font-medium text-[var(--theme-fg)]", children: translate(stale ? "common.updatedTitle" : "common.errorTitle") }),
-    /* @__PURE__ */ jsx97("p", { className: "text-[var(--theme-fg-muted)]", children: translate(stale ? "common.updatedBody" : "common.errorBody") }),
-    /* @__PURE__ */ jsx97(
+  return /* @__PURE__ */ jsxs86("div", { className: `render-error-fallback flex flex-col items-center justify-center gap-2 px-4 py-8 text-center text-sm ${className}`, role: "alert", children: [
+    /* @__PURE__ */ jsx98("p", { className: "font-medium text-[var(--theme-fg)]", children: translate(stale ? "common.updatedTitle" : "common.errorTitle") }),
+    /* @__PURE__ */ jsx98("p", { className: "text-[var(--theme-fg-muted)]", children: translate(stale ? "common.updatedBody" : "common.errorBody") }),
+    /* @__PURE__ */ jsx98(
       "button",
       {
         className: "mt-1 rounded-full border border-[var(--theme-border)] px-4 py-2 font-medium text-[var(--theme-fg)] hover:bg-[var(--theme-hover)]",
@@ -32196,12 +32618,12 @@ var RenderErrorBoundary = class extends Component {
     console.error(error, info.componentStack);
   }
   render() {
-    return this.state.failed ? /* @__PURE__ */ jsx97(RenderErrorFallback, { className: this.props.className ?? "", error: this.state.error }) : this.props.children;
+    return this.state.failed ? /* @__PURE__ */ jsx98(RenderErrorFallback, { className: this.props.className ?? "", error: this.state.error }) : this.props.children;
   }
 };
 
 // src/components/ThreadGraphWorkspacePanelLazy.tsx
-import { jsx as jsx98, jsxs as jsxs86 } from "react/jsx-runtime";
+import { jsx as jsx99, jsxs as jsxs87 } from "react/jsx-runtime";
 var loadWorkspacePanel = () => import("./workspace-panel.js");
 var LazyThreadGraphWorkspacePanel = lazy(async () => {
   const module = await loadWorkspacePanel();
@@ -32215,14 +32637,14 @@ if (typeof window !== "undefined" && typeof window.requestIdleCallback === "func
 }
 function ThreadGraphWorkspaceLoadingFallback() {
   useI18n();
-  return /* @__PURE__ */ jsxs86("div", { className: "workspace-loading-skeleton flex h-full min-h-0 flex-1 flex-col", role: "status", "aria-label": translate("files.loadingWorkspace"), children: [
-    /* @__PURE__ */ jsx98("div", { className: "workspace-loading-skeleton-bar" }),
-    /* @__PURE__ */ jsx98("div", { className: "flex-1 space-y-1 px-3 py-2", children: [0, 1, 2, 3, 4].map((index) => /* @__PURE__ */ jsx98("div", { className: "h-7 request-pulse rounded bg-[var(--theme-surface-strong)] motion-reduce:animate-none", style: { width: `${72 - index * 6}%` } }, index)) })
+  return /* @__PURE__ */ jsxs87("div", { className: "workspace-loading-skeleton flex h-full min-h-0 flex-1 flex-col", role: "status", "aria-label": translate("files.loadingWorkspace"), children: [
+    /* @__PURE__ */ jsx99("div", { className: "workspace-loading-skeleton-bar" }),
+    /* @__PURE__ */ jsx99("div", { className: "flex-1 space-y-1 px-3 py-2", children: [0, 1, 2, 3, 4].map((index) => /* @__PURE__ */ jsx99("div", { className: "h-7 request-pulse rounded bg-[var(--theme-surface-strong)] motion-reduce:animate-none", style: { width: `${72 - index * 6}%` } }, index)) })
   ] });
 }
 function ThreadGraphWorkspacePanel(props) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx98(RenderErrorBoundary, { className: "h-full min-h-0 flex-1", children: /* @__PURE__ */ jsx98(Suspense, { fallback: /* @__PURE__ */ jsx98(ThreadGraphWorkspaceLoadingFallback, {}), children: /* @__PURE__ */ jsx98(LazyThreadGraphWorkspacePanel, { ...props }) }) });
+  return /* @__PURE__ */ jsx99(RenderErrorBoundary, { className: "h-full min-h-0 flex-1", children: /* @__PURE__ */ jsx99(Suspense, { fallback: /* @__PURE__ */ jsx99(ThreadGraphWorkspaceLoadingFallback, {}), children: /* @__PURE__ */ jsx99(LazyThreadGraphWorkspacePanel, { ...props }) }) });
 }
 var MemoizedThreadGraphWorkspacePanel = memo9(
   ThreadGraphWorkspacePanel
@@ -32230,9 +32652,9 @@ var MemoizedThreadGraphWorkspacePanel = memo9(
 
 // src/components/ExportTranscriptDialog.tsx
 import { Users, Link2, FileCode, Pencil as Pencil4 } from "lucide-react";
-import { useEffect as useEffect56, useMemo as useMemo19, useRef as useRef58, useState as useState76 } from "react";
-import { createPortal as createPortal7 } from "react-dom";
-import { Fragment as Fragment39, jsx as jsx99, jsxs as jsxs87 } from "react/jsx-runtime";
+import { useEffect as useEffect57, useMemo as useMemo19, useRef as useRef59, useState as useState77 } from "react";
+import { createPortal as createPortal8 } from "react-dom";
+import { Fragment as Fragment39, jsx as jsx100, jsxs as jsxs88 } from "react/jsx-runtime";
 function shareScopePrefix(share) {
   if (share.scope === "device") {
     return translate("sharing.wholeDevice");
@@ -32330,24 +32752,24 @@ function ThreadActionsDialog({
 }) {
   useI18n();
   const turns = useMemo19(() => turnsState.data?.turns ?? [], [turnsState.data?.turns]);
-  const [actionMode, setActionMode] = useState76(initialMode);
-  const [turnSelection, setTurnSelection] = useState76("latest-10");
-  const [selectedTurnIds, setSelectedTurnIds] = useState76(
+  const [actionMode, setActionMode] = useState77(initialMode);
+  const [turnSelection, setTurnSelection] = useState77("latest-10");
+  const [selectedTurnIds, setSelectedTurnIds] = useState77(
     () => /* @__PURE__ */ new Set()
   );
-  const [includeTokenAndPrice, setIncludeTokenAndPrice] = useState76(true);
-  const [targetIdentifier, setTargetIdentifier] = useState76("");
-  const [threadAccess, setThreadAccess] = useState76("read");
-  const [workspaceAccess, setWorkspaceAccess] = useState76("none");
-  const [shareLabel, setShareLabel] = useState76("");
+  const [includeTokenAndPrice, setIncludeTokenAndPrice] = useState77(true);
+  const [targetIdentifier, setTargetIdentifier] = useState77("");
+  const [threadAccess, setThreadAccess] = useState77("read");
+  const [workspaceAccess, setWorkspaceAccess] = useState77("none");
+  const [shareLabel, setShareLabel] = useState77("");
   const defaultScope = workspaceOnly ? "workspace" : "thread";
-  const [shareScope, setShareScope] = useState76(defaultScope);
-  const [canCreateThreads, setCanCreateThreads] = useState76(false);
-  const [editingShare, setEditingShare] = useState76(null);
-  const [effectiveTheme, setEffectiveTheme] = useState76(
+  const [shareScope, setShareScope] = useState77(defaultScope);
+  const [canCreateThreads, setCanCreateThreads] = useState77(false);
+  const [editingShare, setEditingShare] = useState77(null);
+  const [effectiveTheme, setEffectiveTheme] = useState77(
     () => typeof document !== "undefined" && !document.documentElement.classList.contains("dark") ? "light" : "dark"
   );
-  useEffect56(() => {
+  useEffect57(() => {
     if (!open) {
       return;
     }
@@ -32363,14 +32785,14 @@ function ThreadActionsDialog({
     setCanCreateThreads(false);
     void onLoadTurns();
   }, [defaultScope, initialMode, onLoadTurns, open]);
-  useEffect56(() => {
+  useEffect57(() => {
     if (open && turns.length > 0) {
       setSelectedTurnIds(new Set(turns.slice(0, 10).map((turn) => turn.turnId)));
     }
   }, [open, turns]);
-  const windowRef = useRef58(null);
+  const windowRef = useRef59(null);
   useModalFocus(windowRef, open, busy ? void 0 : onCancel);
-  useEffect56(() => {
+  useEffect57(() => {
     if (!open) {
       return;
     }
@@ -32464,14 +32886,14 @@ function ThreadActionsDialog({
   const matter = appearance === "matter";
   const title = actionMode === "link" ? translate("sharing.shareReadOnlyLink") : actionMode === "share" ? translate("sharing.sharingPermissions") : translate("sharing.downloadHTML");
   const description = actionMode === "link" ? translate("sharing.chooseWhatToShareAndWhetherIt") : actionMode === "share" ? translate(workspaceOnly ? "sharing.chooseWhoCanUseThisWorkspace" : "sharing.chooseWhoCanViewOrCollaborateOn") : translate("sharing.saveAReadableCopyOfYourConversation");
-  return createPortal7(
-    /* @__PURE__ */ jsxs87(
+  return createPortal8(
+    /* @__PURE__ */ jsxs88(
       "div",
       {
         className: `thread-export-dialog-root ${matter ? "matter-actions-dialog" : ""} thread-ui-theme-${effectiveTheme} fixed inset-0 z-[96] flex items-end justify-center p-0 sm:items-center sm:p-6`,
         "data-theme-effective": effectiveTheme,
         children: [
-          /* @__PURE__ */ jsx99(
+          /* @__PURE__ */ jsx100(
             "button",
             {
               type: "button",
@@ -32481,7 +32903,7 @@ function ThreadActionsDialog({
               className: "thread-export-dialog-backdrop absolute inset-0 backdrop-blur-sm disabled:cursor-not-allowed"
             }
           ),
-          /* @__PURE__ */ jsxs87(
+          /* @__PURE__ */ jsxs88(
             "div",
             {
               ref: windowRef,
@@ -32490,12 +32912,12 @@ function ThreadActionsDialog({
               "aria-label": translate("sharing.threadActions"),
               className: "thread-export-dialog-panel relative z-[1] flex max-h-[min(48rem,calc(100vh-1rem))] w-full max-w-2xl flex-col rounded-t-[1.6rem] border shadow-2xl sm:rounded-[1.6rem]",
               children: [
-                /* @__PURE__ */ jsxs87("div", { className: "thread-export-dialog-header flex items-start justify-between gap-3 border-b px-5 py-4", children: [
-                  /* @__PURE__ */ jsxs87("div", { className: "min-w-0", children: [
-                    /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-title text-sm font-semibold", children: matter ? title : translate("sharing.shareExport") }),
-                    /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-subtitle mt-1 text-xs", children: matter ? description : translate("sharing.manageAccessOrSaveACopy") })
+                /* @__PURE__ */ jsxs88("div", { className: "thread-export-dialog-header flex items-start justify-between gap-3 border-b px-5 py-4", children: [
+                  /* @__PURE__ */ jsxs88("div", { className: "min-w-0", children: [
+                    /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-title text-sm font-semibold", children: matter ? title : translate("sharing.shareExport") }),
+                    /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-subtitle mt-1 text-xs", children: matter ? description : translate("sharing.manageAccessOrSaveACopy") })
                   ] }),
-                  /* @__PURE__ */ jsx99(
+                  /* @__PURE__ */ jsx100(
                     "button",
                     {
                       type: "button",
@@ -32503,40 +32925,40 @@ function ThreadActionsDialog({
                       onClick: onCancel,
                       disabled: busy,
                       className: "thread-export-dialog-icon-button inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition disabled:cursor-not-allowed disabled:opacity-60",
-                      children: /* @__PURE__ */ jsx99("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx99("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                      children: /* @__PURE__ */ jsx100("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx100("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsxs87("div", { className: "min-h-0 flex-1 overflow-auto px-5 py-4", children: [
-                  !matter && /* @__PURE__ */ jsx99("div", { className: "thread-export-dialog-segment inline-flex rounded-full border p-1", children: actionTabs.map((tab) => /* @__PURE__ */ jsxs87(
+                /* @__PURE__ */ jsxs88("div", { className: "min-h-0 flex-1 overflow-auto px-5 py-4", children: [
+                  !matter && /* @__PURE__ */ jsx100("div", { className: "thread-export-dialog-segment inline-flex rounded-full border p-1", children: actionTabs.map((tab) => /* @__PURE__ */ jsxs88(
                     "button",
                     {
                       type: "button",
                       onClick: () => setActionMode(tab.mode),
                       className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition ${actionMode === tab.mode ? "ui-status-warning" : "thread-export-dialog-muted-action"}`,
                       children: [
-                        tab.mode === "share" ? /* @__PURE__ */ jsx99(Users, { size: 16 }) : tab.mode === "link" ? /* @__PURE__ */ jsx99(Link2, { size: 16 }) : /* @__PURE__ */ jsx99(FileCode, { size: 16 }),
-                        /* @__PURE__ */ jsx99("span", { children: tab.label })
+                        tab.mode === "share" ? /* @__PURE__ */ jsx100(Users, { size: 16 }) : tab.mode === "link" ? /* @__PURE__ */ jsx100(Link2, { size: 16 }) : /* @__PURE__ */ jsx100(FileCode, { size: 16 }),
+                        /* @__PURE__ */ jsx100("span", { children: tab.label })
                       ]
                     },
                     tab.mode
                   )) }),
-                  actionMode === "link" ? linkContent : actionMode === "share" && matter && !shareAvailable ? /* @__PURE__ */ jsxs87("p", { className: "matter-sharing-unavailable", role: "status", children: [
-                    /* @__PURE__ */ jsx99(Users, { size: 20 }),
+                  actionMode === "link" ? linkContent : actionMode === "share" && matter && !shareAvailable ? /* @__PURE__ */ jsxs88("p", { className: "matter-sharing-unavailable", role: "status", children: [
+                    /* @__PURE__ */ jsx100(Users, { size: 20 }),
                     shareUnavailableMessage
-                  ] }) : actionMode === "share" ? /* @__PURE__ */ jsxs87("form", { id: "thread-actions-share-form", className: "mt-4 space-y-4", onSubmit: handleShare, children: [
-                    /* @__PURE__ */ jsxs87("div", { className: "thread-export-dialog-box rounded-2xl border", children: [
-                      /* @__PURE__ */ jsxs87("div", { className: "thread-export-dialog-box-header flex items-center justify-between border-b px-3 py-2.5", children: [
-                        /* @__PURE__ */ jsxs87("p", { className: "thread-export-dialog-strong flex items-center gap-1 text-sm font-medium", children: [
-                          /* @__PURE__ */ jsx99("span", { children: translate("sharing.peopleWithAccess") }),
-                          shareState?.status === "failed" && shareState.error ? /* @__PURE__ */ jsx99(ErrorMark, { message: shareState.error }) : null
+                  ] }) : actionMode === "share" ? /* @__PURE__ */ jsxs88("form", { id: "thread-actions-share-form", className: "mt-4 space-y-4", onSubmit: handleShare, children: [
+                    /* @__PURE__ */ jsxs88("div", { className: "thread-export-dialog-box rounded-2xl border", children: [
+                      /* @__PURE__ */ jsxs88("div", { className: "thread-export-dialog-box-header flex items-center justify-between border-b px-3 py-2.5", children: [
+                        /* @__PURE__ */ jsxs88("p", { className: "thread-export-dialog-strong flex items-center gap-1 text-sm font-medium", children: [
+                          /* @__PURE__ */ jsx100("span", { children: translate("sharing.peopleWithAccess") }),
+                          shareState?.status === "failed" && shareState.error ? /* @__PURE__ */ jsx100(ErrorMark, { message: shareState.error }) : null
                         ] }),
-                        /* @__PURE__ */ jsx99("span", { className: "thread-export-dialog-status-pill rounded-full border px-2 py-0.5 text-[10px]", children: shareState?.shares.length ?? 0 })
+                        /* @__PURE__ */ jsx100("span", { className: "thread-export-dialog-status-pill rounded-full border px-2 py-0.5 text-[10px]", children: shareState?.shares.length ?? 0 })
                       ] }),
-                      shareState?.shares.length ? /* @__PURE__ */ jsx99("div", { className: "divide-y", children: shareState.shares.map((share) => /* @__PURE__ */ jsxs87("div", { className: "flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm", children: [
-                        /* @__PURE__ */ jsxs87("div", { className: "min-w-0", children: [
-                          /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-strong truncate font-medium", children: share.targetUsername }),
-                          /* @__PURE__ */ jsxs87("p", { className: "thread-export-dialog-subtitle mt-0.5 text-xs", children: [
+                      shareState?.shares.length ? /* @__PURE__ */ jsx100("div", { className: "divide-y", children: shareState.shares.map((share) => /* @__PURE__ */ jsxs88("div", { className: "flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm", children: [
+                        /* @__PURE__ */ jsxs88("div", { className: "min-w-0", children: [
+                          /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-strong truncate font-medium", children: share.targetUsername }),
+                          /* @__PURE__ */ jsxs88("p", { className: "thread-export-dialog-subtitle mt-0.5 text-xs", children: [
                             shareScopePrefix(share),
                             share.label ? `${share.label} \xB7 ` : "",
                             shareThreadAccessLabel(share.threadAccess),
@@ -32545,7 +32967,7 @@ function ThreadActionsDialog({
                           ] }),
                           share.trustContent
                         ] }),
-                        onUpdateShare && /* @__PURE__ */ jsxs87("button", { type: "button", "aria-label": translate("sharing.editPermissionsFor", { value1: share.targetUsername }), className: "thread-export-dialog-secondary-button ml-auto flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs", disabled: busy, onClick: () => {
+                        onUpdateShare && /* @__PURE__ */ jsxs88("button", { type: "button", "aria-label": translate("sharing.editPermissionsFor", { value1: share.targetUsername }), className: "thread-export-dialog-secondary-button ml-auto flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs", disabled: busy, onClick: () => {
                           setEditingShare(share.id);
                           setShareScope(share.scope ?? "thread");
                           setCanCreateThreads(Boolean(share.canCreateThreads));
@@ -32554,10 +32976,10 @@ function ThreadActionsDialog({
                           setWorkspaceAccess(share.workspaceAccess ?? "none");
                           setShareLabel(share.label ?? "");
                         }, children: [
-                          /* @__PURE__ */ jsx99(Pencil4, { size: 13 }),
+                          /* @__PURE__ */ jsx100(Pencil4, { size: 13 }),
                           translate("sharing.edit")
                         ] }),
-                        onRevokeShare ? /* @__PURE__ */ jsx99(
+                        onRevokeShare ? /* @__PURE__ */ jsx100(
                           "button",
                           {
                             type: "button",
@@ -32567,28 +32989,28 @@ function ThreadActionsDialog({
                             children: translate("sharing.revoke")
                           }
                         ) : null
-                      ] }, share.id)) }) : shareState?.status === "failed" ? null : /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-subtitle px-3 py-3 text-sm", children: translate(workspaceOnly ? "sharing.noActiveSharesForThisWorkspace" : "sharing.noActiveSharesForThisThread") })
+                      ] }, share.id)) }) : shareState?.status === "failed" ? null : /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-subtitle px-3 py-3 text-sm", children: translate(workspaceOnly ? "sharing.noActiveSharesForThisWorkspace" : "sharing.noActiveSharesForThisThread") })
                     ] }),
-                    shareAvailable && (scopeChoices.length > 1 || workspaceOnly) ? /* @__PURE__ */ jsxs87("fieldset", { className: "matter-share-scopes", children: [
-                      /* @__PURE__ */ jsx99("legend", { children: translate("sharing.shareScope") }),
-                      scopeChoices.map((choice) => /* @__PURE__ */ jsxs87("label", { className: "matter-share-scope", children: [
-                        /* @__PURE__ */ jsx99("input", { type: "radio", name: "thread-share-scope", checked: shareScope === choice.scope, disabled: busy || Boolean(editingShare), onChange: () => setShareScope(choice.scope) }),
-                        /* @__PURE__ */ jsxs87("span", { children: [
-                          /* @__PURE__ */ jsx99("strong", { children: choice.label }),
-                          /* @__PURE__ */ jsx99("small", { children: choice.hint })
+                    shareAvailable && (scopeChoices.length > 1 || workspaceOnly) ? /* @__PURE__ */ jsxs88("fieldset", { className: "matter-share-scopes", children: [
+                      /* @__PURE__ */ jsx100("legend", { children: translate("sharing.shareScope") }),
+                      scopeChoices.map((choice) => /* @__PURE__ */ jsxs88("label", { className: "matter-share-scope", children: [
+                        /* @__PURE__ */ jsx100("input", { type: "radio", name: "thread-share-scope", checked: shareScope === choice.scope, disabled: busy || Boolean(editingShare), onChange: () => setShareScope(choice.scope) }),
+                        /* @__PURE__ */ jsxs88("span", { children: [
+                          /* @__PURE__ */ jsx100("strong", { children: choice.label }),
+                          /* @__PURE__ */ jsx100("small", { children: choice.hint })
                         ] })
                       ] }, choice.scope)),
-                      shareScope !== "thread" ? /* @__PURE__ */ jsxs87("label", { className: "matter-share-scope matter-share-new-threads", children: [
-                        /* @__PURE__ */ jsx99("input", { type: "checkbox", checked: canCreateThreads, disabled: busy, onChange: (event) => setCanCreateThreads(event.target.checked) }),
-                        /* @__PURE__ */ jsxs87("span", { children: [
-                          /* @__PURE__ */ jsx99("strong", { children: translate("sharing.canCreateNewThreads") }),
-                          /* @__PURE__ */ jsx99("small", { children: shareScope === "workspace" ? translate("sharing.newThreadsInThisWorkspace") : translate("sharing.newThreadsAnywhere") })
+                      shareScope !== "thread" ? /* @__PURE__ */ jsxs88("label", { className: "matter-share-scope matter-share-new-threads", children: [
+                        /* @__PURE__ */ jsx100("input", { type: "checkbox", checked: canCreateThreads, disabled: busy, onChange: (event) => setCanCreateThreads(event.target.checked) }),
+                        /* @__PURE__ */ jsxs88("span", { children: [
+                          /* @__PURE__ */ jsx100("strong", { children: translate("sharing.canCreateNewThreads") }),
+                          /* @__PURE__ */ jsx100("small", { children: shareScope === "workspace" ? translate("sharing.newThreadsInThisWorkspace") : translate("sharing.newThreadsAnywhere") })
                         ] })
                       ] }) : null
                     ] }) : null,
-                    /* @__PURE__ */ jsxs87("label", { className: "thread-export-dialog-body-text block text-sm", children: [
+                    /* @__PURE__ */ jsxs88("label", { className: "thread-export-dialog-body-text block text-sm", children: [
                       editingShare ? translate("sharing.editMemberPermissions") : translate("sharing.inviteSomeone"),
-                      /* @__PURE__ */ jsx99(
+                      /* @__PURE__ */ jsx100(
                         "input",
                         {
                           className: "thread-export-dialog-box mt-2 w-full rounded-xl border bg-transparent px-3 py-2 outline-none",
@@ -32600,7 +33022,7 @@ function ThreadActionsDialog({
                         }
                       )
                     ] }),
-                    editingShare && /* @__PURE__ */ jsx99("button", { type: "button", className: "thread-export-dialog-muted-action text-xs", onClick: () => {
+                    editingShare && /* @__PURE__ */ jsx100("button", { type: "button", className: "thread-export-dialog-muted-action text-xs", onClick: () => {
                       setEditingShare(null);
                       setShareScope(defaultScope);
                       setTargetIdentifier("");
@@ -32608,13 +33030,13 @@ function ThreadActionsDialog({
                       setWorkspaceAccess("none");
                       setShareLabel("");
                     }, children: translate("sharing.cancelEditing") }),
-                    /* @__PURE__ */ jsxs87("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
-                      /* @__PURE__ */ jsx99("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.threadAccess") }),
-                      /* @__PURE__ */ jsx99("div", { className: "mt-2 grid gap-2 sm:grid-cols-2", children: [
+                    /* @__PURE__ */ jsxs88("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
+                      /* @__PURE__ */ jsx100("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.threadAccess") }),
+                      /* @__PURE__ */ jsx100("div", { className: "mt-2 grid gap-2 sm:grid-cols-2", children: [
                         ["read", translate("sharing.viewOnly")],
                         ["control", translate("sharing.collaborator")]
-                      ].map(([value, label]) => /* @__PURE__ */ jsxs87("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
-                        /* @__PURE__ */ jsx99(
+                      ].map(([value, label]) => /* @__PURE__ */ jsxs88("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
+                        /* @__PURE__ */ jsx100(
                           "input",
                           {
                             type: "radio",
@@ -32626,14 +33048,14 @@ function ThreadActionsDialog({
                         label
                       ] }, value)) })
                     ] }),
-                    /* @__PURE__ */ jsxs87("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
-                      /* @__PURE__ */ jsx99("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.workspace") }),
-                      /* @__PURE__ */ jsx99("div", { className: "mt-2 grid gap-2 sm:grid-cols-3", children: [
+                    /* @__PURE__ */ jsxs88("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
+                      /* @__PURE__ */ jsx100("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.workspace") }),
+                      /* @__PURE__ */ jsx100("div", { className: "mt-2 grid gap-2 sm:grid-cols-3", children: [
                         ["none", translate("sharing.noAccess")],
                         ["read", translate("sharing.readFiles")],
                         ["write", translate("sharing.readAndEdit")]
-                      ].map(([value, label]) => /* @__PURE__ */ jsxs87("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
-                        /* @__PURE__ */ jsx99(
+                      ].map(([value, label]) => /* @__PURE__ */ jsxs88("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
+                        /* @__PURE__ */ jsx100(
                           "input",
                           {
                             type: "radio",
@@ -32645,10 +33067,10 @@ function ThreadActionsDialog({
                         label
                       ] }, value)) })
                     ] }),
-                    /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-subtitle text-xs", children: translate("sharing.noTerminalForShares") }),
-                    /* @__PURE__ */ jsxs87("label", { className: "thread-export-dialog-body-text block text-sm", children: [
+                    /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-subtitle text-xs", children: translate("sharing.noTerminalForShares") }),
+                    /* @__PURE__ */ jsxs88("label", { className: "thread-export-dialog-body-text block text-sm", children: [
                       translate("sharing.label"),
-                      /* @__PURE__ */ jsx99(
+                      /* @__PURE__ */ jsx100(
                         "input",
                         {
                           className: "thread-export-dialog-box mt-2 w-full rounded-xl border bg-transparent px-3 py-2 outline-none",
@@ -32659,22 +33081,22 @@ function ThreadActionsDialog({
                         }
                       )
                     ] })
-                  ] }) : /* @__PURE__ */ jsxs87(Fragment39, { children: [
-                    /* @__PURE__ */ jsxs87("label", { className: "thread-export-dialog-body-text mt-4 block text-sm", children: [
+                  ] }) : /* @__PURE__ */ jsxs88(Fragment39, { children: [
+                    /* @__PURE__ */ jsxs88("label", { className: "thread-export-dialog-body-text mt-4 block text-sm", children: [
                       translate("sharing.turns_3037e1"),
-                      /* @__PURE__ */ jsx99(
+                      /* @__PURE__ */ jsx100(
                         Select,
                         {
                           className: "thread-export-dialog-box mt-2 w-full rounded-xl border bg-transparent px-3 py-2 outline-none",
                           value: turnSelection,
                           onValueChange: (selectedValue) => setTurnSelection(selectedValue),
-                          children: ["latest-3", "latest-10", "latest-20", "all-loaded", "custom"].map((entry) => /* @__PURE__ */ jsx99("option", { value: entry, children: turnSelectionLabel(entry) }, entry))
+                          children: ["latest-3", "latest-10", "latest-20", "all-loaded", "custom"].map((entry) => /* @__PURE__ */ jsx100("option", { value: entry, children: turnSelectionLabel(entry) }, entry))
                         }
                       )
                     ] }),
-                    turnSelection === "custom" ? /* @__PURE__ */ jsxs87("div", { className: "thread-export-dialog-box mt-4 rounded-2xl border", children: [
-                      /* @__PURE__ */ jsxs87("div", { className: "thread-export-dialog-box-header flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5", children: [
-                        /* @__PURE__ */ jsxs87("p", { className: "thread-export-dialog-subtitle text-xs", children: [
+                    turnSelection === "custom" ? /* @__PURE__ */ jsxs88("div", { className: "thread-export-dialog-box mt-4 rounded-2xl border", children: [
+                      /* @__PURE__ */ jsxs88("div", { className: "thread-export-dialog-box-header flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5", children: [
+                        /* @__PURE__ */ jsxs88("p", { className: "thread-export-dialog-subtitle text-xs", children: [
                           translate("sharing.selected_9a976f"),
                           " ",
                           selectedTurnIds.size,
@@ -32683,8 +33105,8 @@ function ThreadActionsDialog({
                           " ",
                           turnsState.data?.totalTurnCount ?? turns.length
                         ] }),
-                        /* @__PURE__ */ jsxs87("div", { className: "flex items-center gap-2", children: [
-                          /* @__PURE__ */ jsx99(
+                        /* @__PURE__ */ jsxs88("div", { className: "flex items-center gap-2", children: [
+                          /* @__PURE__ */ jsx100(
                             "button",
                             {
                               type: "button",
@@ -32693,7 +33115,7 @@ function ThreadActionsDialog({
                               children: translate("sharing.selectAll")
                             }
                           ),
-                          /* @__PURE__ */ jsx99(
+                          /* @__PURE__ */ jsx100(
                             "button",
                             {
                               type: "button",
@@ -32704,15 +33126,15 @@ function ThreadActionsDialog({
                           )
                         ] })
                       ] }),
-                      turnsState.status === "loading" ? /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-subtitle px-3 py-6 text-sm", children: translate("sharing.loadingTurns_3ea426") }) : turnsState.status === "failed" ? /* @__PURE__ */ jsxs87("p", { className: "thread-export-dialog-subtitle flex items-center gap-1 px-3 py-6 text-sm", children: [
-                        /* @__PURE__ */ jsx99("span", { children: translate("workbench.unableToLoadExportTurns") }),
-                        /* @__PURE__ */ jsx99(ErrorMark, { message: turnsState.error ?? translate("workbench.unableToLoadExportTurns"), onRetry: () => void onLoadTurns() })
-                      ] }) : /* @__PURE__ */ jsx99("div", { className: "max-h-80 overflow-auto p-2", children: turns.map((turn) => /* @__PURE__ */ jsxs87(
+                      turnsState.status === "loading" ? /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-subtitle px-3 py-6 text-sm", children: translate("sharing.loadingTurns_3ea426") }) : turnsState.status === "failed" ? /* @__PURE__ */ jsxs88("p", { className: "thread-export-dialog-subtitle flex items-center gap-1 px-3 py-6 text-sm", children: [
+                        /* @__PURE__ */ jsx100("span", { children: translate("workbench.unableToLoadExportTurns") }),
+                        /* @__PURE__ */ jsx100(ErrorMark, { message: turnsState.error ?? translate("workbench.unableToLoadExportTurns"), onRetry: () => void onLoadTurns() })
+                      ] }) : /* @__PURE__ */ jsx100("div", { className: "max-h-80 overflow-auto p-2", children: turns.map((turn) => /* @__PURE__ */ jsxs88(
                         "label",
                         {
                           className: "thread-export-dialog-turn-row flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition",
                           children: [
-                            /* @__PURE__ */ jsx99(
+                            /* @__PURE__ */ jsx100(
                               "input",
                               {
                                 type: "checkbox",
@@ -32721,22 +33143,22 @@ function ThreadActionsDialog({
                                 className: "thread-export-dialog-checkbox h-4 w-4"
                               }
                             ),
-                            /* @__PURE__ */ jsxs87("span", { className: "thread-export-dialog-strong shrink-0 text-xs font-medium", children: [
+                            /* @__PURE__ */ jsxs88("span", { className: "thread-export-dialog-strong shrink-0 text-xs font-medium", children: [
                               translate("sharing.turn"),
                               " ",
                               turn.turnNumber
                             ] }),
-                            /* @__PURE__ */ jsx99("span", { className: "thread-export-dialog-subtitle shrink-0 text-xs", children: formatTurnTime(turn.startedAt) }),
-                            /* @__PURE__ */ jsx99("span", { className: "thread-export-dialog-body-text min-w-0 flex-1 truncate text-left", children: turn.userPromptPreview }),
-                            /* @__PURE__ */ jsx99("span", { className: "thread-export-dialog-status-pill hidden shrink-0 rounded-full border px-2 py-0.5 text-[10px] sm:inline", children: statusLabel3(turn.status) })
+                            /* @__PURE__ */ jsx100("span", { className: "thread-export-dialog-subtitle shrink-0 text-xs", children: formatTurnTime(turn.startedAt) }),
+                            /* @__PURE__ */ jsx100("span", { className: "thread-export-dialog-body-text min-w-0 flex-1 truncate text-left", children: turn.userPromptPreview }),
+                            /* @__PURE__ */ jsx100("span", { className: "thread-export-dialog-status-pill hidden shrink-0 rounded-full border px-2 py-0.5 text-[10px] sm:inline", children: statusLabel3(turn.status) })
                           ]
                         },
                         turn.turnId
                       )) })
                     ] }) : null,
-                    /* @__PURE__ */ jsxs87("div", { className: `thread-export-dialog-body-text mt-4 ${matter ? "matter-export-options" : "grid gap-2 text-sm sm:grid-cols-2"}`, children: [
-                      /* @__PURE__ */ jsxs87("label", { className: "thread-export-dialog-box flex items-center gap-2 rounded-xl border px-3 py-2", children: [
-                        /* @__PURE__ */ jsx99(
+                    /* @__PURE__ */ jsxs88("div", { className: `thread-export-dialog-body-text mt-4 ${matter ? "matter-export-options" : "grid gap-2 text-sm sm:grid-cols-2"}`, children: [
+                      /* @__PURE__ */ jsxs88("label", { className: "thread-export-dialog-box flex items-center gap-2 rounded-xl border px-3 py-2", children: [
+                        /* @__PURE__ */ jsx100(
                           "input",
                           {
                             type: "checkbox",
@@ -32747,14 +33169,14 @@ function ThreadActionsDialog({
                         ),
                         translate("sharing.tokenAndPrice")
                       ] }),
-                      /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-box thread-export-dialog-subtitle flex items-center rounded-xl border px-3 py-2 text-xs", children: translate("sharing.hTMLKeepsTheChatStylingAndOmits") })
+                      /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-box thread-export-dialog-subtitle flex items-center rounded-xl border px-3 py-2 text-xs", children: translate("sharing.hTMLKeepsTheChatStylingAndOmits") })
                     ] })
                   ] })
                 ] }),
-                /* @__PURE__ */ jsxs87("div", { className: "thread-export-dialog-footer flex items-center justify-between gap-3 border-t px-5 py-4", children: [
-                  /* @__PURE__ */ jsx99("p", { className: "thread-export-dialog-subtitle min-w-0 text-xs", children: actionMode === "link" ? translate("sharing.readOnlyNoLoginRequired") : actionMode === "share" ? shareAvailable ? shareScope === "device" ? translate("sharing.accessAppliesToAllThreadsOnThis") : shareScope === "workspace" ? translate("sharing.accessAppliesToThisWorkspace") : translate("sharing.onlyInvitedMembersCanAccessThisThread") : translate("sharing.sharingIsUnavailableInThisConnection") : translate("sharing.selected_06be07", { value1: selectedCount, value2: selectedCount === 1 ? translate("sharing.turn_b09c73") : translate("sharing.turns_7cb1b2") }) }),
-                  /* @__PURE__ */ jsxs87("div", { className: "flex items-center gap-2", children: [
-                    /* @__PURE__ */ jsx99(
+                /* @__PURE__ */ jsxs88("div", { className: "thread-export-dialog-footer flex items-center justify-between gap-3 border-t px-5 py-4", children: [
+                  /* @__PURE__ */ jsx100("p", { className: "thread-export-dialog-subtitle min-w-0 text-xs", children: actionMode === "link" ? translate("sharing.readOnlyNoLoginRequired") : actionMode === "share" ? shareAvailable ? shareScope === "device" ? translate("sharing.accessAppliesToAllThreadsOnThis") : shareScope === "workspace" ? translate("sharing.accessAppliesToThisWorkspace") : translate("sharing.onlyInvitedMembersCanAccessThisThread") : translate("sharing.sharingIsUnavailableInThisConnection") : translate("sharing.selected_06be07", { value1: selectedCount, value2: selectedCount === 1 ? translate("sharing.turn_b09c73") : translate("sharing.turns_7cb1b2") }) }),
+                  /* @__PURE__ */ jsxs88("div", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsx100(
                       "button",
                       {
                         type: "button",
@@ -32764,8 +33186,8 @@ function ThreadActionsDialog({
                         children: matter ? translate("sharing.close") : translate("sharing.cancel")
                       }
                     ),
-                    actionMode === "link" || matter && actionMode === "share" && !shareAvailable ? null : actionMode === "share" ? /* @__PURE__ */ jsxs87(Fragment39, { children: [
-                      /* @__PURE__ */ jsx99(
+                    actionMode === "link" || matter && actionMode === "share" && !shareAvailable ? null : actionMode === "share" ? /* @__PURE__ */ jsxs88(Fragment39, { children: [
+                      /* @__PURE__ */ jsx100(
                         "button",
                         {
                           type: "submit",
@@ -32775,8 +33197,8 @@ function ThreadActionsDialog({
                           children: busy ? translate("sharing.saving") : editingShare ? translate("sharing.savePermissions") : shareScope === "device" ? translate("sharing.shareDevice") : shareScope === "workspace" ? translate("sharing.shareWorkspace") : translate("sharing.shareThisThread")
                         }
                       ),
-                      !shareAvailable ? /* @__PURE__ */ jsx99(ErrorMark, { kind: "unavailable", message: shareUnavailableMessage }) : null
-                    ] }) : /* @__PURE__ */ jsx99(
+                      !shareAvailable ? /* @__PURE__ */ jsx100(ErrorMark, { kind: "unavailable", message: shareUnavailableMessage }) : null
+                    ] }) : /* @__PURE__ */ jsx100(
                       "button",
                       {
                         type: "button",
@@ -32802,34 +33224,34 @@ var ExportTranscriptDialog = ThreadActionsDialog;
 // src/ThreadDetailSurface.tsx
 import {
   useMemo as useMemo21,
-  useRef as useRef62
+  useRef as useRef63
 } from "react";
 
 // src/components/graph-chat/GraphChatThreadChatPanel.tsx
 import {
   useCallback as useCallback27,
-  useEffect as useEffect58,
+  useEffect as useEffect59,
   useLayoutEffect as useLayoutEffect24,
   useMemo as useMemo20,
-  useRef as useRef61,
-  useState as useState79
+  useRef as useRef62,
+  useState as useState80
 } from "react";
 
 // src/components/graph-chat/ThreadRelationBar.tsx
 import { CornerUpLeft, GitBranch as GitBranch3 } from "lucide-react";
-import { Fragment as Fragment40, jsx as jsx100, jsxs as jsxs88 } from "react/jsx-runtime";
+import { Fragment as Fragment40, jsx as jsx101, jsxs as jsxs89 } from "react/jsx-runtime";
 function ThreadRelationBar({ parentThreadId, parent, currentWorkspaceId, href, onOpen }) {
   useI18n();
   const back = translate("chat.relationBack");
   const lead = translate("chat.relationSubThread");
   if (parent === null) {
-    return /* @__PURE__ */ jsx100("div", { className: "thread-relation-bar", "data-unavailable": "", children: /* @__PURE__ */ jsxs88("div", { className: "thread-relation-row", children: [
-      /* @__PURE__ */ jsx100(GitBranch3, { className: "thread-relation-icon", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsxs88("span", { className: "thread-relation-lead", children: [
+    return /* @__PURE__ */ jsx101("div", { className: "thread-relation-bar", "data-unavailable": "", children: /* @__PURE__ */ jsxs89("div", { className: "thread-relation-row", children: [
+      /* @__PURE__ */ jsx101(GitBranch3, { className: "thread-relation-icon", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs89("span", { className: "thread-relation-lead", children: [
         lead,
         " \xB7"
       ] }),
-      /* @__PURE__ */ jsx100("span", { className: "thread-relation-missing", children: translate("chat.relationParentUnavailable") })
+      /* @__PURE__ */ jsx101("span", { className: "thread-relation-missing", children: translate("chat.relationParentUnavailable") })
     ] }) });
   }
   const title = parent?.title.trim() || parentThreadId.slice(0, 8);
@@ -32839,31 +33261,31 @@ function ThreadRelationBar({ parentThreadId, parent, currentWorkspaceId, href, o
     event.preventDefault();
     onOpen(parentThreadId);
   };
-  const link = (className, content, label) => href ? /* @__PURE__ */ jsx100("a", { className, href, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content }) : /* @__PURE__ */ jsx100("button", { type: "button", className, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content });
-  return /* @__PURE__ */ jsx100("div", { className: "thread-relation-bar", "data-loading": parent === void 0 ? "" : void 0, children: /* @__PURE__ */ jsxs88("div", { className: "thread-relation-row", children: [
-    /* @__PURE__ */ jsx100(GitBranch3, { className: "thread-relation-icon", "aria-hidden": "true" }),
-    /* @__PURE__ */ jsxs88("span", { className: "thread-relation-lead", children: [
+  const link = (className, content, label) => href ? /* @__PURE__ */ jsx101("a", { className, href, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content }) : /* @__PURE__ */ jsx101("button", { type: "button", className, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content });
+  return /* @__PURE__ */ jsx101("div", { className: "thread-relation-bar", "data-loading": parent === void 0 ? "" : void 0, children: /* @__PURE__ */ jsxs89("div", { className: "thread-relation-row", children: [
+    /* @__PURE__ */ jsx101(GitBranch3, { className: "thread-relation-icon", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsxs89("span", { className: "thread-relation-lead", children: [
       lead,
       " \xB7 ",
       translate("chat.relationFrom")
     ] }),
     link("thread-relation-parent", title),
-    place ? /* @__PURE__ */ jsxs88("span", { className: "thread-relation-place", title: place, children: [
+    place ? /* @__PURE__ */ jsxs89("span", { className: "thread-relation-place", title: place, children: [
       "\xB7 ",
       place
     ] }) : null,
-    link("thread-relation-back", /* @__PURE__ */ jsxs88(Fragment40, { children: [
-      /* @__PURE__ */ jsx100(CornerUpLeft, { "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx100("span", { className: "thread-relation-back-text", children: back })
+    link("thread-relation-back", /* @__PURE__ */ jsxs89(Fragment40, { children: [
+      /* @__PURE__ */ jsx101(CornerUpLeft, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx101("span", { className: "thread-relation-back-text", children: back })
     ] }), back)
   ] }) });
 }
 
 // src/components/quotes/QuoteSelectionPill.tsx
 import { Quote as Quote4 } from "lucide-react";
-import { useEffect as useEffect57, useRef as useRef59, useState as useState77 } from "react";
-import { createPortal as createPortal8 } from "react-dom";
-import { jsx as jsx101, jsxs as jsxs89 } from "react/jsx-runtime";
+import { useEffect as useEffect58, useRef as useRef60, useState as useState78 } from "react";
+import { createPortal as createPortal9 } from "react-dom";
+import { jsx as jsx102, jsxs as jsxs90 } from "react/jsx-runtime";
 var MESSAGE = '[data-testid="chat-message"]';
 function selectedQuote(root, turnNumber) {
   const selection = window.getSelection();
@@ -32889,11 +33311,11 @@ function selectedQuote(root, turnNumber) {
 }
 function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
   useI18n();
-  const [offer, setOffer] = useState77(null);
-  const pressing = useRef59(false);
-  const number2 = useRef59(turnNumber);
+  const [offer, setOffer] = useState78(null);
+  const pressing = useRef60(false);
+  const number2 = useRef60(turnNumber);
   number2.current = turnNumber;
-  useEffect57(() => {
+  useEffect58(() => {
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
@@ -32930,8 +33352,8 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
     setOffer(null);
   };
   const theme = shellThemeProps(root.current);
-  return createPortal8(
-    /* @__PURE__ */ jsx101("div", { className: `thread-ui-shell quote-selection-layer ${theme.themeClass}`.trim(), "data-theme-effective": theme["data-theme-effective"], children: /* @__PURE__ */ jsxs89(
+  return createPortal9(
+    /* @__PURE__ */ jsx102("div", { className: `thread-ui-shell quote-selection-layer ${theme.themeClass}`.trim(), "data-theme-effective": theme["data-theme-effective"], children: /* @__PURE__ */ jsxs90(
       "button",
       {
         type: "button",
@@ -32949,7 +33371,7 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
         },
         onClick: take,
         children: [
-          /* @__PURE__ */ jsx101(Quote4, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx102(Quote4, { "aria-hidden": "true" }),
           translate("chat.quoteSelection")
         ]
       }
@@ -32959,10 +33381,10 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
 }
 
 // src/components/quotes/QuoteLens.tsx
-import { X as X15 } from "lucide-react";
-import { useLayoutEffect as useLayoutEffect23, useRef as useRef60, useState as useState78 } from "react";
-import { createPortal as createPortal9 } from "react-dom";
-import { jsx as jsx102, jsxs as jsxs90 } from "react/jsx-runtime";
+import { X as X16 } from "lucide-react";
+import { useLayoutEffect as useLayoutEffect23, useRef as useRef61, useState as useState79 } from "react";
+import { createPortal as createPortal10 } from "react-dom";
+import { jsx as jsx103, jsxs as jsxs91 } from "react/jsx-runtime";
 var HIGHLIGHT = "pockymoe-quote";
 var MESSAGE2 = '[data-testid="chat-message"]';
 function sourceMessages(root, quote) {
@@ -33006,9 +33428,9 @@ function passageRange(element, text) {
 }
 function QuoteLens({ quote, root, onClose }) {
   useI18n();
-  const windowRef = useRef60(null);
-  const body = useRef60(null);
-  const [found, setFound] = useState78(true);
+  const windowRef = useRef61(null);
+  const body = useRef61(null);
+  const [found, setFound] = useState79(true);
   useModalFocus(windowRef, true, onClose);
   const theme = shellThemeProps(root.current);
   useLayoutEffect23(() => {
@@ -33043,8 +33465,8 @@ function QuoteLens({ quote, root, onClose }) {
       highlights?.delete(HIGHLIGHT);
     };
   }, [quote, root]);
-  return createPortal9(
-    /* @__PURE__ */ jsx102(
+  return createPortal10(
+    /* @__PURE__ */ jsx103(
       "div",
       {
         className: `thread-ui-shell quote-lens-scrim ${theme.themeClass}`.trim(),
@@ -33052,21 +33474,21 @@ function QuoteLens({ quote, root, onClose }) {
         onPointerDown: (event) => {
           if (event.target === event.currentTarget) onClose();
         },
-        children: /* @__PURE__ */ jsxs90("div", { ref: windowRef, role: "dialog", "aria-modal": "true", "aria-label": translate("chat.quoteLens"), className: "quote-lens", tabIndex: -1, children: [
-          /* @__PURE__ */ jsxs90("div", { className: "quote-lens-head", children: [
-            /* @__PURE__ */ jsxs90("span", { children: [
+        children: /* @__PURE__ */ jsxs91("div", { ref: windowRef, role: "dialog", "aria-modal": "true", "aria-label": translate("chat.quoteLens"), className: "quote-lens", tabIndex: -1, children: [
+          /* @__PURE__ */ jsxs91("div", { className: "quote-lens-head", children: [
+            /* @__PURE__ */ jsxs91("span", { children: [
               translate("chat.quoteLens"),
               " \xB7 ",
               quoteSource(quote)
             ] }),
-            /* @__PURE__ */ jsx102("button", { type: "button", "aria-label": translate("files.close"), title: translate("files.close"), onClick: onClose, children: /* @__PURE__ */ jsx102(X15, { "aria-hidden": "true" }) })
+            /* @__PURE__ */ jsx103("button", { type: "button", "aria-label": translate("files.close"), title: translate("files.close"), onClick: onClose, children: /* @__PURE__ */ jsx103(X16, { "aria-hidden": "true" }) })
           ] }),
           found ? (
             // A copy of the conversation, to read: nothing in it acts.
-            /* @__PURE__ */ jsx102("div", { ref: body, className: "quote-lens-body thread-graph-message-list", inert: true })
-          ) : /* @__PURE__ */ jsxs90("div", { className: "quote-lens-body", children: [
-            /* @__PURE__ */ jsx102("p", { className: "quote-lens-note", children: translate("chat.quoteNotLoaded") }),
-            /* @__PURE__ */ jsx102(QuoteCard, { quote, n: "" })
+            /* @__PURE__ */ jsx103("div", { ref: body, className: "quote-lens-body thread-graph-message-list", inert: true })
+          ) : /* @__PURE__ */ jsxs91("div", { className: "quote-lens-body", children: [
+            /* @__PURE__ */ jsx103("p", { className: "quote-lens-note", children: translate("chat.quoteNotLoaded") }),
+            /* @__PURE__ */ jsx103(QuoteCard, { quote, n: "" })
           ] })
         ] })
       }
@@ -33076,7 +33498,7 @@ function QuoteLens({ quote, root, onClose }) {
 }
 
 // src/components/graph-chat/GraphChatThreadChatPanel.tsx
-import { jsx as jsx103, jsxs as jsxs91 } from "react/jsx-runtime";
+import { jsx as jsx104, jsxs as jsxs92 } from "react/jsx-runtime";
 function GraphChatThreadChatPanel({
   detail,
   adapter,
@@ -33094,14 +33516,14 @@ function GraphChatThreadChatPanel({
   timelinePending
 }) {
   useI18n();
-  const [isMobileViewport, setIsMobileViewport] = useState79(false);
-  const [mobileComposerHeight, setMobileComposerHeight] = useState79(0);
-  const [mobileComposerOverlap, setMobileComposerOverlap] = useState79(0);
-  const [mobileKeyboardInset, setMobileKeyboardInset] = useState79(0);
-  const [mobilePromptFocused, setMobilePromptFocused] = useState79(false);
-  const internalComposerHostRef = useRef61(null);
-  const panelRootRef = useRef61(null);
-  const [panelBottomGap, setPanelBottomGap] = useState79(0);
+  const [isMobileViewport, setIsMobileViewport] = useState80(false);
+  const [mobileComposerHeight, setMobileComposerHeight] = useState80(0);
+  const [mobileComposerOverlap, setMobileComposerOverlap] = useState80(0);
+  const [mobileKeyboardInset, setMobileKeyboardInset] = useState80(0);
+  const [mobilePromptFocused, setMobilePromptFocused] = useState80(false);
+  const internalComposerHostRef = useRef62(null);
+  const panelRootRef = useRef62(null);
+  const [panelBottomGap, setPanelBottomGap] = useState80(0);
   const timelineTailVisibilityChange = timelineProps?.onTailVisibilityChange;
   const hasPendingRequests = (detail?.pendingRequests.length ?? 0) > 0;
   const sendingRequestId = timelineProps?.optimisticTurn?.clientRequestId ?? null;
@@ -33162,7 +33584,7 @@ function GraphChatThreadChatPanel({
     },
     [timelineTailVisibilityChange]
   );
-  useEffect58(() => {
+  useEffect59(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return;
     }
@@ -33174,7 +33596,7 @@ function GraphChatThreadChatPanel({
       mediaQuery.removeEventListener("change", updateViewport);
     };
   }, []);
-  useEffect58(() => {
+  useEffect59(() => {
     if (typeof window === "undefined") {
       return;
     }
@@ -33262,7 +33684,7 @@ function GraphChatThreadChatPanel({
     hasPendingRequests,
     useFloatingMobileComposer
   ]);
-  useEffect58(() => {
+  useEffect59(() => {
     if (!isMobileViewport) {
       setMobilePromptFocused(false);
       return;
@@ -33320,7 +33742,7 @@ function GraphChatThreadChatPanel({
   const timelineElement = useMemo20(() => {
     if (!detail) return null;
     const threadRunning = detail.thread.status === "running" || detail.thread.activeTurnId !== null;
-    return /* @__PURE__ */ jsx103(
+    return /* @__PURE__ */ jsx104(
       TimelineComponent,
       {
         threadId: detail.thread.id,
@@ -33350,8 +33772,8 @@ function GraphChatThreadChatPanel({
     timelineProps,
     steeredPrompts
   ]);
-  const quoteSink = useRef61(null);
-  const [lensQuote, setLensQuote] = useState79(null);
+  const quoteSink = useRef62(null);
+  const [lensQuote, setLensQuote] = useState80(null);
   const quoteScope = useMemo20(() => ({
     connect: (insert) => {
       quoteSink.current = insert;
@@ -33366,11 +33788,11 @@ function GraphChatThreadChatPanel({
     },
     preview: (quote) => setLensQuote(quote)
   }), []);
-  useEffect58(() => {
+  useEffect59(() => {
     adapter.onQuoteScope?.(quoteScope);
     return () => adapter.onQuoteScope?.(null);
   }, [adapter.onQuoteScope, quoteScope]);
-  const turnsRef = useRef61(detail);
+  const turnsRef = useRef62(detail);
   turnsRef.current = detail;
   const turnNumber = useCallback27((turnId) => {
     const current = turnsRef.current;
@@ -33379,7 +33801,7 @@ function GraphChatThreadChatPanel({
     const index = turns.findIndex((turn) => turn.id === turnId);
     return index < 0 ? null : (totalTurnCount ?? turns.length) - turns.length + index + 1;
   }, []);
-  return /* @__PURE__ */ jsx103(QuoteScopeContext.Provider, { value: quoteScope, children: /* @__PURE__ */ jsxs91(
+  return /* @__PURE__ */ jsx104(QuoteScopeContext.Provider, { value: quoteScope, children: /* @__PURE__ */ jsxs92(
     "div",
     {
       ref: panelRootRef,
@@ -33387,7 +33809,7 @@ function GraphChatThreadChatPanel({
       className: "thread-graph-chat-panel relative flex h-full min-h-0 flex-col",
       style: panelStyle,
       children: [
-        !timelinePending && detail && parentThreadId && adapter.describeThread ? /* @__PURE__ */ jsx103(
+        !timelinePending && detail && parentThreadId && adapter.describeThread ? /* @__PURE__ */ jsx104(
           ThreadRelationBar,
           {
             parentThreadId,
@@ -33398,19 +33820,19 @@ function GraphChatThreadChatPanel({
           }
         ) : null,
         beforeTimelineContent,
-        timelinePending || !detail ? /* @__PURE__ */ jsx103("div", { className: "thread-timeline-surface thread-timeline-pending flex min-h-0 flex-1 flex-col", children: timelinePending }) : /* @__PURE__ */ jsx103(TranscriptAgentProvider, { agent: transcriptAgent, children: timelineElement }),
-        /* @__PURE__ */ jsx103("div", { className: `thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending || !detail ? "" : "sm:flex"}`, children: /* @__PURE__ */ jsxs91("span", { className: "min-w-0", children: [
+        timelinePending || !detail ? /* @__PURE__ */ jsx104("div", { className: "thread-timeline-surface thread-timeline-pending flex min-h-0 flex-1 flex-col", children: timelinePending }) : /* @__PURE__ */ jsx104(TranscriptAgentProvider, { agent: transcriptAgent, children: timelineElement }),
+        /* @__PURE__ */ jsx104("div", { className: `thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending || !detail ? "" : "sm:flex"}`, children: /* @__PURE__ */ jsxs92("span", { className: "min-w-0", children: [
           detail?.turns.length ?? 0,
           " ",
           translate("chat.turn_b09c73"),
           (detail?.turns.length ?? 0) !== 1 ? translate("chat.s") : "",
-          /* @__PURE__ */ jsx103("span", { className: "mx-1 text-[var(--theme-border-contrast)]", children: "|" }),
+          /* @__PURE__ */ jsx104("span", { className: "mx-1 text-[var(--theme-border-contrast)]", children: "|" }),
           transcriptItemCount,
           " ",
           translate("chat.item"),
           transcriptItemCount !== 1 ? translate("chat.s") : ""
         ] }) }),
-        resolvedComposerProps ? useFloatingMobileComposer ? /* @__PURE__ */ jsx103(
+        resolvedComposerProps ? useFloatingMobileComposer ? /* @__PURE__ */ jsx104(
           "div",
           {
             ref: setComposerHostRefs,
@@ -33419,7 +33841,7 @@ function GraphChatThreadChatPanel({
               bottom: `${floatingMobileComposerBottomOffset}px`,
               paddingBottom: "max(env(safe-area-inset-bottom), var(--android-safe-area-bottom, 0px))"
             },
-            children: /* @__PURE__ */ jsx103(
+            children: /* @__PURE__ */ jsx104(
               ThreadComposer,
               {
                 ...resolvedComposerProps,
@@ -33429,12 +33851,12 @@ function GraphChatThreadChatPanel({
               }
             )
           }
-        ) : /* @__PURE__ */ jsx103(
+        ) : /* @__PURE__ */ jsx104(
           "div",
           {
             ref: setComposerHostRefs,
             className: "thread-graph-composer-host shrink-0",
-            children: /* @__PURE__ */ jsx103(
+            children: /* @__PURE__ */ jsx104(
               ThreadComposer,
               {
                 ...resolvedComposerProps,
@@ -33444,7 +33866,7 @@ function GraphChatThreadChatPanel({
             )
           }
         ) : null,
-        resolvedComposerProps && !timelinePending && detail ? /* @__PURE__ */ jsx103(
+        resolvedComposerProps && !timelinePending && detail ? /* @__PURE__ */ jsx104(
           QuoteSelectionPill,
           {
             root: panelRootRef,
@@ -33455,14 +33877,14 @@ function GraphChatThreadChatPanel({
             }
           }
         ) : null,
-        lensQuote ? /* @__PURE__ */ jsx103(QuoteLens, { quote: lensQuote, root: panelRootRef, onClose: () => setLensQuote(null) }) : null
+        lensQuote ? /* @__PURE__ */ jsx104(QuoteLens, { quote: lensQuote, root: panelRootRef, onClose: () => setLensQuote(null) }) : null
       ]
     }
   ) });
 }
 
 // src/ThreadDetailSurface.tsx
-import { jsx as jsx104, jsxs as jsxs92 } from "react/jsx-runtime";
+import { jsx as jsx105, jsxs as jsxs93 } from "react/jsx-runtime";
 function summarizeThreadUsage(detail) {
   return detail.turns.reduce(
     (summary2, turn) => {
@@ -33617,7 +34039,7 @@ function ThreadDetailSurface({
     openThread,
     cancelPendingSteer
   } = adapter;
-  const workspaceAdapterRef = useRef62(adapter.workspace);
+  const workspaceAdapterRef = useRef63(adapter.workspace);
   workspaceAdapterRef.current = adapter.workspace;
   const hasWorkspaceAdapter = Boolean(adapter.workspace);
   const resolveWorkspacePath = useMemo21(
@@ -33699,7 +34121,7 @@ function ThreadDetailSurface({
     ) : 0,
     [detail]
   );
-  const resolvedWorkspaceContent = workspaceContent ?? (detail ? /* @__PURE__ */ jsx104(
+  const resolvedWorkspaceContent = workspaceContent ?? (detail ? /* @__PURE__ */ jsx105(
     ThreadGraphWorkspacePanel,
     {
       detail,
@@ -33714,7 +34136,7 @@ function ThreadDetailSurface({
     }
   ) : null);
   const pending = !detail && loading;
-  const pendingContent = loadingContent ?? /* @__PURE__ */ jsx104(ThreadOpeningSkeleton, { meta: openingMeta });
+  const pendingContent = loadingContent ?? /* @__PURE__ */ jsx105(ThreadOpeningSkeleton, { meta: openingMeta });
   const workspaceMissing = !pending && detail?.workspacePathStatus === "missing";
   const pageMark = [
     error && !loading && !errorContent ? error : null,
@@ -33728,16 +34150,16 @@ ${detail.workspace.absPath}` : null
 ${pageMark}` : pageMark } : composerProps,
     [composerProps, pageMark, pageMarkOnComposer]
   );
-  const defaultContent = detail || pending ? /* @__PURE__ */ jsxs92("div", { className, children: [
-    floatingPanel ? /* @__PURE__ */ jsx104("div", { className: "fixed right-3 top-20 z-50 lg:absolute lg:right-4 lg:top-16", children: floatingPanel }) : null,
+  const defaultContent = detail || pending ? /* @__PURE__ */ jsxs93("div", { className, children: [
+    floatingPanel ? /* @__PURE__ */ jsx105("div", { className: "fixed right-3 top-20 z-50 lg:absolute lg:right-4 lg:top-16", children: floatingPanel }) : null,
     error && !loading ? errorContent : null,
     workspaceMissing ? workspaceMissingContent : null,
-    pageMark && !pageMarkOnComposer ? /* @__PURE__ */ jsx104("div", { className: "thread-detail-error-mark flex shrink-0 justify-end px-4 py-1 sm:px-6", children: /* @__PURE__ */ jsx104(ErrorMark, { message: pageMark }) }) : null,
-    /* @__PURE__ */ jsx104(
+    pageMark && !pageMarkOnComposer ? /* @__PURE__ */ jsx105("div", { className: "thread-detail-error-mark flex shrink-0 justify-end px-4 py-1 sm:px-6", children: /* @__PURE__ */ jsx105(ErrorMark, { message: pageMark }) }) : null,
+    /* @__PURE__ */ jsx105(
       "div",
       {
         className: activeView === "chat" ? "flex min-h-0 flex-1 flex-col" : "hidden",
-        children: /* @__PURE__ */ jsx104(
+        children: /* @__PURE__ */ jsx105(
           GraphChatThreadChatPanel,
           {
             detail,
@@ -33758,11 +34180,11 @@ ${pageMark}` : pageMark } : composerProps,
         )
       }
     ),
-    /* @__PURE__ */ jsx104(
+    /* @__PURE__ */ jsx105(
       "div",
       {
         className: activeView === "shell" ? "flex min-h-0 flex-1 flex-col" : "hidden",
-        children: pending || !detail ? activeView === "shell" ? pendingContent : null : shellContent ?? (detail.thread.isLoaded && terminalPanelEnabled && adapter.shell ? /* @__PURE__ */ jsx104(
+        children: pending || !detail ? activeView === "shell" ? pendingContent : null : shellContent ?? (detail.thread.isLoaded && terminalPanelEnabled && adapter.shell ? /* @__PURE__ */ jsx105(
           ShellPanelComponent,
           {
             ref: shellPanelRef,
@@ -33775,18 +34197,18 @@ ${pageMark}` : pageMark } : composerProps,
             showFloatingToolbox: false,
             ...onShellStateChange ? { onStateChange: onShellStateChange } : {}
           }
-        ) : detail.thread.isLoaded && !terminalPanelEnabled ? shellUnavailableContent ?? /* @__PURE__ */ jsx104("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs92("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
-          /* @__PURE__ */ jsx104("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.terminalPluginDisabled") }),
-          /* @__PURE__ */ jsx104("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-muted)]", children: translate("workbench.enableTheTerminalPluginInSettingsTo") })
-        ] }) }) : shellDisconnectedContent ?? /* @__PURE__ */ jsx104("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs92("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
-          /* @__PURE__ */ jsx104("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.threadDisconnected") }),
-          /* @__PURE__ */ jsx104("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("workbench.reconnectThisThreadBeforeCreatingOrAttaching") })
+        ) : detail.thread.isLoaded && !terminalPanelEnabled ? shellUnavailableContent ?? /* @__PURE__ */ jsx105("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs93("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
+          /* @__PURE__ */ jsx105("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.terminalPluginDisabled") }),
+          /* @__PURE__ */ jsx105("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-muted)]", children: translate("workbench.enableTheTerminalPluginInSettingsTo") })
+        ] }) }) : shellDisconnectedContent ?? /* @__PURE__ */ jsx105("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs93("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
+          /* @__PURE__ */ jsx105("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.threadDisconnected") }),
+          /* @__PURE__ */ jsx105("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("workbench.reconnectThisThreadBeforeCreatingOrAttaching") })
         ] }) }))
       }
     ),
     dialogs
-  ] }) : emptyContent ?? /* @__PURE__ */ jsx104("div", { className: "flex flex-1 items-center justify-center px-6 py-12 text-center text-[var(--theme-fg-muted)]", children: translate("workbench.selectAThreadToInspect") });
-  const surface = /* @__PURE__ */ jsx104(
+  ] }) : emptyContent ?? /* @__PURE__ */ jsx105("div", { className: "flex flex-1 items-center justify-center px-6 py-12 text-center text-[var(--theme-fg-muted)]", children: translate("workbench.selectAThreadToInspect") });
+  const surface = /* @__PURE__ */ jsx105(
     ThreadWorkspaceLayout,
     {
       deviceMonitor,
@@ -33845,7 +34267,7 @@ ${pageMark}` : pageMark } : composerProps,
     }
   );
   if (providedPlugins) {
-    return /* @__PURE__ */ jsx104(PluginContext.Provider, { value: plugins, children: surface });
+    return /* @__PURE__ */ jsx105(PluginContext.Provider, { value: plugins, children: surface });
   }
   return surface;
 }
@@ -33853,16 +34275,16 @@ ${pageMark}` : pageMark } : composerProps,
 // src/plugins/PluginProvider.tsx
 import {
   useCallback as useCallback28,
-  useEffect as useEffect59,
+  useEffect as useEffect60,
   useMemo as useMemo22,
-  useRef as useRef63,
-  useState as useState80
+  useRef as useRef64,
+  useState as useState81
 } from "react";
-import { jsx as jsx105 } from "react/jsx-runtime";
+import { jsx as jsx106 } from "react/jsx-runtime";
 var DEFAULT_PLUGIN_PROVIDER_ADAPTER = {};
 var DEFAULT_BUILTIN_PLUGINS = [];
 function PluginSettingsSection({ section, pluginId, plugin, adapter, onSaved }) {
-  const current = useRef63(plugin);
+  const current = useRef64(plugin);
   current.current = plugin;
   const context = useMemo22(() => ({
     pluginId,
@@ -33887,21 +34309,21 @@ function PluginProvider({
   children: children2
 }) {
   useI18n();
-  const [plugins, setPlugins] = useState80(
+  const [plugins, setPlugins] = useState81(
     () => mergePluginState(builtinPlugins, initialPlugins ?? [])
   );
-  const [settingsPluginIds, setSettingsPluginIds] = useState80(
+  const [settingsPluginIds, setSettingsPluginIds] = useState81(
     () => new Set((initialPlugins ?? []).filter((plugin) => plugin.available !== false).map((plugin) => plugin.id))
   );
-  const known3 = useRef63(/* @__PURE__ */ new Map());
-  const current = useRef63({ scope, adapter });
+  const known3 = useRef64(/* @__PURE__ */ new Map());
+  const current = useRef64({ scope, adapter });
   current.current = { scope, adapter };
-  const [settingsVersion, setSettingsVersion] = useState80(0);
+  const [settingsVersion, setSettingsVersion] = useState81(0);
   const settingsSaved = useCallback28(() => setSettingsVersion((value2) => value2 + 1), []);
-  const [loading, setLoading] = useState80(false);
-  const [error, setError] = useState80(null);
-  const [devicePluginsKnown, setDevicePluginsKnown] = useState80(Boolean(initialPlugins));
-  const [shownScope, setShownScope] = useState80(scope);
+  const [loading, setLoading] = useState81(false);
+  const [error, setError] = useState81(null);
+  const [devicePluginsKnown, setDevicePluginsKnown] = useState81(Boolean(initialPlugins));
+  const [shownScope, setShownScope] = useState81(scope);
   if (shownScope !== scope) {
     known3.current.set(shownScope, { plugins, settingsPluginIds, devicePluginsKnown });
     const next = known3.current.get(scope);
@@ -33929,7 +34351,7 @@ function PluginProvider({
       if (!stale()) setLoading(false);
     }
   }, [adapter, builtinPlugins]);
-  useEffect59(() => {
+  useEffect60(() => {
     void refresh();
   }, [refresh]);
   const setPluginEnabled = useCallback28(
@@ -34030,7 +34452,7 @@ function PluginProvider({
       id: `plugin:${module.manifest.id}:${section.id}`,
       label: section.label,
       description: section.description,
-      content: /* @__PURE__ */ jsx105(PluginSettingsSection, { section, pluginId: module.manifest.id, plugin: devicePlugin, adapter, onSaved: settingsSaved })
+      content: /* @__PURE__ */ jsx106(PluginSettingsSection, { section, pluginId: module.manifest.id, plugin: devicePlugin, adapter, onSaved: settingsSaved })
     }))];
   }), [adapter, builtinPlugins, plugins, settingsPluginIds, settingsSaved]);
   const value = useMemo22(
@@ -34067,11 +34489,11 @@ function PluginProvider({
       uninstallPlugin
     ]
   );
-  return /* @__PURE__ */ jsx105(PluginContext.Provider, { value, children: children2 });
+  return /* @__PURE__ */ jsx106(PluginContext.Provider, { value, children: children2 });
 }
 
 // src/plugins/PluginActionOutput.tsx
-import { Fragment as Fragment41, jsx as jsx106, jsxs as jsxs93 } from "react/jsx-runtime";
+import { Fragment as Fragment41, jsx as jsx107, jsxs as jsxs94 } from "react/jsx-runtime";
 var OUTPUT_LIMIT = 24e3;
 function PluginActionOutput({
   pluginId,
@@ -34087,14 +34509,14 @@ function PluginActionOutput({
   } catch {
     json = String(output);
   }
-  const raw = /* @__PURE__ */ jsxs93(Fragment41, { children: [
-    /* @__PURE__ */ jsx106("pre", { className: "plugin-report-pre", children: json.slice(0, OUTPUT_LIMIT) }),
-    json.length > OUTPUT_LIMIT && /* @__PURE__ */ jsx106("p", { className: "plugin-report-note", children: t2("automation.outputTruncated") })
+  const raw = /* @__PURE__ */ jsxs94(Fragment41, { children: [
+    /* @__PURE__ */ jsx107("pre", { className: "plugin-report-pre", children: json.slice(0, OUTPUT_LIMIT) }),
+    json.length > OUTPUT_LIMIT && /* @__PURE__ */ jsx107("p", { className: "plugin-report-note", children: t2("automation.outputTruncated") })
   ] });
-  return /* @__PURE__ */ jsxs93("section", { className: "plugin-action-output", "aria-label": t2("automation.pluginOutput"), children: [
+  return /* @__PURE__ */ jsxs94("section", { className: "plugin-action-output", "aria-label": t2("automation.pluginOutput"), children: [
     rendered2 ?? raw,
-    rendered2 && /* @__PURE__ */ jsxs93("details", { className: "plugin-report-disclosure", children: [
-      /* @__PURE__ */ jsx106("summary", { children: t2("automation.rawOutput") }),
+    rendered2 && /* @__PURE__ */ jsxs94("details", { className: "plugin-report-disclosure", children: [
+      /* @__PURE__ */ jsx107("summary", { children: t2("automation.rawOutput") }),
       raw
     ] })
   ] });
@@ -34102,12 +34524,12 @@ function PluginActionOutput({
 
 // src/plugins/PluginSettingsButton.tsx
 import { Settings as Settings2 } from "lucide-react";
-import { useRef as useRef64, useState as useState82 } from "react";
+import { useRef as useRef65, useState as useState83 } from "react";
 
 // src/plugins/InstalledPluginPanel.tsx
 import { CircleAlert as CircleAlert2, CircleCheck, CircleDashed, RefreshCw, TriangleAlert as TriangleAlert4 } from "lucide-react";
-import { useCallback as useCallback29, useEffect as useEffect60, useState as useState81 } from "react";
-import { Fragment as Fragment42, jsx as jsx107, jsxs as jsxs94 } from "react/jsx-runtime";
+import { useCallback as useCallback29, useEffect as useEffect61, useState as useState82 } from "react";
+import { Fragment as Fragment42, jsx as jsx108, jsxs as jsxs95 } from "react/jsx-runtime";
 var HEALTH = {
   ok: { icon: CircleCheck, label: "settings.healthOk" },
   needs_reauth: { icon: TriangleAlert4, label: "settings.healthNeedsReauth" },
@@ -34118,9 +34540,9 @@ function HealthMark({ item }) {
   const { t: t2 } = useI18n();
   const known3 = HEALTH[item.status] ?? HEALTH.transient;
   const Icon = known3.icon;
-  return /* @__PURE__ */ jsxs94("span", { className: "installed-plugin-health", "data-status": HEALTH[item.status] ? item.status : "transient", children: [
-    /* @__PURE__ */ jsx107(Icon, { size: 15, "aria-hidden": "true" }),
-    /* @__PURE__ */ jsx107("span", { children: item.statusText || t2(known3.label) })
+  return /* @__PURE__ */ jsxs95("span", { className: "installed-plugin-health", "data-status": HEALTH[item.status] ? item.status : "transient", children: [
+    /* @__PURE__ */ jsx108(Icon, { size: 15, "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx108("span", { children: item.statusText || t2(known3.label) })
   ] });
 }
 function statusOf(output) {
@@ -34138,10 +34560,10 @@ function InstalledPluginPanel({ plugin }) {
   const adapter = useDevicePlugins().adapter;
   const actions = plugin.capabilities.actions ?? [];
   const canStatus = plugin.enabled && actions.includes("status") && !!adapter?.runPluginAction;
-  const [status3, setStatus] = useState81(null);
-  const [error, setError] = useState81(null);
-  const [loading, setLoading] = useState81(false);
-  const [runs, setRuns] = useState81(null);
+  const [status3, setStatus] = useState82(null);
+  const [error, setError] = useState82(null);
+  const [loading, setLoading] = useState82(false);
+  const [runs, setRuns] = useState82(null);
   const refresh = useCallback29(async () => {
     if (adapter?.fetchPluginRuns) {
       adapter.fetchPluginRuns(plugin.id).then(setRuns, () => setRuns((prev) => prev ?? []));
@@ -34158,16 +34580,16 @@ function InstalledPluginPanel({ plugin }) {
       setLoading(false);
     }
   }, [adapter, canStatus, plugin.id]);
-  useEffect60(() => {
+  useEffect61(() => {
     void refresh();
   }, [refresh]);
   const install = plugin.capabilities.install;
   const permissions = plugin.capabilities.permissions ?? [];
-  return /* @__PURE__ */ jsxs94("div", { className: "installed-plugin-panel", children: [
-    canStatus && /* @__PURE__ */ jsxs94("section", { "aria-labelledby": "installed-plugin-status", children: [
-      /* @__PURE__ */ jsxs94("header", { className: "installed-plugin-heading", children: [
-        /* @__PURE__ */ jsx107("h3", { id: "installed-plugin-status", children: t2("settings.installedStatus") }),
-        /* @__PURE__ */ jsxs94(
+  return /* @__PURE__ */ jsxs95("div", { className: "installed-plugin-panel", children: [
+    canStatus && /* @__PURE__ */ jsxs95("section", { "aria-labelledby": "installed-plugin-status", children: [
+      /* @__PURE__ */ jsxs95("header", { className: "installed-plugin-heading", children: [
+        /* @__PURE__ */ jsx108("h3", { id: "installed-plugin-status", children: t2("settings.installedStatus") }),
+        /* @__PURE__ */ jsxs95(
           "button",
           {
             type: "button",
@@ -34176,59 +34598,59 @@ function InstalledPluginPanel({ plugin }) {
             disabled: loading,
             "aria-label": t2("settings.installedRefresh"),
             children: [
-              /* @__PURE__ */ jsx107(RefreshCw, { size: 14, "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx107("span", { children: loading ? t2("settings.installedLoading") : t2("settings.installedRefresh") })
+              /* @__PURE__ */ jsx108(RefreshCw, { size: 14, "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx108("span", { children: loading ? t2("settings.installedLoading") : t2("settings.installedRefresh") })
             ]
           }
         )
       ] }),
-      error && /* @__PURE__ */ jsx107(ErrorMark, { message: t2("settings.installedStatusFailed"), detail: error, onRetry: () => void refresh() }),
-      status3?.summary && /* @__PURE__ */ jsx107("p", { className: "installed-plugin-summary", children: status3.summary }),
-      status3?.sections?.map((section) => /* @__PURE__ */ jsxs94("div", { className: "installed-plugin-group", children: [
-        /* @__PURE__ */ jsx107("h4", { children: section.title }),
-        /* @__PURE__ */ jsx107("ul", { children: section.items.map((item) => /* @__PURE__ */ jsxs94("li", { children: [
-          /* @__PURE__ */ jsx107("span", { className: "installed-plugin-label", children: item.label }),
-          /* @__PURE__ */ jsx107(HealthMark, { item }),
-          item.detail && /* @__PURE__ */ jsx107("span", { className: "installed-plugin-detail", children: item.detail })
+      error && /* @__PURE__ */ jsx108(ErrorMark, { message: t2("settings.installedStatusFailed"), detail: error, onRetry: () => void refresh() }),
+      status3?.summary && /* @__PURE__ */ jsx108("p", { className: "installed-plugin-summary", children: status3.summary }),
+      status3?.sections?.map((section) => /* @__PURE__ */ jsxs95("div", { className: "installed-plugin-group", children: [
+        /* @__PURE__ */ jsx108("h4", { children: section.title }),
+        /* @__PURE__ */ jsx108("ul", { children: section.items.map((item) => /* @__PURE__ */ jsxs95("li", { children: [
+          /* @__PURE__ */ jsx108("span", { className: "installed-plugin-label", children: item.label }),
+          /* @__PURE__ */ jsx108(HealthMark, { item }),
+          item.detail && /* @__PURE__ */ jsx108("span", { className: "installed-plugin-detail", children: item.detail })
         ] }, item.label)) })
       ] }, section.title)),
-      /* @__PURE__ */ jsx107("p", { className: "plugin-settings-hint", children: t2("settings.installedReadOnly") })
+      /* @__PURE__ */ jsx108("p", { className: "plugin-settings-hint", children: t2("settings.installedReadOnly") })
     ] }),
-    /* @__PURE__ */ jsxs94("section", { "aria-labelledby": "installed-plugin-runs", children: [
-      /* @__PURE__ */ jsx107("h3", { id: "installed-plugin-runs", children: t2("settings.installedRuns") }),
-      runs && !runs.length && /* @__PURE__ */ jsx107("p", { className: "plugin-settings-hint", children: t2("settings.installedNoRuns") }),
-      !!runs?.length && /* @__PURE__ */ jsx107("ul", { className: "installed-plugin-runs", children: runs.slice(0, 6).map((run) => /* @__PURE__ */ jsxs94("li", { "data-state": run.state, children: [
-        /* @__PURE__ */ jsx107("span", { children: time(run.startedAt, locale) }),
-        /* @__PURE__ */ jsx107("span", { children: run.action }),
-        /* @__PURE__ */ jsx107("span", { children: t2(run.trigger === "schedule" ? "settings.runSchedule" : "settings.runManual") }),
-        /* @__PURE__ */ jsx107("span", { children: t2(run.state === "completed" ? "settings.runCompleted" : "settings.runFailed") }),
-        run.error && /* @__PURE__ */ jsx107("span", { className: "installed-plugin-run-error", children: run.error })
+    /* @__PURE__ */ jsxs95("section", { "aria-labelledby": "installed-plugin-runs", children: [
+      /* @__PURE__ */ jsx108("h3", { id: "installed-plugin-runs", children: t2("settings.installedRuns") }),
+      runs && !runs.length && /* @__PURE__ */ jsx108("p", { className: "plugin-settings-hint", children: t2("settings.installedNoRuns") }),
+      !!runs?.length && /* @__PURE__ */ jsx108("ul", { className: "installed-plugin-runs", children: runs.slice(0, 6).map((run) => /* @__PURE__ */ jsxs95("li", { "data-state": run.state, children: [
+        /* @__PURE__ */ jsx108("span", { children: time(run.startedAt, locale) }),
+        /* @__PURE__ */ jsx108("span", { children: run.action }),
+        /* @__PURE__ */ jsx108("span", { children: t2(run.trigger === "schedule" ? "settings.runSchedule" : "settings.runManual") }),
+        /* @__PURE__ */ jsx108("span", { children: t2(run.state === "completed" ? "settings.runCompleted" : "settings.runFailed") }),
+        run.error && /* @__PURE__ */ jsx108("span", { className: "installed-plugin-run-error", children: run.error })
       ] }, run.id)) })
     ] }),
-    /* @__PURE__ */ jsxs94("section", { "aria-labelledby": "installed-plugin-details", children: [
-      /* @__PURE__ */ jsx107("h3", { id: "installed-plugin-details", children: t2("settings.installedDetails") }),
-      /* @__PURE__ */ jsxs94("dl", { className: "installed-plugin-details", children: [
-        /* @__PURE__ */ jsx107("dt", { children: t2("settings.installedVersion") }),
-        /* @__PURE__ */ jsx107("dd", { children: plugin.version }),
-        /* @__PURE__ */ jsx107("dt", { children: t2("settings.installedPermissions") }),
-        /* @__PURE__ */ jsx107("dd", { children: permissions.length ? permissions.map((p) => /* @__PURE__ */ jsx107("span", { className: "installed-plugin-permission", children: p === "pockymoeCli" ? t2("settings.permissionPockymoeCli") : p }, p)) : t2("settings.installedNoPermissions") }),
-        install?.source && /* @__PURE__ */ jsxs94(Fragment42, { children: [
-          /* @__PURE__ */ jsx107("dt", { children: t2("settings.installedSource") }),
-          /* @__PURE__ */ jsxs94("dd", { className: "installed-plugin-source", children: [
-            /* @__PURE__ */ jsx107("span", { children: install.source }),
-            /* @__PURE__ */ jsx107(CopyButton, { value: install.source, label: t2("settings.installedCopySource") })
+    /* @__PURE__ */ jsxs95("section", { "aria-labelledby": "installed-plugin-details", children: [
+      /* @__PURE__ */ jsx108("h3", { id: "installed-plugin-details", children: t2("settings.installedDetails") }),
+      /* @__PURE__ */ jsxs95("dl", { className: "installed-plugin-details", children: [
+        /* @__PURE__ */ jsx108("dt", { children: t2("settings.installedVersion") }),
+        /* @__PURE__ */ jsx108("dd", { children: plugin.version }),
+        /* @__PURE__ */ jsx108("dt", { children: t2("settings.installedPermissions") }),
+        /* @__PURE__ */ jsx108("dd", { children: permissions.length ? permissions.map((p) => /* @__PURE__ */ jsx108("span", { className: "installed-plugin-permission", children: p === "pockymoeCli" ? t2("settings.permissionPockymoeCli") : p }, p)) : t2("settings.installedNoPermissions") }),
+        install?.source && /* @__PURE__ */ jsxs95(Fragment42, { children: [
+          /* @__PURE__ */ jsx108("dt", { children: t2("settings.installedSource") }),
+          /* @__PURE__ */ jsxs95("dd", { className: "installed-plugin-source", children: [
+            /* @__PURE__ */ jsx108("span", { children: install.source }),
+            /* @__PURE__ */ jsx108(CopyButton, { value: install.source, label: t2("settings.installedCopySource") })
           ] })
         ] }),
-        install?.commit && /* @__PURE__ */ jsxs94(Fragment42, { children: [
-          /* @__PURE__ */ jsx107("dt", { children: t2("settings.installedCommit") }),
-          /* @__PURE__ */ jsxs94("dd", { className: "installed-plugin-source", children: [
-            /* @__PURE__ */ jsx107("code", { children: install.commit.slice(0, 12) }),
-            /* @__PURE__ */ jsx107(CopyButton, { value: install.commit, label: t2("settings.installedCopyCommit") })
+        install?.commit && /* @__PURE__ */ jsxs95(Fragment42, { children: [
+          /* @__PURE__ */ jsx108("dt", { children: t2("settings.installedCommit") }),
+          /* @__PURE__ */ jsxs95("dd", { className: "installed-plugin-source", children: [
+            /* @__PURE__ */ jsx108("code", { children: install.commit.slice(0, 12) }),
+            /* @__PURE__ */ jsx108(CopyButton, { value: install.commit, label: t2("settings.installedCopyCommit") })
           ] })
         ] }),
-        install?.updatedAt && /* @__PURE__ */ jsxs94(Fragment42, { children: [
-          /* @__PURE__ */ jsx107("dt", { children: t2("settings.installedUpdated") }),
-          /* @__PURE__ */ jsx107("dd", { children: time(install.updatedAt, locale) })
+        install?.updatedAt && /* @__PURE__ */ jsxs95(Fragment42, { children: [
+          /* @__PURE__ */ jsx108("dt", { children: t2("settings.installedUpdated") }),
+          /* @__PURE__ */ jsx108("dd", { children: time(install.updatedAt, locale) })
         ] })
       ] })
     ] })
@@ -34236,14 +34658,14 @@ function InstalledPluginPanel({ plugin }) {
 }
 
 // src/plugins/PluginSettingsButton.tsx
-import { jsx as jsx108, jsxs as jsxs95 } from "react/jsx-runtime";
+import { jsx as jsx109, jsxs as jsxs96 } from "react/jsx-runtime";
 function PluginSettingsButton({ plugin, className }) {
   const { t: t2 } = useI18n();
   const plugins = useDevicePlugins();
-  const trigger = useRef64(null);
-  const content = useRef64(null);
-  const [open, setOpen] = useState82(false);
-  const [theme, setTheme] = useState82({});
+  const trigger = useRef65(null);
+  const content = useRef65(null);
+  const [open, setOpen] = useState83(false);
+  const [theme, setTheme] = useState83({});
   const sections = plugins.getSettingsSections(plugin.id);
   const reported = plugins.plugins.find((item) => item.id === plugin.id);
   const off = reported?.enabled === false;
@@ -34251,15 +34673,15 @@ function PluginSettingsButton({ plugin, className }) {
   if (!sections.length && !installed) return null;
   const label = t2("settings.pluginSettings", { value1: plugin.name });
   const single = sections.length === 1 ? sections[0] : null;
-  return /* @__PURE__ */ jsxs95(Dialog, { open, onOpenChange: (next) => {
+  return /* @__PURE__ */ jsxs96(Dialog, { open, onOpenChange: (next) => {
     if (next) {
       const host = trigger.current?.closest("[data-theme-effective]");
       setTheme({ effective: host?.dataset.themeEffective, mode: host?.dataset.themeMode });
     }
     setOpen(next);
   }, children: [
-    /* @__PURE__ */ jsx108(DialogTrigger, { asChild: true, children: /* @__PURE__ */ jsx108("button", { ref: trigger, type: "button", className: className ?? "plugin-settings-trigger", "aria-label": label, title: label, children: /* @__PURE__ */ jsx108(Settings2, { "data-icon": "settings", size: 15, "aria-hidden": "true" }) }) }),
-    /* @__PURE__ */ jsxs95(
+    /* @__PURE__ */ jsx109(DialogTrigger, { asChild: true, children: /* @__PURE__ */ jsx109("button", { ref: trigger, type: "button", className: className ?? "plugin-settings-trigger", "aria-label": label, title: label, children: /* @__PURE__ */ jsx109(Settings2, { "data-icon": "settings", size: 15, "aria-hidden": "true" }) }) }),
+    /* @__PURE__ */ jsxs96(
       DialogContent,
       {
         ref: content,
@@ -34273,16 +34695,16 @@ function PluginSettingsButton({ plugin, className }) {
           content.current?.focus();
         },
         children: [
-          /* @__PURE__ */ jsxs95(DialogHeader, { className: "plugin-settings-dialog-header", children: [
-            /* @__PURE__ */ jsx108(DialogTitle, { children: label }),
-            /* @__PURE__ */ jsx108(DialogDescription, { children: single?.description ?? plugin.description })
+          /* @__PURE__ */ jsxs96(DialogHeader, { className: "plugin-settings-dialog-header", children: [
+            /* @__PURE__ */ jsx109(DialogTitle, { children: label }),
+            /* @__PURE__ */ jsx109(DialogDescription, { children: single?.description ?? plugin.description })
           ] }),
-          /* @__PURE__ */ jsxs95("div", { className: "plugin-settings-dialog-body", children: [
-            off && /* @__PURE__ */ jsx108("p", { role: "note", className: "plugin-settings-off", children: t2("settings.pluginNotEnabled") }),
-            installed && !sections.length ? /* @__PURE__ */ jsx108(InstalledPluginPanel, { plugin: installed }) : single ? single.content : sections.map((section) => /* @__PURE__ */ jsxs95("section", { className: "plugin-settings-dialog-section", "aria-labelledby": `${section.id}-heading`, children: [
-              /* @__PURE__ */ jsxs95("header", { children: [
-                /* @__PURE__ */ jsx108("h3", { id: `${section.id}-heading`, children: section.label }),
-                section.description && /* @__PURE__ */ jsx108("p", { children: section.description })
+          /* @__PURE__ */ jsxs96("div", { className: "plugin-settings-dialog-body", children: [
+            off && /* @__PURE__ */ jsx109("p", { role: "note", className: "plugin-settings-off", children: t2("settings.pluginNotEnabled") }),
+            installed && !sections.length ? /* @__PURE__ */ jsx109(InstalledPluginPanel, { plugin: installed }) : single ? single.content : sections.map((section) => /* @__PURE__ */ jsxs96("section", { className: "plugin-settings-dialog-section", "aria-labelledby": `${section.id}-heading`, children: [
+              /* @__PURE__ */ jsxs96("header", { children: [
+                /* @__PURE__ */ jsx109("h3", { id: `${section.id}-heading`, children: section.label }),
+                section.description && /* @__PURE__ */ jsx109("p", { children: section.description })
               ] }),
               section.content
             ] }, section.id))
@@ -34295,8 +34717,8 @@ function PluginSettingsButton({ plugin, className }) {
 
 // src/plugins/ThreadPluginsControl.tsx
 import { Puzzle, RotateCcw as RotateCcw2, Settings as Settings3 } from "lucide-react";
-import { useEffect as useEffect61, useId as useId8, useMemo as useMemo23, useRef as useRef65, useState as useState83 } from "react";
-import { Fragment as Fragment43, jsx as jsx109, jsxs as jsxs96 } from "react/jsx-runtime";
+import { useEffect as useEffect62, useId as useId8, useMemo as useMemo23, useRef as useRef66, useState as useState84 } from "react";
+import { Fragment as Fragment43, jsx as jsx110, jsxs as jsxs97 } from "react/jsx-runtime";
 var choiceOf = (plugin) => plugin.enabledOverride === null ? "inherit" : plugin.enabledOverride ? "on" : "off";
 var overrideOf = (choice) => choice === "inherit" ? null : choice === "on";
 function threadScoped(plugin) {
@@ -34313,10 +34735,10 @@ function ThreadPluginsControl({
   const device = useDevicePlugins();
   const nav = useAppShellNav();
   const openGlobal = onOpenGlobalSettings ?? (nav?.openSettingsSection ? () => nav.openSettingsSection("plugins") : void 0);
-  const trigger = useRef65(null);
-  const title = useRef65(null);
-  const [open, setOpen] = useState83(false);
-  const [editing, setEditing] = useState83(null);
+  const trigger = useRef66(null);
+  const title = useRef66(null);
+  const [open, setOpen] = useState84(false);
+  const [editing, setEditing] = useState84(null);
   const hidden = hiddenPluginIds?.join("\n") ?? "";
   const visible = useMemo23(
     () => (scope?.plugins ?? []).filter(
@@ -34329,8 +34751,8 @@ function ThreadPluginsControl({
     (plugin) => plugin.enabledOverride !== null || plugin.settingsOverridden
   );
   const label = t2("settings.threadPluginsTitle");
-  return /* @__PURE__ */ jsxs96(Fragment43, { children: [
-    /* @__PURE__ */ jsxs96(
+  return /* @__PURE__ */ jsxs97(Fragment43, { children: [
+    /* @__PURE__ */ jsxs97(
       "button",
       {
         ref: trigger,
@@ -34342,12 +34764,12 @@ function ThreadPluginsControl({
         "aria-expanded": open,
         onClick: () => setOpen(true),
         children: [
-          /* @__PURE__ */ jsx109(Puzzle, { "data-icon": "plugins", size: 14 }),
-          customized && /* @__PURE__ */ jsx109("span", { className: "thread-plugins-dot", "aria-hidden": true })
+          /* @__PURE__ */ jsx110(Puzzle, { "data-icon": "plugins", size: 14 }),
+          customized && /* @__PURE__ */ jsx110("span", { className: "thread-plugins-dot", "aria-hidden": true })
         ]
       }
     ),
-    /* @__PURE__ */ jsx109(Dialog, { open, onOpenChange: setOpen, children: /* @__PURE__ */ jsxs96(
+    /* @__PURE__ */ jsx110(Dialog, { open, onOpenChange: setOpen, children: /* @__PURE__ */ jsxs97(
       DialogContent,
       {
         className: "thread-plugins-panel",
@@ -34361,11 +34783,11 @@ function ThreadPluginsControl({
           trigger.current?.focus();
         },
         children: [
-          /* @__PURE__ */ jsxs96(DialogHeader, { className: "thread-plugins-header", children: [
-            /* @__PURE__ */ jsx109(DialogTitle, { ref: title, tabIndex: -1, className: "outline-none", children: label }),
-            /* @__PURE__ */ jsx109(DialogDescription, { children: t2("settings.threadPluginsHint") })
+          /* @__PURE__ */ jsxs97(DialogHeader, { className: "thread-plugins-header", children: [
+            /* @__PURE__ */ jsx110(DialogTitle, { ref: title, tabIndex: -1, className: "outline-none", children: label }),
+            /* @__PURE__ */ jsx110(DialogDescription, { children: t2("settings.threadPluginsHint") })
           ] }),
-          /* @__PURE__ */ jsx109(
+          /* @__PURE__ */ jsx110(
             ScopeBody,
             {
               scope,
@@ -34384,7 +34806,7 @@ function ThreadPluginsControl({
         ]
       }
     ) }),
-    editing && /* @__PURE__ */ jsx109(
+    editing && /* @__PURE__ */ jsx110(
       ThreadPluginSettingsDialog,
       {
         scope,
@@ -34408,19 +34830,19 @@ function ScopeBody({
   const { t: t2 } = useI18n();
   if (scope.status !== "ready" && !scope.plugins.length) {
     const message2 = scope.status === "loading" ? t2("settings.threadPluginsLoading") : scope.status === "unsupported" ? t2("settings.threadPluginsUnsupported") : scope.status === "forbidden" ? t2("settings.threadPluginsForbidden") : t2("settings.threadPluginsLoadFailed");
-    return /* @__PURE__ */ jsxs96("div", { className: "thread-plugins-message", role: "status", children: [
-      /* @__PURE__ */ jsxs96("p", { className: "flex items-center gap-1", children: [
-        /* @__PURE__ */ jsx109("span", { children: message2 }),
-        scope.status === "error" && scope.error && scope.error !== message2 ? /* @__PURE__ */ jsx109(ErrorMark, { message: scope.error }) : null
+    return /* @__PURE__ */ jsxs97("div", { className: "thread-plugins-message", role: "status", children: [
+      /* @__PURE__ */ jsxs97("p", { className: "flex items-center gap-1", children: [
+        /* @__PURE__ */ jsx110("span", { children: message2 }),
+        scope.status === "error" && scope.error && scope.error !== message2 ? /* @__PURE__ */ jsx110(ErrorMark, { message: scope.error }) : null
       ] }),
-      scope.status === "error" && /* @__PURE__ */ jsx109("button", { type: "button", onClick: () => void scope.reload(), children: t2("settings.threadPluginsReload") })
+      scope.status === "error" && /* @__PURE__ */ jsx110("button", { type: "button", onClick: () => void scope.reload(), children: t2("settings.threadPluginsReload") })
     ] });
   }
   if (!plugins.length)
-    return /* @__PURE__ */ jsx109("p", { className: "thread-plugins-message", role: "status", children: t2("settings.threadPluginsEmpty") });
-  return /* @__PURE__ */ jsxs96("div", { className: "thread-plugins-body", children: [
-    readOnly && /* @__PURE__ */ jsx109("p", { className: "thread-plugins-note", role: "note", children: t2("settings.threadPluginsReadOnly") }),
-    /* @__PURE__ */ jsx109("ul", { className: "thread-plugins-list", children: plugins.map((plugin) => /* @__PURE__ */ jsx109(
+    return /* @__PURE__ */ jsx110("p", { className: "thread-plugins-message", role: "status", children: t2("settings.threadPluginsEmpty") });
+  return /* @__PURE__ */ jsxs97("div", { className: "thread-plugins-body", children: [
+    readOnly && /* @__PURE__ */ jsx110("p", { className: "thread-plugins-note", role: "note", children: t2("settings.threadPluginsReadOnly") }),
+    /* @__PURE__ */ jsx110("ul", { className: "thread-plugins-list", children: plugins.map((plugin) => /* @__PURE__ */ jsx110(
       PluginRow,
       {
         scope,
@@ -34469,11 +34891,11 @@ function PluginRow({
       aria: t2("settings.threadPluginsOffAria")
     }
   ];
-  return /* @__PURE__ */ jsxs96("li", { className: "thread-plugins-row", "aria-label": plugin.name, children: [
-    /* @__PURE__ */ jsxs96("div", { className: "thread-plugins-row-head", children: [
-      /* @__PURE__ */ jsxs96("span", { className: "flex min-w-0 items-center gap-1", children: [
-        /* @__PURE__ */ jsx109("strong", { children: plugin.name }),
-        failure ? /* @__PURE__ */ jsx109(
+  return /* @__PURE__ */ jsxs97("li", { className: "thread-plugins-row", "aria-label": plugin.name, children: [
+    /* @__PURE__ */ jsxs97("div", { className: "thread-plugins-row-head", children: [
+      /* @__PURE__ */ jsxs97("span", { className: "flex min-w-0 items-center gap-1", children: [
+        /* @__PURE__ */ jsx110("strong", { children: plugin.name }),
+        failure ? /* @__PURE__ */ jsx110(
           ErrorMark,
           {
             message: failure.message,
@@ -34482,7 +34904,7 @@ function PluginRow({
           }
         ) : null
       ] }),
-      /* @__PURE__ */ jsx109(
+      /* @__PURE__ */ jsx110(
         "span",
         {
           className: `thread-plugins-state ${plugin.enabled ? "is-on" : "is-off"}`,
@@ -34492,7 +34914,7 @@ function PluginRow({
         }
       )
     ] }),
-    /* @__PURE__ */ jsx109(
+    /* @__PURE__ */ jsx110(
       "div",
       {
         role: "radiogroup",
@@ -34502,13 +34924,13 @@ function PluginRow({
         className: "thread-plugins-choice",
         children: options.map((option) => {
           const blocked = option.value === "on" && !plugin.globalEnabled;
-          return /* @__PURE__ */ jsxs96(
+          return /* @__PURE__ */ jsxs97(
             "label",
             {
               className: blocked ? "is-blocked" : void 0,
               title: blocked ? t2("settings.threadPluginsGlobalOff") : void 0,
               children: [
-                /* @__PURE__ */ jsx109(
+                /* @__PURE__ */ jsx110(
                   "input",
                   {
                     type: "radio",
@@ -34523,7 +34945,7 @@ function PluginRow({
                     )
                   }
                 ),
-                /* @__PURE__ */ jsx109("span", { "aria-hidden": true, children: option.label })
+                /* @__PURE__ */ jsx110("span", { "aria-hidden": true, children: option.label })
               ]
             },
             option.value
@@ -34531,8 +34953,8 @@ function PluginRow({
         })
       }
     ),
-    !plugin.globalEnabled || unavailable && plugin.unavailableReason ? /* @__PURE__ */ jsxs96("div", { className: "flex flex-wrap items-center gap-1", children: [
-      /* @__PURE__ */ jsx109(
+    !plugin.globalEnabled || unavailable && plugin.unavailableReason ? /* @__PURE__ */ jsxs97("div", { className: "flex flex-wrap items-center gap-1", children: [
+      /* @__PURE__ */ jsx110(
         ErrorMark,
         {
           kind: "unavailable",
@@ -34542,23 +34964,23 @@ function PluginRow({
           ].filter(Boolean).join("\n")
         }
       ),
-      !plugin.globalEnabled && onOpenGlobal && /* @__PURE__ */ jsx109("p", { className: "thread-plugins-note", children: /* @__PURE__ */ jsx109("button", { type: "button", onClick: onOpenGlobal, children: t2("settings.threadPluginsOpenGlobal") }) })
+      !plugin.globalEnabled && onOpenGlobal && /* @__PURE__ */ jsx110("p", { className: "thread-plugins-note", children: /* @__PURE__ */ jsx110("button", { type: "button", onClick: onOpenGlobal, children: t2("settings.threadPluginsOpenGlobal") }) })
     ] }) : null,
-    (hasSettings || plugin.settingsOverridden) && /* @__PURE__ */ jsxs96("div", { className: "thread-plugins-actions", children: [
-      hasSettings && !readOnly && /* @__PURE__ */ jsxs96("button", { type: "button", disabled: busy, onClick: onEdit, children: [
-        /* @__PURE__ */ jsx109(Settings3, { size: 13, "aria-hidden": true }),
+    (hasSettings || plugin.settingsOverridden) && /* @__PURE__ */ jsxs97("div", { className: "thread-plugins-actions", children: [
+      hasSettings && !readOnly && /* @__PURE__ */ jsxs97("button", { type: "button", disabled: busy, onClick: onEdit, children: [
+        /* @__PURE__ */ jsx110(Settings3, { size: 13, "aria-hidden": true }),
         t2("settings.threadPluginsSettings")
       ] }),
-      plugin.settingsOverridden && /* @__PURE__ */ jsxs96(Fragment43, { children: [
-        /* @__PURE__ */ jsx109("span", { className: "thread-plugins-tag", children: t2("settings.threadPluginsCustom") }),
-        !readOnly && /* @__PURE__ */ jsxs96(
+      plugin.settingsOverridden && /* @__PURE__ */ jsxs97(Fragment43, { children: [
+        /* @__PURE__ */ jsx110("span", { className: "thread-plugins-tag", children: t2("settings.threadPluginsCustom") }),
+        !readOnly && /* @__PURE__ */ jsxs97(
           "button",
           {
             type: "button",
             disabled: busy,
             onClick: () => void scope.resetSettings(plugin.id),
             children: [
-              /* @__PURE__ */ jsx109(RotateCcw2, { size: 13, "aria-hidden": true }),
+              /* @__PURE__ */ jsx110(RotateCcw2, { size: 13, "aria-hidden": true }),
               t2("settings.threadPluginsReset")
             ]
           }
@@ -34575,12 +34997,12 @@ function ThreadPluginSettingsDialog({
 }) {
   const { t: t2 } = useI18n();
   const device = useDevicePlugins();
-  const [generation, setGeneration] = useState83(0);
-  const enabled = useRef65(null);
-  const descriptor = useRef65(plugin);
+  const [generation, setGeneration] = useState84(0);
+  const enabled = useRef66(null);
+  const descriptor = useRef66(plugin);
   descriptor.current = plugin;
-  const overridden = useRef65(plugin.settingsOverridden);
-  useEffect61(() => {
+  const overridden = useRef66(plugin.settingsOverridden);
+  useEffect62(() => {
     if (overridden.current && !plugin.settingsOverridden)
       setGeneration((value) => value + 1);
     overridden.current = plugin.settingsOverridden;
@@ -34620,20 +35042,20 @@ function ThreadPluginSettingsDialog({
     ]
   );
   const sections = module?.settingsSections ?? [];
-  return /* @__PURE__ */ jsx109(Dialog, { open: true, onOpenChange: (open) => !open && onClose(), children: /* @__PURE__ */ jsxs96(
+  return /* @__PURE__ */ jsx110(Dialog, { open: true, onOpenChange: (open) => !open && onClose(), children: /* @__PURE__ */ jsxs97(
     DialogContent,
     {
       className: "thread-graph-dialog matter-settings-dialog plugin-settings-dialog",
       overlayClassName: "plugin-settings-overlay",
       children: [
-        /* @__PURE__ */ jsxs96(DialogHeader, { className: "plugin-settings-dialog-header", children: [
-          /* @__PURE__ */ jsx109(DialogTitle, { children: t2("settings.threadPluginsSettingsTitle", { name: plugin.name }) }),
-          /* @__PURE__ */ jsx109(DialogDescription, { children: t2("settings.threadPluginsSettingsHint") })
+        /* @__PURE__ */ jsxs97(DialogHeader, { className: "plugin-settings-dialog-header", children: [
+          /* @__PURE__ */ jsx110(DialogTitle, { children: t2("settings.threadPluginsSettingsTitle", { name: plugin.name }) }),
+          /* @__PURE__ */ jsx110(DialogDescription, { children: t2("settings.threadPluginsSettingsHint") })
         ] }),
-        /* @__PURE__ */ jsxs96("div", { className: "plugin-settings-dialog-body", children: [
-          plugin.settingsOverridden && /* @__PURE__ */ jsxs96("p", { className: "thread-plugins-note", role: "note", children: [
+        /* @__PURE__ */ jsxs97("div", { className: "plugin-settings-dialog-body", children: [
+          plugin.settingsOverridden && /* @__PURE__ */ jsxs97("p", { className: "thread-plugins-note", role: "note", children: [
             t2("settings.threadPluginsCustom"),
-            /* @__PURE__ */ jsx109(
+            /* @__PURE__ */ jsx110(
               "button",
               {
                 type: "button",
@@ -34643,7 +35065,7 @@ function ThreadPluginSettingsDialog({
               }
             )
           ] }),
-          sections.map((section) => /* @__PURE__ */ jsx109("div", { children: section.render(context) }, `${section.id}:${generation}`))
+          sections.map((section) => /* @__PURE__ */ jsx110("div", { children: section.render(context) }, `${section.id}:${generation}`))
         ] })
       ]
     }
@@ -34651,15 +35073,15 @@ function ThreadPluginSettingsDialog({
 }
 
 // src/app-shell/PhoneHandChoice.tsx
-import { jsx as jsx110, jsxs as jsxs97 } from "react/jsx-runtime";
+import { jsx as jsx111, jsxs as jsxs98 } from "react/jsx-runtime";
 function PhoneHandChoice({ hand, onChange }) {
   useI18n();
-  return /* @__PURE__ */ jsxs97("div", { className: "mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2", children: [
-    /* @__PURE__ */ jsxs97("div", { className: "min-w-0", children: [
-      /* @__PURE__ */ jsx110("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneHand") }),
-      /* @__PURE__ */ jsx110("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneHandHint") })
+  return /* @__PURE__ */ jsxs98("div", { className: "mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2", children: [
+    /* @__PURE__ */ jsxs98("div", { className: "min-w-0", children: [
+      /* @__PURE__ */ jsx111("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneHand") }),
+      /* @__PURE__ */ jsx111("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneHandHint") })
     ] }),
-    /* @__PURE__ */ jsx110("div", { role: "radiogroup", "aria-label": translate("workbench.phoneHand"), className: "product-segmented is-compact shrink-0", children: ["left", "right"].map((value) => /* @__PURE__ */ jsx110(
+    /* @__PURE__ */ jsx111("div", { role: "radiogroup", "aria-label": translate("workbench.phoneHand"), className: "product-segmented is-compact shrink-0", children: ["left", "right"].map((value) => /* @__PURE__ */ jsx111(
       "button",
       {
         type: "button",
@@ -34675,15 +35097,15 @@ function PhoneHandChoice({ hand, onChange }) {
 }
 
 // src/app-shell/AppShellNavigation.tsx
-import { useEffect as useEffect62, useRef as useRef66, useState as useState84 } from "react";
-import { jsx as jsx111, jsxs as jsxs98 } from "react/jsx-runtime";
+import { useEffect as useEffect63, useRef as useRef67, useState as useState85 } from "react";
+import { jsx as jsx112, jsxs as jsxs99 } from "react/jsx-runtime";
 function MenuIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx111("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx111("path", { d: "M2 3.25h12v1.5H2Zm0 4h12v1.5H2Zm0 4h12v1.5H2Z" }) });
+  return /* @__PURE__ */ jsx112("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx112("path", { d: "M2 3.25h12v1.5H2Zm0 4h12v1.5H2Zm0 4h12v1.5H2Z" }) });
 }
 function CloseIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx111("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx111("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) });
+  return /* @__PURE__ */ jsx112("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx112("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) });
 }
 function menuItemClassName(disabled = false) {
   return `flex w-full items-center rounded-[0.95rem] px-3 py-2 text-left text-sm transition ${disabled ? "cursor-not-allowed bg-[var(--theme-muted)] text-[var(--theme-fg-muted)]" : "text-[var(--theme-fg)] hover:bg-[var(--theme-hover)]"}`;
@@ -34723,7 +35145,7 @@ function AppShellMenuButton({ className = "" }) {
   if (!shellNav) {
     return null;
   }
-  return /* @__PURE__ */ jsx111(
+  return /* @__PURE__ */ jsx112(
     "button",
     {
       type: "button",
@@ -34732,7 +35154,7 @@ function AppShellMenuButton({ className = "" }) {
       "aria-controls": "app-shell-navigation-menu",
       onClick: shellNav.toggleNav,
       className: `inline-flex h-10 w-10 shrink-0 items-center justify-center text-[var(--theme-fg)] transition hover:text-[var(--theme-fg-soft)] ${className}`.trim(),
-      children: shellNav.navOpen ? /* @__PURE__ */ jsx111(CloseIcon, {}) : /* @__PURE__ */ jsx111(MenuIcon, {})
+      children: shellNav.navOpen ? /* @__PURE__ */ jsx112(CloseIcon, {}) : /* @__PURE__ */ jsx112(MenuIcon, {})
     }
   );
 }
@@ -34744,8 +35166,8 @@ function AppShellNavigationMenu({
 }) {
   const { locale: i18nLocale } = useI18n();
   const shellNav = useAppShellNav();
-  const menuRef = useRef66(null);
-  useEffect62(() => {
+  const menuRef = useRef67(null);
+  useEffect63(() => {
     if (!shellNav?.navOpen) {
       return;
     }
@@ -34773,7 +35195,7 @@ function AppShellNavigationMenu({
   if (!shellNav?.navOpen) {
     return null;
   }
-  return /* @__PURE__ */ jsxs98(
+  return /* @__PURE__ */ jsxs99(
     "div",
     {
       ref: menuRef,
@@ -34783,14 +35205,14 @@ function AppShellNavigationMenu({
       onTouchStart: (event) => event.stopPropagation(),
       className: `rounded-[1.8rem] border border-[var(--theme-border)] bg-[var(--theme-panel)] p-4 shadow-2xl shadow-black/15 backdrop-blur ${className}`.trim(),
       children: [
-        /* @__PURE__ */ jsxs98("div", { children: [
-          /* @__PURE__ */ jsx111("p", { className: "text-base font-semibold tracking-wide text-[var(--theme-accent-strong)]", children: "Pockymoe" }),
-          /* @__PURE__ */ jsx111("p", { className: "mt-1 text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.navigation") })
+        /* @__PURE__ */ jsxs99("div", { children: [
+          /* @__PURE__ */ jsx112("p", { className: "text-base font-semibold tracking-wide text-[var(--theme-accent-strong)]", children: "Pockymoe" }),
+          /* @__PURE__ */ jsx112("p", { className: "mt-1 text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.navigation") })
         ] }),
-        /* @__PURE__ */ jsxs98("nav", { className: "mt-4 flex flex-col gap-1.5 text-sm", children: [
+        /* @__PURE__ */ jsxs99("nav", { className: "mt-4 flex flex-col gap-1.5 text-sm", children: [
           items.map((item) => {
             const active = currentPath === item.href;
-            return /* @__PURE__ */ jsx111(
+            return /* @__PURE__ */ jsx112(
               "button",
               {
                 type: "button",
@@ -34808,7 +35230,7 @@ function AppShellNavigationMenu({
               item.href
             );
           }),
-          /* @__PURE__ */ jsx111(
+          /* @__PURE__ */ jsx112(
             "button",
             {
               type: "button",
@@ -34837,8 +35259,8 @@ function AppShellSettingsDialog({
   const { locale: i18nLocale } = useI18n();
   const shellNav = useAppShellNav();
   const plugins = usePlugins();
-  const [pluginImportDraft, setPluginImportDraft] = useState84("");
-  const [pluginImportState, setPluginImportState] = useState84({
+  const [pluginImportDraft, setPluginImportDraft] = useState85("");
+  const [pluginImportState, setPluginImportState] = useState85({
     busy: false,
     message: null,
     error: null
@@ -34846,7 +35268,7 @@ function AppShellSettingsDialog({
   const selectedThemeMode = shellNav?.themeMode ?? "system";
   const effectiveTheme = shellNav?.effectiveTheme ?? "dark";
   const autoCollapseCompletedTurns = shellNav?.autoCollapseCompletedTurns ?? true;
-  useEffect62(() => {
+  useEffect63(() => {
     if (!shellNav?.settingsOpen) {
       return;
     }
@@ -34905,8 +35327,8 @@ function AppShellSettingsDialog({
   if (!shellNav?.settingsOpen) {
     return null;
   }
-  return /* @__PURE__ */ jsxs98("div", { className: "fixed inset-0 z-[70] flex items-start justify-center p-4 pt-[max(env(safe-area-inset-top),1rem)] sm:items-center", children: [
-    /* @__PURE__ */ jsx111(
+  return /* @__PURE__ */ jsxs99("div", { className: "fixed inset-0 z-[70] flex items-start justify-center p-4 pt-[max(env(safe-area-inset-top),1rem)] sm:items-center", children: [
+    /* @__PURE__ */ jsx112(
       "button",
       {
         type: "button",
@@ -34915,7 +35337,7 @@ function AppShellSettingsDialog({
         className: "ui-overlay-scrim absolute inset-0 backdrop-blur-sm"
       }
     ),
-    /* @__PURE__ */ jsxs98(
+    /* @__PURE__ */ jsxs99(
       "section",
       {
         role: "dialog",
@@ -34923,62 +35345,62 @@ function AppShellSettingsDialog({
         "aria-label": translate("files.settings"),
         className: "relative z-10 flex max-h-[calc(100vh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-[1.8rem] border border-[var(--theme-border)] bg-[var(--theme-panel)] shadow-2xl shadow-black/20",
         children: [
-          /* @__PURE__ */ jsx111("div", { className: "shrink-0 p-5 pb-0", children: /* @__PURE__ */ jsxs98("div", { className: "flex items-start justify-between gap-3", children: [
-            /* @__PURE__ */ jsxs98("div", { children: [
-              /* @__PURE__ */ jsx111("p", { className: "text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.settings") }),
-              /* @__PURE__ */ jsx111("h2", { className: "mt-2 text-xl font-semibold text-[var(--theme-fg)]", children: translate("files.settings") }),
-              /* @__PURE__ */ jsx111("p", { className: "mt-2 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("files.manageAppearanceAndThreadUIPlugins") })
+          /* @__PURE__ */ jsx112("div", { className: "shrink-0 p-5 pb-0", children: /* @__PURE__ */ jsxs99("div", { className: "flex items-start justify-between gap-3", children: [
+            /* @__PURE__ */ jsxs99("div", { children: [
+              /* @__PURE__ */ jsx112("p", { className: "text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.settings") }),
+              /* @__PURE__ */ jsx112("h2", { className: "mt-2 text-xl font-semibold text-[var(--theme-fg)]", children: translate("files.settings") }),
+              /* @__PURE__ */ jsx112("p", { className: "mt-2 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("files.manageAppearanceAndThreadUIPlugins") })
             ] }),
-            /* @__PURE__ */ jsx111(
+            /* @__PURE__ */ jsx112(
               "button",
               {
                 type: "button",
                 "aria-label": translate("files.closeSettings"),
                 onClick: shellNav.closeSettings,
                 className: "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface-strong)] text-[var(--theme-fg)] transition hover:border-[var(--theme-border-contrast)] hover:bg-[var(--theme-hover)]",
-                children: /* @__PURE__ */ jsx111(CloseIcon, {})
+                children: /* @__PURE__ */ jsx112(CloseIcon, {})
               }
             )
           ] }) }),
-          /* @__PURE__ */ jsx111("div", { className: "min-h-0 flex-1 overflow-y-auto p-5 pt-5", children: /* @__PURE__ */ jsxs98("div", { className: "space-y-2", children: [
-            /* @__PURE__ */ jsxs98("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
-              /* @__PURE__ */ jsx111("div", { className: "flex items-start justify-between gap-3", children: /* @__PURE__ */ jsxs98("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx111("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
-                /* @__PURE__ */ jsxs98("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
+          /* @__PURE__ */ jsx112("div", { className: "min-h-0 flex-1 overflow-y-auto p-5 pt-5", children: /* @__PURE__ */ jsxs99("div", { className: "space-y-2", children: [
+            /* @__PURE__ */ jsxs99("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
+              /* @__PURE__ */ jsx112("div", { className: "flex items-start justify-between gap-3", children: /* @__PURE__ */ jsxs99("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx112("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
+                /* @__PURE__ */ jsxs99("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
                   translate("files.chooseLightDarkOrFollowTheSystem"),
                   " ",
                   effectiveTheme,
                   "."
                 ] })
               ] }) }),
-              /* @__PURE__ */ jsx111("div", { className: "mt-3 grid gap-2 sm:grid-cols-3", children: themeOptions.map((option) => {
+              /* @__PURE__ */ jsx112("div", { className: "mt-3 grid gap-2 sm:grid-cols-3", children: themeOptions.map((option) => {
                 const active = selectedThemeMode === option.value;
-                return /* @__PURE__ */ jsxs98(
+                return /* @__PURE__ */ jsxs99(
                   "button",
                   {
                     type: "button",
                     onClick: () => shellNav.setThemeMode(option.value),
                     className: `block rounded-[1rem] border px-3 py-2.5 text-left transition ${active ? "border-[var(--theme-accent-border)] bg-[var(--theme-accent-soft)]" : "border-[var(--theme-border)] bg-[var(--theme-surface-strong)] hover:bg-[var(--theme-hover)]"}`,
                     children: [
-                      /* @__PURE__ */ jsxs98("div", { className: "flex items-center justify-between gap-3", children: [
-                        /* @__PURE__ */ jsx111("span", { className: "text-sm font-medium text-[var(--theme-fg)]", children: option.label }),
-                        active ? /* @__PURE__ */ jsx111("span", { className: "rounded-full border border-[var(--theme-accent-border)] bg-[var(--theme-accent-soft)] px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-[var(--theme-accent-strong)]", children: translate("files.active") }) : null
+                      /* @__PURE__ */ jsxs99("div", { className: "flex items-center justify-between gap-3", children: [
+                        /* @__PURE__ */ jsx112("span", { className: "text-sm font-medium text-[var(--theme-fg)]", children: option.label }),
+                        active ? /* @__PURE__ */ jsx112("span", { className: "rounded-full border border-[var(--theme-accent-border)] bg-[var(--theme-accent-soft)] px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-[var(--theme-accent-strong)]", children: translate("files.active") }) : null
                       ] }),
-                      /* @__PURE__ */ jsx111("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: option.description })
+                      /* @__PURE__ */ jsx112("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: option.description })
                     ]
                   },
                   option.value
                 );
               }) })
             ] }),
-            shellNav?.setPhoneDock ? /* @__PURE__ */ jsxs98("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
-              /* @__PURE__ */ jsxs98("div", { className: "flex items-start justify-between gap-4", children: [
-                /* @__PURE__ */ jsxs98("div", { className: "min-w-0", children: [
-                  /* @__PURE__ */ jsx111("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneDockSetting") }),
-                  /* @__PURE__ */ jsx111("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneDockSettingHint") })
+            shellNav?.setPhoneDock ? /* @__PURE__ */ jsxs99("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
+              /* @__PURE__ */ jsxs99("div", { className: "flex items-start justify-between gap-4", children: [
+                /* @__PURE__ */ jsxs99("div", { className: "min-w-0", children: [
+                  /* @__PURE__ */ jsx112("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneDockSetting") }),
+                  /* @__PURE__ */ jsx112("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneDockSettingHint") })
                 ] }),
-                /* @__PURE__ */ jsxs98("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
-                  /* @__PURE__ */ jsx111(
+                /* @__PURE__ */ jsxs99("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
+                  /* @__PURE__ */ jsx112(
                     "input",
                     {
                       type: "checkbox",
@@ -34987,18 +35409,18 @@ function AppShellSettingsDialog({
                       className: "h-4 w-4 accent-[var(--theme-accent-solid)]"
                     }
                   ),
-                  /* @__PURE__ */ jsx111("span", { children: translate("workbench.phoneDockSettingToggle") })
+                  /* @__PURE__ */ jsx112("span", { children: translate("workbench.phoneDockSettingToggle") })
                 ] })
               ] }),
-              shellNav.setPhoneHand && (shellNav.phoneDock ?? true) ? /* @__PURE__ */ jsx111(PhoneHandChoice, { hand: shellNav.phoneHand ?? "right", onChange: shellNav.setPhoneHand }) : null
+              shellNav.setPhoneHand && (shellNav.phoneDock ?? true) ? /* @__PURE__ */ jsx112(PhoneHandChoice, { hand: shellNav.phoneHand ?? "right", onChange: shellNav.setPhoneHand }) : null
             ] }) : null,
-            shellNav?.setAutoCollapseCompletedTurns ? /* @__PURE__ */ jsx111("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: /* @__PURE__ */ jsxs98("div", { className: "flex items-start justify-between gap-4", children: [
-              /* @__PURE__ */ jsxs98("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx111("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.threadTimeline") }),
-                /* @__PURE__ */ jsx111("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.collapseCompletedTurnsIntoPromptElapsedWork") })
+            shellNav?.setAutoCollapseCompletedTurns ? /* @__PURE__ */ jsx112("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: /* @__PURE__ */ jsxs99("div", { className: "flex items-start justify-between gap-4", children: [
+              /* @__PURE__ */ jsxs99("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx112("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.threadTimeline") }),
+                /* @__PURE__ */ jsx112("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.collapseCompletedTurnsIntoPromptElapsedWork") })
               ] }),
-              /* @__PURE__ */ jsxs98("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
-                /* @__PURE__ */ jsx111(
+              /* @__PURE__ */ jsxs99("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
+                /* @__PURE__ */ jsx112(
                   "input",
                   {
                     type: "checkbox",
@@ -35009,17 +35431,17 @@ function AppShellSettingsDialog({
                     className: "h-4 w-4 accent-[var(--theme-accent-solid)]"
                   }
                 ),
-                /* @__PURE__ */ jsx111("span", { children: translate("files.autoCollapse") })
+                /* @__PURE__ */ jsx112("span", { children: translate("files.autoCollapse") })
               ] })
             ] }) }) : null,
-            /* @__PURE__ */ jsxs98("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
-              /* @__PURE__ */ jsxs98("div", { className: "flex items-start justify-between gap-3", children: [
-                /* @__PURE__ */ jsxs98("div", { className: "min-w-0", children: [
-                  /* @__PURE__ */ jsx111("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.plugins") }),
-                  /* @__PURE__ */ jsx111("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.enableRenderersAndThreadExtensionsLoadedBy") })
+            /* @__PURE__ */ jsxs99("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
+              /* @__PURE__ */ jsxs99("div", { className: "flex items-start justify-between gap-3", children: [
+                /* @__PURE__ */ jsxs99("div", { className: "min-w-0", children: [
+                  /* @__PURE__ */ jsx112("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.plugins") }),
+                  /* @__PURE__ */ jsx112("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.enableRenderersAndThreadExtensionsLoadedBy") })
                 ] }),
-                /* @__PURE__ */ jsxs98("span", { className: "flex shrink-0 items-center gap-1", children: [
-                  /* @__PURE__ */ jsx111(
+                /* @__PURE__ */ jsxs99("span", { className: "flex shrink-0 items-center gap-1", children: [
+                  /* @__PURE__ */ jsx112(
                     "button",
                     {
                       type: "button",
@@ -35029,26 +35451,26 @@ function AppShellSettingsDialog({
                       children: plugins.loading ? translate("files.loading") : translate("files.refresh")
                     }
                   ),
-                  plugins.error && !plugins.loading ? /* @__PURE__ */ jsx111(ErrorMark, { message: plugins.error, onRetry: () => void plugins.refresh() }) : null
+                  plugins.error && !plugins.loading ? /* @__PURE__ */ jsx112(ErrorMark, { message: plugins.error, onRetry: () => void plugins.refresh() }) : null
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs98("div", { className: "mt-3 grid gap-2", children: [
-                plugins.plugins.map((plugin) => /* @__PURE__ */ jsxs98(
+              /* @__PURE__ */ jsxs99("div", { className: "mt-3 grid gap-2", children: [
+                plugins.plugins.map((plugin) => /* @__PURE__ */ jsxs99(
                   "div",
                   {
                     className: "flex items-start justify-between gap-3 rounded-[1rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-2.5",
                     children: [
-                      /* @__PURE__ */ jsxs98("span", { className: "min-w-0", children: [
-                        /* @__PURE__ */ jsx111("span", { className: "block text-sm font-medium text-[var(--theme-fg)]", children: plugin.name }),
-                        /* @__PURE__ */ jsx111("span", { className: "mt-1 block text-xs leading-5 text-[var(--theme-fg-muted)]", children: plugin.description }),
-                        /* @__PURE__ */ jsx111("span", { className: "mt-2 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: [
+                      /* @__PURE__ */ jsxs99("span", { className: "min-w-0", children: [
+                        /* @__PURE__ */ jsx112("span", { className: "block text-sm font-medium text-[var(--theme-fg)]", children: plugin.name }),
+                        /* @__PURE__ */ jsx112("span", { className: "mt-1 block text-xs leading-5 text-[var(--theme-fg-muted)]", children: plugin.description }),
+                        /* @__PURE__ */ jsx112("span", { className: "mt-2 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: [
                           ...plugin.capabilities.artifactTypes.map((type) => type.type),
                           ...plugin.capabilities.threadPanels.map((panel) => panel.kind ?? panel.id)
                         ].join(", ") || translate("files.utility") }),
-                        /* @__PURE__ */ jsx111("span", { className: "mt-1 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: plugin.source === "imported" ? translate("files.importedManifest") : translate("files.builtInModule") })
+                        /* @__PURE__ */ jsx112("span", { className: "mt-1 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: plugin.source === "imported" ? translate("files.importedManifest") : translate("files.builtInModule") })
                       ] }),
-                      /* @__PURE__ */ jsxs98("span", { className: "flex shrink-0 items-center gap-2", children: [
-                        plugin.source === "imported" ? /* @__PURE__ */ jsx111(
+                      /* @__PURE__ */ jsxs99("span", { className: "flex shrink-0 items-center gap-2", children: [
+                        plugin.source === "imported" ? /* @__PURE__ */ jsx112(
                           "button",
                           {
                             type: "button",
@@ -35057,12 +35479,12 @@ function AppShellSettingsDialog({
                             children: translate("files.uninstall")
                           }
                         ) : null,
-                        /* @__PURE__ */ jsxs98("label", { className: "sr-only", htmlFor: `plugin-toggle-${plugin.id}`, children: [
+                        /* @__PURE__ */ jsxs99("label", { className: "sr-only", htmlFor: `plugin-toggle-${plugin.id}`, children: [
                           translate("files.toggle"),
                           " ",
                           plugin.name
                         ] }),
-                        /* @__PURE__ */ jsx111(
+                        /* @__PURE__ */ jsx112(
                           "input",
                           {
                             id: `plugin-toggle-${plugin.id}`,
@@ -35077,11 +35499,11 @@ function AppShellSettingsDialog({
                   },
                   plugin.id
                 )),
-                plugins.plugins.length === 0 && /* @__PURE__ */ jsx111("p", { className: "rounded-[1rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-3 text-xs text-[var(--theme-fg-muted)]", children: translate("files.noPluginsAreRegistered") })
+                plugins.plugins.length === 0 && /* @__PURE__ */ jsx112("p", { className: "rounded-[1rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-3 text-xs text-[var(--theme-fg-muted)]", children: translate("files.noPluginsAreRegistered") })
               ] }),
-              /* @__PURE__ */ jsxs98("div", { className: "mt-3 border-t border-[var(--theme-border)] pt-3", children: [
-                /* @__PURE__ */ jsx111("label", { className: "block text-xs font-medium text-[var(--theme-fg)]", children: translate("files.importPlugin") }),
-                /* @__PURE__ */ jsx111(
+              /* @__PURE__ */ jsxs99("div", { className: "mt-3 border-t border-[var(--theme-border)] pt-3", children: [
+                /* @__PURE__ */ jsx112("label", { className: "block text-xs font-medium text-[var(--theme-fg)]", children: translate("files.importPlugin") }),
+                /* @__PURE__ */ jsx112(
                   "textarea",
                   {
                     value: pluginImportDraft,
@@ -35096,10 +35518,10 @@ function AppShellSettingsDialog({
                     className: "mt-2 min-h-28 w-full resize-y rounded-[0.9rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-2 font-mono text-xs leading-5 text-[var(--theme-fg)] outline-none transition placeholder:text-[var(--theme-fg-muted)] focus:border-[var(--theme-accent-border)]"
                   }
                 ),
-                /* @__PURE__ */ jsxs98("div", { className: "mt-2 flex flex-wrap items-center justify-between gap-2", children: [
-                  /* @__PURE__ */ jsx111("p", { className: "max-w-[42rem] text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.importsRegisterManifestDeclaredArtifactTypesRendering") }),
-                  /* @__PURE__ */ jsxs98("span", { className: "flex items-center gap-1", children: [
-                    /* @__PURE__ */ jsx111(
+                /* @__PURE__ */ jsxs99("div", { className: "mt-2 flex flex-wrap items-center justify-between gap-2", children: [
+                  /* @__PURE__ */ jsx112("p", { className: "max-w-[42rem] text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.importsRegisterManifestDeclaredArtifactTypesRendering") }),
+                  /* @__PURE__ */ jsxs99("span", { className: "flex items-center gap-1", children: [
+                    /* @__PURE__ */ jsx112(
                       "button",
                       {
                         type: "button",
@@ -35109,10 +35531,10 @@ function AppShellSettingsDialog({
                         children: pluginImportState.busy ? translate("files.importing") : translate("files.import")
                       }
                     ),
-                    pluginImportState.error ? /* @__PURE__ */ jsx111(ErrorMark, { message: pluginImportState.error }) : null
+                    pluginImportState.error ? /* @__PURE__ */ jsx112(ErrorMark, { message: pluginImportState.error }) : null
                   ] })
                 ] }),
-                pluginImportState.message && /* @__PURE__ */ jsx111("p", { className: "mt-2 text-xs text-emerald-300", children: pluginImportState.message })
+                pluginImportState.message && /* @__PURE__ */ jsx112("p", { className: "mt-2 text-xs text-emerald-300", children: pluginImportState.message })
               ] })
             ] }),
             extraContent
@@ -35124,8 +35546,8 @@ function AppShellSettingsDialog({
 }
 
 // src/components/threadMap/ThreadMap.tsx
-import { useCallback as useCallback30, useEffect as useEffect67, useLayoutEffect as useLayoutEffect27, useMemo as useMemo24, useRef as useRef74, useState as useState91 } from "react";
-import { ArrowLeft as ArrowLeft5, ArrowUpRight as ArrowUpRight2, ChevronRight as ChevronRight12, ChevronUp as ChevronUp5, Folder as Folder6, List, Monitor as Monitor4, Network as Network2, RotateCw as RotateCw3, Layers as Layers4, Activity as Activity2, DollarSign as DollarSign4, X as X16 } from "lucide-react";
+import { useCallback as useCallback30, useEffect as useEffect68, useLayoutEffect as useLayoutEffect27, useMemo as useMemo24, useRef as useRef75, useState as useState92 } from "react";
+import { ArrowLeft as ArrowLeft5, ArrowUpRight as ArrowUpRight2, ChevronRight as ChevronRight12, ChevronUp as ChevronUp5, Folder as Folder6, List, Monitor as Monitor4, Network as Network2, RotateCw as RotateCw4, Layers as Layers4, Activity as Activity2, DollarSign as DollarSign4, X as X17 } from "lucide-react";
 
 // src/components/threadMap/model.ts
 var threadWeight = (turns) => 1 + Math.sqrt(Math.max(0, turns ?? 0));
@@ -35354,7 +35776,7 @@ function phoneTileTier(box) {
 }
 
 // src/components/threadMap/ThreadTile.tsx
-import { Fragment as Fragment44, jsx as jsx112, jsxs as jsxs99 } from "react/jsx-runtime";
+import { Fragment as Fragment44, jsx as jsx113, jsxs as jsxs100 } from "react/jsx-runtime";
 var MINUTE2 = 6e4;
 var HOUR = 60 * MINUTE2;
 var DAY2 = 24 * HOUR;
@@ -35427,13 +35849,13 @@ function AgeGlyph({ tier }) {
   const fraction = (tier + 1) / 5;
   const angle = fraction * 2 * Math.PI;
   const x = 8 + 5 * Math.sin(angle), y = 8 - 5 * Math.cos(angle);
-  return /* @__PURE__ */ jsxs99("svg", { className: "thread-map-age-glyph", "data-age": tier, viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx112("circle", { cx: "8", cy: "8", r: "6.6", fill: "none", stroke: "currentColor", strokeWidth: "1.4" }),
-    fraction >= 1 ? /* @__PURE__ */ jsx112("circle", { cx: "8", cy: "8", r: "5", fill: "currentColor" }) : /* @__PURE__ */ jsx112("path", { d: `M8 8 L8 3 A5 5 0 ${fraction > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: "currentColor" })
+  return /* @__PURE__ */ jsxs100("svg", { className: "thread-map-age-glyph", "data-age": tier, viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx113("circle", { cx: "8", cy: "8", r: "6.6", fill: "none", stroke: "currentColor", strokeWidth: "1.4" }),
+    fraction >= 1 ? /* @__PURE__ */ jsx113("circle", { cx: "8", cy: "8", r: "5", fill: "currentColor" }) : /* @__PURE__ */ jsx113("path", { d: `M8 8 L8 3 A5 5 0 ${fraction > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: "currentColor" })
   ] });
 }
 function Spark({ hourly }) {
-  return /* @__PURE__ */ jsx112("span", { className: "thread-map-spark", "aria-hidden": "true", children: hourly.map((ms, hour) => /* @__PURE__ */ jsx112("i", { "data-zero": ms <= 0 || void 0, style: { "--h": Math.min(1, ms / HOUR).toFixed(3) } }, hour)) });
+  return /* @__PURE__ */ jsx113("span", { className: "thread-map-spark", "aria-hidden": "true", children: hourly.map((ms, hour) => /* @__PURE__ */ jsx113("i", { "data-zero": ms <= 0 || void 0, style: { "--h": Math.min(1, ms / HOUR).toFixed(3) } }, hour)) });
 }
 function tileTier(box) {
   const { width: w, height: h } = box;
@@ -35447,8 +35869,8 @@ function tileTier(box) {
 var FIT = { padding: 18, gap: 5, who: 14, grid: 32, column: 56, meta: 14, usage: 22, spark: 14, promptLine: 16 };
 function Usage({ thread }) {
   if (!thread.tokenUsage && !thread.priceEstimate) return null;
-  return /* @__PURE__ */ jsxs99("span", { className: "thread-map-usage", children: [
-    /* @__PURE__ */ jsx112(
+  return /* @__PURE__ */ jsxs100("span", { className: "thread-map-usage", children: [
+    /* @__PURE__ */ jsx113(
       TokenUsageCost,
       {
         usage: thread.tokenUsage,
@@ -35456,8 +35878,8 @@ function Usage({ thread }) {
         ...thread.pricePartial ? { detailsNote: translate("workbench.threadMapPricePartial") } : {}
       }
     ),
-    thread.tokenUsage ? /* @__PURE__ */ jsxs99("span", { className: "thread-map-tokens", title: translate("chat.totalTokens", { value1: thread.tokenUsage.totalTokens.toLocaleString(getLocale()) }), children: [
-      /* @__PURE__ */ jsx112(TokenMetricIcon, {}),
+    thread.tokenUsage ? /* @__PURE__ */ jsxs100("span", { className: "thread-map-tokens", title: translate("chat.totalTokens", { value1: thread.tokenUsage.totalTokens.toLocaleString(getLocale()) }), children: [
+      /* @__PURE__ */ jsx113(TokenMetricIcon, {}),
       formatCompactTokenCount(thread.tokenUsage.totalTokens)
     ] }) : null
   ] });
@@ -35471,7 +35893,7 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
   const tier = phone && phoneTier !== "label" ? phoneTier : tileTier(box);
   const details = threadDetails(node, hours);
   const age = ageTier(thread.createdAt);
-  const chip = phone && phoneTier === "icon" && (waiting || thread.unread || thread.failed || thread.interrupted) ? null : /* @__PURE__ */ jsx112(AgentChip, { agent: thread.agent });
+  const chip = phone && phoneTier === "icon" && (waiting || thread.unread || thread.failed || thread.interrupted) ? null : /* @__PURE__ */ jsx113(AgentChip, { agent: thread.agent });
   const titled = tier !== "icon" && tier !== "dot";
   const lineHeight = tier === "card" ? 19 : tier === "large" ? 17 : 16;
   const childCount = thread.children?.length ?? 0;
@@ -35501,16 +35923,16 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
   const sparkHeight = FIT.spark + Math.max(0, Math.min(28, Math.floor(left * 0.4)));
   const who = w >= 160 ? [thread.agent ? thread.agentName ?? themeAgentName(thread.agent) : null, thread.modelDisplayName?.trim() || thread.model].filter(Boolean).join(" \xB7 ") : "";
   const from = w >= 160 && thread.from ? translate("workbench.threadMapFrom", { title: thread.from }) : "";
-  const status3 = waiting ? /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-waiting", children: translate("workbench.waitingForYou") }) : thread.running ? /* @__PURE__ */ jsxs99("span", { className: "thread-map-tile-live", children: [
-    /* @__PURE__ */ jsx112("i", { className: "thread-map-running-dot" }),
+  const status3 = waiting ? /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-waiting", children: translate("workbench.waitingForYou") }) : thread.running ? /* @__PURE__ */ jsxs100("span", { className: "thread-map-tile-live", children: [
+    /* @__PURE__ */ jsx113("i", { className: "thread-map-running-dot" }),
     translate("workbench.threadMapRunning")
-  ] }) : thread.lastActiveAt ? /* @__PURE__ */ jsx112("span", { children: translate("workbench.threadMapActiveAgo", { ago: ago(thread.lastActiveAt) }) }) : null;
+  ] }) : thread.lastActiveAt ? /* @__PURE__ */ jsx113("span", { children: translate("workbench.threadMapActiveAgo", { ago: ago(thread.lastActiveAt) }) }) : null;
   const short = [
     translate("workbench.threadMapTurns", { count: thread.turns ?? 0 }),
     thread.totalMs && w >= 110 ? translate("workbench.threadMapTotalShort", { duration: formatShortDuration(thread.totalMs) }) : null,
     thread.priceEstimate && w >= 170 ? formatCompactUsd(thread.priceEstimate.totalUsd) : null
   ].filter(Boolean).join(" \xB7 ");
-  const childrenButton = (count) => /* @__PURE__ */ jsxs99(
+  const childrenButton = (count) => /* @__PURE__ */ jsxs100(
     "button",
     {
       type: "button",
@@ -35519,12 +35941,12 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
       "aria-label": translate("workbench.threadMapShowChildren", { count: childCount, title: thread.title }),
       title: translate("workbench.threadMapShowChildren", { count: childCount, title: thread.title }),
       children: [
-        /* @__PURE__ */ jsx112(Network, { "aria-hidden": "true" }),
-        count && /* @__PURE__ */ jsx112("span", { children: childCount })
+        /* @__PURE__ */ jsx113(Network, { "aria-hidden": "true" }),
+        count && /* @__PURE__ */ jsx113("span", { children: childCount })
       ]
     }
   );
-  return /* @__PURE__ */ jsxs99(
+  return /* @__PURE__ */ jsxs100(
     "div",
     {
       className: "thread-map-tile",
@@ -35543,7 +35965,7 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
       "aria-busy": opening || void 0,
       style: { left: box.x, top: box.y, width: w, height: h, "--lines": lines, "--prompt-lines": promptLines, "--spark-h": `${sparkHeight}px` },
       children: [
-        /* @__PURE__ */ jsx112(
+        /* @__PURE__ */ jsx113(
           "a",
           {
             href: thread.href,
@@ -35556,20 +35978,20 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
             ...hover
           }
         ),
-        tier !== "dot" ? /* @__PURE__ */ jsxs99("span", { className: "thread-map-tile-head", children: [
+        tier !== "dot" ? /* @__PURE__ */ jsxs100("span", { className: "thread-map-tile-head", children: [
           chip,
-          opening ? /* @__PURE__ */ jsx112("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsxs99(Fragment44, { children: [
-            waiting ? /* @__PURE__ */ jsx112(StatusMark, { status: "waiting" }) : (thread.failed || thread.interrupted) && !thread.running ? /* @__PURE__ */ jsx112(StatusMark, { status: thread.failed ? "failed" : "interrupted" }) : null,
-            thread.unread && /* @__PURE__ */ jsx112(StatusMark, { status: "unread" })
+          opening ? /* @__PURE__ */ jsx113("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsxs100(Fragment44, { children: [
+            waiting ? /* @__PURE__ */ jsx113(StatusMark, { status: "waiting" }) : (thread.failed || thread.interrupted) && !thread.running ? /* @__PURE__ */ jsx113(StatusMark, { status: thread.failed ? "failed" : "interrupted" }) : null,
+            thread.unread && /* @__PURE__ */ jsx113(StatusMark, { status: "unread" })
           ] }),
-          titled && /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-title", children: thread.title }),
+          titled && /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-title", children: thread.title }),
           showChildren && childrenButton(childrenWidth > 24),
-          showAge && /* @__PURE__ */ jsxs99("span", { className: "thread-map-age", title: thread.createdAt ? translate("workbench.threadMapCreated", { date: formatDate(thread.createdAt, { dateStyle: "medium" }) }) : void 0, children: [
-            /* @__PURE__ */ jsx112(AgeGlyph, { tier: age }),
-            showAgeText && /* @__PURE__ */ jsx112("span", { children: formatAge(thread.createdAt) })
+          showAge && /* @__PURE__ */ jsxs100("span", { className: "thread-map-age", title: thread.createdAt ? translate("workbench.threadMapCreated", { date: formatDate(thread.createdAt, { dateStyle: "medium" }) }) : void 0, children: [
+            /* @__PURE__ */ jsx113(AgeGlyph, { tier: age }),
+            showAgeText && /* @__PURE__ */ jsx113("span", { children: formatAge(thread.createdAt) })
           ] })
-        ] }) : opening ? /* @__PURE__ */ jsx112("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
-        onQuickLook && tier === "card" && /* @__PURE__ */ jsx112(
+        ] }) : opening ? /* @__PURE__ */ jsx113("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
+        onQuickLook && tier === "card" && /* @__PURE__ */ jsx113(
           "button",
           {
             type: "button",
@@ -35579,35 +36001,35 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
             children: "\u24D8"
           }
         ),
-        childrenRow && /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-children-row", children: childrenButton(true) }),
-        showWho && (who || from || status3 || thread.failed) && /* @__PURE__ */ jsxs99("span", { className: "thread-map-tile-sub", children: [
-          who && /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-who", children: who }),
-          from && /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-from", children: from }),
-          thread.failed && /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-failed", children: translate("workbench.threadMapFailedTurn") }),
+        childrenRow && /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-children-row", children: childrenButton(true) }),
+        showWho && (who || from || status3 || thread.failed) && /* @__PURE__ */ jsxs100("span", { className: "thread-map-tile-sub", children: [
+          who && /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-who", children: who }),
+          from && /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-from", children: from }),
+          thread.failed && /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-failed", children: translate("workbench.threadMapFailedTurn") }),
           status3
         ] }),
-        prompt && /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-prompt", children: prompt }),
-        (figures === "grid" || figures === "column") && /* @__PURE__ */ jsxs99("span", { className: "thread-map-stats", "data-layout": figures, children: [
-          /* @__PURE__ */ jsxs99("span", { children: [
-            /* @__PURE__ */ jsx112("b", { children: thread.turns }),
-            /* @__PURE__ */ jsx112("small", { children: translate("workbench.threadMapStatTurns") })
+        prompt && /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-prompt", children: prompt }),
+        (figures === "grid" || figures === "column") && /* @__PURE__ */ jsxs100("span", { className: "thread-map-stats", "data-layout": figures, children: [
+          /* @__PURE__ */ jsxs100("span", { children: [
+            /* @__PURE__ */ jsx113("b", { children: thread.turns }),
+            /* @__PURE__ */ jsx113("small", { children: translate("workbench.threadMapStatTurns") })
           ] }),
-          /* @__PURE__ */ jsxs99("span", { children: [
-            /* @__PURE__ */ jsx112("b", { children: thread.totalMs ? formatShortDuration(thread.totalMs) : "\u2014" }),
-            /* @__PURE__ */ jsx112("small", { children: translate("workbench.threadMapStatTotal") })
+          /* @__PURE__ */ jsxs100("span", { children: [
+            /* @__PURE__ */ jsx113("b", { children: thread.totalMs ? formatShortDuration(thread.totalMs) : "\u2014" }),
+            /* @__PURE__ */ jsx113("small", { children: translate("workbench.threadMapStatTotal") })
           ] }),
-          /* @__PURE__ */ jsxs99("span", { children: [
-            /* @__PURE__ */ jsx112("b", { children: thread.activeMs ? formatShortDuration(thread.activeMs) : "\u2014" }),
-            /* @__PURE__ */ jsx112("small", { children: translate("workbench.threadMapStatRecent", { hours }) })
+          /* @__PURE__ */ jsxs100("span", { children: [
+            /* @__PURE__ */ jsx113("b", { children: thread.activeMs ? formatShortDuration(thread.activeMs) : "\u2014" }),
+            /* @__PURE__ */ jsx113("small", { children: translate("workbench.threadMapStatRecent", { hours }) })
           ] }),
-          usage === "cell" && /* @__PURE__ */ jsxs99("span", { className: "thread-map-stat-usage", children: [
-            /* @__PURE__ */ jsx112(Usage, { thread }),
-            /* @__PURE__ */ jsx112("small", { children: translate("workbench.threadMapStatCost") })
+          usage === "cell" && /* @__PURE__ */ jsxs100("span", { className: "thread-map-stat-usage", children: [
+            /* @__PURE__ */ jsx113(Usage, { thread }),
+            /* @__PURE__ */ jsx113("small", { children: translate("workbench.threadMapStatCost") })
           ] })
         ] }),
-        usage === "row" && /* @__PURE__ */ jsx112(Usage, { thread }),
-        figures === "line" && /* @__PURE__ */ jsx112("span", { className: "thread-map-tile-meta", children: short }),
-        showSpark && /* @__PURE__ */ jsx112(Spark, { hourly: thread.hourlyMs })
+        usage === "row" && /* @__PURE__ */ jsx113(Usage, { thread }),
+        figures === "line" && /* @__PURE__ */ jsx113("span", { className: "thread-map-tile-meta", children: short }),
+        showSpark && /* @__PURE__ */ jsx113(Spark, { hourly: thread.hourlyMs })
       ]
     }
   );
@@ -35615,12 +36037,12 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
 var ThreadTile = memo10(ThreadTileContent, (a, b) => a.node.thread === b.node.thread && a.node.parent?.label === b.node.parent?.label && a.node.running === b.node.running && a.box.x === b.box.x && a.box.y === b.box.y && a.box.width === b.box.width && a.box.height === b.box.height && a.phone === b.phone && a.readable === b.readable && a.hours === b.hours && a.current === b.current && a.opening === b.opening && a.dimmed === b.dimmed && a.onQuickLook === b.onQuickLook && Boolean(a.onShowChildren) === Boolean(b.onShowChildren));
 
 // src/components/threadMap/MapScrollList.tsx
-import { useEffect as useEffect63, useRef as useRef67, useState as useState85 } from "react";
-import { jsx as jsx113, jsxs as jsxs100 } from "react/jsx-runtime";
+import { useEffect as useEffect64, useRef as useRef68, useState as useState86 } from "react";
+import { jsx as jsx114, jsxs as jsxs101 } from "react/jsx-runtime";
 function MapScrollList({ children: children2, label }) {
-  const viewport = useRef67(null), track = useRef67(null);
-  const [thumb, setThumb] = useState85({ height: 0, top: 0 });
-  const frame = useRef67(null);
+  const viewport = useRef68(null), track = useRef68(null);
+  const [thumb, setThumb] = useState86({ height: 0, top: 0 });
+  const frame = useRef68(null);
   const measure = () => {
     if (frame.current !== null) return;
     frame.current = requestAnimationFrame(() => {
@@ -35632,7 +36054,7 @@ function MapScrollList({ children: children2, label }) {
       setThumb({ height: size, top: full > height ? el.scrollTop / (full - height) * (height - size) : 0 });
     });
   };
-  useEffect63(() => {
+  useEffect64(() => {
     measure();
     const el = viewport.current;
     if (!el) return;
@@ -35646,11 +36068,11 @@ function MapScrollList({ children: children2, label }) {
       if (frame.current !== null) cancelAnimationFrame(frame.current);
     };
   }, []);
-  return /* @__PURE__ */ jsxs100("div", { className: "thread-map-scroll-list", children: [
-    /* @__PURE__ */ jsx113("div", { ref: viewport, className: "thread-map-list-scroll", role: "region", "aria-label": label, onScroll: measure, onFocusCapture: (event) => {
+  return /* @__PURE__ */ jsxs101("div", { className: "thread-map-scroll-list", children: [
+    /* @__PURE__ */ jsx114("div", { ref: viewport, className: "thread-map-list-scroll", role: "region", "aria-label": label, onScroll: measure, onFocusCapture: (event) => {
       event.target.closest(".thread-map-list-row")?.scrollIntoView?.({ block: "nearest" });
     }, children: children2 }),
-    thumb.height > 0 && /* @__PURE__ */ jsx113("div", { ref: track, className: "thread-map-scroll-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx113("div", { className: "thread-map-scroll-thumb", style: { height: thumb.height, transform: `translateY(${thumb.top}px)` }, onPointerDown: (event) => {
+    thumb.height > 0 && /* @__PURE__ */ jsx114("div", { ref: track, className: "thread-map-scroll-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx114("div", { className: "thread-map-scroll-thumb", style: { height: thumb.height, transform: `translateY(${thumb.top}px)` }, onPointerDown: (event) => {
       event.preventDefault();
       const el = viewport.current;
       const start = event.clientY, at = el.scrollTop, range = el.scrollHeight - el.clientHeight;
@@ -35673,13 +36095,13 @@ function MapScrollList({ children: children2, label }) {
 }
 
 // src/components/threadMap/PhoneMapMenu.tsx
-import { useRef as useRef68, useState as useState86 } from "react";
-import { createPortal as createPortal10 } from "react-dom";
+import { useRef as useRef69, useState as useState87 } from "react";
+import { createPortal as createPortal11 } from "react-dom";
 import { MoreHorizontal } from "lucide-react";
-import { Fragment as Fragment45, jsx as jsx114, jsxs as jsxs101 } from "react/jsx-runtime";
+import { Fragment as Fragment45, jsx as jsx115, jsxs as jsxs102 } from "react/jsx-runtime";
 function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinations, onGoTo }) {
-  const [open, setOpen] = useState86(false), [goTo, setGoTo] = useState86(false);
-  const menu = useRef68(null), trigger = useRef68(null);
+  const [open, setOpen] = useState87(false), [goTo, setGoTo] = useState87(false);
+  const menu = useRef69(null), trigger = useRef69(null);
   const close = (restore = true) => {
     setOpen(false);
     setGoTo(false);
@@ -35691,30 +36113,30 @@ function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinat
     setGoTo(true);
     requestAnimationFrame(() => menu.current?.querySelector('[role="menuitem"]')?.focus());
   };
-  return /* @__PURE__ */ jsxs101(Fragment45, { children: [
-    /* @__PURE__ */ jsx114("button", { ref: trigger, type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapActions"), "aria-haspopup": "menu", "aria-expanded": open, onClick: () => open ? close() : setOpen(true), children: /* @__PURE__ */ jsx114(MoreHorizontal, { "aria-hidden": "true" }) }),
-    open && createPortal10(/* @__PURE__ */ jsx114("div", { className: "thread-map-phone-menu-backdrop", onClick: (event) => {
+  return /* @__PURE__ */ jsxs102(Fragment45, { children: [
+    /* @__PURE__ */ jsx115("button", { ref: trigger, type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapActions"), "aria-haspopup": "menu", "aria-expanded": open, onClick: () => open ? close() : setOpen(true), children: /* @__PURE__ */ jsx115(MoreHorizontal, { "aria-hidden": "true" }) }),
+    open && createPortal11(/* @__PURE__ */ jsx115("div", { className: "thread-map-phone-menu-backdrop", onClick: (event) => {
       if (event.target === event.currentTarget) close();
-    }, children: /* @__PURE__ */ jsx114("div", { ref: menu, className: "thread-map-phone-menu", role: "menu", "aria-label": translate(goTo ? "workbench.threadMapGoTo" : "workbench.threadMapActions"), children: goTo ? /* @__PURE__ */ jsxs101(Fragment45, { children: [
-      /* @__PURE__ */ jsx114("button", { type: "button", role: "menuitem", onClick: () => {
+    }, children: /* @__PURE__ */ jsx115("div", { ref: menu, className: "thread-map-phone-menu", role: "menu", "aria-label": translate(goTo ? "workbench.threadMapGoTo" : "workbench.threadMapActions"), children: goTo ? /* @__PURE__ */ jsxs102(Fragment45, { children: [
+      /* @__PURE__ */ jsx115("button", { type: "button", role: "menuitem", onClick: () => {
         setGoTo(false);
         requestAnimationFrame(() => menu.current?.querySelector('[role^="menuitem"]')?.focus());
       }, children: translate("workbench.threadMapBack") }),
-      destinations.map((item) => /* @__PURE__ */ jsx114("button", { type: "button", role: "menuitem", onClick: () => {
+      destinations.map((item) => /* @__PURE__ */ jsx115("button", { type: "button", role: "menuitem", onClick: () => {
         onGoTo(item.id);
         close();
       }, children: item.label }, item.id))
-    ] }) : /* @__PURE__ */ jsxs101(Fragment45, { children: [
-      ["all", "active", "week"].map((value) => /* @__PURE__ */ jsx114("button", { type: "button", role: "menuitemradio", "aria-checked": value === scope, onClick: () => {
+    ] }) : /* @__PURE__ */ jsxs102(Fragment45, { children: [
+      ["all", "active", "week"].map((value) => /* @__PURE__ */ jsx115("button", { type: "button", role: "menuitemradio", "aria-checked": value === scope, onClick: () => {
         setScope(value);
         close();
       }, children: translate(value === "all" ? "workbench.threadMapScopeAll" : value === "active" ? "workbench.threadMapScopeActive" : "workbench.threadMapScopeWeek") }, value)),
-      /* @__PURE__ */ jsx114("button", { type: "button", role: "menuitem", onClick: showDestinations, children: translate("workbench.threadMapGoTo") }),
-      /* @__PURE__ */ jsx114("button", { type: "button", role: "menuitemcheckbox", "aria-checked": list, onClick: () => {
+      /* @__PURE__ */ jsx115("button", { type: "button", role: "menuitem", onClick: showDestinations, children: translate("workbench.threadMapGoTo") }),
+      /* @__PURE__ */ jsx115("button", { type: "button", role: "menuitemcheckbox", "aria-checked": list, onClick: () => {
         onToggleList();
         close();
       }, children: translate("workbench.threadMapListView") }),
-      /* @__PURE__ */ jsx114("button", { type: "button", role: "menuitem", onClick: () => {
+      /* @__PURE__ */ jsx115("button", { type: "button", role: "menuitem", onClick: () => {
         onRefresh();
         close();
       }, children: translate("workbench.threadMapRefreshLayout") })
@@ -35724,13 +36146,13 @@ function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinat
 
 // src/components/threadMap/MapTooltip.tsx
 import {
-  useEffect as useEffect65,
+  useEffect as useEffect66,
   useId as useId9,
   useLayoutEffect as useLayoutEffect25,
-  useRef as useRef70,
-  useState as useState88
+  useRef as useRef71,
+  useState as useState89
 } from "react";
-import { createPortal as createPortal12 } from "react-dom";
+import { createPortal as createPortal13 } from "react-dom";
 import {
   Activity,
   Clock3,
@@ -35742,12 +36164,12 @@ import {
 } from "lucide-react";
 
 // src/components/threadMap/MapChrome.tsx
-import { useEffect as useEffect64, useRef as useRef69, useState as useState87 } from "react";
-import { createPortal as createPortal11 } from "react-dom";
-import { Ellipsis as Ellipsis3, Info as Info3 } from "lucide-react";
-import { Fragment as Fragment46, jsx as jsx115, jsxs as jsxs102 } from "react/jsx-runtime";
+import { useEffect as useEffect65, useRef as useRef70, useState as useState88 } from "react";
+import { createPortal as createPortal12 } from "react-dom";
+import { Ellipsis as Ellipsis3, Info as Info4 } from "lucide-react";
+import { Fragment as Fragment46, jsx as jsx116, jsxs as jsxs103 } from "react/jsx-runtime";
 function DeviceStateMark({ offline = false }) {
-  return /* @__PURE__ */ jsx115(
+  return /* @__PURE__ */ jsx116(
     "span",
     {
       className: "thread-map-device-state",
@@ -35764,14 +36186,14 @@ function relativeCache(at) {
   return new Intl.RelativeTimeFormat(getLocale(), { numeric: "auto", style: "short" }).format(Math.round(ms / (unit === "day" ? 864e5 : unit === "hour" ? 36e5 : 6e4)), unit);
 }
 function DeviceMenu({ device, items }) {
-  const trigger = useRef69(null), menu = useRef69(null);
-  const [anchor, setAnchor] = useState87(null);
+  const trigger = useRef70(null), menu = useRef70(null);
+  const [anchor, setAnchor] = useState88(null);
   const close = (restore) => {
     setAnchor(null);
     if (restore) trigger.current?.focus();
   };
   useMenuKeyboard(menu, Boolean(anchor), close);
-  useEffect64(() => {
+  useEffect65(() => {
     if (!anchor) return;
     const outside = (event) => {
       if (!menu.current?.contains(event.target) && !trigger.current?.contains(event.target)) setAnchor(null);
@@ -35790,8 +36212,8 @@ function DeviceMenu({ device, items }) {
       window.visualViewport?.removeEventListener("scroll", moved);
     };
   }, [anchor]);
-  return /* @__PURE__ */ jsxs102(Fragment46, { children: [
-    /* @__PURE__ */ jsx115(
+  return /* @__PURE__ */ jsxs103(Fragment46, { children: [
+    /* @__PURE__ */ jsx116(
       "button",
       {
         ref: trigger,
@@ -35808,10 +36230,10 @@ function DeviceMenu({ device, items }) {
           const box = trigger.current.getBoundingClientRect();
           setAnchor({ top: Math.max(8, Math.min(box.bottom + 4, window.innerHeight - items.length * 36 - 16)), left: Math.max(8, Math.min(box.right - 220, window.innerWidth - 228)) });
         },
-        children: /* @__PURE__ */ jsx115(Ellipsis3, { "aria-hidden": "true" })
+        children: /* @__PURE__ */ jsx116(Ellipsis3, { "aria-hidden": "true" })
       }
     ),
-    anchor && createPortal11(/* @__PURE__ */ jsx115(
+    anchor && createPortal12(/* @__PURE__ */ jsx116(
       "div",
       {
         ref: menu,
@@ -35820,9 +36242,9 @@ function DeviceMenu({ device, items }) {
         role: "menu",
         "aria-label": device.name,
         style: { position: "fixed", ...anchor },
-        children: items.map((item) => /* @__PURE__ */ jsxs102("div", { className: "thread-map-device-menu-row", "data-separated": item.separator || void 0, children: [
-          item.separator ? /* @__PURE__ */ jsx115("span", { role: "separator", className: "sr-only" }) : null,
-          /* @__PURE__ */ jsx115(
+        children: items.map((item) => /* @__PURE__ */ jsxs103("div", { className: "thread-map-device-menu-row", "data-separated": item.separator || void 0, children: [
+          item.separator ? /* @__PURE__ */ jsx116("span", { role: "separator", className: "sr-only" }) : null,
+          /* @__PURE__ */ jsx116(
             "button",
             {
               role: "menuitem",
@@ -35836,38 +36258,38 @@ function DeviceMenu({ device, items }) {
               children: item.label
             }
           ),
-          item.disabledReason ? /* @__PURE__ */ jsx115(ErrorMark, { kind: "unavailable", message: item.disabledReason }) : null
+          item.disabledReason ? /* @__PURE__ */ jsx116(ErrorMark, { kind: "unavailable", message: item.disabledReason }) : null
         ] }, item.id))
       }
     ), document.body)
   ] });
 }
 function DeviceReadings({ extra }) {
-  return /* @__PURE__ */ jsxs102("span", { className: "thread-map-device-readings", children: [
-    extra.syncing && /* @__PURE__ */ jsx115("i", { className: "thread-map-sync", role: "img", "aria-label": translate("workbench.threadMapSyncing") }),
-    extra.latencyMs != null && /* @__PURE__ */ jsxs102("span", { children: [
+  return /* @__PURE__ */ jsxs103("span", { className: "thread-map-device-readings", children: [
+    extra.syncing && /* @__PURE__ */ jsx116("i", { className: "thread-map-sync", role: "img", "aria-label": translate("workbench.threadMapSyncing") }),
+    extra.latencyMs != null && /* @__PURE__ */ jsxs103("span", { children: [
       Math.round(extra.latencyMs),
       " ms"
     ] }),
-    extra.runtimeVersion && /* @__PURE__ */ jsxs102("span", { children: [
+    extra.runtimeVersion && /* @__PURE__ */ jsxs103("span", { children: [
       "v",
       extra.runtimeVersion.replace(/^v/, "")
     ] }),
-    extra.updateAvailable && /* @__PURE__ */ jsx115("span", { className: "thread-map-update", children: translate("workbench.threadMapUpdate") }),
-    extra.runningCount != null && extra.runningCount > 0 && /* @__PURE__ */ jsx115("span", { children: translate("workbench.threadMapRunningCount", { count: extra.runningCount }) }),
-    extra.waitingCount != null && extra.waitingCount > 0 && /* @__PURE__ */ jsxs102("span", { className: "thread-map-waiting-count", "aria-label": translate("workbench.threadMapWaitingCount", { count: extra.waitingCount }), children: [
-      /* @__PURE__ */ jsx115(StatusMark, { status: "waiting" }),
+    extra.updateAvailable && /* @__PURE__ */ jsx116("span", { className: "thread-map-update", children: translate("workbench.threadMapUpdate") }),
+    extra.runningCount != null && extra.runningCount > 0 && /* @__PURE__ */ jsx116("span", { children: translate("workbench.threadMapRunningCount", { count: extra.runningCount }) }),
+    extra.waitingCount != null && extra.waitingCount > 0 && /* @__PURE__ */ jsxs103("span", { className: "thread-map-waiting-count", "aria-label": translate("workbench.threadMapWaitingCount", { count: extra.waitingCount }), children: [
+      /* @__PURE__ */ jsx116(StatusMark, { status: "waiting" }),
       extra.waitingCount
     ] }),
-    extra.todayCostUsd != null && /* @__PURE__ */ jsx115("span", { children: translate("workbench.threadMapTodayCost", { usd: formatCompactUsd(extra.todayCostUsd) }) })
+    extra.todayCostUsd != null && /* @__PURE__ */ jsx116("span", { children: translate("workbench.threadMapTodayCost", { usd: formatCompactUsd(extra.todayCostUsd) }) })
   ] });
 }
 function MapLegend({ compact, inline = false, children: children2 }) {
-  const trigger = useRef69(null), dialog = useRef69(null);
-  const [anchor, setAnchor] = useState87(null);
+  const trigger = useRef70(null), dialog = useRef70(null);
+  const [anchor, setAnchor] = useState88(null);
   const close = () => setAnchor(null);
   useModalFocus(dialog, Boolean(anchor), close);
-  useEffect64(() => {
+  useEffect65(() => {
     if (!anchor) return;
     const outside = (event) => {
       if (!dialog.current?.contains(event.target) && !trigger.current?.contains(event.target)) close();
@@ -35881,17 +36303,17 @@ function MapLegend({ compact, inline = false, children: children2 }) {
       document.removeEventListener("pointerdown", outside);
     };
   }, [anchor]);
-  if (!compact) return /* @__PURE__ */ jsx115("div", { className: "thread-map-legend", children: children2 });
-  return /* @__PURE__ */ jsxs102("div", { className: "thread-map-legend-footer", children: [
-    /* @__PURE__ */ jsx115("button", { type: "button", ref: trigger, "aria-haspopup": "dialog", "aria-expanded": Boolean(anchor), onClick: () => {
+  if (!compact) return /* @__PURE__ */ jsx116("div", { className: "thread-map-legend", children: children2 });
+  return /* @__PURE__ */ jsxs103("div", { className: "thread-map-legend-footer", children: [
+    /* @__PURE__ */ jsx116("button", { type: "button", ref: trigger, "aria-haspopup": "dialog", "aria-expanded": Boolean(anchor), onClick: () => {
       if (anchor) {
         close();
         return;
       }
       const box = trigger.current.getBoundingClientRect();
       setAnchor({ left: Math.max(8, Math.min(box.left, window.innerWidth - 368)), bottom: inline ? Math.max(8, window.innerHeight - box.bottom - 210) : window.innerHeight - box.top + 6 });
-    }, "aria-label": translate("workbench.threadMapLegend"), title: translate("workbench.threadMapLegend"), children: inline ? /* @__PURE__ */ jsx115(Info3, { "aria-hidden": "true" }) : translate("workbench.threadMapLegend") }),
-    anchor && createPortal11(/* @__PURE__ */ jsxs102(
+    }, "aria-label": translate("workbench.threadMapLegend"), title: translate("workbench.threadMapLegend"), children: inline ? /* @__PURE__ */ jsx116(Info4, { "aria-hidden": "true" }) : translate("workbench.threadMapLegend") }),
+    anchor && createPortal12(/* @__PURE__ */ jsxs103(
       "div",
       {
         ref: dialog,
@@ -35902,8 +36324,8 @@ function MapLegend({ compact, inline = false, children: children2 }) {
         className: "thread-graph-dialog thread-map thread-map-legend-popover",
         style: { position: "fixed", ...anchor },
         children: [
-          /* @__PURE__ */ jsx115("div", { className: "thread-map-legend", children: children2 }),
-          /* @__PURE__ */ jsx115("button", { type: "button", onClick: close, children: translate("workbench.close") })
+          /* @__PURE__ */ jsx116("div", { className: "thread-map-legend", children: children2 }),
+          /* @__PURE__ */ jsx116("button", { type: "button", onClick: close, children: translate("workbench.close") })
         ]
       }
     ), document.body)
@@ -36190,7 +36612,7 @@ function mapTipData(node, hours = 24, extra) {
 }
 
 // src/components/threadMap/MapTooltip.tsx
-import { Fragment as Fragment47, jsx as jsx116, jsxs as jsxs103 } from "react/jsx-runtime";
+import { Fragment as Fragment47, jsx as jsx117, jsxs as jsxs104 } from "react/jsx-runtime";
 function placeMapTooltip(anchor, tip, viewport) {
   const gap = 8, left = viewport.x + gap, top = viewport.y + gap;
   const right = viewport.x + viewport.width - gap, bottom = viewport.y + viewport.height - gap;
@@ -36215,7 +36637,7 @@ var icons = {
 };
 function Metric({ metric }) {
   const Icon = icons[metric.kind];
-  return /* @__PURE__ */ jsxs103(
+  return /* @__PURE__ */ jsxs104(
     "span",
     {
       className: "thread-map-tip-metric",
@@ -36224,8 +36646,8 @@ function Metric({ metric }) {
       "aria-label": metric.label,
       title: metric.label,
       children: [
-        /* @__PURE__ */ jsx116(Icon, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx116("span", { children: metric.kind === "cost" ? metric.value.replace("$", "").trim() : metric.value })
+        /* @__PURE__ */ jsx117(Icon, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx117("span", { children: metric.kind === "cost" ? metric.value.replace("$", "").trim() : metric.value })
       ]
     }
   );
@@ -36235,39 +36657,39 @@ function MapTipContent({ data }) {
   const count = data.metrics.find((metric) => metric.kind === "threads");
   const metrics = data.metrics.filter((metric) => metric.kind !== "threads");
   const peak = Math.max(1, ...data.hourly ?? []);
-  return /* @__PURE__ */ jsxs103(Fragment47, { children: [
-    /* @__PURE__ */ jsxs103("div", { className: "thread-map-tip-header", children: [
-      data.status && /* @__PURE__ */ jsx116(StatusMark, { status: data.status }),
-      data.agent ? /* @__PURE__ */ jsx116(
+  return /* @__PURE__ */ jsxs104(Fragment47, { children: [
+    /* @__PURE__ */ jsxs104("div", { className: "thread-map-tip-header", children: [
+      data.status && /* @__PURE__ */ jsx117(StatusMark, { status: data.status }),
+      data.agent ? /* @__PURE__ */ jsx117(
         "span",
         {
           className: "thread-map-tip-agent",
           role: "img",
           "aria-label": data.agentLabel,
           title: data.agentLabel,
-          children: /* @__PURE__ */ jsx116(AgentChip, { agent: data.agent })
+          children: /* @__PURE__ */ jsx117(AgentChip, { agent: data.agent })
         }
-      ) : data.kind === "device" ? /* @__PURE__ */ jsx116(Monitor2, { "aria-hidden": "true" }) : data.kind === "workspace" ? /* @__PURE__ */ jsx116(Folder3, { "aria-hidden": "true" }) : null,
-      /* @__PURE__ */ jsx116("b", { title: data.title, children: data.title }),
-      count && /* @__PURE__ */ jsx116(Metric, { metric: count })
+      ) : data.kind === "device" ? /* @__PURE__ */ jsx117(Monitor2, { "aria-hidden": "true" }) : data.kind === "workspace" ? /* @__PURE__ */ jsx117(Folder3, { "aria-hidden": "true" }) : null,
+      /* @__PURE__ */ jsx117("b", { title: data.title, children: data.title }),
+      count && /* @__PURE__ */ jsx117(Metric, { metric: count })
     ] }),
-    data.subtitle && /* @__PURE__ */ jsx116("p", { className: "thread-map-tip-subtitle", title: data.subtitle, children: data.subtitle }),
-    metrics.length > 0 && /* @__PURE__ */ jsx116(
+    data.subtitle && /* @__PURE__ */ jsx117("p", { className: "thread-map-tip-subtitle", title: data.subtitle, children: data.subtitle }),
+    metrics.length > 0 && /* @__PURE__ */ jsx117(
       "div",
       {
         className: "thread-map-tip-metrics",
         style: { "--metrics": metrics.length },
-        children: metrics.map((metric) => /* @__PURE__ */ jsx116(Metric, { metric }, metric.kind))
+        children: metrics.map((metric) => /* @__PURE__ */ jsx117(Metric, { metric }, metric.kind))
       }
     ),
-    data.hourly && /* @__PURE__ */ jsx116(
+    data.hourly && /* @__PURE__ */ jsx117(
       "div",
       {
         className: "thread-map-tip-bars",
         "data-empty-series": data.hourly.every((value) => value === 0) || void 0,
         role: "img",
         "aria-label": `${translate("workbench.threadMapStatRecent", { hours: 24 })} \xB7 ${translate("workbench.threadMapLegendHourly")}`,
-        children: data.hourly.map((value, i) => /* @__PURE__ */ jsx116(
+        children: data.hourly.map((value, i) => /* @__PURE__ */ jsx117(
           "i",
           {
             "data-empty": value === 0 || void 0,
@@ -36278,9 +36700,9 @@ function MapTipContent({ data }) {
         ))
       }
     ),
-    data.prompt && /* @__PURE__ */ jsx116("p", { className: "thread-map-tip-prompt", children: data.prompt }),
-    data.details && /* @__PURE__ */ jsx116("p", { className: "thread-map-tip-footer", children: data.details }),
-    data.footer && /* @__PURE__ */ jsx116("p", { className: "thread-map-tip-footer", children: data.footer })
+    data.prompt && /* @__PURE__ */ jsx117("p", { className: "thread-map-tip-prompt", children: data.prompt }),
+    data.details && /* @__PURE__ */ jsx117("p", { className: "thread-map-tip-footer", children: data.details }),
+    data.footer && /* @__PURE__ */ jsx117("p", { className: "thread-map-tip-footer", children: data.footer })
   ] });
 }
 function MapTooltip({
@@ -36295,16 +36717,16 @@ function MapTooltip({
   onLeave
 }) {
   useI18n();
-  const element = useRef70(null), close = useRef70(onClose);
+  const element = useRef71(null), close = useRef71(onClose);
   close.current = onClose;
   const id = useId9();
-  const [effectiveTheme, setEffectiveTheme] = useState88(
+  const [effectiveTheme, setEffectiveTheme] = useState89(
     () => document.documentElement.dataset.themeEffective
   );
-  const [position, setPosition] = useState88(
+  const [position, setPosition] = useState89(
     null
   );
-  const [viewportWidth, setViewportWidth] = useState88(
+  const [viewportWidth, setViewportWidth] = useState89(
     () => window.visualViewport?.width ?? innerWidth
   );
   const data = node ? mapTipData(node, hours, extra) : null;
@@ -36390,7 +36812,7 @@ function MapTooltip({
       window.visualViewport?.removeEventListener("scroll", update);
     };
   }, [anchor, trigger, node?.thread?.agent]);
-  useEffect65(() => {
+  useEffect66(() => {
     const key = (event) => {
       if (event.key === "Escape" && !event.defaultPrevented) {
         event.preventDefault();
@@ -36400,8 +36822,8 @@ function MapTooltip({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, []);
-  return createPortal12(
-    /* @__PURE__ */ jsx116(
+  return createPortal13(
+    /* @__PURE__ */ jsx117(
       "div",
       {
         ref: element,
@@ -36419,9 +36841,9 @@ function MapTooltip({
           visibility: position ? "visible" : "hidden",
           width: Math.max(0, Math.min(300, viewportWidth - 16))
         },
-        children: data ? /* @__PURE__ */ jsx116(MapTipContent, { data }) : /* @__PURE__ */ jsxs103(Fragment47, { children: [
-          /* @__PURE__ */ jsx116("div", { className: "thread-map-tip-header", children: /* @__PURE__ */ jsx116("b", { children: lines[0] }) }),
-          lines.slice(1).map((line, i) => /* @__PURE__ */ jsx116("p", { className: "thread-map-tip-subtitle", children: line }, i))
+        children: data ? /* @__PURE__ */ jsx117(MapTipContent, { data }) : /* @__PURE__ */ jsxs104(Fragment47, { children: [
+          /* @__PURE__ */ jsx117("div", { className: "thread-map-tip-header", children: /* @__PURE__ */ jsx117("b", { children: lines[0] }) }),
+          lines.slice(1).map((line, i) => /* @__PURE__ */ jsx117("p", { className: "thread-map-tip-subtitle", children: line }, i))
         ] })
       }
     ),
@@ -36430,13 +36852,13 @@ function MapTooltip({
 }
 
 // src/components/threadMap/DenseMap.tsx
-import { createPortal as createPortal13 } from "react-dom";
+import { createPortal as createPortal14 } from "react-dom";
 import {
   Fragment as Fragment49,
   memo as memo12,
-  useRef as useRef72,
-  useState as useState90,
-  useEffect as useEffect66
+  useRef as useRef73,
+  useState as useState91,
+  useEffect as useEffect67
 } from "react";
 import {
   ArrowUpCircle,
@@ -36770,28 +37192,28 @@ var DenseLayout = class {
 };
 
 // src/components/threadMap/ReadableMap.tsx
-import { memo as memo11, useRef as useRef71, useState as useState89 } from "react";
+import { memo as memo11, useRef as useRef72, useState as useState90 } from "react";
 import { ArrowUpRight, ChevronRight as ChevronRight11, Folder as Folder4, Layers as Layers2, Monitor as Monitor3 } from "lucide-react";
-import { Fragment as Fragment48, jsx as jsx117, jsxs as jsxs104 } from "react/jsx-runtime";
+import { Fragment as Fragment48, jsx as jsx118, jsxs as jsxs105 } from "react/jsx-runtime";
 var inset = (r) => ({ x: r.x + 3, y: r.y + 3, width: Math.max(0, r.width - 6), height: Math.max(0, r.height - 6) });
 var kindFor = (node) => node.kind === "workspace" || node.kind === "thread" ? "threads" : node.kind === "device" ? "workspaces" : "devices";
 var status = (node) => isWaiting(node.thread) ? "waiting" : isLive(node.thread) ? "running" : node.thread.failed ? "failed" : node.thread.interrupted ? "interrupted" : node.thread.unread ? "unread" : "idle";
 function OverflowMarks({ overflow }) {
-  return /* @__PURE__ */ jsxs104("span", { className: "thread-map-overflow-marks", children: [
-    overflow.waiting > 0 && /* @__PURE__ */ jsxs104("span", { children: [
-      /* @__PURE__ */ jsx117(StatusMark, { status: "waiting" }),
+  return /* @__PURE__ */ jsxs105("span", { className: "thread-map-overflow-marks", children: [
+    overflow.waiting > 0 && /* @__PURE__ */ jsxs105("span", { children: [
+      /* @__PURE__ */ jsx118(StatusMark, { status: "waiting" }),
       translate("workbench.threadMapWaitingCount", { count: overflow.waiting })
     ] }),
-    overflow.running > 0 && /* @__PURE__ */ jsxs104("span", { children: [
-      /* @__PURE__ */ jsx117(StatusMark, { status: "running" }),
+    overflow.running > 0 && /* @__PURE__ */ jsxs105("span", { children: [
+      /* @__PURE__ */ jsx118(StatusMark, { status: "running" }),
       translate("workbench.threadMapRunningCount", { count: overflow.running })
     ] }),
-    overflow.failed > 0 && /* @__PURE__ */ jsxs104("span", { children: [
-      /* @__PURE__ */ jsx117(StatusMark, { status: "failed" }),
+    overflow.failed > 0 && /* @__PURE__ */ jsxs105("span", { children: [
+      /* @__PURE__ */ jsx118(StatusMark, { status: "failed" }),
       overflow.failed
     ] }),
-    overflow.unread > 0 && /* @__PURE__ */ jsxs104("span", { children: [
-      /* @__PURE__ */ jsx117(StatusMark, { status: "unread" }),
+    overflow.unread > 0 && /* @__PURE__ */ jsxs105("span", { children: [
+      /* @__PURE__ */ jsx118(StatusMark, { status: "unread" }),
       overflow.unread
     ] })
   ] });
@@ -36808,7 +37230,7 @@ var ThreadRow = memo11(function ThreadRow2({ node, dimmed, current, opening, onO
     thread.priceEstimate ? formatCompactUsd(thread.priceEstimate.totalUsd) : null,
     at ? relativeCache(at) : null
   ].filter(Boolean).join(" \xB7 ");
-  return /* @__PURE__ */ jsxs104(
+  return /* @__PURE__ */ jsxs105(
     "div",
     {
       className: "thread-map-list-row",
@@ -36819,12 +37241,12 @@ var ThreadRow = memo11(function ThreadRow2({ node, dimmed, current, opening, onO
       "aria-busy": opening || void 0,
       "data-dimmed": dimmed || void 0,
       children: [
-        /* @__PURE__ */ jsx117("a", { className: "thread-map-tile-link", href: thread.href, "aria-label": [thread.title, opening ? translate("workbench.openingThread") : navigationStatusLabel(status(node)), metadata].filter(Boolean).join(" \xB7 "), "aria-current": current ? "page" : void 0, "aria-busy": opening || void 0, onClick: onOpen(thread), ...hover([thread.title]) }),
-        /* @__PURE__ */ jsx117("span", { className: "thread-map-list-agent-slot", children: /* @__PURE__ */ jsx117(AgentChip, { agent: thread.agent }) }),
-        /* @__PURE__ */ jsx117("span", { className: "thread-map-list-status-slot", children: opening ? /* @__PURE__ */ jsx117("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx117(StatusMark, { status: status(node) }) }),
-        /* @__PURE__ */ jsx117("b", { className: "thread-map-list-title", children: thread.title }),
-        /* @__PURE__ */ jsx117("span", { className: "thread-map-list-row-meta", title: metadata, children: metadata }),
-        onQuickLook && /* @__PURE__ */ jsx117("button", { type: "button", className: "thread-map-list-info", onClick: () => onQuickLook(thread.key), "aria-label": translate("workbench.threadMapQuickLook", { title: thread.title }), children: "\u24D8" })
+        /* @__PURE__ */ jsx118("a", { className: "thread-map-tile-link", href: thread.href, "aria-label": [thread.title, opening ? translate("workbench.openingThread") : navigationStatusLabel(status(node)), metadata].filter(Boolean).join(" \xB7 "), "aria-current": current ? "page" : void 0, "aria-busy": opening || void 0, onClick: onOpen(thread), ...hover([thread.title]) }),
+        /* @__PURE__ */ jsx118("span", { className: "thread-map-list-agent-slot", children: /* @__PURE__ */ jsx118(AgentChip, { agent: thread.agent }) }),
+        /* @__PURE__ */ jsx118("span", { className: "thread-map-list-status-slot", children: opening ? /* @__PURE__ */ jsx118("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx118(StatusMark, { status: status(node) }) }),
+        /* @__PURE__ */ jsx118("b", { className: "thread-map-list-title", children: thread.title }),
+        /* @__PURE__ */ jsx118("span", { className: "thread-map-list-row-meta", title: metadata, children: metadata }),
+        onQuickLook && /* @__PURE__ */ jsx118("button", { type: "button", className: "thread-map-list-info", onClick: () => onQuickLook(thread.key), "aria-label": translate("workbench.threadMapQuickLook", { title: thread.title }), children: "\u24D8" })
       ]
     }
   );
@@ -36832,32 +37254,32 @@ var ThreadRow = memo11(function ThreadRow2({ node, dimmed, current, opening, onO
 function ReadableMap(props) {
   useI18n();
   const { current, bounds, hours, currentKey, openingKey, frozen, version, query, matches, extras, cached, navigate, expand, onOpen, onQuickLook, hover } = props;
-  const cache = useRef71(new ReadableSelection());
-  const previousVersion = useRef71(version);
+  const cache = useRef72(new ReadableSelection());
+  const previousVersion = useRef72(version);
   if (previousVersion.current !== version) {
     cache.current.clear();
     previousVersion.current = version;
   }
-  const [listFor, setListFor] = useState89(null);
-  const listRef = useRef71(null);
+  const [listFor, setListFor] = useState90(null);
+  const listRef = useRef72(null);
   useAgentArt(listRef, [listFor, current.id, version]);
   const targets = [];
   const addTarget = (id, rect, offset) => targets.push({ id, rect: { ...rect, x: rect.x + offset.x, y: rect.y + offset.y } });
-  const currentRef = useRef71(props);
+  const currentRef = useRef72(props);
   currentRef.current = props;
-  const rowOpen = useRef71((thread) => (event) => currentRef.current.onOpen(thread)(event));
+  const rowOpen = useRef72((thread) => (event) => currentRef.current.onOpen(thread)(event));
   const dim = (node) => Boolean(query.trim()) && !matches(node);
   const list = (node, rect, offset) => {
     const items = cache.current.ordered(`${version}:${node.id}`, node.children.filter((child) => child.kind !== "compressed"));
     const older = node.children.filter((child) => child.kind === "compressed");
     const threads = items.every((child) => child.kind === "thread");
-    return /* @__PURE__ */ jsxs104("section", { ref: listRef, className: "thread-map-readable-list", style: { left: rect.x, top: rect.y, width: rect.width, height: rect.height }, "aria-label": translate("workbench.threadMapAllThreads"), children: [
-      /* @__PURE__ */ jsxs104("div", { className: "thread-map-list-heading", children: [
-        /* @__PURE__ */ jsx117(Layers2, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx117("b", { children: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo") }),
-        /* @__PURE__ */ jsx117("span", { children: items.length })
+    return /* @__PURE__ */ jsxs105("section", { ref: listRef, className: "thread-map-readable-list", style: { left: rect.x, top: rect.y, width: rect.width, height: rect.height }, "aria-label": translate("workbench.threadMapAllThreads"), children: [
+      /* @__PURE__ */ jsxs105("div", { className: "thread-map-list-heading", children: [
+        /* @__PURE__ */ jsx118(Layers2, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx118("b", { children: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo") }),
+        /* @__PURE__ */ jsx118("span", { children: items.length })
       ] }),
-      /* @__PURE__ */ jsxs104(MapScrollList, { label: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo"), children: [
+      /* @__PURE__ */ jsxs105(MapScrollList, { label: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo"), children: [
         threads ? (() => {
           const groups = [
             { id: "waiting", label: translate("workbench.waitingForYou"), items: [] },
@@ -36872,30 +37294,30 @@ function ReadableMap(props) {
           let y = rect.y + 34;
           return groups.filter((group) => group.items.length > 0).map((group) => {
             y += 24;
-            return /* @__PURE__ */ jsxs104("div", { className: "thread-map-list-status-group", "data-list-group": group.id, role: "group", "aria-label": group.label, children: [
-              /* @__PURE__ */ jsxs104("h3", { className: "thread-map-list-status-heading", children: [
-                /* @__PURE__ */ jsx117("span", { children: group.label }),
-                /* @__PURE__ */ jsx117("small", { children: group.items.length })
+            return /* @__PURE__ */ jsxs105("div", { className: "thread-map-list-status-group", "data-list-group": group.id, role: "group", "aria-label": group.label, children: [
+              /* @__PURE__ */ jsxs105("h3", { className: "thread-map-list-status-heading", children: [
+                /* @__PURE__ */ jsx118("span", { children: group.label }),
+                /* @__PURE__ */ jsx118("small", { children: group.items.length })
               ] }),
               group.items.map((item) => {
                 addTarget(item.id, { x: rect.x + 8, y, width: rect.width - 16, height: 40 }, offset);
                 y += 40;
-                return /* @__PURE__ */ jsx117(ThreadRow, { node: item, dimmed: dim(item), current: item.thread.key === currentKey, opening: item.thread.key === openingKey, onOpen: rowOpen.current, onQuickLook, hover }, item.id);
+                return /* @__PURE__ */ jsx118(ThreadRow, { node: item, dimmed: dim(item), current: item.thread.key === currentKey, opening: item.thread.key === openingKey, onOpen: rowOpen.current, onQuickLook, hover }, item.id);
               })
             ] }, group.id);
           });
         })() : items.map((item, index) => {
           addTarget(item.id, { x: rect.x + 10, y: rect.y + 34 + index * 68, width: rect.width - 20, height: 64 }, offset);
-          return /* @__PURE__ */ jsxs104("button", { type: "button", className: "thread-map-list-group", "data-map-id": item.id, onClick: () => navigate(item), children: [
-            item.kind === "device" ? /* @__PURE__ */ jsx117(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx117(Folder4, { "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx117("b", { children: item.label }),
-            /* @__PURE__ */ jsx117("span", { children: translate("workbench.threadMapThreads", { count: item.threads }) }),
-            /* @__PURE__ */ jsx117(ChevronRight11, { "aria-hidden": "true" })
+          return /* @__PURE__ */ jsxs105("button", { type: "button", className: "thread-map-list-group", "data-map-id": item.id, onClick: () => navigate(item), children: [
+            item.kind === "device" ? /* @__PURE__ */ jsx118(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx118(Folder4, { "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx118("b", { children: item.label }),
+            /* @__PURE__ */ jsx118("span", { children: translate("workbench.threadMapThreads", { count: item.threads }) }),
+            /* @__PURE__ */ jsx118(ChevronRight11, { "aria-hidden": "true" })
           ] }, item.id);
         }),
-        older.map((item) => /* @__PURE__ */ jsxs104("button", { type: "button", className: "thread-map-list-older", onClick: () => expand(item), children: [
+        older.map((item) => /* @__PURE__ */ jsxs105("button", { type: "button", className: "thread-map-list-older", onClick: () => expand(item), children: [
           item.label,
-          /* @__PURE__ */ jsx117(ChevronRight11, { "aria-hidden": "true" })
+          /* @__PURE__ */ jsx118(ChevronRight11, { "aria-hidden": "true" })
         ] }, item.id))
       ] })
     ] }, `list:${node.id}`);
@@ -36910,7 +37332,7 @@ function ReadableMap(props) {
       const box = inset(rect);
       if (node.thread) {
         addTarget(node.id, box, offset);
-        return /* @__PURE__ */ jsx117(
+        return /* @__PURE__ */ jsx118(
           ThreadTile,
           {
             node,
@@ -36933,7 +37355,7 @@ function ReadableMap(props) {
       const header2 = isDevice ? 36 : 28;
       const inner = { x: 3, y: header2, width: Math.max(0, box.width - 6), height: Math.max(0, box.height - header2 - 3) };
       const unlisted = isDevice && node.device.state !== "ready" && !node.children.length;
-      return /* @__PURE__ */ jsxs104(
+      return /* @__PURE__ */ jsxs105(
         "section",
         {
           className: "thread-map-section thread-map-readable-section",
@@ -36945,21 +37367,21 @@ function ReadableMap(props) {
           "data-dimmed": dim(node) || void 0,
           style: { left: box.x, top: box.y, width: box.width, height: box.height },
           children: [
-            /* @__PURE__ */ jsxs104("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
-              /* @__PURE__ */ jsxs104("button", { type: "button", className: "thread-map-section-head", onClick: (event) => navigate(node, event.currentTarget.closest("section")), ...hover([node.label]), children: [
-                isDevice ? /* @__PURE__ */ jsx117(DeviceStateMark, {}) : /* @__PURE__ */ jsx117(Folder4, { "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx117("span", { className: "thread-map-section-label", children: node.label }),
-                isDevice && extra && box.width > 320 && /* @__PURE__ */ jsx117(DeviceReadings, { extra }),
-                /* @__PURE__ */ jsxs104("span", { className: "thread-map-section-count", children: [
-                  node.running > 0 && /* @__PURE__ */ jsx117("i", { className: "thread-map-running-dot" }),
+            /* @__PURE__ */ jsxs105("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
+              /* @__PURE__ */ jsxs105("button", { type: "button", className: "thread-map-section-head", onClick: (event) => navigate(node, event.currentTarget.closest("section")), ...hover([node.label]), children: [
+                isDevice ? /* @__PURE__ */ jsx118(DeviceStateMark, {}) : /* @__PURE__ */ jsx118(Folder4, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx118("span", { className: "thread-map-section-label", children: node.label }),
+                isDevice && extra && box.width > 320 && /* @__PURE__ */ jsx118(DeviceReadings, { extra }),
+                /* @__PURE__ */ jsxs105("span", { className: "thread-map-section-count", children: [
+                  node.running > 0 && /* @__PURE__ */ jsx118("i", { className: "thread-map-running-dot" }),
                   node.threads
                 ] }),
-                box.width > 220 && node.usd > 0 && /* @__PURE__ */ jsx117("span", { className: "thread-map-section-usd", children: formatCompactUsd(node.usd) })
+                box.width > 220 && node.usd > 0 && /* @__PURE__ */ jsx118("span", { className: "thread-map-section-usd", children: formatCompactUsd(node.usd) })
               ] }),
-              isDevice && extra?.menuItems?.length ? /* @__PURE__ */ jsx117(DeviceMenu, { device: node.device, items: extra.menuItems }) : null,
-              isDevice && extra?.metrics && /* @__PURE__ */ jsx117("span", { className: "thread-map-metrics", children: extra.metrics })
+              isDevice && extra?.menuItems?.length ? /* @__PURE__ */ jsx118(DeviceMenu, { device: node.device, items: extra.menuItems }) : null,
+              isDevice && extra?.metrics && /* @__PURE__ */ jsx118("span", { className: "thread-map-metrics", children: extra.metrics })
             ] }),
-            unlisted ? /* @__PURE__ */ jsx117("button", { type: "button", className: "thread-map-unlisted", onClick: () => props.onRetry?.(node.device.id), children: translate(node.device.state === "loading" ? "workbench.threadMapLoading" : "workbench.threadMapRetry") }) : /* @__PURE__ */ jsx117("div", { className: "thread-map-preview", children: render(node, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) })
+            unlisted ? /* @__PURE__ */ jsx118("button", { type: "button", className: "thread-map-unlisted", onClick: () => props.onRetry?.(node.device.id), children: translate(node.device.state === "loading" ? "workbench.threadMapLoading" : "workbench.threadMapRetry") }) : /* @__PURE__ */ jsx118("div", { className: "thread-map-preview", children: render(node, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) })
           ]
         },
         node.id
@@ -36976,17 +37398,17 @@ function ReadableMap(props) {
           setListFor(parent.id);
         }
       };
-      const header2 = /* @__PURE__ */ jsxs104(Fragment48, { children: [
-        /* @__PURE__ */ jsxs104("span", { className: "thread-map-overflow-title", children: [
-          /* @__PURE__ */ jsx117(Layers2, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx117("b", { children: label }),
-          /* @__PURE__ */ jsx117(ArrowUpRight, { "aria-hidden": "true" })
+      const header2 = /* @__PURE__ */ jsxs105(Fragment48, { children: [
+        /* @__PURE__ */ jsxs105("span", { className: "thread-map-overflow-title", children: [
+          /* @__PURE__ */ jsx118(Layers2, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx118("b", { children: label }),
+          /* @__PURE__ */ jsx118(ArrowUpRight, { "aria-hidden": "true" })
         ] }),
-        overflow.older > 0 && /* @__PURE__ */ jsx117("small", { children: translate("workbench.threadMapEarlier", { count: overflow.older }) }),
-        /* @__PURE__ */ jsx117(OverflowMarks, { overflow })
+        overflow.older > 0 && /* @__PURE__ */ jsx118("small", { children: translate("workbench.threadMapEarlier", { count: overflow.older }) }),
+        /* @__PURE__ */ jsx118(OverflowMarks, { overflow })
       ] });
       const roomy = box.width >= 160 && box.height >= 180;
-      result.push(roomy ? /* @__PURE__ */ jsxs104(
+      result.push(roomy ? /* @__PURE__ */ jsxs105(
         "section",
         {
           "data-map-id": id,
@@ -36998,8 +37420,8 @@ function ReadableMap(props) {
             if (!event.target.closest("button, a, .thread-map-scroll-track")) zoom();
           },
           children: [
-            /* @__PURE__ */ jsx117("button", { type: "button", className: "thread-map-overflow-open", onClick: zoom, "aria-label": label, ...hover([label]), children: header2 }),
-            /* @__PURE__ */ jsx117(MapScrollList, { label, children: /* @__PURE__ */ jsx117("div", { className: "thread-map-overflow-items", onKeyDown: (event) => {
+            /* @__PURE__ */ jsx118("button", { type: "button", className: "thread-map-overflow-open", onClick: zoom, "aria-label": label, ...hover([label]), children: header2 }),
+            /* @__PURE__ */ jsx118(MapScrollList, { label, children: /* @__PURE__ */ jsx118("div", { className: "thread-map-overflow-items", onKeyDown: (event) => {
               if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
               const controls = [...event.currentTarget.querySelectorAll("a, button")];
               const next = controls[controls.indexOf(document.activeElement) + (event.key === "ArrowDown" ? 1 : -1)];
@@ -37008,7 +37430,7 @@ function ReadableMap(props) {
                 event.stopPropagation();
                 next.focus();
               }
-            }, children: cache.current.ordered(`${version}:${parent.id}`, overflow.nodes).map((item) => item.thread ? /* @__PURE__ */ jsxs104(
+            }, children: cache.current.ordered(`${version}:${parent.id}`, overflow.nodes).map((item) => item.thread ? /* @__PURE__ */ jsxs105(
               "a",
               {
                 className: "thread-map-overflow-row",
@@ -37019,25 +37441,25 @@ function ReadableMap(props) {
                 onClick: onOpen(item.thread),
                 ...hover([item.label]),
                 children: [
-                  item.thread.key === openingKey ? /* @__PURE__ */ jsx117("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx117(StatusMark, { status: status(item) }),
-                  /* @__PURE__ */ jsx117("span", { children: item.label }),
-                  item.usd > 0 && /* @__PURE__ */ jsx117("small", { children: formatCompactUsd(item.usd) })
+                  item.thread.key === openingKey ? /* @__PURE__ */ jsx118("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx118(StatusMark, { status: status(item) }),
+                  /* @__PURE__ */ jsx118("span", { children: item.label }),
+                  item.usd > 0 && /* @__PURE__ */ jsx118("small", { children: formatCompactUsd(item.usd) })
                 ]
               },
               item.id
-            ) : /* @__PURE__ */ jsxs104("button", { type: "button", className: "thread-map-overflow-row", "data-map-id": item.id, onClick: () => {
+            ) : /* @__PURE__ */ jsxs105("button", { type: "button", className: "thread-map-overflow-row", "data-map-id": item.id, onClick: () => {
               for (const child of parent.children) if (child.kind === "compressed" && child.hiddenNodes?.some((hidden) => hidden.id === item.id)) expand(child);
               navigate(item);
             }, ...hover([item.label]), children: [
-              item.kind === "device" ? /* @__PURE__ */ jsx117(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx117(Folder4, { "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx117("span", { children: item.label }),
-              /* @__PURE__ */ jsx117("small", { children: item.threads }),
-              /* @__PURE__ */ jsx117(ChevronRight11, { "aria-hidden": "true" })
+              item.kind === "device" ? /* @__PURE__ */ jsx118(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx118(Folder4, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx118("span", { children: item.label }),
+              /* @__PURE__ */ jsx118("small", { children: item.threads }),
+              /* @__PURE__ */ jsx118(ChevronRight11, { "aria-hidden": "true" })
             ] }, item.id)) }) })
           ]
         },
         id
-      ) : /* @__PURE__ */ jsxs104(
+      ) : /* @__PURE__ */ jsxs105(
         "button",
         {
           "data-map-id": id,
@@ -37051,7 +37473,7 @@ function ReadableMap(props) {
           ...hover([label, ...overflow.recent]),
           children: [
             header2,
-            box.height >= 110 && /* @__PURE__ */ jsx117("span", { className: "thread-map-overflow-preview", children: overflow.recent.slice(0, Math.min(3, Math.floor((box.height - 70) / 17))).map((title, i) => /* @__PURE__ */ jsx117("span", { children: title }, i)) })
+            box.height >= 110 && /* @__PURE__ */ jsx118("span", { className: "thread-map-overflow-preview", children: overflow.recent.slice(0, Math.min(3, Math.floor((box.height - 70) / 17))).map((title, i) => /* @__PURE__ */ jsx118("span", { children: title }, i)) })
           ]
         },
         id
@@ -37061,11 +37483,11 @@ function ReadableMap(props) {
   };
   const content = bounds.width > 0 && bounds.height > 0 ? render(current, bounds, 0, { x: 0, y: 0 }) : null;
   props.register(targets);
-  return /* @__PURE__ */ jsx117(Fragment48, { children: content });
+  return /* @__PURE__ */ jsx118(Fragment48, { children: content });
 }
 
 // src/components/threadMap/DenseMap.tsx
-import { Fragment as Fragment50, jsx as jsx118, jsxs as jsxs105 } from "react/jsx-runtime";
+import { Fragment as Fragment50, jsx as jsx119, jsxs as jsxs106 } from "react/jsx-runtime";
 function status2(n) {
   const t2 = n.thread;
   return isWaiting(t2) ? "waiting" : isLive(t2) ? "running" : t2.failed ? "failed" : t2.interrupted ? "interrupted" : t2.unread ? "unread" : "idle";
@@ -37084,8 +37506,8 @@ var DenseTileContent = memo12(
   }) {
     useI18n();
     const t2 = node.thread, mark = status2(node), detailed = contentTier > 0;
-    return /* @__PURE__ */ jsxs105(Fragment50, { children: [
-      /* @__PURE__ */ jsx118(
+    return /* @__PURE__ */ jsxs106(Fragment50, { children: [
+      /* @__PURE__ */ jsx119(
         "a",
         {
           href: t2.href,
@@ -37097,50 +37519,50 @@ var DenseTileContent = memo12(
           ...hover(() => threadDetails(node, hours))
         }
       ),
-      /* @__PURE__ */ jsxs105("span", { className: "thread-map-dense-head", children: [
-        opening ? /* @__PURE__ */ jsx118("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx118(StatusMark, { status: mark }),
-        /* @__PURE__ */ jsx118(AgentChip, { agent: t2.agent }),
-        /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-title", children: t2.title })
+      /* @__PURE__ */ jsxs106("span", { className: "thread-map-dense-head", children: [
+        opening ? /* @__PURE__ */ jsx119("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx119(StatusMark, { status: mark }),
+        /* @__PURE__ */ jsx119(AgentChip, { agent: t2.agent }),
+        /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-title", children: t2.title })
       ] }),
-      t2.unread && mark !== "unread" && /* @__PURE__ */ jsx118("span", { className: "thread-map-dense-unread", children: /* @__PURE__ */ jsx118(StatusMark, { status: "unread" }) }),
-      detailed && /* @__PURE__ */ jsxs105("span", { className: "thread-map-dense-stats", children: [
-        t2.turns != null && /* @__PURE__ */ jsxs105(
+      t2.unread && mark !== "unread" && /* @__PURE__ */ jsx119("span", { className: "thread-map-dense-unread", children: /* @__PURE__ */ jsx119(StatusMark, { status: "unread" }) }),
+      detailed && /* @__PURE__ */ jsxs106("span", { className: "thread-map-dense-stats", children: [
+        t2.turns != null && /* @__PURE__ */ jsxs106(
           "span",
           {
             title: translate("workbench.threadMapTurns", {
               count: t2.turns
             }),
             children: [
-              /* @__PURE__ */ jsx118(ListRestart2, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx119(ListRestart2, { "aria-hidden": "true" }),
               t2.turns
             ]
           }
         ),
-        !!t2.totalMs && contentTier >= 3 && /* @__PURE__ */ jsxs105(
+        !!t2.totalMs && contentTier >= 3 && /* @__PURE__ */ jsxs106(
           "span",
           {
             title: translate("workbench.threadMapTotalRan", {
               duration: formatShortDuration(t2.totalMs)
             }),
             children: [
-              /* @__PURE__ */ jsx118(Clock32, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx119(Clock32, { "aria-hidden": "true" }),
               formatShortDuration(t2.totalMs)
             ]
           }
         ),
-        t2.priceEstimate && contentTier >= 5 && /* @__PURE__ */ jsxs105(
+        t2.priceEstimate && contentTier >= 5 && /* @__PURE__ */ jsxs106(
           "span",
           {
             title: translate("workbench.threadMapCost", {
               usd: formatCompactUsd(t2.priceEstimate.totalUsd)
             }),
             children: [
-              /* @__PURE__ */ jsx118(DollarSign3, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx119(DollarSign3, { "aria-hidden": "true" }),
               formatCompactUsd(t2.priceEstimate.totalUsd).replace(/^\$/, "")
             ]
           }
         ),
-        !!t2.children?.length && contentTier >= 2 && /* @__PURE__ */ jsxs105(
+        !!t2.children?.length && contentTier >= 2 && /* @__PURE__ */ jsxs106(
           "button",
           {
             type: "button",
@@ -37154,13 +37576,13 @@ var DenseTileContent = memo12(
               title: t2.title
             }),
             children: [
-              /* @__PURE__ */ jsx118(Bot6, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx119(Bot6, { "aria-hidden": "true" }),
               t2.children.length
             ]
           }
         )
       ] }),
-      detailed && contentTier >= 4 && onQuickLook && /* @__PURE__ */ jsx118(
+      detailed && contentTier >= 4 && onQuickLook && /* @__PURE__ */ jsx119(
         "button",
         {
           type: "button",
@@ -37180,7 +37602,7 @@ var DenseTile = memo12(
   function DenseTile2(props) {
     const { box, node, current, opening, dimmed, ...content } = props, t2 = node.thread, mark = status2(node);
     const contentTier = box.height < 72 ? 0 : box.width < 110 ? 1 : box.width < 140 ? 2 : box.width < 160 ? 3 : box.width < 200 ? 4 : 5;
-    return /* @__PURE__ */ jsx118(
+    return /* @__PURE__ */ jsx119(
       "div",
       {
         className: "thread-map-tile thread-map-dense-tile",
@@ -37199,7 +37621,7 @@ var DenseTile = memo12(
           width: box.width,
           height: box.height
         },
-        children: /* @__PURE__ */ jsx118(
+        children: /* @__PURE__ */ jsx119(
           DenseTileContent,
           {
             ...content,
@@ -37220,8 +37642,8 @@ function OverflowCell({
   navigate,
   hover
 }) {
-  const trigger = useRef72(null), menu = useRef72(null);
-  const [anchor, setAnchor] = useState90(
+  const trigger = useRef73(null), menu = useRef73(null);
+  const [anchor, setAnchor] = useState91(
     null
   );
   const close = (restore = false) => {
@@ -37229,7 +37651,7 @@ function OverflowCell({
     if (restore) trigger.current?.focus();
   };
   useMenuKeyboard(menu, Boolean(anchor), close);
-  useEffect66(() => {
+  useEffect67(() => {
     if (!anchor) return;
     const outside = (e) => {
       if (!menu.current?.contains(e.target) && !trigger.current?.contains(e.target))
@@ -37253,8 +37675,8 @@ function OverflowCell({
     groups ? node.kind === "device" ? "workbench.threadMapOtherDevices" : "workbench.threadMapOtherWorkspaces" : "workbench.threadMapRemainingThreads",
     { count: items.length }
   );
-  return /* @__PURE__ */ jsxs105(Fragment50, { children: [
-    /* @__PURE__ */ jsxs105(
+  return /* @__PURE__ */ jsxs106(Fragment50, { children: [
+    /* @__PURE__ */ jsxs106(
       "button",
       {
         ref: trigger,
@@ -37293,16 +37715,16 @@ function OverflowCell({
         },
         ...hover([label, ...items.slice(0, 5).map((n) => n.label)]),
         children: [
-          /* @__PURE__ */ jsx118(Layers3, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsxs105("span", { children: [
+          /* @__PURE__ */ jsx119(Layers3, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxs106("span", { children: [
             "+",
             items.length
           ] })
         ]
       }
     ),
-    anchor && createPortal13(
-      /* @__PURE__ */ jsx118(
+    anchor && createPortal14(
+      /* @__PURE__ */ jsx119(
         "div",
         {
           ref: menu,
@@ -37315,7 +37737,7 @@ function OverflowCell({
             ...anchor,
             height: Math.min(360, items.length * 36 + 8)
           },
-          children: /* @__PURE__ */ jsx118(MapScrollList, { label, children: items.map((item) => /* @__PURE__ */ jsxs105(
+          children: /* @__PURE__ */ jsx119(MapScrollList, { label, children: items.map((item) => /* @__PURE__ */ jsxs106(
             "button",
             {
               type: "button",
@@ -37325,7 +37747,7 @@ function OverflowCell({
                 navigate(item);
               },
               children: [
-                /* @__PURE__ */ jsx118(Folder5, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx119(Folder5, { "aria-hidden": "true" }),
                 item.label
               ]
             },
@@ -37339,7 +37761,7 @@ function OverflowCell({
 }
 function DenseMap(props) {
   useI18n();
-  const cache = useRef72(new DenseLayout());
+  const cache = useRef73(new DenseLayout());
   const {
     current,
     bounds,
@@ -37353,14 +37775,14 @@ function DenseMap(props) {
   } = props;
   const boxes = cache.current.layout(current, bounds, frozen, version);
   if ((current.kind === "workspace" || current.kind === "thread") && boxes.some((b) => b.overflow))
-    return /* @__PURE__ */ jsx118(ReadableMap, { ...props });
+    return /* @__PURE__ */ jsx119(ReadableMap, { ...props });
   const targets = [];
   const render = (items) => items.map((box) => {
     const { node, rect, overflow } = box;
     if (overflow) {
       const id = `overflow:${node.parent?.id ?? current.id}`;
       targets.push({ id, rect });
-      return /* @__PURE__ */ jsx118(
+      return /* @__PURE__ */ jsx119(
         OverflowCell,
         {
           box,
@@ -37373,7 +37795,7 @@ function DenseMap(props) {
     }
     if (node.thread) {
       targets.push({ id: node.id, rect });
-      return /* @__PURE__ */ jsx118(
+      return /* @__PURE__ */ jsx119(
         DenseTile,
         {
           box: rect,
@@ -37391,8 +37813,8 @@ function DenseMap(props) {
       );
     }
     const device = node.kind === "device", extra = device ? extras?.[node.device.id] : void 0;
-    return /* @__PURE__ */ jsxs105(Fragment49, { children: [
-      /* @__PURE__ */ jsx118(
+    return /* @__PURE__ */ jsxs106(Fragment49, { children: [
+      /* @__PURE__ */ jsx119(
         "section",
         {
           className: "thread-map-dense-section",
@@ -37404,7 +37826,7 @@ function DenseMap(props) {
             width: rect.width,
             height: rect.height
           },
-          children: /* @__PURE__ */ jsxs105(
+          children: /* @__PURE__ */ jsxs106(
             "div",
             {
               className: "thread-map-dense-header",
@@ -37415,7 +37837,7 @@ function DenseMap(props) {
                 height: device ? 21 : 17
               },
               children: [
-                /* @__PURE__ */ jsxs105(
+                /* @__PURE__ */ jsxs106(
                   "button",
                   {
                     type: "button",
@@ -37430,26 +37852,26 @@ function DenseMap(props) {
                       ...extra?.metrics ? [extra.metrics] : []
                     ]),
                     children: [
-                      device ? /* @__PURE__ */ jsx118(DeviceStateMark, {}) : /* @__PURE__ */ jsx118(Folder5, { "aria-hidden": "true" }),
-                      /* @__PURE__ */ jsx118("span", { className: "thread-map-section-label", children: node.label }),
-                      device && extra?.latencyMs != null && rect.width > 180 && /* @__PURE__ */ jsxs105("small", { children: [
+                      device ? /* @__PURE__ */ jsx119(DeviceStateMark, {}) : /* @__PURE__ */ jsx119(Folder5, { "aria-hidden": "true" }),
+                      /* @__PURE__ */ jsx119("span", { className: "thread-map-section-label", children: node.label }),
+                      device && extra?.latencyMs != null && rect.width > 180 && /* @__PURE__ */ jsxs106("small", { children: [
                         Math.round(extra.latencyMs),
                         " ms"
                       ] })
                     ]
                   }
                 ),
-                device && extra?.updateAvailable && /* @__PURE__ */ jsx118(
+                device && extra?.updateAvailable && /* @__PURE__ */ jsx119(
                   "span",
                   {
                     className: "thread-map-dense-update",
                     role: "img",
                     "aria-label": translate("workbench.threadMapUpdate"),
                     title: translate("workbench.threadMapUpdate"),
-                    children: /* @__PURE__ */ jsx118(ArrowUpCircle, { "aria-hidden": "true" })
+                    children: /* @__PURE__ */ jsx119(ArrowUpCircle, { "aria-hidden": "true" })
                   }
                 ),
-                device && extra?.menuItems?.length ? /* @__PURE__ */ jsx118(DeviceMenu, { device: node.device, items: extra.menuItems }) : null
+                device && extra?.menuItems?.length ? /* @__PURE__ */ jsx119(DeviceMenu, { device: node.device, items: extra.menuItems }) : null
               ]
             }
           )
@@ -37460,15 +37882,15 @@ function DenseMap(props) {
   });
   const content = render(boxes);
   props.register(targets);
-  return /* @__PURE__ */ jsx118(Fragment50, { children: content });
+  return /* @__PURE__ */ jsx119(Fragment50, { children: content });
 }
 
 // src/components/threadMap/useMapMotion.ts
-import { useLayoutEffect as useLayoutEffect26, useRef as useRef73 } from "react";
+import { useLayoutEffect as useLayoutEffect26, useRef as useRef74 } from "react";
 var reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function useMapMotion(stage, enabled, revision, tree, size, groups) {
-  const previous = useRef73(/* @__PURE__ */ new Map());
-  const level = useRef73(revision);
+  const previous = useRef74(/* @__PURE__ */ new Map());
+  const level = useRef74(revision);
   useLayoutEffect26(() => {
     if (!enabled || !stage.current) return;
     const next = /* @__PURE__ */ new Map();
@@ -37585,7 +38007,7 @@ function spatialNeighbor(items, from, direction) {
 }
 
 // src/components/threadMap/ThreadMap.tsx
-import { Fragment as Fragment51, jsx as jsx119, jsxs as jsxs106 } from "react/jsx-runtime";
+import { Fragment as Fragment51, jsx as jsx120, jsxs as jsxs107 } from "react/jsx-runtime";
 var HEADER = 26;
 function describe(node, hours) {
   if (node.thread) return threadDetails(node, hours);
@@ -37633,19 +38055,19 @@ function ThreadMap({
   const page = presentation === "page";
   const stripped = (device) => device.state === "offline" || page && device.state !== "loading" && !device.workspaces.some((w) => w.threads.length);
   const enhanced = page || controlledScope !== void 0;
-  const [localScope, setLocalScope] = useState91("all");
+  const [localScope, setLocalScope] = useState92("all");
   const scope = page && controlledScope === "week" ? "all" : controlledScope ?? localScope;
-  const [localFilter, setLocalFilter] = useState91("");
+  const [localFilter, setLocalFilter] = useState92("");
   const query = filterText ?? localFilter;
-  const filter = useRef74(null);
-  const [expandedWorkspaces, setExpandedWorkspaces] = useState91(() => /* @__PURE__ */ new Set());
-  const [expandedDevices, setExpandedDevices] = useState91(() => /* @__PURE__ */ new Set());
-  const [cachedDevices, setCachedDevices] = useState91(() => /* @__PURE__ */ new Set());
-  const [focusId, setFocusId] = useState91(null);
-  const [layoutRevision, setLayoutRevision] = useState91(0);
-  const [frozen, setFrozen] = useState91(false);
-  const pointerInside = useRef74(false), focusInside = useRef74(false);
-  const freezeTimer = useRef74(void 0);
+  const filter = useRef75(null);
+  const [expandedWorkspaces, setExpandedWorkspaces] = useState92(() => /* @__PURE__ */ new Set());
+  const [expandedDevices, setExpandedDevices] = useState92(() => /* @__PURE__ */ new Set());
+  const [cachedDevices, setCachedDevices] = useState92(() => /* @__PURE__ */ new Set());
+  const [focusId, setFocusId] = useState92(null);
+  const [layoutRevision, setLayoutRevision] = useState92(0);
+  const [frozen, setFrozen] = useState92(false);
+  const pointerInside = useRef75(false), focusInside = useRef75(false);
+  const freezeTimer = useRef75(void 0);
   const freeze = () => {
     clearTimeout(freezeTimer.current);
     setFrozen(true);
@@ -37656,10 +38078,10 @@ function ThreadMap({
       if (!pointerInside.current && !focusInside.current) setFrozen(false);
     }, 800);
   };
-  useEffect67(() => () => clearTimeout(freezeTimer.current), []);
-  const orders = useRef74(new StableMapOrder()), layouts = useRef74(new MapLayoutCache());
-  const priorScope = useRef74(scope);
-  const priorLayoutRevision = useRef74(layoutRevision);
+  useEffect68(() => () => clearTimeout(freezeTimer.current), []);
+  const orders = useRef75(new StableMapOrder()), layouts = useRef75(new MapLayoutCache());
+  const priorScope = useRef75(scope);
+  const priorLayoutRevision = useRef75(layoutRevision);
   const phoneQuery = phone ? query : "";
   const allLabel = translate("workbench.threadMapAll");
   const root = useMemo24(() => {
@@ -37686,7 +38108,7 @@ function ThreadMap({
     return stableLayout ? orders.current.apply(tree, frozen) : tree;
   }, [devices, allLabel, enhanced, page, scope, expandedWorkspaces, expandedDevices, cachedDevices, stableLayout, frozen, layoutRevision, focusId, phone, phoneQuery]);
   const nodes = useMemo24(() => indexMap(root), [root]);
-  const latest = useRef74({ onOpen, onQuickLook, openingKey });
+  const latest = useRef75({ onOpen, onQuickLook, openingKey });
   latest.current = { onOpen, onQuickLook, openingKey };
   const quickLook = useCallback30((key) => latest.current.onQuickLook?.(key), []);
   const setScope = (next) => {
@@ -37726,7 +38148,7 @@ function ThreadMap({
     if (node.compressed === "threads") setExpandedWorkspaces((previous) => /* @__PURE__ */ new Set([...previous, node.parent.id]));
     else setExpandedDevices((previous) => /* @__PURE__ */ new Set([...previous, node.parent.id]));
   };
-  const [openGroups, setOpenGroups] = useState91(() => /* @__PURE__ */ new Set());
+  const [openGroups, setOpenGroups] = useState92(() => /* @__PURE__ */ new Set());
   const toggleGroup = (key) => {
     setTip(null);
     setOpenGroups((current2) => {
@@ -37735,7 +38157,7 @@ function ThreadMap({
       return next;
     });
   };
-  const [searchFocus, setSearchFocus] = useState91(null);
+  const [searchFocus, setSearchFocus] = useState92(null);
   const focused = (phone && query.trim() ? nodes.get(searchFocus ?? "root") ?? root : focusId ? nodes.get(focusId) : void 0) ?? root;
   let summary2 = focused;
   while (summary2.kind === "thread" || summary2.kind === "compressed") summary2 = summary2.parent ?? root;
@@ -37743,14 +38165,14 @@ function ThreadMap({
     const node = nodes.get(`thread:${child.key}`);
     return node ? [node] : [];
   }) } : focused;
-  const canvas = useRef74(null);
-  const stage = useRef74(null);
-  const crumbs = useRef74(null);
-  const zoomPlan = useRef74(null);
-  const [size, setSize] = useState91({ width: 0, height: 0 });
-  const [tip, setTip] = useState91(null);
-  const tipDismissed = useRef74(false);
-  const tipCloseTimer = useRef74(void 0);
+  const canvas = useRef75(null);
+  const stage = useRef75(null);
+  const crumbs = useRef75(null);
+  const zoomPlan = useRef75(null);
+  const [size, setSize] = useState92({ width: 0, height: 0 });
+  const [tip, setTip] = useState92(null);
+  const tipDismissed = useRef75(false);
+  const tipCloseTimer = useRef75(void 0);
   const holdTip = useCallback30(() => clearTimeout(tipCloseTimer.current), []);
   const dismissTip = useCallback30(() => {
     holdTip();
@@ -37761,8 +38183,8 @@ function ThreadMap({
     clearTimeout(tipCloseTimer.current);
     tipCloseTimer.current = setTimeout(() => setTip(null), 180);
   }, []);
-  useEffect67(() => () => clearTimeout(tipCloseTimer.current), []);
-  useEffect67(() => {
+  useEffect68(() => () => clearTimeout(tipCloseTimer.current), []);
+  useEffect68(() => {
     const node = canvas.current;
     if (!node) return;
     const measure = () => {
@@ -37776,13 +38198,13 @@ function ThreadMap({
     return () => observer.disconnect();
   }, []);
   useAgentArt(canvas, [root, focusId, openGroups, size.width, size.height]);
-  useEffect67(() => {
+  useEffect68(() => {
     if (stableLayout && focusInside.current && !canvas.current?.contains(document.activeElement)) {
       focusInside.current = false;
       thaw();
     }
   }, [root, current.id, stableLayout]);
-  const spatial = useRef74([]);
+  const spatial = useRef75([]);
   const keyboard = (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing) return;
     const target = event.target;
@@ -37833,7 +38255,7 @@ function ThreadMap({
       }
     }
   };
-  const outsideKey = useRef74(() => {
+  const outsideKey = useRef75(() => {
   });
   outsideKey.current = (event) => {
     if (!page || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
@@ -37848,23 +38270,23 @@ function ThreadMap({
       setScope((page ? ["all", "active", "all"] : ["active", "week", "all"])[Number(event.key) - 1]);
     }
   };
-  useEffect67(() => {
+  useEffect68(() => {
     const key = (event) => outsideKey.current(event);
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, []);
   useMapMotion(stage, stableLayout, current.id, root, size, openGroups);
-  const pendingReveal = useRef74(null);
-  const pendingRevealTarget = useRef74(null);
-  const pendingPulses = useRef74(/* @__PURE__ */ new Set());
-  const previousPulses = useRef74(/* @__PURE__ */ new Set());
-  useEffect67(() => {
+  const pendingReveal = useRef75(null);
+  const pendingRevealTarget = useRef75(null);
+  const pendingPulses = useRef75(/* @__PURE__ */ new Set());
+  const previousPulses = useRef75(/* @__PURE__ */ new Set());
+  useEffect68(() => {
     const keys = new Set(pulseKeys ?? []);
     for (const key of keys) if (!previousPulses.current.has(key)) pendingPulses.current.add(key);
     previousPulses.current = keys;
   }, [pulseKeys]);
-  const lastRevealed = useRef74(null);
-  useEffect67(() => {
+  const lastRevealed = useRef75(null);
+  useEffect68(() => {
     if (!revealKey) {
       lastRevealed.current = null;
       return;
@@ -37905,7 +38327,7 @@ function ThreadMap({
       return;
     }
   }, [revealKey, devices]);
-  useEffect67(() => {
+  useEffect68(() => {
     if (document.visibilityState === "hidden" || canvas.current?.closest("[hidden], [inert]")) {
       for (const key of pendingPulses.current) if (key !== pendingReveal.current) pendingPulses.current.delete(key);
       return;
@@ -37968,9 +38390,9 @@ function ThreadMap({
       { duration: 280, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
     );
   }, [current.id]);
-  const gesture = useRef74({ navigate, current, root, nodes, onDismiss });
+  const gesture = useRef75({ navigate, current, root, nodes, onDismiss });
   gesture.current = { navigate, current, root, nodes, onDismiss: page ? void 0 : onDismiss };
-  useEffect67(() => {
+  useEffect68(() => {
     const node = canvas.current;
     if (!node) return;
     let pinch = null;
@@ -38131,7 +38553,7 @@ function ThreadMap({
       tokens: child.tokenUsage?.totalTokens ?? 0
     })).sort((a, b) => b.weight - a.weight || a.label.localeCompare(b.label));
     const inner = { x: 3, y: HEADER, width: Math.max(0, box.width - 6), height: Math.max(0, box.height - HEADER - 3) };
-    return /* @__PURE__ */ jsxs106(
+    return /* @__PURE__ */ jsxs107(
       "section",
       {
         "data-map-id": item.id,
@@ -38141,8 +38563,8 @@ function ThreadMap({
         "aria-label": thread.title,
         style: { left: box.x, top: box.y, width: box.width, height: box.height },
         children: [
-          /* @__PURE__ */ jsxs106("div", { className: "thread-map-group-head", children: [
-            /* @__PURE__ */ jsxs106(
+          /* @__PURE__ */ jsxs107("div", { className: "thread-map-group-head", children: [
+            /* @__PURE__ */ jsxs107(
               "button",
               {
                 type: "button",
@@ -38151,17 +38573,17 @@ function ThreadMap({
                 "aria-label": translate("workbench.threadMapHideChildren", { title: thread.title }),
                 onClick: () => toggleGroup(thread.key),
                 children: [
-                  /* @__PURE__ */ jsx119(AgentChip, { agent: thread.agent }),
-                  /* @__PURE__ */ jsx119("span", { className: "thread-map-section-label", children: thread.title }),
-                  box.width >= 110 && /* @__PURE__ */ jsxs106("span", { className: "thread-map-section-count", children: [
-                    /* @__PURE__ */ jsx119(Network2, { "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsx120(AgentChip, { agent: thread.agent }),
+                  /* @__PURE__ */ jsx120("span", { className: "thread-map-section-label", children: thread.title }),
+                  box.width >= 110 && /* @__PURE__ */ jsxs107("span", { className: "thread-map-section-count", children: [
+                    /* @__PURE__ */ jsx120(Network2, { "aria-hidden": "true" }),
                     children3.length
                   ] }),
-                  /* @__PURE__ */ jsx119(ChevronUp5, { "aria-hidden": "true" })
+                  /* @__PURE__ */ jsx120(ChevronUp5, { "aria-hidden": "true" })
                 ]
               }
             ),
-            box.width >= 80 && /* @__PURE__ */ jsx119(
+            box.width >= 80 && /* @__PURE__ */ jsx120(
               "a",
               {
                 className: "thread-map-group-open",
@@ -38171,7 +38593,7 @@ function ThreadMap({
                 "aria-busy": thread.key === openingKey || void 0,
                 "aria-label": translate("workbench.threadMapOpenThread", { title: thread.title }),
                 title: translate("workbench.threadMapOpenThread", { title: thread.title }),
-                children: thread.key === openingKey ? /* @__PURE__ */ jsx119("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx119(ArrowUpRight2, { "aria-hidden": "true" })
+                children: thread.key === openingKey ? /* @__PURE__ */ jsx120("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx120(ArrowUpRight2, { "aria-hidden": "true" })
               }
             )
           ] }),
@@ -38189,7 +38611,7 @@ function ThreadMap({
     const box = inset2(rect, depth ? 1.5 : 2.5);
     if (item.kind === "compressed") {
       spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
-      return /* @__PURE__ */ jsx119(
+      return /* @__PURE__ */ jsx120(
         "button",
         {
           type: "button",
@@ -38209,7 +38631,7 @@ function ThreadMap({
       spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
       const thread = item.thread;
       if (thread.children?.length && openGroups.has(thread.key)) return group(item, box, depth, offset);
-      return /* @__PURE__ */ jsx119(
+      return /* @__PURE__ */ jsx120(
         ThreadTile,
         {
           node: item,
@@ -38240,19 +38662,19 @@ function ThreadMap({
     const named = box.width >= 72;
     const Icon = item.kind === "device" ? Monitor4 : Folder6;
     const zoomable = !unlisted;
-    const head = /* @__PURE__ */ jsxs106(Fragment51, { children: [
-      named && (extra ? /* @__PURE__ */ jsx119(DeviceStateMark, {}) : /* @__PURE__ */ jsx119(Icon, { "aria-hidden": "true" })),
-      /* @__PURE__ */ jsx119("span", { className: "thread-map-section-label", children: item.label }),
-      extra && box.width >= 280 && /* @__PURE__ */ jsx119(DeviceReadings, { extra }),
-      unlisted ? named && /* @__PURE__ */ jsx119("span", { className: "thread-map-section-count", children: state === "error" ? /* @__PURE__ */ jsx119(RotateCw3, { "aria-hidden": "true" }) : translate(state === "offline" ? "workbench.threadMapOffline" : "workbench.threadMapLoading") }) : named && /* @__PURE__ */ jsxs106("span", { className: "thread-map-section-count", children: [
-        item.running > 0 && /* @__PURE__ */ jsx119("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+    const head = /* @__PURE__ */ jsxs107(Fragment51, { children: [
+      named && (extra ? /* @__PURE__ */ jsx120(DeviceStateMark, {}) : /* @__PURE__ */ jsx120(Icon, { "aria-hidden": "true" })),
+      /* @__PURE__ */ jsx120("span", { className: "thread-map-section-label", children: item.label }),
+      extra && box.width >= 280 && /* @__PURE__ */ jsx120(DeviceReadings, { extra }),
+      unlisted ? named && /* @__PURE__ */ jsx120("span", { className: "thread-map-section-count", children: state === "error" ? /* @__PURE__ */ jsx120(RotateCw4, { "aria-hidden": "true" }) : translate(state === "offline" ? "workbench.threadMapOffline" : "workbench.threadMapLoading") }) : named && /* @__PURE__ */ jsxs107("span", { className: "thread-map-section-count", children: [
+        item.running > 0 && /* @__PURE__ */ jsx120("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
         item.threads,
-        item.usd > 0 && box.width >= 150 && /* @__PURE__ */ jsx119("span", { className: "thread-map-section-usd", children: formatCompactUsd(item.usd) })
+        item.usd > 0 && box.width >= 150 && /* @__PURE__ */ jsx120("span", { className: "thread-map-section-usd", children: formatCompactUsd(item.usd) })
       ] })
     ] });
     if (!preview && !live.length && zoomable) spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
     const zoom = (event) => navigate(item, event.currentTarget.closest("section"));
-    return /* @__PURE__ */ jsxs106(
+    return /* @__PURE__ */ jsxs107(
       "section",
       {
         "data-map-id": item.id,
@@ -38271,8 +38693,8 @@ function ThreadMap({
         "aria-label": text,
         style: { left: box.x, top: box.y, width: box.width, height: box.height },
         children: [
-          /* @__PURE__ */ jsxs106("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
-            (preview || live.length > 0) && zoomable ? /* @__PURE__ */ jsx119(
+          /* @__PURE__ */ jsxs107("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
+            (preview || live.length > 0) && zoomable ? /* @__PURE__ */ jsx120(
               "button",
               {
                 type: "button",
@@ -38282,15 +38704,15 @@ function ThreadMap({
                 ...hover(lines),
                 children: head
               }
-            ) : /* @__PURE__ */ jsx119("div", { className: "thread-map-section-head", children: head }),
-            extra?.menuItems?.length ? /* @__PURE__ */ jsx119(DeviceMenu, { device: item.device, items: extra.menuItems }) : null,
-            extra?.metrics && /* @__PURE__ */ jsx119("span", { className: "thread-map-metrics", children: extra.metrics })
+            ) : /* @__PURE__ */ jsx120("div", { className: "thread-map-section-head", children: head }),
+            extra?.menuItems?.length ? /* @__PURE__ */ jsx120(DeviceMenu, { device: item.device, items: extra.menuItems }) : null,
+            extra?.metrics && /* @__PURE__ */ jsx120("span", { className: "thread-map-metrics", children: extra.metrics })
           ] }),
-          preview && /* @__PURE__ */ jsx119("div", { className: "thread-map-preview", children: render(item.children, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
-          live.length > 0 && /* @__PURE__ */ jsx119("div", { className: "thread-map-preview", children: render(live, liveInner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
-          live.length > 0 && item.threads > live.length && /* @__PURE__ */ jsx119("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: translate("workbench.threadMapMoreThreads", { count: item.threads - live.length }) }),
-          !preview && !live.length && !unlisted && box.height >= HEADER + 18 && /* @__PURE__ */ jsx119("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: phone ? `+${item.threads}` : translate("workbench.threadMapThreads", { count: item.threads }) }),
-          !preview && !live.length && zoomable && /* @__PURE__ */ jsx119(
+          preview && /* @__PURE__ */ jsx120("div", { className: "thread-map-preview", children: render(item.children, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
+          live.length > 0 && /* @__PURE__ */ jsx120("div", { className: "thread-map-preview", children: render(live, liveInner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
+          live.length > 0 && item.threads > live.length && /* @__PURE__ */ jsx120("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: translate("workbench.threadMapMoreThreads", { count: item.threads - live.length }) }),
+          !preview && !live.length && !unlisted && box.height >= HEADER + 18 && /* @__PURE__ */ jsx120("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: phone ? `+${item.threads}` : translate("workbench.threadMapThreads", { count: item.threads }) }),
+          !preview && !live.length && zoomable && /* @__PURE__ */ jsx120(
             "button",
             {
               type: "button",
@@ -38300,7 +38722,7 @@ function ThreadMap({
               ...hover(lines)
             }
           ),
-          unlisted && state === "error" && onRetry && /* @__PURE__ */ jsx119(
+          unlisted && state === "error" && onRetry && /* @__PURE__ */ jsx120(
             "button",
             {
               type: "button",
@@ -38317,81 +38739,81 @@ function ThreadMap({
   });
   const children2 = current.children;
   const bounds = { x: 0, y: 0, width: size.width, height: size.height };
-  const [phoneList, setPhoneList] = useState91(false);
-  const [legendOpen, setLegendOpen] = useState91(false);
-  const breadcrumb = /* @__PURE__ */ jsxs106(Fragment51, { children: [
-    /* @__PURE__ */ jsx119("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), disabled: current === root, onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx119(ArrowLeft5, { "aria-hidden": "true" }) }),
-    /* @__PURE__ */ jsx119("nav", { ref: crumbs, tabIndex: -1, className: "thread-map-crumbs", "aria-label": translate("workbench.threadMapPath"), children: chain.map((node, index) => {
+  const [phoneList, setPhoneList] = useState92(false);
+  const [legendOpen, setLegendOpen] = useState92(false);
+  const breadcrumb = /* @__PURE__ */ jsxs107(Fragment51, { children: [
+    /* @__PURE__ */ jsx120("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), disabled: current === root, onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx120(ArrowLeft5, { "aria-hidden": "true" }) }),
+    /* @__PURE__ */ jsx120("nav", { ref: crumbs, tabIndex: -1, className: "thread-map-crumbs", "aria-label": translate("workbench.threadMapPath"), children: chain.map((node, index) => {
       const href = page && node.kind === "thread" ? void 0 : node.workspace ? node.workspace.href : node.device?.href;
       const label = translate(node.workspace ? "workbench.threadMapOpenWorkspace" : "workbench.threadMapOpenDevice", { name: node.label });
-      return /* @__PURE__ */ jsxs106("span", { className: "thread-map-crumb", children: [
-        index > 0 && /* @__PURE__ */ jsx119(ChevronRight12, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx119("button", { type: "button", "aria-current": node === current ? "location" : void 0, onClick: () => navigate(node), "data-map-tip-id": node.id, ...hover(() => describe(node, hours)), children: node.label }),
-        href && /* @__PURE__ */ jsx119("a", { className: "thread-map-crumb-open", href, "aria-label": label, title: label, onClick: (event) => {
+      return /* @__PURE__ */ jsxs107("span", { className: "thread-map-crumb", children: [
+        index > 0 && /* @__PURE__ */ jsx120(ChevronRight12, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx120("button", { type: "button", "aria-current": node === current ? "location" : void 0, onClick: () => navigate(node), "data-map-tip-id": node.id, ...hover(() => describe(node, hours)), children: node.label }),
+        href && /* @__PURE__ */ jsx120("a", { className: "thread-map-crumb-open", href, "aria-label": label, title: label, onClick: (event) => {
           if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
           event.preventDefault();
           onNavigate(href);
-        }, children: /* @__PURE__ */ jsx119(ArrowUpRight2, { "data-icon": "open", "aria-hidden": "true" }) })
+        }, children: /* @__PURE__ */ jsx120(ArrowUpRight2, { "data-icon": "open", "aria-hidden": "true" }) })
       ] }, node.id);
     }) })
   ] });
-  return /* @__PURE__ */ jsxs106("div", { className: "thread-map", "data-presentation": presentation, "data-phone": phone || void 0, onKeyDown: keyboard, children: [
-    page && /* @__PURE__ */ jsxs106("div", { className: "thread-map-bar thread-map-dense-toolbar", children: [
+  return /* @__PURE__ */ jsxs107("div", { className: "thread-map", "data-presentation": presentation, "data-phone": phone || void 0, onKeyDown: keyboard, children: [
+    page && /* @__PURE__ */ jsxs107("div", { className: "thread-map-bar thread-map-dense-toolbar", children: [
       breadcrumb,
-      /* @__PURE__ */ jsxs106("span", { className: "thread-map-dense-summary", children: [
-        /* @__PURE__ */ jsxs106("span", { title: translate("workbench.threadMapThreads", { count: summary2.threads }), children: [
-          /* @__PURE__ */ jsx119(Layers4, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs107("span", { className: "thread-map-dense-summary", children: [
+        /* @__PURE__ */ jsxs107("span", { title: translate("workbench.threadMapThreads", { count: summary2.threads }), children: [
+          /* @__PURE__ */ jsx120(Layers4, { "aria-hidden": "true" }),
           summary2.threads === 0 && devices.some((device) => device.state === "loading") ? "\u2014" : summary2.threads
         ] }),
-        summary2.running > 0 && /* @__PURE__ */ jsxs106("span", { title: translate("workbench.threadMapRunningCount", { count: summary2.running }), children: [
-          /* @__PURE__ */ jsx119(Activity2, { "aria-hidden": "true" }),
+        summary2.running > 0 && /* @__PURE__ */ jsxs107("span", { title: translate("workbench.threadMapRunningCount", { count: summary2.running }), children: [
+          /* @__PURE__ */ jsx120(Activity2, { "aria-hidden": "true" }),
           summary2.running
         ] }),
-        summary2.usd > 0 && /* @__PURE__ */ jsxs106("span", { title: translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) }), children: [
-          /* @__PURE__ */ jsx119(DollarSign4, { "aria-hidden": "true" }),
+        summary2.usd > 0 && /* @__PURE__ */ jsxs107("span", { title: translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) }), children: [
+          /* @__PURE__ */ jsx120(DollarSign4, { "aria-hidden": "true" }),
           formatCompactUsd(summary2.usd).replace(/^\$/, "")
         ] })
       ] }),
-      /* @__PURE__ */ jsxs106("label", { className: "thread-map-filter", children: [
-        /* @__PURE__ */ jsx119("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
-        query.trim() ? /* @__PURE__ */ jsx119("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx119("kbd", { children: "/" })
+      /* @__PURE__ */ jsxs107("label", { className: "thread-map-filter", children: [
+        /* @__PURE__ */ jsx120("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
+        query.trim() ? /* @__PURE__ */ jsx120("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx120("kbd", { children: "/" })
       ] }),
-      /* @__PURE__ */ jsx119("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["all", "active"].map((value, index) => /* @__PURE__ */ jsx119("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), "aria-label": translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), title: translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), onClick: () => setScope(value), children: value === "all" ? /* @__PURE__ */ jsx119(Layers4, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx119(Activity2, { "aria-hidden": "true" }) }, value)) }),
-      /* @__PURE__ */ jsx119("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapRefreshLayout"), title: translate("workbench.threadMapRefreshLayout"), onClick: () => setLayoutRevision((n) => n + 1), children: /* @__PURE__ */ jsx119(RotateCw3, { "aria-hidden": "true" }) }),
-      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsx119("span", { className: "thread-map-cached-label", children: translate("workbench.threadMapCached") }),
-      /* @__PURE__ */ jsxs106(MapLegend, { compact: true, inline: true, children: [
-        /* @__PURE__ */ jsx119("span", { children: translate("workbench.threadMapLegendSize") }),
-        /* @__PURE__ */ jsx119("span", { children: translate("workbench.threadMapLegendColor", { hours }) }),
-        /* @__PURE__ */ jsxs106("span", { children: [
-          /* @__PURE__ */ jsx119(StatusMark, { status: "waiting" }),
+      /* @__PURE__ */ jsx120("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["all", "active"].map((value, index) => /* @__PURE__ */ jsx120("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), "aria-label": translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), title: translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), onClick: () => setScope(value), children: value === "all" ? /* @__PURE__ */ jsx120(Layers4, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx120(Activity2, { "aria-hidden": "true" }) }, value)) }),
+      /* @__PURE__ */ jsx120("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapRefreshLayout"), title: translate("workbench.threadMapRefreshLayout"), onClick: () => setLayoutRevision((n) => n + 1), children: /* @__PURE__ */ jsx120(RotateCw4, { "aria-hidden": "true" }) }),
+      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsx120("span", { className: "thread-map-cached-label", children: translate("workbench.threadMapCached") }),
+      /* @__PURE__ */ jsxs107(MapLegend, { compact: true, inline: true, children: [
+        /* @__PURE__ */ jsx120("span", { children: translate("workbench.threadMapLegendSize") }),
+        /* @__PURE__ */ jsx120("span", { children: translate("workbench.threadMapLegendColor", { hours }) }),
+        /* @__PURE__ */ jsxs107("span", { children: [
+          /* @__PURE__ */ jsx120(StatusMark, { status: "waiting" }),
           translate("workbench.waitingForYou")
         ] }),
-        /* @__PURE__ */ jsxs106("span", { children: [
-          /* @__PURE__ */ jsx119(StatusMark, { status: "running" }),
+        /* @__PURE__ */ jsxs107("span", { children: [
+          /* @__PURE__ */ jsx120(StatusMark, { status: "running" }),
           translate("workbench.threadMapRunning")
         ] })
       ] }),
       actions
     ] }),
-    phone && /* @__PURE__ */ jsxs106(Fragment51, { children: [
-      /* @__PURE__ */ jsxs106("div", { className: "thread-map-phone-header", children: [
-        current !== root ? /* @__PURE__ */ jsx119("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx119(ArrowLeft5, { "aria-hidden": "true" }) }) : actions,
-        /* @__PURE__ */ jsxs106("span", { className: "thread-map-phone-title", children: [
-          /* @__PURE__ */ jsx119("span", { children: current === root ? heading : current.label }),
-          /* @__PURE__ */ jsxs106("small", { children: [
+    phone && /* @__PURE__ */ jsxs107(Fragment51, { children: [
+      /* @__PURE__ */ jsxs107("div", { className: "thread-map-phone-header", children: [
+        current !== root ? /* @__PURE__ */ jsx120("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx120(ArrowLeft5, { "aria-hidden": "true" }) }) : actions,
+        /* @__PURE__ */ jsxs107("span", { className: "thread-map-phone-title", children: [
+          /* @__PURE__ */ jsx120("span", { children: current === root ? heading : current.label }),
+          /* @__PURE__ */ jsxs107("small", { children: [
             translate("workbench.threadMapThreads", { count: summary2.threads }),
-            summary2.running > 0 && /* @__PURE__ */ jsxs106(Fragment51, { children: [
+            summary2.running > 0 && /* @__PURE__ */ jsxs107(Fragment51, { children: [
               " \xB7 ",
-              /* @__PURE__ */ jsx119("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx120("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
               translate("workbench.threadMapRunningCount", { count: summary2.running })
             ] }),
-            summary2.usd > 0 && /* @__PURE__ */ jsxs106(Fragment51, { children: [
+            summary2.usd > 0 && /* @__PURE__ */ jsxs107(Fragment51, { children: [
               " \xB7 ",
               translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsx119(
+        /* @__PURE__ */ jsx120(
           PhoneMapMenu,
           {
             scope,
@@ -38409,30 +38831,30 @@ function ThreadMap({
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs106("label", { className: "thread-map-filter thread-map-phone-search", children: [
-        /* @__PURE__ */ jsx119("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
-        query.trim() && /* @__PURE__ */ jsxs106(Fragment51, { children: [
-          /* @__PURE__ */ jsx119("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }),
-          /* @__PURE__ */ jsx119("button", { type: "button", "aria-label": translate("workbench.threadMapClearSearch"), onClick: () => setFilter(""), children: /* @__PURE__ */ jsx119(X16, { "aria-hidden": "true" }) })
+      /* @__PURE__ */ jsxs107("label", { className: "thread-map-filter thread-map-phone-search", children: [
+        /* @__PURE__ */ jsx120("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
+        query.trim() && /* @__PURE__ */ jsxs107(Fragment51, { children: [
+          /* @__PURE__ */ jsx120("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }),
+          /* @__PURE__ */ jsx120("button", { type: "button", "aria-label": translate("workbench.threadMapClearSearch"), onClick: () => setFilter(""), children: /* @__PURE__ */ jsx120(X17, { "aria-hidden": "true" }) })
         ] })
       ] })
     ] }),
-    !page && !phone && /* @__PURE__ */ jsxs106("div", { className: "thread-map-bar", children: [
+    !page && !phone && /* @__PURE__ */ jsxs107("div", { className: "thread-map-bar", children: [
       heading,
-      /* @__PURE__ */ jsxs106("span", { className: "thread-map-summary", children: [
+      /* @__PURE__ */ jsxs107("span", { className: "thread-map-summary", children: [
         translate("workbench.threadMapThreads", { count: summary2.threads }),
-        summary2.running > 0 && /* @__PURE__ */ jsxs106(Fragment51, { children: [
+        summary2.running > 0 && /* @__PURE__ */ jsxs107(Fragment51, { children: [
           " \xB7 ",
-          /* @__PURE__ */ jsx119("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx120("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
           translate("workbench.threadMapRunningCount", { count: summary2.running })
         ] }),
-        summary2.usd > 0 && /* @__PURE__ */ jsxs106(Fragment51, { children: [
+        summary2.usd > 0 && /* @__PURE__ */ jsxs107(Fragment51, { children: [
           " \xB7 ",
           translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) })
         ] })
       ] }),
-      (enhanced || onFilterChange) && /* @__PURE__ */ jsxs106("label", { className: "thread-map-filter", children: [
-        /* @__PURE__ */ jsx119(
+      (enhanced || onFilterChange) && /* @__PURE__ */ jsxs107("label", { className: "thread-map-filter", children: [
+        /* @__PURE__ */ jsx120(
           "input",
           {
             ref: filter,
@@ -38443,44 +38865,44 @@ function ThreadMap({
             onChange: (event) => setFilter(event.target.value)
           }
         ),
-        query.trim() ? /* @__PURE__ */ jsx119("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx119("kbd", { children: "/" })
+        query.trim() ? /* @__PURE__ */ jsx120("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx120("kbd", { children: "/" })
       ] }),
-      enhanced && /* @__PURE__ */ jsx119("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["active", "week", "all"].map((value, index) => /* @__PURE__ */ jsx119("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), onClick: () => setScope(value), children: translate(value === "active" ? "workbench.threadMapScopeActive" : value === "week" ? "workbench.threadMapScopeWeek" : "workbench.threadMapScopeAll") }, value)) }),
+      enhanced && /* @__PURE__ */ jsx120("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["active", "week", "all"].map((value, index) => /* @__PURE__ */ jsx120("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), onClick: () => setScope(value), children: translate(value === "active" ? "workbench.threadMapScopeActive" : value === "week" ? "workbench.threadMapScopeWeek" : "workbench.threadMapScopeAll") }, value)) }),
       actions
     ] }),
-    !page && !phone && /* @__PURE__ */ jsxs106("div", { className: "thread-map-bar thread-map-path", children: [
+    !page && !phone && /* @__PURE__ */ jsxs107("div", { className: "thread-map-bar thread-map-path", children: [
       breadcrumb,
-      stableLayout && /* @__PURE__ */ jsx119(
+      stableLayout && /* @__PURE__ */ jsx120(
         "button",
         {
           type: "button",
           className: "thread-map-icon-button",
           "aria-label": translate("workbench.threadMapRefreshLayout"),
           onClick: () => setLayoutRevision((revision) => revision + 1),
-          children: /* @__PURE__ */ jsx119(RotateCw3, { "data-icon": "refresh", "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx120(RotateCw4, { "data-icon": "refresh", "aria-hidden": "true" })
         }
       ),
-      children2.length > 0 && /* @__PURE__ */ jsxs106("label", { className: "thread-map-goto", title: translate("workbench.threadMapGoTo"), children: [
-        /* @__PURE__ */ jsx119(List, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsxs106(Select, { "aria-label": translate("workbench.threadMapGoTo"), value: "", onValueChange: (value) => {
+      children2.length > 0 && /* @__PURE__ */ jsxs107("label", { className: "thread-map-goto", title: translate("workbench.threadMapGoTo"), children: [
+        /* @__PURE__ */ jsx120(List, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsxs107(Select, { "aria-label": translate("workbench.threadMapGoTo"), value: "", onValueChange: (value) => {
           const node = nodes.get(value);
           if (node?.thread) {
             if (latest.current.openingKey !== node.thread.key) onOpen(node.thread);
           } else if (node) navigate(node);
         }, children: [
-          /* @__PURE__ */ jsx119("option", { value: "", children: translate("workbench.threadMapGoTo") }),
-          children2.map((node) => /* @__PURE__ */ jsx119("option", { value: node.id, disabled: node.kind === "device" && node.device?.state !== "ready", children: describe(node, hours).join(" \xB7 ") }, node.id))
+          /* @__PURE__ */ jsx120("option", { value: "", children: translate("workbench.threadMapGoTo") }),
+          children2.map((node) => /* @__PURE__ */ jsx120("option", { value: node.id, disabled: node.kind === "device" && node.device?.state !== "ready", children: describe(node, hours).join(" \xB7 ") }, node.id))
         ] })
       ] }),
-      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsxs106("span", { className: "thread-map-cached-label", children: [
+      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsxs107("span", { className: "thread-map-cached-label", children: [
         translate("workbench.threadMapCached"),
-        current.device.cachedAt && /* @__PURE__ */ jsxs106(Fragment51, { children: [
+        current.device.cachedAt && /* @__PURE__ */ jsxs107(Fragment51, { children: [
           " \xB7 ",
           relativeCache(current.device.cachedAt)
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs106(
+    /* @__PURE__ */ jsxs107(
       "div",
       {
         ref: canvas,
@@ -38507,7 +38929,7 @@ function ThreadMap({
           }
         },
         children: [
-          children2.length ? /* @__PURE__ */ jsx119("div", { ref: stage, className: "thread-map-stage", children: page ? /* @__PURE__ */ jsx119(
+          children2.length ? /* @__PURE__ */ jsx120("div", { ref: stage, className: "thread-map-stage", children: page ? /* @__PURE__ */ jsx120(
             DenseMap,
             {
               current,
@@ -38531,24 +38953,24 @@ function ThreadMap({
               },
               onRetry
             }
-          ) : phone && phoneList ? /* @__PURE__ */ jsx119(MapScrollList, { label: current.label, children: /* @__PURE__ */ jsx119("div", { className: "thread-map-phone-list", children: children2.map((node) => {
+          ) : phone && phoneList ? /* @__PURE__ */ jsx120(MapScrollList, { label: current.label, children: /* @__PURE__ */ jsx120("div", { className: "thread-map-phone-list", children: children2.map((node) => {
             const isOpening = Boolean(node.thread && node.thread.key === openingKey);
-            return /* @__PURE__ */ jsxs106("button", { type: "button", "data-opening": isOpening || void 0, "aria-busy": isOpening || void 0, onClick: () => {
+            return /* @__PURE__ */ jsxs107("button", { type: "button", "data-opening": isOpening || void 0, "aria-busy": isOpening || void 0, onClick: () => {
               if (node.thread) {
                 if (!isOpening) onOpen(node.thread);
               } else navigate(node);
             }, children: [
-              isOpening ? /* @__PURE__ */ jsx119("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
-              /* @__PURE__ */ jsx119("span", { children: describe(node, hours).join(" \xB7 ") })
+              isOpening ? /* @__PURE__ */ jsx120("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
+              /* @__PURE__ */ jsx120("span", { children: describe(node, hours).join(" \xB7 ") })
             ] }, node.id);
-          }) }) }) : size.width > 0 && render(children2, bounds, 0) }) : phone && query.trim() ? /* @__PURE__ */ jsxs106("div", { className: "thread-map-empty", role: "status", children: [
+          }) }) }) : size.width > 0 && render(children2, bounds, 0) }) : phone && query.trim() ? /* @__PURE__ */ jsxs107("div", { className: "thread-map-empty", role: "status", children: [
             translate("workbench.threadMapNoMatches", { query }),
-            /* @__PURE__ */ jsx119("button", { type: "button", onClick: () => setFilter(""), children: translate("workbench.threadMapClearSearch") })
-          ] }) : !(current.device && cachedDevices.has(current.device.id)) && devices.some((device) => device.state === "loading") ? /* @__PURE__ */ jsxs106("div", { className: "thread-map-skeleton", role: "status", "aria-label": translate("workbench.threadMapLoading"), children: [
-            Array.from({ length: 9 }, (_, index) => /* @__PURE__ */ jsx119("span", { className: "request-pulse", "aria-hidden": "true" }, index)),
-            /* @__PURE__ */ jsx119("p", { children: translate("workbench.threadMapLoading") })
-          ] }) : /* @__PURE__ */ jsx119("p", { className: "thread-map-empty", role: "status", children: current.device && cachedDevices.has(current.device.id) ? translate("workbench.threadMapNoCache") : translate("workbench.threadMapEmpty") }),
-          tip && /* @__PURE__ */ jsx119(
+            /* @__PURE__ */ jsx120("button", { type: "button", onClick: () => setFilter(""), children: translate("workbench.threadMapClearSearch") })
+          ] }) : !(current.device && cachedDevices.has(current.device.id)) && devices.some((device) => device.state === "loading") ? /* @__PURE__ */ jsxs107("div", { className: "thread-map-skeleton", role: "status", "aria-label": translate("workbench.threadMapLoading"), children: [
+            Array.from({ length: 9 }, (_, index) => /* @__PURE__ */ jsx120("span", { className: "request-pulse", "aria-hidden": "true" }, index)),
+            /* @__PURE__ */ jsx120("p", { children: translate("workbench.threadMapLoading") })
+          ] }) : /* @__PURE__ */ jsx120("p", { className: "thread-map-empty", role: "status", children: current.device && cachedDevices.has(current.device.id) ? translate("workbench.threadMapNoCache") : translate("workbench.threadMapEmpty") }),
+          tip && /* @__PURE__ */ jsx120(
             MapTooltip,
             {
               anchor: tip.target,
@@ -38565,49 +38987,49 @@ function ThreadMap({
         ]
       }
     ),
-    enhanced && devices.some(stripped) && /* @__PURE__ */ jsx119("div", { className: "thread-map-offline-strip", children: devices.filter(stripped).map((device) => /* @__PURE__ */ jsxs106("button", { type: "button", onClick: () => {
+    enhanced && devices.some(stripped) && /* @__PURE__ */ jsx120("div", { className: "thread-map-offline-strip", children: devices.filter(stripped).map((device) => /* @__PURE__ */ jsxs107("button", { type: "button", onClick: () => {
       setLayoutRevision((revision) => revision + 1);
       if (device.state === "offline") setCachedDevices((previous) => /* @__PURE__ */ new Set([...previous, device.id]));
       setFocusId(`device:${device.id}`);
     }, title: [device.name, device.state === "offline" ? translate("workbench.threadMapOffline") : translate("workbench.threadMapEmpty"), device.cachedAt ? relativeCache(device.cachedAt) : ""].filter(Boolean).join(" \xB7 "), children: [
-      /* @__PURE__ */ jsx119(DeviceStateMark, { offline: device.state === "offline" }),
-      /* @__PURE__ */ jsx119("b", { children: device.name }),
-      /* @__PURE__ */ jsx119("span", { children: translate("workbench.threadMapOffline") }),
-      device.cachedAt && /* @__PURE__ */ jsx119("span", { children: relativeCache(device.cachedAt) }),
-      /* @__PURE__ */ jsx119("small", { children: translate(device.workspaces.length ? "workbench.threadMapCached" : "workbench.threadMapNoCache") })
+      /* @__PURE__ */ jsx120(DeviceStateMark, { offline: device.state === "offline" }),
+      /* @__PURE__ */ jsx120("b", { children: device.name }),
+      /* @__PURE__ */ jsx120("span", { children: translate("workbench.threadMapOffline") }),
+      device.cachedAt && /* @__PURE__ */ jsx120("span", { children: relativeCache(device.cachedAt) }),
+      /* @__PURE__ */ jsx120("small", { children: translate(device.workspaces.length ? "workbench.threadMapCached" : "workbench.threadMapNoCache") })
     ] }, device.id)) }),
-    phone && /* @__PURE__ */ jsxs106("button", { type: "button", className: "thread-map-phone-legend-toggle", "aria-expanded": legendOpen, onClick: () => setLegendOpen((value) => !value), children: [
+    phone && /* @__PURE__ */ jsxs107("button", { type: "button", className: "thread-map-phone-legend-toggle", "aria-expanded": legendOpen, onClick: () => setLegendOpen((value) => !value), children: [
       translate("workbench.threadMapLegend"),
       " \xB7 ",
       translate("workbench.threadMapLegendSize"),
       " \xB7 ",
       translate("workbench.threadMapLegendColor", { hours })
     ] }),
-    !page && (!phone || legendOpen) && /* @__PURE__ */ jsxs106(MapLegend, { compact: false, children: [
-      /* @__PURE__ */ jsx119("span", { children: translate("workbench.threadMapLegendSize") }),
-      /* @__PURE__ */ jsxs106("span", { className: "thread-map-scale", children: [
+    !page && (!phone || legendOpen) && /* @__PURE__ */ jsxs107(MapLegend, { compact: false, children: [
+      /* @__PURE__ */ jsx120("span", { children: translate("workbench.threadMapLegendSize") }),
+      /* @__PURE__ */ jsxs107("span", { className: "thread-map-scale", children: [
         translate("workbench.threadMapLegendColor", { hours }),
-        /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapLess") }),
-        [0, 1, 2, 3, 4].map((level) => /* @__PURE__ */ jsx119("i", { "data-heat": level, "aria-hidden": "true" }, level)),
-        /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapMore") })
+        /* @__PURE__ */ jsx120("small", { children: translate("workbench.threadMapLess") }),
+        [0, 1, 2, 3, 4].map((level) => /* @__PURE__ */ jsx120("i", { "data-heat": level, "aria-hidden": "true" }, level)),
+        /* @__PURE__ */ jsx120("small", { children: translate("workbench.threadMapMore") })
       ] }),
-      /* @__PURE__ */ jsxs106("span", { className: "thread-map-scale thread-map-ages", children: [
+      /* @__PURE__ */ jsxs107("span", { className: "thread-map-scale thread-map-ages", children: [
         translate("workbench.threadMapLegendAge"),
-        /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapNewer") }),
-        [0, 1, 2, 3, 4].map((tier) => /* @__PURE__ */ jsx119(AgeGlyph, { tier }, tier)),
-        /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapOlder") })
+        /* @__PURE__ */ jsx120("small", { children: translate("workbench.threadMapNewer") }),
+        [0, 1, 2, 3, 4].map((tier) => /* @__PURE__ */ jsx120(AgeGlyph, { tier }, tier)),
+        /* @__PURE__ */ jsx120("small", { children: translate("workbench.threadMapOlder") })
       ] }),
-      /* @__PURE__ */ jsxs106("span", { className: "thread-map-legend-item", children: [
-        /* @__PURE__ */ jsxs106("span", { className: "thread-map-legend-spark", "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsx119("i", {}),
-          /* @__PURE__ */ jsx119("i", {}),
-          /* @__PURE__ */ jsx119("i", {}),
-          /* @__PURE__ */ jsx119("i", {})
+      /* @__PURE__ */ jsxs107("span", { className: "thread-map-legend-item", children: [
+        /* @__PURE__ */ jsxs107("span", { className: "thread-map-legend-spark", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx120("i", {}),
+          /* @__PURE__ */ jsx120("i", {}),
+          /* @__PURE__ */ jsx120("i", {}),
+          /* @__PURE__ */ jsx120("i", {})
         ] }),
         translate("workbench.threadMapLegendHourly")
       ] }),
-      /* @__PURE__ */ jsxs106("span", { className: "thread-map-legend-item", children: [
-        /* @__PURE__ */ jsx119("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs107("span", { className: "thread-map-legend-item", children: [
+        /* @__PURE__ */ jsx120("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
         translate("workbench.threadMapLegendRunning")
       ] })
     ] })
@@ -38616,8 +39038,8 @@ function ThreadMap({
 
 // src/components/threadMap/ThreadMapDialog.tsx
 import { useSyncExternalStore as useSyncExternalStore5 } from "react";
-import { X as X17 } from "lucide-react";
-import { jsx as jsx120, jsxs as jsxs107 } from "react/jsx-runtime";
+import { X as X18 } from "lucide-react";
+import { jsx as jsx121, jsxs as jsxs108 } from "react/jsx-runtime";
 function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSurface, ...map }) {
   useI18n();
   const narrow = useSyncExternalStore5((callback) => {
@@ -38627,7 +39049,7 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
   }, () => window.matchMedia("(max-width: 639px)").matches, () => false);
   const presentation = mapPresentation(narrow ? 639 : 640, hostSurface);
   const phone = presentation === "dialog";
-  return /* @__PURE__ */ jsx120(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs107(
+  return /* @__PURE__ */ jsx121(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs108(
     DialogContent,
     {
       showCloseButton: false,
@@ -38642,17 +39064,17 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
       className: "thread-graph-dialog matter-settings-dialog thread-map-dialog",
       overlayClassName: "matter-settings-overlay",
       children: [
-        /* @__PURE__ */ jsx120(DialogTitle, { className: "sr-only", children: translate("workbench.threadMap") }),
-        /* @__PURE__ */ jsx120(ThreadOpeningBar, { active: Boolean(map.openingKey) }),
-        /* @__PURE__ */ jsx120(
+        /* @__PURE__ */ jsx121(DialogTitle, { className: "sr-only", children: translate("workbench.threadMap") }),
+        /* @__PURE__ */ jsx121(ThreadOpeningBar, { active: Boolean(map.openingKey) }),
+        /* @__PURE__ */ jsx121(
           ThreadMap,
           {
             ...map,
             presentation,
             phone,
-            heading: phone ? /* @__PURE__ */ jsx120("span", { className: "thread-map-title", children: translate("workbench.threadMap") }) : void 0,
+            heading: phone ? /* @__PURE__ */ jsx121("span", { className: "thread-map-title", children: translate("workbench.threadMap") }) : void 0,
             onDismiss: () => onOpenChange(false),
-            actions: /* @__PURE__ */ jsx120(DialogClose, { className: "thread-map-icon-button thread-map-close", "aria-label": translate("workbench.close"), children: /* @__PURE__ */ jsx120(X17, { "aria-hidden": "true" }) })
+            actions: /* @__PURE__ */ jsx121(DialogClose, { className: "thread-map-icon-button thread-map-close", "aria-label": translate("workbench.close"), children: /* @__PURE__ */ jsx121(X18, { "aria-hidden": "true" }) })
           }
         )
       ]
@@ -38662,7 +39084,7 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
 
 // src/components/PublicTranscript.tsx
 import { ChevronRight as ChevronRight13 } from "lucide-react";
-import { jsx as jsx121, jsxs as jsxs108 } from "react/jsx-runtime";
+import { jsx as jsx122, jsxs as jsxs109 } from "react/jsx-runtime";
 function transcriptSnapshot(title, turns, theme) {
   return {
     title,
@@ -38690,19 +39112,19 @@ function transcriptSnapshot(title, turns, theme) {
 }
 function PublicTranscript({ snapshot }) {
   useI18n();
-  const message2 = (item, index) => /* @__PURE__ */ jsx121(
+  const message2 = (item, index) => /* @__PURE__ */ jsx122(
     GraphChatMessageFrame,
     {
       kind: item.role === "user" ? "userMessage" : "agentMessage",
       timeLabel: item.createdAt ? formatMessageTimestamp(item.createdAt) : void 0,
-      children: item.role === "user" ? /* @__PURE__ */ jsx121(GraphChatUserMessageBody, { text: item.text, attachmentPreviewUrls: snapshot.images }) : /* @__PURE__ */ jsx121("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx121(GraphChatMessageContent, { readOnly: true, content: item.text, resolveHref: (href) => snapshot.images?.[href] ?? href }) })
+      children: item.role === "user" ? /* @__PURE__ */ jsx122(GraphChatUserMessageBody, { text: item.text, attachmentPreviewUrls: snapshot.images }) : /* @__PURE__ */ jsx122("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx122(GraphChatMessageContent, { readOnly: true, content: item.text, resolveHref: (href) => snapshot.images?.[href] ?? href }) })
     },
     index
   );
-  return /* @__PURE__ */ jsx121("main", { className: "public-transcript thread-ui-shell", "data-theme-effective": snapshot.theme ?? "dark", children: /* @__PURE__ */ jsxs108("div", { className: "public-transcript-content", children: [
-    /* @__PURE__ */ jsxs108("header", { className: "public-transcript-header", children: [
-      /* @__PURE__ */ jsx121("h1", { children: snapshot.title }),
-      /* @__PURE__ */ jsxs108("p", { children: [
+  return /* @__PURE__ */ jsx122("main", { className: "public-transcript thread-ui-shell", "data-theme-effective": snapshot.theme ?? "dark", children: /* @__PURE__ */ jsxs109("div", { className: "public-transcript-content", children: [
+    /* @__PURE__ */ jsxs109("header", { className: "public-transcript-header", children: [
+      /* @__PURE__ */ jsx122("h1", { children: snapshot.title }),
+      /* @__PURE__ */ jsxs109("p", { children: [
         snapshot.live ? translate("sharing.liveReadOnlyThread") : translate("sharing.readOnlySnapshot"),
         " \xB7 ",
         snapshot.turnCount,
@@ -38710,50 +39132,50 @@ function PublicTranscript({ snapshot }) {
         translate("sharing.turns_7cb1b2"),
         snapshot.live && snapshot.updatedAt ? translate("sharing.updated", { value1: new Date(snapshot.updatedAt).toLocaleString(getLocale()) }) : ""
       ] }),
-      snapshot.stale && /* @__PURE__ */ jsx121("p", { role: "status", children: translate("sharing.theDeviceIsUnavailableShowingTheLast") })
+      snapshot.stale && /* @__PURE__ */ jsx122("p", { role: "status", children: translate("sharing.theDeviceIsUnavailableShowingTheLast") })
     ] }),
-    snapshot.harnessSwitches?.filter((entry) => !entry.afterTurnId).map((entry) => /* @__PURE__ */ jsx121(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null } }, entry.id)),
+    snapshot.harnessSwitches?.filter((entry) => !entry.afterTurnId).map((entry) => /* @__PURE__ */ jsx122(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null } }, entry.id)),
     snapshot.turns.map((turn, index) => {
       const displayTurn = { id: `snapshot-${index}`, status: "completed", error: null, items: [], startedAt: turn.startedAt ?? null, completedAt: turn.completedAt ?? null, model: turn.model ?? null, reasoningEffort: turn.reasoningEffort ?? null, tokenUsage: turn.tokenUsage ?? null, priceEstimate: turn.priceEstimate ?? null };
-      return /* @__PURE__ */ jsxs108("section", { className: "thread-graph-turn public-transcript-turn", children: [
+      return /* @__PURE__ */ jsxs109("section", { className: "thread-graph-turn public-transcript-turn", children: [
         turn.messages.filter((item) => item.role === "user").map(message2),
-        /* @__PURE__ */ jsxs108("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", "aria-label": translate("sharing.turnSummary"), children: [
-          /* @__PURE__ */ jsx121("span", { className: "thread-graph-worked-label shrink-0", children: formatWorkedDuration(turn.startedAt, turn.completedAt, []) }),
-          /* @__PURE__ */ jsx121(ChevronRight13, { className: "h-4 w-4 shrink-0", "aria-hidden": "true" }),
-          turn.model || turn.tokenUsage ? /* @__PURE__ */ jsx121(TurnUsageInline, { turn: displayTurn, readOnly: true }) : null,
-          /* @__PURE__ */ jsx121("span", { className: "thread-graph-worked-rule h-px min-w-0 flex-1", "aria-hidden": "true" })
+        /* @__PURE__ */ jsxs109("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", "aria-label": translate("sharing.turnSummary"), children: [
+          /* @__PURE__ */ jsx122("span", { className: "thread-graph-worked-label shrink-0", children: formatWorkedDuration(turn.startedAt, turn.completedAt, []) }),
+          /* @__PURE__ */ jsx122(ChevronRight13, { className: "h-4 w-4 shrink-0", "aria-hidden": "true" }),
+          turn.model || turn.tokenUsage ? /* @__PURE__ */ jsx122(TurnUsageInline, { turn: displayTurn, readOnly: true }) : null,
+          /* @__PURE__ */ jsx122("span", { className: "thread-graph-worked-rule h-px min-w-0 flex-1", "aria-hidden": "true" })
         ] }),
         turn.messages.filter((item) => item.role === "assistant").map(message2),
-        snapshot.harnessSwitches?.filter((entry) => entry.afterTurnId === turn.id).map((entry) => /* @__PURE__ */ jsx121(HarnessSwitchDivider, { entry, turn: displayTurn }, entry.id))
+        snapshot.harnessSwitches?.filter((entry) => entry.afterTurnId === turn.id).map((entry) => /* @__PURE__ */ jsx122(HarnessSwitchDivider, { entry, turn: displayTurn }, entry.id))
       ] }, index);
     })
   ] }) });
 }
 
 // src/components/ThreadLoadingIndicator.tsx
-import { jsx as jsx122, jsxs as jsxs109 } from "react/jsx-runtime";
+import { jsx as jsx123, jsxs as jsxs110 } from "react/jsx-runtime";
 function ThreadLoadingIndicator({ inline = false, label }) {
   useI18n();
-  return /* @__PURE__ */ jsxs109("span", { className: `thread-loading-indicator${inline ? " is-inline" : ""}`, role: "status", "aria-live": "polite", "aria-busy": "true", children: [
-    /* @__PURE__ */ jsxs109("span", { className: "thread-loading-caption", children: [
-      /* @__PURE__ */ jsx122("span", { className: "thread-loading-ring", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx122("span", { children: label ?? translate("workbench.loadingThreadDetail") })
+  return /* @__PURE__ */ jsxs110("span", { className: `thread-loading-indicator${inline ? " is-inline" : ""}`, role: "status", "aria-live": "polite", "aria-busy": "true", children: [
+    /* @__PURE__ */ jsxs110("span", { className: "thread-loading-caption", children: [
+      /* @__PURE__ */ jsx123("span", { className: "thread-loading-ring", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx123("span", { children: label ?? translate("workbench.loadingThreadDetail") })
     ] }),
-    !inline && /* @__PURE__ */ jsxs109("span", { className: "thread-loading-lines", "aria-hidden": "true", children: [
-      /* @__PURE__ */ jsx122("i", {}),
-      /* @__PURE__ */ jsx122("i", {}),
-      /* @__PURE__ */ jsx122("i", {})
+    !inline && /* @__PURE__ */ jsxs110("span", { className: "thread-loading-lines", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsx123("i", {}),
+      /* @__PURE__ */ jsx123("i", {}),
+      /* @__PURE__ */ jsx123("i", {})
     ] })
   ] });
 }
 
 // src/components/timeline/TurnNotificationButton.tsx
 import { Bell as Bell2, Loader2 as Loader28 } from "lucide-react";
-import { jsx as jsx123, jsxs as jsxs110 } from "react/jsx-runtime";
+import { jsx as jsx124, jsxs as jsxs111 } from "react/jsx-runtime";
 function TurnNotificationButton({ subscribed, busy = false, error, onToggle, onRetry }) {
   useI18n();
-  return /* @__PURE__ */ jsxs110("span", { className: "turn-notification-control", children: [
-    /* @__PURE__ */ jsx123(
+  return /* @__PURE__ */ jsxs111("span", { className: "turn-notification-control", children: [
+    /* @__PURE__ */ jsx124(
       "button",
       {
         type: "button",
@@ -38763,11 +39185,11 @@ function TurnNotificationButton({ subscribed, busy = false, error, onToggle, onR
         title: translate(subscribed ? "chat.turnNotificationOn" : "chat.turnNotificationOff"),
         disabled: busy,
         onClick: onToggle,
-        children: busy ? /* @__PURE__ */ jsx123(Loader28, { size: 15, className: "is-spinning", "aria-hidden": "true" }) : /* @__PURE__ */ jsx123(Bell2, { size: 15, fill: subscribed ? "currentColor" : "none", "aria-hidden": "true" })
+        children: busy ? /* @__PURE__ */ jsx124(Loader28, { size: 15, className: "is-spinning", "aria-hidden": "true" }) : /* @__PURE__ */ jsx124(Bell2, { size: 15, fill: subscribed ? "currentColor" : "none", "aria-hidden": "true" })
       }
     ),
-    /* @__PURE__ */ jsx123("span", { className: "turn-notification-feedback", role: "status", children: subscribed ? translate("chat.turnNotificationOn") : "" }),
-    error && /* @__PURE__ */ jsx123(ErrorMark, { message: error, onRetry, retryLabel: translate("settings.retry") })
+    /* @__PURE__ */ jsx124("span", { className: "turn-notification-feedback", role: "status", children: subscribed ? translate("chat.turnNotificationOn") : "" }),
+    error && /* @__PURE__ */ jsx124(ErrorMark, { message: error, onRetry, retryLabel: translate("settings.retry") })
   ] });
 }
 

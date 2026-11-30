@@ -18,7 +18,20 @@ export function MiddleName({ name, className, ranges }: { name: string; classNam
     if (at < end) out.push(name.slice(at, end));
     return out;
   };
-  const dot = name.lastIndexOf('.');
+  const trimmed = name.replace(/[\\/]+$/, '');
+  const sep = Math.max(trimmed.lastIndexOf('/'), trimmed.lastIndexOf('\\'));
+  if (name.length > 8 && sep > 0 && name.length - sep <= 24) {
+    // Keep the path separator and final segment whole while parent directories
+    // shorten: `.../ws/side-tool` -> `...…/side-tool`, never `...…ide-tool`.
+    return (
+      <span className={`middle-name${className ? ` ${className}` : ''}`}>
+        <span className="middle-name-head">{part(0, sep)}</span>
+        <span className="middle-name-tail">{part(sep, name.length)}</span>
+      </span>
+    );
+  }
+  const rawDot = name.lastIndexOf('.');
+  const dot = rawDot > Math.max(0, sep) ? rawDot : -1;
   const keep = Math.min(name.length, dot > 0 && name.length - dot <= 12 ? Math.max(8, name.length - dot + 5) : 8);
   if (name.length <= keep + 2) {
     // A short name that still does not fit (a narrow column, a wide font) loses

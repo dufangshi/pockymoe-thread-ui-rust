@@ -47,11 +47,22 @@ function DialogOverlay({
   );
 }
 
+function hasOpenConfirmDialog(target?: EventTarget | null) {
+  return typeof document !== 'undefined' && Boolean(
+    document.querySelector('[data-confirm-dialog]')
+    || (target instanceof Element && target.closest('[data-confirm-dialog]')),
+  );
+}
+
 function DialogContent({
   children,
   className,
   showCloseButton = true,
   overlayClassName,
+  onPointerDownOutside,
+  onFocusOutside,
+  onInteractOutside,
+  onEscapeKeyDown,
   ...props
 }: ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
@@ -67,6 +78,34 @@ function DialogContent({
           'fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg',
           className,
         )}
+        onPointerDownOutside={(event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onPointerDownOutside?.(event);
+        }}
+        onFocusOutside={(event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onFocusOutside?.(event);
+        }}
+        onInteractOutside={(event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onInteractOutside?.(event);
+        }}
+        onEscapeKeyDown={(event) => {
+          if (hasOpenConfirmDialog(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onEscapeKeyDown?.(event);
+        }}
         {...props}
       >
         {children}

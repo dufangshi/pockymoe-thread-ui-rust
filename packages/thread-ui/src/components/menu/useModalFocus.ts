@@ -17,18 +17,36 @@ export function useModalFocus(windowRef: RefObject<HTMLElement | null>, open: bo
     const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const visible = (element: HTMLElement) => element.offsetParent !== null || element.getClientRects().length > 0;
     const focusables = () => [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(visible);
-    const frame = requestAnimationFrame(() => {
+    const moveInitialFocus = () => {
       if (root.contains(document.activeElement)) return;
       const target = (initial ? root.querySelector<HTMLElement>(initial) : null) ?? focusables()[0] ?? root;
       target.focus();
-    });
+    };
+    moveInitialFocus();
+    const frame = requestAnimationFrame(moveInitialFocus);
     const key = (event: KeyboardEvent) => {
-      // A window stacked above this one (another dialog with focus) handles its own keys.
+      // Only yield to a dialog/menu stacked ABOVE this window (never an underlying parent dialog).
       const active = document.activeElement;
-      if (active && !root.contains(active) && active.closest('[role="dialog"], [role="alertdialog"], [role="menu"]')) return;
+      const activeLayer = active && !root.contains(active)
+        ? active.closest('[role="dialog"], [role="alertdialog"], [role="menu"]')
+        : null;
+      if (activeLayer) {
+        const rootIsConfirm = Boolean(root.closest('[data-confirm-dialog]'));
+        const activeIsConfirm = Boolean(activeLayer.closest('[data-confirm-dialog]'));
+        const activeIsAbove = (activeIsConfirm && !rootIsConfirm)
+          || ((rootIsConfirm === activeIsConfirm)
+            && Boolean(root.compareDocumentPosition(activeLayer) & Node.DOCUMENT_POSITION_FOLLOWING));
+        if (activeIsAbove) return;
+      }
       // An open ErrorMark bubble takes Esc first: it closes, the window stays.
       if (event.key === 'Escape' && document.querySelector('.error-mark-bubble')) return;
-      if (event.key === 'Escape' && close.current) { event.preventDefault(); event.stopPropagation(); close.current(); return; }
+      if (event.key === 'Escape' && close.current) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        close.current();
+        return;
+      }
       if (event.key !== 'Tab') return;
       const list = focusables();
       if (!list.length) { event.preventDefault(); return; }

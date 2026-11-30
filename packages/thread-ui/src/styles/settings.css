@@ -4,7 +4,7 @@
 .settings-workspace { display: grid; grid-template-columns: 168px minmax(0, 1fr); min-height: 0; flex: 1; overflow: clip; color: var(--theme-fg); }
 .settings-navigation { display: flex; flex-direction: column; gap: 5px; padding: 20px 12px; border-right: 1px solid var(--theme-border); background: var(--theme-surface); overflow: auto; scrollbar-width: none; }
 .settings-navigation::-webkit-scrollbar { display: none; }
-.settings-navigation button { display: flex; align-items: center; min-height: 40px; padding: 9px 13px; border-radius: 9px; font-size: 13px; font-weight: 500; text-align: left; color: var(--theme-fg-muted); /* The desktop column wraps a long name ("Isolated environments"); the phone row never does. */ overflow-wrap: anywhere; }
+.settings-navigation button { display: flex; align-items: center; min-height: 40px; padding: 9px 13px; border-radius: 9px; font-size: 13px; font-weight: 500; text-align: left; color: var(--theme-fg-muted); /* The desktop column wraps a long name ("Isolated environments"); the phone row never does. */ overflow-wrap: anywhere; transition: background .15s, color .15s; }
 .settings-navigation button:active { background: var(--theme-hover); color: var(--theme-fg); }
 @media (hover: hover) {
   .settings-navigation button:hover { background: var(--theme-hover); color: var(--theme-fg); }

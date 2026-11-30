@@ -300,4 +300,7 @@ export const sandboxesZhCN: Record<keyof typeof sandboxesEn, string | { one: str
   "sandboxes.cappedByConnection": "已按连接的上限调低",
   "sandboxes.workspaceInherited": "这些仓库是从 {{name}} 那里继承的，可能含有其未提交的工作、.git/config 或 .env 文件里的凭据，以及会以你的身份运行的 git hooks。使用前请先检查。",
   "sandboxes.previousAssignee": "之前的使用者",
+  "sandboxes.review.baseUnverified": "它当前的记录由一位已离开的管理员签署，只核对了签名：签名前请确认下面的项目、规格和镜像。",
+  "sandboxes.review.baseNoProjects": "它仍不在任何项目里。",
+  "sandboxes.review.baseSize": "规格保持 {{size}}。",
 };

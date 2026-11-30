@@ -298,4 +298,7 @@ export const sandboxesEn = {
   "sandboxes.cappedByConnection": "lowered to the connection's limits",
   "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.",
   "sandboxes.previousAssignee": "a previous assignee",
+  "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.",
+  "sandboxes.review.baseNoProjects": "It stays in no project.",
+  "sandboxes.review.baseSize": "It keeps size {{size}}.",
 } as const;

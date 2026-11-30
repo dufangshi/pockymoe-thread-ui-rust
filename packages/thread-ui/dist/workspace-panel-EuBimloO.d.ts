@@ -404,9 +404,11 @@ interface PluginProviderAdapter {
     }>;
     fetchPluginRuns?: (pluginId: string) => Promise<PluginRunDto[]>;
 }
-declare function PluginProvider({ adapter, builtinPlugins, scope, children, }: {
+declare function PluginProvider({ adapter, builtinPlugins, initialPlugins, scope, children, }: {
     adapter?: PluginProviderAdapter;
     builtinPlugins?: FrontendPluginModule[];
+    /** Previously cached device plugins so remounting a panel renders them at once. */
+    initialPlugins?: PluginDto[] | undefined;
     /**
      * Whose plugins these are (a device). Moving to another scope swaps the plugin
      * state in place, from what that scope last answered, instead of remounting

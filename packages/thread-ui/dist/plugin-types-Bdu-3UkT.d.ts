@@ -31,8 +31,11 @@ interface PluginSettingsSnapshot {
     revision: number;
     values: Record<string, unknown>;
 }
-/** Wire formats a saved upstream connection can speak; not a model brand. */
-type UpstreamConnectionProtocol = 'openai_chat' | 'openai_responses' | 'anthropic' | 'gemini';
+/**
+ * Wire formats a saved upstream connection can speak; not a model brand. The
+ * `plane_*` kinds hold the Plane plugin's credentials and have no models.
+ */
+type UpstreamConnectionProtocol = 'openai_chat' | 'openai_responses' | 'anthropic' | 'gemini' | 'plane_api' | 'plane_feed';
 interface UpstreamConnectionPickerValue {
     connectionId: string;
     model: string;

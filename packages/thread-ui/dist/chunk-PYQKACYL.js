@@ -5,7 +5,7 @@ import {
 import {
   translate,
   useI18n
-} from "./chunk-PKSFA7SG.js";
+} from "./chunk-U6YUOMBH.js";
 
 // src/components/copy/ErrorMark.tsx
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -345,6 +345,90 @@ function confirmAsync({ title, description, confirmLabel, cancelLabel, tone, sig
   });
 }
 
+// src/components/shell/terminalClipboard.ts
+async function copyText(text) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+  }
+  const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  Object.assign(field.style, { position: "fixed", top: "0", left: "0", opacity: "0", pointerEvents: "none" });
+  document.body.append(field);
+  field.select();
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch {
+    copied = false;
+  }
+  field.remove();
+  active?.focus({ preventScroll: true });
+  return copied;
+}
+async function readClipboardText() {
+  try {
+    if (!navigator.clipboard?.readText) return null;
+    return await navigator.clipboard.readText();
+  } catch {
+    return null;
+  }
+}
+function isRiskyPaste(text, bracketed) {
+  return !bracketed && /[\r\n]/.test(text.replace(/[\r\n]+$/, ""));
+}
+function pastedLineCount(text) {
+  return text.replace(/[\r\n]+$/, "").split(/\r\n|\r|\n/).length;
+}
+
+// src/components/copy/CopyButton.tsx
+import { useEffect as useEffect3, useRef as useRef4, useState as useState2 } from "react";
+import { Check, Copy, TriangleAlert } from "lucide-react";
+import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
+function useCopy() {
+  const [state2, setState] = useState2("idle");
+  const timer = useRef4(void 0);
+  useEffect3(() => () => window.clearTimeout(timer.current), []);
+  const copy = async (value) => {
+    const ok = await copyText(value);
+    setState(ok ? "copied" : "failed");
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setState("idle"), ok ? 1500 : 3e3);
+    return ok;
+  };
+  return { state: state2, copy };
+}
+function CopyButton({ value, label, className, onCopied }) {
+  useI18n();
+  const { state: state2, copy } = useCopy();
+  const text = state2 === "copied" ? translate("common.copied") : state2 === "failed" ? translate("common.copyFailed") : label;
+  return /* @__PURE__ */ jsxs3(
+    "button",
+    {
+      type: "button",
+      className: `copy-button${className ? ` ${className}` : ""}`,
+      "data-state": state2,
+      "aria-label": label,
+      title: text,
+      onClick: async (event) => {
+        event.stopPropagation();
+        if (await copy(typeof value === "function" ? value() : value)) onCopied?.();
+      },
+      children: [
+        state2 === "copied" ? /* @__PURE__ */ jsx4(Check, { "aria-hidden": "true" }) : state2 === "failed" ? /* @__PURE__ */ jsx4(TriangleAlert, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx4(Copy, { "aria-hidden": "true" }),
+        state2 === "failed" ? /* @__PURE__ */ jsx4("span", { className: "copy-button-note", "aria-hidden": "true", children: text }) : null,
+        /* @__PURE__ */ jsx4("span", { className: "copy-button-status", role: "status", children: state2 === "idle" ? "" : text })
+      ]
+    }
+  );
+}
+
 // src/components/shortcuts.ts
 var storeKey = /* @__PURE__ */ Symbol.for("pockymoe.shortcut-platform");
 var store = globalThis;
@@ -381,6 +465,12 @@ export {
   useModalFocus,
   ConfirmDialog,
   confirmAsync,
+  copyText,
+  readClipboardText,
+  isRiskyPaste,
+  pastedLineCount,
+  useCopy,
+  CopyButton,
   setHostPlatform,
   isMacPlatform,
   matchesModKey,

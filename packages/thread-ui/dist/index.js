@@ -7,10 +7,9 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-DQP37CAX.js";
+} from "./chunk-57RH57UL.js";
 import {
   Button,
-  CopyButton,
   Dialog,
   DialogClose,
   DialogContent,
@@ -40,39 +39,40 @@ import {
   approveWorkspaceDocumentUnloadOnce,
   cn,
   confirmWorkspaceDocumentLeave,
-  copyText,
   externalLinkProps,
   fencedLanguages,
   getDirtyWorkspaceDocumentCount,
   getGraphChatHighlighter,
   hasFence,
   highlightCode,
-  isRiskyPaste,
   languageForPath,
   localFileHref,
   markdownHtmlPlugins,
-  pastedLineCount,
   prepareWorkspaceDocumentUnloadApproval,
-  readClipboardText,
   relativeWorkspacePath,
   revokeWorkspaceDocumentUnloadApproval,
   splitPath,
   syntaxThemeFor,
-  useCopy,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-FSBXA3JB.js";
+} from "./chunk-ODNWOAZM.js";
 import {
   ConfirmDialog,
+  CopyButton,
   ErrorMark,
   confirmAsync,
+  copyText,
   formatShortcut,
   isMacPlatform,
+  isRiskyPaste,
   matchesModKey,
   matchesSendModKey,
+  pastedLineCount,
+  readClipboardText,
   setHostPlatform,
+  useCopy,
   useModalFocus
-} from "./chunk-NZPO2HP5.js";
+} from "./chunk-PYQKACYL.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -102,7 +102,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-PKSFA7SG.js";
+} from "./chunk-U6YUOMBH.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";

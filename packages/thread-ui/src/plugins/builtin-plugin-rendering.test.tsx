@@ -15,8 +15,10 @@ describe('built-in plugin rendering', () => {
       'remote-codex.deepseek-harness',
       'pockymoe.content-quality',
       'pockymoe.vscode',
+      'pockymoe.plane',
     ]);
     expect(plugins.plugins.find(plugin => plugin.id === 'pockymoe.content-quality')?.enabled).toBe(false);
+    expect(plugins.plugins.find(plugin => plugin.id === 'pockymoe.plane')?.enabled).toBe(false);
     expect(plugins.plugins.find(plugin => plugin.id === 'pockymoe.vscode')?.enabled).toBe(false);
     expect(plugins.getWebPanels()).toEqual([]);
     expect(plugins.getThreadPanels()).toEqual([

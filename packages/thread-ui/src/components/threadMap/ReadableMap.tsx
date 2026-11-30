@@ -4,6 +4,7 @@ import { translate, useI18n } from '../../i18n';
 import { navigationStatusLabel, StatusMark } from '../StatusMark';
 import { formatCompactUsd } from '../timeline/tokenFormatting';
 import { AgentChip, ThreadTile } from './ThreadTile';
+import { useAgentArt } from '../AgentChip';
 import { DeviceMenu, DeviceReadings, DeviceStateMark, relativeCache } from './MapChrome';
 import { isLive, isWaiting, type MapNode, type ThreadMapThread } from './model';
 import { ReadableSelection, type MapOverflow } from './readability';
@@ -76,6 +77,8 @@ export function ReadableMap(props: ReadableMapProps) {
   const previousVersion = useRef(version);
   if (previousVersion.current !== version) { cache.current.clear(); previousVersion.current = version; }
   const [listFor, setListFor] = useState<string | null>(null);
+  const listRef = useRef<HTMLElement>(null);
+  useAgentArt(listRef, [listFor, current.id, version]);
   const targets: SpatialTarget[] = [];
   const addTarget = (id: string, rect: MapRect, offset: { x: number; y: number }) => targets.push({ id, rect: { ...rect, x: rect.x + offset.x, y: rect.y + offset.y } });
   const currentRef = useRef(props); currentRef.current = props;
@@ -86,7 +89,7 @@ export function ReadableMap(props: ReadableMapProps) {
     const items = cache.current.ordered(`${version}:${node.id}`, node.children.filter(child => child.kind !== 'compressed'));
     const older = node.children.filter(child => child.kind === 'compressed');
     const threads = items.every(child => child.kind === 'thread');
-    return <section key={`list:${node.id}`} className="thread-map-readable-list" style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }} aria-label={translate('workbench.threadMapAllThreads')}>
+    return <section ref={listRef} key={`list:${node.id}`} className="thread-map-readable-list" style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }} aria-label={translate('workbench.threadMapAllThreads')}>
       <div className="thread-map-list-heading"><Layers aria-hidden="true" /><b>{translate(threads ? 'workbench.threadMapAllThreads' : 'workbench.threadMapGoTo')}</b><span>{items.length}</span></div>
       <MapScrollList label={translate(threads ? 'workbench.threadMapAllThreads' : 'workbench.threadMapGoTo')}>
         {threads ? (() => {

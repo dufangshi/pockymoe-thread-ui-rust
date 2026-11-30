@@ -17,6 +17,9 @@ const AGENT_FAMILIES: readonly (readonly [key: string, matches: (value: string) 
   ['kimi', (value) => value.includes('kimi')],
 ];
 
+/** Canonical family keys that ship with built-in tiles (`styles/agent-art.css`). */
+export const THEME_AGENT_KEYS: readonly string[] = AGENT_FAMILIES.map(([key]) => key);
+
 const AGENT_NAMES: Record<string, string> = {
   antigravity: 'Antigravity',
   claude: 'Claude',

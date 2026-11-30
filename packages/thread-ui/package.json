@@ -32,6 +32,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "generate:agent-art": "node src/assets/agents/generate.mjs",
     "lint": "eslint src --ext .ts,.tsx",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"

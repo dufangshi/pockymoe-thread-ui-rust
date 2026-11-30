@@ -829,4 +829,5 @@ export const chatZhCN = {
   "chat.mcpNeedsAuth": "需登录",
   "chat.mcpPending": "启动中",
   "chat.mcpDisabled": "已关闭",
+  "chat.envelopeProjectMail": "来自 {{from}} 的项目消息",
 } as const;

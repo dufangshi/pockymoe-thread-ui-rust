@@ -20,6 +20,15 @@ export interface AppShellNavContextValue {
   /** The section the settings dialog opens on; the first one when unset. */
   settingsSection?: string | null;
   closeSettings: () => void;
+  /** Second-level floating window for one device's settings (Relay mode). */
+  deviceSettingsOpen?: boolean;
+  deviceSettingsDeviceId?: string | null;
+  deviceSettingsSection?: string | null;
+  deviceSettingsToken?: number;
+  openDeviceSettings?: (deviceId?: string | null, section?: string, options?: { closeParent?: () => void }) => void;
+  closeDeviceSettings?: () => void;
+  /** Closes both the device settings window and any settings window beneath it. */
+  closeAllSettings?: () => void;
   themeMode: ThemeMode;
   setThemeMode: (mode: ThemeMode) => void;
   effectiveTheme: 'light' | 'dark';

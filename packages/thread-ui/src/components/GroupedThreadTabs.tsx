@@ -42,8 +42,8 @@ export function groupThreads(threads: WorkbenchThread[]) {
   return groups;
 }
 
-export function GroupedThreadTabs({ threads, currentKey, onNavigate, onClose, onThreadMenu, onPrefetch }: {
-  threads: WorkbenchThread[]; currentKey: string; onNavigate: (href: string) => void;
+export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClose, onThreadMenu, onPrefetch }: {
+  threads: WorkbenchThread[]; currentKey: string; openingKey?: string | null; onNavigate: (href: string) => void;
   /** Tabs that can be closed (the desktop's open conversations): a ✕, and a middle click. */
   onClose?: ((rootKey: string) => void) | undefined;
   /** Right-click or the menu key on a tab opens the conversation's menu here. */
@@ -101,7 +101,9 @@ export function GroupedThreadTabs({ threads, currentKey, onNavigate, onClose, on
     measure();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     for (const group of groupNodes.current.values()) observer?.observe(group);
-    return () => observer?.disconnect();
+    const theme = typeof MutationObserver === 'undefined' ? null : new MutationObserver(measure);
+    theme?.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme-preset', 'data-theme-effective'] });
+    return () => { observer?.disconnect(); theme?.disconnect(); };
   });
   return <>
     {groups.map(({ root, children }) => {
@@ -109,15 +111,17 @@ export function GroupedThreadTabs({ threads, currentKey, onNavigate, onClose, on
       const agentsLabel = agentThreadsLabel(root.title, agents);
       const selected = children.find(child => child.key === currentKey);
       const active = root.key === currentKey || !!selected;
+      const opening = Boolean(openingKey && (root.key === openingKey || children.some(child => child.key === openingKey)));
       const activity = threadGroupActivity(root, children);
       // The open tab's draft is in its composer; marking it there would only
       // make the tab change width while typing.
       const showDraft = !!root.draft && !active;
       return <div key={root.key} ref={node => { if (node) groupNodes.current.set(root.key, node); else groupNodes.current.delete(root.key); }}
-        className="matter-thread-group" data-reorder-key={root.key} style={{ display: 'flex', flexShrink: 0, minWidth: 0 }}>
+        className="matter-thread-group" data-reorder-key={root.key} data-opening={opening || undefined} style={{ display: 'flex', flexShrink: 0, minWidth: 0 }}>
         <a className="matter-group-tab" href={root.href} aria-current={active ? 'page' : undefined}
-          title={`${selected ? `${root.title} · ${selected.title}` : root.title}\n${activity.label}${showDraft ? `\n${translate('workbench.hasUnsentDraft')}` : ''}`}
-          onClick={event => { event.preventDefault(); onNavigate(root.href); }}
+          data-opening={opening || undefined} aria-busy={opening || undefined}
+          title={`${selected ? `${root.title} · ${selected.title}` : root.title}\n${opening ? translate('workbench.openingThread') : activity.label}${showDraft ? `\n${translate('workbench.hasUnsentDraft')}` : ''}`}
+          onClick={event => { event.preventDefault(); if (openingKey && root.key === openingKey) return; onNavigate(root.href); }}
           onPointerEnter={onPrefetch ? () => onPrefetch(root.href) : undefined}
           onPointerDown={onPrefetch ? () => onPrefetch(root.href) : undefined}
           onAuxClick={onClose ? event => { if (event.button === 1) { event.preventDefault(); onClose(root.key); } } : undefined}
@@ -130,6 +134,7 @@ export function GroupedThreadTabs({ threads, currentKey, onNavigate, onClose, on
           } : undefined}>
           {root.agent && <span className="matter-thread-avatar" data-agent={root.agent} aria-hidden="true" />}
           <span className="matter-status-dot" role="img" aria-label={activity.label} data-status={activity.status} />
+          {opening && <span className="thread-opening-ring matter-tab-opening-ring" aria-hidden="true" />}
           {children.length > 0 && <span className="matter-tab-agents-slot" aria-hidden="true" />}
           <span className="matter-tab-title">{root.title}{selected ? ` · ${selected.title}` : ''}</span>
           {showDraft ? <PencilLine className="matter-tab-draft" role="img" aria-label={translate('workbench.hasUnsentDraft')} /> : null}
@@ -147,12 +152,17 @@ export function GroupedThreadTabs({ threads, currentKey, onNavigate, onClose, on
       style={{ position: 'fixed', left: menu.left, top: menu.top, zIndex: 1000, width: 'min(280px, calc(100vw - 16px))', maxHeight: 'min(420px, 65dvh)', overflowY: 'auto', background: 'var(--theme-surface)', color: 'var(--theme-fg)', border: '1px solid var(--theme-border)', borderRadius: 8, padding: 6, boxShadow: '0 8px 24px #0004' }}>
       {[activeMenu.root, ...activeMenu.children].map(thread => {
         const activity = threadGroupActivity(thread, thread.key === activeMenu.root.key ? activeMenu.children : []);
+        const itemOpening = Boolean(openingKey && thread.key === openingKey);
         return <a key={thread.key} href={thread.href} className="matter-agent-threads-item"
         aria-current={thread.key === currentKey ? 'page' : undefined}
+        data-opening={itemOpening || undefined}
+        aria-busy={itemOpening || undefined}
         style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 4, background: thread.key === currentKey ? 'var(--theme-hover)' : undefined, color: thread.closedAt ? 'var(--theme-fg-muted)' : 'inherit' }}
-        onClick={event => { event.preventDefault(); setMenu(null); onNavigate(thread.href); }}>
+        onClick={event => { event.preventDefault(); if (itemOpening) return; setMenu(null); onNavigate(thread.href); }}>
         {thread.agent && <span className="matter-thread-avatar" data-agent={thread.agent} aria-hidden="true" />}
-        <span className="matter-status-dot" role="img" aria-label={activity.label} data-status={activity.status} />
+        {itemOpening
+          ? <span className="thread-opening-ring" role="img" aria-label={translate('workbench.openingThread')} />
+          : <span className="matter-status-dot" role="img" aria-label={activity.label} data-status={activity.status} />}
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{thread.title}</span>
       </a>; })}
     </div>, document.body)}

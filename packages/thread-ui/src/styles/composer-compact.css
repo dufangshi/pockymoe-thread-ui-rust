@@ -167,13 +167,36 @@
   overflow: auto;
 }
 .thread-subscription-usage-details::backdrop { background: transparent; }
+.thread-subscription-usage-detail-group + .thread-subscription-usage-detail-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--theme-border);
+}
+.thread-subscription-usage-detail-group-heading {
+  margin-bottom: 6px;
+  color: var(--theme-fg-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+.thread-subscription-usage-detail-group[data-usage-group-active='true'] .thread-subscription-usage-detail-group-heading {
+  color: var(--theme-fg);
+}
+.thread-subscription-usage-detail-group[data-usage-group-active='false'] {
+  opacity: 0.72;
+}
+.thread-subscription-usage-detail-group[data-usage-group-active='false'] .thread-subscription-usage-detail-window + .thread-subscription-usage-detail-window {
+  margin-top: 6px;
+}
 .thread-subscription-usage-detail-window + .thread-subscription-usage-detail-window { margin-top: 10px; }
 .thread-subscription-usage-detail-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .thread-subscription-usage-detail-heading strong { font-weight: 600; }
 .thread-subscription-usage-detail-reset {
   display: block; margin-top: 3px; padding: 0; border: 0; background: none; color: var(--theme-fg-muted, #a1a1aa);
-  font: inherit; font-size: 11px; font-variant-numeric: tabular-nums; text-align: left; cursor: pointer;
+  font: inherit; font-size: 11px; font-variant-numeric: tabular-nums; text-align: left;
 }
+button.thread-subscription-usage-detail-reset { cursor: pointer; }
 /* On phones the details render inside the workbench top bar, whose icon-button
    rule (30px inline-flex, chrome colour) would squeeze the reset text into a
    narrow column and tint it like a toolbar icon. */
@@ -181,9 +204,9 @@
   display: block; width: auto; height: auto; border-radius: 0; flex-shrink: 1; justify-content: normal;
   color: var(--theme-fg-muted, #a1a1aa);
 }
-:root .thread-ui-shell .thread-subscription-usage-details .thread-subscription-usage-detail-reset:active { color: var(--theme-fg, inherit); text-decoration: underline dotted; text-underline-offset: 2px; }
+:root .thread-ui-shell .thread-subscription-usage-details button.thread-subscription-usage-detail-reset:active { color: var(--theme-fg, inherit); text-decoration: underline dotted; text-underline-offset: 2px; }
 @media (hover: hover) {
-  :root .thread-ui-shell .thread-subscription-usage-details .thread-subscription-usage-detail-reset:hover { color: var(--theme-fg, inherit); text-decoration: underline dotted; text-underline-offset: 2px; }
+  :root .thread-ui-shell .thread-subscription-usage-details button.thread-subscription-usage-detail-reset:hover { color: var(--theme-fg, inherit); text-decoration: underline dotted; text-underline-offset: 2px; }
 }
 .thread-subscription-usage-detail-freshness { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--theme-border, #3f3f46); color: var(--theme-fg-muted, #a1a1aa); font-size: 10px; }
 

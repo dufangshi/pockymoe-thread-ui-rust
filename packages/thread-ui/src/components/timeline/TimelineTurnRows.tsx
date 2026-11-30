@@ -66,7 +66,7 @@ import { ErrorMark } from '../copy/ErrorMark';
 import { isWakeEnvelope } from './peerWork';
 import { describeTurnError } from './turnErrors';
 import { TurnFailureNote } from './TurnFailureNote';
-import { activityParts, hasActivity, logStatus, storySegments, stretchBetween, stretchFromItems, turnActivity, turnChangedFiles } from './activity';
+import { activityParts, hasActivity, logStatus, resolveTurnFileSummary, storySegments, stretchBetween, stretchFromItems, turnActivity, turnChangedFiles } from './activity';
 import { MessagePreviewContext } from '../graph-chat/GraphChatMessageBody';
 import { ActivitySummary, ChangedFiles, isLogItem, LogRow, LogRun, opensDiff, Parts, RunPlaceholder } from './TranscriptLog';
 import { useAppShellNav } from '../../app-shell/AppShellNavContext';
@@ -829,11 +829,53 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   const activityCounts = useMemo(() => turnActivity(turn, mergedItems), [turn, mergedItems]);
   const summaryParts = hasActivity(activityCounts) ? activityParts(activityCounts) : [];
   // The edit counts open the changed files on their own, without opening the work.
-  const fileParts = summaryParts.filter(part => FILE_PARTS.has(part.key));
+  const harnessFileParts = summaryParts.filter(part => FILE_PARTS.has(part.key));
   const workParts = summaryParts.filter(part => !FILE_PARTS.has(part.key));
   const [filesOpen, setFilesOpen] = useState(false);
   const [earlierOpen, setEarlierOpen] = useState(false);
   const changedFiles = useMemo(() => turnChangedFiles(turn, mergedItems), [turn, mergedItems]);
+  const externalTurnChanges = useMemo(
+    () => (turn.status !== 'inProgress' ? adapter?.turnChanges?.(turn.id) ?? null : null),
+    [adapter, turn.id, turn.status],
+  );
+  const resolvedFiles = useMemo(
+    () => resolveTurnFileSummary({
+      turnStatus: turn.status,
+      harnessFileParts,
+      harnessFiles: changedFiles,
+      checkpoint: externalTurnChanges,
+    }),
+    [turn.status, harnessFileParts, changedFiles, externalTurnChanges],
+  );
+  const fileParts = resolvedFiles.fileParts;
+  const openTurnInGit = resolvedFiles.checkpoint?.openInGit
+    ?? (adapter?.onOpenTurnInGit ? () => adapter.onOpenTurnInGit?.(turn.id) : undefined);
+  const fileToggleNode = fileParts.length && resolvedFiles.canExpand ? (
+    <button
+      type="button"
+      className="tlog-files-toggle"
+      aria-expanded={filesOpen}
+      title={translate('chat.logShowFiles')}
+      aria-label={fileParts.map(part => part.text).join(' ')}
+      onClick={(event) => { onBeforeMessageResize?.(event.currentTarget); setFilesOpen(value => !value); }}
+    >
+      <span className="tlog-files-full"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
+      {/* A phone keeps the line to one row: the edits shrink to "±N" like the other counts. */}
+      <span className="tlog-files-compact" aria-hidden="true">±{resolvedFiles.compactCount}</span>
+    </button>
+  ) : fileParts.length ? (
+    <span className="tlog-summary"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
+  ) : null;
+  const changedFilesNode = (
+    <Collapse open={filesOpen}>
+      <ChangedFiles
+        files={changedFiles}
+        total={activityCounts?.fileCount}
+        checkpoint={resolvedFiles.checkpoint}
+        openInGit={openTurnInGit}
+      />
+    </Collapse>
+  );
   // Only a finished turn is told from its summary; a working one loads as it streams.
   const story = effectiveCollapsed || !narrationMode || !isTerminalTurnStatus(turn.status) ? null : storySegments(turn);
   // When the turn started, its model and usage open the turn, above its prompt.
@@ -843,7 +885,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   );
   // A turn that ended without recording anything (it was cut off before any
   // output reached the Supervisor) still opens: to say so, and why.
-  const recordedNothing = isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems
+  const recordedNothing = isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems && !fileParts.length
     && !groupedItems.some(entry => entry.kind !== 'item' || entry.item.kind !== 'userMessage');
   const [emptyOpen, setEmptyOpen] = useState(false);
   // Retry resends what the reader typed; a wake or delegate envelope is not theirs to resend.
@@ -877,22 +919,27 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       </>
     ) : (
       // Nothing ran: a quiet note of the time, without the dashed rule that
-      // makes a line look like work that opens (ui-principles §5).
-      <div className="thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm" data-plain={summaryParts.length ? undefined : true}>
-        <TranscriptAgentByline />
-        <span className="thread-graph-worked-label shrink-0">
-          {workedLabel}
-        </span>
-        {interruptedLabel}
-        {interruptedMark}
-        <ActivitySummary parts={summaryParts} />
-        {summaryParts.length ? (
-          <span
-            className="thread-graph-worked-rule h-px min-w-0 flex-1"
-            aria-hidden="true"
-          />
-        ) : null}
-      </div>
+      // makes a line look like work that opens (ui-principles §5). If a turn
+      // checkpoint still recorded file changes, the toggle and list sit here.
+      <>
+        <div className="thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm" data-plain={workParts.length || fileParts.length ? undefined : true}>
+          <TranscriptAgentByline />
+          <span className="thread-graph-worked-label shrink-0">
+            {workedLabel}
+          </span>
+          {interruptedLabel}
+          {interruptedMark}
+          <ActivitySummary parts={workParts} />
+          {fileToggleNode}
+          {(workParts.length || fileParts.length) ? (
+            <span
+              className="thread-graph-worked-rule h-px min-w-0 flex-1"
+              aria-hidden="true"
+            />
+          ) : null}
+        </div>
+        {changedFilesNode}
+      </>
     ) : null;
   const leadingUserCount = groupedItems.findIndex(
     (entry) => !(entry.kind === 'item' && entry.item.kind === 'userMessage'),
@@ -979,15 +1026,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
               : fileParts.length ? null : <span className="thread-execution-step-count">{stepCount + peerWorkSteps} {translate("chat.steps")}</span>}
           </button>
           {interruptedMark}
-          {fileParts.length && changedFiles.length ? (
-            <button type="button" className="tlog-files-toggle" aria-expanded={filesOpen} title={translate('chat.logShowFiles')}
-              aria-label={fileParts.map(part => part.text).join(' ')}
-              onClick={(event) => { onBeforeMessageResize?.(event.currentTarget); setFilesOpen(value => !value); }}>
-              <span className="tlog-files-full"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
-              {/* A phone keeps the line to one row: the edits shrink to "±N" like the other counts. */}
-              <span className="tlog-files-compact" aria-hidden="true">±{changedFiles.length}</span>
-            </button>
-          ) : fileParts.length ? <span className="tlog-summary"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span> : null}
+          {fileToggleNode}
           {/* The turn's full history did not load: the line keeps its summary and
               a mark says why; the line, or the mark's Retry, loads it again. */}
           {deferredItemsError ? (
@@ -998,7 +1037,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             aria-hidden="true"
           />
         </div>
-        <Collapse open={filesOpen}><ChangedFiles files={changedFiles} total={activityCounts?.fileCount} /></Collapse>
+        {changedFilesNode}
         {effectiveCollapsed ? [...collapsedSummary.users.slice(leadingPrompts), ...(peerWorkPrompts ?? [])].map(renderPrompt) : null}
         {/* The work: folded into the line above when the turn ends, unfolded on request. */}
         <Collapse open={!effectiveCollapsed}>

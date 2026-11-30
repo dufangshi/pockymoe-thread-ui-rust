@@ -655,8 +655,237 @@
 .thread-loading-indicator.is-inline { display: inline-flex; flex: none; min-height: 0; padding: 0; font-size: inherit; }
 @keyframes thread-loading-rotate { to { transform: rotate(360deg); } }
 @keyframes thread-loading-pulse { 50% { opacity: .24; } }
+@keyframes thread-opening-bar-sweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(280%); }
+}
+@keyframes thread-opening-skeleton-pulse {
+  from { opacity: 0.45; }
+  to { opacity: 0.9; }
+}
+
+/* Inline opening ring shown immediately on a clicked tile, row, or tab. */
+.thread-opening-ring {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  box-sizing: border-box;
+  border: 1.5px solid var(--theme-border-strong, var(--theme-border));
+  border-top-color: var(--theme-accent-solid);
+  border-radius: 50%;
+  animation: thread-loading-rotate 0.85s linear infinite;
+}
+
+/* Thin indeterminate bar pinned to the top edge of the active content region. */
+.thread-opening-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 35;
+  pointer-events: none;
+}
+.thread-opening-bar-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--theme-accent-solid) 18%, transparent);
+}
+.thread-opening-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: var(--theme-accent-solid);
+  animation: thread-opening-bar-sweep 1.15s ease-in-out -0.26s infinite;
+}
+.thread-opening-bar-static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Non-blank loading thread surface: known thread metadata + transcript skeleton
+   in the same token language as product-skeleton / SettingsSkeleton. */
+.thread-opening-scroll {
+  display: flex;
+  flex-direction: column;
+}
+.thread-loading-indicator.thread-opening-skeleton {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--matter-reading-width, 52rem);
+  margin-inline: auto;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 20px 24px 32px;
+  animation: none;
+}
+.thread-opening-skeleton-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--theme-border);
+}
+.thread-opening-skeleton-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.thread-opening-skeleton-title-row > .thread-map-agent {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 5px;
+  font-size: 10px;
+}
+.thread-opening-skeleton-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--theme-fg);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thread-opening-skeleton-meta {
+  margin: 0;
+  color: var(--theme-fg-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.thread-opening-skeleton-status {
+  color: var(--theme-fg-soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+.thread-opening-skeleton-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.thread-opening-skeleton-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.thread-opening-skeleton-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: flex-end;
+  width: min(26rem, 84%);
+  padding: 12px 14px;
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  background: var(--theme-panel);
+}
+.thread-opening-skeleton-prompt.is-short {
+  width: min(18rem, 68%);
+}
+.thread-opening-skeleton-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  padding-inline: 2px;
+}
+.thread-opening-skeleton-bar {
+  display: block;
+  height: 11px;
+  border-radius: 0.25rem;
+  background: var(--theme-muted);
+  animation: thread-opening-skeleton-pulse 1.2s ease-in-out infinite alternate;
+}
+.thread-opening-skeleton-title-bar {
+  width: 12rem;
+  max-width: 65%;
+  height: 18px;
+}
+.thread-opening-skeleton-meta-bar {
+  width: 16rem;
+  max-width: 78%;
+  height: 10px;
+}
+.thread-opening-skeleton-step {
+  height: 9px;
+  margin-bottom: 2px;
+}
+.thread-opening-w-92 { width: 92%; }
+.thread-opening-w-86 { width: 86%; }
+.thread-opening-w-80 { width: 80%; }
+.thread-opening-w-72 { width: 72%; }
+.thread-opening-w-64 { width: 64%; }
+.thread-opening-w-56 { width: 56%; }
+.thread-opening-w-52 { width: 52%; }
+.thread-opening-w-44 { width: 44%; }
+.thread-opening-w-36 { width: 36%; }
+.thread-opening-w-28 { width: 28%; }
+
+@media (max-width: 639px) {
+  .thread-loading-indicator.thread-opening-skeleton {
+    padding: 14px 14px 24px;
+    gap: 16px;
+  }
+  .thread-opening-skeleton-title {
+    font-size: 15px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .thread-loading-ring, .thread-loading-lines i { animation: none; }
+  .thread-loading-ring,
+  .thread-loading-lines i,
+  .thread-opening-ring,
+  .thread-opening-bar-fill,
+  .thread-opening-skeleton-bar {
+    animation: none;
+  }
+  .thread-opening-ring,
+  .thread-loading-ring {
+    border-color: var(--theme-accent-solid);
+    opacity: 0.78;
+  }
+  .thread-opening-skeleton-bar {
+    opacity: 0.7;
+  }
+  .thread-opening-bar-track {
+    display: none;
+  }
+  .thread-opening-bar {
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+  }
+  .thread-opening-bar-static {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    padding: 3px 10px;
+    overflow: hidden;
+    clip: auto;
+    border: 1px solid var(--theme-border-strong, var(--theme-border));
+    border-radius: 999px;
+    background: var(--theme-panel);
+    color: var(--theme-fg);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    text-overflow: ellipsis;
+  }
 }
 
 /* A sub-thread's relation bar: one line above the conversation, outside its

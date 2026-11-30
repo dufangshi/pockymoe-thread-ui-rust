@@ -10,7 +10,11 @@ import { InputGroup } from '../graph-ui/InputGroup';
 import { ErrorMark } from '../copy/ErrorMark';
 import { ComposerHiddenAttachmentInputs } from './ComposerHiddenAttachmentInputs';
 import { ComposerJumpLatestButton } from './ComposerJumpLatestButton';
-import { ComposerSubscriptionUsage, visibleSubscriptionWindows } from './ComposerSubscriptionUsage';
+import {
+  ComposerSubscriptionUsage,
+  visibleSubscriptionWindows,
+  type SubscriptionUsageModel,
+} from './ComposerSubscriptionUsage';
 
 export interface ComposerFrameProps {
   activeView: 'chat' | 'shell';
@@ -35,6 +39,7 @@ export interface ComposerFrameProps {
   canJumpToNextTurn?: boolean;
   onJumpToNextTurn?: () => void;
   subscriptionUsage?: AgentSubscriptionUsageDto | null;
+  subscriptionUsageModel?: SubscriptionUsageModel | null;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   formRef: MutableRefObject<HTMLFormElement | null>;
   promptSlot: ReactNode;
@@ -77,6 +82,7 @@ export function ComposerFrame({
   canJumpToNextTurn,
   onJumpToNextTurn,
   subscriptionUsage,
+  subscriptionUsageModel,
   onSubmit,
   formRef,
   promptSlot,
@@ -113,8 +119,8 @@ export function ComposerFrame({
   const dock = usePhoneDock();
   const phoneHand = useAppShellNav()?.phoneHand;
   const leftHanded = Boolean(dock) && phoneHand === 'left';
-  const usage = !dock && activeView === 'chat' && visibleSubscriptionWindows(subscriptionUsage).length > 0
-    ? <ComposerSubscriptionUsage usage={subscriptionUsage} />
+  const usage = !dock && activeView === 'chat' && visibleSubscriptionWindows(subscriptionUsage, subscriptionUsageModel).length > 0
+    ? <ComposerSubscriptionUsage usage={subscriptionUsage} model={subscriptionUsageModel} />
     : null;
   return (
     <div className={layerClassName}>

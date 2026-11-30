@@ -200,7 +200,6 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     window.addEventListener('keydown', clear, true);
     return () => window.removeEventListener('keydown', clear, true);
   }, []);
-  useAgentArt(root, [agents, view, searching, phone]);
   // The chosen model in view, not under the fold: scroll the list (never the page) to it.
   const viewReady = viewModels?.status === 'ready';
   useLayoutEffect(() => {
@@ -246,6 +245,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
       query,
     )
     : [];
+  useAgentArt(root, [agents, view, searching, phone, groups.length]);
   const factsOf = (option: ModelOptionDto) => props.source?.facts?.(option) ?? null;
   const shownModels = searching ? groups.flatMap((group) => group.models) : viewModels?.status === 'ready' ? viewModels.data : [];
   const showFacts = Boolean(props.source?.facts) && shownModels.some((option) => factsOf(option));

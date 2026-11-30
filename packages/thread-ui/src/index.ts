@@ -1,4 +1,5 @@
 import './styles/usage-colors.css';
+import './styles/agent-art.css';
 import './styles/base.css';
 import './styles/form-controls.css';
 import './styles/timeline-shell.css';
@@ -36,6 +37,7 @@ export { useModalFocus } from './components/menu/useModalFocus';
 export { useLongPress } from './components/menu/useLongPress';
 export { confirmAsync } from './components/menu/confirmAsync';
 export { StatusMark, navigationStatusLabel } from './components/StatusMark';
+export { AgentChip, useAgentArt, agentMonogram } from './components/AgentChip';
 export { displayThreadTitle, DEFAULT_THREAD_TITLE } from './components/threadTitle';
 
 export type {
@@ -48,6 +50,9 @@ export type {
   ThreadShellAdapter,
   ThreadTimelineAdapter,
   ThreadWorkspaceAdapter,
+  TurnChangedFileEntry,
+  TurnChangesData,
+  TurnFileChangeKind,
 } from './adapters';
 export type {
   PromptAttachmentUpload,
@@ -61,6 +66,7 @@ export {
   type ComposerSendShortcut,
 } from './components/ThreadComposer';
 export type { ThreadContextInspector } from './components/composer/ComposerContextControl';
+export type { SubscriptionUsageModel } from './components/composer/ComposerSubscriptionUsage';
 export {
   modelFactsFromCatalog,
   type ComposerModelPickerSource,
@@ -103,6 +109,7 @@ export {
 export { LongTextDialog } from './components/LongTextDialog';
 export {
   formatLongTimestamp,
+  formatRelativeTime,
   formatShortTimestamp,
   historyItemAccentClassName,
   historyItemLabel,
@@ -176,6 +183,7 @@ export { MatterWorkbench } from './components/MatterWorkbench';
 export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } from './components/threadMap/types';
 export { ThreadMap } from './components/threadMap/ThreadMap';
 export { ThreadMapDialog } from './components/threadMap/ThreadMapDialog';
+export { squarify, type MapRect } from './components/threadMap/squarify';
 export type { ThreadMapDevice, ThreadMapPrice, ThreadMapThread, ThreadMapWorkspace } from './components/threadMap/model';
 export { PublicTranscript, transcriptSnapshot, type PublicTranscriptSnapshot } from './components/PublicTranscript';
 
@@ -205,8 +213,9 @@ export { createWorkspacePathResolver } from './components/workspacePathLinks';
 export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThreadChatPanel';
 
 export { THEME_FEATURES, isThemeFeature, useThemeFeature, documentThemeFeatures, type ThemeFeature } from './components/themeHooks';
-export { THEME_AGENT_KEY_PATTERN, agentDisplayName, agentKeyBase, agentKeyOf, isAcpAgentKey, themeAgentKey, themeAgentName, threadAgentKey, threadThemeAgentKey, type HarnessProtocol } from './components/themeAgent';
+export { THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, agentDisplayName, agentKeyBase, agentKeyOf, isAcpAgentKey, themeAgentKey, themeAgentName, threadAgentKey, threadThemeAgentKey, type HarnessProtocol } from './components/themeAgent';
 export { ThreadLoadingIndicator } from './components/ThreadLoadingIndicator';
+export { ThreadOpeningBar, ThreadOpeningSkeleton, type ThreadOpeningMeta } from './components/ThreadOpeningIndicator';
 
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';
 import './styles/notifications.css';

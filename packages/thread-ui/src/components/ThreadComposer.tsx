@@ -558,6 +558,10 @@ export function ThreadComposer({
     () => modelOptions.find((entry) => entry.model === model) ?? null,
     [model, modelOptions],
   );
+  const subscriptionUsageModel = useMemo(
+    () => (model || currentModel?.displayName ? { id: model, displayName: currentModel?.displayName ?? null } : null),
+    [model, currentModel?.displayName],
+  );
   const agent = composerAgentKey(agentLabel);
   const supportedEfforts = currentModel?.supportedReasoningEfforts ?? [];
   const promptSegments = useMemo(
@@ -1288,6 +1292,7 @@ export function ThreadComposer({
       canJumpToNextTurn={canJumpToNextTurn}
       onJumpToNextTurn={onJumpToNextTurn}
       subscriptionUsage={subscriptionUsage}
+      subscriptionUsageModel={subscriptionUsageModel}
       onSubmit={handleSubmit}
       formRef={menuRef}
       promptSlot={promptSlot}

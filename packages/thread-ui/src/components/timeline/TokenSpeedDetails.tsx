@@ -26,10 +26,17 @@ export function TokenSpeedDetails({ speed, value, live = false }: { speed: Speed
   const [open, setOpen] = useState(false);
   const openAtPointerDown = useRef(false);
   const modelMs = speed.outputTimeMs || speed.llmTimeMs;
-  // Earlier snapshots timed replies that arrived in one piece as if they streamed.
-  const measured = speed.splitMethod === 'streamedRequests';
-  const split = measured && (known(speed.llmRequests) || known(speed.firstTokenMs) || known(speed.decodeTokensPerSecond));
+  // Earlier snapshots (including legacy `streamedRequests`) could mix sub-agent
+  // tokens or attribute a turn total to one request; only show the split for
+  // corrected snapshots.
+  const measured = speed.splitMethod === 'parentStreamedRequests';
+  const hasSplit = measured && (
+    known(speed.firstTokenMs)
+    || known(speed.prefillTokensPerSecond)
+    || known(speed.decodeTokensPerSecond)
+  );
   const bursts = measured ? speed.burstRequests ?? 0 : 0;
+  const subagentTokens = measured && known(speed.subagentOutputTokens) ? speed.subagentOutputTokens : 0;
   const rows = !measured ? [] : [
     ...(known(speed.llmRequests) ? [{
       icon: Repeat, label: translate('chat.speedRequests'),
@@ -48,6 +55,25 @@ export function TokenSpeedDetails({ speed, value, live = false }: { speed: Speed
       value: translate('chat.speedDecodeValue', { speed: rate(speed.decodeTokensPerSecond), tokens: formatCompactTokenCount(speed.decodeTokens ?? 0), time: seconds(speed.decodeMs ?? 0) }),
     }] : []),
   ];
+  const hasRows = rows.length > 0;
+  const turnOnly = measured && !hasSplit && speed.usageScope === 'turn';
+  const footnote = hasSplit
+    ? translate('chat.speedNote')
+    : turnOnly
+      ? translate('chat.speedTurnScopeOnly')
+      : bursts > 0
+        ? translate('chat.speedAllBursts')
+        : translate(live ? 'chat.speedNoSplitYet' : 'chat.speedNoSplit');
+  const basis = subagentTokens > 0
+    ? translate('chat.speedCombinedBasisExclSubagents', {
+        tokens: formatCompactTokenCount(speed.outputTokens),
+        time: seconds(modelMs),
+        subagentTokens: formatCompactTokenCount(subagentTokens),
+      })
+    : translate('chat.speedCombinedBasis', {
+        tokens: formatCompactTokenCount(speed.outputTokens),
+        time: seconds(modelMs),
+      });
   return (
     <Tooltip open={open} onOpenChange={setOpen}>
       <TooltipTrigger asChild>
@@ -71,10 +97,10 @@ export function TokenSpeedDetails({ speed, value, live = false }: { speed: Speed
           <span>{translate(live ? 'chat.speedCombinedSoFar' : 'chat.speedCombined')}</span>
           <span style={{ marginLeft: 'auto', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>{rate(value)}</span>
         </div>
-        <div className="thread-usage-details-total" style={{ paddingBottom: 8, marginBottom: split ? 8 : 0, fontSize: 12, opacity: 0.85 }}>
-          {translate('chat.speedCombinedBasis', { tokens: formatCompactTokenCount(speed.outputTokens), time: seconds(modelMs) })}
+        <div className="thread-usage-details-total" style={{ paddingBottom: 8, marginBottom: hasRows ? 8 : 0, fontSize: 12, opacity: 0.85 }}>
+          {basis}
         </div>
-        {split ? (
+        {hasRows ? (
           <div style={{ display: 'grid', gridTemplateColumns: '16px auto minmax(0, 1fr)', gap: '6px 8px', alignItems: 'center', fontVariantNumeric: 'tabular-nums' }}>
             {rows.map(({ icon: Icon, label, value: text }) => (
               <span key={label} style={{ display: 'contents' }}>
@@ -87,8 +113,8 @@ export function TokenSpeedDetails({ speed, value, live = false }: { speed: Speed
         ) : null}
         <p style={{ margin: '8px 0 0', fontSize: 11, lineHeight: 1.45, opacity: 0.75 }}>
           {live ? `${translate('chat.speedLiveNote')} ` : null}
-          {split ? translate('chat.speedNote') : bursts > 0 ? translate('chat.speedAllBursts') : translate(live ? 'chat.speedNoSplitYet' : 'chat.speedNoSplit')}
-          {split && bursts > 0 ? ` ${translate('chat.speedSomeBursts', { count: bursts })}` : null}
+          {footnote}
+          {hasSplit && bursts > 0 ? ` ${translate('chat.speedSomeBursts', { count: bursts })}` : null}
         </p>
       </TooltipContent>
     </Tooltip>

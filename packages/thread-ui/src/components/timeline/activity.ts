@@ -1,4 +1,5 @@
 import type { ThreadHistoryItemDto, ThreadTurnActivityDto, ThreadTurnActivitySegmentDto, ThreadTurnChangedFileDto } from '@pockymoe/shared';
+import type { TurnChangesData } from '../../adapters';
 import { formatDurationMs } from './durationFormatting';
 import { translate } from '../../i18n';
 
@@ -218,6 +219,63 @@ export function stretchFromItems(items: readonly ThreadHistoryItemDto[], beforeI
   const times = items.flatMap((item) => [item.createdAt, item.updatedAt]).filter((time): time is string => Boolean(time)).sort();
   if (times.length) { merged.startedAt = times[0]!; merged.endedAt = times.at(-1)!; }
   return merged;
+}
+
+/** Build the work-line file summary parts ("edited N files", "+a", "−b"). */
+export function fileSummaryParts(
+  fileCount: number,
+  addedLines: number,
+  removedLines: number,
+  { lines = true }: { lines?: boolean } = {},
+): ActivityPart[] {
+  if (fileCount <= 0) return [];
+  const parts: ActivityPart[] = [{ key: 'edits', text: translate('chat.logEdits', { count: fileCount }) }];
+  if (lines && addedLines) parts.push({ key: 'added', text: `+${addedLines}`, tone: 'add' });
+  if (lines && removedLines) parts.push({ key: 'removed', text: `−${removedLines}`, tone: 'remove' });
+  return parts;
+}
+
+export interface ResolvedTurnFileSummary {
+  source: 'checkpoint' | 'harness' | 'none';
+  fileParts: ActivityPart[];
+  compactCount: number;
+  canExpand: boolean;
+  checkpoint: TurnChangesData | null;
+}
+
+/**
+ * Pick one source for a turn's file-change display: when the turn is finished
+ * and has an available checkpoint with changes, the checkpoint's totals and
+ * files win (catching edits made by shell commands and sub-agents too);
+ * otherwise fall back to the harness's `fileChange` items.
+ */
+export function resolveTurnFileSummary(input: {
+  turnStatus: string;
+  harnessFileParts: ActivityPart[];
+  harnessFiles: readonly ThreadTurnChangedFileDto[];
+  checkpoint: TurnChangesData | null;
+}): ResolvedTurnFileSummary {
+  const { turnStatus, harnessFileParts, harnessFiles, checkpoint } = input;
+  if (turnStatus !== 'inProgress' && checkpoint && checkpoint.totals.files > 0) {
+    const { files, additions, deletions } = checkpoint.totals;
+    return {
+      source: 'checkpoint',
+      fileParts: fileSummaryParts(files, additions, deletions),
+      compactCount: files,
+      canExpand: Boolean(checkpoint.files?.length || checkpoint.loadFiles),
+      checkpoint,
+    };
+  }
+  if (harnessFileParts.length > 0) {
+    return {
+      source: 'harness',
+      fileParts: harnessFileParts,
+      compactCount: harnessFiles.length,
+      canExpand: harnessFiles.length > 0,
+      checkpoint: null,
+    };
+  }
+  return { source: 'none', fileParts: [], compactCount: 0, canExpand: false, checkpoint: null };
 }
 
 /** Elapsed time of one stretch of work, when the Supervisor reported it. */

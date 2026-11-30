@@ -775,6 +775,295 @@ declare const en: {
     readonly "projects.mailReplyTo": "Reply address";
     readonly "projects.mailCopyReplyTo": "Copy reply address";
     readonly "projects.mailClose": "Close";
+    readonly "sandboxes.tab": "Sandboxes";
+    readonly "sandboxes.deviceTab": "Sandbox";
+    readonly "sandboxes.sandbox": "Sandbox";
+    readonly "sandboxes.deviceLabel": "Sandbox · {{org}}";
+    readonly "sandboxes.unavailable": "Could not load this.";
+    readonly "sandboxes.backToSandboxes": "Sandboxes";
+    readonly "sandboxes.new": "New sandbox";
+    readonly "sandboxes.newTitle": "New sandbox in {{org}}";
+    readonly "sandboxes.emptyAdmin": "No sandboxes yet. A sandbox is a device the organization owns and assigns to one member.";
+    readonly "sandboxes.emptyMember": "No sandbox is assigned to you.";
+    readonly "sandboxes.endedSection": "Closed and deleted";
+    readonly "sandboxes.colName": "Name";
+    readonly "sandboxes.colAssignee": "Assignee";
+    readonly "sandboxes.colState": "State";
+    readonly "sandboxes.colSize": "Size";
+    readonly "sandboxes.colProjects": "Projects";
+    readonly "sandboxes.openMenu": "Open";
+    readonly "sandboxes.unassigned": "Unassigned";
+    readonly "sandboxes.setupPending": "Setup pending";
+    readonly "sandboxes.provisioner": "Provisioner:";
+    readonly "sandboxes.provisionerOwner": "{{owner}}'s device · connection {{connection}}";
+    readonly "sandboxes.provisionerLineOnline": "Provisioner: {{name}} · online · connection {{connection}}";
+    readonly "sandboxes.provisionerLineOffline": "Provisioner: {{name}} · offline · connection {{connection}}";
+    readonly "sandboxes.noProvisionerShort": "No provisioner.";
+    readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Isolated environments.";
+    readonly "sandboxes.noProvisionerMember": "No provisioner. An admin of this organization designates one.";
+    readonly "sandboxes.yourDevices": "Your devices";
+    readonly "sandboxes.theProvisioner": "the provisioner";
+    readonly "sandboxes.removeProvisionerMenu": "Remove provisioner…";
+    readonly "sandboxes.removeProvisionerTitle": "Remove provisioner {{name}}?";
+    readonly "sandboxes.removeProvisionerBody": "Sandboxes keep running, but nobody can start, stop, rebuild, reassign or delete them until an admin designates a provisioner again.";
+    readonly "sandboxes.removeProvisioner": "Remove";
+    readonly "sandboxes.localAuthority": "Whoever controls the Dokploy connection controls this sandbox. They can read and change everything in it, including the assignee's sign-ins.";
+    readonly "sandboxes.stateCreating": "Creating";
+    readonly "sandboxes.stateStopped": "Stopped";
+    readonly "sandboxes.stateStarting": "Starting";
+    readonly "sandboxes.stateRunning": "Running";
+    readonly "sandboxes.stateStopping": "Stopping";
+    readonly "sandboxes.stateError": "Failed";
+    readonly "sandboxes.stateClosed": "Closed";
+    readonly "sandboxes.stateDeleted": "Deleted";
+    readonly "sandboxes.stateUnknown": "Unknown";
+    readonly "sandboxes.stateTokenPending": "Waiting for the provisioner";
+    readonly "sandboxes.preset.small": "Small";
+    readonly "sandboxes.preset.medium": "Medium";
+    readonly "sandboxes.preset.large": "Large";
+    readonly "sandboxes.sizeLabel": "{{size}} · {{cpu}} CPU · {{memory}} GiB";
+    readonly "sandboxes.sizeNone": "—";
+    readonly "sandboxes.sectionState": "State";
+    readonly "sandboxes.sectionAssignment": "Assignment";
+    readonly "sandboxes.sectionSignIns": "Sign-ins";
+    readonly "sandboxes.sectionGit": "Git";
+    readonly "sandboxes.start": "Start";
+    readonly "sandboxes.starting": "Starting…";
+    readonly "sandboxes.stop": "Stop";
+    readonly "sandboxes.stopping": "Stopping…";
+    readonly "sandboxes.rebuildMenu": "Rebuild…";
+    readonly "sandboxes.rebuild": "Rebuild";
+    readonly "sandboxes.rebuildTitle": "Rebuild {{name}}?";
+    readonly "sandboxes.rebuildBody": "The container is recreated from the image the sandbox's record names. Its volumes stay: sign-ins, settings and repositories are kept. Running work in it stops.";
+    readonly "sandboxes.deleteMenu": "Delete…";
+    readonly "sandboxes.delete": "Delete";
+    readonly "sandboxes.deleteTitle": "Delete sandbox {{name}}?";
+    readonly "sandboxes.deleteBody": "The container and both of its volumes are removed: the state volume (sign-ins, settings, conversations) and the work volume (repositories). {{name}} leaves every project. This cannot be undone.";
+    readonly "sandboxes.closeMenu": "Close…";
+    readonly "sandboxes.close": "Close";
+    readonly "sandboxes.closeTitle": "Close sandbox {{name}}?";
+    readonly "sandboxes.closeBody": "It stops, and you can no longer use it. Its data stays: your sign-ins, conversations and repositories remain in its volumes until an admin deletes them.";
+    readonly "sandboxes.closedDataKept": "Closed by its assignee. Its volumes are kept.";
+    readonly "sandboxes.deleteDataMenu": "Delete data…";
+    readonly "sandboxes.deleteData": "Delete data";
+    readonly "sandboxes.deleteDataTitle": "Delete the data of {{name}}?";
+    readonly "sandboxes.deleteDataBody": "Both volumes are removed: the state volume (the assignee's sign-ins, settings and conversations) and the work volume (repositories). This cannot be undone.";
+    readonly "sandboxes.provisionerOfflineAction": "The provisioner ({{name}}) is offline.";
+    readonly "sandboxes.awaitingTokenAction": "The provisioner has not received this sandbox's device token yet.";
+    readonly "sandboxes.redeliverToken": "Send the device token again";
+    readonly "sandboxes.provisionerLater": "Done. The provisioner was not reachable; it acts on this when it is back.";
+    readonly "sandboxes.missingOnProvisioner": "The provisioner has not received this sandbox yet.";
+    readonly "sandboxes.sendToProvisioner": "Send to provisioner";
+    readonly "sandboxes.openDevicePage": "Open its device page";
+    readonly "sandboxes.assignee": "Assignee";
+    readonly "sandboxes.newAssignee": "New assignee";
+    readonly "sandboxes.createdBy": "Created by";
+    readonly "sandboxes.revision": "Record revision";
+    readonly "sandboxes.handOffs": "Hand-offs";
+    readonly "sandboxes.handOffsFrozen": "Frozen: two hand-offs of one revision were signed. An admin's new revision lifts this.";
+    readonly "sandboxes.reassignMenu": "Reassign…";
+    readonly "sandboxes.handOffMenu": "Hand off…";
+    readonly "sandboxes.activity": "Activity";
+    readonly "sandboxes.auditSystem": "The provisioner";
+    readonly "sandboxes.audit.created": "{{actor}} created the sandbox";
+    readonly "sandboxes.audit.record": "{{actor}} signed revision {{revision}}";
+    readonly "sandboxes.audit.reassigned": "{{actor}} gave it to another member";
+    readonly "sandboxes.audit.handoff_fork": "Two hand-offs of one revision: hand-offs are frozen";
+    readonly "sandboxes.audit.token_delivered": "The provisioner received the device token";
+    readonly "sandboxes.audit.token_redelivered": "{{actor}} sent the device token again";
+    readonly "sandboxes.audit.deleted": "{{actor}} deleted or closed it";
+    readonly "sandboxes.audit.enrolled": "Setup finished";
+    readonly "sandboxes.audit.start": "{{actor}} started it";
+    readonly "sandboxes.audit.stop": "{{actor}} stopped it";
+    readonly "sandboxes.audit.rebuild": "{{actor}} rebuilt it";
+    readonly "sandboxes.audit.update": "{{actor}} sent a new record to the provisioner";
+    readonly "sandboxes.audit.delete": "{{actor}} asked the provisioner to delete or close it";
+    readonly "sandboxes.audit.state": "Now {{state}}";
+    readonly "sandboxes.audit.failed": "The provisioner reported a failure";
+    readonly "sandboxes.signedIn": "Signed in";
+    readonly "sandboxes.signInNeeded": "Sign-in needed";
+    readonly "sandboxes.signInUnknown": "Unknown";
+    readonly "sandboxes.signIn": "Sign in";
+    readonly "sandboxes.noHarnesses": "No harness is installed.";
+    readonly "sandboxes.statusUnknown": "The sandbox has not reported this yet.";
+    readonly "sandboxes.signInsAdminHint": "The assignee signs in with their own accounts. Admins see only whether they did.";
+    readonly "sandboxes.needsSetupFirst": "Finish setup first.";
+    readonly "sandboxes.sandboxOffline": "The sandbox is offline.";
+    readonly "sandboxes.githubCli": "GitHub CLI";
+    readonly "sandboxes.gitIdentity": "Identity";
+    readonly "sandboxes.gitIdentitySet": "Set";
+    readonly "sandboxes.gitIdentityMissing": "Not set";
+    readonly "sandboxes.gitCredentials": "Credentials";
+    readonly "sandboxes.gitNoCredentials": "None";
+    readonly "sandboxes.gitRepositories": "Repositories";
+    readonly "sandboxes.repositoryCount": {
+        readonly one: "{{count}} repository";
+        readonly other: "{{count}} repositories";
+    };
+    readonly "sandboxes.credGithubCli": "GitHub CLI";
+    readonly "sandboxes.credSsh": "SSH key";
+    readonly "sandboxes.credHelper": "Credential helper";
+    readonly "sandboxes.credSavedToken": "Saved token";
+    readonly "sandboxes.listSeparator": ", ";
+    readonly "sandboxes.gitName": "Name (user.name)";
+    readonly "sandboxes.gitEmail": "Email (user.email)";
+    readonly "sandboxes.gitIdentityInvalid": "One line, without < or >.";
+    readonly "sandboxes.save": "Save";
+    readonly "sandboxes.saved": "Saved";
+    readonly "sandboxes.githubTitle": "GitHub";
+    readonly "sandboxes.ghActive": "Active";
+    readonly "sandboxes.ghInactive": "Not active";
+    readonly "sandboxes.ghNone": "No GitHub account is signed in.";
+    readonly "sandboxes.ghSignIn": "Sign in with GitHub CLI";
+    readonly "sandboxes.ghNotInstalled": "GitHub CLI (gh) is not installed in this sandbox.";
+    readonly "sandboxes.githubTokenToggle": "Paste a token instead";
+    readonly "sandboxes.githubToken": "GitHub token";
+    readonly "sandboxes.githubHost": "Host";
+    readonly "sandboxes.githubTokenNote": "The token goes to this sandbox only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it; Pockymoe does not store or show it.";
+    readonly "sandboxes.saveToken": "Save token";
+    readonly "sandboxes.sshTitle": "SSH keys";
+    readonly "sandboxes.sshNone": "No SSH key.";
+    readonly "sandboxes.generateKey": "Generate SSH key";
+    readonly "sandboxes.replaceKeyMenu": "Replace key…";
+    readonly "sandboxes.replaceKey": "Replace";
+    readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
+    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+    readonly "sandboxes.copyPublicKey": "Copy public key";
+    readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+    readonly "sandboxes.noRepositories": "No repository yet.";
+    readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
+    readonly "sandboxes.repoUnreadable": "Could not read its state";
+    readonly "sandboxes.repoNoUpstream": "No upstream";
+    readonly "sandboxes.repoAheadBehind": "↑{{ahead}} ↓{{behind}}";
+    readonly "sandboxes.repoDirty": {
+        readonly one: "{{count}} change";
+        readonly other: "{{count}} changes";
+    };
+    readonly "sandboxes.setupBanner": "{{org}} assigned you sandbox {{name}}.";
+    readonly "sandboxes.awaitingSetup": "Waiting for {{name}} to finish setup.";
+    readonly "sandboxes.finishSetup": "Finish setup";
+    readonly "sandboxes.finishingSetup": "Finishing…";
+    readonly "sandboxes.setupProvisionerOffline": "The provisioner is offline; it holds the setup secret.";
+    readonly "sandboxes.setupSandboxOffline": "The sandbox is offline. Start it first.";
+    readonly "sandboxes.reinstallTitle": "Confirm the reinstalled sandbox {{name}}?";
+    readonly "sandboxes.reinstallBody": "This sandbox was yours before and now starts with a new identity. Continue only if it was reassigned back to you.";
+    readonly "sandboxes.reinstallConfirm": "Confirm and finish setup";
+    readonly "sandboxes.name": "Name";
+    readonly "sandboxes.chooseAssignee": "Choose a member";
+    readonly "sandboxes.needsConfirmation": "{{name}} · needs confirmation";
+    readonly "sandboxes.assigneeHint": "Only members whose key an admin confirmed can be assigned.";
+    readonly "sandboxes.size": "Size";
+    readonly "sandboxes.projects": "Projects";
+    readonly "sandboxes.noOpenProjects": "This organization has no open project.";
+    readonly "sandboxes.accessIn": "Access in {{project}}";
+    readonly "sandboxes.accessView": "View";
+    readonly "sandboxes.accessWork": "Work";
+    readonly "sandboxes.canCreateThreads": "Members may start conversations";
+    readonly "sandboxes.canCreateNeedsWork": "Only with Work access.";
+    readonly "sandboxes.requireApproval": "The assignee approves each member first";
+    readonly "sandboxes.image": "Image";
+    readonly "sandboxes.imageHint": "The sandbox image of the provisioner's runtime version; a rebuild uses only the image a record names.";
+    readonly "sandboxes.imageInvalid": "Name an explicit tag other than latest, or a digest.";
+    readonly "sandboxes.signAndCreate": "Sign and create";
+    readonly "sandboxes.progress.relay": "Creating its device on the relay";
+    readonly "sandboxes.progress.sign": "Signing the sandbox record";
+    readonly "sandboxes.progress.provisioner": "Sending it to the provisioner";
+    readonly "sandboxes.createdWaiting": "Created. Waiting for {{assignee}} to finish setup.";
+    readonly "sandboxes.createdProvisionerLater": "Created, but the provisioner was not reachable. Open the sandbox and send it to the provisioner when it is online.";
+    readonly "sandboxes.done": "Done";
+    readonly "sandboxes.reassignTitle": "Reassign {{name}}";
+    readonly "sandboxes.handOffTitle": "Hand off {{name}}";
+    readonly "sandboxes.handOffHint": "Members whose key an admin certified in a project.";
+    readonly "sandboxes.keepRepositories": "Keep repositories";
+    readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work and any credentials written into .git/config or .env files go to the new assignee too.";
+    readonly "sandboxes.signAndReassign": "Sign and reassign";
+    readonly "sandboxes.signAndHandOff": "Sign and hand off";
+    readonly "sandboxes.reassigned": "{{name}} has it now and finishes setup from their browser.";
+    readonly "sandboxes.reassignedProvisionerLater": "{{name}} has it now. The provisioner was not reachable; it restarts the sandbox when it is back.";
+    readonly "sandboxes.review.who": "{{assignee}} will own sandbox {{name}} and sign in with their own accounts.";
+    readonly "sandboxes.review.noProjects": "It is in no project: only {{assignee}} uses it.";
+    readonly "sandboxes.review.projectView": "Members of {{project}} get view access: they read its conversations and files.";
+    readonly "sandboxes.review.projectWork": "Members of {{project}} get work access: they control its conversations and change its files.";
+    readonly "sandboxes.review.projectWorkCreate": "Members of {{project}} get work access and may start conversations in it.";
+    readonly "sandboxes.review.projectApproval": "{{assignee}} approves each of them first.";
+    readonly "sandboxes.review.size": "Size {{size}}, on {{provisioner}} through connection {{connection}}. The connection may lower these limits.";
+    readonly "sandboxes.review.image": "Image {{image}}.";
+    readonly "sandboxes.review.admins": "Admins of {{org}} get no access to its content beyond their project memberships.";
+    readonly "sandboxes.review.setup": "{{assignee}} finishes setup from their browser before it can be used.";
+    readonly "sandboxes.review.reassignWho": "{{to}} will own sandbox {{name}}.";
+    readonly "sandboxes.review.fresh": "It starts fresh: the state volume with {{from}}'s sign-ins, settings and conversations is deleted.";
+    readonly "sandboxes.review.dropRepositories": "Repositories are deleted too.";
+    readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work and any credentials in .git/config or .env files.";
+    readonly "sandboxes.review.reassignAccess": "{{from}} loses access at once.";
+    readonly "sandboxes.review.handOffAccess": "You lose access at once and cannot take it back; only an admin can.";
+    readonly "sandboxes.review.designateWho": "{{device}} will provision the sandboxes of {{org}} through connection {{connection}}.";
+    readonly "sandboxes.review.designateAlwaysOn": "Admins of the organization and sandbox assignees can create, start, stop and delete containers through this connection. Keep {{device}} online.";
+    readonly "sandboxes.review.designatePurpose": "Connection {{connection}} is also marked for sandboxes.";
+    readonly "sandboxes.review.designateReplaces": "It replaces the current provisioner, {{device}}.";
+    readonly "sandboxes.useForOrg": "Use for sandboxes of {{org}}…";
+    readonly "sandboxes.useForSandboxes": "Use for sandboxes…";
+    readonly "sandboxes.designateTitle": "Use {{connection}} for sandboxes";
+    readonly "sandboxes.organization": "Organization";
+    readonly "sandboxes.alreadyProvisioner": "This device already provisions the sandboxes of {{org}}.";
+    readonly "sandboxes.signAndDesignate": "Sign and designate";
+    readonly "sandboxes.thisDevice": "this device";
+    readonly "sandboxes.purposeTag": "Sandboxes";
+    readonly "sandboxes.error.name_taken": "A sandbox of this organization already has this name.";
+    readonly "sandboxes.error.assignee_unconfirmed": "An admin has not confirmed this member's current key.";
+    readonly "sandboxes.error.provisioner_required": "Designate a provisioner first.";
+    readonly "sandboxes.error.reauthentication_required": "Confirm it is you to continue.";
+    readonly "sandboxes.error.signer_not_caller": "The record is not signed by your account key.";
+    readonly "sandboxes.error.sandbox_device_mismatch": "The record names another device than this sandbox's.";
+    readonly "sandboxes.error.provisioner_mismatch": "The record names another provisioner than the organization's.";
+    readonly "sandboxes.error.attachment_exists": "Another attachment uses this attachment ID.";
+    readonly "sandboxes.error.sandbox_assignee_not_member": "The new assignee is not a member with a confirmed key.";
+    readonly "sandboxes.error.sandbox_record_stale": "A newer revision exists. Reload and try again.";
+    readonly "sandboxes.error.sandbox_record_conflict": "Someone signed another revision at the same time. Reload and try again.";
+    readonly "sandboxes.error.sandbox_handoffs_frozen": "Hand-offs are frozen until an admin signs a new revision.";
+    readonly "sandboxes.error.sandbox_handoff_invalid": "A hand-off may change only the assignee, to another account.";
+    readonly "sandboxes.error.sandbox_history_full": "Too many hand-offs since the last admin revision. An admin reassigns it instead.";
+    readonly "sandboxes.error.org_revoked": "This sandbox was closed or deleted.";
+    readonly "sandboxes.error.sandbox_unassigned": "The sandbox has no assignee.";
+    readonly "sandboxes.error.device_update_required": "Update this device's Supervisor first.";
+    readonly "sandboxes.error.device_in_other_org": "This device already provisions for another organization.";
+    readonly "sandboxes.error.provisioner_stale": "A newer provisioner was designated meanwhile.";
+    readonly "sandboxes.error.revocation_mismatch": "The provisioner changed meanwhile. Reload and try again.";
+    readonly "sandboxes.error.sandbox_not_found": "The provisioner does not hold this sandbox.";
+    readonly "sandboxes.error.provisioner_inactive": "The provisioner's delegation no longer counts (its owner is no longer an admin, or it was removed).";
+    readonly "sandboxes.error.sandbox_awaiting_token": "The provisioner has not received the device token yet.";
+    readonly "sandboxes.error.sandbox_provider_error": "Dokploy refused this.";
+    readonly "sandboxes.error.sandbox_provider_error_detail": "Dokploy refused this: {{message}}";
+    readonly "sandboxes.error.sandbox_forbidden": "The provisioner does not accept this from you.";
+    readonly "sandboxes.error.enrollment_missing": "Setup is already finished.";
+    readonly "sandboxes.error.connection_not_found": "The connection is gone.";
+    readonly "sandboxes.error.connection_not_for_sandboxes": "The connection is not marked for sandboxes.";
+    readonly "sandboxes.error.provisioner_in_use": "This device still holds sandbox volumes of another organization.";
+    readonly "sandboxes.error.sandbox_device": "A sandbox cannot provision.";
+    readonly "sandboxes.error.sandbox_exists": "The provisioner already holds another record for this sandbox.";
+    readonly "sandboxes.error.sandbox_revocation_required": "Deleting an open sandbox needs a signed revocation.";
+    readonly "sandboxes.error.no_provisioner": "This organization has no provisioner.";
+    readonly "sandboxes.error.provisioner_untrusted": "The provisioner's delegation does not verify against the organization's admins.";
+    readonly "sandboxes.error.provisioner_offline": "The provisioner is offline.";
+    readonly "sandboxes.error.not_assignee": "You are not this sandbox's assignee.";
+    readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
+    readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
+    readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+    readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
+    readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
+    readonly "sandboxes.error.account_missing": "Unlock your account key first.";
+    readonly "sandboxes.noShares": "An org sandbox cannot be shared: others reach it through the organization's projects.";
+    readonly "sandboxes.removeThroughSandbox": "An org sandbox goes through its Sandbox tab (Close…).";
+    readonly "sandboxes.projectsHint": "The organization's admins choose these projects in the sandbox's record. Members get control, file writes or starting conversations only after you approve each of them.";
+    readonly "sandboxes.repositories": "Repositories";
+    readonly "sandboxes.startFresh": "Start fresh";
+    readonly "sandboxes.startFreshHint": "The work volume is deleted too: the new assignee starts with no repositories.";
+    readonly "sandboxes.imageRepositories": "Sandbox image repositories";
+    readonly "sandboxes.imageRepositoriesHint": "One per line, without tag or digest. Sandboxes this device provisions may use only these and the official ghcr.io/dufangshi/pockymoe-sandbox, which is always allowed.";
+    readonly "sandboxes.imageRepositoriesInvalid": "Each line is a registry path in lowercase without tag or digest; at most 32.";
+    readonly "sandboxes.error.sandbox_image_not_allowed": "The provisioner's owner has not allowed this image's repository on the Dokploy connection.";
+    readonly "sandboxes.error.rate_limited": "Too many of these in the last hour. Try again later.";
+    readonly "sandboxes.error.sandbox_image_not_in_record": "A rebuild uses only the image the record names; a newer one needs an admin's new record.";
+    readonly "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed.";
     readonly "orgs.title": "Organizations";
     readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
     readonly "orgs.waitingForYou": "Waiting for you";
@@ -7943,6 +8232,1138 @@ declare const zhCN: {
         other: string;
     };
     "projects.mailClose": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.tab": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deviceTab": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sandbox": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deviceLabel": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.backToSandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.new": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.newTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.emptyAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.emptyMember": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.endedSection": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colName": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colAssignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colState": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colSize": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.openMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.unassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupPending": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerOwner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerLineOnline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerLineOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noProvisionerShort": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noProvisionerAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noProvisionerMember": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.yourDevices": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.theProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisionerMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisionerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisionerBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.localAuthority": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateCreating": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateStopped": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateStarting": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateRunning": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateStopping": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateError": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateClosed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateDeleted": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateTokenPending": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.preset.small": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.preset.medium": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.preset.large": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sizeLabel": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sizeNone": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionState": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionAssignment": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionSignIns": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionGit": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.start": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.starting": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stop": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stopping": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuildMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuild": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuildTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuildBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.delete": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closeMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.close": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closeBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closedDataKept": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteDataMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteData": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteDataTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteDataBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerOfflineAction": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.awaitingTokenAction": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.redeliverToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerLater": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.missingOnProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sendToProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.openDevicePage": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.assignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.newAssignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.createdBy": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.revision": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffs": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffsFrozen": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassignMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.activity": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.auditSystem": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.created": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.record": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.reassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.handoff_fork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.token_delivered": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.token_redelivered": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.deleted": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.enrolled": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.start": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.stop": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.rebuild": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.update": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.delete": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.state": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.failed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signedIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signInNeeded": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signInUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noHarnesses": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.statusUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signInsAdminHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.needsSetupFirst": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sandboxOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubCli": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentity": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentitySet": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentityMissing": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitCredentials": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitNoCredentials": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repositoryCount": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credGithubCli": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credSsh": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credHelper": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credSavedToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.listSeparator": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitName": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitEmail": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentityInvalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.save": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.saved": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghActive": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghInactive": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghNone": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghSignIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghNotInstalled": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubTokenToggle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubHost": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubTokenNote": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.saveToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sshTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sshNone": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.generateKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKeyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKeyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKeyBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.copyPublicKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sshHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repositoriesTruncated": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoUnreadable": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoNoUpstream": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoAheadBehind": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoDirty": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupBanner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.awaitingSetup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.finishSetup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.finishingSetup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupProvisionerOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupSandboxOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reinstallTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reinstallBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reinstallConfirm": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.name": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.chooseAssignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.needsConfirmation": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.assigneeHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.size": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.projects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noOpenProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.accessIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.accessView": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.accessWork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.canCreateThreads": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.canCreateNeedsWork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.requireApproval": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.image": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageInvalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndCreate": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.progress.relay": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.progress.sign": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.progress.provisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.createdWaiting": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.createdProvisionerLater": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.done": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassignTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.keepRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.keepRepositoriesWarning": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndReassign": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndHandOff": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassignedProvisionerLater": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.who": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.noProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectView": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectWork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectWorkCreate": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectApproval": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.size": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.image": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.admins": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.setup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.reassignWho": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.fresh": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.dropRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.keepRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.reassignAccess": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.handOffAccess": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designateWho": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designateAlwaysOn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designatePurpose": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designateReplaces": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.useForOrg": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.useForSandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.designateTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.organization": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.alreadyProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndDesignate": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.thisDevice": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.purposeTag": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.name_taken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.assignee_unconfirmed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.reauthentication_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.signer_not_caller": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_device_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.attachment_exists": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_assignee_not_member": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_record_stale": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_record_conflict": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_handoffs_frozen": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_handoff_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_history_full": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.org_revoked": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_unassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.device_update_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.device_in_other_org": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_stale": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.revocation_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_not_found": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_inactive": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_awaiting_token": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_provider_error": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_provider_error_detail": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_forbidden": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.enrollment_missing": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.connection_not_found": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.connection_not_for_sandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_in_use": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_device": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_exists": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_revocation_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.no_provisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_untrusted": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_offline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.not_assignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.handoff_target_unknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.encryption_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.ssh_key_exists": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.enrollment_failed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_offline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.account_missing": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noShares": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeThroughSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.projectsHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.startFresh": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.startFreshHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageRepositoriesHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageRepositoriesInvalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_image_not_allowed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.rate_limited": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_image_not_in_record": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_container": string | {
         one: string;
         other: string;
     };
@@ -15373,6 +16794,295 @@ declare const resources: {
         readonly "projects.mailReplyTo": "Reply address";
         readonly "projects.mailCopyReplyTo": "Copy reply address";
         readonly "projects.mailClose": "Close";
+        readonly "sandboxes.tab": "Sandboxes";
+        readonly "sandboxes.deviceTab": "Sandbox";
+        readonly "sandboxes.sandbox": "Sandbox";
+        readonly "sandboxes.deviceLabel": "Sandbox · {{org}}";
+        readonly "sandboxes.unavailable": "Could not load this.";
+        readonly "sandboxes.backToSandboxes": "Sandboxes";
+        readonly "sandboxes.new": "New sandbox";
+        readonly "sandboxes.newTitle": "New sandbox in {{org}}";
+        readonly "sandboxes.emptyAdmin": "No sandboxes yet. A sandbox is a device the organization owns and assigns to one member.";
+        readonly "sandboxes.emptyMember": "No sandbox is assigned to you.";
+        readonly "sandboxes.endedSection": "Closed and deleted";
+        readonly "sandboxes.colName": "Name";
+        readonly "sandboxes.colAssignee": "Assignee";
+        readonly "sandboxes.colState": "State";
+        readonly "sandboxes.colSize": "Size";
+        readonly "sandboxes.colProjects": "Projects";
+        readonly "sandboxes.openMenu": "Open";
+        readonly "sandboxes.unassigned": "Unassigned";
+        readonly "sandboxes.setupPending": "Setup pending";
+        readonly "sandboxes.provisioner": "Provisioner:";
+        readonly "sandboxes.provisionerOwner": "{{owner}}'s device · connection {{connection}}";
+        readonly "sandboxes.provisionerLineOnline": "Provisioner: {{name}} · online · connection {{connection}}";
+        readonly "sandboxes.provisionerLineOffline": "Provisioner: {{name}} · offline · connection {{connection}}";
+        readonly "sandboxes.noProvisionerShort": "No provisioner.";
+        readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Isolated environments.";
+        readonly "sandboxes.noProvisionerMember": "No provisioner. An admin of this organization designates one.";
+        readonly "sandboxes.yourDevices": "Your devices";
+        readonly "sandboxes.theProvisioner": "the provisioner";
+        readonly "sandboxes.removeProvisionerMenu": "Remove provisioner…";
+        readonly "sandboxes.removeProvisionerTitle": "Remove provisioner {{name}}?";
+        readonly "sandboxes.removeProvisionerBody": "Sandboxes keep running, but nobody can start, stop, rebuild, reassign or delete them until an admin designates a provisioner again.";
+        readonly "sandboxes.removeProvisioner": "Remove";
+        readonly "sandboxes.localAuthority": "Whoever controls the Dokploy connection controls this sandbox. They can read and change everything in it, including the assignee's sign-ins.";
+        readonly "sandboxes.stateCreating": "Creating";
+        readonly "sandboxes.stateStopped": "Stopped";
+        readonly "sandboxes.stateStarting": "Starting";
+        readonly "sandboxes.stateRunning": "Running";
+        readonly "sandboxes.stateStopping": "Stopping";
+        readonly "sandboxes.stateError": "Failed";
+        readonly "sandboxes.stateClosed": "Closed";
+        readonly "sandboxes.stateDeleted": "Deleted";
+        readonly "sandboxes.stateUnknown": "Unknown";
+        readonly "sandboxes.stateTokenPending": "Waiting for the provisioner";
+        readonly "sandboxes.preset.small": "Small";
+        readonly "sandboxes.preset.medium": "Medium";
+        readonly "sandboxes.preset.large": "Large";
+        readonly "sandboxes.sizeLabel": "{{size}} · {{cpu}} CPU · {{memory}} GiB";
+        readonly "sandboxes.sizeNone": "—";
+        readonly "sandboxes.sectionState": "State";
+        readonly "sandboxes.sectionAssignment": "Assignment";
+        readonly "sandboxes.sectionSignIns": "Sign-ins";
+        readonly "sandboxes.sectionGit": "Git";
+        readonly "sandboxes.start": "Start";
+        readonly "sandboxes.starting": "Starting…";
+        readonly "sandboxes.stop": "Stop";
+        readonly "sandboxes.stopping": "Stopping…";
+        readonly "sandboxes.rebuildMenu": "Rebuild…";
+        readonly "sandboxes.rebuild": "Rebuild";
+        readonly "sandboxes.rebuildTitle": "Rebuild {{name}}?";
+        readonly "sandboxes.rebuildBody": "The container is recreated from the image the sandbox's record names. Its volumes stay: sign-ins, settings and repositories are kept. Running work in it stops.";
+        readonly "sandboxes.deleteMenu": "Delete…";
+        readonly "sandboxes.delete": "Delete";
+        readonly "sandboxes.deleteTitle": "Delete sandbox {{name}}?";
+        readonly "sandboxes.deleteBody": "The container and both of its volumes are removed: the state volume (sign-ins, settings, conversations) and the work volume (repositories). {{name}} leaves every project. This cannot be undone.";
+        readonly "sandboxes.closeMenu": "Close…";
+        readonly "sandboxes.close": "Close";
+        readonly "sandboxes.closeTitle": "Close sandbox {{name}}?";
+        readonly "sandboxes.closeBody": "It stops, and you can no longer use it. Its data stays: your sign-ins, conversations and repositories remain in its volumes until an admin deletes them.";
+        readonly "sandboxes.closedDataKept": "Closed by its assignee. Its volumes are kept.";
+        readonly "sandboxes.deleteDataMenu": "Delete data…";
+        readonly "sandboxes.deleteData": "Delete data";
+        readonly "sandboxes.deleteDataTitle": "Delete the data of {{name}}?";
+        readonly "sandboxes.deleteDataBody": "Both volumes are removed: the state volume (the assignee's sign-ins, settings and conversations) and the work volume (repositories). This cannot be undone.";
+        readonly "sandboxes.provisionerOfflineAction": "The provisioner ({{name}}) is offline.";
+        readonly "sandboxes.awaitingTokenAction": "The provisioner has not received this sandbox's device token yet.";
+        readonly "sandboxes.redeliverToken": "Send the device token again";
+        readonly "sandboxes.provisionerLater": "Done. The provisioner was not reachable; it acts on this when it is back.";
+        readonly "sandboxes.missingOnProvisioner": "The provisioner has not received this sandbox yet.";
+        readonly "sandboxes.sendToProvisioner": "Send to provisioner";
+        readonly "sandboxes.openDevicePage": "Open its device page";
+        readonly "sandboxes.assignee": "Assignee";
+        readonly "sandboxes.newAssignee": "New assignee";
+        readonly "sandboxes.createdBy": "Created by";
+        readonly "sandboxes.revision": "Record revision";
+        readonly "sandboxes.handOffs": "Hand-offs";
+        readonly "sandboxes.handOffsFrozen": "Frozen: two hand-offs of one revision were signed. An admin's new revision lifts this.";
+        readonly "sandboxes.reassignMenu": "Reassign…";
+        readonly "sandboxes.handOffMenu": "Hand off…";
+        readonly "sandboxes.activity": "Activity";
+        readonly "sandboxes.auditSystem": "The provisioner";
+        readonly "sandboxes.audit.created": "{{actor}} created the sandbox";
+        readonly "sandboxes.audit.record": "{{actor}} signed revision {{revision}}";
+        readonly "sandboxes.audit.reassigned": "{{actor}} gave it to another member";
+        readonly "sandboxes.audit.handoff_fork": "Two hand-offs of one revision: hand-offs are frozen";
+        readonly "sandboxes.audit.token_delivered": "The provisioner received the device token";
+        readonly "sandboxes.audit.token_redelivered": "{{actor}} sent the device token again";
+        readonly "sandboxes.audit.deleted": "{{actor}} deleted or closed it";
+        readonly "sandboxes.audit.enrolled": "Setup finished";
+        readonly "sandboxes.audit.start": "{{actor}} started it";
+        readonly "sandboxes.audit.stop": "{{actor}} stopped it";
+        readonly "sandboxes.audit.rebuild": "{{actor}} rebuilt it";
+        readonly "sandboxes.audit.update": "{{actor}} sent a new record to the provisioner";
+        readonly "sandboxes.audit.delete": "{{actor}} asked the provisioner to delete or close it";
+        readonly "sandboxes.audit.state": "Now {{state}}";
+        readonly "sandboxes.audit.failed": "The provisioner reported a failure";
+        readonly "sandboxes.signedIn": "Signed in";
+        readonly "sandboxes.signInNeeded": "Sign-in needed";
+        readonly "sandboxes.signInUnknown": "Unknown";
+        readonly "sandboxes.signIn": "Sign in";
+        readonly "sandboxes.noHarnesses": "No harness is installed.";
+        readonly "sandboxes.statusUnknown": "The sandbox has not reported this yet.";
+        readonly "sandboxes.signInsAdminHint": "The assignee signs in with their own accounts. Admins see only whether they did.";
+        readonly "sandboxes.needsSetupFirst": "Finish setup first.";
+        readonly "sandboxes.sandboxOffline": "The sandbox is offline.";
+        readonly "sandboxes.githubCli": "GitHub CLI";
+        readonly "sandboxes.gitIdentity": "Identity";
+        readonly "sandboxes.gitIdentitySet": "Set";
+        readonly "sandboxes.gitIdentityMissing": "Not set";
+        readonly "sandboxes.gitCredentials": "Credentials";
+        readonly "sandboxes.gitNoCredentials": "None";
+        readonly "sandboxes.gitRepositories": "Repositories";
+        readonly "sandboxes.repositoryCount": {
+            readonly one: "{{count}} repository";
+            readonly other: "{{count}} repositories";
+        };
+        readonly "sandboxes.credGithubCli": "GitHub CLI";
+        readonly "sandboxes.credSsh": "SSH key";
+        readonly "sandboxes.credHelper": "Credential helper";
+        readonly "sandboxes.credSavedToken": "Saved token";
+        readonly "sandboxes.listSeparator": ", ";
+        readonly "sandboxes.gitName": "Name (user.name)";
+        readonly "sandboxes.gitEmail": "Email (user.email)";
+        readonly "sandboxes.gitIdentityInvalid": "One line, without < or >.";
+        readonly "sandboxes.save": "Save";
+        readonly "sandboxes.saved": "Saved";
+        readonly "sandboxes.githubTitle": "GitHub";
+        readonly "sandboxes.ghActive": "Active";
+        readonly "sandboxes.ghInactive": "Not active";
+        readonly "sandboxes.ghNone": "No GitHub account is signed in.";
+        readonly "sandboxes.ghSignIn": "Sign in with GitHub CLI";
+        readonly "sandboxes.ghNotInstalled": "GitHub CLI (gh) is not installed in this sandbox.";
+        readonly "sandboxes.githubTokenToggle": "Paste a token instead";
+        readonly "sandboxes.githubToken": "GitHub token";
+        readonly "sandboxes.githubHost": "Host";
+        readonly "sandboxes.githubTokenNote": "The token goes to this sandbox only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it; Pockymoe does not store or show it.";
+        readonly "sandboxes.saveToken": "Save token";
+        readonly "sandboxes.sshTitle": "SSH keys";
+        readonly "sandboxes.sshNone": "No SSH key.";
+        readonly "sandboxes.generateKey": "Generate SSH key";
+        readonly "sandboxes.replaceKeyMenu": "Replace key…";
+        readonly "sandboxes.replaceKey": "Replace";
+        readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
+        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+        readonly "sandboxes.copyPublicKey": "Copy public key";
+        readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+        readonly "sandboxes.noRepositories": "No repository yet.";
+        readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
+        readonly "sandboxes.repoUnreadable": "Could not read its state";
+        readonly "sandboxes.repoNoUpstream": "No upstream";
+        readonly "sandboxes.repoAheadBehind": "↑{{ahead}} ↓{{behind}}";
+        readonly "sandboxes.repoDirty": {
+            readonly one: "{{count}} change";
+            readonly other: "{{count}} changes";
+        };
+        readonly "sandboxes.setupBanner": "{{org}} assigned you sandbox {{name}}.";
+        readonly "sandboxes.awaitingSetup": "Waiting for {{name}} to finish setup.";
+        readonly "sandboxes.finishSetup": "Finish setup";
+        readonly "sandboxes.finishingSetup": "Finishing…";
+        readonly "sandboxes.setupProvisionerOffline": "The provisioner is offline; it holds the setup secret.";
+        readonly "sandboxes.setupSandboxOffline": "The sandbox is offline. Start it first.";
+        readonly "sandboxes.reinstallTitle": "Confirm the reinstalled sandbox {{name}}?";
+        readonly "sandboxes.reinstallBody": "This sandbox was yours before and now starts with a new identity. Continue only if it was reassigned back to you.";
+        readonly "sandboxes.reinstallConfirm": "Confirm and finish setup";
+        readonly "sandboxes.name": "Name";
+        readonly "sandboxes.chooseAssignee": "Choose a member";
+        readonly "sandboxes.needsConfirmation": "{{name}} · needs confirmation";
+        readonly "sandboxes.assigneeHint": "Only members whose key an admin confirmed can be assigned.";
+        readonly "sandboxes.size": "Size";
+        readonly "sandboxes.projects": "Projects";
+        readonly "sandboxes.noOpenProjects": "This organization has no open project.";
+        readonly "sandboxes.accessIn": "Access in {{project}}";
+        readonly "sandboxes.accessView": "View";
+        readonly "sandboxes.accessWork": "Work";
+        readonly "sandboxes.canCreateThreads": "Members may start conversations";
+        readonly "sandboxes.canCreateNeedsWork": "Only with Work access.";
+        readonly "sandboxes.requireApproval": "The assignee approves each member first";
+        readonly "sandboxes.image": "Image";
+        readonly "sandboxes.imageHint": "The sandbox image of the provisioner's runtime version; a rebuild uses only the image a record names.";
+        readonly "sandboxes.imageInvalid": "Name an explicit tag other than latest, or a digest.";
+        readonly "sandboxes.signAndCreate": "Sign and create";
+        readonly "sandboxes.progress.relay": "Creating its device on the relay";
+        readonly "sandboxes.progress.sign": "Signing the sandbox record";
+        readonly "sandboxes.progress.provisioner": "Sending it to the provisioner";
+        readonly "sandboxes.createdWaiting": "Created. Waiting for {{assignee}} to finish setup.";
+        readonly "sandboxes.createdProvisionerLater": "Created, but the provisioner was not reachable. Open the sandbox and send it to the provisioner when it is online.";
+        readonly "sandboxes.done": "Done";
+        readonly "sandboxes.reassignTitle": "Reassign {{name}}";
+        readonly "sandboxes.handOffTitle": "Hand off {{name}}";
+        readonly "sandboxes.handOffHint": "Members whose key an admin certified in a project.";
+        readonly "sandboxes.keepRepositories": "Keep repositories";
+        readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work and any credentials written into .git/config or .env files go to the new assignee too.";
+        readonly "sandboxes.signAndReassign": "Sign and reassign";
+        readonly "sandboxes.signAndHandOff": "Sign and hand off";
+        readonly "sandboxes.reassigned": "{{name}} has it now and finishes setup from their browser.";
+        readonly "sandboxes.reassignedProvisionerLater": "{{name}} has it now. The provisioner was not reachable; it restarts the sandbox when it is back.";
+        readonly "sandboxes.review.who": "{{assignee}} will own sandbox {{name}} and sign in with their own accounts.";
+        readonly "sandboxes.review.noProjects": "It is in no project: only {{assignee}} uses it.";
+        readonly "sandboxes.review.projectView": "Members of {{project}} get view access: they read its conversations and files.";
+        readonly "sandboxes.review.projectWork": "Members of {{project}} get work access: they control its conversations and change its files.";
+        readonly "sandboxes.review.projectWorkCreate": "Members of {{project}} get work access and may start conversations in it.";
+        readonly "sandboxes.review.projectApproval": "{{assignee}} approves each of them first.";
+        readonly "sandboxes.review.size": "Size {{size}}, on {{provisioner}} through connection {{connection}}. The connection may lower these limits.";
+        readonly "sandboxes.review.image": "Image {{image}}.";
+        readonly "sandboxes.review.admins": "Admins of {{org}} get no access to its content beyond their project memberships.";
+        readonly "sandboxes.review.setup": "{{assignee}} finishes setup from their browser before it can be used.";
+        readonly "sandboxes.review.reassignWho": "{{to}} will own sandbox {{name}}.";
+        readonly "sandboxes.review.fresh": "It starts fresh: the state volume with {{from}}'s sign-ins, settings and conversations is deleted.";
+        readonly "sandboxes.review.dropRepositories": "Repositories are deleted too.";
+        readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work and any credentials in .git/config or .env files.";
+        readonly "sandboxes.review.reassignAccess": "{{from}} loses access at once.";
+        readonly "sandboxes.review.handOffAccess": "You lose access at once and cannot take it back; only an admin can.";
+        readonly "sandboxes.review.designateWho": "{{device}} will provision the sandboxes of {{org}} through connection {{connection}}.";
+        readonly "sandboxes.review.designateAlwaysOn": "Admins of the organization and sandbox assignees can create, start, stop and delete containers through this connection. Keep {{device}} online.";
+        readonly "sandboxes.review.designatePurpose": "Connection {{connection}} is also marked for sandboxes.";
+        readonly "sandboxes.review.designateReplaces": "It replaces the current provisioner, {{device}}.";
+        readonly "sandboxes.useForOrg": "Use for sandboxes of {{org}}…";
+        readonly "sandboxes.useForSandboxes": "Use for sandboxes…";
+        readonly "sandboxes.designateTitle": "Use {{connection}} for sandboxes";
+        readonly "sandboxes.organization": "Organization";
+        readonly "sandboxes.alreadyProvisioner": "This device already provisions the sandboxes of {{org}}.";
+        readonly "sandboxes.signAndDesignate": "Sign and designate";
+        readonly "sandboxes.thisDevice": "this device";
+        readonly "sandboxes.purposeTag": "Sandboxes";
+        readonly "sandboxes.error.name_taken": "A sandbox of this organization already has this name.";
+        readonly "sandboxes.error.assignee_unconfirmed": "An admin has not confirmed this member's current key.";
+        readonly "sandboxes.error.provisioner_required": "Designate a provisioner first.";
+        readonly "sandboxes.error.reauthentication_required": "Confirm it is you to continue.";
+        readonly "sandboxes.error.signer_not_caller": "The record is not signed by your account key.";
+        readonly "sandboxes.error.sandbox_device_mismatch": "The record names another device than this sandbox's.";
+        readonly "sandboxes.error.provisioner_mismatch": "The record names another provisioner than the organization's.";
+        readonly "sandboxes.error.attachment_exists": "Another attachment uses this attachment ID.";
+        readonly "sandboxes.error.sandbox_assignee_not_member": "The new assignee is not a member with a confirmed key.";
+        readonly "sandboxes.error.sandbox_record_stale": "A newer revision exists. Reload and try again.";
+        readonly "sandboxes.error.sandbox_record_conflict": "Someone signed another revision at the same time. Reload and try again.";
+        readonly "sandboxes.error.sandbox_handoffs_frozen": "Hand-offs are frozen until an admin signs a new revision.";
+        readonly "sandboxes.error.sandbox_handoff_invalid": "A hand-off may change only the assignee, to another account.";
+        readonly "sandboxes.error.sandbox_history_full": "Too many hand-offs since the last admin revision. An admin reassigns it instead.";
+        readonly "sandboxes.error.org_revoked": "This sandbox was closed or deleted.";
+        readonly "sandboxes.error.sandbox_unassigned": "The sandbox has no assignee.";
+        readonly "sandboxes.error.device_update_required": "Update this device's Supervisor first.";
+        readonly "sandboxes.error.device_in_other_org": "This device already provisions for another organization.";
+        readonly "sandboxes.error.provisioner_stale": "A newer provisioner was designated meanwhile.";
+        readonly "sandboxes.error.revocation_mismatch": "The provisioner changed meanwhile. Reload and try again.";
+        readonly "sandboxes.error.sandbox_not_found": "The provisioner does not hold this sandbox.";
+        readonly "sandboxes.error.provisioner_inactive": "The provisioner's delegation no longer counts (its owner is no longer an admin, or it was removed).";
+        readonly "sandboxes.error.sandbox_awaiting_token": "The provisioner has not received the device token yet.";
+        readonly "sandboxes.error.sandbox_provider_error": "Dokploy refused this.";
+        readonly "sandboxes.error.sandbox_provider_error_detail": "Dokploy refused this: {{message}}";
+        readonly "sandboxes.error.sandbox_forbidden": "The provisioner does not accept this from you.";
+        readonly "sandboxes.error.enrollment_missing": "Setup is already finished.";
+        readonly "sandboxes.error.connection_not_found": "The connection is gone.";
+        readonly "sandboxes.error.connection_not_for_sandboxes": "The connection is not marked for sandboxes.";
+        readonly "sandboxes.error.provisioner_in_use": "This device still holds sandbox volumes of another organization.";
+        readonly "sandboxes.error.sandbox_device": "A sandbox cannot provision.";
+        readonly "sandboxes.error.sandbox_exists": "The provisioner already holds another record for this sandbox.";
+        readonly "sandboxes.error.sandbox_revocation_required": "Deleting an open sandbox needs a signed revocation.";
+        readonly "sandboxes.error.no_provisioner": "This organization has no provisioner.";
+        readonly "sandboxes.error.provisioner_untrusted": "The provisioner's delegation does not verify against the organization's admins.";
+        readonly "sandboxes.error.provisioner_offline": "The provisioner is offline.";
+        readonly "sandboxes.error.not_assignee": "You are not this sandbox's assignee.";
+        readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
+        readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
+        readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+        readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
+        readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
+        readonly "sandboxes.error.account_missing": "Unlock your account key first.";
+        readonly "sandboxes.noShares": "An org sandbox cannot be shared: others reach it through the organization's projects.";
+        readonly "sandboxes.removeThroughSandbox": "An org sandbox goes through its Sandbox tab (Close…).";
+        readonly "sandboxes.projectsHint": "The organization's admins choose these projects in the sandbox's record. Members get control, file writes or starting conversations only after you approve each of them.";
+        readonly "sandboxes.repositories": "Repositories";
+        readonly "sandboxes.startFresh": "Start fresh";
+        readonly "sandboxes.startFreshHint": "The work volume is deleted too: the new assignee starts with no repositories.";
+        readonly "sandboxes.imageRepositories": "Sandbox image repositories";
+        readonly "sandboxes.imageRepositoriesHint": "One per line, without tag or digest. Sandboxes this device provisions may use only these and the official ghcr.io/dufangshi/pockymoe-sandbox, which is always allowed.";
+        readonly "sandboxes.imageRepositoriesInvalid": "Each line is a registry path in lowercase without tag or digest; at most 32.";
+        readonly "sandboxes.error.sandbox_image_not_allowed": "The provisioner's owner has not allowed this image's repository on the Dokploy connection.";
+        readonly "sandboxes.error.rate_limited": "Too many of these in the last hour. Try again later.";
+        readonly "sandboxes.error.sandbox_image_not_in_record": "A rebuild uses only the image the record names; a newer one needs an admin's new record.";
+        readonly "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed.";
         readonly "orgs.title": "Organizations";
         readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
         readonly "orgs.waitingForYou": "Waiting for you";
@@ -22540,6 +24250,1138 @@ declare const resources: {
             other: string;
         };
         "projects.mailClose": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.tab": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deviceTab": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sandbox": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deviceLabel": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.backToSandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.new": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.newTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.emptyAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.emptyMember": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.endedSection": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colName": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colState": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colSize": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.openMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.unassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupPending": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerOwner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerLineOnline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerLineOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noProvisionerShort": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noProvisionerAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noProvisionerMember": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.yourDevices": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.theProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisionerMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisionerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisionerBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.localAuthority": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateCreating": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateStopped": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateStarting": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateRunning": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateStopping": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateError": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateClosed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateDeleted": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateTokenPending": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.preset.small": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.preset.medium": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.preset.large": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sizeLabel": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sizeNone": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionState": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionAssignment": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionSignIns": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionGit": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.start": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.starting": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stop": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stopping": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuildMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuild": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuildTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuildBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.delete": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closeMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.close": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closeBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closedDataKept": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteDataMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteData": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteDataTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteDataBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerOfflineAction": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.awaitingTokenAction": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.redeliverToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerLater": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.missingOnProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sendToProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.openDevicePage": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.assignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.newAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.createdBy": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.revision": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffs": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffsFrozen": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassignMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.activity": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.auditSystem": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.created": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.record": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.reassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.handoff_fork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.token_delivered": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.token_redelivered": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.deleted": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.enrolled": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.start": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.stop": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.rebuild": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.update": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.delete": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.state": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.failed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signedIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signInNeeded": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signInUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noHarnesses": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.statusUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signInsAdminHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.needsSetupFirst": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sandboxOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubCli": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentity": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentitySet": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentityMissing": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitCredentials": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitNoCredentials": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repositoryCount": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credGithubCli": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credSsh": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credHelper": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credSavedToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.listSeparator": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitName": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitEmail": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentityInvalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.save": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.saved": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghActive": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghInactive": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghNone": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghSignIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghNotInstalled": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubTokenToggle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubHost": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubTokenNote": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.saveToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sshTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sshNone": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.generateKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKeyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKeyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKeyBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.copyPublicKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sshHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repositoriesTruncated": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoUnreadable": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoNoUpstream": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoAheadBehind": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoDirty": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupBanner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.awaitingSetup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.finishSetup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.finishingSetup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupProvisionerOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupSandboxOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reinstallTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reinstallBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reinstallConfirm": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.name": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.chooseAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.needsConfirmation": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.assigneeHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.size": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.projects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noOpenProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.accessIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.accessView": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.accessWork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.canCreateThreads": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.canCreateNeedsWork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.requireApproval": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.image": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageInvalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndCreate": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.progress.relay": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.progress.sign": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.progress.provisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.createdWaiting": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.createdProvisionerLater": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.done": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassignTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.keepRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.keepRepositoriesWarning": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndReassign": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndHandOff": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassignedProvisionerLater": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.who": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.noProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectView": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectWork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectWorkCreate": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectApproval": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.size": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.image": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.admins": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.setup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.reassignWho": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.fresh": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.dropRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.keepRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.reassignAccess": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.handOffAccess": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designateWho": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designateAlwaysOn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designatePurpose": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designateReplaces": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.useForOrg": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.useForSandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.designateTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.organization": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.alreadyProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndDesignate": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.thisDevice": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.purposeTag": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.name_taken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.assignee_unconfirmed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.reauthentication_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.signer_not_caller": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_device_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.attachment_exists": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_assignee_not_member": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_record_stale": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_record_conflict": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_handoffs_frozen": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_handoff_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_history_full": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.org_revoked": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_unassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.device_update_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.device_in_other_org": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_stale": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.revocation_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_not_found": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_inactive": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_awaiting_token": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_provider_error": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_provider_error_detail": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_forbidden": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.enrollment_missing": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.connection_not_found": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.connection_not_for_sandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_in_use": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_device": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_exists": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_revocation_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.no_provisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_untrusted": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_offline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.not_assignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.handoff_target_unknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.encryption_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.ssh_key_exists": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.enrollment_failed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_offline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.account_missing": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noShares": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeThroughSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.projectsHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.startFresh": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.startFreshHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageRepositoriesHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageRepositoriesInvalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_image_not_allowed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.rate_limited": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_image_not_in_record": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_container": string | {
             one: string;
             other: string;
         };

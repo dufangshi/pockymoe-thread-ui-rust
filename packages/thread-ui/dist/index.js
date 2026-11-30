@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-V3HVRMXO.js";
+} from "./chunk-Z6RSKFU5.js";
 import {
   Button,
   Dialog,
@@ -55,7 +55,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-QFHJ4PDS.js";
+} from "./chunk-ZF2VGIGG.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -72,7 +72,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-BIXYGZXM.js";
+} from "./chunk-U5BRBLDZ.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -102,7 +102,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-4AGPEFPS.js";
+} from "./chunk-NZSFJF4W.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -17243,6 +17243,7 @@ import {
   ChevronDown as ChevronDown3,
   ChevronRight as ChevronRight5,
   Home,
+  Box,
   FolderKanban,
   FolderOpen as FolderOpen4,
   Hand,
@@ -18742,7 +18743,7 @@ function MatterWorkbench({
           navigate(n.href);
         },
         children: [
-          isOpening ? /* @__PURE__ */ jsx59("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : n.kind === "projectMember" ? /* @__PURE__ */ jsx59(FolderKanban, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "project" }) : /* @__PURE__ */ jsx59(StatusMark, { status: n.status ?? "unread" }),
+          isOpening ? /* @__PURE__ */ jsx59("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : n.kind === "projectMember" ? /* @__PURE__ */ jsx59(FolderKanban, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "project" }) : n.kind === "sandboxSetup" ? /* @__PURE__ */ jsx59(Box, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "sandbox" }) : /* @__PURE__ */ jsx59(StatusMark, { status: n.status ?? "unread" }),
           /* @__PURE__ */ jsxs52("span", { children: [
             n.title,
             n.summary && /* @__PURE__ */ jsx59("p", { className: "matter-notification-summary", children: n.summary }),

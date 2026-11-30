@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronRight,
   Home,
+  FolderKanban,
   FolderOpen,
   Hand,
   LayoutDashboard,
@@ -112,6 +113,8 @@ export interface WorkbenchNotification {
   rootHref?: string;
   /** How the turn ended: a completed one is marked like an unread thread. */
   status?: 'unread' | 'failed' | 'interrupted';
+  /** Not about a thread: someone joined a project one of your devices is attached to. It has no thread status mark. */
+  kind?: 'projectMember';
 }
 /** A plugin's thread panel in the workbench rail (it opens in the tools drawer). */
 export interface WorkbenchToolPanel {
@@ -838,7 +841,8 @@ export function MatterWorkbench({
         navigate(n.href);
       }}
     >
-      <StatusMark status={n.status ?? 'unread'} />
+      {/* A thread's status mark belongs to threads only (ui-principles §6); a project entry has the project icon. */}
+      {n.kind === 'projectMember' ? <FolderKanban className="matter-notification-kind" aria-hidden data-icon="project" /> : <StatusMark status={n.status ?? 'unread'} />}
       <span>
         {n.title}
         {n.summary && <p className="matter-notification-summary">{n.summary}</p>}

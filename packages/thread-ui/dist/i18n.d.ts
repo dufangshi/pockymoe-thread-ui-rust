@@ -467,6 +467,175 @@ declare const en: {
     readonly 'search.assistant': "Assistant";
     readonly 'search.title': "Title";
     readonly 'search.localDevice': "Local device";
+    readonly "projects.title": "Projects";
+    readonly "projects.pageTitle": "Project";
+    readonly "projects.addToProject": "Add to project…";
+    readonly "projects.attachTitle": "Add {{device}} to a project";
+    readonly "projects.changeTitle": "Change access of {{project}} on {{device}}";
+    readonly "projects.project": "Project";
+    readonly "projects.chooseProject": "Choose a project";
+    readonly "projects.noProjects": "You are not in any project yet. Projects belong to organizations:";
+    readonly "projects.scope": "What the project may use";
+    readonly "projects.scopeDevice": "Whole device";
+    readonly "projects.scopeWorkspaces": "Workspaces";
+    readonly "projects.scopeWorkspace": "One workspace";
+    readonly "projects.scopeOneWorkspace": "Workspace {{workspace}}";
+    readonly "projects.workspacesHint": "Each workspace you choose is attached on its own.";
+    readonly "projects.noWorkspaces": "This device has no workspaces yet.";
+    readonly "projects.workspacesOffline": "The device is offline, so its workspaces cannot be listed.";
+    readonly "projects.ceiling": "The most members get";
+    readonly "projects.threadAccess": "Conversations";
+    readonly "projects.threadRead": "Read";
+    readonly "projects.threadControl": "Work";
+    readonly "projects.workspaceAccess": "Files";
+    readonly "projects.filesNone": "None";
+    readonly "projects.filesRead": "Read";
+    readonly "projects.filesWrite": "Write";
+    readonly "projects.filesPart": "Files: {{files}}";
+    readonly "projects.canCreateThreads": "Members may start threads";
+    readonly "projects.canCreateShort": "Can start threads";
+    readonly "projects.canCreateNeedsControl": "Starting threads needs Work.";
+    readonly "projects.requireApproval": "New members need my approval";
+    readonly "projects.requireApprovalHint": "Whoever the admins add gets in only after you approve them here. A role change needs a new approval.";
+    readonly "projects.expiry": "Ends";
+    readonly "projects.expiryNone": "Never";
+    readonly "projects.expiryKeep": "As now ({{date}})";
+    readonly "projects.expiryDays": {
+        readonly one: "In {{count}} day";
+        readonly other: "In {{count}} days";
+    };
+    readonly "projects.review": "Review";
+    readonly "projects.reviewTitle": "Before you sign";
+    readonly "projects.back": "Back";
+    readonly "projects.signAndAttach": "Sign and attach";
+    readonly "projects.signAndSave": "Sign and save";
+    readonly "projects.openDeviceSettings": "Device settings";
+    readonly "projects.review.who": "Everyone the admins of {{org}} add to {{project}} can {{what}} on {{device}}.";
+    readonly "projects.review.whoCount": {
+        readonly one: "Everyone the admins of {{org}} add to {{project}}, now {{count}} person, can {{what}} on {{device}}.";
+        readonly other: "Everyone the admins of {{org}} add to {{project}}, now {{count}} people, can {{what}} on {{device}}.";
+    };
+    readonly "projects.review.whatRead": "read the conversations of {{where}}";
+    readonly "projects.review.whatControl": "read and work in the conversations of {{where}}";
+    readonly "projects.review.whatCreate": "read and work in the conversations of {{where}}, and start new ones";
+    readonly "projects.review.whereDevice": "every workspace";
+    readonly "projects.review.filesNone": "They cannot open its files.";
+    readonly "projects.review.filesRead": "They can read the files there.";
+    readonly "projects.review.filesWrite": "They can read and change the files there.";
+    readonly "projects.review.trust": "Attaching means trusting the admins of {{org}}: {{admins}}. They can add anyone to {{project}}, themselves included, and those people then get this access.";
+    readonly "projects.review.noAdmins": "nobody";
+    readonly "projects.review.approvalOn": "New members need your approval: nobody gets in until you approve them on this device's Access tab.";
+    readonly "projects.review.approvalOff": "You are told when someone joins, and you can detach at any time.";
+    readonly "projects.review.rules": "Previews and terminals follow the existing rules: nobody but you gets a terminal, and previews, files and the device's settings follow the same rules as a share.";
+    readonly "projects.review.control": "Because others can then work with its agents, this device can no longer reach your other devices.";
+    readonly "projects.review.oneOrg": "A device serves projects of one organization: it cannot join another organization's projects while it is attached to {{org}}.";
+    readonly "projects.review.expiry": "It ends on {{date}}.";
+    readonly "projects.review.noExpiry": "It lasts until you detach it.";
+    readonly "projects.review.unbound": "This device is not protected: the relay alone decides who gets in, and the device cannot check the admins' signatures.";
+    readonly "projects.review.reapprove": "This gives more than before: members you approved need your approval again.";
+    readonly "projects.deviceNone": "This device is in no project.";
+    readonly "projects.membersOf": "Members of {{project}}";
+    readonly "projects.noMembersYet": "Nobody is in this project yet. Members appear here when an admin adds them.";
+    readonly "projects.approvalRequired": "New members need your approval";
+    readonly "projects.endsAt": "Ends {{date}}";
+    readonly "projects.memberState.owner": "You, as the owner";
+    readonly "projects.memberState.live": "Has access";
+    readonly "projects.memberState.pending": "Waiting for your approval";
+    readonly "projects.memberState.signer": "Signed by a former admin: no access until an admin signs it again";
+    readonly "projects.memberState.none": "No access now";
+    readonly "projects.approve": "Approve";
+    readonly "projects.approveAll": {
+        readonly one: "Approve {{count}} waiting";
+        readonly other: "Approve all {{count}} waiting";
+    };
+    readonly "projects.cannotApprove": "Their membership does not verify in this browser against the organization's admin list, so it cannot be approved.";
+    readonly "projects.status.live": "Live";
+    readonly "projects.status.revoked": "Detached";
+    readonly "projects.status.expired": "Ended";
+    readonly "projects.status.closed": "Closed";
+    readonly "projects.status.disabled": "Disabled";
+    readonly "projects.ended": {
+        readonly one: "{{count}} ended attachment";
+        readonly other: "{{count}} ended attachments";
+    };
+    readonly "projects.openProject": "Open project";
+    readonly "projects.changeMenu": "Change access…";
+    readonly "projects.detachMenu": "Detach…";
+    readonly "projects.detach": "Detach";
+    readonly "projects.detachTitle": "Detach {{device}} from {{project}}?";
+    readonly "projects.detachBody": "The members of {{project}} lose the access it gave them at once. You can attach the device again later.";
+    readonly "projects.adminDetachTitle": "Detach {{device}} from {{project}}?";
+    readonly "projects.adminDetachBody": "You sign a revocation with your account key: the project's members lose this access on the device at once. Only {{owner}} can attach it again.";
+    readonly "projects.deviceMissing": "The device does not hold this attachment yet.";
+    readonly "projects.deviceDifferent": "The device holds another version of this attachment.";
+    readonly "projects.deviceLeftover": "Detached, but the device still holds it.";
+    readonly "projects.install": "Install on the device";
+    readonly "projects.removeFromDevice": "Remove from the device";
+    readonly "projects.forkTitle": "{{org}} is frozen on this device";
+    readonly "projects.forkText": "Two admin lists were signed for revision {{revision}}. {{device}} keeps only memberships that admins of both lists signed until you choose which list it follows.";
+    readonly "projects.forkBranchRelay": "The relay's list, revision {{revision}}";
+    readonly "projects.forkBranchOther": "The other list, revision {{revision}}";
+    readonly "projects.forkAdmins": "Admins: {{admins}}";
+    readonly "projects.forkSignedByFormer": "Signed by someone this list does not name.";
+    readonly "projects.forkFollow": "Follow this list";
+    readonly "projects.forkFollowTitle": "Follow this admin list of {{org}}?";
+    readonly "projects.forkFollowBody": "You sign the device's attachments again on this list. {{device}} then follows {{admins}}, and refuses the other list from now on.";
+    readonly "projects.forkNoEvidence": "This browser could not verify both lists. Reload to try again.";
+    readonly "projects.switcherVia": "{{project}} · {{org}} · {{owner}}";
+    readonly "projects.switcherProjects": "Projects…";
+    readonly "projects.switcherProjectsCount": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "projects.throughProjects": "Through projects";
+    readonly "projects.via": "via {{project}} · {{org}}";
+    readonly "projects.ownedBy": "Owner {{owner}}";
+    readonly "projects.yourDevice": "Your device";
+    readonly "projects.yourAccess": "You: {{access}}";
+    readonly "projects.waitingForOwner": "A device waits for its owner to approve you";
+    readonly "projects.pageLead": "A project of {{org}}. Its admins choose the members; each device owner chooses what the project may use on their device.";
+    readonly "projects.devices": "Devices";
+    readonly "projects.devicesHidden": "Only the project's members and the organization's admins see its devices.";
+    readonly "projects.noDevices": "No device is attached to this project yet.";
+    readonly "projects.attachHint": "To add one of your devices, choose Add to project… in its menu.";
+    readonly "projects.manageOnDevice": "Access";
+    readonly "projects.manageMembers": "Manage members in {{org}}";
+    readonly "projects.projectMissing": "This project is not in any of your organizations.";
+    readonly "projects.threadBadgeMember": "You reach this thread through {{project}} ({{org}})";
+    readonly "projects.threadBadgeOwner": "Members of {{project}} ({{org}}) can reach this thread";
+    readonly "projects.notifyAdded": "{{actor}} added {{member}} to project {{project}} as {{role}}. The project can use {{devices}}.";
+    readonly "projects.notifySelf": "{{actor}} (admin) joined project {{project}} as {{role}}. The project can use {{devices}}.";
+    readonly "projects.notifyApproval": "New members need your approval first.";
+    readonly "projects.error.device_update_required": "Update this device first: an older Supervisor cannot check project records, so it cannot be attached.";
+    readonly "projects.error.device_in_other_org": "This device is already in a project of another organization. A device serves one organization; detach it there first.";
+    readonly "projects.error.org_fork": "Two admin lists were signed for the same revision, so the organization is frozen. Nothing was signed.";
+    readonly "projects.error.org_frozen": "The organization is frozen. Nothing was signed.";
+    readonly "projects.error.already_attached": "This device or workspace is already attached to the project.";
+    readonly "projects.error.attachment_limit": "This device has the most attachments it can hold.";
+    readonly "projects.error.attachment_exists": "An attachment with this ID exists. Try again.";
+    readonly "projects.error.attachment_revoked": "This attachment was detached. Attach the device again.";
+    readonly "projects.error.attachment_wrong_owner": "The device is bound to another account key than the one that signed.";
+    readonly "projects.error.attachment_wrong_device": "The record names another device.";
+    readonly "projects.error.attachment_expired": "This attachment has ended.";
+    readonly "projects.error.roster_pin_mismatch": "The admin list does not match the one you checked. Nothing was signed.";
+    readonly "projects.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+    readonly "projects.error.owner_approval_mismatch": "That approval does not match the member's current membership. Reload and approve again.";
+    readonly "projects.error.certificate_unknown": "The member's membership changed. Reload and approve again.";
+    readonly "projects.error.certificate_invalid": "The membership does not verify against the organization's admin list.";
+    readonly "projects.error.device_offline": "The device is offline. Try again when it is online.";
+    readonly "projects.error.device_refused": "The device refused it.";
+    readonly "projects.error.deviceRefusedRolledBack": "The device refused it, so the relay's copy was removed again: {{reason}}";
+    readonly "projects.error.chain_invalid": "The organization's admin list does not verify in this browser. Nothing was signed.";
+    readonly "projects.error.org_closed": "This organization is closed.";
+    readonly "projects.error.project_closed": "This project is closed.";
+    readonly "projects.error.org_disabled": "The relay operator disabled this organization.";
+    readonly "projects.error.project_member_required": "Only the project's members and the organization's admins see this.";
+    readonly "projects.error.browser_registration_required": "This browser is not registered on the device. Open the device once, then try again.";
+    readonly "projects.error.owner_required": "Only the device's owner can do this.";
+    readonly "projects.error.owner_key_changed": "Your account key changed in another browser. Reload and try again.";
+    readonly "projects.error.org_not_member": "You are not a member of this organization.";
+    readonly "projects.error.nothing_to_approve": "Nobody here can be approved now.";
+    readonly "projects.error.nothing_to_attach": "Choose at least one workspace.";
     readonly "orgs.title": "Organizations";
     readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
     readonly "orgs.waitingForYou": "Waiting for you";
@@ -4564,6 +4733,7 @@ declare const en: {
     readonly "auth.unlockAction.recoveryCode": "create a new recovery code";
     readonly "auth.unlockAction.orgSign": "sign a change to an organization";
     readonly "auth.unlockAction.orgJoin": "join an organization and pin its admin list";
+    readonly "auth.unlockAction.projectAttach": "sign what a project may use on your device";
     readonly "auth.unlockCause.copy": "Copy details for support";
     readonly "auth.ui.unlockBodyOAuth": "Enter your password to connect to your devices.";
     readonly "auth.ui.unlockPasswordLabel": "Password";
@@ -6450,6 +6620,622 @@ declare const zhCN: {
     'search.assistant': "助手";
     'search.title': "标题";
     'search.localDevice': "本地设备";
+    "projects.title": string | {
+        one: string;
+        other: string;
+    };
+    "projects.pageTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.addToProject": string | {
+        one: string;
+        other: string;
+    };
+    "projects.attachTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.changeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.project": string | {
+        one: string;
+        other: string;
+    };
+    "projects.chooseProject": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noProjects": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scope": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeWorkspaces": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeWorkspace": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeOneWorkspace": string | {
+        one: string;
+        other: string;
+    };
+    "projects.workspacesHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noWorkspaces": string | {
+        one: string;
+        other: string;
+    };
+    "projects.workspacesOffline": string | {
+        one: string;
+        other: string;
+    };
+    "projects.ceiling": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadAccess": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadControl": string | {
+        one: string;
+        other: string;
+    };
+    "projects.workspaceAccess": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesWrite": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesPart": string | {
+        one: string;
+        other: string;
+    };
+    "projects.canCreateThreads": string | {
+        one: string;
+        other: string;
+    };
+    "projects.canCreateShort": string | {
+        one: string;
+        other: string;
+    };
+    "projects.canCreateNeedsControl": string | {
+        one: string;
+        other: string;
+    };
+    "projects.requireApproval": string | {
+        one: string;
+        other: string;
+    };
+    "projects.requireApprovalHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiry": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiryNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiryKeep": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiryDays": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review": string | {
+        one: string;
+        other: string;
+    };
+    "projects.reviewTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.back": string | {
+        one: string;
+        other: string;
+    };
+    "projects.signAndAttach": string | {
+        one: string;
+        other: string;
+    };
+    "projects.signAndSave": string | {
+        one: string;
+        other: string;
+    };
+    "projects.openDeviceSettings": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.who": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whoCount": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whatRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whatControl": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whatCreate": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whereDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.filesNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.filesRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.filesWrite": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.trust": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.noAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.approvalOn": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.approvalOff": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.rules": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.control": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.oneOrg": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.expiry": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.noExpiry": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.unbound": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.reapprove": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.membersOf": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noMembersYet": string | {
+        one: string;
+        other: string;
+    };
+    "projects.approvalRequired": string | {
+        one: string;
+        other: string;
+    };
+    "projects.endsAt": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.owner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.live": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.pending": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.signer": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.none": string | {
+        one: string;
+        other: string;
+    };
+    "projects.approve": string | {
+        one: string;
+        other: string;
+    };
+    "projects.approveAll": string | {
+        one: string;
+        other: string;
+    };
+    "projects.cannotApprove": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.live": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.revoked": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.expired": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.closed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.disabled": string | {
+        one: string;
+        other: string;
+    };
+    "projects.ended": string | {
+        one: string;
+        other: string;
+    };
+    "projects.openProject": string | {
+        one: string;
+        other: string;
+    };
+    "projects.changeMenu": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detachMenu": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detach": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detachTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detachBody": string | {
+        one: string;
+        other: string;
+    };
+    "projects.adminDetachTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.adminDetachBody": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceMissing": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceDifferent": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceLeftover": string | {
+        one: string;
+        other: string;
+    };
+    "projects.install": string | {
+        one: string;
+        other: string;
+    };
+    "projects.removeFromDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkText": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkBranchRelay": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkBranchOther": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkSignedByFormer": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkFollow": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkFollowTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkFollowBody": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkNoEvidence": string | {
+        one: string;
+        other: string;
+    };
+    "projects.switcherVia": string | {
+        one: string;
+        other: string;
+    };
+    "projects.switcherProjects": string | {
+        one: string;
+        other: string;
+    };
+    "projects.switcherProjectsCount": string | {
+        one: string;
+        other: string;
+    };
+    "projects.throughProjects": string | {
+        one: string;
+        other: string;
+    };
+    "projects.via": string | {
+        one: string;
+        other: string;
+    };
+    "projects.ownedBy": string | {
+        one: string;
+        other: string;
+    };
+    "projects.yourDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.yourAccess": string | {
+        one: string;
+        other: string;
+    };
+    "projects.waitingForOwner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.pageLead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.devices": string | {
+        one: string;
+        other: string;
+    };
+    "projects.devicesHidden": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noDevices": string | {
+        one: string;
+        other: string;
+    };
+    "projects.attachHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.manageOnDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.manageMembers": string | {
+        one: string;
+        other: string;
+    };
+    "projects.projectMissing": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadBadgeMember": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadBadgeOwner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.notifyAdded": string | {
+        one: string;
+        other: string;
+    };
+    "projects.notifySelf": string | {
+        one: string;
+        other: string;
+    };
+    "projects.notifyApproval": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_update_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_in_other_org": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_fork": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_frozen": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.already_attached": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_limit": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_exists": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_revoked": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_wrong_owner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_wrong_device": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_expired": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.roster_pin_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.roster_below_pin": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.owner_approval_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.certificate_unknown": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.certificate_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_offline": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_refused": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.deviceRefusedRolledBack": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.chain_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_closed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.project_closed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.project_member_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.browser_registration_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.owner_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.owner_key_changed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_not_member": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.nothing_to_approve": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.nothing_to_attach": string | {
+        one: string;
+        other: string;
+    };
     "orgs.title": string | {
         one: string;
         other: string;
@@ -11210,6 +11996,7 @@ declare const zhCN: {
     "auth.unlockAction.recoveryCode": "生成新的恢复码";
     "auth.unlockAction.orgSign": "签署组织的变更";
     "auth.unlockAction.orgJoin": "加入组织并固定其管理员名单";
+    "auth.unlockAction.projectAttach": "签署项目能在你的设备上使用的内容";
     "auth.unlockCause.copy": "复制诊断信息";
     "auth.ui.unlockBodyOAuth": "输入密码以连接你的设备。";
     "auth.ui.unlockPasswordLabel": "密码";
@@ -13118,6 +13905,175 @@ declare const resources: {
         readonly 'search.assistant': "Assistant";
         readonly 'search.title': "Title";
         readonly 'search.localDevice': "Local device";
+        readonly "projects.title": "Projects";
+        readonly "projects.pageTitle": "Project";
+        readonly "projects.addToProject": "Add to project…";
+        readonly "projects.attachTitle": "Add {{device}} to a project";
+        readonly "projects.changeTitle": "Change access of {{project}} on {{device}}";
+        readonly "projects.project": "Project";
+        readonly "projects.chooseProject": "Choose a project";
+        readonly "projects.noProjects": "You are not in any project yet. Projects belong to organizations:";
+        readonly "projects.scope": "What the project may use";
+        readonly "projects.scopeDevice": "Whole device";
+        readonly "projects.scopeWorkspaces": "Workspaces";
+        readonly "projects.scopeWorkspace": "One workspace";
+        readonly "projects.scopeOneWorkspace": "Workspace {{workspace}}";
+        readonly "projects.workspacesHint": "Each workspace you choose is attached on its own.";
+        readonly "projects.noWorkspaces": "This device has no workspaces yet.";
+        readonly "projects.workspacesOffline": "The device is offline, so its workspaces cannot be listed.";
+        readonly "projects.ceiling": "The most members get";
+        readonly "projects.threadAccess": "Conversations";
+        readonly "projects.threadRead": "Read";
+        readonly "projects.threadControl": "Work";
+        readonly "projects.workspaceAccess": "Files";
+        readonly "projects.filesNone": "None";
+        readonly "projects.filesRead": "Read";
+        readonly "projects.filesWrite": "Write";
+        readonly "projects.filesPart": "Files: {{files}}";
+        readonly "projects.canCreateThreads": "Members may start threads";
+        readonly "projects.canCreateShort": "Can start threads";
+        readonly "projects.canCreateNeedsControl": "Starting threads needs Work.";
+        readonly "projects.requireApproval": "New members need my approval";
+        readonly "projects.requireApprovalHint": "Whoever the admins add gets in only after you approve them here. A role change needs a new approval.";
+        readonly "projects.expiry": "Ends";
+        readonly "projects.expiryNone": "Never";
+        readonly "projects.expiryKeep": "As now ({{date}})";
+        readonly "projects.expiryDays": {
+            readonly one: "In {{count}} day";
+            readonly other: "In {{count}} days";
+        };
+        readonly "projects.review": "Review";
+        readonly "projects.reviewTitle": "Before you sign";
+        readonly "projects.back": "Back";
+        readonly "projects.signAndAttach": "Sign and attach";
+        readonly "projects.signAndSave": "Sign and save";
+        readonly "projects.openDeviceSettings": "Device settings";
+        readonly "projects.review.who": "Everyone the admins of {{org}} add to {{project}} can {{what}} on {{device}}.";
+        readonly "projects.review.whoCount": {
+            readonly one: "Everyone the admins of {{org}} add to {{project}}, now {{count}} person, can {{what}} on {{device}}.";
+            readonly other: "Everyone the admins of {{org}} add to {{project}}, now {{count}} people, can {{what}} on {{device}}.";
+        };
+        readonly "projects.review.whatRead": "read the conversations of {{where}}";
+        readonly "projects.review.whatControl": "read and work in the conversations of {{where}}";
+        readonly "projects.review.whatCreate": "read and work in the conversations of {{where}}, and start new ones";
+        readonly "projects.review.whereDevice": "every workspace";
+        readonly "projects.review.filesNone": "They cannot open its files.";
+        readonly "projects.review.filesRead": "They can read the files there.";
+        readonly "projects.review.filesWrite": "They can read and change the files there.";
+        readonly "projects.review.trust": "Attaching means trusting the admins of {{org}}: {{admins}}. They can add anyone to {{project}}, themselves included, and those people then get this access.";
+        readonly "projects.review.noAdmins": "nobody";
+        readonly "projects.review.approvalOn": "New members need your approval: nobody gets in until you approve them on this device's Access tab.";
+        readonly "projects.review.approvalOff": "You are told when someone joins, and you can detach at any time.";
+        readonly "projects.review.rules": "Previews and terminals follow the existing rules: nobody but you gets a terminal, and previews, files and the device's settings follow the same rules as a share.";
+        readonly "projects.review.control": "Because others can then work with its agents, this device can no longer reach your other devices.";
+        readonly "projects.review.oneOrg": "A device serves projects of one organization: it cannot join another organization's projects while it is attached to {{org}}.";
+        readonly "projects.review.expiry": "It ends on {{date}}.";
+        readonly "projects.review.noExpiry": "It lasts until you detach it.";
+        readonly "projects.review.unbound": "This device is not protected: the relay alone decides who gets in, and the device cannot check the admins' signatures.";
+        readonly "projects.review.reapprove": "This gives more than before: members you approved need your approval again.";
+        readonly "projects.deviceNone": "This device is in no project.";
+        readonly "projects.membersOf": "Members of {{project}}";
+        readonly "projects.noMembersYet": "Nobody is in this project yet. Members appear here when an admin adds them.";
+        readonly "projects.approvalRequired": "New members need your approval";
+        readonly "projects.endsAt": "Ends {{date}}";
+        readonly "projects.memberState.owner": "You, as the owner";
+        readonly "projects.memberState.live": "Has access";
+        readonly "projects.memberState.pending": "Waiting for your approval";
+        readonly "projects.memberState.signer": "Signed by a former admin: no access until an admin signs it again";
+        readonly "projects.memberState.none": "No access now";
+        readonly "projects.approve": "Approve";
+        readonly "projects.approveAll": {
+            readonly one: "Approve {{count}} waiting";
+            readonly other: "Approve all {{count}} waiting";
+        };
+        readonly "projects.cannotApprove": "Their membership does not verify in this browser against the organization's admin list, so it cannot be approved.";
+        readonly "projects.status.live": "Live";
+        readonly "projects.status.revoked": "Detached";
+        readonly "projects.status.expired": "Ended";
+        readonly "projects.status.closed": "Closed";
+        readonly "projects.status.disabled": "Disabled";
+        readonly "projects.ended": {
+            readonly one: "{{count}} ended attachment";
+            readonly other: "{{count}} ended attachments";
+        };
+        readonly "projects.openProject": "Open project";
+        readonly "projects.changeMenu": "Change access…";
+        readonly "projects.detachMenu": "Detach…";
+        readonly "projects.detach": "Detach";
+        readonly "projects.detachTitle": "Detach {{device}} from {{project}}?";
+        readonly "projects.detachBody": "The members of {{project}} lose the access it gave them at once. You can attach the device again later.";
+        readonly "projects.adminDetachTitle": "Detach {{device}} from {{project}}?";
+        readonly "projects.adminDetachBody": "You sign a revocation with your account key: the project's members lose this access on the device at once. Only {{owner}} can attach it again.";
+        readonly "projects.deviceMissing": "The device does not hold this attachment yet.";
+        readonly "projects.deviceDifferent": "The device holds another version of this attachment.";
+        readonly "projects.deviceLeftover": "Detached, but the device still holds it.";
+        readonly "projects.install": "Install on the device";
+        readonly "projects.removeFromDevice": "Remove from the device";
+        readonly "projects.forkTitle": "{{org}} is frozen on this device";
+        readonly "projects.forkText": "Two admin lists were signed for revision {{revision}}. {{device}} keeps only memberships that admins of both lists signed until you choose which list it follows.";
+        readonly "projects.forkBranchRelay": "The relay's list, revision {{revision}}";
+        readonly "projects.forkBranchOther": "The other list, revision {{revision}}";
+        readonly "projects.forkAdmins": "Admins: {{admins}}";
+        readonly "projects.forkSignedByFormer": "Signed by someone this list does not name.";
+        readonly "projects.forkFollow": "Follow this list";
+        readonly "projects.forkFollowTitle": "Follow this admin list of {{org}}?";
+        readonly "projects.forkFollowBody": "You sign the device's attachments again on this list. {{device}} then follows {{admins}}, and refuses the other list from now on.";
+        readonly "projects.forkNoEvidence": "This browser could not verify both lists. Reload to try again.";
+        readonly "projects.switcherVia": "{{project}} · {{org}} · {{owner}}";
+        readonly "projects.switcherProjects": "Projects…";
+        readonly "projects.switcherProjectsCount": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "projects.throughProjects": "Through projects";
+        readonly "projects.via": "via {{project}} · {{org}}";
+        readonly "projects.ownedBy": "Owner {{owner}}";
+        readonly "projects.yourDevice": "Your device";
+        readonly "projects.yourAccess": "You: {{access}}";
+        readonly "projects.waitingForOwner": "A device waits for its owner to approve you";
+        readonly "projects.pageLead": "A project of {{org}}. Its admins choose the members; each device owner chooses what the project may use on their device.";
+        readonly "projects.devices": "Devices";
+        readonly "projects.devicesHidden": "Only the project's members and the organization's admins see its devices.";
+        readonly "projects.noDevices": "No device is attached to this project yet.";
+        readonly "projects.attachHint": "To add one of your devices, choose Add to project… in its menu.";
+        readonly "projects.manageOnDevice": "Access";
+        readonly "projects.manageMembers": "Manage members in {{org}}";
+        readonly "projects.projectMissing": "This project is not in any of your organizations.";
+        readonly "projects.threadBadgeMember": "You reach this thread through {{project}} ({{org}})";
+        readonly "projects.threadBadgeOwner": "Members of {{project}} ({{org}}) can reach this thread";
+        readonly "projects.notifyAdded": "{{actor}} added {{member}} to project {{project}} as {{role}}. The project can use {{devices}}.";
+        readonly "projects.notifySelf": "{{actor}} (admin) joined project {{project}} as {{role}}. The project can use {{devices}}.";
+        readonly "projects.notifyApproval": "New members need your approval first.";
+        readonly "projects.error.device_update_required": "Update this device first: an older Supervisor cannot check project records, so it cannot be attached.";
+        readonly "projects.error.device_in_other_org": "This device is already in a project of another organization. A device serves one organization; detach it there first.";
+        readonly "projects.error.org_fork": "Two admin lists were signed for the same revision, so the organization is frozen. Nothing was signed.";
+        readonly "projects.error.org_frozen": "The organization is frozen. Nothing was signed.";
+        readonly "projects.error.already_attached": "This device or workspace is already attached to the project.";
+        readonly "projects.error.attachment_limit": "This device has the most attachments it can hold.";
+        readonly "projects.error.attachment_exists": "An attachment with this ID exists. Try again.";
+        readonly "projects.error.attachment_revoked": "This attachment was detached. Attach the device again.";
+        readonly "projects.error.attachment_wrong_owner": "The device is bound to another account key than the one that signed.";
+        readonly "projects.error.attachment_wrong_device": "The record names another device.";
+        readonly "projects.error.attachment_expired": "This attachment has ended.";
+        readonly "projects.error.roster_pin_mismatch": "The admin list does not match the one you checked. Nothing was signed.";
+        readonly "projects.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+        readonly "projects.error.owner_approval_mismatch": "That approval does not match the member's current membership. Reload and approve again.";
+        readonly "projects.error.certificate_unknown": "The member's membership changed. Reload and approve again.";
+        readonly "projects.error.certificate_invalid": "The membership does not verify against the organization's admin list.";
+        readonly "projects.error.device_offline": "The device is offline. Try again when it is online.";
+        readonly "projects.error.device_refused": "The device refused it.";
+        readonly "projects.error.deviceRefusedRolledBack": "The device refused it, so the relay's copy was removed again: {{reason}}";
+        readonly "projects.error.chain_invalid": "The organization's admin list does not verify in this browser. Nothing was signed.";
+        readonly "projects.error.org_closed": "This organization is closed.";
+        readonly "projects.error.project_closed": "This project is closed.";
+        readonly "projects.error.org_disabled": "The relay operator disabled this organization.";
+        readonly "projects.error.project_member_required": "Only the project's members and the organization's admins see this.";
+        readonly "projects.error.browser_registration_required": "This browser is not registered on the device. Open the device once, then try again.";
+        readonly "projects.error.owner_required": "Only the device's owner can do this.";
+        readonly "projects.error.owner_key_changed": "Your account key changed in another browser. Reload and try again.";
+        readonly "projects.error.org_not_member": "You are not a member of this organization.";
+        readonly "projects.error.nothing_to_approve": "Nobody here can be approved now.";
+        readonly "projects.error.nothing_to_attach": "Choose at least one workspace.";
         readonly "orgs.title": "Organizations";
         readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
         readonly "orgs.waitingForYou": "Waiting for you";
@@ -17215,6 +18171,7 @@ declare const resources: {
         readonly "auth.unlockAction.recoveryCode": "create a new recovery code";
         readonly "auth.unlockAction.orgSign": "sign a change to an organization";
         readonly "auth.unlockAction.orgJoin": "join an organization and pin its admin list";
+        readonly "auth.unlockAction.projectAttach": "sign what a project may use on your device";
         readonly "auth.unlockCause.copy": "Copy details for support";
         readonly "auth.ui.unlockBodyOAuth": "Enter your password to connect to your devices.";
         readonly "auth.ui.unlockPasswordLabel": "Password";
@@ -19100,6 +20057,622 @@ declare const resources: {
         'search.assistant': "助手";
         'search.title': "标题";
         'search.localDevice': "本地设备";
+        "projects.title": string | {
+            one: string;
+            other: string;
+        };
+        "projects.pageTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.addToProject": string | {
+            one: string;
+            other: string;
+        };
+        "projects.attachTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.changeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.project": string | {
+            one: string;
+            other: string;
+        };
+        "projects.chooseProject": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noProjects": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scope": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeWorkspaces": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeWorkspace": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeOneWorkspace": string | {
+            one: string;
+            other: string;
+        };
+        "projects.workspacesHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noWorkspaces": string | {
+            one: string;
+            other: string;
+        };
+        "projects.workspacesOffline": string | {
+            one: string;
+            other: string;
+        };
+        "projects.ceiling": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadAccess": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadControl": string | {
+            one: string;
+            other: string;
+        };
+        "projects.workspaceAccess": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesWrite": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesPart": string | {
+            one: string;
+            other: string;
+        };
+        "projects.canCreateThreads": string | {
+            one: string;
+            other: string;
+        };
+        "projects.canCreateShort": string | {
+            one: string;
+            other: string;
+        };
+        "projects.canCreateNeedsControl": string | {
+            one: string;
+            other: string;
+        };
+        "projects.requireApproval": string | {
+            one: string;
+            other: string;
+        };
+        "projects.requireApprovalHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiry": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiryNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiryKeep": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiryDays": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review": string | {
+            one: string;
+            other: string;
+        };
+        "projects.reviewTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.back": string | {
+            one: string;
+            other: string;
+        };
+        "projects.signAndAttach": string | {
+            one: string;
+            other: string;
+        };
+        "projects.signAndSave": string | {
+            one: string;
+            other: string;
+        };
+        "projects.openDeviceSettings": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.who": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whoCount": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whatRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whatControl": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whatCreate": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whereDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.filesNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.filesRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.filesWrite": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.trust": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.noAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.approvalOn": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.approvalOff": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.rules": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.control": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.oneOrg": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.expiry": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.noExpiry": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.unbound": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.reapprove": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.membersOf": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noMembersYet": string | {
+            one: string;
+            other: string;
+        };
+        "projects.approvalRequired": string | {
+            one: string;
+            other: string;
+        };
+        "projects.endsAt": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.owner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.live": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.pending": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.signer": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.none": string | {
+            one: string;
+            other: string;
+        };
+        "projects.approve": string | {
+            one: string;
+            other: string;
+        };
+        "projects.approveAll": string | {
+            one: string;
+            other: string;
+        };
+        "projects.cannotApprove": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.live": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.revoked": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.expired": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.closed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.disabled": string | {
+            one: string;
+            other: string;
+        };
+        "projects.ended": string | {
+            one: string;
+            other: string;
+        };
+        "projects.openProject": string | {
+            one: string;
+            other: string;
+        };
+        "projects.changeMenu": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detachMenu": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detach": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detachTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detachBody": string | {
+            one: string;
+            other: string;
+        };
+        "projects.adminDetachTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.adminDetachBody": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceMissing": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceDifferent": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceLeftover": string | {
+            one: string;
+            other: string;
+        };
+        "projects.install": string | {
+            one: string;
+            other: string;
+        };
+        "projects.removeFromDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkText": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkBranchRelay": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkBranchOther": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkSignedByFormer": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkFollow": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkFollowTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkFollowBody": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkNoEvidence": string | {
+            one: string;
+            other: string;
+        };
+        "projects.switcherVia": string | {
+            one: string;
+            other: string;
+        };
+        "projects.switcherProjects": string | {
+            one: string;
+            other: string;
+        };
+        "projects.switcherProjectsCount": string | {
+            one: string;
+            other: string;
+        };
+        "projects.throughProjects": string | {
+            one: string;
+            other: string;
+        };
+        "projects.via": string | {
+            one: string;
+            other: string;
+        };
+        "projects.ownedBy": string | {
+            one: string;
+            other: string;
+        };
+        "projects.yourDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.yourAccess": string | {
+            one: string;
+            other: string;
+        };
+        "projects.waitingForOwner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.pageLead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.devices": string | {
+            one: string;
+            other: string;
+        };
+        "projects.devicesHidden": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noDevices": string | {
+            one: string;
+            other: string;
+        };
+        "projects.attachHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.manageOnDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.manageMembers": string | {
+            one: string;
+            other: string;
+        };
+        "projects.projectMissing": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadBadgeMember": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadBadgeOwner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.notifyAdded": string | {
+            one: string;
+            other: string;
+        };
+        "projects.notifySelf": string | {
+            one: string;
+            other: string;
+        };
+        "projects.notifyApproval": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_update_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_in_other_org": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_fork": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_frozen": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.already_attached": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_limit": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_exists": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_revoked": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_wrong_owner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_wrong_device": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_expired": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.roster_pin_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.roster_below_pin": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.owner_approval_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.certificate_unknown": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.certificate_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_offline": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_refused": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.deviceRefusedRolledBack": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.chain_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_closed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.project_closed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.project_member_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.browser_registration_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.owner_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.owner_key_changed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_not_member": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.nothing_to_approve": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.nothing_to_attach": string | {
+            one: string;
+            other: string;
+        };
         "orgs.title": string | {
             one: string;
             other: string;
@@ -23860,6 +25433,7 @@ declare const resources: {
         "auth.unlockAction.recoveryCode": "生成新的恢复码";
         "auth.unlockAction.orgSign": "签署组织的变更";
         "auth.unlockAction.orgJoin": "加入组织并固定其管理员名单";
+        "auth.unlockAction.projectAttach": "签署项目能在你的设备上使用的内容";
         "auth.unlockCause.copy": "复制诊断信息";
         "auth.ui.unlockBodyOAuth": "输入密码以连接你的设备。";
         "auth.ui.unlockPasswordLabel": "密码";

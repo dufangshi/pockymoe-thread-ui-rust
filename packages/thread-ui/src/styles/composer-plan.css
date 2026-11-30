@@ -697,7 +697,7 @@
 
 .thread-ui-shell
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select) {
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
   border-color: var(--theme-border) !important;
   background: var(--theme-panel) !important;
   color: var(--theme-fg) !important;
@@ -711,7 +711,7 @@
 
 .thread-ui-shell
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select):focus {
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus {
   border-color: color-mix(
     in oklch,
     var(--theme-accent-solid) 38%,
@@ -773,17 +773,17 @@
 
 .thread-ui-shell.thread-ui-theme-dark
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select),
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
 .thread-ui-shell[data-theme-effective="dark"]
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select),
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
 :root[data-theme-effective="dark"]
   .thread-ui-shell
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select),
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
 .thread-ui-shell.dark
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select) {
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
   border-color: #303642 !important;
   background: #11141a !important;
   color: rgb(241 245 249) !important;

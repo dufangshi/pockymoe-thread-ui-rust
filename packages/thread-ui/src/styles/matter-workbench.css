@@ -63,7 +63,7 @@
   --thread-gc-hover: oklch(0.865 0.009 145);
   --thread-gc-border: oklch(0.83 0.008 145);
   --thread-gc-border-strong: oklch(0.76 0.009 145);
-  --thread-gc-border-contrast: #828a92;
+  --thread-gc-border-contrast: #6c757d;
   --thread-gc-fg: #121416;
   --thread-gc-fg-soft: #5b6269;
   --thread-gc-fg-muted: oklch(0.47 0.013 155);
@@ -516,7 +516,8 @@
 .thread-graph-settings-dialog.matter-settings-dialog .thread-graph-settings-body dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 12px; padding-block: 9px; margin: 0; border-bottom: 1px solid var(--theme-border); font-size: 12px; line-height: 1.6; }
 .thread-graph-settings-dialog.matter-settings-dialog .thread-graph-settings-body dl > div:last-child { border-bottom: 0; }
 .thread-graph-settings-dialog.matter-settings-dialog .thread-graph-settings-body dd { margin-top: 0; min-width: 0; }
-.thread-graph-settings-dialog.matter-settings-dialog :is(input, select, textarea) { accent-color: var(--theme-accent-solid); border-color: var(--theme-border-strong); }
+.thread-graph-settings-dialog.matter-settings-dialog :is(input[type='checkbox'], input[type='radio']) { accent-color: var(--theme-accent-solid); }
+.thread-graph-settings-dialog.matter-settings-dialog :is(input:not([type='checkbox']):not([type='radio']), select, textarea) { accent-color: var(--theme-accent-solid); border-color: var(--theme-border-strong); }
 .thread-graph-settings-dialog.matter-settings-dialog :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 2px; }
 @media (max-width: 639px) {
   .thread-graph-dialog.matter-settings-dialog { padding: 18px; }

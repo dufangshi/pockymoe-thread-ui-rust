@@ -34,12 +34,12 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
 .plugin-settings-fields { display: grid; gap: 20px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .plugin-settings-field { display: grid; gap: 7px; min-width: 0; font-size: 13px; }
 .plugin-settings-field > label { font-weight: 500; }
-.plugin-settings-field input:not([type='checkbox']), .plugin-settings-field select, .plugin-settings-field textarea { width: 100%; min-width: 0; min-height: 40px; padding: 9px 11px; border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-panel); color: var(--theme-fg); font: inherit; }
+.plugin-settings-field input:not([type='checkbox']):not([type='radio']), .plugin-settings-field select, .plugin-settings-field textarea { width: 100%; min-width: 0; min-height: 40px; padding: 9px 11px; border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-panel); color: var(--theme-fg); font: inherit; }
 .plugin-settings-field textarea { resize: vertical; }
 .plugin-settings-field :is(input, select, textarea):focus-visible, .plugin-settings-actions button:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 2px; }
 .plugin-settings-field p, .plugin-settings-hint { color: var(--theme-fg-muted); font-size: 12px; line-height: 1.6; }
 .plugin-settings-checkbox { display: flex; align-items: center; gap: 9px; }
-.plugin-settings-checkbox input { width: 17px; height: 17px; accent-color: var(--theme-accent-solid); }
+.plugin-settings-checkbox input[type='checkbox'] { width: 17px; height: 17px; accent-color: var(--theme-accent-solid); }
 .plugin-settings-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .plugin-settings-actions button { min-height: 40px; padding: 9px 14px; border: 1px solid var(--theme-border); border-radius: 8px; font-size: 13px; background: var(--theme-panel); }
 .plugin-settings-actions .plugin-settings-save { background: var(--theme-accent-solid); color: var(--theme-accent-solid-fg); border-color: transparent; }
@@ -178,7 +178,7 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
   .plugin-settings-field { gap: 5px; font-size: 12.5px; }
   .plugin-settings-field p, .plugin-settings-hint { font-size: 11.5px; line-height: 1.5; }
   /* 16px keeps iOS from zooming into a focused field. */
-  .plugin-settings-field input:not([type='checkbox']), .plugin-settings-field select, .plugin-settings-field textarea { min-height: 38px; padding: 7px 10px; font-size: 16px; }
+  .plugin-settings-field input:not([type='checkbox']):not([type='radio']), .plugin-settings-field select, .plugin-settings-field textarea { min-height: 38px; padding: 7px 10px; font-size: 16px; }
   .plugin-settings-actions button { min-height: 38px; padding: 7px 13px; }
 }
 
@@ -187,11 +187,11 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
 .terminal-settings-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
 .terminal-settings-toggle b { display: block; font-weight: 600; }
 .terminal-settings-toggle small { display: block; margin-top: 3px; color: var(--theme-fg-muted); font-size: 12px; line-height: 1.55; }
-.terminal-settings-toggle input { flex: none; width: 18px; height: 18px; accent-color: var(--theme-accent-solid); }
+.terminal-settings-toggle input[type='checkbox'] { flex: none; accent-color: var(--theme-accent-solid); }
 .terminal-settings-choice { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .terminal-settings-choice legend { margin-bottom: 8px; font-weight: 600; }
 .terminal-settings-choice label { display: flex; align-items: flex-start; gap: 9px; min-height: 32px; line-height: 1.5; }
-.terminal-settings-choice input { flex: none; width: 17px; height: 17px; margin-top: 2px; accent-color: var(--theme-accent-solid); }
+.terminal-settings-choice input[type='radio'] { flex: none; width: 17px; height: 17px; margin-top: 2px; accent-color: var(--theme-accent-solid); }
 .terminal-settings-note { color: var(--theme-fg-muted); font-size: 12px; line-height: 1.65; }
 
 /* Conversation plugins: a small panel under the top bar on desktop (like a browser's
@@ -215,7 +215,7 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
 .plugin-default-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--theme-fg-muted); }
 .thread-plugins-choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: 9px; background: var(--theme-hover); }
 .thread-plugins-choice label { position: relative; display: flex; min-height: 32px; align-items: center; justify-content: center; border-radius: 7px; font-size: 12px; color: var(--theme-fg-muted); cursor: pointer; }
-.thread-plugins-choice input { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
+.thread-plugins-choice input[type='radio'] { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
 .thread-plugins-choice label:has(input:checked) { background: var(--theme-panel); color: var(--theme-accent-strong); box-shadow: 0 1px 2px rgb(0 0 0 / 8%); font-weight: 500; }
 .thread-plugins-choice label:has(input:focus-visible) { outline: 2px solid var(--theme-accent-solid); outline-offset: 1px; }
 .thread-plugins-choice label:has(input:disabled) { cursor: default; opacity: .5; }
@@ -269,3 +269,47 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
 .installed-plugin-source { align-items: center; }
 .installed-plugin-source > span, .installed-plugin-source > code { min-width: 0; overflow-wrap: anywhere; }
 .installed-plugin-permission { display: block; }
+
+/* Unified Settings rhythm (docs/ui-principles.md §15): section heading (13px bold)
+   + 1-line description, rows (label+description left, control right on desktop;
+   stacked on phone), dividers between sections, bordered cards for forms that save. */
+.settings-sections { display: grid; gap: 0; min-width: 0; }
+.settings-section { display: grid; gap: 12px; min-width: 0; padding-block: 18px; }
+.settings-section:first-child { padding-top: 4px; }
+.settings-section + .settings-section { border-top: 1px solid var(--theme-border); }
+.settings-section-head { display: grid; gap: 3px; min-width: 0; }
+.settings-section-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-width: 0; }
+.settings-section-title { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--theme-fg); }
+.settings-section-desc { margin: 0; font-size: 12px; line-height: 1.55; color: var(--theme-fg-muted); overflow-wrap: anywhere; }
+.settings-rows { display: grid; gap: 14px; min-width: 0; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; min-width: 0; min-height: 36px; }
+.settings-row.is-top { align-items: flex-start; }
+.settings-row-copy { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.settings-row-label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--theme-fg); }
+.settings-row-desc { margin: 0; font-size: 12px; line-height: 1.55; color: var(--theme-fg-muted); overflow-wrap: anywhere; }
+.settings-row-control { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; max-width: 100%; }
+.settings-row.is-toggle { cursor: pointer; }
+.settings-row.is-toggle:has(input:disabled) { cursor: default; }
+.settings-card { display: grid; min-width: 0; border: 1px solid var(--theme-border); border-radius: 10px; background: var(--theme-panel); overflow: hidden; }
+.settings-card-body { display: grid; gap: 12px; min-width: 0; padding: 14px; }
+.settings-card-rows > .settings-row { padding: 12px 14px; }
+.settings-card-rows > .settings-row + .settings-row { border-top: 1px solid var(--theme-border); }
+.settings-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
+.settings-form-field { display: grid; gap: 5px; min-width: 0; font-size: 13px; }
+.settings-form-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--theme-fg); }
+.settings-form-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 10px; padding: 10px 14px; border-top: 1px solid var(--theme-border); background: var(--theme-surface); }
+.settings-form-footer-note { margin-right: auto; font-size: 12px; color: var(--theme-fg-muted); min-width: 0; overflow-wrap: anywhere; }
+.settings-form-footer-note.is-success { color: var(--status-success-fg); }
+.settings-form-footer-note.is-error { color: var(--status-danger-fg); }
+.settings-secret-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border: 1px solid var(--status-success-border, var(--theme-accent-border)); border-radius: 999px; background: var(--status-success-bg, var(--theme-accent-soft)); color: var(--status-success-fg, var(--theme-accent-strong)); font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.settings-char-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; font-size: 11.5px; color: var(--theme-fg-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) {
+  .settings-section { padding-block: 14px; }
+  .settings-row:not(.is-toggle) { flex-direction: column; align-items: stretch; gap: 8px; }
+  .settings-row:not(.is-toggle) > .settings-row-control { justify-content: flex-start; }
+  .settings-row.is-toggle { align-items: center; gap: 12px; }
+  .settings-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .settings-card-body { padding: 12px; }
+  .settings-card-rows > .settings-row { padding: 11px 12px; }
+  .settings-form-footer { padding: 10px 12px; }
+}

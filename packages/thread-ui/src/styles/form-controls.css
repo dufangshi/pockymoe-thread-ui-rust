@@ -45,9 +45,9 @@
 [data-theme-preset=plum-pocket] .pm-select-menu { border-radius: 12px; }
 
 :where(input[type=checkbox], input[type=radio]) {
-  appearance: none; -webkit-appearance: none; display: inline-grid; place-content: center; width: 15px; height: 15px;
+  appearance: none; -webkit-appearance: none; box-sizing: border-box; display: inline-grid; place-content: center; width: 15px; height: 15px;
   min-width: 15px; min-height: 15px; margin: 0; padding: 0; flex-shrink: 0; vertical-align: -2px;
-  border: 1px solid var(--theme-border-strong, var(--theme-border)); border-radius: 4px; background: var(--theme-panel); color: var(--theme-accent-solid); cursor: pointer;
+  border: 1.5px solid var(--theme-border-contrast, var(--theme-border-strong, var(--theme-border))); border-radius: 4px; background: var(--theme-panel); color: var(--theme-accent-solid); cursor: pointer;
 }
 :where(input[type=radio]) { border-radius: 50%; }
 :where(input[type=checkbox], input[type=radio]):checked { border-color: var(--theme-accent-solid); }
@@ -56,6 +56,31 @@
 :where(input[type=checkbox]):indeterminate { background: var(--theme-accent-solid); border-color: var(--theme-accent-solid); }
 :where(input[type=checkbox]):indeterminate::after { content: ''; width: 7px; height: 1.5px; background: var(--theme-accent-solid-fg, white); }
 :where(input[type=radio]):checked::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--theme-accent-solid); }
+/* Shared immediate-toggle switch look: used for settings that take effect at once
+   (role="switch" or data-switch on a checkbox so existing semantics stay intact). */
+:where(input[type=checkbox]:is([role=switch], [data-switch])) {
+  position: relative; display: inline-block; width: 34px; height: 20px; min-width: 34px; min-height: 20px;
+  border-radius: 999px; background: var(--theme-surface-strong, var(--theme-muted, var(--theme-hover))); vertical-align: middle;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+:where(input[type=checkbox]:is([role=switch], [data-switch]))::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; margin: 0; border: 0; border-radius: 50%;
+  background: var(--theme-fg-muted); transform: none; transition: transform 140ms ease, background-color 140ms ease;
+}
+:where(input[type=checkbox]:is([role=switch], [data-switch])):checked { background: var(--theme-accent-solid); border-color: var(--theme-accent-solid); }
+:where(input[type=checkbox]:is([role=switch], [data-switch])):checked::after {
+  content: ''; width: 13px; height: 13px; margin: 0; border: 0; border-radius: 50%;
+  background: var(--theme-accent-solid-fg, white); transform: translateX(14px);
+}
+:where(input[type=checkbox]:is([role=switch], [data-switch])):indeterminate { background: var(--theme-accent-solid); border-color: var(--theme-accent-solid); }
+:where(input[type=checkbox]:is([role=switch], [data-switch])):indeterminate::after {
+  content: ''; top: 7px; left: 10px; width: 11px; height: 2.5px; margin: 0; border: 0; border-radius: 2px;
+  background: var(--theme-accent-solid-fg, white); transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(input[type=checkbox]:is([role=switch], [data-switch])),
+  :where(input[type=checkbox]:is([role=switch], [data-switch]))::after { transition: none; }
+}
 :where(input[type=checkbox], input[type=radio], input[type=range]):focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 3px; }
 :where(input[type=checkbox], input[type=radio], input[type=range]):disabled { opacity: .45; cursor: default; }
 :where(input[type=number], input[type=date], input[type=time], input[type=datetime-local]) { appearance: none; -moz-appearance: textfield; border: 1px solid var(--theme-border); border-radius: 6px; background: var(--theme-panel); color: var(--theme-fg); font: inherit; font-variant-numeric: tabular-nums; }
@@ -69,9 +94,11 @@
 :where(input[type=range])::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--theme-accent-solid); }
 :where(input[type=range])::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid var(--theme-panel); border-radius: 50%; background: var(--theme-accent-solid); }
 [data-theme-preset=terminal] :where(input[type=checkbox], input[type=number], input[type=date], input[type=time], input[type=datetime-local]) { border-radius: 0; }
+[data-theme-preset=terminal] :where(input[type=checkbox]:is([role=switch], [data-switch]))::after { border-radius: 0; }
 @media (pointer: coarse) {
   .pm-select { min-height: 40px; }
   .pm-select-menu [role=option] { min-height: 44px; }
+  :where(input[type=checkbox]:is([role=switch], [data-switch]))::before { content: ''; position: absolute; inset: -11px -4px; }
 }
 
 /* A window's content scrolls up and down, never sideways. A control's enlarged

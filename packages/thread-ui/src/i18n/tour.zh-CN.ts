@@ -186,7 +186,7 @@ export const tourZhCN = {
   "tour.sharing.elsewhere.body": "链接按钮生成只读网页，不需要对方有账号；工作区列表的 ⋯ 可共享整个工作区，设备页可共享整台设备，别人共享给你的在设备页的「共享」里。共享需要 Relay 模式。",
 
   "tour.more.automation.title": "自动化（只读）",
-  "tour.more.automation.body": "查看 Agent 通过 CLI 创建的计划与触发器（例如每晚跑测试）及其用量。自动化由 Agent 管理，这里只显示状态。",
+  "tour.more.automation.body": "查看 Agent 通过 CLI 创建的计划与触发器（例如每晚跑测试）及其用量。需要新建、暂停或管理定时任务时，可从右侧线程侧栏切到「定时任务」。",
   "tour.more.subagents.title": "子智能体",
   "tour.more.subagents.body": "Harness 自带的子智能体（例如 Codex、Claude 的后台任务）列在这里，可查看它们做了什么。",
   "tour.more.subagents.prereq": "Agent 启动子智能体后会出现在这里。",

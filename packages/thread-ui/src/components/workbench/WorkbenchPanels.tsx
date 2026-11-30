@@ -300,7 +300,10 @@ export function WorkbenchPanels({
     shownBefore.current = inspectorShown;
     if (inspectorShown && inspectorShown !== before) {
       if (!before) inspectorOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      inspectorRef.current?.focus({ preventScroll: true });
+      // Keep focus on the header view switch when switching between dock views via keyboard.
+      if (!before || !inspectorRef.current?.contains(document.activeElement)) {
+        inspectorRef.current?.focus({ preventScroll: true });
+      }
     } else if (!inspectorShown && before) {
       const opener = inspectorOpener.current;
       inspectorOpener.current = null;

@@ -30,9 +30,13 @@ export function useQuoteSink(insert: (quote: PromptQuote) => void) {
   useEffect(() => scope?.connect((quote) => latest.current(quote)), [scope]);
 }
 
-/** Who a quote is from and where, e.g. "Agent · turn 12". */
+/** Who a quote is from and where, e.g. "Agent · turn 12" or "src/auth.ts:1". */
 export function quoteSource(quote: PromptQuote) {
-  if (quote.path) return `${quote.path}:${quote.startLine ?? 1}–${quote.endLine ?? quote.startLine ?? 1}`;
+  if (quote.path) {
+    const start = quote.startLine ?? 1;
+    const end = quote.endLine ?? start;
+    return end !== start ? `${quote.path}:${start}–${end}` : `${quote.path}:${start}`;
+  }
   const who = translate(quote.from === 'user' ? 'chat.quoteFromYou' : 'chat.quoteFromAgent');
   return quote.turn ? `${who} · ${translate('chat.quoteTurn', { turn: quote.turn })}` : who;
 }

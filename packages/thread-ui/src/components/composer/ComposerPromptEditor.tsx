@@ -56,9 +56,15 @@ function hasIOSNativeBridge() {
   return Boolean(nativeWindow.webkit?.messageHandlers?.remoteCodex);
 }
 
-/** A quote's first few characters, to tell the marks apart. */
-function quoteExcerpt(text: string) {
-  const points = Array.from(text.replace(/\s+/g, ' ').trim());
+/** A quote's short label: file basename + line(s) for code quotes, else first few characters. */
+function quoteChipLabel(quote: PromptQuote) {
+  if (quote.path) {
+    const base = quote.path.replace(/[\\/]+$/, '').split(/[\\/]/).pop() || quote.path;
+    const start = quote.startLine ?? 1;
+    const end = quote.endLine ?? start;
+    return end !== start ? `${base}:${start}–${end}` : `${base}:${start}`;
+  }
+  const points = Array.from(quote.text.replace(/\s+/g, ' ').trim());
   return points.length > 8 ? `${points.slice(0, 8).join('')}…` : points.join('');
 }
 
@@ -88,6 +94,25 @@ export function ComposerPromptEditor({
   const [preview, setPreview] = useState<{src: string; alt: string} | null>(null);
   // An attachment tile opens its card: name, kind, size, and view or remove.
   const [details, setDetails] = useState<HTMLElement | null>(null);
+  const quoteRowRef = useRef<HTMLDivElement | null>(null);
+  const seenQuoteIdsRef = useRef<Set<string>>(new Set(quotes.map(item => item.clientId)));
+  const [arrivedQuote, setArrivedQuote] = useState<{ clientId: string; label: string } | null>(null);
+  useEffect(() => {
+    const seen = seenQuoteIdsRef.current;
+    const newest = quotes.findLast(item => !seen.has(item.clientId));
+    for (const item of quotes) seen.add(item.clientId);
+    if (!newest) return;
+    setArrivedQuote({ clientId: newest.clientId, label: quoteChipLabel(newest.quote) });
+    queueMicrotask(() => {
+      const target = Array.from(quoteRowRef.current?.querySelectorAll<HTMLElement>('[data-client-id]') ?? [])
+        .find(el => el.dataset.clientId === newest.clientId);
+      target?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    });
+    const timer = window.setTimeout(() => {
+      setArrivedQuote(current => (current?.clientId === newest.clientId ? null : current));
+    }, 3200);
+    return () => window.clearTimeout(timer);
+  }, [quotes]);
   const quoteScope = useQuoteScope();
   // Off unless the page was opened with ?inputtrace=1: see inputTrace.ts.
   const tracing = inputTraceEnabled();
@@ -121,20 +146,26 @@ export function ComposerPromptEditor({
       className={`${composerPromptRegionClassName} relative w-full`}
     >
       {quotes.length > 0 ? (
-        <div className="composer-quote-row" role="group" aria-label={translate('chat.quotes')}>
+        <div ref={quoteRowRef} className="composer-quote-row" role="group" aria-label={translate('chat.quotes')}>
           {quotes.map((quote) => {
             const n = quote.placeholder.match(/\d+/)?.[0] ?? '';
+            const label = quoteChipLabel(quote.quote);
+            const justAdded = arrivedQuote?.clientId === quote.clientId;
             return (
               <button key={quote.clientId} type="button" className="composer-quote-mark"
                 data-kind="quote" data-client-id={quote.clientId} data-placeholder={quote.placeholder} data-quote={JSON.stringify(quote.quote)}
-                aria-label={translate('chat.quoteDetails', { n })} title={quote.quote.text.slice(0, 120)}
+                data-file-quote={quote.quote.path ? 'true' : undefined}
+                data-just-added={justAdded ? 'true' : undefined}
+                aria-label={quote.quote.path ? `${translate('chat.quoteDetails', { n })} · ${label}` : translate('chat.quoteDetails', { n })}
+                title={quote.quote.comment ? `${label} — ${quote.quote.comment}` : quote.quote.text.slice(0, 120)}
                 aria-expanded={details?.dataset.clientId === quote.clientId}
                 onClick={(event) => { const button = event.currentTarget; setDetails(current => current === button ? null : button); }}>
                 <Quote aria-hidden="true" /><span className="composer-quote-mark-number">{n}</span>
-                <span className="composer-quote-mark-text">{quoteExcerpt(quote.quote.text)}</span>
+                <span className="composer-quote-mark-text">{label}</span>
               </button>
             );
           })}
+          {arrivedQuote ? <span className="sr-only" role="status">{arrivedQuote.label}</span> : null}
         </div>
       ) : null}
       {tracing ? (

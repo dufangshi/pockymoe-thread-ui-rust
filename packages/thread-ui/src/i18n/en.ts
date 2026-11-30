@@ -259,4 +259,10 @@ export const en = {
   "desktopDevices.minutesAgo": {"one": "{{count}} minute ago", "other": "{{count}} minutes ago"},
   "desktopDevices.hoursAgo": {"one": "{{count}} hour ago", "other": "{{count}} hours ago"},
   "desktopDevices.daysAgo": {"one": "{{count}} day ago", "other": "{{count}} days ago"},
+  "desktopDevices.readingDevices": {"one": "Reading {{count}} device · {{done}} returned", "other": "Reading {{count}} devices · {{done}} returned"},
+  "desktopDevices.loadingProgress": "Loading device statistics",
+  "desktopDevices.updating": "Updating",
+  "desktopDevices.readingPendingDevices": "Reading {{devices}}…",
+  "desktopDevices.cachedUpdatingNote": "Showing cached data while fresh answers load.",
+  "desktopDevices.emptyRangeHint": "Try another time range, or run a turn on an online device.",
 } as const;

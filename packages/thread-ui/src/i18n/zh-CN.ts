@@ -260,4 +260,10 @@ export const zhCN = {
   "desktopDevices.minutesAgo": {"one": "{{count}} 分钟前", "other": "{{count}} 分钟前"},
   "desktopDevices.hoursAgo": {"one": "{{count}} 小时前", "other": "{{count}} 小时前"},
   "desktopDevices.daysAgo": {"one": "{{count}} 天前", "other": "{{count}} 天前"},
+  "desktopDevices.readingDevices": {"one": "正在读取 {{count}} 台设备 · 已返回 {{done}} 台", "other": "正在读取 {{count}} 台设备 · 已返回 {{done}} 台"},
+  "desktopDevices.loadingProgress": "正在读取设备统计",
+  "desktopDevices.updating": "更新中",
+  "desktopDevices.readingPendingDevices": "{{devices}} 读取中…",
+  "desktopDevices.cachedUpdatingNote": "当前显示上次缓存的数据，最新结果返回后自动替换。",
+  "desktopDevices.emptyRangeHint": "可切换时间范围，或在在线设备上运行对话后再查看统计。",
 } satisfies Record<keyof typeof en, string | { readonly one: string; readonly other: string }>;

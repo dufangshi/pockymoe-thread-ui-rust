@@ -64,3 +64,36 @@ it('renders a rich description node and custom empty body when provided', () => 
   expect(document.querySelector('.device-settings-dialog')).not.toBeNull();
   expect(document.querySelector('.device-settings-overlay')).not.toBeNull();
 });
+
+it('focuses the active section tab when opening at a non-first section, leaving only that tab selected', () => {
+  act(() => root.render(
+    <SettingsDialog
+      open
+      sections={sections}
+      initialId="preferences"
+      section="preferences"
+      extraContent={<button type="button">Extra control</button>}
+    />,
+  ));
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const firstTab = tabs.find(item => item.textContent === 'Harness')!;
+  const activeTab = tabs.find(item => item.textContent === 'Preferences')!;
+  expect(firstTab.getAttribute('aria-selected')).toBe('false');
+  expect(firstTab.tabIndex).toBe(-1);
+  expect(activeTab.getAttribute('aria-selected')).toBe('true');
+  expect(activeTab.tabIndex).toBe(0);
+  expect(document.activeElement).toBe(activeTab);
+});
+
+it('moves focus to the active section tab when tabs appear after an initial loading body', () => {
+  act(() => root.render(
+    <SettingsDialog open sections={[]} body={<p>Loading…</p>} initialId="preferences" section="preferences" />,
+  ));
+  expect(document.querySelector('[role="tab"]')).toBeNull();
+  act(() => root.render(
+    <SettingsDialog open sections={sections} initialId="preferences" section="preferences" />,
+  ));
+  const activeTab = document.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')!;
+  expect(activeTab.textContent).toBe('Preferences');
+  expect(document.activeElement).toBe(activeTab);
+});

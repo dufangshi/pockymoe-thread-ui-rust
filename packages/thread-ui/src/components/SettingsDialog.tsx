@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useRef, type ComponentProps, type ReactNode } from 'react';
 import { translate, useI18n } from '../i18n';
 import { SettingsPanels, type SettingsSection } from './SettingsPanels';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './graph-ui/Dialog';
@@ -28,10 +28,56 @@ export function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, e
 }) {
   useI18n();
   // On phones the window is a bottom sheet on the visible part of the page (UI §4).
-  const sheet = useSheetViewport(rootProps.open !== false);
+  const open = rootProps.open !== false;
+  const hasTabs = body === undefined && sections.length > 0;
+  const sheet = useSheetViewport(open);
+  const dialogRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const needsInitialFocusRef = useRef(false);
+  if (open && !wasOpenRef.current) {
+    needsInitialFocusRef.current = true;
+  }
+  // When tabs mount asynchronously after the dialog opens (e.g. device settings
+  // loading its device list first), move initial focus onto the active tab.
+  useEffect(() => {
+    wasOpenRef.current = open;
+    if (!open) {
+      needsInitialFocusRef.current = false;
+      dialogRef.current = null;
+      return;
+    }
+    if (!hasTabs || !needsInitialFocusRef.current) return;
+    const dialog = dialogRef.current;
+    const selectedTab = dialog?.querySelector<HTMLElement>('[role="tablist"] [role="tab"][aria-selected="true"]');
+    if (!selectedTab) return;
+    needsInitialFocusRef.current = false;
+    const active = document.activeElement;
+    const closeButton = dialog?.querySelector<HTMLElement>('[data-slot="dialog-close"]');
+    if (!active || active === document.body || active === dialog || active === closeButton) {
+      selectedTab.focus();
+    }
+  }, [open, hasTabs]);
+
   return <Dialog {...rootProps}>
     {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-    <DialogContent {...contentProps} style={{ ...sheet, ...contentProps?.style }} data-theme-effective={effectiveTheme} data-theme-mode={themeMode}
+    <DialogContent
+      {...contentProps}
+      onOpenAutoFocus={(event) => {
+        contentProps?.onOpenAutoFocus?.(event);
+        if (event.defaultPrevented) {
+          needsInitialFocusRef.current = false;
+          return;
+        }
+        const dialog = event.currentTarget as HTMLElement | null;
+        dialogRef.current = dialog;
+        const selectedTab = dialog?.querySelector<HTMLElement>('[role="tablist"] [role="tab"][aria-selected="true"]');
+        if (selectedTab) {
+          needsInitialFocusRef.current = false;
+          event.preventDefault();
+          selectedTab.focus();
+        }
+      }}
+      style={{ ...sheet, ...contentProps?.style }} data-theme-effective={effectiveTheme} data-theme-mode={themeMode}
       className={cn('thread-graph-settings-dialog thread-graph-dialog matter-settings-dialog', dialogClassName)}
       overlayClassName={cn('matter-settings-overlay', overlayClassName)}>
       <DialogHeader>

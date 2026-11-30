@@ -720,5 +720,5 @@ export const settingsEn = {
   "settings.deviceSettingsTitle": "Device settings",
   "settings.deviceSettingsLink": "Device settings · {{device}}",
   "settings.openDevicePage": "Open device page",
-  "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins. A device's settings are on its own page.",
+  "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.",
 } as const;

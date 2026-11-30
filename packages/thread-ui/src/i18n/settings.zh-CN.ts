@@ -677,5 +677,5 @@ export const settingsZhCN = {
   "settings.deviceSettingsTitle": "设备设置",
   "settings.deviceSettingsLink": "设备设置 · {{device}}",
   "settings.openDevicePage": "在设备页打开",
-  "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。设备的设置在它的设备页。",
+  "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。",
 } as const;

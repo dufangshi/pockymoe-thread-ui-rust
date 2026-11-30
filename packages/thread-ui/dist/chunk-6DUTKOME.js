@@ -1,12 +1,12 @@
 import {
   ErrorMark,
   useModalFocus
-} from "./chunk-LFBQGVYQ.js";
+} from "./chunk-FPNZ2YHO.js";
 import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-YIGDDBC7.js";
+} from "./chunk-NPZOGIKO.js";
 
 // src/components/shell/terminalClipboard.ts
 async function copyText(text) {

@@ -12,14 +12,14 @@ export const vscodePlugin: FrontendPluginModule = {
     id: VSCODE_PLUGIN_ID,
     name: 'VS Code',
     version: '0.1.0',
-    get description() { return translate('vscode.description'); },
+    get description() { return translate('vscodeServer.description'); },
     remoteCodex: '>=0.14.6',
     capabilities: { artifactTypes: [], timelineRenderers: [], threadPanels: [] },
   },
   settingsSections: [{
     id: 'editor',
-    get label() { return translate('vscode.name'); },
-    get description() { return translate('vscode.description'); },
+    get label() { return translate('vscodeServer.name'); },
+    get description() { return translate('vscodeServer.description'); },
     render: context => <VsCodeSettings {...context} />,
   }],
 };

@@ -49,6 +49,9 @@ export type {
   ThreadShellAdapter,
   ThreadTimelineAdapter,
   ThreadWorkspaceAdapter,
+  TurnChangedFileEntry,
+  TurnChangesData,
+  TurnFileChangeKind,
 } from './adapters';
 export type {
   PromptAttachmentUpload,

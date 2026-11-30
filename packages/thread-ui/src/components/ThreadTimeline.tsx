@@ -1062,7 +1062,6 @@ function ThreadTimelineComponent({
                     {peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations)}
                   </TranscriptAgentProvider>
                   {harnessSwitches.filter(entry => entry.afterTurnId === turn.id || continuations.some(child => child.id === entry.afterTurnId)).map(entry => <HarnessSwitchDivider key={entry.id} entry={entry} turn={turn} describeModel={describeHandoffModel} />)}
-                  {turn.status !== 'inProgress' && adapter?.renderTurnChanges?.(turn.id)}
                   {continuations.map(child => <div key={`peer-requests:${child.id}`}>
                     {(activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? <ActivityNoteSection
                       notes={activityNoteAnchors.beforeTurnId.get(child.id) ?? []} onOpenThread={onOpenThread} onOpenLinkedThread={openLinkedThread} /> : null}

@@ -1,9 +1,10 @@
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { BellRing, ChevronRight, Maximize2 } from 'lucide-react';
+import { BellRing, ChevronRight, GitBranch, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
 import { ErrorMark } from '../copy/ErrorMark';
 
 import type { ThreadHistoryItemDetailDto, ThreadHistoryItemDto, ThreadTurnActivitySegmentDto, ThreadTurnChangedFileDto } from '@pockymoe/shared';
+import type { TurnChangedFileEntry, TurnChangesData, TurnFileChangeKind } from '../../adapters';
 
 import { getLocale, translate, useI18n } from '../../i18n';
 import { formatFileSize } from '../attachments/attachmentFiles';
@@ -367,12 +368,12 @@ function CopyCommand({ text }: { text: string }) {
   return <CopyButton value={text} label={translate('chat.logCopyCommand')} className="tlog-copy" />;
 }
 
-export const LogRow = memo(function LogRow({ item, defaultOpen = false, path }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string }) {
+export const LogRow = memo(function LogRow({ item, defaultOpen = false, path, trailing }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string; trailing?: ReactNode }) {
   if (isWakeItem(item)) return <WakeRow item={item} />;
-  return <OperationRow item={item} defaultOpen={defaultOpen} {...(path ? { path } : {})} />;
+  return <OperationRow item={item} defaultOpen={defaultOpen} {...(path ? { path } : {})} {...(trailing ? { trailing } : {})} />;
 });
 
-function OperationRow({ item, defaultOpen = false, path }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string }) {
+function OperationRow({ item, defaultOpen = false, path, trailing }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string; trailing?: ReactNode }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
   // An edit the turn is making shows open and folds once the turn moves on,
@@ -399,6 +400,7 @@ function OperationRow({ item, defaultOpen = false, path }: { item: ThreadHistory
           {statusTag(status)}
         </button>
         {item.kind === 'commandExecution' && title.full ? <CopyCommand text={title.full} /> : null}
+        {trailing}
       </div>
       <Collapse open={open}><RowDetail item={item} title={title} titleClipped={titleClipped} {...(path ? { path } : {})} /></Collapse>
     </div>
@@ -577,18 +579,279 @@ export const LogRun = memo(function LogRun({
   );
 });
 
+const CHANGE_LETTER: Record<TurnFileChangeKind, string> = {
+  added: 'A',
+  modified: 'M',
+  deleted: 'D',
+  renamed: 'R',
+  copied: 'C',
+  untracked: 'U',
+  changed: 'M',
+};
+
+const CHANGE_LABEL_KEY: Record<TurnFileChangeKind, Parameters<typeof translate>[0]> = {
+  added: 'chat.logChangeAdded',
+  modified: 'chat.logChangeModified',
+  deleted: 'chat.logChangeDeleted',
+  renamed: 'chat.logChangeRenamed',
+  copied: 'chat.logChangeCopied',
+  untracked: 'chat.logChangeUntracked',
+  changed: 'chat.logChangeChanged',
+};
+
+function opensCheckpointDiff(file: TurnChangedFileEntry) {
+  if (file.binary) return false;
+  const lines = (file.added ?? 0) + (file.removed ?? 0);
+  return lines > 0 && lines <= OPEN_DIFF_LINES;
+}
+
+function ViewInGitButton({ onOpen }: { onOpen: () => void }) {
+  useI18n();
+  return (
+    <button type="button" className="tlog-open-git" onClick={onOpen}>
+      <GitBranch aria-hidden="true" />
+      <span>{translate('chat.logViewInGit')}</span>
+    </button>
+  );
+}
+
+function CheckpointFileDetail({
+  file,
+  loadDiff,
+}: {
+  file: TurnChangedFileEntry;
+  loadDiff?: ((path: string) => Promise<string>) | undefined;
+}) {
+  useI18n();
+  const actions = useContext(TranscriptLogContext);
+  const workspaceRoot = actions?.workspaceRoot;
+  const formatPath = useCallback((p: string) => displayPath(p, workspaceRoot), [workspaceRoot]);
+  const [loaded, setLoaded] = useState<{ path: string; text?: string; error?: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const needsLoad = file.patch === undefined && !file.binary && Boolean(loadDiff);
+
+  useEffect(() => {
+    if (!needsLoad || !loadDiff) return;
+    let active = true;
+    setLoaded(null);
+    loadDiff(file.path).then(
+      (text) => { if (active) setLoaded({ path: file.path, text }); },
+      (caught: unknown) => {
+        if (!active) return;
+        const message = caught instanceof Error ? caught.message : String(caught);
+        setLoaded({ path: file.path, error: message || translate('chat.unableToLoadFullToolCallDetails') });
+      },
+    );
+    return () => { active = false; };
+  }, [needsLoad, loadDiff, file.path, attempt]);
+
+  if (file.binary) {
+    const key = file.change === 'added' || file.change === 'untracked'
+      ? 'chat.logBinaryNew'
+      : file.change === 'deleted'
+        ? 'chat.logBinaryDeleted'
+        : 'chat.logBinaryChanged';
+    return <div className="tlog-detail"><p className="tlog-empty">{translate(key)}</p></div>;
+  }
+
+  if (needsLoad && loaded?.path !== file.path) {
+    return (
+      <div className="tlog-detail is-loading" role="status">
+        <div className="tlog-file-skeleton" aria-hidden="true"><span /><span /></div>
+        <span className="sr-only">{translate('chat.logLoading')}</span>
+      </div>
+    );
+  }
+
+  if (loaded?.path === file.path && loaded.error) {
+    return (
+      <div className="tlog-detail">
+        <p className="tlog-empty is-failed flex items-center gap-1">
+          <span className="min-w-0">{translate('chat.unableToLoadFullToolCallDetails')}</span>
+          <ErrorMark
+            message={translate('chat.logDiffFailed', { reason: loaded.error })}
+            onRetry={() => setAttempt(value => value + 1)}
+            retryLabel={translate('chat.retry')}
+          />
+        </p>
+      </div>
+    );
+  }
+
+  const patch = file.patch ?? (loaded?.path === file.path ? loaded.text : '') ?? '';
+  const viewTitle = displayPath(file.path, workspaceRoot);
+  if (/^@@ /m.test(patch)) {
+    const diff = inlineDiff(patch);
+    return (
+      <div className="tlog-detail is-diff">
+        {file.oldPath ? <p className="tlog-empty">{translate('chat.logRenamedFrom', { path: displayPath(file.oldPath, workspaceRoot) })}</p> : null}
+        <Viewable
+          className="tlog-diff"
+          label={translate('chat.logOpenFull')}
+          onOpen={actions ? () => actions.openText(viewTitle, patch, 'fileChange') : undefined}
+          more={diff.hidden ? translate('chat.logDiffMore', { count: diff.hidden }) : null}
+        >
+          <DiffDetail text={diff.text} compact formatPath={formatPath} />
+        </Viewable>
+      </div>
+    );
+  }
+  if (file.oldPath) {
+    return <div className="tlog-detail"><p className="tlog-empty">{translate('chat.logRenamedOnly', { path: displayPath(file.oldPath, workspaceRoot) })}</p></div>;
+  }
+  if (file.change === 'added' || file.change === 'untracked') {
+    return <div className="tlog-detail"><p className="tlog-empty">{translate('chat.logEmptyFile')}</p></div>;
+  }
+  return <div className="tlog-detail"><p className="tlog-empty">{translate('chat.logNoOutput')}</p></div>;
+}
+
+function CheckpointFileRow({
+  file,
+  defaultOpen,
+  loadDiff,
+  trailing,
+}: {
+  file: TurnChangedFileEntry;
+  defaultOpen: boolean;
+  loadDiff?: ((path: string) => Promise<string>) | undefined;
+  trailing?: ReactNode;
+}) {
+  useI18n();
+  const actions = useContext(TranscriptLogContext);
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const open = chosen ?? defaultOpen;
+  const change: TurnFileChangeKind = file.change ?? (file.oldPath ? 'renamed' : 'modified');
+  const shownPath = displayPath(file.path, actions?.workspaceRoot);
+  const oldBase = file.oldPath ? file.oldPath.split('/').at(-1) : null;
+  const fullTitle = file.oldPath ? `${file.oldPath} → ${file.path}` : file.path;
+
+  return (
+    <div className="tlog-row" data-kind="fileChange" data-change={change} data-status="done" data-open={open || undefined}>
+      <div className="tlog-row-line">
+        <button
+          type="button"
+          className="tlog-row-head"
+          aria-expanded={open}
+          title={fullTitle}
+          onClick={(event) => { actions?.anchor?.(event.currentTarget); setChosen(!open); }}
+        >
+          <ChevronRight className="tlog-chev tlog-row-chev" aria-hidden="true" />
+          <span className="tlog-change-letter" data-change={change} aria-hidden="true">{CHANGE_LETTER[change]}</span>
+          <span className="sr-only">{translate(CHANGE_LABEL_KEY[change])}</span>
+          <span className="tlog-title is-mono">{shownPath}</span>
+          {oldBase ? <span className="tlog-rename-from">← {oldBase}</span> : null}
+          {file.binary
+            ? <span className="tlog-binary">{translate('chat.logBinary')}</span>
+            : <DeltaBadges added={file.added} removed={file.removed} />}
+        </button>
+        {trailing}
+      </div>
+      <Collapse open={open}><CheckpointFileDetail file={file} loadDiff={loadDiff} /></Collapse>
+    </div>
+  );
+}
+
+function CheckpointChangedFiles({ source, openInGit }: { source: TurnChangesData; openInGit?: (() => void) | undefined }) {
+  useI18n();
+  const [state, setState] = useState<{ source: TurnChangesData; files?: TurnChangedFileEntry[]; error?: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const hasSyncFiles = source.files !== undefined;
+
+  useEffect(() => {
+    if (hasSyncFiles || !source.loadFiles) return;
+    let active = true;
+    setState(null);
+    source.loadFiles().then(
+      (files) => { if (active) setState({ source, files }); },
+      (caught: unknown) => {
+        if (!active) return;
+        const reason = caught instanceof Error ? caught.message : String(caught);
+        setState({ source, error: reason || translate('chat.unableToLoadFullToolCallDetails') });
+      },
+    );
+    return () => { active = false; };
+  }, [hasSyncFiles, source, attempt]);
+
+  const gitAction = openInGit ?? source.openInGit;
+  const gitButton = gitAction ? <ViewInGitButton onOpen={gitAction} /> : null;
+
+  if (!hasSyncFiles && state?.source !== source) {
+    return (
+      <div className="tlog-files" role="status">
+        <div className="tlog-files-status-row">
+          <div className="tlog-file-skeleton" aria-hidden="true"><span /><span /></div>
+          <span className="sr-only">{translate('chat.logLoading')}</span>
+          {gitButton}
+        </div>
+      </div>
+    );
+  }
+
+  if (state?.source === source && state.error) {
+    return (
+      <div className="tlog-files">
+        <div className="tlog-files-status-row">
+          <p className="tlog-empty is-failed flex items-center gap-1">
+            <span className="min-w-0">{translate('chat.unableToLoadFullToolCallDetails')}</span>
+            <ErrorMark
+              message={translate('chat.logFilesFailed', { reason: state.error })}
+              onRetry={() => setAttempt(value => value + 1)}
+              retryLabel={translate('chat.retry')}
+            />
+          </p>
+          {gitButton}
+        </div>
+      </div>
+    );
+  }
+
+  const files = hasSyncFiles ? source.files! : (state?.files ?? []);
+  if (!files.length) {
+    return gitButton ? <div className="tlog-files"><div className="tlog-files-status-row"><span className="tlog-empty">{translate('chat.logNoOutput')}</span>{gitButton}</div></div> : null;
+  }
+
+  const small = new Set(files.filter(opensCheckpointDiff).slice(0, OPEN_DIFFS).map(file => file.path));
+  return (
+    <div className="tlog-files">
+      {files.map((file, index) => (
+        <CheckpointFileRow
+          key={file.path}
+          file={file}
+          defaultOpen={small.has(file.path)}
+          loadDiff={source.loadDiff}
+          trailing={index === 0 ? gitButton : undefined}
+        />
+      ))}
+    </div>
+  );
+}
+
 /** The files a turn changed, opened from its work line without opening the work:
     one row each, the first few small edits showing their diff. */
-export function ChangedFiles({ files, total }: { files: ThreadTurnChangedFileDto[]; total?: number }) {
+export function ChangedFiles({
+  files,
+  total,
+  checkpoint,
+  openInGit,
+}: {
+  files: ThreadTurnChangedFileDto[];
+  total?: number;
+  checkpoint?: TurnChangesData | null;
+  openInGit?: (() => void) | undefined;
+}) {
   useI18n();
+  if (checkpoint) {
+    return <CheckpointChangedFiles source={checkpoint} openInGit={openInGit} />;
+  }
   if (!files.length) return null;
   const small = new Set(files.filter((file) => opensDiff({ id: file.itemId, kind: 'fileChange', text: file.path, addedLines: file.addedLines ?? null, removedLines: file.removedLines ?? null }))
     .slice(0, OPEN_DIFFS).map((file) => file.path));
   const more = Math.max(0, (total ?? 0) - files.length);
+  const gitButton = openInGit ? <ViewInGitButton onOpen={openInGit} /> : null;
   return (
     <div className="tlog-files">
-      {files.map((file) => (
-        <LogRow key={file.path} path={file.path} defaultOpen={small.has(file.path)} item={{
+      {files.map((file, index) => (
+        <LogRow key={file.path} path={file.path} defaultOpen={small.has(file.path)} trailing={index === 0 ? gitButton : undefined} item={{
           id: file.itemId, kind: 'fileChange', text: file.path, status: 'completed', hasDeferredDetail: true,
           addedLines: file.addedLines ?? null, removedLines: file.removedLines ?? null,
         }} />

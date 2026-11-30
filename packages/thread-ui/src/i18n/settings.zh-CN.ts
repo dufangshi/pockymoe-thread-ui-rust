@@ -673,7 +673,9 @@ export const settingsZhCN = {
   "settings.deviceScope": "这些设置作用的设备",
   "settings.deviceScopeChoose": "这些设置属于某一台设备。请选择要管理的设备。",
   "settings.deviceScopeNone": "还没有可管理的设备。",
-  // The settings window names the device settings that left it for the device page (issue #115).
+  // 设置窗口里以二级窗口打开设备自己的设置。
+  "settings.deviceSettingsTitle": "设备设置",
   "settings.deviceSettingsLink": "设备设置 · {{device}}",
-  "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。设备的设置在它的设备页。",
+  "settings.openDevicePage": "在设备页打开",
+  "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。",
 } as const;

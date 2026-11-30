@@ -184,7 +184,6 @@ export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } fro
 export { ThreadMap } from './components/threadMap/ThreadMap';
 export { ThreadMapDialog } from './components/threadMap/ThreadMapDialog';
 export { squarify, type MapRect } from './components/threadMap/squarify';
-export { AgentChip, useAgentArt } from './components/AgentChip';
 export type { ThreadMapDevice, ThreadMapPrice, ThreadMapThread, ThreadMapWorkspace } from './components/threadMap/model';
 export { PublicTranscript, transcriptSnapshot, type PublicTranscriptSnapshot } from './components/PublicTranscript';
 

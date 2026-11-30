@@ -12,14 +12,13 @@ export function wakeEntries(body: string) {
 }
 
 /** The messages a mail wake previews (runtime interaction/wakes.rs):
-    `- KIND "SUBJECT" from SENDER [ADDRESS] · message ID`. */
+    `- KIND "SUBJECT" from SENDER [ADDRESS] · message ID`, or for another
+    account's project mail, which never puts its subject or text in a prompt,
+    `- KIND project mail from project:DEVICE/THREAD · message ID`. */
 export function mailWakeEntries(body: string) {
-  return [...body.matchAll(/^- (\w+) "(.*)" from (.+?) · message (\S+)$/gm)].map((entry) => ({
-    kind: entry[1]!,
-    subject: entry[2]!,
-    from: entry[3]!.replace(/ \[[^\]]*\]$/, ''),
-    id: entry[4]!,
-  }));
+  return [...body.matchAll(/^- (\w+) (?:"(.*)" from (.+?)|project mail from (\S+)) · message (\S+)$/gm)].map((entry) => entry[4] !== undefined
+    ? { kind: entry[1]!, subject: '', from: entry[4], id: entry[5]!, project: true }
+    : { kind: entry[1]!, subject: entry[2]!, from: entry[3]!.replace(/ \[[^\]]*\]$/, ''), id: entry[5]!, project: false });
 }
 
 /** A delegate's state as the wake reported it, in the reader's language. */

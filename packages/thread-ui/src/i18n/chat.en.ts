@@ -849,4 +849,5 @@ export const chatEn = {
   "chat.mcpNeedsAuth": "Sign-in needed",
   "chat.mcpPending": "Starting",
   "chat.mcpDisabled": "Off",
+  "chat.envelopeProjectMail": "project mail from {{from}}",
 } as const;

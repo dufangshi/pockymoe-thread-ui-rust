@@ -970,6 +970,7 @@
 @media (hover: hover) {
   .matter-explorer-resize:hover { background: color-mix(in srgb, var(--theme-accent-solid) 30%, transparent); outline: none; }
 }
+.matter-notification-kind { flex: none; width: 12px; height: 12px; margin-top: 2px; color: var(--theme-fg-muted); }
 .matter-notification-summary { margin: 5px 0; color: var(--theme-fg-soft); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .thread-ui-shell .matter-workbench .thread-graph-message-time-row .thread-graph-message-time { opacity: 1; color: var(--theme-fg-muted); }
 .thread-ui-shell .matter-workbench .thread-live-progress-dot { background: var(--theme-accent-strong); }

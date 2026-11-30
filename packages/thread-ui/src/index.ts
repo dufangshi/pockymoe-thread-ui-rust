@@ -210,6 +210,15 @@ export { useSheetViewport } from './components/useSheetViewport';
 
 export { createWorkspacePathResolver } from './components/workspacePathLinks';
 
+export {
+  CSS_VARIABLES_SYNTAX_THEME,
+  getGraphChatHighlighter,
+  grammarForLanguage,
+  syntaxThemeFor,
+  type HighlighterCore,
+  type ThemedToken,
+} from './components/graph-chat/graphChatShiki';
+export { languageForPath } from './components/graph-workspace/workspaceTree';
 export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThreadChatPanel';
 
 export { THEME_FEATURES, isThemeFeature, useThemeFeature, documentThemeFeatures, type ThemeFeature } from './components/themeHooks';

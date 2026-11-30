@@ -1,5 +1,4 @@
-import { getLocale } from '../i18n';
-import { translate, useI18n } from '../i18n';
+import { getLocale, translate } from '../i18n';
 import type {
   ThreadDto,
   ThreadHistoryItemDto,
@@ -26,6 +25,40 @@ export function formatLongTimestamp(value: string | null) {
   }
 
   return new Date(value).toLocaleString(getLocale());
+}
+
+/** Relative time ("3 分钟前", "2 hours ago"), falling back to a compact date beyond 30 days. */
+export function formatRelativeTime(value: string | number | null | undefined, now = Date.now()) {
+  if (value === null || value === undefined || value === '') {
+    return translate("chat.timeUnavailable");
+  }
+  const time = typeof value === 'number' ? value : Date.parse(value);
+  if (!Number.isFinite(time)) {
+    return String(value);
+  }
+  const seconds = Math.round((time - now) / 1000);
+  const abs = Math.abs(seconds);
+  const locale = getLocale();
+  if (abs < 45) {
+    return translate('admin.justNow');
+  }
+  const format = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  if (abs < 3600) {
+    return format.format(Math.round(seconds / 60), 'minute');
+  }
+  if (abs < 86_400) {
+    return format.format(Math.round(seconds / 3600), 'hour');
+  }
+  if (abs < 86_400 * 30) {
+    return format.format(Math.round(seconds / 86_400), 'day');
+  }
+  const date = new Date(time);
+  const sameYear = date.getFullYear() === new Date(now).getFullYear();
+  return date.toLocaleDateString(locale, {
+    month: 'short',
+    day: 'numeric',
+    ...(sameYear ? {} : { year: 'numeric' }),
+  });
 }
 
 function formatMessageTime(value: string | null, precise: boolean) {

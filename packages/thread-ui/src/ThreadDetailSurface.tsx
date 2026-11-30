@@ -368,11 +368,13 @@ export function ThreadDetailSurface({
         : {}),
       resolveHref: (href: string) => {
         const path = localFileHref(href, typeof window === 'undefined' ? undefined : window.location.origin);
-        if (!path || !detail || !adapter.workspace?.getRawFileUrl) return href;
+        if (!path) return href;
+        if (!detail || !adapter.workspace?.getRawFileUrl) return '';
         const relative = relativeWorkspacePath(path, detail.workspace.absPath);
         if (relative === null && !adapter.workspace.statLinkedFile) return '';
         return adapter.workspace.getRawFileUrl({threadId: detail.thread.id, workspaceId: detail.workspace.id, path: relative ?? path});
       },
+      ...(adapter.workspacePending ? { resolveHrefPending: true } : {}),
       workspaceRootPath: detail?.workspace.absPath,
       ...(resolveWorkspacePath ? { resolveWorkspacePath } : {}),
       onOpenLinkedThread: openThread,
@@ -401,6 +403,7 @@ export function ThreadDetailSurface({
       detail?.workspace.id,
       detail?.thread.id,
       adapter.workspace,
+      adapter.workspacePending,
       adapter.getThreadHref,
       adapter.describeThread,
       cancelPendingSteer,

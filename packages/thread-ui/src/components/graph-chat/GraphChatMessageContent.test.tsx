@@ -330,3 +330,58 @@ it('makes verified inline and plain paths clickable while leaving missing paths,
   act(() => links[1]!.click());
   expect(open).toHaveBeenCalledWith({ path: 'docs/readme.md' });
 });
+
+it('holds local Markdown images in loading state while permissions are pending and mounts once resolved', () => {
+  const markdown = '![PR 评审](/home/user/outside/pr.png)';
+  const element = render(
+    <GraphChatMessageContent
+      content={markdown}
+      resolveHref={() => ''}
+      resolveHrefPending
+    />,
+  );
+  expect(element.querySelector('img')).toBeNull();
+  expect(element.querySelector('.error-mark')).toBeNull();
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('loading');
+
+  act(() => {
+    root!.render(
+      <GraphChatMessageContent
+        content={markdown}
+        resolveHref={(href) => `/relay/devices/d/api/threads/t/linked-files/raw?path=${encodeURIComponent(href)}`}
+        resolveHrefPending={false}
+      />,
+    );
+  });
+  const img = element.querySelector('img');
+  expect(img?.getAttribute('src')).toBe('/relay/devices/d/api/threads/t/linked-files/raw?path=%2Fhome%2Fuser%2Foutside%2Fpr.png');
+  act(() => { img!.dispatchEvent(new Event('load')); });
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('ready');
+});
+
+it('re-resolves a failed Markdown image when resolveHref later updates', () => {
+  const markdown = '![PR 评审](/home/user/outside/pr.png)';
+  const element = render(
+    <GraphChatMessageContent
+      content={markdown}
+      resolveHref={() => '/stale.png'}
+    />,
+  );
+  const firstImg = element.querySelector('img')!;
+  expect(firstImg.getAttribute('src')).toBe('/stale.png');
+  act(() => { firstImg.dispatchEvent(new Event('error')); });
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('waiting');
+
+  act(() => {
+    root!.render(
+      <GraphChatMessageContent
+        content={markdown}
+        resolveHref={() => '/relay/devices/d/api/threads/t/linked-files/raw?path=%2Fhome%2Fuser%2Foutside%2Fpr.png'}
+      />,
+    );
+  });
+  const nextImg = element.querySelector('img')!;
+  expect(nextImg.getAttribute('src')).toBe('/relay/devices/d/api/threads/t/linked-files/raw?path=%2Fhome%2Fuser%2Foutside%2Fpr.png');
+  act(() => { nextImg.dispatchEvent(new Event('load')); });
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('ready');
+});

@@ -224,6 +224,7 @@ export const GraphChatMarkdownAwareBody = memo(
     workspaceRootPath,
     resolveWorkspacePath,
     resolveHref,
+    resolveHrefPending,
   }: {
     messageId?: string | undefined;
     text: string;
@@ -237,6 +238,7 @@ export const GraphChatMarkdownAwareBody = memo(
     workspaceRootPath?: string | undefined;
     resolveWorkspacePath?: ThreadTimelineAdapter['resolveWorkspacePath'] | undefined;
     resolveHref?: ThreadTimelineAdapter['resolveHref'] | undefined;
+    resolveHrefPending?: boolean | undefined;
   }) {
   const { locale: i18nLocale } = useI18n();
     const messageRef = useRef<HTMLDivElement | null>(null);
@@ -325,6 +327,7 @@ export const GraphChatMarkdownAwareBody = memo(
             resolveWorkspacePath={resolveWorkspacePath}
             onOpenWorkspaceFile={onOpenWorkspaceFile}
             resolveHref={resolveHref}
+            resolveHrefPending={resolveHrefPending}
           />
         ) : (
           <p className={plainTextClassName}>
@@ -359,6 +362,7 @@ export const GraphChatAgentMessageBody = memo(
     workspaceRootPath,
     resolveWorkspacePath,
     resolveHref,
+    resolveHrefPending,
   }: {
     messageId?: string | undefined;
     text: string;
@@ -369,6 +373,7 @@ export const GraphChatAgentMessageBody = memo(
     workspaceRootPath?: string | undefined;
     resolveWorkspacePath?: ThreadTimelineAdapter['resolveWorkspacePath'] | undefined;
     resolveHref?: ThreadTimelineAdapter['resolveHref'] | undefined;
+    resolveHrefPending?: boolean | undefined;
   }) {
   const { locale: i18nLocale } = useI18n();
     return (
@@ -383,6 +388,7 @@ export const GraphChatAgentMessageBody = memo(
             resolveWorkspacePath={resolveWorkspacePath}
         {...(onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {})}
         {...(resolveHref ? { resolveHref } : {})}
+        {...(resolveHrefPending ? { resolveHrefPending } : {})}
       />
     );
   },

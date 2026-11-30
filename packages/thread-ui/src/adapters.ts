@@ -72,6 +72,8 @@ export interface ThreadTimelineAdapter {
     variant?: ThreadImageAssetVariant;
   }) => string;
   resolveHref?: (href: string) => string;
+  /** True while local file/image permissions are still loading. */
+  resolveHrefPending?: boolean;
   onOpenLinkedThread?: (threadId: string) => void;
   /** An address for a thread on this device, so links to it can open in a new tab. */
   getThreadHref?: (threadId: string) => string;
@@ -293,6 +295,8 @@ export interface ThreadDetailUiAdapter {
   getImageAssetUrl?: (path: string, variant?: ThreadImageAssetVariant) => string;
   openWorkspaceFile?: (input: { path: string; line?: number }) => void;
   workspace?: ThreadWorkspaceAdapter | null;
+  /** True while workspace/linked-file permissions are still loading, so local images wait instead of requesting raw paths. */
+  workspacePending?: boolean;
   shell?: ThreadShellAdapter | null;
 }
 

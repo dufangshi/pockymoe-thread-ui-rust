@@ -17,6 +17,7 @@ import { vscodeZhCN } from './vscode.zh-CN';
 import { planeZhCN } from './plane.zh-CN';
 import { orgsZhCN } from './orgs.zh-CN';
 import { projectsZhCN } from './projects.zh-CN';
+import { environmentsZhCN } from './environments.zh-CN';
 export const zhCN = {
   ...adminZhCN,
   ...automationZhCN,
@@ -34,6 +35,7 @@ export const zhCN = {
   ...planeZhCN,
   ...orgsZhCN,
   ...projectsZhCN,
+  ...environmentsZhCN,
   ...searchZhCN,
   ...tourZhCN,
 

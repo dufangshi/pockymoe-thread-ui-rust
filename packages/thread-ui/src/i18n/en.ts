@@ -16,6 +16,7 @@ import { vscodeEn } from './vscode.en';
 import { planeEn } from './plane.en';
 import { orgsEn } from './orgs.en';
 import { projectsEn } from './projects.en';
+import { environmentsEn } from './environments.en';
 export const en = {
   ...adminEn,
   ...automationEn,
@@ -33,6 +34,7 @@ export const en = {
   ...planeEn,
   ...orgsEn,
   ...projectsEn,
+  ...environmentsEn,
   ...searchEn,
   ...tourEn,
 

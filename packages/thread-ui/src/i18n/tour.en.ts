@@ -186,7 +186,7 @@ export const tourEn = {
   "tour.sharing.elsewhere.body": "The link button makes a read-only page that needs no account; ⋯ in the workspace list shares a whole workspace, and the devices page shares a whole device and lists what others shared with you under Shared. Sharing needs Relay mode.",
 
   "tour.more.automation.title": "Automation (read only)",
-  "tour.more.automation.body": "Schedules and triggers your agents created through the CLI (like nightly tests), with usage. Agents manage them; this panel only shows status.",
+  "tour.more.automation.body": "Schedules and triggers your agents created through the CLI (like nightly tests), with usage. To create, pause or manage schedules, switch to Schedules in the right thread panel.",
   "tour.more.subagents.title": "Subagents",
   "tour.more.subagents.body": "A harness's own subagents (such as Codex or Claude background tasks) are listed here with what they did.",
   "tour.more.subagents.prereq": "Appears here when the agent starts subagents.",

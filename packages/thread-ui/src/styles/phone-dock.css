@@ -164,6 +164,8 @@
     color: var(--theme-fg);
     box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
   }
+  .thread-ui-shell .matter-workbench .matter-phone-more[data-attention] { position: relative; }
+  .thread-ui-shell .matter-workbench .matter-phone-more > .tool-attention-mark { top: 4px; right: 4px; }
 
   /* The composer (or the files prompt) and the dock are one bottom panel: one
      surface from the composer's top edge down, which the conversation scrolls
@@ -393,6 +395,10 @@
     text-align: center;
   }
   .matter-phone-sheet-tools svg { width: 22px; height: 22px; }
+  .matter-phone-sheet-tools > button > span {
+    display: -webkit-box; max-width: 100%; overflow: hidden;
+    -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: break-word;
+  }
   /* Host controls arrive as icon buttons; label them from their accessible names.
      A window a control opens is never flattened into the grid; such windows
      float over the page as their own sheet. */

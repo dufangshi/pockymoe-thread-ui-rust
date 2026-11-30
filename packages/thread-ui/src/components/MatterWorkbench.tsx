@@ -125,6 +125,10 @@ export interface WorkbenchNotification {
 export interface WorkbenchToolPanel {
   id: string;
   label: string;
+  /** Compact tile label in narrow grids (phone More sheet); defaults to `label`. */
+  shortLabel?: string | undefined;
+  /** Extended tooltip on hover; defaults to `label`. */
+  tooltip?: string | undefined;
   icon: ReactNode;
   active: boolean;
   onToggle: () => void;
@@ -1036,7 +1040,7 @@ export function MatterWorkbench({
           </button>
         )}
         {o.toolPanels?.map(panel => (
-          <button key={panel.id} aria-label={panel.label} title={panel.label}
+          <button key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label}
             aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>
         ))}
         <button disabled={!workspaceControlsEnabled} aria-label={translate("workbench.toggleExplorer")} aria-pressed={navigationActions?.explorerOpen ?? explorerOpen} aria-expanded={navigationActions?.explorerOpen ?? explorerOpen}
@@ -1104,7 +1108,7 @@ export function MatterWorkbench({
             }}><Terminal data-icon="terminal" /></button>}
             {/* Tools live in the thread tools menu, so the bar has room however many
                 there are. A framed page has no tabs row and so no menu. */}
-            {navigationFrame && o.toolPanels?.map(panel => <button key={panel.id} aria-label={panel.label} title={panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
+            {navigationFrame && o.toolPanels?.map(panel => <button key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
             <button disabled={!workspaceControlsEnabled} aria-label={translate("workbench.toggleExplorer")} aria-pressed={explorerOpen} aria-expanded={explorerOpen} title={translate("workbench.explorer")} onClick={() => setExplorerOpen(open => !open)}><FolderOpen data-icon="explorer" /></button>
             {!mobile && settings}
           </>}
@@ -1274,7 +1278,7 @@ export function MatterWorkbench({
         <div className="matter-tab-add">{newThread}</div>
         {!o.emptyWorkspace && <button ref={toolbarToggleRef} disabled={!workspaceControlsEnabled} className="matter-toolbar-toggle" data-attention={toolsAttention?.attention} aria-label={toolsAttention ? `${translate("workbench.threadTools")}: ${toolsAttention.label}` : translate("workbench.threadTools")} aria-haspopup="menu" aria-expanded={toolbarOpen} aria-controls="matter-thread-tools" onClick={() => setToolbarOpen(open => !open)} title={toolbarOpen ? translate("workbench.hideThreadTools") : translate("workbench.showThreadTools")}><SlidersHorizontal data-icon="thread-tools" />{toolsAttention?.attention ? <span className="tool-attention-mark" aria-hidden="true"><StatusMark status={toolsAttention.attention} /></span> : null}</button>}
         <ThreadToolsMenu id="matter-thread-tools" open={toolbarOpen && !o.emptyWorkspace && workspaceControlsEnabled} anchorRef={toolbarToggleRef} panels={mobile ? <>
-            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-label={panel.label} title={panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
+            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
             {o.statusActions}
           </> : o.statusActions}
           path={o.workspacePath} title={title} favorite={o.favorite} favoriteBusy={o.favoriteBusy} onToggleFavorite={o.onToggleFavorite}
@@ -1344,7 +1348,7 @@ export function MatterWorkbench({
         <PhoneDock title={title} thread={currentThread} paneSwitch={paneSwitch} pane={pane}
           terminalEnabled={o.terminalEnabled} onPane={choosePane}
           onOpenThreads={() => { setMoreOpen(false); setThreadsOpen(true); }} onOpenMore={() => { setThreadsOpen(false); setMoreOpen(true); }}
-          threadsOpen={threadsOpen} moreOpen={moreOpen} />
+          threadsOpen={threadsOpen} moreOpen={moreOpen} moreAttention={toolsAttention} />
         <PhoneSheet open={threadsOpen} label={translate('workbench.threadSheet')} title={translate('workbench.threadSheet')} onClose={() => setThreadsOpen(false)}
           footer={newThread}>
           {/* Both sections fold; this workspace's conversations keep the order dragged into them. */}
@@ -1393,7 +1397,7 @@ export function MatterWorkbench({
           <div className="matter-phone-sheet-tools">
             {!o.emptyWorkspace && <button type="button" onClick={o.onSearch}><Search data-icon="search" /><span>{translate('workbench.searchConversation')}</span></button>}
             {!o.emptyWorkspace && <button type="button" aria-pressed={o.favorite} disabled={o.favoriteBusy} onClick={o.onToggleFavorite}><Star data-icon="shortcut" fill={o.favorite ? 'currentColor' : 'none'} /><span>{o.favorite ? translate('workbench.removeShortcut') : translate('workbench.addShortcut')}</span></button>}
-            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-pressed={panel.active} onClick={() => { setMoreOpen(false); panel.onToggle(); }}>{panel.icon}<span>{panel.label}</span></button>)}
+            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label} aria-pressed={panel.active} onClick={() => { setMoreOpen(false); panel.onToggle(); }}>{panel.icon}<span>{panel.shortLabel ?? panel.label}</span></button>)}
             {shellNav?.setPhoneHand && <button type="button" aria-pressed={leftHanded} onClick={() => shellNav.setPhoneHand?.(leftHanded ? 'right' : 'left')}><Hand className="matter-phone-hand-icon" /><span>{translate('workbench.leftHanded')}</span></button>}
             <div className="matter-phone-sheet-host">{actions}{threadMenu}{o.statusActions}</div>
           </div>

@@ -756,3 +756,30 @@ describe('persistent routed navigation', () => {
     expect(explorer.getAttribute('aria-pressed')).toBe('true');
   });
 });
+
+it('uses shortLabel and tooltip on unified tool panels and surfaces attention on phone More button', () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  phoneDock = true;
+  options = {
+    ...baseOptions,
+    toolPanels: [{
+      id: 'thread-dock',
+      label: 'Thread panel · Schedules · run failed',
+      shortLabel: 'Thread panel',
+      tooltip: 'Thread panel (Git · Environments · Schedules) · Schedules · run failed',
+      icon: <span data-icon="thread-dock" />,
+      active: false,
+      attention: 'failed',
+      onToggle: () => {},
+    }],
+  };
+  render();
+  const more = host.querySelector<HTMLButtonElement>('button.matter-phone-more')!;
+  expect(more.getAttribute('data-attention')).toBe('failed');
+  expect(more.getAttribute('aria-label')).toContain('Thread panel · Schedules · run failed');
+  expect(more.querySelector('.tool-attention-mark .matter-status-dot')?.getAttribute('data-status')).toBe('failed');
+  act(() => more.click());
+  const tile = host.querySelector<HTMLButtonElement>('.matter-phone-sheet-tools button[aria-label="Thread panel · Schedules · run failed"]')!;
+  expect(tile.textContent).toBe('Thread panel');
+  expect(tile.getAttribute('title')).toBe('Thread panel (Git · Environments · Schedules) · Schedules · run failed');
+});

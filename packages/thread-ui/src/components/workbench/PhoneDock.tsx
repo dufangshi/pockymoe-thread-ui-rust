@@ -14,7 +14,7 @@ export type PhonePane = 'chat' | 'shell' | 'files';
     the panel, for the thread sheet), the chat / terminal / files views and a
     More sheet for everything the top bar used to hold. */
 export function PhoneDock({
-  title, thread, paneSwitch = null, pane, terminalEnabled, onPane, onOpenThreads, onOpenMore, moreOpen, threadsOpen,
+  title, thread, paneSwitch = null, pane, terminalEnabled, onPane, onOpenThreads, onOpenMore, moreOpen, threadsOpen, moreAttention,
 }: {
   title: string;
   thread: WorkbenchThread | undefined;
@@ -27,6 +27,8 @@ export function PhoneDock({
   onOpenMore: () => void;
   moreOpen: boolean;
   threadsOpen: boolean;
+  /** Shown on the More trigger when a tool inside it needs attention (StatusMark, UI §6). */
+  moreAttention?: { label: string; attention?: string | undefined } | undefined;
 }) {
   useI18n();
   const activity = thread ? threadGroupActivity(thread) : null;
@@ -50,7 +52,7 @@ export function PhoneDock({
         <button type="button" aria-label={translate('workbench.toggleExplorer')} aria-pressed={pane === 'files'} onClick={() => onPane('files')}><FolderOpen data-icon="explorer" /></button>
         {terminalEnabled && <button type="button" aria-label={translate('workbench.terminal')} aria-pressed={pane === 'shell'} onClick={() => onPane('shell')}><Terminal data-icon="terminal" /></button>}
       </div>
-      <button type="button" className="matter-phone-more" aria-label={translate('workbench.moreActions')} aria-haspopup="dialog" aria-expanded={moreOpen} onClick={onOpenMore}><Ellipsis data-icon="more" /></button>
+      <button type="button" className="matter-phone-more" data-attention={moreAttention?.attention} aria-label={moreAttention ? `${translate('workbench.moreActions')}: ${moreAttention.label}` : translate('workbench.moreActions')} aria-haspopup="dialog" aria-expanded={moreOpen} onClick={onOpenMore}><Ellipsis data-icon="more" />{moreAttention?.attention ? <span className="tool-attention-mark" aria-hidden="true"><StatusMark status={moreAttention.attention} /></span> : null}</button>
     </nav>
   );
 }

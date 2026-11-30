@@ -452,6 +452,18 @@ describe('host inspector dock', () => {
     expect(onClose).toHaveBeenCalledOnce();
     expect(options.onPresentationChange).not.toHaveBeenCalled();
   });
+  it('preserves focus inside the dock header switch when switching between dock views', () => {
+    const onClose = vi.fn();
+    const headerActions = <div role="group"><button data-view="git">Git</button><button data-view="isolation">Environments</button></div>;
+    options = { ...options, inspector: { id: 'git', title: 'Git', actions: headerActions, content: <p>git</p>, onClose } };
+    render();
+    const envBtn = host.querySelector<HTMLButtonElement>('[data-view="isolation"]')!;
+    envBtn.focus();
+    expect(document.activeElement).toBe(envBtn);
+    options = { ...options, inspector: { id: 'isolation', title: 'Isolated environments', actions: headerActions, content: <p>env</p>, onClose } };
+    render();
+    expect(document.activeElement).toBe(envBtn);
+  });
 });
 describe('host inspector in a narrow workbench', () => {
   it('stays docked beside the conversation while both fit and leaves Back to the page', () => {

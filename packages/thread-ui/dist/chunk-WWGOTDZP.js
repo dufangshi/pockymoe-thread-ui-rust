@@ -6546,7 +6546,7 @@ var sandboxesEn = {
   "sandboxes.handOffTitle": "Hand off {{name}}",
   "sandboxes.handOffHint": "Members whose key an admin certified in a project.",
   "sandboxes.keepRepositories": "Keep repositories",
-  "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work and any credentials written into .git/config or .env files go to the new assignee too.",
+  "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work, credentials written into .git/config or .env files and git hooks go to the new assignee too. Repositories are kept only if every reassignment and hand-off since their owner chose to keep them.",
   "sandboxes.signAndReassign": "Sign and reassign",
   "sandboxes.signAndHandOff": "Sign and hand off",
   "sandboxes.reassigned": "{{name}} has it now and finishes setup from their browser.",
@@ -6564,7 +6564,7 @@ var sandboxesEn = {
   "sandboxes.review.reassignWho": "{{to}} will own sandbox {{name}}.",
   "sandboxes.review.fresh": "It starts fresh: the state volume with {{from}}'s sign-ins, settings and conversations is deleted.",
   "sandboxes.review.dropRepositories": "Repositories are deleted too.",
-  "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work and any credentials in .git/config or .env files.",
+  "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work, credentials in .git/config or .env files and git hooks, if every reassignment and hand-off since their owner also kept them; otherwise they start empty.",
   "sandboxes.review.reassignAccess": "{{from}} loses access at once.",
   "sandboxes.review.handOffAccess": "You lose access at once and cannot take it back; only an admin can.",
   "sandboxes.review.designateWho": "{{device}} will provision the sandboxes of {{org}} through connection {{connection}}.",
@@ -6634,7 +6634,11 @@ var sandboxesEn = {
   "sandboxes.error.sandbox_image_not_allowed": "The provisioner's owner has not allowed this image's repository on the Dokploy connection.",
   "sandboxes.error.rate_limited": "Too many of these in the last hour. Try again later.",
   "sandboxes.error.sandbox_image_not_in_record": "A rebuild uses only the image the record names; a newer one needs an admin's new record.",
-  "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed."
+  "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed.",
+  "sandboxes.connectionManaged": "An org sandbox's device token goes only to its provisioner: it has no setup command here and its token is not replaced here.",
+  "sandboxes.cappedByConnection": "lowered to the connection's limits",
+  "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.",
+  "sandboxes.previousAssignee": "a previous assignee"
 };
 
 // src/i18n/projects.en.ts
@@ -13342,7 +13346,7 @@ var sandboxesZhCN = {
   "sandboxes.handOffTitle": "\u8F6C\u4EA4 {{name}}",
   "sandboxes.handOffHint": "\u7BA1\u7406\u5458\u5728\u9879\u76EE\u91CC\u8BA4\u8BC1\u8FC7\u5BC6\u94A5\u7684\u6210\u5458\u3002",
   "sandboxes.keepRepositories": "\u4FDD\u7559\u4ED3\u5E93",
-  "sandboxes.keepRepositoriesWarning": "\u4FDD\u7559\u5DE5\u4F5C\u5377\uFF1A\u672A\u63D0\u4EA4\u7684\u5DE5\u4F5C\uFF0C\u4EE5\u53CA\u5199\u8FDB .git/config \u6216 .env \u6587\u4EF6\u7684\u51ED\u636E\uFF0C\u4E5F\u4F1A\u4EA4\u7ED9\u65B0\u7684\u4F7F\u7528\u8005\u3002",
+  "sandboxes.keepRepositoriesWarning": "\u4FDD\u7559\u5DE5\u4F5C\u5377\uFF1A\u672A\u63D0\u4EA4\u7684\u5DE5\u4F5C\u3001\u5199\u8FDB .git/config \u6216 .env \u6587\u4EF6\u7684\u51ED\u636E\u4EE5\u53CA git hooks \u4E5F\u4F1A\u4EA4\u7ED9\u65B0\u7684\u4F7F\u7528\u8005\u3002\u53EA\u6709\u81EA\u4ED3\u5E93\u4E3B\u4EBA\u4EE5\u6765\u7684\u6BCF\u6B21\u91CD\u65B0\u5206\u914D\u548C\u8F6C\u4EA4\u90FD\u9009\u62E9\u4FDD\u7559\u65F6\uFF0C\u4ED3\u5E93\u624D\u4F1A\u4FDD\u7559\u3002",
   "sandboxes.signAndReassign": "\u7B7E\u540D\u5E76\u91CD\u65B0\u5206\u914D",
   "sandboxes.signAndHandOff": "\u7B7E\u540D\u5E76\u8F6C\u4EA4",
   "sandboxes.reassigned": "\u73B0\u5728\u5F52 {{name}} \u4F7F\u7528\uFF0C\u7531\u5176\u5728\u81EA\u5DF1\u7684\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u8BBE\u7F6E\u3002",
@@ -13360,7 +13364,7 @@ var sandboxesZhCN = {
   "sandboxes.review.reassignWho": "{{to}} \u5C06\u4F7F\u7528\u6C99\u76D2 {{name}}\u3002",
   "sandboxes.review.fresh": "\u5B83\u4ECE\u5934\u5F00\u59CB\uFF1A\u4FDD\u5B58 {{from}} \u7684\u767B\u5F55\u3001\u8BBE\u7F6E\u548C\u5BF9\u8BDD\u7684\u72B6\u6001\u5377\u4F1A\u88AB\u5220\u9664\u3002",
   "sandboxes.review.dropRepositories": "\u4ED3\u5E93\u4E5F\u4F1A\u5220\u9664\u3002",
-  "sandboxes.review.keepRepositories": "\u4ED3\u5E93\u4FDD\u7559\uFF0C\u8FDE\u540C\u672A\u63D0\u4EA4\u7684\u5DE5\u4F5C\uFF0C\u4EE5\u53CA .git/config \u6216 .env \u6587\u4EF6\u91CC\u7684\u51ED\u636E\u3002",
+  "sandboxes.review.keepRepositories": "\u4ED3\u5E93\u4FDD\u7559\uFF0C\u8FDE\u540C\u672A\u63D0\u4EA4\u7684\u5DE5\u4F5C\u3001.git/config \u6216 .env \u6587\u4EF6\u91CC\u7684\u51ED\u636E\u548C git hooks\u2014\u2014\u524D\u63D0\u662F\u81EA\u4ED3\u5E93\u4E3B\u4EBA\u4EE5\u6765\u7684\u6BCF\u6B21\u91CD\u65B0\u5206\u914D\u548C\u8F6C\u4EA4\u4E5F\u90FD\u9009\u62E9\u4FDD\u7559\uFF1B\u5426\u5219\u4ECE\u7A7A\u767D\u5F00\u59CB\u3002",
   "sandboxes.review.reassignAccess": "{{from}} \u7ACB\u5373\u5931\u53BB\u8BBF\u95EE\u3002",
   "sandboxes.review.handOffAccess": "\u4F60\u7ACB\u5373\u5931\u53BB\u8BBF\u95EE\uFF0C\u4E5F\u4E0D\u80FD\u81EA\u5DF1\u6536\u56DE\uFF1B\u53EA\u6709\u7BA1\u7406\u5458\u53EF\u4EE5\u3002",
   "sandboxes.review.designateWho": "{{device}} \u5C06\u7ECF\u8FDE\u63A5 {{connection}} \u4E3A {{org}} \u4F9B\u5E94\u6C99\u76D2\u3002",
@@ -13430,7 +13434,11 @@ var sandboxesZhCN = {
   "sandboxes.error.sandbox_image_not_allowed": "\u4F9B\u5E94\u8BBE\u5907\u7684\u4E3B\u4EBA\u6CA1\u6709\u5728 Dokploy \u8FDE\u63A5\u91CC\u5141\u8BB8\u8FD9\u4E2A\u955C\u50CF\u4ED3\u5E93\u3002",
   "sandboxes.error.rate_limited": "\u8FC7\u53BB\u4E00\u5C0F\u65F6\u5185\u8FD9\u7C7B\u64CD\u4F5C\u592A\u591A\u3002\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",
   "sandboxes.error.sandbox_image_not_in_record": "\u91CD\u5EFA\u53EA\u4F7F\u7528\u8BB0\u5F55\u91CC\u5199\u660E\u7684\u955C\u50CF\uFF1B\u66F4\u65B0\u7684\u955C\u50CF\u9700\u8981\u7BA1\u7406\u5458\u7B7E\u7F72\u65B0\u8BB0\u5F55\u3002",
-  "sandboxes.error.sandbox_container": "\u8FD9\u662F\u6C99\u76D2\u5BB9\u5668\uFF0C\u4E0D\u80FD\u79FB\u9664\u5B83\u7684\u6C99\u76D2\u8EAB\u4EFD\u3002"
+  "sandboxes.error.sandbox_container": "\u8FD9\u662F\u6C99\u76D2\u5BB9\u5668\uFF0C\u4E0D\u80FD\u79FB\u9664\u5B83\u7684\u6C99\u76D2\u8EAB\u4EFD\u3002",
+  "sandboxes.connectionManaged": "\u7EC4\u7EC7\u6C99\u76D2\u7684\u8BBE\u5907\u4EE4\u724C\u53EA\u4EA4\u7ED9\u5B83\u7684\u4F9B\u5E94\u8BBE\u5907\uFF1A\u8FD9\u91CC\u6CA1\u6709\u5B89\u88C5\u547D\u4EE4\uFF0C\u4E5F\u4E0D\u80FD\u5728\u8FD9\u91CC\u66FF\u6362\u4EE4\u724C\u3002",
+  "sandboxes.cappedByConnection": "\u5DF2\u6309\u8FDE\u63A5\u7684\u4E0A\u9650\u8C03\u4F4E",
+  "sandboxes.workspaceInherited": "\u8FD9\u4E9B\u4ED3\u5E93\u662F\u4ECE {{name}} \u90A3\u91CC\u7EE7\u627F\u7684\uFF0C\u53EF\u80FD\u542B\u6709\u5176\u672A\u63D0\u4EA4\u7684\u5DE5\u4F5C\u3001.git/config \u6216 .env \u6587\u4EF6\u91CC\u7684\u51ED\u636E\uFF0C\u4EE5\u53CA\u4F1A\u4EE5\u4F60\u7684\u8EAB\u4EFD\u8FD0\u884C\u7684 git hooks\u3002\u4F7F\u7528\u524D\u8BF7\u5148\u68C0\u67E5\u3002",
+  "sandboxes.previousAssignee": "\u4E4B\u524D\u7684\u4F7F\u7528\u8005"
 };
 
 // src/i18n/projects.zh-CN.ts

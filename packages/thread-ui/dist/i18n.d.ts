@@ -975,7 +975,7 @@ declare const en: {
     readonly "sandboxes.handOffTitle": "Hand off {{name}}";
     readonly "sandboxes.handOffHint": "Members whose key an admin certified in a project.";
     readonly "sandboxes.keepRepositories": "Keep repositories";
-    readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work and any credentials written into .git/config or .env files go to the new assignee too.";
+    readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work, credentials written into .git/config or .env files and git hooks go to the new assignee too. Repositories are kept only if every reassignment and hand-off since their owner chose to keep them.";
     readonly "sandboxes.signAndReassign": "Sign and reassign";
     readonly "sandboxes.signAndHandOff": "Sign and hand off";
     readonly "sandboxes.reassigned": "{{name}} has it now and finishes setup from their browser.";
@@ -993,7 +993,7 @@ declare const en: {
     readonly "sandboxes.review.reassignWho": "{{to}} will own sandbox {{name}}.";
     readonly "sandboxes.review.fresh": "It starts fresh: the state volume with {{from}}'s sign-ins, settings and conversations is deleted.";
     readonly "sandboxes.review.dropRepositories": "Repositories are deleted too.";
-    readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work and any credentials in .git/config or .env files.";
+    readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work, credentials in .git/config or .env files and git hooks, if every reassignment and hand-off since their owner also kept them; otherwise they start empty.";
     readonly "sandboxes.review.reassignAccess": "{{from}} loses access at once.";
     readonly "sandboxes.review.handOffAccess": "You lose access at once and cannot take it back; only an admin can.";
     readonly "sandboxes.review.designateWho": "{{device}} will provision the sandboxes of {{org}} through connection {{connection}}.";
@@ -1064,6 +1064,10 @@ declare const en: {
     readonly "sandboxes.error.rate_limited": "Too many of these in the last hour. Try again later.";
     readonly "sandboxes.error.sandbox_image_not_in_record": "A rebuild uses only the image the record names; a newer one needs an admin's new record.";
     readonly "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed.";
+    readonly "sandboxes.connectionManaged": "An org sandbox's device token goes only to its provisioner: it has no setup command here and its token is not replaced here.";
+    readonly "sandboxes.cappedByConnection": "lowered to the connection's limits";
+    readonly "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.";
+    readonly "sandboxes.previousAssignee": "a previous assignee";
     readonly "orgs.title": "Organizations";
     readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
     readonly "orgs.waitingForYou": "Waiting for you";
@@ -9367,6 +9371,22 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "sandboxes.connectionManaged": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.cappedByConnection": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.workspaceInherited": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.previousAssignee": string | {
+        one: string;
+        other: string;
+    };
     "orgs.title": string | {
         one: string;
         other: string;
@@ -16994,7 +17014,7 @@ declare const resources: {
         readonly "sandboxes.handOffTitle": "Hand off {{name}}";
         readonly "sandboxes.handOffHint": "Members whose key an admin certified in a project.";
         readonly "sandboxes.keepRepositories": "Keep repositories";
-        readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work and any credentials written into .git/config or .env files go to the new assignee too.";
+        readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work, credentials written into .git/config or .env files and git hooks go to the new assignee too. Repositories are kept only if every reassignment and hand-off since their owner chose to keep them.";
         readonly "sandboxes.signAndReassign": "Sign and reassign";
         readonly "sandboxes.signAndHandOff": "Sign and hand off";
         readonly "sandboxes.reassigned": "{{name}} has it now and finishes setup from their browser.";
@@ -17012,7 +17032,7 @@ declare const resources: {
         readonly "sandboxes.review.reassignWho": "{{to}} will own sandbox {{name}}.";
         readonly "sandboxes.review.fresh": "It starts fresh: the state volume with {{from}}'s sign-ins, settings and conversations is deleted.";
         readonly "sandboxes.review.dropRepositories": "Repositories are deleted too.";
-        readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work and any credentials in .git/config or .env files.";
+        readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work, credentials in .git/config or .env files and git hooks, if every reassignment and hand-off since their owner also kept them; otherwise they start empty.";
         readonly "sandboxes.review.reassignAccess": "{{from}} loses access at once.";
         readonly "sandboxes.review.handOffAccess": "You lose access at once and cannot take it back; only an admin can.";
         readonly "sandboxes.review.designateWho": "{{device}} will provision the sandboxes of {{org}} through connection {{connection}}.";
@@ -17083,6 +17103,10 @@ declare const resources: {
         readonly "sandboxes.error.rate_limited": "Too many of these in the last hour. Try again later.";
         readonly "sandboxes.error.sandbox_image_not_in_record": "A rebuild uses only the image the record names; a newer one needs an admin's new record.";
         readonly "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed.";
+        readonly "sandboxes.connectionManaged": "An org sandbox's device token goes only to its provisioner: it has no setup command here and its token is not replaced here.";
+        readonly "sandboxes.cappedByConnection": "lowered to the connection's limits";
+        readonly "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.";
+        readonly "sandboxes.previousAssignee": "a previous assignee";
         readonly "orgs.title": "Organizations";
         readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
         readonly "orgs.waitingForYou": "Waiting for you";
@@ -25382,6 +25406,22 @@ declare const resources: {
             other: string;
         };
         "sandboxes.error.sandbox_container": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.connectionManaged": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.cappedByConnection": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.workspaceInherited": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.previousAssignee": string | {
             one: string;
             other: string;
         };

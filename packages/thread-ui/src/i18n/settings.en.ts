@@ -554,6 +554,27 @@ export const settingsEn = {
   'settings.upstreamsResponses': 'Responses',
   'settings.dshRunModeBroken': '{{value1}} (unavailable: {{value2}})',
   'settings.dshRunModeBrokenUnknown': 'DSH reports it cannot load',
+  'settings.dshVersionNewerShort':
+    'DSH {{value1}} is newer than this bridge’s tested range.',
+  'settings.dshVersionNewer':
+    'DSH {{value1}} is newer than the versions tested with this Pockymoe bridge ({{value2}}). Some DSH controls may be unavailable until Pockymoe is updated.',
+  'settings.dshVersionDetail':
+    'Installed DSH {{value1}} · tested {{value2}} · gateway {{value3}}',
+  'settings.dshRunModesLoadFailed': 'Run modes are unavailable right now.',
+  'settings.dshCommandsUnavailable': 'Session commands are unavailable right now.',
+  'settings.dshPluginsUnavailable':
+    'Plugin toggles are unavailable right now; showing loaded modules only.',
+  'settings.dshBundlesUnavailable': 'Bundle list is unavailable right now.',
+  'settings.dshProvidersUnavailable': 'Model provider list is unavailable right now.',
+  'settings.dshPermissionsUnavailable': 'Permission presets are unavailable right now.',
+  'settings.dshBridgeErrorPeer':
+    'DSH rejected the bridge request because its gateway contract changed. Update Pockymoe to match this DSH version.',
+  'settings.dshBridgeErrorDenied':
+    'DSH refused permission for this bridge request.',
+  'settings.dshBridgeErrorUnavailable':
+    'This DSH version or profile does not provide this service.',
+  'settings.dshBridgeErrorGeneric':
+    'DSH could not answer this bridge request.',
   'settings.resourcesTab': 'Resources',
   'settings.resourcesMemory': 'Memory',
   'settings.resourcesDisk': 'Disk',

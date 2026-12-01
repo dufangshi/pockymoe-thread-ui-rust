@@ -161,6 +161,8 @@ interface ModelOptionDto {
     supportsPerformanceMode?: boolean;
     supportedReasoningEfforts: ReasoningEffortOptionDto[];
     defaultReasoningEffort: ReasoningEffortDto | null;
+    /** Input modalities accepted by the model (`text`, `image`, `audio`, `pdf`); absent means unknown. */
+    input?: string[];
 }
 interface VersionDto {
     name: string;

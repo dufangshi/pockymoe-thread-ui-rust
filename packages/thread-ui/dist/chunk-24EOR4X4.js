@@ -5,7 +5,7 @@ import {
 import {
   translate,
   useI18n
-} from "./chunk-X5LSE7CE.js";
+} from "./chunk-APHFTN73.js";
 
 // src/components/copy/ErrorMark.tsx
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -21,6 +21,7 @@ function ErrorMark({
   retryLabel,
   retryDisabled = false,
   secondaryAction,
+  children,
   className = "",
   announce = true,
   tabIndex
@@ -123,9 +124,22 @@ function ErrorMark({
           "data-theme-effective": theme["data-theme-effective"],
           "data-kind": kind,
           style: place,
+          onClick: (event) => {
+            event.stopPropagation();
+          },
           children: [
             /* @__PURE__ */ jsx("p", { className: "error-mark-message", children: message }),
             detail ? /* @__PURE__ */ jsx("pre", { className: "error-mark-detail", children: detail }) : null,
+            children ? /* @__PURE__ */ jsx(
+              "div",
+              {
+                className: "error-mark-extra",
+                onClick: (event) => {
+                  if (event.target.closest("a, button")) setOpen(false);
+                },
+                children
+              }
+            ) : null,
             onRetry ? /* @__PURE__ */ jsxs("button", { type: "button", className: "error-mark-retry", disabled: retryDisabled, onClick: () => {
               setOpen(false);
               onRetry();

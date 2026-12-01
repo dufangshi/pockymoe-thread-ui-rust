@@ -7500,7 +7500,25 @@ var en = {
   "desktopDevices.updateAllDismiss": "Dismiss update summary",
   "desktopDevices.updateAllWrongVersion": "Device is still running {{running}} instead of {{target}}.",
   "desktopDevices.updateAllTimeout": "Timed out waiting for the device to reconnect on {{target}}.",
-  "desktopDevices.updateAllConcurrencyNote": "Updates run 2 devices at a time so restarts stay controlled."
+  "desktopDevices.updateAllConcurrencyNote": "Updates run 2 devices at a time so restarts stay controlled.",
+  "desktopDevices.speedPartialDeviceCoverage": "Measured on {{measuredDevices}} of {{totalDevices}} devices, {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens). Other devices may be running older versions without speed telemetry or had no measurable streaming turns.",
+  "desktopDevices.speedDeviceCoverage": "Measured on {{measuredDevices}} of {{totalDevices}} devices, {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens)",
+  "desktopDevices.speedTurnCoverage": "Measured on {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens)",
+  "desktopDevices.speedNoDeviceSamplesOlder": "No device measured output speed for this model ({{turns}} turns across {{devices}} devices). Update older devices to record streaming speed.",
+  "desktopDevices.speedDeviceRowMeasured": "{{measuredTurns}} of {{totalTurns}} turns measured",
+  "desktopDevices.speedDeviceRowOlder": "Older Supervisor \u2014 no speed telemetry",
+  "desktopDevices.speedDeviceRowNone": "No measurable streaming turns",
+  "desktopDevices.speedDevicesLabel": "{{measured}} of {{total}} devices",
+  "desktopDevices.priceCoverageDevicesSummary": "{{tokens}} tokens are unpriced on {{devices}}. Cost is a lower bound; update older devices to refresh their pricing catalog.",
+  "desktopDevices.pricePartialDevicesSummary": "Cost is a lower bound because some turns lack full pricing or usage evidence on {{devices}}. Update older devices to refresh pricing.",
+  "desktopDevices.priceUnpricedTokensInline": "{{tokens}} unpriced",
+  "desktopDevices.priceReasonOlderDevice": "older Supervisor / stale price list",
+  "desktopDevices.priceReasonNoCatalog": "missing pricing catalog",
+  "desktopDevices.priceReasonUnknownModel": "model not in device price list",
+  "desktopDevices.priceReasonPartialUsage": "incomplete turn usage",
+  "desktopDevices.priceFixHintUpdate": "Update these devices to refresh the pricing catalog:",
+  "desktopDevices.byDeviceHeading": "By device",
+  "desktopDevices.byDeviceCount": { "one": "{{count}} device", "other": "{{count}} devices" }
 };
 
 // src/i18n/schedules.zh-CN.ts
@@ -14626,7 +14644,25 @@ var zhCN = {
   "desktopDevices.updateAllDismiss": "\u5173\u95ED\u66F4\u65B0\u6458\u8981",
   "desktopDevices.updateAllWrongVersion": "\u8BBE\u5907\u4ECD\u8FD0\u884C {{running}}\uFF0C\u672A\u80FD\u5207\u6362\u5230 {{target}}\u3002",
   "desktopDevices.updateAllTimeout": "\u7B49\u5F85\u8BBE\u5907\u91CD\u8FDE\u5E76\u8FD0\u884C {{target}} \u8D85\u65F6\u3002",
-  "desktopDevices.updateAllConcurrencyNote": "\u6BCF\u6B21\u6700\u591A\u540C\u65F6\u66F4\u65B0 2 \u53F0\u8BBE\u5907\uFF0C\u91CD\u542F\u671F\u95F4\u4F1A\u81EA\u52A8\u91CD\u8FDE\u3002"
+  "desktopDevices.updateAllConcurrencyNote": "\u6BCF\u6B21\u6700\u591A\u540C\u65F6\u66F4\u65B0 2 \u53F0\u8BBE\u5907\uFF0C\u91CD\u542F\u671F\u95F4\u4F1A\u81EA\u52A8\u91CD\u8FDE\u3002",
+  "desktopDevices.speedPartialDeviceCoverage": "\u5DF2\u6D4B {{measuredDevices}}/{{totalDevices}} \u53F0\u8BBE\u5907\uFF0C{{measuredTurns}}/{{totalTurns}} \u8F6E\uFF08\u8F93\u51FA {{tokens}}\uFF09\u3002\u5176\u4F59\u8BBE\u5907\u53EF\u80FD\u7248\u672C\u8F83\u65E7\u672A\u4E0A\u62A5\u901F\u5EA6\uFF0C\u6216\u65E0\u53EF\u6D4B\u6D41\u5F0F\u8F6E\u6B21\u3002",
+  "desktopDevices.speedDeviceCoverage": "\u5DF2\u6D4B {{measuredDevices}}/{{totalDevices}} \u53F0\u8BBE\u5907\uFF0C{{measuredTurns}}/{{totalTurns}} \u8F6E\uFF08\u8F93\u51FA {{tokens}}\uFF09",
+  "desktopDevices.speedTurnCoverage": "\u5DF2\u6D4B {{measuredTurns}}/{{totalTurns}} \u8F6E\uFF08\u8F93\u51FA {{tokens}}\uFF09",
+  "desktopDevices.speedNoDeviceSamplesOlder": "\u5C1A\u65E0\u8BBE\u5907\u8BB0\u5F55\u6B64\u6A21\u578B\u7684\u8F93\u51FA\u901F\u5EA6\uFF08{{devices}} \u53F0\u8BBE\u5907\u5171 {{turns}} \u8F6E\uFF09\u3002\u66F4\u65B0\u8F83\u65E7\u8BBE\u5907\u5373\u53EF\u5F00\u59CB\u8BB0\u5F55\u6D41\u5F0F\u901F\u5EA6\u3002",
+  "desktopDevices.speedDeviceRowMeasured": "\u5DF2\u6D4B {{measuredTurns}}/{{totalTurns}} \u8F6E",
+  "desktopDevices.speedDeviceRowOlder": "\u8F83\u65E7\u7248\u672C\uFF0C\u672A\u4E0A\u62A5\u901F\u5EA6",
+  "desktopDevices.speedDeviceRowNone": "\u65E0\u53EF\u6D4B\u6D41\u5F0F\u6837\u672C",
+  "desktopDevices.speedDevicesLabel": "{{measured}}/{{total}} \u53F0\u8BBE\u5907",
+  "desktopDevices.priceCoverageDevicesSummary": "{{devices}} \u5171\u4E0A\u62A5 {{tokens}} \u672A\u5B9A\u4EF7 Token\uFF0C\u8D39\u7528\u4E3A\u5DF2\u77E5\u4EF7\u683C\u7684\u4E0B\u9650\u3002\u66F4\u65B0\u8F83\u65E7\u8BBE\u5907\u5373\u53EF\u540C\u6B65\u6700\u65B0\u4EF7\u683C\u8868\u3002",
+  "desktopDevices.pricePartialDevicesSummary": "{{devices}} \u4E0A\u6709\u90E8\u5206\u8F6E\u6B21\u7F3A\u5C11\u5B8C\u6574\u5B9A\u4EF7\u6216\u7528\u91CF\u8BB0\u5F55\uFF0C\u8D39\u7528\u4E3A\u4E0B\u9650\u3002\u66F4\u65B0\u8F83\u65E7\u8BBE\u5907\u5373\u53EF\u540C\u6B65\u6700\u65B0\u4EF7\u683C\u8868\u3002",
+  "desktopDevices.priceUnpricedTokensInline": "{{tokens}} \u672A\u5B9A\u4EF7",
+  "desktopDevices.priceReasonOlderDevice": "\u8F83\u65E7\u7248\u672C\u6216\u4EF7\u683C\u8868\u8FC7\u671F",
+  "desktopDevices.priceReasonNoCatalog": "\u672A\u540C\u6B65\u4EF7\u683C\u8868",
+  "desktopDevices.priceReasonUnknownModel": "\u8BBE\u5907\u4EF7\u683C\u8868\u672A\u6536\u5F55\u6B64\u6A21\u578B",
+  "desktopDevices.priceReasonPartialUsage": "\u90E8\u5206\u8F6E\u6B21\u7528\u91CF\u4E0D\u5B8C\u6574",
+  "desktopDevices.priceFixHintUpdate": "\u66F4\u65B0\u4EE5\u4E0B\u8BBE\u5907\u4EE5\u540C\u6B65\u6700\u65B0\u4EF7\u683C\u8868\uFF1A",
+  "desktopDevices.byDeviceHeading": "\u6309\u8BBE\u5907\u5206\u5E03",
+  "desktopDevices.byDeviceCount": { "one": "{{count}} \u53F0\u8BBE\u5907", "other": "{{count}} \u53F0\u8BBE\u5907" }
 };
 
 // src/i18n/locales.ts

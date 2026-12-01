@@ -343,6 +343,8 @@ interface ThreadComposerProps {
     /** Reads the thread's context analysis for the context panel. Without it the panel shows the total alone. */
     contextInspector?: ThreadContextInspector | null | undefined;
     capabilities?: AgentProviderCapabilitiesDto | null | undefined;
+    /** Session-negotiated image prompt support (used when model metadata does not declare modalities). */
+    negotiatedImageCapable?: boolean | null | undefined;
     toolboxItems?: AgentBackendToolboxItemSchemaDto[] | null | undefined;
     hookCommandTemplates?: AgentBackendHookCommandTemplateDto[] | null | undefined;
     mcpConfigFormat?: AgentBackendManagementSchemaDto['mcpConfigFormat'] | null | undefined;
@@ -427,7 +429,7 @@ interface ThreadComposerProps {
     onCancelPendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
     pendingWakes?: ThreadPendingWakeDto[];
 }
-declare function ThreadComposer({ activeView, sendShortcut, edgeToEdgeMobile, busy, settingsBusy, compactBusy, uploadProgress, onCancelUpload, error, model, agentLabel, reasoningEffort, fastMode, collaborationMode, modelOptions, contextUsage, contextInspector, capabilities, toolboxItems, hookCommandTemplates, mcpConfigFormat, followTail, threadConnected, shellAvailable, disabled, disabledPlaceholder, sendUnavailableReason, shellControlState, draftPrompt, draftAttachments, onPickAttachment, skillsState, mcpState, hooksState, goalState, goalHistory, forkTurnOptionsState, onDraftChange, onSubmit, onInterrupt, onCompact, onOpenSkills, onOpenMcp, onOpenHooks, onOpenHarness, modelPicker, onCreateHook, onUpdateHook, onTrustHook, onUntrustHook, onOpenGoal, onPrepareGoalSubmit, onUpdateGoal, onOpenForkTurns, onForkLatest, onForkTurn, onReadProviderConfig, onWriteProviderConfig, onToggleFollow, canJumpToPreviousTurn, onJumpToPreviousTurn, canJumpToNextTurn, onJumpToNextTurn, subscriptionUsage, onUpdateSettings, onModelMenuOpen, onToggleView, onShellCopy, onShellControl, canInterrupt, pendingPrompts, onSteerPendingPrompt, onCancelPendingPrompt, pendingWakes, }: ThreadComposerProps): react.JSX.Element;
+declare function ThreadComposer({ activeView, sendShortcut, edgeToEdgeMobile, busy, settingsBusy, compactBusy, uploadProgress, onCancelUpload, error, model, agentLabel, reasoningEffort, fastMode, collaborationMode, modelOptions, contextUsage, contextInspector, capabilities, negotiatedImageCapable, toolboxItems, hookCommandTemplates, mcpConfigFormat, followTail, threadConnected, shellAvailable, disabled, disabledPlaceholder, sendUnavailableReason, shellControlState, draftPrompt, draftAttachments, onPickAttachment, skillsState, mcpState, hooksState, goalState, goalHistory, forkTurnOptionsState, onDraftChange, onSubmit, onInterrupt, onCompact, onOpenSkills, onOpenMcp, onOpenHooks, onOpenHarness, modelPicker, onCreateHook, onUpdateHook, onTrustHook, onUntrustHook, onOpenGoal, onPrepareGoalSubmit, onUpdateGoal, onOpenForkTurns, onForkLatest, onForkTurn, onReadProviderConfig, onWriteProviderConfig, onToggleFollow, canJumpToPreviousTurn, onJumpToPreviousTurn, canJumpToNextTurn, onJumpToNextTurn, subscriptionUsage, onUpdateSettings, onModelMenuOpen, onToggleView, onShellCopy, onShellControl, canInterrupt, pendingPrompts, onSteerPendingPrompt, onCancelPendingPrompt, pendingWakes, }: ThreadComposerProps): react.JSX.Element;
 
 interface SubscriptionUsageModel {
     id?: string | null | undefined;

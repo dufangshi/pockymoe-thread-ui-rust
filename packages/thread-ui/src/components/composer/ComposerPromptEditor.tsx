@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { CopyButton } from '../copy/CopyButton';
 import { attachInputTrace, clearInputTrace, inputTraceCount, inputTraceEnabled, inputTraceReport, subscribeInputTrace } from './inputTrace';
 import { GraphWorkspaceImageLightbox } from '../ZoomableImage';
-import { Quote, ScanSearch, X } from 'lucide-react';
+import { AlertTriangle, Quote, ScanSearch, X } from 'lucide-react';
 import type { ComposerQuoteDraft } from './composerUtils';
 import type { PromptQuote } from './promptQuotes';
 import { QuoteCard } from '../quotes/QuoteCard';
@@ -23,6 +23,10 @@ interface ComposerPromptEditorProps {
   prompt: string;
   /** The quotes the prompt refers to, in its order: small marks above it. */
   quotes?: ComposerQuoteDraft[];
+  /** True when a photo is attached while the active model does not read images. */
+  hasUnsupportedImage?: boolean;
+  /** Whether the active model accepts image attachments. */
+  imageSupported?: boolean;
   disabled: boolean;
   promptPlaceholder: string;
   /** How to send, shown after the placeholder where there is a keyboard. */
@@ -72,6 +76,8 @@ export function ComposerPromptEditor({
   promptRef,
   prompt,
   quotes = [],
+  hasUnsupportedImage = false,
+  imageSupported = true,
   disabled,
   promptPlaceholder,
   promptPlaceholderHint = '',
@@ -175,6 +181,19 @@ export function ComposerPromptEditor({
           <button type="button" onClick={clearInputTrace}>{translate('chat.inputTraceClear')}</button>
         </div>
       ) : null}
+      {hasUnsupportedImage ? (
+        <div
+          className="composer-image-unsupported-notice"
+          role="status"
+          data-composer-image-unsupported
+        >
+          <AlertTriangle aria-hidden="true" />
+          <div className="composer-image-unsupported-notice-body">
+            <strong>{translate('chat.imageUnsupportedTitle')}</strong>
+            <span>{translate('chat.imageUnsupportedFix')}</span>
+          </div>
+        </div>
+      ) : null}
       <div className={graphChatInputClassName}>
         {prompt.length === 0 && promptPlaceholder && (
           <span
@@ -257,6 +276,15 @@ export function ComposerPromptEditor({
         <FloatingCard anchor={details} onClose={() => setDetails(null)}>
           <AttachmentCard name={details.dataset.name ?? ''} family={(details.dataset.family ?? 'other') as FileFamily}
             size={details.dataset.size ? Number(details.dataset.size) : undefined} thumbnail={detailsImage?.src} onView={view}
+            notice={
+              details.dataset.kind === 'photo' &&
+              (!imageSupported || details.dataset.imageUnsupported === 'true')
+                ? {
+                    title: translate('chat.imageUnsupportedTitle'),
+                    detail: translate('chat.imageUnsupportedFix'),
+                  }
+                : null
+            }
             actions={<>
               {view ? <ViewAction onClick={view} /> : null}
               <button type="button" className="is-danger" onClick={() => {

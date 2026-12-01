@@ -679,6 +679,25 @@ export function modelSupportsReasoningEffort(
   );
 }
 
+/** Whether the active model accepts image inputs.
+    Explicit model metadata takes precedence (so switching to a vision model clears
+    any warning immediately, even before the harness session restarts); when the
+    model carries no declared modalities, fall back to the live session's negotiated
+    image prompt capability. Unknown models default to true to avoid false warnings. */
+export function resolveModelSupportsImages(
+  model: Pick<ModelOptionDto, 'input'> | null | undefined,
+  negotiatedImageCapable?: boolean | null,
+) {
+  const input = model?.input;
+  if (Array.isArray(input) && input.length > 0) {
+    return input.some((modality) => modality.trim().toLowerCase() === 'image');
+  }
+  if (typeof negotiatedImageCapable === 'boolean') {
+    return negotiatedImageCapable;
+  }
+  return true;
+}
+
 /** Reasoning levels in their semantic order, each with its colour: cool for
     light thinking, warm to hot for heavy. The slider and the label under the
     model name share it. */

@@ -2,7 +2,7 @@ import { RecoverableImage, type ImageResolver } from '../RecoverableImage';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { translate, useI18n } from '../../i18n';
-import { FolderOpen, Maximize2 } from 'lucide-react';
+import { AlertTriangle, FolderOpen, Maximize2 } from 'lucide-react';
 import { GraphWorkspaceImageLightbox } from '../ZoomableImage';
 import { shellThemeProps } from '../themeHooks';
 import { PathChip } from '../copy/PathChip';
@@ -24,7 +24,7 @@ export function AttachmentFace({ name, family, thumbnail, image }: { name: strin
 
 /** What a tapped attachment says about itself, with what can be done with it: a
     photo leads with its preview (tap it for full size), a file with its glyph. */
-export function AttachmentCard({ name, family, size, path, thumbnail, resolveSrc, resolveFallback, onView, actions }: {
+export function AttachmentCard({ name, family, size, path, thumbnail, resolveSrc, resolveFallback, onView, notice, actions }: {
   name: string;
   family: FileFamily;
   size?: number | undefined;
@@ -33,6 +33,7 @@ export function AttachmentCard({ name, family, size, path, thumbnail, resolveSrc
   resolveSrc?: ImageResolver | undefined;
   resolveFallback?: ImageResolver | undefined;
   onView?: (() => void) | undefined;
+  notice?: { title: string; detail?: string } | null | undefined;
   actions?: ReactNode;
 }) {
   useI18n();
@@ -58,6 +59,15 @@ export function AttachmentCard({ name, family, size, path, thumbnail, resolveSrc
           {info}
         </div>
       )}
+      {notice ? (
+        <div className="attachment-card-notice" role="status">
+          <AlertTriangle aria-hidden="true" />
+          <div>
+            <strong>{notice.title}</strong>
+            {notice.detail ? <span>{notice.detail}</span> : null}
+          </div>
+        </div>
+      ) : null}
       {actions ? <div className="attachment-card-actions">{actions}</div> : null}
     </div>
   );

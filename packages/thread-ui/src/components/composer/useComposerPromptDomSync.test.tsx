@@ -121,3 +121,55 @@ it('rebuilds an unfocused editor from the state even when the text came from it'
   expect(adopt).not.toHaveBeenCalled();
   sync.unmount();
 });
+
+it('marks photo chips as unsupported before send and clears the mark when switched to a vision model', () => {
+  const editor = document.createElement('div');
+  document.body.append(editor);
+  const editorRef = createRef<HTMLDivElement>();
+  editorRef.current = editor;
+  const segments: PromptSegment[] = [
+    { type: 'attachment', key: 'photo', attachment: { clientId: 'photo', placeholder: '[PHOTO shot.png]', kind: 'photo', originalName: 'shot.png', file: new File([], 'shot.png', { type: 'image/png' }) } },
+    { type: 'text', key: 'sp', text: ' ' },
+    { type: 'attachment', key: 'doc', attachment: { clientId: 'doc', placeholder: '[FILE notes.txt]', kind: 'file', originalName: 'notes.txt', file: new File([], 'notes.txt', { type: 'text/plain' }) } },
+  ];
+  const previewRef = { current: '' };
+  function Harness({ imageSupported }: { imageSupported: boolean }) {
+    useComposerPromptDomSync({
+      promptRef: editorRef,
+      isShellView: false,
+      prompt: '[PHOTO shot.png] [FILE notes.txt]',
+      promptSegments: segments,
+      attachmentPreviewUrls: {},
+      previewSignature: imageSupported ? 'img:1' : 'img:0',
+      imageSupported,
+      pendingSelectionRef: { current: null },
+      pendingInsertedAttachmentIdsRef: { current: [] },
+      selectionSnapshotRef: { current: null },
+      renderedPreviewSignatureRef: previewRef,
+      serializeEditorPrompt: () => serializeEditorPrompt(editor),
+      restoreSelection: () => {},
+      editorTextRef: { current: null },
+      adoptEditorText: () => {},
+    });
+    return null;
+  }
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  flushSync(() => root.render(<Harness imageSupported={false} />));
+  const photoChip = editor.querySelector<HTMLElement>('[data-client-id="photo"]')!;
+  const fileChip = editor.querySelector<HTMLElement>('[data-client-id="doc"]')!;
+  expect(photoChip.dataset.imageUnsupported).toBe('true');
+  expect(photoChip.getAttribute('aria-label')).toContain('not sent');
+  expect(photoChip.querySelector('.attachment-tile-warning')?.textContent).toBe('Not sent');
+  expect(fileChip.dataset.imageUnsupported).toBeUndefined();
+  expect(fileChip.querySelector('.attachment-tile-warning')).toBeNull();
+
+  // Switching to a vision model updates the photo chip in place without disturbing text.
+  flushSync(() => root.render(<Harness imageSupported={true} />));
+  const updatedPhotoChip = editor.querySelector<HTMLElement>('[data-client-id="photo"]')!;
+  expect(updatedPhotoChip.dataset.imageUnsupported).toBeUndefined();
+  expect(updatedPhotoChip.querySelector('.attachment-tile-warning')).toBeNull();
+  expect(serializeEditorPrompt(editor)).toBe('[PHOTO shot.png] [FILE notes.txt]');
+  flushSync(() => root.unmount());
+  editor.remove();
+});

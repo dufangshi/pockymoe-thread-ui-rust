@@ -23,6 +23,7 @@ import {
   parseMcpServerName,
   parseMcpServerNameFromBlock,
   renderHttpMcpBlock,
+  resolveModelSupportsImages,
   tokenizePrompt,
   upsertMcpServerBlock,
   type ComposerAttachmentDraft,
@@ -526,5 +527,14 @@ describe('composer utilities', () => {
       'file',
     ]);
     expect(result.insertedAttachmentIds).toEqual(['drop-1', 'drop-2']);
+  });
+
+  it('resolves whether the active model accepts image inputs across metadata and negotiated state', () => {
+    expect(resolveModelSupportsImages({ input: ['text', 'image'] }, false)).toBe(true);
+    expect(resolveModelSupportsImages({ input: ['text'] }, true)).toBe(false);
+    expect(resolveModelSupportsImages({ input: [] }, false)).toBe(false);
+    expect(resolveModelSupportsImages(null, false)).toBe(false);
+    expect(resolveModelSupportsImages(null, true)).toBe(true);
+    expect(resolveModelSupportsImages(null, null)).toBe(true);
   });
 });

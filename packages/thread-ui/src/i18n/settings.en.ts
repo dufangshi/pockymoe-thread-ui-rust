@@ -190,6 +190,13 @@ export const settingsEn = {
   'settings.connAuthBearer': 'Bearer token',
   'settings.connModel': 'Default model',
   'settings.connModelPlaceholder': 'Model ID',
+  'settings.connModelAcceptsImages': 'Accepts images',
+  'settings.connModelImagesFromCatalog': 'Default from catalog',
+  'settings.connModelImagesCustom': 'Custom override',
+  'settings.connModelImagesHint':
+    'Enable when this model reads images and the upstream or catalog does not declare it.',
+  'settings.connModelCapabilitiesCount': 'Model image support ({{count}})',
+  'settings.connModelFilterPlaceholder': 'Filter models…',
   'settings.connFindModels': 'Find models',
   'settings.connRefreshModels': 'Refresh models',
   'settings.connChooseModel': 'Choose a discovered model',

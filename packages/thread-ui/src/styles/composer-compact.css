@@ -47,6 +47,12 @@
 [data-composer-layout] .thread-graph-composer-input .attachment-tile {
   flex-direction: row; gap: 4px; width: auto; max-width: 9rem; height: 22px; margin: 0 2px; padding: 0 6px 0 3px; border-radius: 6px;
 }
+[data-composer-layout] .thread-graph-composer-input .attachment-tile[data-image-unsupported='true'] {
+  max-width: min(15rem, calc(100% - 8px));
+}
+[data-composer-layout] .thread-graph-composer-input .attachment-tile[data-image-unsupported='true'] .attachment-tile-name {
+  min-width: 0; flex: 1 1 auto;
+}
 [data-composer-layout] .thread-graph-composer-input .attachment-tile-icon { width: 16px; height: 18px; }
 [data-composer-layout] .thread-graph-composer-input .attachment-tile-glyph { width: 13px; height: 16px; }
 [data-composer-layout] .thread-graph-composer-input .attachment-tile-icon > b { display: none; }

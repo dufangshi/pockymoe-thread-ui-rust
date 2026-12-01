@@ -513,6 +513,24 @@ export const settingsZhCN = {
   'settings.upstreamsResponses': 'Responses',
   'settings.dshRunModeBroken': '{{value1}}（不可用：{{value2}}）',
   'settings.dshRunModeBrokenUnknown': 'DSH 报告无法加载',
+  'settings.dshVersionNewerShort':
+    '当前 DSH {{value1}} 高于此桥接已验证的版本范围。',
+  'settings.dshVersionNewer':
+    '当前 DSH {{value1}} 高于此 Pockymoe 桥接已验证的版本范围（{{value2}}）。更新 Pockymoe 前，部分 DSH 控件可能不可用。',
+  'settings.dshVersionDetail':
+    '已安装 DSH {{value1}} · 已验证 {{value2}} · 网关协议 {{value3}}',
+  'settings.dshRunModesLoadFailed': '运行模式当前不可用。',
+  'settings.dshCommandsUnavailable': '会话命令当前不可用。',
+  'settings.dshPluginsUnavailable':
+    '插件开关当前不可用；下面仅显示已加载的模块。',
+  'settings.dshBundlesUnavailable': '功能包列表当前不可用。',
+  'settings.dshProvidersUnavailable': '模型提供方列表当前不可用。',
+  'settings.dshPermissionsUnavailable': '权限预设当前不可用。',
+  'settings.dshBridgeErrorPeer':
+    'DSH 拒绝了桥接请求，因为其网关接口约定已变化。请更新 Pockymoe 以适配当前 DSH 版本。',
+  'settings.dshBridgeErrorDenied': 'DSH 拒绝了此桥接请求的权限。',
+  'settings.dshBridgeErrorUnavailable': '当前 DSH 版本或配置未提供此服务。',
+  'settings.dshBridgeErrorGeneric': 'DSH 未能响应该桥接请求。',
   'settings.resourcesTab': '资源',
   'settings.resourcesMemory': '运行内存',
   'settings.resourcesDisk': '磁盘',

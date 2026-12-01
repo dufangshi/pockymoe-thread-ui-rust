@@ -108,7 +108,11 @@ button.error-mark.error-mark.error-mark[data-kind='unavailable'] { color: var(--
   background: var(--theme-panel); color: var(--theme-fg); box-shadow: 0 8px 22px #0004;
   font-size: 12px; line-height: 1.5;
 }
+.thread-ui-shell.error-mark-bubble:has(.error-mark-extra) {
+  max-width: min(380px, calc(100vw - 16px));
+}
 .error-mark-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.error-mark-extra { margin-top: 6px; }
 .error-mark-detail {
   max-height: 9rem; margin: 6px 0 0; overflow: auto; opacity: 0.72;
   font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;

@@ -115,3 +115,22 @@ it('disables Retry after an attempt limit while preserving alternative recovery'
   expect(actions[0].disabled).toBe(true); act(() => actions[0].click()); expect(retry).not.toHaveBeenCalled();
   act(() => actions[1].click()); expect(download).toHaveBeenCalledOnce();
 });
+
+it('renders optional extra content in the bubble without leaking clicks to parent elements', () => {
+  const parentClick = vi.fn();
+  const linkClick = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+  act(() => root.render(
+    <div onClick={parentClick}>
+      <ErrorMark kind="unavailable" message="Partial pricing.">
+        <a href="#update" onClick={linkClick}>Update device</a>
+      </ErrorMark>
+    </div>,
+  ));
+  act(() => host.querySelector<HTMLButtonElement>('button.error-mark')!.click());
+  const link = bubble()!.querySelector<HTMLAnchorElement>('a')!;
+  expect(link.textContent).toBe('Update device');
+  act(() => link.click());
+  expect(linkClick).toHaveBeenCalledOnce();
+  expect(parentClick).not.toHaveBeenCalled();
+  expect(bubble()).toBeNull();
+});

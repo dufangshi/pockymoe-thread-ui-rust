@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { CircleAlert, RotateCw } from 'lucide-react';
 import { translate, useI18n } from '../../i18n';
@@ -20,6 +20,7 @@ export function ErrorMark({
   retryLabel,
   retryDisabled = false,
   secondaryAction,
+  children,
   className = '',
   announce = true,
   tabIndex,
@@ -35,6 +36,8 @@ export function ErrorMark({
   retryDisabled?: boolean | undefined;
   /** An alternative recovery, such as opening the verified release's download page. */
   secondaryAction?: { label: string; onClick(): void } | undefined;
+  /** Optional structured details or links rendered inside the bubble below the message. */
+  children?: ReactNode | undefined;
   className?: string | undefined;
   /** Say the reason aloud when it appears (an action that just failed). A
       record of an earlier failure (a past turn) is not announced. */
@@ -147,9 +150,20 @@ export function ErrorMark({
           data-theme-effective={theme['data-theme-effective']}
           data-kind={kind}
           style={place}
+          onClick={(event) => { event.stopPropagation(); }}
         >
           <p className="error-mark-message">{message}</p>
           {detail ? <pre className="error-mark-detail">{detail}</pre> : null}
+          {children ? (
+            <div
+              className="error-mark-extra"
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest('a, button')) setOpen(false);
+              }}
+            >
+              {children}
+            </div>
+          ) : null}
           {onRetry ? (
             <button type="button" className="error-mark-retry" disabled={retryDisabled} onClick={() => { setOpen(false); onRetry(); }}>
               <RotateCw aria-hidden="true" />

@@ -24,6 +24,8 @@ interface UseComposerPromptDomSyncInput {
   promptSegments: PromptSegment[];
   attachmentPreviewUrls: Record<string, string>;
   previewSignature: string;
+  /** False when the active model is known not to accept images; photo chips warn before send. */
+  imageSupported?: boolean;
   pendingSelectionRef: MutableRefObject<PromptSelectionRange | null>;
   pendingInsertedAttachmentIdsRef: MutableRefObject<string[]>;
   selectionSnapshotRef: MutableRefObject<PromptSelectionRange | null>;
@@ -38,6 +40,9 @@ interface UseComposerPromptDomSyncInput {
 
 /** Lucide's quote mark, for tiles built outside React. */
 export const QUOTE_GLYPH_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>';
+
+/** Lucide's triangle-alert mark, for unsupported-image photo chips built outside React. */
+const WARNING_GLYPH_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
 
 /** A quote where the prompt refers to it: its mark and number. Tapping it opens
     its card (ComposerPromptEditor), which reads the quote kept on the token. */
@@ -71,11 +76,13 @@ function createPromptQuoteToken(attachment: ComposerQuoteDraft) {
 function createPromptAttachmentToken(
   segment: Extract<PromptSegment, { type: 'attachment' }>,
   attachmentPreviewUrls: Record<string, string>,
+  imageSupported: boolean,
 ) {
   const { attachment } = segment;
   if (isQuoteDraft(attachment)) return createPromptQuoteToken(attachment);
   const name = basenameFromAttachmentPath(attachment.originalName || attachmentDisplayLabel(attachment)) || attachmentDisplayLabel(attachment);
   const family = fileFamily(name, attachment.kind, attachment.file?.type);
+  const imageUnsupported = attachment.kind === 'photo' && !imageSupported;
   const token = document.createElement('span');
   token.dataset.segmentType = 'attachment';
   token.dataset.clientId = attachment.clientId;
@@ -83,12 +90,20 @@ function createPromptAttachmentToken(
   token.dataset.family = family;
   token.dataset.kind = attachment.kind;
   token.dataset.name = name;
+  if (imageUnsupported) token.dataset.imageUnsupported = 'true';
   if (attachment.file) token.dataset.size = String(attachment.file.size);
   token.contentEditable = 'false';
   token.className = 'attachment-tile';
   token.setAttribute('role', 'button');
-  token.setAttribute('aria-label', translate('chat.attachmentDetails', { name }));
-  token.title = name;
+  token.setAttribute(
+    'aria-label',
+    imageUnsupported
+      ? translate('chat.attachmentDetailsImageUnsupported', { name })
+      : translate('chat.attachmentDetails', { name }),
+  );
+  token.title = imageUnsupported
+    ? `${name} — ${translate('chat.imageUnsupportedTitle')}`
+    : name;
   token.tabIndex = 0;
 
   const icon = document.createElement('span');
@@ -116,12 +131,21 @@ function createPromptAttachmentToken(
   label.className = 'attachment-tile-name';
   label.textContent = shortFileName(name);
   token.append(icon, label);
+  if (imageUnsupported) {
+    const warning = document.createElement('span');
+    warning.className = 'attachment-tile-warning';
+    warning.setAttribute('aria-hidden', 'true');
+    warning.innerHTML = `${WARNING_GLYPH_SVG}<span></span>`;
+    warning.lastElementChild!.textContent = translate('chat.imageUnsupportedBadge');
+    token.append(warning);
+  }
   return token;
 }
 
 function buildPromptFragment(
   promptSegments: PromptSegment[],
   attachmentPreviewUrls: Record<string, string>,
+  imageSupported: boolean,
 ) {
   const fragment = document.createDocumentFragment();
 
@@ -133,7 +157,7 @@ function buildPromptFragment(
       continue;
     }
 
-    fragment.append(createPromptAttachmentToken(segment, attachmentPreviewUrls));
+    fragment.append(createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported));
   }
 
   return fragment;
@@ -146,6 +170,7 @@ export function useComposerPromptDomSync({
   promptSegments,
   attachmentPreviewUrls,
   previewSignature,
+  imageSupported = true,
   pendingSelectionRef,
   pendingInsertedAttachmentIdsRef,
   selectionSnapshotRef,
@@ -179,18 +204,19 @@ export function useComposerPromptDomSync({
     if (shouldSyncDom) {
       traceInput(editor, 'sync-replace', `state=${prompt.length}:focused=${document.activeElement === editor}`);
       editor.replaceChildren(
-        buildPromptFragment(promptSegments, attachmentPreviewUrls),
+        buildPromptFragment(promptSegments, attachmentPreviewUrls, imageSupported),
       );
       editorTextRef.current = null;
     } else if (renderedPreviewSignatureRef.current !== previewSignature) {
-      // A thumbnail becoming available must not replace the text nodes tracked
-      // by native dictation/autocorrection, or disturb its live selection.
+      // A thumbnail becoming available (or the active model's image support changing)
+      // must not replace the text nodes tracked by native dictation/autocorrection,
+      // or disturb its live selection.
       const attachments = new Map(promptSegments.flatMap(segment =>
         segment.type === 'attachment' ? [[segment.attachment.clientId, segment] as const] : [],
       ));
       for (const token of editor.querySelectorAll<HTMLElement>('[data-segment-type="attachment"]')) {
         const segment = attachments.get(token.dataset.clientId ?? '');
-        if (segment) token.replaceWith(createPromptAttachmentToken(segment, attachmentPreviewUrls));
+        if (segment) token.replaceWith(createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported));
       }
     }
     renderedPreviewSignatureRef.current = previewSignature;
@@ -216,6 +242,7 @@ export function useComposerPromptDomSync({
     pendingInsertedAttachmentIdsRef.current = [];
   }, [
     attachmentPreviewUrls,
+    imageSupported,
     isShellView,
     previewSignature,
     prompt,

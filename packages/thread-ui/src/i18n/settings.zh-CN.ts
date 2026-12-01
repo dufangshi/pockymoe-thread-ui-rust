@@ -175,6 +175,13 @@ export const settingsZhCN = {
   'settings.connAuthBearer': 'Bearer 令牌',
   'settings.connModel': '默认模型',
   'settings.connModelPlaceholder': '模型 ID',
+  'settings.connModelAcceptsImages': '支持图片输入',
+  'settings.connModelImagesFromCatalog': '默认来自目录',
+  'settings.connModelImagesCustom': '已手动设置',
+  'settings.connModelImagesHint':
+    '当该模型支持图片但上游或模型目录未标明时开启。',
+  'settings.connModelCapabilitiesCount': '各模型图片支持（{{count}}）',
+  'settings.connModelFilterPlaceholder': '筛选模型…',
   'settings.connFindModels': '查找模型',
   'settings.connRefreshModels': '刷新模型',
   'settings.connChooseModel': '选择已发现的模型',

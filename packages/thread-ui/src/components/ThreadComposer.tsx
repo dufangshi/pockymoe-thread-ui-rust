@@ -57,6 +57,7 @@ import {
   composerAgentKey,
   hasTransferFiles,
   normalizePromptText,
+  resolveModelSupportsImages,
   tokenizePrompt,
   type ComposerAttachmentDraft,
   type ComposerSendShortcut,
@@ -128,6 +129,8 @@ export interface ThreadComposerProps {
   /** Reads the thread's context analysis for the context panel. Without it the panel shows the total alone. */
   contextInspector?: ThreadContextInspector | null | undefined;
   capabilities?: AgentProviderCapabilitiesDto | null | undefined;
+  /** Session-negotiated image prompt support (used when model metadata does not declare modalities). */
+  negotiatedImageCapable?: boolean | null | undefined;
   toolboxItems?: AgentBackendToolboxItemSchemaDto[] | null | undefined;
   hookCommandTemplates?:
     | AgentBackendHookCommandTemplateDto[]
@@ -246,6 +249,7 @@ export function ThreadComposer({
   contextUsage = null,
   contextInspector,
   capabilities = null,
+  negotiatedImageCapable = null,
   toolboxItems = null,
   hookCommandTemplates = null,
   mcpConfigFormat = 'none',
@@ -323,7 +327,7 @@ export function ThreadComposer({
   onCancelPendingPrompt,
   pendingWakes = [],
 }: ThreadComposerProps) {
-  useI18n();
+  const { locale: composerLocale } = useI18n();
   const [openMenu, setOpenMenu] = useState<SettingsMenu>(null);
   const [slashPanelView, setSlashPanelView] = useState<SlashPanelView>('root');
   // A `/` typed into an empty prompt stays in the prompt and filters the toolbox
@@ -558,6 +562,25 @@ export function ThreadComposer({
     () => modelOptions.find((entry) => entry.model === model) ?? null,
     [model, modelOptions],
   );
+  const effectiveModelOption = useMemo(
+    () =>
+      currentModel ??
+      (!model || model === 'default'
+        ? modelOptions.find((entry) => entry.isDefault) ?? null
+        : null),
+    [currentModel, model, modelOptions],
+  );
+  const modelSupportsImages = resolveModelSupportsImages(
+    effectiveModelOption,
+    negotiatedImageCapable,
+  );
+  const hasUnsupportedImage =
+    !isShellView &&
+    !modelSupportsImages &&
+    attachments.some(
+      (attachment) =>
+        attachment.kind === 'photo' && prompt.includes(attachment.placeholder),
+    );
   const subscriptionUsageModel = useMemo(
     () => (model || currentModel?.displayName ? { id: model, displayName: currentModel?.displayName ?? null } : null),
     [model, currentModel?.displayName],
@@ -570,11 +593,11 @@ export function ThreadComposer({
   );
   const previewSignature = useMemo(
     () =>
-      Object.entries(attachmentPreviewUrls)
+      `${modelSupportsImages ? 'img:1' : `img:0:${composerLocale}`}|${Object.entries(attachmentPreviewUrls)
         .sort(([leftId], [rightId]) => leftId.localeCompare(rightId))
         .map(([clientId, previewUrl]) => `${clientId}:${previewUrl}`)
-        .join('|'),
-    [attachmentPreviewUrls],
+        .join('|')}`,
+    [attachmentPreviewUrls, composerLocale, modelSupportsImages],
   );
 
   function handleToolboxItemClick(
@@ -754,6 +777,7 @@ export function ThreadComposer({
     promptSegments,
     attachmentPreviewUrls,
     previewSignature,
+    imageSupported: modelSupportsImages,
     pendingSelectionRef,
     pendingInsertedAttachmentIdsRef,
     selectionSnapshotRef,
@@ -1222,6 +1246,8 @@ export function ThreadComposer({
     promptRef,
     prompt,
     quotes: promptQuotes,
+    hasUnsupportedImage,
+    imageSupported: modelSupportsImages,
     disabled,
     promptPlaceholder,
     promptPlaceholderHint,

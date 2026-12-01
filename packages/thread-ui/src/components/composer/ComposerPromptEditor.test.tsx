@@ -141,4 +141,64 @@ describe('ComposerPromptEditor', () => {
     });
     root.unmount();
   });
+
+  it('shows a pre-send warning notice and card detail when a photo is attached to a non-vision model', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    const promptRef = createRef<HTMLDivElement>();
+    const renderNotice = (hasUnsupportedImage: boolean, imageSupported: boolean) => {
+      flushSync(() => {
+        root.render(
+          <ComposerPromptEditor
+            promptRef={promptRef}
+            prompt="[PHOTO shot.png]"
+            hasUnsupportedImage={hasUnsupportedImage}
+            imageSupported={imageSupported}
+            disabled={false}
+            promptPlaceholder="Ask"
+            canInterrupt={false}
+            interruptLabel="Stop"
+            composerPromptRegionClassName="prompt-region"
+            graphChatInputClassName="prompt-input"
+            onInput={vi.fn()}
+            onPaste={vi.fn()}
+            onKeyDown={vi.fn()}
+            onKeyUp={vi.fn()}
+            onMouseUp={vi.fn()}
+            onBlur={vi.fn()}
+            onDragEnter={vi.fn()}
+            onDragOver={vi.fn()}
+            onDragLeave={vi.fn()}
+            onDrop={vi.fn()}
+          />,
+        );
+      });
+    };
+
+    renderNotice(true, false);
+    const notice = host.querySelector('[data-composer-image-unsupported]');
+    expect(notice).toBeTruthy();
+    expect(notice?.textContent).toContain('Not sent: this model does not read images');
+    expect(notice?.textContent).toContain('Settings → Upstreams');
+
+    // Tapping an unsupported photo tile shows the same notice inside its floating card.
+    const tile = document.createElement('span');
+    tile.dataset.segmentType = 'attachment';
+    tile.dataset.kind = 'photo';
+    tile.dataset.family = 'image';
+    tile.dataset.name = 'shot.png';
+    tile.dataset.imageUnsupported = 'true';
+    promptRef.current?.append(tile);
+    flushSync(() => {
+      tile.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    const cardNotice = document.body.querySelector('.attachment-card-notice');
+    expect(cardNotice?.textContent).toContain('Not sent: this model does not read images');
+
+    // Switching to a vision model removes the composer notice immediately.
+    renderNotice(false, true);
+    expect(host.querySelector('[data-composer-image-unsupported]')).toBeNull();
+    root.unmount();
+  });
 });

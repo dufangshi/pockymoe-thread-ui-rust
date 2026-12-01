@@ -497,10 +497,20 @@ export const settingsEn = {
   'settings.dshCommandDone': '/{{value1}} finished.',
   'settings.dshThreadControl': 'Thread control',
   'settings.dshInConsole': 'In the native console',
-  'settings.dshConsole': 'Native DSH console',
+  'settings.dshConsole': 'DeepSeek Harness console',
   'settings.dshConsoleNotice':
-    "Opens DSH's own Web UI from this thread's DSH process in a new tab, with interfaces added by DSH plugins and DSH's editors. Keep chatting here; prompts sent from the console are not recorded in this thread.",
+    "Opens DSH's own Web UI inside Pockymoe, including plugin interfaces, settings and run-mode editors. Keep chatting here; prompts sent from the console are not recorded in this thread.",
   'settings.dshOpenConsole': 'Open console',
+  'settings.dshConsoleTitle': 'DeepSeek Harness console',
+  'settings.dshConsoleClose': 'Close console',
+  'settings.dshConsoleReload': 'Reload console',
+  'settings.dshConsoleOpenNewTab': 'Open in new tab',
+  'settings.dshConsoleOpening': 'Starting DeepSeek Harness console…',
+  'settings.dshConsoleUnavailable': 'DeepSeek Harness console is unavailable.',
+  'settings.dshConsoleSettingsHint':
+    "Open DSH's own console to configure plugins, settings and run modes.",
+  'settings.dshConsoleManageHint':
+    'Manage plugins, bundles, model providers and profile settings in the DSH console above.',
   'settings.dshConsoleLoopbackOnly':
     "The DSH console listens on the device's loopback address. Open Pockymoe on the device itself (localhost) or through Pockymoe Relay.",
   'settings.dshFeedbackNotice':

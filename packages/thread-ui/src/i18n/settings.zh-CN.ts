@@ -459,10 +459,20 @@ export const settingsZhCN = {
   'settings.dshCommandDone': '/{{value1}} 已完成。',
   'settings.dshThreadControl': '由线程控件管理',
   'settings.dshInConsole': '在原生控制台中使用',
-  'settings.dshConsole': 'DSH 原生控制台',
+  'settings.dshConsole': 'DeepSeek Harness 控制台',
   'settings.dshConsoleNotice':
-    '在新标签页打开本线程 DSH 进程自带的 Web 界面，包含 DSH 插件提供的界面和 DSH 自己的编辑器。对话请继续在这里进行；从控制台发出的消息不会记录到本线程。',
+    '在 Pockymoe 内直接打开 DSH 自带的 Web 控制台，可使用插件自带界面、插件设置与运行模式编辑器。对话请继续在这里进行；从控制台发出的消息不会记录到本线程。',
   'settings.dshOpenConsole': '打开控制台',
+  'settings.dshConsoleTitle': 'DeepSeek Harness 控制台',
+  'settings.dshConsoleClose': '关闭控制台',
+  'settings.dshConsoleReload': '重新加载控制台',
+  'settings.dshConsoleOpenNewTab': '在新标签页打开',
+  'settings.dshConsoleOpening': '正在启动 DeepSeek Harness 控制台…',
+  'settings.dshConsoleUnavailable': 'DeepSeek Harness 控制台不可用。',
+  'settings.dshConsoleSettingsHint':
+    '打开 DSH 自带控制台以配置插件、详细设置和运行模式。',
+  'settings.dshConsoleManageHint':
+    '请在上方 DSH 控制台中管理插件、功能包、模型提供方与详细设置。',
   'settings.dshConsoleLoopbackOnly':
     'DSH 控制台只监听设备的回环地址。请在设备本机（localhost）或通过 Pockymoe Relay 打开 Pockymoe。',
   'settings.dshFeedbackNotice':

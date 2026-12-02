@@ -53,8 +53,11 @@ import { TranscriptLogContext, type TranscriptLogActions } from './timeline/Tran
 import { ThreadLinkContext } from './graph-chat/PromptEnvelope';
 import { ScrollAnchorContext } from './timeline/scrollAnchor';
 import { storySegments } from './timeline/activity';
+import { ThreadRefreshingBanner } from './ThreadOpeningIndicator';
 
 const EMPTY_HARNESS_SWITCHES: ThreadHistoryItemDto[] = [];
+/** Maximum operations fetched up front when auto-opening a long running turn. */
+const RUNNING_TURN_INITIAL_TAIL = 30;
 
 export interface ThreadTimelineProps {
   threadId?: string | undefined;
@@ -116,7 +119,10 @@ export interface ThreadTimelineProps {
   ) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
   onLoadTurnDetail?: (
     turnId: string,
+    options?: { tail?: number },
   ) => Promise<ThreadTurnDto> | ThreadTurnDto;
+  /** True while displaying a cached thread snapshot before fresh detail lands. */
+  detailRefreshing?: boolean;
   onOpenThread?: (threadId: string) => void;
   onSelectArtifact?: (input: {
     item: ThreadHistoryItemDto & { kind: 'artifact' };
@@ -224,6 +230,78 @@ function knownDeferredItemCount(
   return ids.size;
 }
 
+function coversSummaryTurnItems(
+  summary: ThreadTurnDto,
+  loaded: ThreadTurnDto,
+  live: readonly ThreadHistoryItemDto[] | null | undefined,
+  fullRequested = false,
+) {
+  const reported = summary.deferredItemCount ?? 0;
+  if (fullRequested && loaded.earlierItemCount && loaded.earlierItemCount > 0) {
+    return false;
+  }
+  if (!loaded.earlierItemCount) {
+    return knownDeferredItemCount(loaded, live) >= reported;
+  }
+  const ids = new Set<string>();
+  for (const item of loaded.items) ids.add(item.id);
+  for (const item of live ?? []) ids.add(item.id);
+  return ids.size + loaded.earlierItemCount >= summary.items.length + reported;
+}
+
+function mergeLoadedAndSummaryTurnItems(
+  loadedTurn: ThreadTurnDto | undefined,
+  summaryTurn: ThreadTurnDto,
+): ThreadHistoryItemDto[] {
+  if (!loadedTurn) return summaryTurn.items;
+  const mergedItems = new Map(loadedTurn.items.map((item) => [item.id, item]));
+  if (loadedTurn.earlierItemCount && loadedTurn.earlierItemCount > 0) {
+    // When loadedTurn is a bounded tail slice, summaryTurn.items may still carry
+    // earlier narration items from before the tail window. Never append those
+    // pre-window items after loadedTurn's newer items; only update items inside
+    // the loaded window or append genuinely newer items that follow it.
+    let lastSharedIdx = -1;
+    for (let i = 0; i < summaryTurn.items.length; i += 1) {
+      const item = summaryTurn.items[i]!;
+      if (item.kind !== 'userMessage' && mergedItems.has(item.id)) {
+        lastSharedIdx = i;
+      }
+    }
+    const lastLoadedTs = loadedTurn.items.reduce<number>((max, item) => {
+      if (item.kind === 'userMessage') return max;
+      const ts = Date.parse(item.createdAt ?? '');
+      return Number.isFinite(ts) ? Math.max(max, ts) : max;
+    }, Number.NEGATIVE_INFINITY);
+    for (let i = 0; i < summaryTurn.items.length; i += 1) {
+      const item = summaryTurn.items[i]!;
+      const existing = mergedItems.get(item.id);
+      if (existing) {
+        mergedItems.set(item.id, mergeThreadHistoryItem(existing, item));
+        continue;
+      }
+      if (item.kind === 'userMessage') {
+        mergedItems.set(item.id, item);
+        continue;
+      }
+      if (lastSharedIdx >= 0) {
+        if (i > lastSharedIdx) {
+          mergedItems.set(item.id, item);
+        }
+      } else {
+        const ts = Date.parse(item.createdAt ?? '');
+        if (!Number.isFinite(lastLoadedTs) || (Number.isFinite(ts) && ts >= lastLoadedTs)) {
+          mergedItems.set(item.id, item);
+        }
+      }
+    }
+    return [...mergedItems.values()];
+  }
+  for (const item of summaryTurn.items) {
+    mergedItems.set(item.id, mergeThreadHistoryItem(mergedItems.get(item.id), item));
+  }
+  return [...mergedItems.values()];
+}
+
 /**
  * Turns a reader folded or opened, per thread, for as long as the page lives: a
  * timeline that mounts again (another thread and back, a view that reloads) shows
@@ -272,6 +350,7 @@ function ThreadTimelineComponent({
   optimisticTurn = null,
   onLoadHistoryItemDetail,
   onLoadTurnDetail,
+  detailRefreshing = false,
   onOpenThread,
   onSelectArtifact,
   onSelectHistoryItemDetail,
@@ -323,6 +402,9 @@ function ThreadTimelineComponent({
   );
   // The summary's deferred count at a working turn's last automatic detail read.
   const turnDetailRequestedAtRef = useRef<Record<string, number | undefined>>({});
+  // Turns for which the reader explicitly requested all earlier steps (no tail limit).
+  const fullTurnRequestedRef = useRef<Set<string>>(new Set());
+  const [fullTurnRequestedIds, setFullTurnRequestedIds] = useState<Set<string>>(() => new Set());
   // A turn's last live operations outlive it until its summary carries them,
   // so its work folds into the work line instead of vanishing first.
   const [endedLiveItems, setEndedLiveItems] = useState<{ turnId: string; items: ThreadHistoryItemDto[] } | null>(null);
@@ -458,6 +540,7 @@ function ThreadTimelineComponent({
   useEffect(() => {
     setLoadedTurnDetails({});
     turnDetailRequestedAtRef.current = {};
+    fullTurnRequestedRef.current.clear();
     setEndedLiveItems(null);
     setLoadingTurnDetailIds(new Set());
     setTurnDetailErrors({});
@@ -581,6 +664,17 @@ function ThreadTimelineComponent({
     fetchTurnDetail(turn, false);
   }, [loadTurnDetail, loadedTurnDetails, loadingTurnDetailIds]);
 
+  const handleLoadFullTurnItems = useCallback((turn: TimelineTurn) => {
+    fullTurnRequestedRef.current.add(turn.id);
+    setFullTurnRequestedIds((current) => {
+      if (current.has(turn.id)) return current;
+      const next = new Set(current);
+      next.add(turn.id);
+      return next;
+    });
+    fetchTurnDetail(turn, false);
+  }, [loadTurnDetail, loadingTurnDetailIds]);
+
   useEffect(() => {
     if (!loadTurnDetail) return;
     // Finish an expanded live history with the authoritative final operation
@@ -603,23 +697,37 @@ function ThreadTimelineComponent({
   }, [turns, loadTurnDetail, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors]);
 
   useEffect(() => {
-    if (!loadTurnDetail) return;
+    if (!loadTurnDetail || detailRefreshing) return;
     // A working turn reads open, so it loads what its summary deferred. Live
     // events add later operations; when a summary reports more than the detail
     // and those events hold (events missed while the connection was down or the
     // tab was suspended), it reads the detail again, once per reported count.
+    // Wait until fresh summary arrives before auto-fetching, and fetch only the
+    // latest tail up front for long running turns (earlier steps load on demand).
     for (const turn of turns) {
       if (turn.status !== 'inProgress' || !turn.hasDeferredItems || collapsedTurnOverrides[turn.id] === true ||
           loadingTurnDetailIds.has(turn.id)) continue;
       const loaded = loadedTurnDetails[turn.id];
       const reported = turn.deferredItemCount ?? 0;
-      if (loaded && knownDeferredItemCount(loaded, liveItems?.turnId === turn.id ? liveItems.items : null) >= reported) continue;
-      if ((loaded || turnDetailErrors[turn.id]) && turnDetailRequestedAtRef.current[turn.id] === reported) continue;
+      const liveForTurn = liveItems?.turnId === turn.id ? liveItems.items : null;
+      const fullRequested = fullTurnRequestedIds.has(turn.id);
+      const needsFullUpgrade = Boolean(fullRequested && loaded?.earlierItemCount);
+      if (loaded && coversSummaryTurnItems(turn, loaded, liveForTurn, fullRequested)) continue;
+      if (!needsFullUpgrade && (loaded || turnDetailErrors[turn.id]) && turnDetailRequestedAtRef.current[turn.id] === reported) continue;
       turnDetailRequestedAtRef.current[turn.id] = reported;
+      const tail = !fullRequested && reported > RUNNING_TURN_INITIAL_TAIL
+        ? RUNNING_TURN_INITIAL_TAIL
+        : undefined;
       setLoadingTurnDetailIds((current) => new Set(current).add(turn.id));
-      void Promise.resolve().then(() => loadTurnDetail(turn.id)).then((detail) => {
+      void Promise.resolve().then(() => (tail ? loadTurnDetail(turn.id, { tail }) : loadTurnDetail(turn.id))).then((detail) => {
         if (detail.id !== turn.id) throw new Error(translate("chat.loadedTurnDetailDidNotMatchThe"));
-        setLoadedTurnDetails((current) => ({ ...current, [turn.id]: detail }));
+        setLoadedTurnDetails((current) => {
+          const existing = current[turn.id];
+          if (tail && fullTurnRequestedRef.current.has(turn.id) && existing && !existing.earlierItemCount) {
+            return current;
+          }
+          return { ...current, [turn.id]: detail };
+        });
         setTurnDetailErrors((current) => current[turn.id] ? { ...current, [turn.id]: undefined } : current);
       }).catch((error: unknown) => {
         setTurnDetailErrors((current) => ({ ...current, [turn.id]: error instanceof Error ? error.message : translate("chat.unableToLoadCompleteTurnHistory") }));
@@ -627,7 +735,7 @@ function ThreadTimelineComponent({
         setLoadingTurnDetailIds((current) => { const next = new Set(current); next.delete(turn.id); return next; });
       });
     }
-  }, [turns, liveItems, loadTurnDetail, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors]);
+  }, [turns, liveItems, loadTurnDetail, detailRefreshing, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors, fullTurnRequestedIds]);
 
   const collapsedStateForTurn = useCallback((
     turn: TimelineTurn,
@@ -870,15 +978,15 @@ function ThreadTimelineComponent({
     // summary then says what is still deferred.
     const loadedWhileWorking = loadedTurn?.status === 'inProgress' && isTerminalTurnStatus(turn.status);
     // A summary refresh must update messages/usage without dropping the
-    // operations explicitly loaded earlier or restoring stale text.
-    const mergedItems = new Map(loadedTurn?.items.map((item) => [item.id, item]));
-    for (const item of turn.items) mergedItems.set(item.id, mergeThreadHistoryItem(mergedItems.get(item.id), item));
+    // operations explicitly loaded earlier or appending pre-tail narration out of order.
     const hydratedTurn = loadedTurn
       ? {
           ...loadedTurn, ...turn,
           hasDeferredItems: loadedWhileWorking ? turn.hasDeferredItems : loadedTurn.hasDeferredItems,
           deferredItemCount: loadedWhileWorking ? turn.deferredItemCount : loadedTurn.deferredItemCount,
-          items: [...mergedItems.values()],
+          earlierItemCount: loadedWhileWorking ? undefined : loadedTurn.earlierItemCount,
+          activity: turn.activity ?? loadedTurn.activity,
+          items: mergeLoadedAndSummaryTurnItems(loadedTurn, turn),
         }
       : turn;
     let displayTurn = mergeOptimisticTurnItems(
@@ -955,6 +1063,9 @@ function ThreadTimelineComponent({
         forceActive={rowForceActive}
         onToggleCollapse={handleToggleCollapse}
         onLoadTurnItems={handleLoadTurnItems}
+        onLoadFullTurnItems={handleLoadFullTurnItems}
+        loadingFullTurnItems={fullTurnRequestedIds.has(turn.id) && Boolean(hydratedTurn.earlierItemCount)}
+        detailRefreshing={detailRefreshing}
         narrationMode={!effectiveAutoCollapseCompletedTurns}
         deferredItemsLoading={loadingTurnDetailIds.has(turn.id)}
         deferredItemsError={turnDetailErrors[turn.id]}
@@ -974,7 +1085,8 @@ function ThreadTimelineComponent({
     <ScrollAnchorContext.Provider value={scrollAnchor}>
     <ThreadLinkContext.Provider value={threadLinks}>
     <TranscriptLogContext.Provider value={transcriptLogActions}>
-      <section className={`flex min-h-0 flex-1 flex-col ${className}`.trim()}>
+      <section className={`relative flex min-h-0 flex-1 flex-col ${className}`.trim()}>
+        <ThreadRefreshingBanner active={Boolean(detailRefreshing)} />
         <div
           ref={scrollContainerRef}
           data-testid="thread-scroll-container"

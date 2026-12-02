@@ -430,6 +430,12 @@ interface ThreadTurnRowProps {
   onToggleCollapse: (turn: TimelineTurn, currentCollapsed: boolean, loadDetails?: boolean) => void;
   /** Loads a folded turn's operations without opening the turn. */
   onLoadTurnItems?: (turn: TimelineTurn) => void;
+  /** Loads all earlier items omitted from a tail-sliced running turn detail. */
+  onLoadFullTurnItems?: (turn: TimelineTurn) => void;
+  /** True while loading the full turn after the reader clicked "Show earlier steps". */
+  loadingFullTurnItems?: boolean;
+  /** True while showing a cached thread snapshot before fresh detail arrives. */
+  detailRefreshing?: boolean;
   /** Completed turns open as their narration (auto-collapse is off). */
   narrationMode?: boolean;
   deferredItemsLoading?: boolean;
@@ -585,6 +591,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   renderTurnNotification,
   onToggleCollapse,
   onLoadTurnItems,
+  onLoadFullTurnItems,
+  loadingFullTurnItems = false,
+  detailRefreshing = false,
   narrationMode = false,
   deferredItemsLoading = false,
   deferredItemsError,
@@ -777,6 +786,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
         {...(onBeforeMessageResize ? { onBeforeMessageResize } : {})}
       />
     ) : null;
+  const suppressStallLabel = Boolean(
+    detailRefreshing && !liveActivityAt && !hasLiveActivity,
+  );
   const footerNode = activeForRendering ? (
     <TurnStatusBar
       turn={activeFooterTurn}
@@ -785,6 +797,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       lastActivityAt={lastActivityAt}
       backgroundAgentCount={backgroundAgentCount}
       waitingForWake={peerWaitingForWake ?? mergedItems.some(item => item.origin === 'nativeBackgroundWait' && item.status === 'waiting')}
+      refreshing={suppressStallLabel}
     />
   ) : null;
   const collapsedSummary = useMemo(
@@ -807,7 +820,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
         {translate("chat.interrupted")}</span>
     ) : null;
   const hasCollapsedHiddenItems =
-    collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(peerWorkChildren);
+    collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(turn.earlierItemCount && turn.earlierItemCount > 0) || Boolean(peerWorkChildren);
   const effectiveCollapsed = isCollapsed && hasCollapsedHiddenItems;
   const visibleSummaryAgent = collapsedSummary.summaryAgent;
   // Once the turn is done its answer is what the reader came for: the narration
@@ -1067,6 +1080,23 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             </div>
           ) : (
             <div className="thread-execution-timeline">
+              {turn.earlierItemCount && turn.earlierItemCount > 0 && onLoadFullTurnItems ? (
+                <button
+                  type="button"
+                  className="thread-earlier-answers thread-earlier-turn-items"
+                  disabled={loadingFullTurnItems}
+                  aria-busy={loadingFullTurnItems}
+                  data-testid="thread-earlier-turn-items"
+                  onClick={(event) => {
+                    onBeforeMessageResize?.(event.currentTarget);
+                    onLoadFullTurnItems(turn);
+                  }}
+                >
+                  <ChevronRight className="tlog-chev" aria-hidden="true" />
+                  <span>{translate('chat.showEarlierTurnItems', { count: turn.earlierItemCount })}</span>
+                  <span className="tlog-rule" aria-hidden="true" />
+                </button>
+              ) : null}
               {renderHistoryEntries(processEntries)}
               {peerWorkChildren}
             </div>

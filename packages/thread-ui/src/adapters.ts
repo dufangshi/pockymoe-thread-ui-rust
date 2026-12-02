@@ -89,6 +89,7 @@ export interface ThreadTimelineAdapter {
   ) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
   onLoadTurnDetail?: (
     turnId: string,
+    options?: { tail?: number },
   ) => Promise<ThreadTurnDto> | ThreadTurnDto;
   /** Forks a new thread keeping history through this finished turn, then opens
       it. Set only where the harness can fork at a chosen turn. */
@@ -291,6 +292,7 @@ export interface ThreadDetailUiAdapter {
   ) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
   loadTurnDetail?: (
     turnId: string,
+    options?: { tail?: number },
   ) => Promise<ThreadTurnDto> | ThreadTurnDto;
   getImageAssetUrl?: (path: string, variant?: ThreadImageAssetVariant) => string;
   openWorkspaceFile?: (input: { path: string; line?: number }) => void;

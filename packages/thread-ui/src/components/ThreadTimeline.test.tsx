@@ -1882,3 +1882,212 @@ describe('standalone harness switch entries', () => {
   });
 
 });
+
+describe('cached refresh indicator and stall label gating', () => {
+  it('marks cached content as refreshing and suppresses the stall label until fresh data or live events arrive', async () => {
+    const oldAt = new Date(Date.now() - 32 * 60_000).toISOString();
+    const staleTurn: ThreadTurnDto = {
+      id: 'turn-running',
+      startedAt: oldAt,
+      status: 'inProgress',
+      error: null,
+      hasDeferredItems: true,
+      deferredItemCount: 80,
+      items: [
+        { id: 'u1', kind: 'userMessage', text: 'Run the long build', createdAt: oldAt },
+        { id: 'a1', kind: 'agentMessage', text: 'Old cached update', createdAt: oldAt },
+      ],
+    };
+    const onLoadTurnDetail = vi.fn();
+    const props = {
+      threadId: 'thread-stale',
+      turns: [staleTurn],
+      liveOutput: '',
+      threadRunning: true,
+      activeTurnId: 'turn-running',
+      onLoadTurnDetail,
+    };
+
+    const el = render(<ThreadTimeline {...props} detailRefreshing />);
+    // Visible refreshing indicator is shown over cached content.
+    expect(el.querySelector('[data-testid="thread-refreshing-indicator"]')?.textContent).toContain('Refreshing');
+    // Stall label ("32 min without new output") is NOT computed from stale cache.
+    expect(el.querySelector('.thread-progress-quiet')).toBeNull();
+    expect(el.querySelector('.thread-progress-indicator')?.getAttribute('data-progress-freshness')).toBe('unknown');
+    // Do not fire wasted turn-detail fetches from stale cache while refreshing.
+    await new Promise((r) => setTimeout(r, 20));
+    expect(onLoadTurnDetail).not.toHaveBeenCalled();
+
+    // A live backend event updates progress to recent even while summary is still refreshing.
+    const liveAt = new Date().toISOString();
+    flushSync(() => root?.render(
+      <ThreadTimeline {...props} detailRefreshing backendProgress={{ turnId: 'turn-running', receivedAt: liveAt }} />,
+    ));
+    expect(el.querySelector('.thread-progress-indicator')?.getAttribute('data-progress-freshness')).toBe('recent');
+    expect(el.querySelector('.thread-progress-quiet')).toBeNull();
+
+    // Once fresh data arrives without live activity and the turn genuinely stayed quiet, the stall label renders.
+    flushSync(() => root?.render(<ThreadTimeline {...props} detailRefreshing={false} />));
+    expect(el.querySelector('[data-testid="thread-refreshing-indicator"]')).toBeNull();
+    expect(el.querySelector('.thread-progress-quiet')?.textContent).toContain('32 min without new output');
+  });
+
+  it('requests a bounded tail for a long running turn up front and loads earlier steps on demand', async () => {
+    const prompt = { id: 'u1', kind: 'userMessage' as const, text: 'Long running task' };
+    const summary: ThreadTurnDto = {
+      id: 'turn-long',
+      startedAt: new Date().toISOString(),
+      status: 'inProgress',
+      error: null,
+      hasDeferredItems: true,
+      deferredItemCount: 120,
+      items: [
+        prompt,
+        { id: 'm-pre-tail', kind: 'agentMessage', text: 'Pre-tail summary narration' },
+        { id: 'm-last', kind: 'agentMessage', text: 'Latest narration' },
+      ],
+    };
+    const tailResponse: ThreadTurnDto = {
+      ...summary,
+      hasDeferredItems: false,
+      deferredItemCount: 0,
+      earlierItemCount: 90,
+      items: [
+        prompt,
+        { id: 'c-119', kind: 'commandExecution', text: 'recent-tail-command', status: 'completed' },
+        { id: 'm-last', kind: 'agentMessage', text: 'Latest narration' },
+      ],
+    };
+    const fullResponse: ThreadTurnDto = {
+      ...summary,
+      hasDeferredItems: false,
+      deferredItemCount: 0,
+      items: [
+        prompt,
+        { id: 'm-early', kind: 'agentMessage', text: 'earliest-history-note', status: 'completed' },
+        { id: 'c-1', kind: 'commandExecution', text: 'earliest-history-command', status: 'completed' },
+        { id: 'm-pre-tail', kind: 'agentMessage', text: 'Pre-tail summary narration', status: 'completed' },
+        { id: 'c-119', kind: 'commandExecution', text: 'recent-tail-command', status: 'completed' },
+        { id: 'm-last', kind: 'agentMessage', text: 'Latest narration' },
+      ],
+    };
+    const onLoadTurnDetail = vi.fn()
+      .mockResolvedValueOnce(tailResponse)
+      .mockResolvedValueOnce(fullResponse);
+
+    const el = render(
+      <ThreadTimeline
+        threadId="thread-long"
+        turns={[summary]}
+        liveOutput=""
+        threadRunning
+        activeTurnId="turn-long"
+        onLoadTurnDetail={onLoadTurnDetail}
+      />,
+    );
+
+    await vi.waitFor(() => expect(onLoadTurnDetail).toHaveBeenCalledTimes(1));
+    expect(onLoadTurnDetail).toHaveBeenCalledWith('turn-long', { tail: 30 });
+    await vi.waitFor(() => expect(el.textContent).toContain('recent-tail-command'));
+    const showEarlier = el.querySelector<HTMLButtonElement>('[data-testid="thread-earlier-turn-items"]');
+    expect(showEarlier?.textContent).toContain('Show 90 earlier steps');
+    expect(el.textContent).not.toContain('earliest-history-note');
+    // Pre-tail narration from the summary must not be appended out-of-order after the tail.
+    expect(el.textContent).not.toContain('Pre-tail summary narration');
+
+    // Clicking "Show 90 earlier steps" fetches the full turn on demand without a tail limit.
+    flushSync(() => showEarlier!.click());
+    await vi.waitFor(() => expect(onLoadTurnDetail).toHaveBeenCalledTimes(2));
+    expect(onLoadTurnDetail).toHaveBeenNthCalledWith(2, 'turn-long');
+    await vi.waitFor(() => expect(el.textContent).toContain('earliest-history-note'));
+    expect(el.textContent).toContain('Pre-tail summary narration');
+    expect(el.textContent!.indexOf('Pre-tail summary narration')).toBeLessThan(el.textContent!.indexOf('Latest narration'));
+    expect(el.querySelector('[data-testid="thread-earlier-turn-items"]')).toBeNull();
+  });
+
+  it('upgrades to full turn history even if "Show earlier steps" is clicked while a tail refresh is in flight', async () => {
+    const prompt = { id: 'u1', kind: 'userMessage' as const, text: 'Long running task' };
+    const summary1: ThreadTurnDto = {
+      id: 'turn-race',
+      startedAt: new Date().toISOString(),
+      status: 'inProgress',
+      error: null,
+      hasDeferredItems: true,
+      deferredItemCount: 80,
+      items: [prompt, { id: 'm-1', kind: 'agentMessage', text: 'Mid narration' }],
+    };
+    const tail1: ThreadTurnDto = {
+      ...summary1,
+      hasDeferredItems: false,
+      deferredItemCount: 0,
+      earlierItemCount: 50,
+      items: [prompt, { id: 'm-1', kind: 'agentMessage', text: 'Mid narration' }],
+    };
+    const summary2: ThreadTurnDto = {
+      ...summary1,
+      deferredItemCount: 140,
+      items: [prompt, { id: 'm-2', kind: 'agentMessage', text: 'Newer narration' }],
+    };
+    const tail2: ThreadTurnDto = {
+      ...summary2,
+      hasDeferredItems: false,
+      deferredItemCount: 0,
+      earlierItemCount: 110,
+      items: [prompt, { id: 'm-2', kind: 'agentMessage', text: 'Newer narration' }],
+    };
+    const full2: ThreadTurnDto = {
+      ...summary2,
+      hasDeferredItems: false,
+      deferredItemCount: 0,
+      items: [
+        prompt,
+        { id: 'm-early', kind: 'agentMessage', text: 'Earliest step revealed' },
+        { id: 'm-2', kind: 'agentMessage', text: 'Newer narration' },
+      ],
+    };
+    let resolveTail2!: (value: ThreadTurnDto) => void;
+    const tail2Promise = new Promise<ThreadTurnDto>((r) => { resolveTail2 = r; });
+    const onLoadTurnDetail = vi.fn()
+      .mockResolvedValueOnce(tail1)
+      .mockReturnValueOnce(tail2Promise)
+      .mockResolvedValueOnce(full2);
+
+    const el = render(
+      <ThreadTimeline
+        threadId="thread-race"
+        turns={[summary1]}
+        liveOutput=""
+        threadRunning
+        activeTurnId="turn-race"
+        onLoadTurnDetail={onLoadTurnDetail}
+      />,
+    );
+    await vi.waitFor(() => expect(el.querySelector('[data-testid="thread-earlier-turn-items"]')).toBeTruthy());
+
+    // Summary grows and starts a second tail=30 refresh while the earlier button is visible.
+    flushSync(() => root?.render(
+      <ThreadTimeline
+        threadId="thread-race"
+        turns={[summary2]}
+        liveOutput=""
+        threadRunning
+        activeTurnId="turn-race"
+        onLoadTurnDetail={onLoadTurnDetail}
+      />,
+    ));
+    await vi.waitFor(() => expect(onLoadTurnDetail).toHaveBeenCalledTimes(2));
+
+    // Reader clicks the button while tail2 is still in flight.
+    const btn = el.querySelector<HTMLButtonElement>('[data-testid="thread-earlier-turn-items"]')!;
+    expect(btn.disabled).toBe(false);
+    flushSync(() => btn.click());
+    expect(btn.disabled).toBe(true);
+
+    // Once tail2 settles, ThreadTimeline must automatically upgrade to the full turn without tail.
+    resolveTail2(tail2);
+    await vi.waitFor(() => expect(onLoadTurnDetail).toHaveBeenCalledTimes(3));
+    expect(onLoadTurnDetail).toHaveBeenNthCalledWith(3, 'turn-race');
+    await vi.waitFor(() => expect(el.textContent).toContain('Earliest step revealed'));
+    expect(el.querySelector('[data-testid="thread-earlier-turn-items"]')).toBeNull();
+  });
+});

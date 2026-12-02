@@ -56,6 +56,44 @@ export function ThreadOpeningBar({
 }
 
 /**
+ * Visible non-jumping indicator shown over cached thread content while fresh
+ * detail is being fetched. Reuses the top progress sweep and inline ring from
+ * `timeline-shell.css`, keeping scroll position steady and respecting
+ * `prefers-reduced-motion: reduce`.
+ */
+export function ThreadRefreshingBanner({
+  active,
+  label,
+}: {
+  active: boolean;
+  label?: string;
+}) {
+  useI18n();
+  if (!active) return null;
+  const statusLabel = label ?? translate('chat.refreshingThread');
+  return (
+    <div
+      className="thread-refreshing-banner"
+      data-testid="thread-refreshing-banner"
+    >
+      <span className="thread-opening-bar-track" aria-hidden="true">
+        <span className="thread-opening-bar-fill" />
+      </span>
+      <span
+        className="thread-refreshing-pill"
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+        data-testid="thread-refreshing-indicator"
+      >
+        <span className="thread-opening-ring" aria-hidden="true" />
+        <span>{statusLabel}</span>
+      </span>
+    </div>
+  );
+}
+
+/**
  * Non-blank loading surface for a thread whose detail has not arrived yet.
  * Shows everything already known from the thread directory (title, agent mark,
  * status, device, workspace) above a transcript skeleton in the shared

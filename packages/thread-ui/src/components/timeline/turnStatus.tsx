@@ -28,18 +28,23 @@ function RunningDots() {
   );
 }
 
-function ProgressIndicator({ age, at }: { age: number | null; at: string | null }) {
+function ProgressIndicator({ age, at, refreshing = false }: { age: number | null; at: string | null; refreshing?: boolean }) {
   const [open, setOpen] = useState(false);
   const openAtPointerDown = useRef(false);
-  const validAge = age !== null && Number.isFinite(age);
+  const validAge = !refreshing && age !== null && Number.isFinite(age);
   const freshness = !validAge ? 'unknown' : age <= 5 ? 'recent' : age <= 20 ? 'quiet' : 'stale';
   // A long command is normal work, not an error: a quiet turn turns its dots
   // hollow (shape, not colour) and says for how long nothing new arrived.
+  // Never compute that stall label from a cached snapshot while fresh data is loading.
   const quietFor = freshness === 'stale' && validAge
     ? age < 60 ? translate('chat.quietSeconds', { count: age }) : translate('chat.quietMinutes', { count: Math.floor(age / 60) })
     : null;
-  const ageLabel = validAge ? translate('chat.lastProgressAgo', { duration: formatDurationSeconds(age) }) : translate('chat.timeSinceTheLastTurnProgressUpdate');
-  const timeLabel = at && Number.isFinite(Date.parse(at)) ? translate('chat.lastActivity', { value1: formatLongTimestamp(at) }) : null;
+  const ageLabel = refreshing
+    ? translate('chat.refreshingProgress')
+    : validAge
+      ? translate('chat.lastProgressAgo', { duration: formatDurationSeconds(age) })
+      : translate('chat.timeSinceTheLastTurnProgressUpdate');
+  const timeLabel = !refreshing && at && Number.isFinite(Date.parse(at)) ? translate('chat.lastActivity', { value1: formatLongTimestamp(at) }) : null;
   return (
     <Tooltip open={open} onOpenChange={setOpen}>
       <TooltipTrigger asChild>
@@ -205,6 +210,7 @@ export function TurnStatusBar({
   lastActivityAt = null,
   backgroundAgentCount = 0,
   waitingForWake = false,
+  refreshing = false,
 }: {
   turn: TimelineTurn;
   variant?: 'header' | 'footer';
@@ -212,6 +218,7 @@ export function TurnStatusBar({
   lastActivityAt?: string | null;
   backgroundAgentCount?: number;
   waitingForWake?: boolean;
+  refreshing?: boolean;
 }) {
   useI18n();
   const label = turnStatusLabel(turn.status);
@@ -221,7 +228,7 @@ export function TurnStatusBar({
   const now = useSecondClock(active && variant === 'footer', clockElement);
   const elapsedLabel = formatElapsedDuration(turn.startedAt, active ? now : Date.parse(turn.completedAt ?? turn.startedAt ?? ''));
   const effectiveLastActivityAt = lastActivityAt ?? turn.startedAt;
-  const progressAge = effectiveLastActivityAt ? Math.max(0, Math.floor((now - Date.parse(effectiveLastActivityAt)) / 1000)) : null;
+  const progressAge = !refreshing && effectiveLastActivityAt ? Math.max(0, Math.floor((now - Date.parse(effectiveLastActivityAt)) / 1000)) : null;
   const toneClassName =
     turn.status === 'failed'
       ? 'border-rose-300/20 bg-rose-300/[0.06] text-rose-100'
@@ -246,7 +253,7 @@ export function TurnStatusBar({
               <Bot aria-hidden="true" /><b>{backgroundAgentCount}</b>
             </span>
           ) : active && turn.status !== 'recovering'
-            ? <ProgressIndicator age={progressAge} at={effectiveLastActivityAt} />
+            ? <ProgressIndicator age={progressAge} at={effectiveLastActivityAt} refreshing={refreshing} />
             : <TurnStatusIndicator status={turn.status} />}
 
           {active && turn.status !== 'recovering' ? notificationControl : null}

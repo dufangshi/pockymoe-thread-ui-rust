@@ -225,7 +225,7 @@ export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThrea
 export { THEME_FEATURES, isThemeFeature, useThemeFeature, documentThemeFeatures, type ThemeFeature } from './components/themeHooks';
 export { THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, agentDisplayName, agentKeyBase, agentKeyOf, isAcpAgentKey, themeAgentKey, themeAgentName, threadAgentKey, threadThemeAgentKey, type HarnessProtocol } from './components/themeAgent';
 export { ThreadLoadingIndicator } from './components/ThreadLoadingIndicator';
-export { ThreadOpeningBar, ThreadOpeningSkeleton, type ThreadOpeningMeta } from './components/ThreadOpeningIndicator';
+export { ThreadOpeningBar, ThreadOpeningSkeleton, ThreadRefreshingBanner, type ThreadOpeningMeta } from './components/ThreadOpeningIndicator';
 
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';
 import './styles/notifications.css';

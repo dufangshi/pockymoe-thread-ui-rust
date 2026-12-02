@@ -33,6 +33,14 @@ describe('rule checks mirror the device', () => {
     expect(keys(rule({ body: 'x'.repeat(4001) }))).toContain('body:plane.error.templateLong');
   });
 
+  it('accepts any origin token, not only the known ones (FEED.md revision 3)', () => {
+    expect(keys(rule({ origins: ['plane', 'slack', 'github', 'jira_sync'] }))).toEqual([]);
+    expect(keys(rule({ origins: ['GitHub app'] }))).toEqual(['origins:plane.error.origin']);
+    expect(keys(rule({ origins: ['x'.repeat(33)] }))).toEqual(['origins:plane.error.origin']);
+    expect(fromJson({ match: { origins: ['GitHub'] } }).origins).toEqual(['github']);
+    expect(toJson(rule({ origins: ['github', 'jira'] })).match).toEqual({ origins: ['github', 'jira'] });
+  });
+
   it('checks a list in order, so the second of two equal names is the duplicate', () => {
     const problems = rulesProblems([rule(), rule({ name: 'other' }), rule({ name: 'BUGS' })]);
     expect([...problems.keys()]).toEqual([2]);

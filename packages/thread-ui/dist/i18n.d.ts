@@ -1724,6 +1724,7 @@ declare const en: {
     readonly "plane.stateGroup.triage": string;
     readonly "plane.origin.plane": string;
     readonly "plane.origin.slack": string;
+    readonly "plane.origin.github": string;
     readonly "plane.rule.addTitle": string;
     readonly "plane.rule.editTitle": string;
     readonly "plane.rule.name": string;
@@ -1770,6 +1771,7 @@ declare const en: {
     readonly "plane.error.updatedNeedsEvent": string;
     readonly "plane.error.pattern": string;
     readonly "plane.error.patternLong": string;
+    readonly "plane.error.origin": string;
     readonly "plane.error.thread": string;
     readonly "plane.error.taskKind": string;
     readonly "plane.error.templateLong": string;
@@ -11281,6 +11283,7 @@ declare const zhCN: {
     "plane.stateGroup.triage": string;
     "plane.origin.plane": string;
     "plane.origin.slack": string;
+    "plane.origin.github": string;
     "plane.rule.addTitle": string;
     "plane.rule.editTitle": string;
     "plane.rule.name": string;
@@ -11327,6 +11330,7 @@ declare const zhCN: {
     "plane.error.updatedNeedsEvent": string;
     "plane.error.pattern": string;
     "plane.error.patternLong": string;
+    "plane.error.origin": string;
     "plane.error.thread": string;
     "plane.error.taskKind": string;
     "plane.error.templateLong": string;
@@ -18712,6 +18716,7 @@ declare const resources: {
         readonly "plane.stateGroup.triage": string;
         readonly "plane.origin.plane": string;
         readonly "plane.origin.slack": string;
+        readonly "plane.origin.github": string;
         readonly "plane.rule.addTitle": string;
         readonly "plane.rule.editTitle": string;
         readonly "plane.rule.name": string;
@@ -18758,6 +18763,7 @@ declare const resources: {
         readonly "plane.error.updatedNeedsEvent": string;
         readonly "plane.error.pattern": string;
         readonly "plane.error.patternLong": string;
+        readonly "plane.error.origin": string;
         readonly "plane.error.thread": string;
         readonly "plane.error.taskKind": string;
         readonly "plane.error.templateLong": string;
@@ -28268,6 +28274,7 @@ declare const resources: {
         "plane.stateGroup.triage": string;
         "plane.origin.plane": string;
         "plane.origin.slack": string;
+        "plane.origin.github": string;
         "plane.rule.addTitle": string;
         "plane.rule.editTitle": string;
         "plane.rule.name": string;
@@ -28314,6 +28321,7 @@ declare const resources: {
         "plane.error.updatedNeedsEvent": string;
         "plane.error.pattern": string;
         "plane.error.patternLong": string;
+        "plane.error.origin": string;
         "plane.error.thread": string;
         "plane.error.taskKind": string;
         "plane.error.templateLong": string;

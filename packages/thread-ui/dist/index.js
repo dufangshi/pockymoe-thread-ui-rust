@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-JLEAX33O.js";
+} from "./chunk-JTAY6TDW.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-HHYMFZCB.js";
+} from "./chunk-IV6ZA2YI.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -74,7 +74,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-JZAY4Y26.js";
+} from "./chunk-7O74WC27.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -104,7 +104,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-UUDSPCIE.js";
+} from "./chunk-DBSP445Y.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";

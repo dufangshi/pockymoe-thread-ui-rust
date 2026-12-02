@@ -92,6 +92,24 @@ it('validates a new rule before it joins the list, then saves the list', async (
   expect(container.textContent).toContain('Saved');
 });
 
+it('offers GitHub as an origin and keeps an origin it does not know', async () => {
+  settings.rules[0]!.match = { origins: ['jira'] };
+  try {
+    const { save } = await show(runner({ status: statusOutput() }));
+    await act(async () => button('Edit')!.click());
+    const origin = (text: string) => [...container.querySelectorAll('label')].find(l => l.textContent === text)?.querySelector('input') as HTMLInputElement;
+    expect(origin('jira').checked).toBe(true);
+    expect(origin('Plane').checked).toBe(false);
+    await act(async () => origin('GitHub pull requests (through the bridge)').click());
+    await act(async () => button('Done')!.click());
+    await act(async () => button('Save')!.click());
+    const body = save.mock.calls[0]![0] as { values: { rules: Array<{ match: unknown }> } };
+    expect(body.values.rules[0]!.match).toEqual({ origins: ['jira', 'github'] });
+  } finally {
+    settings.rules[0]!.match = {};
+  }
+});
+
 it('tries the unsaved rules on the device and shows the exact message', async () => {
   const run = runner({
     status: statusOutput(),

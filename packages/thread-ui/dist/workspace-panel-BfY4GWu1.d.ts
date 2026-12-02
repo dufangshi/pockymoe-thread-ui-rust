@@ -143,7 +143,9 @@ interface ThreadTimelineAdapter {
     }) => void;
     cancelPendingSteer?: (threadId: string, pendingSteerId: string) => Promise<void> | void;
     onLoadHistoryItemDetail?: (itemId: string) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
-    onLoadTurnDetail?: (turnId: string) => Promise<ThreadTurnDto> | ThreadTurnDto;
+    onLoadTurnDetail?: (turnId: string, options?: {
+        tail?: number;
+    }) => Promise<ThreadTurnDto> | ThreadTurnDto;
     /** Forks a new thread keeping history through this finished turn, then opens
         it. Set only where the harness can fork at a chosen turn. */
     onForkTurn?: (turnId: string) => Promise<void>;
@@ -350,7 +352,9 @@ interface ThreadDetailUiAdapter {
     compact?: () => Promise<void> | void;
     updateSettings?: (input: UpdateThreadSettingsInput) => Promise<void> | void;
     loadHistoryItemDetail?: (itemId: string) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
-    loadTurnDetail?: (turnId: string) => Promise<ThreadTurnDto> | ThreadTurnDto;
+    loadTurnDetail?: (turnId: string, options?: {
+        tail?: number;
+    }) => Promise<ThreadTurnDto> | ThreadTurnDto;
     getImageAssetUrl?: (path: string, variant?: ThreadImageAssetVariant) => string;
     openWorkspaceFile?: (input: {
         path: string;

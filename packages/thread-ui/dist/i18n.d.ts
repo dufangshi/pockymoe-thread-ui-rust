@@ -5635,6 +5635,9 @@ declare const en: {
     readonly "chat.copyAgentReply": "Copy agent reply";
     readonly "chat.quietSeconds": "{{count}}s without new output";
     readonly "chat.quietMinutes": "{{count}} min without new output";
+    readonly "chat.refreshingThread": "Refreshing…";
+    readonly "chat.refreshingProgress": "Refreshing latest progress…";
+    readonly "chat.showEarlierTurnItems": "Show {{count}} earlier steps";
     readonly "chat.countSeparator": ", ";
     readonly "chat.errorRateLimit": "The model service reports its usage limit is reached; this turn did not run.";
     readonly "chat.errorModelNotFound": "The model is not available to this harness.";
@@ -15137,6 +15140,9 @@ declare const zhCN: {
     "chat.copyAgentReply": "复制智能体回复";
     "chat.quietSeconds": "{{count}} 秒无新输出";
     "chat.quietMinutes": "{{count}} 分钟无新输出";
+    "chat.refreshingThread": "正在刷新…";
+    "chat.refreshingProgress": "正在刷新最新进度…";
+    "chat.showEarlierTurnItems": "展开更早的 {{count}} 步";
     "chat.countSeparator": "，";
     "chat.errorRateLimit": "模型服务提示已达到用量上限，这一轮没有运行。";
     "chat.errorModelNotFound": "这个 Harness 用不了所选的模型。";
@@ -22513,6 +22519,9 @@ declare const resources: {
         readonly "chat.copyAgentReply": "Copy agent reply";
         readonly "chat.quietSeconds": "{{count}}s without new output";
         readonly "chat.quietMinutes": "{{count}} min without new output";
+        readonly "chat.refreshingThread": "Refreshing…";
+        readonly "chat.refreshingProgress": "Refreshing latest progress…";
+        readonly "chat.showEarlierTurnItems": "Show {{count}} earlier steps";
         readonly "chat.countSeparator": ", ";
         readonly "chat.errorRateLimit": "The model service reports its usage limit is reached; this turn did not run.";
         readonly "chat.errorModelNotFound": "The model is not available to this harness.";
@@ -32014,6 +32023,9 @@ declare const resources: {
         "chat.copyAgentReply": "复制智能体回复";
         "chat.quietSeconds": "{{count}} 秒无新输出";
         "chat.quietMinutes": "{{count}} 分钟无新输出";
+        "chat.refreshingThread": "正在刷新…";
+        "chat.refreshingProgress": "正在刷新最新进度…";
+        "chat.showEarlierTurnItems": "展开更早的 {{count}} 步";
         "chat.countSeparator": "，";
         "chat.errorRateLimit": "模型服务提示已达到用量上限，这一轮没有运行。";
         "chat.errorModelNotFound": "这个 Harness 用不了所选的模型。";

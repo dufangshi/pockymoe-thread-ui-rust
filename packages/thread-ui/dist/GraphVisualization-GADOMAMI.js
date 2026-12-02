@@ -1,6 +1,6 @@
 import {
   useI18n
-} from "./chunk-QEVDF7P6.js";
+} from "./chunk-SYEXCWHA.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/graph-chat/GraphVisualization.tsx

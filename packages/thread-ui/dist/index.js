@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-Z3BPTDVI.js";
+} from "./chunk-VL4TATOW.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-XNZ7NZCM.js";
+} from "./chunk-MVJZVSC4.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -74,7 +74,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-7OCOCXXQ.js";
+} from "./chunk-AOUQN655.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -104,7 +104,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-QEVDF7P6.js";
+} from "./chunk-SYEXCWHA.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -155,7 +155,7 @@ styleInject(`[data-agent] {
 styleInject('.thread-ui-shell,\n.thread-graph-dialog {\n  color-scheme: light;\n  --radius: 0.625rem;\n  --background: oklch(1 0 0);\n  --foreground: oklch(0.145 0 0);\n  --card: oklch(1 0 0);\n  --card-foreground: oklch(0.145 0 0);\n  --popover: oklch(1 0 0);\n  --popover-foreground: oklch(0.145 0 0);\n  --primary: oklch(0.205 0 0);\n  --primary-foreground: oklch(0.985 0 0);\n  --secondary: oklch(0.97 0 0);\n  --secondary-foreground: oklch(0.205 0 0);\n  --muted: oklch(0.97 0 0);\n  --muted-foreground: oklch(0.556 0 0);\n  --accent: oklch(0.97 0 0);\n  --accent-foreground: oklch(0.205 0 0);\n  --destructive: oklch(0.577 0.245 27.325);\n  --border: oklch(0.922 0 0);\n  --input: oklch(0.922 0 0);\n  --ring: oklch(0.708 0 0);\n  --sidebar: oklch(0.985 0 0);\n  --sidebar-foreground: oklch(0.145 0 0);\n  --sidebar-accent: oklch(0.97 0 0);\n  --sidebar-accent-foreground: oklch(0.205 0 0);\n  --sidebar-border: oklch(0.922 0 0);\n  --thread-gc-bg: oklch(0.965 0.006 220);\n  --thread-gc-panel: oklch(0.988 0.004 220);\n  --thread-gc-workspace: oklch(0.95 0.008 220);\n  --thread-gc-surface: oklch(0.925 0.011 220);\n  --thread-gc-muted: oklch(0.9 0.012 220);\n  --thread-gc-hover: oklch(0.92 0.016 220);\n  --thread-gc-border: oklch(0.85 0.014 220);\n  --thread-gc-border-strong: oklch(0.77 0.02 220);\n  --thread-gc-border-contrast: oklch(0.62 0.026 220);\n  --thread-gc-fg: oklch(0.22 0.012 235);\n  --thread-gc-fg-soft: oklch(0.38 0.018 235);\n  --thread-gc-fg-muted: oklch(0.5 0.02 235);\n  --thread-gc-primary: oklch(0.7 0.145 76);\n  --thread-gc-primary-hover: oklch(0.65 0.15 72);\n  --thread-gc-primary-fg: oklch(0.19 0.025 76);\n  --thread-gc-accent-soft: oklch(0.93 0.04 76);\n  --thread-gc-accent-strong: oklch(0.48 0.12 70);\n  --thread-gc-accent-border: oklch(0.67 0.11 76);\n  --thread-gc-shadow: none;\n  --theme-bg: var(--thread-gc-bg);\n  --theme-panel: var(--thread-gc-panel);\n  --theme-surface: var(--thread-gc-workspace);\n  --theme-surface-strong: var(--thread-gc-surface);\n  --theme-muted: var(--thread-gc-muted);\n  --theme-hover: var(--thread-gc-hover);\n  --theme-border: var(--thread-gc-border);\n  --theme-border-strong: var(--thread-gc-border-strong);\n  --theme-border-contrast: var(--thread-gc-border-contrast);\n  --theme-fg: var(--thread-gc-fg);\n  --theme-fg-soft: var(--thread-gc-fg-soft);\n  --theme-fg-muted: var(--thread-gc-fg-muted);\n  --theme-accent-solid: var(--thread-gc-primary);\n  --theme-accent-solid-hover: var(--thread-gc-primary-hover);\n  --theme-accent-solid-fg: var(--thread-gc-primary-fg);\n  --theme-accent-soft: var(--thread-gc-accent-soft);\n  --theme-accent-strong: var(--thread-gc-accent-strong);\n  --theme-accent-border: var(--thread-gc-accent-border);\n  --theme-shadow: var(--thread-gc-shadow);\n  --git-lane-1: #0b8a5a;\n  --git-lane-2: #2563eb;\n  --git-lane-3: #d97706;\n  --git-lane-4: #9333ea;\n  --git-lane-5: #dc2626;\n  --git-lane-6: #0891b2;\n  --git-lane-fg: #ffffff;\n  --git-graph-radius: 8px;\n  background: var(--theme-bg);\n  color: var(--theme-fg);\n  isolation: isolate;\n  font-family:\n    -apple-system,\n    BlinkMacSystemFont,\n    "Segoe UI",\n    system-ui,\n    ui-sans-serif,\n    "Noto Sans CJK SC",\n    "Noto Sans SC",\n    "Microsoft YaHei",\n    "PingFang SC",\n    "Hiragino Sans GB",\n    sans-serif;\n}\n.thread-graph-dialog {\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-viewport-constrained {\n  height: 100svh;\n  max-height: 100svh;\n  min-height: 0;\n  overflow: hidden;\n  overscroll-behavior: none;\n}\n.thread-ui-shell.thread-ui-theme-dark,\n.thread-ui-shell[data-theme-effective=dark],\n:root[data-theme-effective=dark] .thread-ui-shell,\n.thread-ui-shell.dark,\n.thread-ui-shell[data-theme=dark],\n.thread-ui-shell[data-theme-mode=dark],\n.thread-ui-shell[data-theme-mode=system][data-system-theme=dark],\n.thread-graph-dialog[data-theme-effective=dark],\n.thread-graph-dialog[data-theme-mode=dark],\n.thread-graph-dialog[data-theme-mode=system][data-system-theme=dark] {\n  color-scheme: dark;\n  --background: oklch(0.145 0 0);\n  --foreground: oklch(0.985 0 0);\n  --card: oklch(0.205 0 0);\n  --card-foreground: oklch(0.985 0 0);\n  --popover: oklch(0.205 0 0);\n  --popover-foreground: oklch(0.985 0 0);\n  --primary: oklch(0.922 0 0);\n  --primary-foreground: oklch(0.205 0 0);\n  --secondary: oklch(0.269 0 0);\n  --secondary-foreground: oklch(0.985 0 0);\n  --muted: oklch(0.269 0 0);\n  --muted-foreground: oklch(0.708 0 0);\n  --accent: oklch(0.269 0 0);\n  --accent-foreground: oklch(0.985 0 0);\n  --destructive: oklch(0.704 0.191 22.216);\n  --border: oklch(1 0 0 / 10%);\n  --input: oklch(1 0 0 / 15%);\n  --ring: oklch(0.556 0 0);\n  --sidebar: oklch(0.205 0 0);\n  --sidebar-foreground: oklch(0.985 0 0);\n  --sidebar-accent: oklch(0.269 0 0);\n  --sidebar-accent-foreground: oklch(0.985 0 0);\n  --sidebar-border: oklch(1 0 0 / 10%);\n  --thread-gc-bg: oklch(0.155 0.008 95);\n  --thread-gc-panel: oklch(0.19 0.009 95);\n  --thread-gc-workspace: oklch(0.175 0.008 95);\n  --thread-gc-surface: oklch(0.22 0.01 95);\n  --thread-gc-muted: oklch(0.245 0.01 95);\n  --thread-gc-hover: oklch(0.255 0.013 90);\n  --thread-gc-border: oklch(0.285 0.012 95);\n  --thread-gc-border-strong: oklch(0.34 0.015 95);\n  --thread-gc-border-contrast: oklch(0.45 0.018 95);\n  --thread-gc-fg: oklch(0.94 0.008 90);\n  --thread-gc-fg-soft: oklch(0.79 0.012 90);\n  --thread-gc-fg-muted: oklch(0.64 0.014 90);\n  --thread-gc-primary: oklch(0.78 0.14 76);\n  --thread-gc-primary-hover: oklch(0.83 0.13 76);\n  --thread-gc-primary-fg: oklch(0.19 0.025 76);\n  --thread-gc-accent-soft: oklch(0.265 0.04 76);\n  --thread-gc-accent-strong: oklch(0.84 0.115 76);\n  --thread-gc-accent-border: oklch(0.48 0.085 76);\n  --thread-gc-shadow: none;\n  --git-lane-1: #34d399;\n  --git-lane-2: #60a5fa;\n  --git-lane-3: #fbbf24;\n  --git-lane-4: #c084fc;\n  --git-lane-5: #fb7185;\n  --git-lane-6: #22d3ee;\n  --git-lane-fg: #06140d;\n}\n.thread-ui-shell *,\n.thread-ui-shell *::before,\n.thread-ui-shell *::after {\n  box-sizing: border-box;\n}\n.thread-ui-shell .thread-main-panel,\n.thread-ui-shell .thread-detail-surface,\n.thread-ui-shell .thread-sidebar-surface,\n.thread-ui-shell .thread-workspace-panel,\n.thread-ui-shell .thread-workspace-card {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-sidebar-surface {\n  background: color-mix(in oklch, var(--theme-panel) 92%, var(--theme-surface));\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-rooms-surface,\n.thread-ui-shell .thread-topbar-surface {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-rooms-surface,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-rooms-surface,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-graph-rooms-surface,\n.thread-ui-shell.dark .thread-graph-rooms-surface,\n.thread-ui-shell.thread-ui-theme-dark .thread-topbar-surface,\n.thread-ui-shell[data-theme-effective=dark] .thread-topbar-surface,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-topbar-surface,\n.thread-ui-shell.dark .thread-topbar-surface {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: none;\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-rooms-surface,\n:root[data-theme-effective=light] .thread-ui-shell .thread-graph-rooms-surface,\n.thread-ui-shell[data-theme-effective=light] .thread-topbar-surface,\n:root[data-theme-effective=light] .thread-ui-shell .thread-topbar-surface {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: none;\n}\n.thread-ui-shell[data-theme-effective=dark] .thread-mobile-scrim,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-mobile-scrim,\n.thread-ui-shell.thread-ui-theme-dark .thread-mobile-scrim,\n.thread-ui-shell.dark .thread-mobile-scrim {\n  background: rgb(0 0 0 / 0.55);\n}\n.thread-ui-shell .thread-shell-frame {\n  display: block;\n  height: 100%;\n  min-height: 0;\n  width: 100%;\n}\n.thread-ui-shell .thread-rooms-rail {\n  transform: none;\n  translate: -100% 0;\n  overflow-x: hidden;\n}\n.thread-ui-shell .thread-rooms-rail.translate-x-0 {\n  transform: none;\n  translate: 0 0;\n}\n.thread-ui-shell .thread-shell-main {\n  height: 100%;\n  width: 100%;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n.thread-ui-shell .thread-shell-card {\n  border-color: transparent;\n}\n.thread-ui-shell .thread-desktop-only-flex,\n.thread-ui-shell .thread-desktop-only-inline-flex,\n.thread-ui-shell .thread-mobile-chat-hidden,\n.thread-ui-shell .thread-mobile-workspace-hidden {\n  display: none;\n}\n.thread-ui-shell .thread-mobile-only-block {\n  display: block;\n}\n.thread-ui-shell .thread-mobile-only-grid {\n  display: grid;\n}\n.thread-ui-shell .thread-mobile-only-inline-flex {\n  display: inline-flex;\n}\n.thread-ui-shell .thread-main-panel,\n.thread-ui-shell .thread-shell-card {\n  height: 100%;\n  min-height: 0;\n}\n.thread-ui-shell .thread-topbar-surface {\n  min-height: 3.5rem;\n}\n.thread-ui-shell .thread-icon-button,\n.thread-ui-shell .thread-secondary-action {\n  border-color: var(--theme-border);\n  background: transparent;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-icon-button:active,\n.thread-ui-shell .thread-secondary-action:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-icon-button:hover,\n  .thread-ui-shell .thread-secondary-action:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-topbar-meta-row {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell button.thread-topbar-meta-row:active {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell button.thread-topbar-meta-row:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-topbar-meta-row[aria-expanded=true] {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-topbar-details-trigger {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-topbar-details-trigger:active,\n.thread-ui-shell .thread-topbar-details-trigger[aria-expanded=true] {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-topbar-details-trigger:hover {\n    border-color: var(--theme-border-strong);\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-topbar-details-popover {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: var(--theme-shadow);\n}\n.thread-ui-shell .thread-topbar-meta-row .font-mono {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell button.thread-topbar-meta-row:active .font-mono {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell button.thread-topbar-meta-row:hover .font-mono {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-topbar-actions {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-topbar-actions > * {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.25rem;\n}\n.thread-ui-shell .thread-graph-topbar-actions button,\n.thread-ui-shell .thread-graph-topbar-actions a {\n  min-width: 2rem;\n  height: 2rem;\n  border-radius: 0.375rem;\n  border-color: transparent;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-topbar-actions button:active,\n.thread-ui-shell .thread-graph-topbar-actions a:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-topbar-actions button:hover,\n  .thread-ui-shell .thread-graph-topbar-actions a:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-topbar-actions button:disabled,\n.thread-ui-shell .thread-graph-topbar-actions a[aria-disabled=true] {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n.thread-ui-shell .thread-graph-dialog,\n.thread-graph-dialog {\n  border-color: var(--theme-border);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-settings-dialog,\n.thread-graph-settings-dialog,\n.thread-graph-create-thread-dialog {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-graph-create-thread-overlay {\n  backdrop-filter: blur(6px);\n}\n@media (max-width: 639px) {\n  .thread-graph-dialog.thread-graph-create-thread-dialog[data-slot=dialog-content] {\n    left: 0;\n    right: 0;\n    top: auto;\n    bottom: 0;\n    width: 100%;\n    max-width: none;\n    max-height: calc(100dvh - 24px);\n    transform: none;\n    translate: none;\n    border-radius: 18px 18px 0 0;\n    padding: 20px 20px max(20px, env(safe-area-inset-bottom));\n    animation: thread-create-enter 180ms ease-out;\n  }\n}\n@keyframes thread-create-enter {\n  from {\n    opacity: 0;\n    bottom: -24px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-graph-create-thread-dialog[data-slot=dialog-content] {\n    animation: none;\n  }\n}\n.thread-ui-shell .thread-graph-settings-dialog [data-slot=dialog-description],\n.thread-graph-settings-dialog [data-slot=dialog-description],\n.thread-graph-create-thread-dialog [data-slot=dialog-description] {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-settings-dialog [data-slot=dialog-close],\n.thread-graph-settings-dialog [data-slot=dialog-close],\n.thread-graph-create-thread-dialog [data-slot=dialog-close] {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-settings-dialog [data-slot=dialog-close]:active,\n.thread-graph-settings-dialog [data-slot=dialog-close]:active,\n.thread-graph-create-thread-dialog [data-slot=dialog-close]:active {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-settings-dialog [data-slot=dialog-close]:hover,\n  .thread-graph-settings-dialog [data-slot=dialog-close]:hover,\n  .thread-graph-create-thread-dialog [data-slot=dialog-close]:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-settings-card,\n.thread-ui-shell .thread-graph-theme-mode-group,\n.thread-ui-shell .thread-graph-settings-tabs,\n.thread-graph-settings-dialog .thread-graph-settings-card,\n.thread-graph-settings-dialog .thread-graph-theme-mode-group,\n.thread-graph-settings-dialog .thread-graph-settings-tabs {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-theme-mode-button,\n.thread-ui-shell .thread-graph-settings-tab-button,\n.thread-graph-settings-dialog .thread-graph-theme-mode-button,\n.thread-graph-settings-dialog .thread-graph-settings-tab-button {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-theme-mode-button:active:not(:disabled),\n.thread-ui-shell .thread-graph-settings-tab-button:active:not(:disabled),\n.thread-graph-settings-dialog .thread-graph-theme-mode-button:active:not(:disabled),\n.thread-graph-settings-dialog .thread-graph-settings-tab-button:active:not(:disabled) {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-theme-mode-button:hover:not(:disabled),\n  .thread-ui-shell .thread-graph-settings-tab-button:hover:not(:disabled),\n  .thread-graph-settings-dialog .thread-graph-theme-mode-button:hover:not(:disabled),\n  .thread-graph-settings-dialog .thread-graph-settings-tab-button:hover:not(:disabled) {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-theme-mode-button.is-selected,\n.thread-ui-shell .thread-graph-settings-tab-button.is-active,\n.thread-graph-settings-dialog .thread-graph-theme-mode-button.is-selected,\n.thread-graph-settings-dialog .thread-graph-settings-tab-button.is-active {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);\n}\n.thread-ui-shell .thread-graph-theme-mode-button:disabled,\n.thread-ui-shell .thread-graph-settings-tab-button:disabled,\n.thread-graph-settings-dialog .thread-graph-theme-mode-button:disabled,\n.thread-graph-settings-dialog .thread-graph-settings-tab-button:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.thread-graph-settings-dialog .thread-graph-settings-body {\n  max-height: min(62vh, 42rem);\n  color: var(--theme-fg);\n}\n.thread-graph-settings-dialog .thread-graph-settings-global-content {\n  color: var(--theme-fg);\n}\n.thread-graph-settings-dialog .thread-graph-settings-body dt,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-stone-500,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-slate-500,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-stone-400,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-slate-400 {\n  color: var(--theme-fg-muted) !important;\n}\n.thread-graph-settings-dialog .thread-graph-settings-body dd,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-stone-100,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-stone-200,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-stone-300,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-slate-100,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-slate-200,\n.thread-graph-settings-dialog .thread-graph-settings-body .text-slate-300 {\n  color: var(--theme-fg) !important;\n}\n.thread-graph-settings-dialog .thread-graph-settings-body .bg-stone-950,\n.thread-graph-settings-dialog .thread-graph-settings-body .bg-stone-900,\n.thread-graph-settings-dialog .thread-graph-settings-body .bg-slate-950,\n.thread-graph-settings-dialog .thread-graph-settings-body .bg-slate-900 {\n  background: var(--theme-surface-strong) !important;\n}\n.thread-graph-settings-dialog .thread-graph-settings-body .border-stone-800,\n.thread-graph-settings-dialog .thread-graph-settings-body .border-stone-700,\n.thread-graph-settings-dialog .thread-graph-settings-body .border-slate-800,\n.thread-graph-settings-dialog .thread-graph-settings-body .border-slate-700 {\n  border-color: var(--theme-border) !important;\n}\n.thread-graph-create-thread-input {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-graph-create-thread-input::placeholder {\n  color: var(--theme-fg-muted);\n}\n.thread-graph-create-thread-input:focus {\n  border-color: var(--theme-border-contrast);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-border-contrast) 18%, transparent);\n}\n.thread-graph-create-thread-submit {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.thread-graph-create-thread-submit:active:not(:disabled) {\n  background: var(--theme-accent-solid-hover);\n}\n@media (hover: hover) {\n  .thread-graph-create-thread-submit:hover:not(:disabled) {\n    background: var(--theme-accent-solid-hover);\n  }\n}\n.thread-ui-shell .ui-action-danger {\n  border: 1px solid color-mix(in oklch, rgb(244 63 94) 48%, var(--theme-border));\n  background: color-mix(in oklch, rgb(244 63 94) 18%, var(--theme-panel));\n  color: color-mix(in oklch, rgb(254 226 226) 86%, var(--theme-fg));\n}\n.thread-ui-shell .ui-action-danger:active {\n  background: color-mix(in oklch, rgb(244 63 94) 26%, var(--theme-panel));\n  color: rgb(254 226 226);\n}\n@media (hover: hover) {\n  .thread-ui-shell .ui-action-danger:hover {\n    background: color-mix(in oklch, rgb(244 63 94) 26%, var(--theme-panel));\n    color: rgb(254 226 226);\n  }\n}\n.thread-ui-shell .thread-mobile-segment {\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-mobile-segment:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-mobile-segment:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-mobile-segment.is-active {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.thread-ui-shell .thread-sidebar-card {\n  border-color: transparent;\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-graph-room-card {\n  border-color: transparent;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  box-shadow: none;\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-room-card {\n  border-color: transparent;\n  background: transparent;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-sidebar-card:active {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-sidebar-card:hover {\n    border-color: var(--theme-border);\n    background: var(--theme-panel);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-room-card:active {\n  border-color: transparent;\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-room-card:hover {\n    border-color: transparent;\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-room-card:active {\n  border-color: transparent;\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell[data-theme-effective=light] .thread-graph-room-card:hover {\n    border-color: transparent;\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-sidebar-card-active {\n  border-color: var(--theme-accent-solid);\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n  box-shadow: 0 12px 30px oklch(0.22 0.024 255 / 0.18);\n}\n.thread-ui-shell .thread-graph-room-card.is-active {\n  border-color: var(--theme-border);\n  background: var(--theme-muted);\n  color: var(--theme-fg);\n  box-shadow: none;\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-room-card.is-active {\n  border-color: var(--theme-border);\n  background: var(--theme-muted);\n  color: var(--theme-fg);\n  box-shadow: none;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card.is-active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card.is-active,\n.thread-ui-shell.dark .thread-graph-room-card.is-active {\n  border-color: var(--theme-border);\n  background: var(--theme-muted);\n  color: var(--theme-fg);\n  box-shadow: none;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card,\n.thread-ui-shell.dark .thread-graph-room-card {\n  border-color: transparent;\n  background: transparent;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card:active,\n.thread-ui-shell.dark .thread-graph-room-card:active {\n  border-color: transparent;\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card:hover,\n  .thread-ui-shell.dark .thread-graph-room-card:hover {\n    border-color: transparent;\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-sidebar-card-icon {\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-room-card-icon {\n  border: 1px solid var(--theme-border);\n  background: transparent;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-room-card-icon {\n  background: transparent;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-sidebar-card-icon.is-active {\n  background: color-mix(in oklch, var(--theme-accent-solid-fg) 16%, transparent);\n  color: var(--theme-accent-solid-fg);\n}\n.thread-ui-shell .thread-graph-room-card-icon.is-active {\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-room-card-icon.is-active {\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card-icon.is-active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card-icon.is-active,\n.thread-ui-shell.dark .thread-graph-room-card-icon.is-active {\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card-icon,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card-icon,\n.thread-ui-shell.dark .thread-graph-room-card-icon {\n  background: transparent;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-sidebar-card-active .thread-sidebar-card-title,\n.thread-ui-shell .thread-sidebar-card-active p,\n.thread-ui-shell .thread-sidebar-card-active span,\n.thread-ui-shell .thread-sidebar-card-active button,\n.thread-ui-shell .thread-graph-room-card.is-active .thread-graph-room-card-title,\n.thread-ui-shell .thread-graph-room-card.is-active p,\n.thread-ui-shell .thread-graph-room-card.is-active button {\n  color: inherit;\n}\n.thread-ui-shell .thread-card-quiet-button {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-card-quiet-button:active {\n  background: color-mix(in oklch, var(--theme-hover) 80%, transparent);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-card-quiet-button:hover {\n    background: color-mix(in oklch, var(--theme-hover) 80%, transparent);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-card-session-copy-button {\n  opacity: 0;\n}\n.thread-ui-shell .thread-composer-pending-queue {\n  border-color: var(--theme-border);\n  background: color-mix(in srgb, var(--theme-panel) 94%, transparent);\n  box-shadow: 0 8px 24px color-mix(in srgb, var(--app-bg) 18%, transparent);\n}\n.thread-ui-shell .thread-composer-upload {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  width: 100%;\n  max-width: 56rem;\n  margin: 0 auto 0.5rem;\n  padding: 6px 6px 8px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 0.75rem;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-composer-upload-line {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-height: 28px;\n  font-size: 13px;\n}\n.thread-ui-shell .thread-composer-upload-name {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n.thread-ui-shell .thread-composer-upload-preview {\n  margin: 0;\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell .thread-composer-upload-preview > span {\n  margin-right: 4px;\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-upload small {\n  flex: none;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-composer-upload-cancel {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 28px;\n  height: 28px;\n  border-radius: 0.5rem;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-upload-cancel:focus-visible {\n  background: var(--theme-border);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-upload-cancel:hover {\n    background: var(--theme-border);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-composer-upload [role=progressbar] {\n  position: relative;\n  height: 4px;\n  margin-right: 6px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-composer-upload [role=progressbar] > span {\n  position: absolute;\n  inset: 0 auto 0 0;\n  border-radius: inherit;\n  background: var(--theme-accent-solid);\n  transition: width 160ms linear;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-ui-shell .thread-composer-upload [role=progressbar] > span {\n    transition: none;\n  }\n}\n.thread-ui-shell .thread-composer-pending-row {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-composer-steer-button {\n  border-color: color-mix(in srgb, var(--theme-accent) 35%, var(--theme-border));\n  background: color-mix(in srgb, var(--theme-accent) 10%, var(--theme-surface));\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-steer-button:active:not(:disabled) {\n  background: color-mix(in srgb, var(--theme-accent) 18%, var(--theme-surface));\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-steer-button:hover:not(:disabled) {\n    background: color-mix(in srgb, var(--theme-accent) 18%, var(--theme-surface));\n  }\n}\n.thread-ui-shell .thread-composer-queue-edit {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-queue-edit:active:not(:disabled) {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-queue-edit:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.thread-ui-shell .thread-composer-pending-text {\n  cursor: pointer;\n  border-radius: 6px;\n}\n.thread-ui-shell .thread-composer-pending-text:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-composer-pending-source {\n  font-weight: 600;\n  color: var(--theme-fg-soft, var(--theme-fg-muted));\n}\n.thread-ui-shell .thread-composer-wakes {\n  position: relative;\n  display: inline-flex;\n}\n.thread-ui-shell .thread-composer-wakes-bell {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 30px;\n  height: 30px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-wakes-bell svg {\n  width: 15px;\n  height: 15px;\n}\n.thread-ui-shell .thread-composer-wakes-bell::after {\n  content: "";\n  position: absolute;\n  inset: -7px;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-wakes-bell:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-composer-wakes-bell[aria-expanded=true] {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-wakes-bell:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-composer-wakes-count {\n  position: absolute;\n  top: -5px;\n  right: -6px;\n  min-width: 16px;\n  height: 16px;\n  padding: 0 4px;\n  border-radius: 999px;\n  background: var(--theme-accent-solid, var(--theme-accent));\n  color: var(--theme-accent-solid-fg, var(--theme-panel));\n  font-size: 10px;\n  font-weight: 700;\n  line-height: 16px;\n  text-align: center;\n}\n.thread-ui-shell .thread-composer-wakes-panel {\n  position: absolute;\n  bottom: calc(100% + 8px);\n  left: 0;\n  z-index: 95;\n  width: max-content;\n  min-width: 220px;\n  max-width: min(340px, calc(100vw - 24px));\n  padding: 8px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);\n  font-size: 12px;\n  line-height: 1.5;\n}\n.thread-ui-shell .thread-composer-error-tag.flex-row-reverse .thread-composer-wakes-panel {\n  left: auto;\n  right: 0;\n}\n.thread-ui-shell .thread-composer-wakes-title {\n  margin: 0 0 4px;\n  font-weight: 600;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-wakes-group {\n  display: grid;\n  gap: 3px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.thread-ui-shell .thread-composer-wakes-group + .thread-composer-wakes-group {\n  margin-top: 6px;\n  padding-top: 6px;\n  border-top: 1px solid var(--theme-border);\n}\n.thread-ui-shell .thread-composer-wakes-group li {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.thread-ui-shell .thread-composer-wakes-name {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 500;\n}\n.thread-ui-shell .thread-composer-wakes-group[data-kind=mail] li {\n  align-items: flex-start;\n}\n.thread-ui-shell .thread-composer-wakes-group[data-kind=mail] .thread-composer-wakes-name {\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n.thread-ui-shell .thread-composer-wakes-mail {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  margin-top: 2px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-wakes-state {\n  margin-left: auto;\n  padding-left: 8px;\n  flex: none;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-wakes-hint {\n  margin: 8px 0 0;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.thread-ui-shell .thread-composer-queue-remove {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-queue-remove:active:not(:disabled) {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-queue-remove:hover:not(:disabled) {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-composer-pending-queue {\n    margin-bottom: 0.375rem;\n    border-radius: 0.75rem;\n  }\n  .thread-ui-shell .thread-composer-pending-row {\n    min-height: 2.75rem;\n  }\n  .thread-ui-shell .thread-composer-upload-cancel {\n    width: 36px;\n    height: 36px;\n  }\n}\n.thread-ui-shell .thread-card-session-copy-button:focus-visible,\n.thread-ui-shell .thread-card-session-copy-button:active {\n  opacity: 1;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-room-card:hover .thread-card-session-copy-button {\n    opacity: 1;\n  }\n}\n.thread-ui-shell .thread-card-danger-button {\n  color: oklch(0.62 0.16 25);\n}\n.thread-ui-shell .thread-card-danger-button:active {\n  background: rgb(254 226 226);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-card-danger-button:hover {\n    background: rgb(254 226 226);\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-card-danger-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-card-danger-button:active,\n.thread-ui-shell.dark .thread-card-danger-button:active {\n  background: rgb(127 29 29 / 0.32);\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-card-danger-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-card-danger-button:hover,\n  .thread-ui-shell.dark .thread-card-danger-button:hover {\n    background: rgb(127 29 29 / 0.32);\n  }\n}\n.thread-ui-shell .thread-new-thread-button,\n.thread-ui-shell .thread-graph-new-room-button {\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-new-room-strip {\n  border-color: var(--theme-border);\n}\n.thread-ui-shell .thread-graph-new-room-button {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n  transition: background-color 160ms ease, transform 160ms ease;\n}\n.thread-ui-shell .thread-graph-new-room-button:active {\n  background: var(--theme-accent-solid-hover);\n  transform: translateY(-1px);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-new-room-button:hover {\n    background: var(--theme-accent-solid-hover);\n    transform: translateY(-1px);\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-new-room-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-new-room-button,\n.thread-ui-shell.dark .thread-graph-new-room-button {\n  border: 1px solid #343b48;\n  background: #222733;\n  color: rgb(241 245 249);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-new-room-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-new-room-button:active,\n.thread-ui-shell.dark .thread-graph-new-room-button:active {\n  border-color: #465164;\n  background: #2b313d;\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-graph-new-room-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-graph-new-room-button:hover,\n  .thread-ui-shell.dark .thread-graph-new-room-button:hover {\n    border-color: #465164;\n    background: #2b313d;\n  }\n}\n.thread-graph-settings-dialog {\n  display: block;\n  max-height: calc(100dvh - 2rem);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  -webkit-overflow-scrolling: touch;\n  touch-action: pan-y;\n}\n.thread-graph-settings-dialog > * + * {\n  margin-top: 1rem;\n}\n.thread-graph-settings-dialog .thread-graph-settings-body {\n  max-height: none;\n  overflow: visible;\n}\n.thread-graph-settings-dialog .thread-graph-settings-global-content {\n  overflow: visible;\n}\n.thread-ui-shell .thread-topbar-details-popover {\n  overflow-wrap: anywhere;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-topbar-details-popover {\n    position: fixed;\n    left: 0.75rem;\n    right: 0.75rem;\n    top: calc(3rem + env(safe-area-inset-top) + 0.5rem);\n    width: auto;\n    max-height: calc(100dvh - 5rem);\n    overflow-y: auto;\n  }\n}\n.thread-graph-history-control {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  max-width: var(--matter-reading-width, 52rem);\n  margin: 0 auto;\n  padding: 10px 28px 2px;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.thread-history-rule {\n  flex: 1;\n  height: 1px;\n  background: var(--theme-border);\n}\n.thread-history-earlier,\n.thread-history-all {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 28px;\n  padding: 0 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-soft);\n}\n.thread-history-all {\n  border-color: transparent;\n  background: none;\n}\n@media (max-width: 639px) {\n  .thread-graph-history-control {\n    padding-inline: 9px;\n  }\n  .thread-history-earlier,\n  .thread-history-all {\n    min-height: 36px;\n  }\n}\n.thread-history-earlier:active {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-history-earlier:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-history-earlier:active .thread-history-arrow {\n  transform: translateY(-3px);\n}\n.thread-history-arrow {\n  display: inline-block;\n  transition: transform 220ms cubic-bezier(.2, 1.6, .4, 1);\n}\n.thread-history-earlier[aria-busy=true] .thread-history-arrow {\n  animation: history-lift 900ms ease-in-out infinite;\n}\n@keyframes history-lift {\n  50% {\n    transform: translateY(-4px);\n    opacity: .45;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-history-arrow {\n    animation: none !important;\n    transition: none;\n  }\n}\n.thread-ui-shell .tab-scroll-surface {\n  position: relative;\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n}\n.thread-ui-shell :is(.matter-thread-tabs, .thread-graph-editor-tabs) {\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: none;\n  overscroll-behavior-x: contain;\n  touch-action: pan-x;\n}\n.thread-ui-shell :is(.matter-thread-tabs, .thread-graph-editor-tabs)::-webkit-scrollbar {\n  display: none;\n}\n.thread-ui-shell .tab-scroll-surface::before,\n.thread-ui-shell .tab-scroll-surface::after {\n  position: absolute;\n  z-index: 2;\n  inset-block: 0;\n  width: 18px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  pointer-events: none;\n  opacity: 0;\n  color: var(--theme-fg-muted);\n  font-size: 15px;\n  text-shadow: 0 0 3px var(--theme-surface);\n  content: "";\n}\n.thread-ui-shell .tab-scroll-surface::before {\n  left: 0;\n  content: "\\2039";\n  background:\n    linear-gradient(\n      to right,\n      var(--theme-surface) 20%,\n      transparent);\n}\n.thread-ui-shell .tab-scroll-surface::after {\n  right: 0;\n  content: "\\203a";\n  background:\n    linear-gradient(\n      to left,\n      var(--theme-surface) 20%,\n      transparent);\n}\n.thread-ui-shell .tab-scroll-surface[data-overflow-start=true]::before,\n.thread-ui-shell .tab-scroll-surface[data-overflow-end=true]::after {\n  opacity: 1;\n}\n.thread-ui-shell .tab-scroll-surface[data-overflow-end=true],\n.thread-ui-shell .tab-scroll-surface[data-overflow-start=true] {\n  box-shadow: inset 0 1px color-mix(in srgb, var(--theme-border-strong) 55%, transparent);\n}\n.thread-ui-shell .tab-scroll-surface:has(> .tab-scroll-button)::before,\n.thread-ui-shell .tab-scroll-surface:has(> .tab-scroll-button)::after {\n  content: none;\n}\n.thread-ui-shell .tab-scroll-button {\n  position: absolute;\n  z-index: 3;\n  inset-block: 0;\n  width: 24px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border: 0;\n  color: var(--theme-fg-muted);\n  cursor: pointer;\n}\n.thread-ui-shell .tab-scroll-button[data-edge=start] {\n  left: 0;\n  background:\n    linear-gradient(\n      to right,\n      var(--theme-surface) 55%,\n      transparent);\n}\n.thread-ui-shell .tab-scroll-button[data-edge=end] {\n  right: 0;\n  background:\n    linear-gradient(\n      to left,\n      var(--theme-surface) 55%,\n      transparent);\n}\n.thread-ui-shell .tab-scroll-button:active {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .tab-scroll-button:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .tab-scroll-button > svg {\n  width: 15px;\n  height: 15px;\n}\n.thread-ui-shell .workspace-tab-scroll[data-overflow-start=true] > .thread-graph-editor-tabs {\n  margin-left: 22px;\n}\n.thread-ui-shell .workspace-tab-scroll[data-overflow-end=true] > .thread-graph-editor-tabs {\n  margin-right: 22px;\n}\n.thread-ui-shell .workspace-tab-scroll > .tab-scroll-button {\n  width: 22px;\n  background: var(--theme-panel);\n}\n.thread-ui-shell .workspace-tab-scroll > .tab-scroll-button[data-edge=start] {\n  border-right: 1px solid var(--theme-border);\n}\n.thread-ui-shell .workspace-tab-scroll > .tab-scroll-button[data-edge=end] {\n  border-left: 1px solid var(--theme-border);\n}\n.thread-ui-shell .matter-tab-scroll[data-overflow-start=true] {\n  padding-left: 24px;\n}\n.thread-ui-shell .matter-tab-scroll[data-overflow-end=true] {\n  padding-right: 24px;\n}\n.thread-ui-shell .matter-tab-scroll > .tab-scroll-button {\n  background: none;\n}\n.thread-ui-shell .matter-tab-scroll > .tab-scroll-button[data-edge=start] {\n  border-right: 1px solid var(--theme-border);\n}\n.thread-ui-shell .matter-tab-scroll > .tab-scroll-button[data-edge=end] {\n  border-left: 1px solid var(--theme-border);\n}\n');
 
 // src/styles/timeline-shell.css
-styleInject('.thread-ui-shell .thread-detail-surface {\n  border-color: transparent;\n  background: var(--theme-surface);\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-chat-panel {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-chat-panel,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-chat-panel,\n.thread-ui-shell.dark .thread-graph-chat-panel {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-scroll-container {\n  overflow-x: hidden;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-scroll-container,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-scroll-container,\n.thread-ui-shell.dark .thread-graph-scroll-container {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-scroll-content {\n  min-height: 100%;\n  padding: 1rem 0 max(0rem, calc(var(--thread-graph-chat-scroll-bottom-spacer, 0px) / var(--chat-zoom, 1)));\n}\n.thread-ui-shell .thread-graph-scroll-content,\n.thread-ui-shell .thread-graph-composer-input > :is([role=textbox], .thread-composer-placeholder) {\n  zoom: var(--chat-zoom, 1);\n}\n.thread-ui-shell .thread-graph-message-list {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n}\n.thread-ui-shell .thread-graph-message-section {\n  border-top: 0;\n}\n.thread-ui-shell .thread-graph-history-control,\n.thread-ui-shell .thread-graph-empty-state {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-empty-state.is-new-thread {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 60vh;\n  text-align: center;\n}\n.thread-ui-shell .thread-graph-empty-state.is-new-thread > svg {\n  width: 30px;\n  height: 30px;\n  margin-bottom: 4px;\n  opacity: .8;\n}\n.thread-ui-shell .thread-graph-empty-state.is-new-thread > strong {\n  color: var(--theme-fg);\n  font-size: 15px;\n  font-weight: 600;\n}\n.thread-ui-shell .thread-graph-history-button,\n.thread-ui-shell .thread-graph-turn-index {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-history-button:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-history-button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-turn {\n  border-radius: 0;\n  padding: 0.65rem 1.5rem;\n}\n.thread-ui-shell .thread-graph-turn-header {\n  display: none;\n}\n.thread-ui-shell .thread-graph-turn-time {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-worked-summary {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-worked-summary:active {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-worked-summary:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-worked-interrupted {\n  color: color-mix(in srgb, var(--theme-fg-muted) 82%, #f59e0b 18%);\n}\n.thread-ui-shell .thread-graph-worked-rule {\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-graph-turn-body {\n  margin-top: 0;\n}\n.thread-ui-shell .thread-graph-worked-summary {\n  min-height: 1.65rem;\n  padding: 0.1rem 0;\n  font-size: 0.875rem;\n  flex-wrap: wrap;\n}\n.thread-ui-shell .thread-turn-usage {\n  display: inline-flex;\n  min-width: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.35rem 0.7rem;\n  color: var(--theme-fg-muted);\n  font-size: 0.6875rem;\n  font-weight: 400;\n  line-height: 1.6;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-turn-usage-model {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-turn-usage-tokens {\n  display: inline-flex;\n  flex-wrap: wrap;\n  gap: 0.25rem 0.6rem;\n}\n.thread-ui-shell .thread-turn-usage-tokens > span {\n  white-space: nowrap;\n}\n.thread-ui-shell .thread-turn-usage-value {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-turn-usage-price,\n.thread-usage-cost .thread-turn-usage-price {\n  white-space: nowrap;\n  border: 1px solid var(--theme-border);\n  border-radius: 0.4rem;\n  padding: 0 0.35rem;\n  color: var(--theme-fg-soft);\n  background: var(--theme-panel);\n}\n.thread-ui-shell .thread-turn-usage-unavailable,\n.thread-usage-cost .thread-turn-usage-unavailable {\n  color: var(--theme-fg-muted);\n}\n.thread-usage-details {\n  border: 1px solid #484a41;\n  border-radius: 10px;\n  padding: 9px 12px;\n  color: #f2f1e9;\n  background: #252622;\n  box-shadow: 0 6px 22px #0005;\n  font-size: 12px;\n  line-height: 1.5;\n}\n.thread-usage-details [data-slot=tooltip-arrow] {\n  fill: #252622;\n}\n.thread-usage-details-total {\n  border-bottom: 1px solid #484a41;\n}\n.thread-ui-shell .thread-graph-turn-body > :not([hidden]) ~ :not([hidden]),\n.thread-ui-shell .thread-graph-turn-collapsed-summary > :not([hidden]) ~ :not([hidden]) {\n  margin-top: 0.25rem;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-graph-scroll-content {\n    padding-top: 0.5rem;\n  }\n  .thread-ui-shell .thread-graph-turn {\n    padding: 0.65rem 0.9rem;\n  }\n}\n.thread-ui-shell :where(.text-stone-100, .text-stone-200, .text-stone-300) {\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell :where(.text-stone-400, .text-stone-500, .text-stone-600) {\n  color: var(--theme-fg-muted) !important;\n}\n.thread-ui-shell :where(.border-stone-600, .border-stone-700, .border-stone-700\\/90, .border-stone-800, .border-stone-800\\/80) {\n  border-color: var(--theme-border) !important;\n}\n.thread-ui-shell :where(.bg-stone-800, .bg-stone-800\\/60, .bg-stone-800\\/80, .bg-stone-900, .bg-stone-900\\/60, .bg-stone-900\\/70, .bg-stone-900\\/72, .bg-stone-900\\/80, .bg-stone-950, .bg-stone-950\\/70, .bg-stone-950\\/90) {\n  background: var(--theme-surface-strong) !important;\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-sky-100, .text-sky-50),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-sky-100, .text-sky-50) {\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-emerald-100, .text-emerald-50),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-emerald-100, .text-emerald-50) {\n  color: rgb(21 128 61);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-rose-100, .text-rose-50),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-rose-100, .text-rose-50) {\n  color: rgb(190 24 93);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-amber-100, .text-amber-50, .text-amber-200),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-amber-100, .text-amber-50, .text-amber-200) {\n  color: rgb(120 53 15);\n}\n.thread-ui-shell[data-theme-effective=light] .text-fuchsia-100,\n:root[data-theme-effective=light] .thread-ui-shell .text-fuchsia-100 {\n  color: rgb(162 28 175);\n}\n.thread-ui-shell[data-theme-effective=light] .text-violet-100,\n:root[data-theme-effective=light] .thread-ui-shell .text-violet-100 {\n  color: rgb(109 40 217);\n}\n.thread-ui-shell[data-theme-effective=light] .text-lime-100,\n:root[data-theme-effective=light] .thread-ui-shell .text-lime-100 {\n  color: rgb(77 124 15);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.bg-sky-300\\/10, .bg-sky-300\\/15, .bg-emerald-300\\/10, .bg-emerald-300\\/15, .bg-amber-300\\/10, .bg-amber-300\\/15, .bg-rose-300\\/10, .bg-rose-300\\/15, .bg-fuchsia-300\\/10, .bg-fuchsia-300\\/15, .bg-violet-300\\/10, .bg-violet-300\\/15, .bg-lime-300\\/10, .bg-lime-300\\/15),\n:root[data-theme-effective=light] .thread-ui-shell :where(.bg-sky-300\\/10, .bg-sky-300\\/15, .bg-emerald-300\\/10, .bg-emerald-300\\/15, .bg-amber-300\\/10, .bg-amber-300\\/15, .bg-rose-300\\/10, .bg-rose-300\\/15, .bg-fuchsia-300\\/10, .bg-fuchsia-300\\/15, .bg-violet-300\\/10, .bg-violet-300\\/15, .bg-lime-300\\/10, .bg-lime-300\\/15) {\n  filter: saturate(0.72) brightness(0.97);\n}\n.thread-ui-shell .thread-token-popover {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-token-popover-row {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-token-popover-text {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-token-popover-strong {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .token-badge-in {\n  border-color: rgb(22 101 52 / 0.32);\n  background: rgb(220 252 231 / 0.72);\n  color: rgb(20 83 45);\n}\n.thread-ui-shell .token-badge-cache {\n  border-color: rgb(3 105 161 / 0.32);\n  background: rgb(224 242 254 / 0.76);\n  color: rgb(7 89 133);\n}\n.thread-ui-shell .token-badge-out {\n  border-color: rgb(109 40 217 / 0.28);\n  background: rgb(237 233 254 / 0.76);\n  color: rgb(91 33 182);\n}\n.thread-ui-shell .token-badge-reason {\n  border-color: rgb(146 64 14 / 0.28);\n  background: rgb(254 243 199 / 0.72);\n  color: rgb(120 53 15);\n}\n.thread-ui-shell .token-badge-total {\n  border-color: rgb(77 124 15 / 0.3);\n  background: rgb(236 252 203 / 0.72);\n  color: rgb(63 98 18);\n}\n.thread-ui-shell .token-badge-empty {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-surface);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-token-badge-value {\n  color: currentColor;\n}\n.thread-ui-shell[data-theme-effective=dark] .thread-token-popover,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-token-popover,\n.thread-ui-shell.thread-ui-theme-dark .thread-token-popover,\n.thread-ui-shell.dark .thread-token-popover {\n  border-color: #303642;\n  background: #171a22;\n}\n.thread-ui-shell[data-theme-effective=dark] .thread-token-popover-row,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-token-popover-row,\n.thread-ui-shell.thread-ui-theme-dark .thread-token-popover-row,\n.thread-ui-shell.dark .thread-token-popover-row {\n  border-color: #303642;\n  background: #1d222c;\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-in,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-cache,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-out,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-reason,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-total,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-in,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-cache,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-out,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-reason,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-total,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-in,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-cache,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-out,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-reason,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-total,\n.thread-ui-shell.dark .token-badge-in,\n.thread-ui-shell.dark .token-badge-cache,\n.thread-ui-shell.dark .token-badge-out,\n.thread-ui-shell.dark .token-badge-reason,\n.thread-ui-shell.dark .token-badge-total {\n  background-color: color-mix(in oklch, currentColor 12%, transparent);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-in,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-in,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-in,\n.thread-ui-shell.dark .token-badge-in {\n  color: rgb(134 239 172);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-cache,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-cache,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-cache,\n.thread-ui-shell.dark .token-badge-cache {\n  color: rgb(125 211 252);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-out,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-out,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-out,\n.thread-ui-shell.dark .token-badge-out {\n  color: rgb(196 181 253);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-reason,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-reason,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-reason,\n.thread-ui-shell.dark .token-badge-reason {\n  color: rgb(252 211 77);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-total,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-total,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-total,\n.thread-ui-shell.dark .token-badge-total {\n  color: rgb(190 242 100);\n}\n.thread-ui-shell .thread-graph-event,\n.thread-ui-shell .thread-graph-event-card,\n.thread-ui-shell .thread-graph-history-group,\n.thread-ui-shell .thread-graph-history-group-card {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-event-card,\n.thread-ui-shell .thread-graph-history-group-card {\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-event-line,\n.thread-ui-shell .thread-graph-history-group-toggle {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-history-group-list {\n  border-color: var(--theme-border);\n}\n.thread-ui-shell .thread-turn-usage-price {\n  color: var(--theme-accent, #7aaca3);\n  cursor: pointer;\n}\n@media (max-width: 640px) {\n  .thread-ui-shell .thread-turn-usage {\n    max-width: 100%;\n    flex-wrap: wrap;\n    gap: 0.4rem;\n  }\n  .thread-ui-shell .thread-turn-usage-model {\n    display: flex;\n    min-width: 0;\n  }\n  .thread-ui-shell .thread-turn-usage-model-name {\n    min-width: 0;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    overflow-wrap: normal;\n  }\n  .thread-ui-shell .thread-turn-usage-effort {\n    flex-shrink: 0;\n    white-space: pre;\n  }\n  .thread-ui-shell .thread-turn-usage-tokens > span:not(:first-child) {\n    display: none;\n  }\n  .thread-ui-shell .thread-turn-usage-tokens,\n  .thread-ui-shell .thread-turn-usage-price {\n    flex-shrink: 0;\n  }\n  .thread-ui-shell .thread-graph-worked-summary {\n    flex-wrap: wrap;\n    gap: 0.35rem;\n  }\n  .thread-ui-shell .thread-execution-step-count {\n    flex-shrink: 0;\n    white-space: nowrap;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary + .thread-graph-message {\n  margin-top: 2px;\n}\n.thread-ui-shell .shell-direct-input.shell-is-mobile,\n.single-shell-terminal.shell-is-mobile {\n  padding-bottom: 48px;\n}\n.thread-ui-shell .shell-touch-controls,\n.single-shell-terminal .shell-touch-controls {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  z-index: 30;\n  display: flex;\n  align-items: center;\n  gap: 0;\n  min-height: 48px;\n  padding: 2px 2px;\n  border-top: 1px solid var(--theme-border);\n  background: var(--theme-bg);\n  color: var(--theme-fg);\n  touch-action: manipulation;\n}\n.thread-ui-shell .shell-touch-controls > button,\n.single-shell-terminal .shell-touch-controls > button {\n  display: inline-flex;\n  flex: 1 1 0;\n  align-items: center;\n  justify-content: center;\n  min-width: 40px;\n  height: 44px;\n  border-radius: 6px;\n  font-size: 12px;\n}\n.thread-ui-shell .shell-touch-controls > button:active,\n.single-shell-terminal .shell-touch-controls > button:active {\n  background: var(--theme-hover);\n}\n.thread-ui-shell .shell-touch-controls button:disabled,\n.single-shell-terminal .shell-touch-controls button:disabled {\n  opacity: .35;\n}\n.thread-ui-shell .shell-touch-controls button[aria-pressed=true],\n.single-shell-terminal .shell-touch-controls button[aria-pressed=true] {\n  background: var(--theme-border);\n  color: var(--theme-accent, #e6ba63);\n}\n.thread-ui-shell .shell-session-popover {\n  position: absolute;\n  right: 8px;\n  bottom: calc(100% + 6px);\n  width: min(280px, 85vw);\n  max-height: 40vh;\n  overflow-y: auto;\n  padding: 6px;\n  border-radius: 12px;\n  border: 1px solid var(--theme-border);\n  background: var(--theme-bg);\n  box-shadow: 0 8px 30px #0005;\n}\n.thread-ui-shell .shell-session-popover button {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 10px;\n  text-align: left;\n  border-radius: 6px;\n}\n.thread-ui-shell .mobile-shell-direct .xterm-helper-textarea {\n  font-size: 16px !important;\n}\n.thread-ui-shell .shell-session-row {\n  display: flex;\n  align-items: center;\n  min-width: 0;\n}\n.thread-ui-shell .shell-session-row > button {\n  width: 36px;\n  flex: 0 0 36px;\n}\n.thread-ui-shell .shell-session-row > .shell-session-select {\n  width: auto;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell .shell-session-row form {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 4px;\n  width: 100%;\n}\n.thread-ui-shell .shell-session-row input:not([type=checkbox]):not([type=radio]) {\n  width: 100%;\n  padding: 8px;\n  background: var(--theme-bg);\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  font-size: 16px;\n}\n.thread-ui-shell .shell-session-row form button {\n  width: auto;\n}\n.thread-ui-shell .mobile-shell-direct .xterm-viewport {\n  z-index: 3;\n  background: transparent !important;\n  overflow-y: auto !important;\n  touch-action: pan-y;\n  overscroll-behavior-y: contain;\n  -webkit-overflow-scrolling: touch;\n}\n.thread-ui-shell .shell-chat-return {\n  position: absolute;\n  right: 20px;\n  bottom: 20px;\n  z-index: 30;\n  display: grid;\n  place-items: center;\n  width: 42px;\n  height: 42px;\n  border-radius: 50%;\n  border: 1px solid var(--theme-border);\n  color: var(--theme-fg);\n  background: var(--theme-panel);\n  box-shadow: 0 3px 12px #0002;\n}\n.thread-ui-shell .shell-chat-return:active {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .shell-chat-return:hover {\n    background: var(--theme-hover);\n  }\n}\n.thread-turn-token-speed {\n  flex-shrink: 0;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-turn-usage-tokens > span,\n.thread-ui-shell .thread-turn-token-speed {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.thread-token-metric-icon {\n  flex: none;\n  opacity: .8;\n}\n.thread-peer-work {\n  min-width: 0;\n  margin-block: 3px;\n}\n.thread-peer-work-heading {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.thread-peer-work-heading > .thread-usage-cost {\n  margin-inline-end: 4px;\n}\n.thread-peer-work-toggle {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  flex: 1;\n  min-height: 32px;\n  padding: 3px 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n  text-align: left;\n}\n.thread-peer-work-toggle > svg {\n  width: 14px;\n  height: 14px;\n  flex-shrink: 0;\n}\n.thread-peer-work-title {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-peer-work-kind {\n  flex: none;\n  color: var(--theme-fg);\n  font-weight: 500;\n}\n.thread-peer-work-content {\n  margin: 2px 0 4px 7px;\n  padding: 4px 0 3px 12px;\n  border-left: 1px solid var(--theme-border);\n  min-width: 0;\n  overflow-x: clip;\n}\n.thread-peer-question {\n  margin-bottom: 4px;\n  border-radius: 8px;\n  background: var(--theme-accent-soft);\n  color: var(--theme-fg);\n  overflow-wrap: anywhere;\n  min-width: 0;\n}\n.thread-peer-report {\n  background: var(--theme-panel);\n  border: 1px solid var(--theme-border);\n}\n.thread-peer-report-head {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 4px 10px;\n  border: 0;\n  background: none;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  text-align: left;\n}\n.thread-peer-report-head.is-static {\n  padding-left: 30px;\n}\n.thread-peer-report-chev {\n  width: 13px;\n  height: 13px;\n  flex: none;\n  transition: transform 140ms ease;\n}\n.thread-peer-report-head strong {\n  flex: none;\n  color: var(--theme-fg);\n  font-weight: 500;\n}\n.thread-peer-source-state {\n  flex: none;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.thread-peer-report-line {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg-soft);\n}\n.thread-peer-report-body {\n  min-width: 0;\n  padding: 0 12px 8px 31px;\n}\n.thread-peer-report-body .thread-graph-markdown > :last-child {\n  margin-bottom: 0;\n}\n@media (hover: hover) {\n  .thread-peer-report-head:not(.is-static):hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-peer-report-head:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: -2px;\n  border-radius: 8px;\n}\n@media (max-width: 639px) {\n  .thread-peer-report-head {\n    min-height: 40px;\n  }\n}\n.thread-peer-wake-reply {\n  margin: 2px 0 6px;\n  min-width: 0;\n}\n.thread-peer-wake-prompt {\n  margin: 6px 0;\n  min-width: 0;\n}\n.thread-peer-wake-reply-body:not([data-open]) {\n  max-height: calc(4 * 1.75em);\n  overflow: hidden;\n}\n.thread-peer-wake-reply-body[data-clipped] {\n  -webkit-mask-image:\n    linear-gradient(\n      to bottom,\n      #000 55%,\n      transparent);\n  mask-image:\n    linear-gradient(\n      to bottom,\n      #000 55%,\n      transparent);\n}\n.thread-ui-shell .thread-graph-show-more.thread-peer-wake-reply-toggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin-top: 2px;\n}\n.thread-peer-wake-cause,\n.thread-peer-report-empty {\n  margin: 0 0 6px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: var(--theme-fg-muted);\n}\n.thread-peer-report-empty {\n  margin-bottom: 0;\n}\n.thread-peer-processing-label {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin: 8px 0 4px;\n  font-size: 10px;\n  color: var(--theme-fg-muted);\n}\n.thread-peer-processing-label::after {\n  content: "";\n  height: 1px;\n  flex: 1;\n  background: var(--theme-border);\n}\n.thread-peer-execution {\n  min-width: 0;\n}\n.thread-graph-user-preview-text {\n  display: -webkit-box;\n  -webkit-line-clamp: 6;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.thread-answer-sequence {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n.thread-answer-section {\n  min-width: 0;\n}\n.thread-loading-indicator {\n  display: flex;\n  flex: 1;\n  min-height: 120px;\n  min-width: 0;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 18px;\n  padding: 24px;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n}\n.thread-loading-indicator:not(.is-inline) {\n  animation: thread-loading-in 180ms ease-out 160ms both;\n}\n@keyframes thread-loading-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-loading-indicator:not(.is-inline) {\n    animation-duration: 1ms;\n  }\n}\n.thread-loading-caption {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n.thread-loading-ring {\n  width: 14px;\n  height: 14px;\n  flex: none;\n  border: 1.5px solid var(--theme-border);\n  border-top-color: var(--theme-accent-strong);\n  border-radius: 50%;\n  animation: thread-loading-rotate 1s linear infinite;\n}\n.thread-loading-lines {\n  display: grid;\n  gap: 8px;\n  width: min(240px, 100%);\n}\n.thread-loading-lines i {\n  height: 5px;\n  border-radius: 3px;\n  background: var(--theme-fg-muted);\n  opacity: .12;\n  animation: thread-loading-pulse 1.8s ease-in-out infinite;\n}\n.thread-loading-lines i:nth-child(2) {\n  width: 88%;\n  animation-delay: .12s;\n}\n.thread-loading-lines i:nth-child(3) {\n  width: 64%;\n  animation-delay: .24s;\n}\n.thread-loading-indicator.is-inline {\n  display: inline-flex;\n  flex: none;\n  min-height: 0;\n  padding: 0;\n  font-size: inherit;\n}\n@keyframes thread-loading-rotate {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes thread-loading-pulse {\n  50% {\n    opacity: .24;\n  }\n}\n@keyframes thread-opening-bar-sweep {\n  0% {\n    transform: translateX(-110%);\n  }\n  100% {\n    transform: translateX(280%);\n  }\n}\n@keyframes thread-opening-skeleton-pulse {\n  from {\n    opacity: 0.45;\n  }\n  to {\n    opacity: 0.9;\n  }\n}\n.thread-opening-ring {\n  display: inline-block;\n  width: 12px;\n  height: 12px;\n  flex: none;\n  box-sizing: border-box;\n  border: 1.5px solid var(--theme-border-strong, var(--theme-border));\n  border-top-color: var(--theme-accent-solid);\n  border-radius: 50%;\n  animation: thread-loading-rotate 0.85s linear infinite;\n}\n.thread-opening-bar {\n  position: absolute;\n  inset: 0 0 auto;\n  z-index: 35;\n  pointer-events: none;\n}\n.thread-opening-bar-track {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 2px;\n  overflow: hidden;\n  background: color-mix(in srgb, var(--theme-accent-solid) 18%, transparent);\n}\n.thread-opening-bar-fill {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 38%;\n  background: var(--theme-accent-solid);\n  animation: thread-opening-bar-sweep 1.15s ease-in-out -0.26s infinite;\n}\n.thread-opening-bar-static {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n  border: 0;\n}\n.thread-opening-scroll {\n  display: flex;\n  flex-direction: column;\n}\n.thread-loading-indicator.thread-opening-skeleton {\n  flex: 1 0 auto;\n  width: 100%;\n  max-width: var(--matter-reading-width, 52rem);\n  margin-inline: auto;\n  align-items: stretch;\n  justify-content: flex-start;\n  gap: 20px;\n  padding: 20px 24px 32px;\n  animation: none;\n}\n.thread-opening-skeleton-header {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-bottom: 16px;\n  border-bottom: 1px solid var(--theme-border);\n}\n.thread-opening-skeleton-title-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.thread-opening-skeleton-title-row > .thread-map-agent {\n  width: 20px;\n  height: 20px;\n  flex: none;\n  border-radius: 5px;\n  font-size: 10px;\n}\n.thread-opening-skeleton-title {\n  margin: 0;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg);\n  font-size: 16px;\n  font-weight: 600;\n  line-height: 1.35;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-opening-skeleton-meta {\n  margin: 0;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  line-height: 1.45;\n  overflow-wrap: anywhere;\n}\n.thread-opening-skeleton-status {\n  color: var(--theme-fg-soft);\n  font-size: 12px;\n  font-weight: 500;\n}\n.thread-opening-skeleton-turns {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n}\n.thread-opening-skeleton-turn {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.thread-opening-skeleton-prompt {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  align-self: flex-end;\n  width: min(26rem, 84%);\n  padding: 12px 14px;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  background: var(--theme-panel);\n}\n.thread-opening-skeleton-prompt.is-short {\n  width: min(18rem, 68%);\n}\n.thread-opening-skeleton-reply {\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n  width: 100%;\n  padding-inline: 2px;\n}\n.thread-opening-skeleton-bar {\n  display: block;\n  height: 11px;\n  border-radius: 0.25rem;\n  background: var(--theme-muted);\n  animation: thread-opening-skeleton-pulse 1.2s ease-in-out infinite alternate;\n}\n.thread-opening-skeleton-title-bar {\n  width: 12rem;\n  max-width: 65%;\n  height: 18px;\n}\n.thread-opening-skeleton-meta-bar {\n  width: 16rem;\n  max-width: 78%;\n  height: 10px;\n}\n.thread-opening-skeleton-step {\n  height: 9px;\n  margin-bottom: 2px;\n}\n.thread-opening-w-92 {\n  width: 92%;\n}\n.thread-opening-w-86 {\n  width: 86%;\n}\n.thread-opening-w-80 {\n  width: 80%;\n}\n.thread-opening-w-72 {\n  width: 72%;\n}\n.thread-opening-w-64 {\n  width: 64%;\n}\n.thread-opening-w-56 {\n  width: 56%;\n}\n.thread-opening-w-52 {\n  width: 52%;\n}\n.thread-opening-w-44 {\n  width: 44%;\n}\n.thread-opening-w-36 {\n  width: 36%;\n}\n.thread-opening-w-28 {\n  width: 28%;\n}\n@media (max-width: 639px) {\n  .thread-loading-indicator.thread-opening-skeleton {\n    padding: 14px 14px 24px;\n    gap: 16px;\n  }\n  .thread-opening-skeleton-title {\n    font-size: 15px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-loading-ring,\n  .thread-loading-lines i,\n  .thread-opening-ring,\n  .thread-opening-bar-fill,\n  .thread-opening-skeleton-bar {\n    animation: none;\n  }\n  .thread-opening-ring,\n  .thread-loading-ring {\n    border-color: var(--theme-accent-solid);\n    opacity: 0.78;\n  }\n  .thread-opening-skeleton-bar {\n    opacity: 0.7;\n  }\n  .thread-opening-bar-track {\n    display: none;\n  }\n  .thread-opening-bar {\n    display: flex;\n    justify-content: center;\n    padding-top: 6px;\n  }\n  .thread-opening-bar-static {\n    position: static;\n    width: auto;\n    height: auto;\n    max-width: calc(100% - 24px);\n    margin: 0;\n    padding: 3px 10px;\n    overflow: hidden;\n    clip: auto;\n    border: 1px solid var(--theme-border-strong, var(--theme-border));\n    border-radius: 999px;\n    background: var(--theme-panel);\n    color: var(--theme-fg);\n    font-size: 12px;\n    font-weight: 500;\n    line-height: 18px;\n    text-overflow: ellipsis;\n  }\n}\n.thread-relation-bar {\n  position: relative;\n  z-index: 2;\n  flex: none;\n  border-bottom: 1px solid var(--theme-border);\n  background: color-mix(in srgb, var(--theme-accent-solid) 6%, var(--theme-surface));\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  line-height: 18px;\n}\n.thread-relation-row {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  height: 29px;\n  min-width: 0;\n  padding-inline: 20px;\n}\n.matter-workbench .thread-relation-row {\n  max-width: var(--matter-reading-width, 100%);\n  margin-inline: auto;\n  padding-inline: 28px;\n}\n.thread-relation-icon {\n  flex: none;\n  width: 14px;\n  height: 14px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.thread-relation-lead,\n.thread-relation-missing {\n  flex: none;\n  white-space: nowrap;\n}\n.thread-relation-parent,\n.thread-relation-place {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-relation-parent {\n  flex: 0 1 auto;\n  min-width: 3em;\n  padding: 0;\n  border: 0;\n  background: none;\n  font: inherit;\n  font-weight: 600;\n  color: var(--theme-fg);\n  text-decoration: underline;\n  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);\n  text-underline-offset: 3px;\n  cursor: pointer;\n}\n.thread-relation-bar[data-loading] .thread-relation-parent {\n  font-weight: 500;\n  color: var(--theme-fg-muted);\n}\n.thread-relation-parent:active {\n  text-decoration-color: currentColor;\n}\n@media (hover: hover) {\n  .thread-relation-parent:hover {\n    text-decoration-color: currentColor;\n  }\n}\n.thread-relation-place {\n  flex: 0 10 auto;\n}\n.thread-relation-back {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 5px;\n  height: 22px;\n  margin-left: auto;\n  padding: 0 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font: inherit;\n  font-size: 12px;\n  text-decoration: none;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.thread-relation-back:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-relation-back:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-relation-back svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-relation-parent:focus-visible,\n.thread-relation-back:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n@media (max-width: 639px) {\n  .thread-relation-row,\n  .matter-workbench .thread-relation-row {\n    padding-inline: 10px 6px;\n  }\n  .thread-relation-place,\n  .thread-relation-back-text {\n    display: none;\n  }\n  .thread-relation-back {\n    position: relative;\n    justify-content: center;\n    width: 26px;\n    height: 24px;\n    padding: 0;\n  }\n  .thread-relation-back::before {\n    content: "";\n    position: absolute;\n    inset: -2px -7px -14px;\n  }\n}\n.thread-harness-switch {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: .25rem;\n  margin: .75rem 0;\n  padding: .25rem 0;\n  border-block: 1px solid var(--theme-border);\n  color: var(--theme-fg-muted);\n  font-size: .75rem;\n}\n.thread-harness-switch-label {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: .3rem;\n  min-width: 0;\n  white-space: nowrap;\n}\n.thread-harness-switch-label > .middle-name {\n  min-width: 0;\n  flex: 0 1 auto;\n}\n.thread-harness-switch-count {\n  flex: none;\n}\n.thread-harness-switch-info {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  width: 28px;\n  height: 28px;\n  border-radius: 4px;\n  color: inherit;\n}\n.thread-harness-switch-info:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .thread-harness-switch-info:hover {\n    background: var(--theme-hover);\n  }\n}\n.thread-harness-switch-tip {\n  font-size: .75rem;\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n}\n.thread-harness-switch-tip > div + div {\n  margin-top: .25rem;\n}\n');
+styleInject('.thread-ui-shell .thread-detail-surface {\n  border-color: transparent;\n  background: var(--theme-surface);\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-chat-panel {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-chat-panel,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-chat-panel,\n.thread-ui-shell.dark .thread-graph-chat-panel {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-scroll-container {\n  overflow-x: hidden;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-scroll-container,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-scroll-container,\n.thread-ui-shell.dark .thread-graph-scroll-container {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-scroll-content {\n  min-height: 100%;\n  padding: 1rem 0 max(0rem, calc(var(--thread-graph-chat-scroll-bottom-spacer, 0px) / var(--chat-zoom, 1)));\n}\n.thread-ui-shell .thread-graph-scroll-content,\n.thread-ui-shell .thread-graph-composer-input > :is([role=textbox], .thread-composer-placeholder) {\n  zoom: var(--chat-zoom, 1);\n}\n.thread-ui-shell .thread-graph-message-list {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n}\n.thread-ui-shell .thread-graph-message-section {\n  border-top: 0;\n}\n.thread-ui-shell .thread-graph-history-control,\n.thread-ui-shell .thread-graph-empty-state {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-empty-state.is-new-thread {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 60vh;\n  text-align: center;\n}\n.thread-ui-shell .thread-graph-empty-state.is-new-thread > svg {\n  width: 30px;\n  height: 30px;\n  margin-bottom: 4px;\n  opacity: .8;\n}\n.thread-ui-shell .thread-graph-empty-state.is-new-thread > strong {\n  color: var(--theme-fg);\n  font-size: 15px;\n  font-weight: 600;\n}\n.thread-ui-shell .thread-graph-history-button,\n.thread-ui-shell .thread-graph-turn-index {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-history-button:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-history-button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-turn {\n  border-radius: 0;\n  padding: 0.65rem 1.5rem;\n}\n.thread-ui-shell .thread-graph-turn-header {\n  display: none;\n}\n.thread-ui-shell .thread-graph-turn-time {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-worked-summary {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-worked-summary:active {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-worked-summary:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-worked-interrupted {\n  color: color-mix(in srgb, var(--theme-fg-muted) 82%, #f59e0b 18%);\n}\n.thread-ui-shell .thread-graph-worked-rule {\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-graph-turn-body {\n  margin-top: 0;\n}\n.thread-ui-shell .thread-graph-worked-summary {\n  min-height: 1.65rem;\n  padding: 0.1rem 0;\n  font-size: 0.875rem;\n  flex-wrap: wrap;\n}\n.thread-ui-shell .thread-turn-usage {\n  display: inline-flex;\n  min-width: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.35rem 0.7rem;\n  color: var(--theme-fg-muted);\n  font-size: 0.6875rem;\n  font-weight: 400;\n  line-height: 1.6;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-turn-usage-model {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-turn-usage-tokens {\n  display: inline-flex;\n  flex-wrap: wrap;\n  gap: 0.25rem 0.6rem;\n}\n.thread-ui-shell .thread-turn-usage-tokens > span {\n  white-space: nowrap;\n}\n.thread-ui-shell .thread-turn-usage-value {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-turn-usage-price,\n.thread-usage-cost .thread-turn-usage-price {\n  white-space: nowrap;\n  border: 1px solid var(--theme-border);\n  border-radius: 0.4rem;\n  padding: 0 0.35rem;\n  color: var(--theme-fg-soft);\n  background: var(--theme-panel);\n}\n.thread-ui-shell .thread-turn-usage-unavailable,\n.thread-usage-cost .thread-turn-usage-unavailable {\n  color: var(--theme-fg-muted);\n}\n.thread-usage-details {\n  border: 1px solid #484a41;\n  border-radius: 10px;\n  padding: 9px 12px;\n  color: #f2f1e9;\n  background: #252622;\n  box-shadow: 0 6px 22px #0005;\n  font-size: 12px;\n  line-height: 1.5;\n}\n.thread-usage-details [data-slot=tooltip-arrow] {\n  fill: #252622;\n}\n.thread-usage-details-total {\n  border-bottom: 1px solid #484a41;\n}\n.thread-ui-shell .thread-graph-turn-body > :not([hidden]) ~ :not([hidden]),\n.thread-ui-shell .thread-graph-turn-collapsed-summary > :not([hidden]) ~ :not([hidden]) {\n  margin-top: 0.25rem;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-graph-scroll-content {\n    padding-top: 0.5rem;\n  }\n  .thread-ui-shell .thread-graph-turn {\n    padding: 0.65rem 0.9rem;\n  }\n}\n.thread-ui-shell :where(.text-stone-100, .text-stone-200, .text-stone-300) {\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell :where(.text-stone-400, .text-stone-500, .text-stone-600) {\n  color: var(--theme-fg-muted) !important;\n}\n.thread-ui-shell :where(.border-stone-600, .border-stone-700, .border-stone-700\\/90, .border-stone-800, .border-stone-800\\/80) {\n  border-color: var(--theme-border) !important;\n}\n.thread-ui-shell :where(.bg-stone-800, .bg-stone-800\\/60, .bg-stone-800\\/80, .bg-stone-900, .bg-stone-900\\/60, .bg-stone-900\\/70, .bg-stone-900\\/72, .bg-stone-900\\/80, .bg-stone-950, .bg-stone-950\\/70, .bg-stone-950\\/90) {\n  background: var(--theme-surface-strong) !important;\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-sky-100, .text-sky-50),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-sky-100, .text-sky-50) {\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-emerald-100, .text-emerald-50),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-emerald-100, .text-emerald-50) {\n  color: rgb(21 128 61);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-rose-100, .text-rose-50),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-rose-100, .text-rose-50) {\n  color: rgb(190 24 93);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.text-amber-100, .text-amber-50, .text-amber-200),\n:root[data-theme-effective=light] .thread-ui-shell :where(.text-amber-100, .text-amber-50, .text-amber-200) {\n  color: rgb(120 53 15);\n}\n.thread-ui-shell[data-theme-effective=light] .text-fuchsia-100,\n:root[data-theme-effective=light] .thread-ui-shell .text-fuchsia-100 {\n  color: rgb(162 28 175);\n}\n.thread-ui-shell[data-theme-effective=light] .text-violet-100,\n:root[data-theme-effective=light] .thread-ui-shell .text-violet-100 {\n  color: rgb(109 40 217);\n}\n.thread-ui-shell[data-theme-effective=light] .text-lime-100,\n:root[data-theme-effective=light] .thread-ui-shell .text-lime-100 {\n  color: rgb(77 124 15);\n}\n.thread-ui-shell[data-theme-effective=light] :where(.bg-sky-300\\/10, .bg-sky-300\\/15, .bg-emerald-300\\/10, .bg-emerald-300\\/15, .bg-amber-300\\/10, .bg-amber-300\\/15, .bg-rose-300\\/10, .bg-rose-300\\/15, .bg-fuchsia-300\\/10, .bg-fuchsia-300\\/15, .bg-violet-300\\/10, .bg-violet-300\\/15, .bg-lime-300\\/10, .bg-lime-300\\/15),\n:root[data-theme-effective=light] .thread-ui-shell :where(.bg-sky-300\\/10, .bg-sky-300\\/15, .bg-emerald-300\\/10, .bg-emerald-300\\/15, .bg-amber-300\\/10, .bg-amber-300\\/15, .bg-rose-300\\/10, .bg-rose-300\\/15, .bg-fuchsia-300\\/10, .bg-fuchsia-300\\/15, .bg-violet-300\\/10, .bg-violet-300\\/15, .bg-lime-300\\/10, .bg-lime-300\\/15) {\n  filter: saturate(0.72) brightness(0.97);\n}\n.thread-ui-shell .thread-token-popover {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-token-popover-row {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-token-popover-text {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-token-popover-strong {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .token-badge-in {\n  border-color: rgb(22 101 52 / 0.32);\n  background: rgb(220 252 231 / 0.72);\n  color: rgb(20 83 45);\n}\n.thread-ui-shell .token-badge-cache {\n  border-color: rgb(3 105 161 / 0.32);\n  background: rgb(224 242 254 / 0.76);\n  color: rgb(7 89 133);\n}\n.thread-ui-shell .token-badge-out {\n  border-color: rgb(109 40 217 / 0.28);\n  background: rgb(237 233 254 / 0.76);\n  color: rgb(91 33 182);\n}\n.thread-ui-shell .token-badge-reason {\n  border-color: rgb(146 64 14 / 0.28);\n  background: rgb(254 243 199 / 0.72);\n  color: rgb(120 53 15);\n}\n.thread-ui-shell .token-badge-total {\n  border-color: rgb(77 124 15 / 0.3);\n  background: rgb(236 252 203 / 0.72);\n  color: rgb(63 98 18);\n}\n.thread-ui-shell .token-badge-empty {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-surface);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-token-badge-value {\n  color: currentColor;\n}\n.thread-ui-shell[data-theme-effective=dark] .thread-token-popover,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-token-popover,\n.thread-ui-shell.thread-ui-theme-dark .thread-token-popover,\n.thread-ui-shell.dark .thread-token-popover {\n  border-color: #303642;\n  background: #171a22;\n}\n.thread-ui-shell[data-theme-effective=dark] .thread-token-popover-row,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-token-popover-row,\n.thread-ui-shell.thread-ui-theme-dark .thread-token-popover-row,\n.thread-ui-shell.dark .thread-token-popover-row {\n  border-color: #303642;\n  background: #1d222c;\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-in,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-cache,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-out,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-reason,\n.thread-ui-shell[data-theme-effective=dark] .token-badge-total,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-in,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-cache,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-out,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-reason,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-total,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-in,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-cache,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-out,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-reason,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-total,\n.thread-ui-shell.dark .token-badge-in,\n.thread-ui-shell.dark .token-badge-cache,\n.thread-ui-shell.dark .token-badge-out,\n.thread-ui-shell.dark .token-badge-reason,\n.thread-ui-shell.dark .token-badge-total {\n  background-color: color-mix(in oklch, currentColor 12%, transparent);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-in,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-in,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-in,\n.thread-ui-shell.dark .token-badge-in {\n  color: rgb(134 239 172);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-cache,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-cache,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-cache,\n.thread-ui-shell.dark .token-badge-cache {\n  color: rgb(125 211 252);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-out,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-out,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-out,\n.thread-ui-shell.dark .token-badge-out {\n  color: rgb(196 181 253);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-reason,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-reason,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-reason,\n.thread-ui-shell.dark .token-badge-reason {\n  color: rgb(252 211 77);\n}\n.thread-ui-shell[data-theme-effective=dark] .token-badge-total,\n:root[data-theme-effective=dark] .thread-ui-shell .token-badge-total,\n.thread-ui-shell.thread-ui-theme-dark .token-badge-total,\n.thread-ui-shell.dark .token-badge-total {\n  color: rgb(190 242 100);\n}\n.thread-ui-shell .thread-graph-event,\n.thread-ui-shell .thread-graph-event-card,\n.thread-ui-shell .thread-graph-history-group,\n.thread-ui-shell .thread-graph-history-group-card {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-event-card,\n.thread-ui-shell .thread-graph-history-group-card {\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-event-line,\n.thread-ui-shell .thread-graph-history-group-toggle {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-history-group-list {\n  border-color: var(--theme-border);\n}\n.thread-ui-shell .thread-turn-usage-price {\n  color: var(--theme-accent, #7aaca3);\n  cursor: pointer;\n}\n@media (max-width: 640px) {\n  .thread-ui-shell .thread-turn-usage {\n    max-width: 100%;\n    flex-wrap: wrap;\n    gap: 0.4rem;\n  }\n  .thread-ui-shell .thread-turn-usage-model {\n    display: flex;\n    min-width: 0;\n  }\n  .thread-ui-shell .thread-turn-usage-model-name {\n    min-width: 0;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    overflow-wrap: normal;\n  }\n  .thread-ui-shell .thread-turn-usage-effort {\n    flex-shrink: 0;\n    white-space: pre;\n  }\n  .thread-ui-shell .thread-turn-usage-tokens > span:not(:first-child) {\n    display: none;\n  }\n  .thread-ui-shell .thread-turn-usage-tokens,\n  .thread-ui-shell .thread-turn-usage-price {\n    flex-shrink: 0;\n  }\n  .thread-ui-shell .thread-graph-worked-summary {\n    flex-wrap: wrap;\n    gap: 0.35rem;\n  }\n  .thread-ui-shell .thread-execution-step-count {\n    flex-shrink: 0;\n    white-space: nowrap;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary + .thread-graph-message {\n  margin-top: 2px;\n}\n.thread-ui-shell .shell-direct-input.shell-is-mobile,\n.single-shell-terminal.shell-is-mobile {\n  padding-bottom: 48px;\n}\n.thread-ui-shell .shell-touch-controls,\n.single-shell-terminal .shell-touch-controls {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  z-index: 30;\n  display: flex;\n  align-items: center;\n  gap: 0;\n  min-height: 48px;\n  padding: 2px 2px;\n  border-top: 1px solid var(--theme-border);\n  background: var(--theme-bg);\n  color: var(--theme-fg);\n  touch-action: manipulation;\n}\n.thread-ui-shell .shell-touch-controls > button,\n.single-shell-terminal .shell-touch-controls > button {\n  display: inline-flex;\n  flex: 1 1 0;\n  align-items: center;\n  justify-content: center;\n  min-width: 40px;\n  height: 44px;\n  border-radius: 6px;\n  font-size: 12px;\n}\n.thread-ui-shell .shell-touch-controls > button:active,\n.single-shell-terminal .shell-touch-controls > button:active {\n  background: var(--theme-hover);\n}\n.thread-ui-shell .shell-touch-controls button:disabled,\n.single-shell-terminal .shell-touch-controls button:disabled {\n  opacity: .35;\n}\n.thread-ui-shell .shell-touch-controls button[aria-pressed=true],\n.single-shell-terminal .shell-touch-controls button[aria-pressed=true] {\n  background: var(--theme-border);\n  color: var(--theme-accent, #e6ba63);\n}\n.thread-ui-shell .shell-session-popover {\n  position: absolute;\n  right: 8px;\n  bottom: calc(100% + 6px);\n  width: min(280px, 85vw);\n  max-height: 40vh;\n  overflow-y: auto;\n  padding: 6px;\n  border-radius: 12px;\n  border: 1px solid var(--theme-border);\n  background: var(--theme-bg);\n  box-shadow: 0 8px 30px #0005;\n}\n.thread-ui-shell .shell-session-popover button {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 10px;\n  text-align: left;\n  border-radius: 6px;\n}\n.thread-ui-shell .mobile-shell-direct .xterm-helper-textarea {\n  font-size: 16px !important;\n}\n.thread-ui-shell .shell-session-row {\n  display: flex;\n  align-items: center;\n  min-width: 0;\n}\n.thread-ui-shell .shell-session-row > button {\n  width: 36px;\n  flex: 0 0 36px;\n}\n.thread-ui-shell .shell-session-row > .shell-session-select {\n  width: auto;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell .shell-session-row form {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 4px;\n  width: 100%;\n}\n.thread-ui-shell .shell-session-row input:not([type=checkbox]):not([type=radio]) {\n  width: 100%;\n  padding: 8px;\n  background: var(--theme-bg);\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  font-size: 16px;\n}\n.thread-ui-shell .shell-session-row form button {\n  width: auto;\n}\n.thread-ui-shell .mobile-shell-direct .xterm-viewport {\n  z-index: 3;\n  background: transparent !important;\n  overflow-y: auto !important;\n  touch-action: pan-y;\n  overscroll-behavior-y: contain;\n  -webkit-overflow-scrolling: touch;\n}\n.thread-ui-shell .shell-chat-return {\n  position: absolute;\n  right: 20px;\n  bottom: 20px;\n  z-index: 30;\n  display: grid;\n  place-items: center;\n  width: 42px;\n  height: 42px;\n  border-radius: 50%;\n  border: 1px solid var(--theme-border);\n  color: var(--theme-fg);\n  background: var(--theme-panel);\n  box-shadow: 0 3px 12px #0002;\n}\n.thread-ui-shell .shell-chat-return:active {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .shell-chat-return:hover {\n    background: var(--theme-hover);\n  }\n}\n.thread-turn-token-speed {\n  flex-shrink: 0;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-turn-usage-tokens > span,\n.thread-ui-shell .thread-turn-token-speed {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.thread-token-metric-icon {\n  flex: none;\n  opacity: .8;\n}\n.thread-peer-work {\n  min-width: 0;\n  margin-block: 3px;\n}\n.thread-peer-work-heading {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.thread-peer-work-heading > .thread-usage-cost {\n  margin-inline-end: 4px;\n}\n.thread-peer-work-toggle {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  flex: 1;\n  min-height: 32px;\n  padding: 3px 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n  text-align: left;\n}\n.thread-peer-work-toggle > svg {\n  width: 14px;\n  height: 14px;\n  flex-shrink: 0;\n}\n.thread-peer-work-title {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-peer-work-kind {\n  flex: none;\n  color: var(--theme-fg);\n  font-weight: 500;\n}\n.thread-peer-work-content {\n  margin: 2px 0 4px 7px;\n  padding: 4px 0 3px 12px;\n  border-left: 1px solid var(--theme-border);\n  min-width: 0;\n  overflow-x: clip;\n}\n.thread-peer-question {\n  margin-bottom: 4px;\n  border-radius: 8px;\n  background: var(--theme-accent-soft);\n  color: var(--theme-fg);\n  overflow-wrap: anywhere;\n  min-width: 0;\n}\n.thread-peer-report {\n  background: var(--theme-panel);\n  border: 1px solid var(--theme-border);\n}\n.thread-peer-report-head {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 4px 10px;\n  border: 0;\n  background: none;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  text-align: left;\n}\n.thread-peer-report-head.is-static {\n  padding-left: 30px;\n}\n.thread-peer-report-chev {\n  width: 13px;\n  height: 13px;\n  flex: none;\n  transition: transform 140ms ease;\n}\n.thread-peer-report-head strong {\n  flex: none;\n  color: var(--theme-fg);\n  font-weight: 500;\n}\n.thread-peer-source-state {\n  flex: none;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.thread-peer-report-line {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg-soft);\n}\n.thread-peer-report-body {\n  min-width: 0;\n  padding: 0 12px 8px 31px;\n}\n.thread-peer-report-body .thread-graph-markdown > :last-child {\n  margin-bottom: 0;\n}\n@media (hover: hover) {\n  .thread-peer-report-head:not(.is-static):hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-peer-report-head:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: -2px;\n  border-radius: 8px;\n}\n@media (max-width: 639px) {\n  .thread-peer-report-head {\n    min-height: 40px;\n  }\n}\n.thread-peer-wake-reply {\n  margin: 2px 0 6px;\n  min-width: 0;\n}\n.thread-peer-wake-prompt {\n  margin: 6px 0;\n  min-width: 0;\n}\n.thread-peer-wake-reply-body:not([data-open]) {\n  max-height: calc(4 * 1.75em);\n  overflow: hidden;\n}\n.thread-peer-wake-reply-body[data-clipped] {\n  -webkit-mask-image:\n    linear-gradient(\n      to bottom,\n      #000 55%,\n      transparent);\n  mask-image:\n    linear-gradient(\n      to bottom,\n      #000 55%,\n      transparent);\n}\n.thread-ui-shell .thread-graph-show-more.thread-peer-wake-reply-toggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin-top: 2px;\n}\n.thread-peer-wake-cause,\n.thread-peer-report-empty {\n  margin: 0 0 6px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: var(--theme-fg-muted);\n}\n.thread-peer-report-empty {\n  margin-bottom: 0;\n}\n.thread-peer-processing-label {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin: 8px 0 4px;\n  font-size: 10px;\n  color: var(--theme-fg-muted);\n}\n.thread-peer-processing-label::after {\n  content: "";\n  height: 1px;\n  flex: 1;\n  background: var(--theme-border);\n}\n.thread-peer-execution {\n  min-width: 0;\n}\n.thread-graph-user-preview-text {\n  display: -webkit-box;\n  -webkit-line-clamp: 6;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.thread-answer-sequence {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n.thread-answer-section {\n  min-width: 0;\n}\n.thread-loading-indicator {\n  display: flex;\n  flex: 1;\n  min-height: 120px;\n  min-width: 0;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 18px;\n  padding: 24px;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n}\n.thread-loading-indicator:not(.is-inline) {\n  animation: thread-loading-in 180ms ease-out 160ms both;\n}\n@keyframes thread-loading-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-loading-indicator:not(.is-inline) {\n    animation-duration: 1ms;\n  }\n}\n.thread-loading-caption {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n.thread-loading-ring {\n  width: 14px;\n  height: 14px;\n  flex: none;\n  border: 1.5px solid var(--theme-border);\n  border-top-color: var(--theme-accent-strong);\n  border-radius: 50%;\n  animation: thread-loading-rotate 1s linear infinite;\n}\n.thread-loading-lines {\n  display: grid;\n  gap: 8px;\n  width: min(240px, 100%);\n}\n.thread-loading-lines i {\n  height: 5px;\n  border-radius: 3px;\n  background: var(--theme-fg-muted);\n  opacity: .12;\n  animation: thread-loading-pulse 1.8s ease-in-out infinite;\n}\n.thread-loading-lines i:nth-child(2) {\n  width: 88%;\n  animation-delay: .12s;\n}\n.thread-loading-lines i:nth-child(3) {\n  width: 64%;\n  animation-delay: .24s;\n}\n.thread-loading-indicator.is-inline {\n  display: inline-flex;\n  flex: none;\n  min-height: 0;\n  padding: 0;\n  font-size: inherit;\n}\n@keyframes thread-loading-rotate {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes thread-loading-pulse {\n  50% {\n    opacity: .24;\n  }\n}\n@keyframes thread-opening-bar-sweep {\n  0% {\n    transform: translateX(-110%);\n  }\n  100% {\n    transform: translateX(280%);\n  }\n}\n@keyframes thread-opening-skeleton-pulse {\n  from {\n    opacity: 0.45;\n  }\n  to {\n    opacity: 0.9;\n  }\n}\n.thread-opening-ring {\n  display: inline-block;\n  width: 12px;\n  height: 12px;\n  flex: none;\n  box-sizing: border-box;\n  border: 1.5px solid var(--theme-border-strong, var(--theme-border));\n  border-top-color: var(--theme-accent-solid);\n  border-radius: 50%;\n  animation: thread-loading-rotate 0.85s linear infinite;\n}\n.thread-opening-bar {\n  position: absolute;\n  inset: 0 0 auto;\n  z-index: 35;\n  pointer-events: none;\n}\n.thread-opening-bar-track {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 2px;\n  overflow: hidden;\n  background: color-mix(in srgb, var(--theme-accent-solid) 18%, transparent);\n}\n.thread-opening-bar-fill {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 38%;\n  background: var(--theme-accent-solid);\n  animation: thread-opening-bar-sweep 1.15s ease-in-out -0.26s infinite;\n}\n.thread-opening-bar-static {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n  border: 0;\n}\n.thread-refreshing-banner {\n  position: absolute;\n  inset: 0 0 auto;\n  z-index: 30;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  pointer-events: none;\n}\n.thread-refreshing-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  max-width: calc(100% - 24px);\n  margin: 6px 12px 0;\n  padding: 2px 9px;\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  border-radius: 999px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  font-size: 11.5px;\n  font-weight: 500;\n  line-height: 1.35;\n  box-shadow: var(--theme-shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.14));\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.thread-opening-scroll {\n  display: flex;\n  flex-direction: column;\n}\n.thread-loading-indicator.thread-opening-skeleton {\n  flex: 1 0 auto;\n  width: 100%;\n  max-width: var(--matter-reading-width, 52rem);\n  margin-inline: auto;\n  align-items: stretch;\n  justify-content: flex-start;\n  gap: 20px;\n  padding: 20px 24px 32px;\n  animation: none;\n}\n.thread-opening-skeleton-header {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-bottom: 16px;\n  border-bottom: 1px solid var(--theme-border);\n}\n.thread-opening-skeleton-title-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.thread-opening-skeleton-title-row > .thread-map-agent {\n  width: 20px;\n  height: 20px;\n  flex: none;\n  border-radius: 5px;\n  font-size: 10px;\n}\n.thread-opening-skeleton-title {\n  margin: 0;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg);\n  font-size: 16px;\n  font-weight: 600;\n  line-height: 1.35;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-opening-skeleton-meta {\n  margin: 0;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  line-height: 1.45;\n  overflow-wrap: anywhere;\n}\n.thread-opening-skeleton-status {\n  color: var(--theme-fg-soft);\n  font-size: 12px;\n  font-weight: 500;\n}\n.thread-opening-skeleton-turns {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n}\n.thread-opening-skeleton-turn {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.thread-opening-skeleton-prompt {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  align-self: flex-end;\n  width: min(26rem, 84%);\n  padding: 12px 14px;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  background: var(--theme-panel);\n}\n.thread-opening-skeleton-prompt.is-short {\n  width: min(18rem, 68%);\n}\n.thread-opening-skeleton-reply {\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n  width: 100%;\n  padding-inline: 2px;\n}\n.thread-opening-skeleton-bar {\n  display: block;\n  height: 11px;\n  border-radius: 0.25rem;\n  background: var(--theme-muted);\n  animation: thread-opening-skeleton-pulse 1.2s ease-in-out infinite alternate;\n}\n.thread-opening-skeleton-title-bar {\n  width: 12rem;\n  max-width: 65%;\n  height: 18px;\n}\n.thread-opening-skeleton-meta-bar {\n  width: 16rem;\n  max-width: 78%;\n  height: 10px;\n}\n.thread-opening-skeleton-step {\n  height: 9px;\n  margin-bottom: 2px;\n}\n.thread-opening-w-92 {\n  width: 92%;\n}\n.thread-opening-w-86 {\n  width: 86%;\n}\n.thread-opening-w-80 {\n  width: 80%;\n}\n.thread-opening-w-72 {\n  width: 72%;\n}\n.thread-opening-w-64 {\n  width: 64%;\n}\n.thread-opening-w-56 {\n  width: 56%;\n}\n.thread-opening-w-52 {\n  width: 52%;\n}\n.thread-opening-w-44 {\n  width: 44%;\n}\n.thread-opening-w-36 {\n  width: 36%;\n}\n.thread-opening-w-28 {\n  width: 28%;\n}\n@media (max-width: 639px) {\n  .thread-loading-indicator.thread-opening-skeleton {\n    padding: 14px 14px 24px;\n    gap: 16px;\n  }\n  .thread-opening-skeleton-title {\n    font-size: 15px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-loading-ring,\n  .thread-loading-lines i,\n  .thread-opening-ring,\n  .thread-opening-bar-fill,\n  .thread-opening-skeleton-bar {\n    animation: none;\n  }\n  .thread-opening-ring,\n  .thread-loading-ring {\n    border-color: var(--theme-accent-solid);\n    opacity: 0.78;\n  }\n  .thread-opening-skeleton-bar {\n    opacity: 0.7;\n  }\n  .thread-opening-bar-track {\n    display: none;\n  }\n  .thread-opening-bar {\n    display: flex;\n    justify-content: center;\n    padding-top: 6px;\n  }\n  .thread-opening-bar-static {\n    position: static;\n    width: auto;\n    height: auto;\n    max-width: calc(100% - 24px);\n    margin: 0;\n    padding: 3px 10px;\n    overflow: hidden;\n    clip: auto;\n    border: 1px solid var(--theme-border-strong, var(--theme-border));\n    border-radius: 999px;\n    background: var(--theme-panel);\n    color: var(--theme-fg);\n    font-size: 12px;\n    font-weight: 500;\n    line-height: 18px;\n    text-overflow: ellipsis;\n  }\n}\n.thread-relation-bar {\n  position: relative;\n  z-index: 2;\n  flex: none;\n  border-bottom: 1px solid var(--theme-border);\n  background: color-mix(in srgb, var(--theme-accent-solid) 6%, var(--theme-surface));\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  line-height: 18px;\n}\n.thread-relation-row {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  height: 29px;\n  min-width: 0;\n  padding-inline: 20px;\n}\n.matter-workbench .thread-relation-row {\n  max-width: var(--matter-reading-width, 100%);\n  margin-inline: auto;\n  padding-inline: 28px;\n}\n.thread-relation-icon {\n  flex: none;\n  width: 14px;\n  height: 14px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.thread-relation-lead,\n.thread-relation-missing {\n  flex: none;\n  white-space: nowrap;\n}\n.thread-relation-parent,\n.thread-relation-place {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-relation-parent {\n  flex: 0 1 auto;\n  min-width: 3em;\n  padding: 0;\n  border: 0;\n  background: none;\n  font: inherit;\n  font-weight: 600;\n  color: var(--theme-fg);\n  text-decoration: underline;\n  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);\n  text-underline-offset: 3px;\n  cursor: pointer;\n}\n.thread-relation-bar[data-loading] .thread-relation-parent {\n  font-weight: 500;\n  color: var(--theme-fg-muted);\n}\n.thread-relation-parent:active {\n  text-decoration-color: currentColor;\n}\n@media (hover: hover) {\n  .thread-relation-parent:hover {\n    text-decoration-color: currentColor;\n  }\n}\n.thread-relation-place {\n  flex: 0 10 auto;\n}\n.thread-relation-back {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 5px;\n  height: 22px;\n  margin-left: auto;\n  padding: 0 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font: inherit;\n  font-size: 12px;\n  text-decoration: none;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.thread-relation-back:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-relation-back:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-relation-back svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-relation-parent:focus-visible,\n.thread-relation-back:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n@media (max-width: 639px) {\n  .thread-relation-row,\n  .matter-workbench .thread-relation-row {\n    padding-inline: 10px 6px;\n  }\n  .thread-relation-place,\n  .thread-relation-back-text {\n    display: none;\n  }\n  .thread-relation-back {\n    position: relative;\n    justify-content: center;\n    width: 26px;\n    height: 24px;\n    padding: 0;\n  }\n  .thread-relation-back::before {\n    content: "";\n    position: absolute;\n    inset: -2px -7px -14px;\n  }\n}\n.thread-harness-switch {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: .25rem;\n  margin: .75rem 0;\n  padding: .25rem 0;\n  border-block: 1px solid var(--theme-border);\n  color: var(--theme-fg-muted);\n  font-size: .75rem;\n}\n.thread-harness-switch-label {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: .3rem;\n  min-width: 0;\n  white-space: nowrap;\n}\n.thread-harness-switch-label > .middle-name {\n  min-width: 0;\n  flex: 0 1 auto;\n}\n.thread-harness-switch-count {\n  flex: none;\n}\n.thread-harness-switch-info {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  width: 28px;\n  height: 28px;\n  border-radius: 4px;\n  color: inherit;\n}\n.thread-harness-switch-info:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .thread-harness-switch-info:hover {\n    background: var(--theme-hover);\n  }\n}\n.thread-harness-switch-tip {\n  font-size: .75rem;\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n}\n.thread-harness-switch-tip > div + div {\n  margin-top: .25rem;\n}\n');
 
 // src/styles/layout-workspace.css
 styleInject('.thread-ui-shell .thread-workspace-panel {\n  background: var(--theme-panel);\n}\n.thread-ui-shell .thread-workspace-card {\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-workspace-collapse-tab,\n.thread-ui-shell .thread-workspace-small-toggle,\n.thread-ui-shell .thread-workspace-expand-fab,\n.thread-ui-shell .thread-graph-panel-expand-fab {\n  align-items: center;\n  justify-content: center;\n  width: 2rem;\n  height: 2rem;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  background: color-mix(in oklch, var(--theme-panel) 92%, transparent);\n  color: var(--theme-fg-soft);\n  box-shadow: 0 10px 26px color-mix(in oklch, var(--theme-bg) 62%, transparent);\n  transition:\n    background-color 160ms ease,\n    border-color 160ms ease,\n    color 160ms ease,\n    transform 160ms ease,\n    box-shadow 160ms ease;\n}\n.thread-ui-shell .thread-workspace-collapse-tab:active,\n.thread-ui-shell .thread-workspace-small-toggle:active,\n.thread-ui-shell .thread-workspace-expand-fab:active,\n.thread-ui-shell .thread-graph-panel-expand-fab:active {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n  box-shadow: 0 14px 30px color-mix(in oklch, var(--theme-bg) 72%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-workspace-collapse-tab:hover,\n  .thread-ui-shell .thread-workspace-small-toggle:hover,\n  .thread-ui-shell .thread-workspace-expand-fab:hover,\n  .thread-ui-shell .thread-graph-panel-expand-fab:hover {\n    border-color: var(--theme-border-strong);\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n    box-shadow: 0 14px 30px color-mix(in oklch, var(--theme-bg) 72%, transparent);\n  }\n}\n.thread-ui-shell .thread-workspace-collapse-tab {\n  position: absolute;\n  left: -1rem;\n  top: 50%;\n  z-index: 30;\n  transform: translateY(-50%);\n}\n.thread-ui-shell .thread-workspace-collapse-tab:active {\n  transform: translateY(-50%) translateX(-1px);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-workspace-collapse-tab:hover {\n    transform: translateY(-50%) translateX(-1px);\n  }\n}\n.thread-ui-shell .thread-workspace-expand-fab {\n  position: absolute;\n  right: 0.75rem;\n  top: 50%;\n  z-index: 30;\n  transform: translateY(-50%);\n}\n.thread-ui-shell .thread-workspace-expand-fab:active {\n  transform: translateY(-50%) translateX(-1px);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-workspace-expand-fab:hover {\n    transform: translateY(-50%) translateX(-1px);\n  }\n}\n.thread-ui-shell .thread-chat-usage-footer {\n  background: var(--theme-surface);\n  color: rgb(148 163 184);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-chat-usage-footer,\n.thread-ui-shell[data-theme-effective=dark] .thread-chat-usage-footer,\n.thread-ui-shell.dark .thread-chat-usage-footer {\n  background: var(--theme-surface);\n  color: rgb(100 116 139);\n}\n.thread-ui-shell .thread-graph-composer-host {\n  border-top: 1px solid rgb(226 232 240);\n  background: var(--theme-surface);\n  padding: 0.5rem 0.75rem calc(env(safe-area-inset-bottom) + 0.5rem);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-host,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-host,\n.thread-ui-shell.dark .thread-graph-composer-host {\n  border-top-color: #2a2f3a;\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-composer-host > .thread-composer-layer,\n.thread-ui-shell .thread-graph-composer-host > .thread-graph-composer-layer {\n  width: 100%;\n}\n.thread-ui-shell .thread-split-chat-pane,\n.thread-ui-shell .thread-split-workspace-pane {\n  width: 100%;\n  min-height: 0;\n}\n.thread-ui-shell .thread-split-chat-pane {\n  min-width: 0;\n}\n.thread-ui-shell .thread-split-region,\n.thread-ui-shell .thread-split-container {\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n}\n.thread-ui-shell .thread-graph-shell-desktop-split {\n  display: none !important;\n}\n.thread-ui-shell .thread-graph-shell-mobile-split {\n  display: block !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-graph-shell-desktop-split {\n  display: flex !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-graph-shell-mobile-split {\n  display: none !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-graph-shell-desktop-split .thread-split-chat-pane,\n.thread-ui-shell[data-thread-layout=desktop] .thread-graph-shell-desktop-split .thread-split-workspace-pane,\n.thread-ui-shell .thread-graph-shell-desktop-split .thread-split-chat-pane,\n.thread-ui-shell .thread-graph-shell-desktop-split .thread-split-workspace-pane {\n  min-width: 0;\n  height: 100%;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-graph-shell-desktop-split .thread-split-chat-pane,\n.thread-ui-shell[data-thread-layout=desktop] .thread-graph-shell-desktop-split .thread-split-workspace-pane {\n  flex: 1 1 0;\n  min-width: 0;\n  width: auto;\n}\n.thread-ui-shell[data-thread-layout=desktop] {\n  padding: 0.5rem;\n}\n.thread-ui-shell[data-thread-layout=desktop].thread-ui-viewport-constrained {\n  height: 100svh;\n  max-height: 100svh;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-shell-frame {\n  display: grid;\n  grid-template-columns: 264px minmax(0, 1fr);\n  gap: 0.5rem;\n  height: 100%;\n  min-height: 0;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-desktop-only-flex {\n  display: flex !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-desktop-only-inline-flex {\n  display: inline-flex !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-mobile-only-block,\n.thread-ui-shell[data-thread-layout=desktop] .thread-mobile-only-grid,\n.thread-ui-shell[data-thread-layout=desktop] .thread-mobile-only-inline-flex {\n  display: none !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-mobile-chat-hidden,\n.thread-ui-shell[data-thread-layout=desktop] .thread-mobile-workspace-hidden {\n  display: block !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-desktop-collapsed-hidden {\n  display: none;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-shell-frame.is-rail-collapsed {\n  grid-template-columns: 56px minmax(0, 1fr);\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-shell-frame.is-rail-hidden {\n  grid-template-columns: minmax(0, 1fr);\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-rooms-rail {\n  position: static;\n  z-index: auto;\n  width: auto;\n  min-width: 0;\n  height: 100%;\n  transform: none;\n  translate: 0 0;\n  pointer-events: auto;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  box-shadow: var(--theme-shadow);\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-rooms-rail-header {\n  height: 4rem;\n  align-items: center;\n  padding-bottom: 0;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-shell-card {\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-topbar-row {\n  min-height: 4rem;\n  padding-left: 1.25rem;\n  padding-right: 1.25rem;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-mobile-view-switch {\n  display: none !important;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-split-region {\n  padding: 0.5rem;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-split-container.has-workspace {\n  display: flex;\n  align-items: stretch;\n  min-width: 0;\n  min-height: 0;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-split-chat-pane {\n  flex: 0 0 var(--thread-chat-percent, 54%);\n  min-width: min(31rem, 100%);\n  width: auto;\n  height: 100%;\n  display: block;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-split-workspace-pane {\n  flex: 0 0 var(--thread-workspace-percent, 46%);\n  min-width: 19rem;\n  width: auto;\n  height: 100%;\n  display: block;\n}\n.thread-ui-shell[data-thread-layout=desktop] .thread-resize-handle {\n  display: flex !important;\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) {\n    padding: 0.5rem;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]).thread-ui-viewport-constrained {\n    height: 100svh;\n    max-height: 100svh;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-shell-frame {\n    display: grid;\n    grid-template-columns: 264px minmax(0, 1fr);\n    gap: 0.5rem;\n    height: 100%;\n    min-height: 0;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-desktop-only-flex {\n    display: flex !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-desktop-only-inline-flex {\n    display: inline-flex !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-mobile-only-block,\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-mobile-only-grid,\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-mobile-only-inline-flex {\n    display: none !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-mobile-chat-hidden,\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-mobile-workspace-hidden {\n    display: block !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-desktop-collapsed-hidden {\n    display: none;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-shell-frame.is-rail-collapsed {\n    grid-template-columns: 56px minmax(0, 1fr);\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-shell-frame.is-rail-hidden {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-rooms-rail {\n    position: static;\n    z-index: auto;\n    width: auto;\n    min-width: 0;\n    height: 100%;\n    transform: none;\n    translate: 0 0;\n    pointer-events: auto;\n    border: 1px solid var(--theme-border);\n    border-radius: 12px;\n    box-shadow: var(--theme-shadow);\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-rooms-rail-header {\n    height: 4rem;\n    align-items: center;\n    padding-bottom: 0;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-shell-card {\n    border: 1px solid var(--theme-border);\n    border-radius: 12px;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-topbar-row {\n    min-height: 4rem;\n    padding-left: 1.25rem;\n    padding-right: 1.25rem;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-mobile-view-switch {\n    display: none !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-split-region {\n    padding: 0.5rem;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-split-container.has-workspace {\n    display: flex;\n    align-items: stretch;\n    min-width: 0;\n    min-height: 0;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-split-chat-pane {\n    flex: 0 0 var(--thread-chat-percent, 54%);\n    min-width: min(31rem, 100%);\n    width: auto;\n    height: 100%;\n    display: block;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-split-workspace-pane {\n    flex: 0 0 var(--thread-workspace-percent, 46%);\n    min-width: 19rem;\n    width: auto;\n    height: 100%;\n    display: block;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-resize-handle {\n    display: flex !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-shell-desktop-split {\n    display: flex !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-shell-mobile-split {\n    display: none !important;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-shell-desktop-split .thread-split-chat-pane,\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-shell-desktop-split .thread-split-workspace-pane {\n    flex: 1 1 0;\n    min-width: 0;\n    width: auto;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-shell-desktop-split .thread-split-chat-pane {\n    min-width: 0;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-shell-desktop-split .thread-split-workspace-pane {\n    min-width: 0;\n  }\n}\n.thread-ui-shell .thread-resize-handle span {\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-resize-handle:active span,\n.thread-ui-shell .thread-resize-handle:focus-visible span {\n  background: var(--theme-border-strong);\n  box-shadow: 0 0 0 3px color-mix(in oklch, var(--theme-accent-border) 24%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-resize-handle:hover span {\n    background: var(--theme-border-strong);\n    box-shadow: 0 0 0 3px color-mix(in oklch, var(--theme-accent-border) 24%, transparent);\n  }\n}\n.thread-ui-shell .thread-graph-right-tabs {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-right-tab-secondary {\n  border-color: var(--theme-border);\n}\n.thread-ui-shell .thread-workspace-tab,\n.thread-ui-shell .thread-graph-right-tab {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-workspace-tab:active,\n.thread-ui-shell .thread-graph-right-tab:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-workspace-tab:hover,\n  .thread-ui-shell .thread-graph-right-tab:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-workspace-tab.is-active,\n.thread-ui-shell .thread-graph-right-tab.is-active {\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-visualization-panel {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-flow {\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-flow-node {\n  position: relative;\n  min-width: 8rem;\n  max-width: 12rem;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 8px;\n  background: var(--theme-panel);\n  padding: 0.85rem 1rem;\n  color: var(--theme-fg);\n  text-align: center;\n  box-shadow: var(--theme-shadow);\n}\n.thread-ui-shell .thread-graph-flow .react-flow {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-flow .react-flow__edge-path {\n  stroke: var(--theme-border-contrast);\n}\n.thread-ui-shell .thread-graph-flow .react-flow__background {\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-flow .react-flow__controls {\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  box-shadow: var(--theme-shadow);\n}\n.thread-ui-shell .thread-graph-flow .react-flow__controls-button {\n  border-bottom-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-graph-flow .react-flow__controls-button:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-flow .react-flow__controls-button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-flow .react-flow__controls-button svg {\n  fill: currentColor;\n}\n.thread-ui-shell .thread-guide-section {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-guide-icon,\n.thread-ui-shell .thread-guide-tag {\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-workspace-mobile-tabs,\n.thread-ui-shell .thread-graph-workspace-mobile-explorer {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-workspace-mobile-stack,\n.thread-ui-shell .thread-graph-workspace-mobile-viewer {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-workspace-resizable {\n  height: 100%;\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-workspace-explorer-pane {\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-workspace-viewer-pane {\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-workspace-resize-handle::after {\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-graph-workspace-resize-handle:active::after,\n.thread-ui-shell .thread-graph-workspace-resize-handle:focus-visible::after {\n  background: var(--theme-border-contrast);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-workspace-resize-handle:hover::after {\n    background: var(--theme-border-contrast);\n  }\n}\n.thread-ui-shell .thread-graph-explorer,\n.thread-ui-shell .thread-graph-viewer {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-explorer-header,\n.thread-ui-shell .thread-graph-viewer-header {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-explorer h2,\n.thread-ui-shell .thread-graph-viewer h2 {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-explorer-icon-button,\n.thread-ui-shell .thread-graph-explorer-collapse-button,\n.thread-ui-shell .thread-graph-viewer-header button {\n  border-color: var(--theme-border);\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-graph-explorer-icon-button:active,\n.thread-ui-shell .thread-graph-explorer-collapse-button:active,\n.thread-ui-shell .thread-graph-viewer-header button:active {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-explorer-icon-button:hover,\n  .thread-ui-shell .thread-graph-explorer-collapse-button:hover,\n  .thread-ui-shell .thread-graph-viewer-header button:hover {\n    border-color: var(--theme-border-strong);\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-graph-panel-expand-fab {\n  position: absolute;\n  top: 50%;\n  z-index: 30;\n  display: inline-flex;\n  transform: translateY(-50%);\n}\n.thread-ui-shell {\n  display: flex;\n  flex-direction: column;\n  padding: 0 !important;\n}\n.thread-ui-shell .thread-shell-frame {\n  flex: 1;\n  height: auto;\n  min-height: 0;\n}\n.thread-ui-shell .thread-topbar-surface {\n  border-radius: 0;\n  flex-shrink: 0;\n  padding-top: env(safe-area-inset-top);\n}\n.thread-ui-shell[data-thread-layout] .thread-topbar-row {\n  height: 63px;\n  min-height: 63px;\n  padding: 0 12px;\n}\n.thread-ui-shell .thread-topbar-row > div {\n  gap: 8px;\n}\n.thread-ui-shell .thread-topbar-row > div > div:first-child {\n  gap: 8px;\n}\n.thread-ui-shell .thread-topbar-row button.thread-icon-button[aria-label="Open rooms"] {\n  width: 44px;\n  height: 44px;\n}\n.thread-graph-room-card-icon[data-thread-status=running] {\n  color: var(--status-success-fg, #70cfa3);\n  background: color-mix(in srgb, var(--status-success-fg, #70cfa3) 12%, transparent);\n}\n.thread-graph-room-card-icon[data-thread-status=failed] {\n  color: var(--status-danger-fg, #e78a8a);\n}\n.thread-room-running {\n  animation: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-room-running {\n    animation: none;\n  }\n}\n.thread-ui-rail-collapsed .thread-graph-room-card {\n  padding-inline: 0;\n}\n.thread-room-tooltip[data-slot=tooltip-content] {\n  max-width: min(280px, calc(100vw - 32px));\n  overflow-wrap: anywhere;\n  padding: 10px 13px;\n  border: 1px solid var(--theme-border, #444);\n  border-radius: 12px;\n  background: var(--theme-panel, #242420);\n  color: var(--theme-fg, #eee);\n  box-shadow: 0 8px 28px #0003;\n}\n.thread-graph-download-preview {\n  display: flex;\n  flex: 1;\n  min-height: 0;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  padding: 32px 20px;\n  overflow: auto;\n  text-align: center;\n  color: var(--theme-fg-muted);\n  font-size: 13px;\n}\n.thread-graph-download-preview strong {\n  max-width: 100%;\n  overflow-wrap: anywhere;\n  color: var(--theme-fg);\n  font-size: 15px;\n}\n.thread-graph-download-preview-icon {\n  box-sizing: content-box;\n  width: 28px;\n  height: 28px;\n  padding: 20px;\n  margin-bottom: 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 20px;\n}\n.thread-graph-download-preview-actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 8px;\n}\n.thread-graph-download-progress {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 4px;\n  width: min(240px, 100%);\n}\n.thread-graph-download-progress [role=progressbar] {\n  position: relative;\n  width: 100%;\n  height: 4px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: var(--theme-border);\n}\n.thread-graph-download-progress [role=progressbar] > span {\n  position: absolute;\n  inset: 0 auto 0 0;\n  border-radius: inherit;\n  background: var(--theme-accent-solid);\n  transition: width 160ms linear;\n}\n.thread-graph-download-progress [data-indeterminate] > span {\n  width: 30%;\n  animation: thread-graph-download-sweep 1.2s ease-in-out infinite;\n}\n@keyframes thread-graph-download-sweep {\n  from {\n    left: -30%;\n  }\n  to {\n    left: 100%;\n  }\n}\n.thread-graph-download-progress small {\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-graph-download-progress [data-indeterminate] > span {\n    animation: none;\n    left: 0;\n  }\n  .thread-graph-download-progress [role=progressbar] > span {\n    transition: none;\n  }\n}\n.thread-graph-download-preview button,\n.thread-graph-download-preview-actions a {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  color: var(--theme-fg);\n  background: var(--theme-panel);\n  cursor: pointer;\n}\n.thread-graph-download-preview-actions a {\n  text-decoration: none;\n}\n.thread-graph-download-preview button:active,\n.thread-graph-download-preview-actions a:active {\n  background: var(--theme-bg);\n}\n@media (hover: hover) {\n  .thread-graph-download-preview button:hover,\n  .thread-graph-download-preview-actions a:hover {\n    background: var(--theme-bg);\n  }\n}\n.thread-graph-download-preview button:disabled {\n  opacity: .6;\n  cursor: wait;\n}\n.thread-ui-shell .workspace-edit-entry {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n  height: 24px;\n  padding: 0 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font-size: 12px;\n  white-space: nowrap;\n}\n.thread-ui-shell .workspace-edit-entry:disabled {\n  opacity: .45;\n  cursor: default;\n}\n.thread-ui-shell .workspace-edit-entry:active:not(:disabled) {\n  background: var(--theme-hover);\n}\n.thread-ui-shell .workspace-edit-entry:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-edit-entry:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.thread-ui-shell .workspace-readonly-hint {\n  position: absolute;\n  top: 8px;\n  right: 12px;\n  z-index: 5;\n  max-width: calc(100% - 24px);\n  padding: 4px 10px;\n  border-radius: 6px;\n  background: var(--theme-fg);\n  color: var(--theme-panel);\n  font-size: 12px;\n  box-shadow: 0 2px 8px #0003;\n  pointer-events: none;\n}\n.workspace-document-status {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 8px 12px;\n  border-bottom: 1px solid var(--theme-border);\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  flex-shrink: 0;\n}\n.workspace-document-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.workspace-document-actions button,\n.workspace-document-conflict select,\n.thread-graph-editor-close-confirm button {\n  padding: 5px 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 5px;\n  background: var(--theme-surface);\n  font-size: 11px;\n  color: var(--theme-fg);\n}\n.workspace-document-actions button:active {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .workspace-document-actions button:hover {\n    background: var(--theme-hover);\n  }\n}\n.workspace-document-actions button:disabled {\n  opacity: .45;\n  cursor: not-allowed;\n}\n.workspace-document-conflict {\n  padding: 12px;\n  border-bottom: 1px solid #c58c31;\n  background: color-mix(in srgb, #d89f35 9%, transparent);\n  flex-shrink: 0;\n  max-height: 65%;\n  overflow: auto;\n  min-width: 0;\n  font-size: 12px;\n}\n.workspace-document-conflict strong {\n  color: var(--theme-fg);\n}\n.workspace-document-conflict p {\n  margin: 6px 0;\n  color: var(--theme-fg-muted);\n}\n.workspace-document-conflict label {\n  display: block;\n  margin: 10px 0 6px;\n}\n.workspace-document-diff {\n  height: 220px;\n  border: 1px solid var(--theme-border);\n  overflow: hidden;\n}\n.workspace-document-snapshot {\n  font-size: 10px;\n}\n@media (max-width: 639px) {\n  .workspace-document-diff {\n    height: 160px;\n  }\n  .workspace-document-status {\n    padding: 7px 9px;\n  }\n  .workspace-document-actions button {\n    min-height: 30px;\n  }\n}\n.thread-ui-shell .thread-graph-file-editor {\n  color: var(--theme-fg);\n  background: var(--theme-panel);\n}\n.thread-ui-shell {\n  --workbench-tab-height: 34px;\n}\n.thread-ui-shell .workspace-file-toolbar {\n  align-items: center;\n  min-width: 0;\n  height: calc(var(--workbench-tab-height) + 1px);\n  min-height: 0;\n}\n.thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab,\n.thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tabs-action {\n  height: var(--workbench-tab-height);\n}\n.thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab {\n  flex: 0 0 auto;\n  min-width: 88px;\n  max-width: 156px;\n}\n.thread-ui-shell .workspace-file-tab-name {\n  display: flex;\n  min-width: 0;\n  white-space: nowrap;\n  text-align: left;\n}\n.thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab-close {\n  flex: 0 0 24px;\n  width: 24px;\n  height: 28px;\n  opacity: .7;\n}\n.thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab-close:active {\n  opacity: 1;\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab-close:hover {\n    opacity: 1;\n  }\n}\n.thread-ui-shell .workspace-file-navigation {\n  display: flex;\n  flex: none;\n  padding: 0;\n  border-right: 1px solid var(--theme-border);\n}\n.thread-ui-shell .workspace-file-toolbar .workspace-preview-back,\n.thread-ui-shell .workspace-file-toolbar .workspace-file-more {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 34px;\n  height: var(--workbench-tab-height);\n  border-radius: 0;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .workspace-preview-back:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-preview-back:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tabs-action {\n  padding: 0;\n  border-left: 1px solid var(--theme-border);\n}\n.thread-ui-shell .workspace-file-more[aria-expanded=true] {\n  color: var(--theme-accent-strong);\n  background: var(--theme-accent-soft);\n}\n.thread-ui-shell .workspace-file-actions {\n  display: flex;\n  align-self: flex-end;\n  flex: none;\n  min-width: 0;\n  max-width: calc(100% - 8px);\n  align-items: center;\n  gap: 2px;\n  height: 28px;\n  margin: 3px 4px;\n  padding: 0 3px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .workspace-file-actions button {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 26px;\n  height: 26px;\n  padding: 0;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: inherit;\n}\n.thread-ui-shell .workspace-file-actions button:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-file-actions button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .workspace-file-actions button:focus-visible {\n  outline: 2px solid var(--theme-accent-border);\n  outline-offset: -2px;\n}\n.thread-ui-shell .workspace-file-actions button:disabled {\n  opacity: .4;\n}\n.thread-ui-shell .workspace-file-action-feedback {\n  min-width: 0;\n  max-width: 110px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 10px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .workspace-file-action-feedback.is-error {\n  color: var(--status-danger-fg, #d76363);\n}\n@media (max-width: 639px) {\n  .thread-ui-shell {\n    --workbench-tab-height: 36px;\n  }\n  .thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab {\n    min-width: 88px;\n    max-width: 136px;\n  }\n  .thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab [role=tab] {\n    padding: 0 4px;\n    gap: 4px;\n  }\n  .thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab [role=tab] > svg {\n    display: none;\n  }\n  .thread-ui-shell .workspace-file-toolbar .thread-graph-editor-tab-close {\n    margin: 0;\n  }\n  .thread-ui-shell .workspace-file-actions {\n    height: 30px;\n  }\n  .thread-ui-shell .workspace-file-actions button {\n    width: 28px;\n    height: 28px;\n  }\n}\n.workspace-node-menu {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  font-size: 12.5px;\n}\n.workspace-node-menu > button {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 28px;\n  padding: 0 9px;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--theme-fg);\n  font: inherit;\n  line-height: 1.3;\n  text-align: left;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.workspace-node-menu > button:is(:active, :focus-visible) {\n  background: var(--theme-hover);\n  outline: none;\n}\n@media (hover: hover) {\n  .workspace-node-menu > button:is(:hover, :focus-visible) {\n    background: var(--theme-hover);\n    outline: none;\n  }\n}\n.workspace-node-menu > button svg {\n  flex: none;\n  width: 14px;\n  height: 14px;\n  color: var(--theme-fg-muted);\n}\n.workspace-node-menu-separator {\n  height: 1px;\n  margin: 3px 4px;\n  background: var(--theme-border);\n}\n.workspace-properties.workspace-properties {\n  z-index: 1001;\n  width: min(380px, calc(100vw - 24px));\n  max-width: none;\n  padding: 14px 16px 16px;\n  gap: 0;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 18px 48px rgb(0 0 0 / 28%);\n}\n.workspace-properties-overlay {\n  z-index: 1000;\n  background: rgb(0 0 0 / 32%);\n}\n@media (max-width: 639px) {\n  .workspace-properties.workspace-properties {\n    top: auto;\n    bottom: 0;\n    left: 0;\n    width: 100vw;\n    translate: none;\n    border-bottom: 0;\n    border-radius: 18px 18px 0 0;\n    padding: 16px 18px calc(18px + env(safe-area-inset-bottom));\n  }\n}\n.workspace-properties > header {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  margin-bottom: 12px;\n}\n.workspace-properties > header > svg {\n  flex: none;\n  width: 20px;\n  height: 20px;\n  color: var(--theme-fg-muted);\n}\n.workspace-properties.workspace-properties {\n  grid-template-columns: minmax(0, 1fr);\n}\n.workspace-properties > * {\n  min-width: 0;\n}\n.workspace-properties .workspace-properties-title {\n  display: -webkit-box;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.35;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n.workspace-properties-close {\n  position: relative;\n  display: grid;\n  flex: none;\n  place-items: center;\n  align-self: flex-start;\n  width: 28px;\n  height: 28px;\n  border-radius: 6px;\n  color: var(--theme-fg-muted);\n}\n.workspace-properties-close::after {\n  content: "";\n  position: absolute;\n  inset: -6px;\n}\n.workspace-properties-close:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .workspace-properties-close:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.workspace-properties-close svg {\n  width: 16px;\n  height: 16px;\n}\n.workspace-properties dl {\n  display: grid;\n  grid-template-columns: max-content minmax(0, 1fr);\n  gap: 6px 14px;\n  margin: 0;\n  font-size: 12.5px;\n  line-height: 1.45;\n}\n.workspace-properties dl > div {\n  display: contents;\n}\n.workspace-properties dt {\n  color: var(--theme-fg-muted);\n}\n.workspace-properties dd {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n  margin: 0;\n  color: var(--theme-fg);\n  overflow-wrap: anywhere;\n  font-variant-numeric: tabular-nums;\n}\n.workspace-properties dd code {\n  font-size: 12px;\n}\n.workspace-properties-tag {\n  padding: 0 6px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.workspace-properties-note {\n  margin: 12px 0 0;\n  color: var(--theme-fg-muted);\n  font-size: 11.5px;\n  line-height: 1.45;\n}\n.workspace-node-menu [data-copy-state=copied] svg {\n  color: var(--theme-accent-solid);\n}\n.workspace-node-menu [data-copy-state=failed] {\n  color: var(--theme-danger, #e5484d);\n}\n');
@@ -16465,6 +16465,38 @@ function ThreadOpeningBar({
     }
   );
 }
+function ThreadRefreshingBanner({
+  active,
+  label
+}) {
+  useI18n();
+  if (!active) return null;
+  const statusLabel4 = label ?? translate("chat.refreshingThread");
+  return /* @__PURE__ */ jsxs45(
+    "div",
+    {
+      className: "thread-refreshing-banner",
+      "data-testid": "thread-refreshing-banner",
+      children: [
+        /* @__PURE__ */ jsx52("span", { className: "thread-opening-bar-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx52("span", { className: "thread-opening-bar-fill" }) }),
+        /* @__PURE__ */ jsxs45(
+          "span",
+          {
+            className: "thread-refreshing-pill",
+            role: "status",
+            "aria-live": "polite",
+            "aria-busy": "true",
+            "data-testid": "thread-refreshing-indicator",
+            children: [
+              /* @__PURE__ */ jsx52("span", { className: "thread-opening-ring", "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx52("span", { children: statusLabel4 })
+            ]
+          }
+        )
+      ]
+    }
+  );
+}
 function ThreadOpeningSkeleton({
   meta,
   label
@@ -24118,14 +24150,14 @@ import { jsx as jsx81, jsxs as jsxs71 } from "react/jsx-runtime";
 function RunningDots2() {
   return /* @__PURE__ */ jsx81("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx81("span", { className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot" }, index)) });
 }
-function ProgressIndicator({ age, at }) {
+function ProgressIndicator({ age, at, refreshing = false }) {
   const [open, setOpen] = useState60(false);
   const openAtPointerDown = useRef44(false);
-  const validAge = age !== null && Number.isFinite(age);
+  const validAge = !refreshing && age !== null && Number.isFinite(age);
   const freshness = !validAge ? "unknown" : age <= 5 ? "recent" : age <= 20 ? "quiet" : "stale";
   const quietFor = freshness === "stale" && validAge ? age < 60 ? translate("chat.quietSeconds", { count: age }) : translate("chat.quietMinutes", { count: Math.floor(age / 60) }) : null;
-  const ageLabel = validAge ? translate("chat.lastProgressAgo", { duration: formatDurationSeconds(age) }) : translate("chat.timeSinceTheLastTurnProgressUpdate");
-  const timeLabel = at && Number.isFinite(Date.parse(at)) ? translate("chat.lastActivity", { value1: formatLongTimestamp(at) }) : null;
+  const ageLabel = refreshing ? translate("chat.refreshingProgress") : validAge ? translate("chat.lastProgressAgo", { duration: formatDurationSeconds(age) }) : translate("chat.timeSinceTheLastTurnProgressUpdate");
+  const timeLabel = !refreshing && at && Number.isFinite(Date.parse(at)) ? translate("chat.lastActivity", { value1: formatLongTimestamp(at) }) : null;
   return /* @__PURE__ */ jsxs71(Tooltip, { open, onOpenChange: setOpen, children: [
     /* @__PURE__ */ jsx81(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsxs71(
       "button",
@@ -24261,7 +24293,8 @@ function TurnStatusBar({
   notificationControl,
   lastActivityAt = null,
   backgroundAgentCount = 0,
-  waitingForWake = false
+  waitingForWake = false,
+  refreshing = false
 }) {
   useI18n();
   const label = turnStatusLabel(turn.status);
@@ -24271,7 +24304,7 @@ function TurnStatusBar({
   const now = useSecondClock(active && variant === "footer", clockElement);
   const elapsedLabel2 = formatElapsedDuration(turn.startedAt, active ? now : Date.parse(turn.completedAt ?? turn.startedAt ?? ""));
   const effectiveLastActivityAt = lastActivityAt ?? turn.startedAt;
-  const progressAge = effectiveLastActivityAt ? Math.max(0, Math.floor((now - Date.parse(effectiveLastActivityAt)) / 1e3)) : null;
+  const progressAge = !refreshing && effectiveLastActivityAt ? Math.max(0, Math.floor((now - Date.parse(effectiveLastActivityAt)) / 1e3)) : null;
   const toneClassName = turn.status === "failed" ? "border-rose-300/20 bg-rose-300/[0.06] text-rose-100" : active ? "border-sky-300/22 bg-sky-300/[0.08] text-sky-100" : "border-stone-700/90 bg-stone-900/70 text-stone-200";
   if (variant === "footer") {
     return /* @__PURE__ */ jsxs71("div", { ref: setClockElement, className: "thread-graph-turn-footer flex w-full items-center justify-between gap-3 text-xs", children: [
@@ -24289,7 +24322,7 @@ function TurnStatusBar({
               /* @__PURE__ */ jsx81("b", { children: backgroundAgentCount })
             ]
           }
-        ) : active && turn.status !== "recovering" ? /* @__PURE__ */ jsx81(ProgressIndicator, { age: progressAge, at: effectiveLastActivityAt }) : /* @__PURE__ */ jsx81(TurnStatusIndicator, { status: turn.status }),
+        ) : active && turn.status !== "recovering" ? /* @__PURE__ */ jsx81(ProgressIndicator, { age: progressAge, at: effectiveLastActivityAt, refreshing }) : /* @__PURE__ */ jsx81(TurnStatusIndicator, { status: turn.status }),
         active && turn.status !== "recovering" ? notificationControl : null,
         /* @__PURE__ */ jsx81(TurnUsageInline, { turn })
       ] }),
@@ -25992,6 +26025,9 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
   renderTurnNotification,
   onToggleCollapse,
   onLoadTurnItems,
+  onLoadFullTurnItems,
+  loadingFullTurnItems = false,
+  detailRefreshing = false,
   narrationMode = false,
   deferredItemsLoading = false,
   deferredItemsError,
@@ -26143,6 +26179,9 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       ...onBeforeMessageResize ? { onBeforeMessageResize } : {}
     }
   ) : null;
+  const suppressStallLabel = Boolean(
+    detailRefreshing && !liveActivityAt && !hasLiveActivity
+  );
   const footerNode = activeForRendering ? /* @__PURE__ */ jsx88(
     TurnStatusBar,
     {
@@ -26151,7 +26190,8 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       notificationControl: renderTurnNotification?.(activeFooterTurn.id),
       lastActivityAt,
       backgroundAgentCount,
-      waitingForWake: peerWaitingForWake ?? mergedItems.some((item) => item.origin === "nativeBackgroundWait" && item.status === "waiting")
+      waitingForWake: peerWaitingForWake ?? mergedItems.some((item) => item.origin === "nativeBackgroundWait" && item.status === "waiting"),
+      refreshing: suppressStallLabel
     }
   ) : null;
   const collapsedSummary = useMemo14(
@@ -26170,7 +26210,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     [activeForRendering, mergedItems, turn.completedAt, turn.startedAt, turn.status, i18nLocale]
   );
   const interruptedLabel = turn.status === "interrupted" ? /* @__PURE__ */ jsx88("span", { className: "thread-graph-worked-interrupted shrink-0 text-[11px]", children: translate("chat.interrupted") }) : null;
-  const hasCollapsedHiddenItems = collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(peerWorkChildren);
+  const hasCollapsedHiddenItems = collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(turn.earlierItemCount && turn.earlierItemCount > 0) || Boolean(peerWorkChildren);
   const effectiveCollapsed = isCollapsed && hasCollapsedHiddenItems;
   const visibleSummaryAgent = collapsedSummary.summaryAgent;
   const narrationPreview = useMemo14(() => {
@@ -26424,6 +26464,25 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       ) : /* @__PURE__ */ jsx88(Fragment35, { children: renderHistoryEntries([block.entry]) }, block.entry.key)),
       peerWorkChildren
     ] }) : /* @__PURE__ */ jsxs77("div", { className: "thread-execution-timeline", children: [
+      turn.earlierItemCount && turn.earlierItemCount > 0 && onLoadFullTurnItems ? /* @__PURE__ */ jsxs77(
+        "button",
+        {
+          type: "button",
+          className: "thread-earlier-answers thread-earlier-turn-items",
+          disabled: loadingFullTurnItems,
+          "aria-busy": loadingFullTurnItems,
+          "data-testid": "thread-earlier-turn-items",
+          onClick: (event) => {
+            onBeforeMessageResize?.(event.currentTarget);
+            onLoadFullTurnItems(turn);
+          },
+          children: [
+            /* @__PURE__ */ jsx88(ChevronRight10, { className: "tlog-chev", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx88("span", { children: translate("chat.showEarlierTurnItems", { count: turn.earlierItemCount }) }),
+            /* @__PURE__ */ jsx88("span", { className: "tlog-rule", "aria-hidden": "true" })
+          ]
+        }
+      ) : null,
       renderHistoryEntries(processEntries),
       peerWorkChildren
     ] }) }),
@@ -27391,6 +27450,7 @@ function useTimelineScroll({
 // src/components/ThreadTimeline.tsx
 import { Fragment as Fragment37, jsx as jsx89, jsxs as jsxs78 } from "react/jsx-runtime";
 var EMPTY_HARNESS_SWITCHES = [];
+var RUNNING_TURN_INITIAL_TAIL = 30;
 function isTerminalTurnStatus2(status3) {
   return status3 === "completed" || status3 === "failed" || status3 === "interrupted";
 }
@@ -27457,6 +27517,64 @@ function knownDeferredItemCount(loaded, live) {
   }
   return ids.size;
 }
+function coversSummaryTurnItems(summary2, loaded, live, fullRequested = false) {
+  const reported = summary2.deferredItemCount ?? 0;
+  if (fullRequested && loaded.earlierItemCount && loaded.earlierItemCount > 0) {
+    return false;
+  }
+  if (!loaded.earlierItemCount) {
+    return knownDeferredItemCount(loaded, live) >= reported;
+  }
+  const ids = /* @__PURE__ */ new Set();
+  for (const item of loaded.items) ids.add(item.id);
+  for (const item of live ?? []) ids.add(item.id);
+  return ids.size + loaded.earlierItemCount >= summary2.items.length + reported;
+}
+function mergeLoadedAndSummaryTurnItems(loadedTurn, summaryTurn) {
+  if (!loadedTurn) return summaryTurn.items;
+  const mergedItems = new Map(loadedTurn.items.map((item) => [item.id, item]));
+  if (loadedTurn.earlierItemCount && loadedTurn.earlierItemCount > 0) {
+    let lastSharedIdx = -1;
+    for (let i = 0; i < summaryTurn.items.length; i += 1) {
+      const item = summaryTurn.items[i];
+      if (item.kind !== "userMessage" && mergedItems.has(item.id)) {
+        lastSharedIdx = i;
+      }
+    }
+    const lastLoadedTs = loadedTurn.items.reduce((max, item) => {
+      if (item.kind === "userMessage") return max;
+      const ts = Date.parse(item.createdAt ?? "");
+      return Number.isFinite(ts) ? Math.max(max, ts) : max;
+    }, Number.NEGATIVE_INFINITY);
+    for (let i = 0; i < summaryTurn.items.length; i += 1) {
+      const item = summaryTurn.items[i];
+      const existing = mergedItems.get(item.id);
+      if (existing) {
+        mergedItems.set(item.id, mergeThreadHistoryItem2(existing, item));
+        continue;
+      }
+      if (item.kind === "userMessage") {
+        mergedItems.set(item.id, item);
+        continue;
+      }
+      if (lastSharedIdx >= 0) {
+        if (i > lastSharedIdx) {
+          mergedItems.set(item.id, item);
+        }
+      } else {
+        const ts = Date.parse(item.createdAt ?? "");
+        if (!Number.isFinite(lastLoadedTs) || Number.isFinite(ts) && ts >= lastLoadedTs) {
+          mergedItems.set(item.id, item);
+        }
+      }
+    }
+    return [...mergedItems.values()];
+  }
+  for (const item of summaryTurn.items) {
+    mergedItems.set(item.id, mergeThreadHistoryItem2(mergedItems.get(item.id), item));
+  }
+  return [...mergedItems.values()];
+}
 var foldChoices = /* @__PURE__ */ new Map();
 var FOLD_CHOICE_THREADS = 40;
 function rememberFoldChoices(threadId, choices) {
@@ -27498,6 +27616,7 @@ function ThreadTimelineComponent({
   optimisticTurn = null,
   onLoadHistoryItemDetail,
   onLoadTurnDetail,
+  detailRefreshing = false,
   onOpenThread,
   onSelectArtifact,
   onSelectHistoryItemDetail,
@@ -27541,6 +27660,8 @@ function ThreadTimelineComponent({
     () => /* @__PURE__ */ new Set()
   );
   const turnDetailRequestedAtRef = useRef51({});
+  const fullTurnRequestedRef = useRef51(/* @__PURE__ */ new Set());
+  const [fullTurnRequestedIds, setFullTurnRequestedIds] = useState70(() => /* @__PURE__ */ new Set());
   const [endedLiveItems, setEndedLiveItems] = useState70(null);
   if (liveItems?.items.length && endedLiveItems?.items !== liveItems.items) {
     setEndedLiveItems({ turnId: liveItems.turnId, items: liveItems.items });
@@ -27662,6 +27783,7 @@ function ThreadTimelineComponent({
   useEffect49(() => {
     setLoadedTurnDetails({});
     turnDetailRequestedAtRef.current = {};
+    fullTurnRequestedRef.current.clear();
     setEndedLiveItems(null);
     setLoadingTurnDetailIds(/* @__PURE__ */ new Set());
     setTurnDetailErrors({});
@@ -27755,6 +27877,16 @@ function ThreadTimelineComponent({
     if (!turn.hasDeferredItems || loadedTurnDetails[turn.id]) return;
     fetchTurnDetail(turn, false);
   }, [loadTurnDetail, loadedTurnDetails, loadingTurnDetailIds]);
+  const handleLoadFullTurnItems = useCallback23((turn) => {
+    fullTurnRequestedRef.current.add(turn.id);
+    setFullTurnRequestedIds((current) => {
+      if (current.has(turn.id)) return current;
+      const next = new Set(current);
+      next.add(turn.id);
+      return next;
+    });
+    fetchTurnDetail(turn, false);
+  }, [loadTurnDetail, loadingTurnDetailIds]);
   useEffect49(() => {
     if (!loadTurnDetail) return;
     for (const turn of turns) {
@@ -27776,18 +27908,28 @@ function ThreadTimelineComponent({
     }
   }, [turns, loadTurnDetail, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors]);
   useEffect49(() => {
-    if (!loadTurnDetail) return;
+    if (!loadTurnDetail || detailRefreshing) return;
     for (const turn of turns) {
       if (turn.status !== "inProgress" || !turn.hasDeferredItems || collapsedTurnOverrides[turn.id] === true || loadingTurnDetailIds.has(turn.id)) continue;
       const loaded = loadedTurnDetails[turn.id];
       const reported = turn.deferredItemCount ?? 0;
-      if (loaded && knownDeferredItemCount(loaded, liveItems?.turnId === turn.id ? liveItems.items : null) >= reported) continue;
-      if ((loaded || turnDetailErrors[turn.id]) && turnDetailRequestedAtRef.current[turn.id] === reported) continue;
+      const liveForTurn = liveItems?.turnId === turn.id ? liveItems.items : null;
+      const fullRequested = fullTurnRequestedIds.has(turn.id);
+      const needsFullUpgrade = Boolean(fullRequested && loaded?.earlierItemCount);
+      if (loaded && coversSummaryTurnItems(turn, loaded, liveForTurn, fullRequested)) continue;
+      if (!needsFullUpgrade && (loaded || turnDetailErrors[turn.id]) && turnDetailRequestedAtRef.current[turn.id] === reported) continue;
       turnDetailRequestedAtRef.current[turn.id] = reported;
+      const tail = !fullRequested && reported > RUNNING_TURN_INITIAL_TAIL ? RUNNING_TURN_INITIAL_TAIL : void 0;
       setLoadingTurnDetailIds((current) => new Set(current).add(turn.id));
-      void Promise.resolve().then(() => loadTurnDetail(turn.id)).then((detail) => {
+      void Promise.resolve().then(() => tail ? loadTurnDetail(turn.id, { tail }) : loadTurnDetail(turn.id)).then((detail) => {
         if (detail.id !== turn.id) throw new Error(translate("chat.loadedTurnDetailDidNotMatchThe"));
-        setLoadedTurnDetails((current) => ({ ...current, [turn.id]: detail }));
+        setLoadedTurnDetails((current) => {
+          const existing = current[turn.id];
+          if (tail && fullTurnRequestedRef.current.has(turn.id) && existing && !existing.earlierItemCount) {
+            return current;
+          }
+          return { ...current, [turn.id]: detail };
+        });
         setTurnDetailErrors((current) => current[turn.id] ? { ...current, [turn.id]: void 0 } : current);
       }).catch((error) => {
         setTurnDetailErrors((current) => ({ ...current, [turn.id]: error instanceof Error ? error.message : translate("chat.unableToLoadCompleteTurnHistory") }));
@@ -27799,7 +27941,7 @@ function ThreadTimelineComponent({
         });
       });
     }
-  }, [turns, liveItems, loadTurnDetail, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors]);
+  }, [turns, liveItems, loadTurnDetail, detailRefreshing, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors, fullTurnRequestedIds]);
   const collapsedStateForTurn = useCallback23((turn, input) => {
     const override = collapsedTurnOverrides[turn.id];
     if (override !== void 0) {
@@ -27999,14 +28141,14 @@ function ThreadTimelineComponent({
   const renderWorkTurn = (turn, visibleIndex, continuations = [], nested = false, omitAgentId, omitItemIds) => {
     const loadedTurn = loadedTurnDetails[turn.id];
     const loadedWhileWorking = loadedTurn?.status === "inProgress" && isTerminalTurnStatus2(turn.status);
-    const mergedItems = new Map(loadedTurn?.items.map((item) => [item.id, item]));
-    for (const item of turn.items) mergedItems.set(item.id, mergeThreadHistoryItem2(mergedItems.get(item.id), item));
     const hydratedTurn = loadedTurn ? {
       ...loadedTurn,
       ...turn,
       hasDeferredItems: loadedWhileWorking ? turn.hasDeferredItems : loadedTurn.hasDeferredItems,
       deferredItemCount: loadedWhileWorking ? turn.deferredItemCount : loadedTurn.deferredItemCount,
-      items: [...mergedItems.values()]
+      earlierItemCount: loadedWhileWorking ? void 0 : loadedTurn.earlierItemCount,
+      activity: turn.activity ?? loadedTurn.activity,
+      items: mergeLoadedAndSummaryTurnItems(loadedTurn, turn)
     } : turn;
     let displayTurn = mergeOptimisticTurnItems(
       hydratedTurn,
@@ -28072,6 +28214,9 @@ function ThreadTimelineComponent({
         forceActive: rowForceActive,
         onToggleCollapse: handleToggleCollapse,
         onLoadTurnItems: handleLoadTurnItems,
+        onLoadFullTurnItems: handleLoadFullTurnItems,
+        loadingFullTurnItems: fullTurnRequestedIds.has(turn.id) && Boolean(hydratedTurn.earlierItemCount),
+        detailRefreshing,
         narrationMode: !effectiveAutoCollapseCompletedTurns,
         deferredItemsLoading: loadingTurnDetailIds.has(turn.id),
         deferredItemsError: turnDetailErrors[turn.id],
@@ -28087,351 +28232,354 @@ function ThreadTimelineComponent({
     );
   };
   return /* @__PURE__ */ jsx89(ScrollAnchorContext.Provider, { value: scrollAnchor, children: /* @__PURE__ */ jsx89(ThreadLinkContext.Provider, { value: threadLinks, children: /* @__PURE__ */ jsxs78(TranscriptLogContext.Provider, { value: transcriptLogActions, children: [
-    /* @__PURE__ */ jsx89("section", { className: `flex min-h-0 flex-1 flex-col ${className}`.trim(), children: /* @__PURE__ */ jsx89(
-      "div",
-      {
-        ref: scrollContainerRef,
-        "data-testid": "thread-scroll-container",
-        "data-thread-transcript": "",
-        onScroll: handleTimelineScroll,
-        onWheel: (event) => {
-          resetNavigation();
-          handleWheel(event);
-        },
-        onTouchStart: (event) => {
-          resetNavigation();
-          handleTouchStart(event);
-        },
-        onPointerDown: (event) => {
-          resetNavigation();
-          if (event.target === event.currentTarget) releaseAnchor();
-        },
-        onKeyDown: (event) => {
-          if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+    /* @__PURE__ */ jsxs78("section", { className: `relative flex min-h-0 flex-1 flex-col ${className}`.trim(), children: [
+      /* @__PURE__ */ jsx89(ThreadRefreshingBanner, { active: Boolean(detailRefreshing) }),
+      /* @__PURE__ */ jsx89(
+        "div",
+        {
+          ref: scrollContainerRef,
+          "data-testid": "thread-scroll-container",
+          "data-thread-transcript": "",
+          onScroll: handleTimelineScroll,
+          onWheel: (event) => {
             resetNavigation();
-            releaseAnchor();
-          }
-        },
-        onTouchMove: handleTouchMove,
-        onTouchEnd: handleTouchEnd,
-        onTouchCancel: handleTouchEnd,
-        className: "thread-graph-scroll-container min-h-0 flex-1 overflow-y-auto overscroll-contain",
-        style: bottomSpacer > 0 ? { paddingBottom: bottomSpacer } : void 0,
-        children: /* @__PURE__ */ jsxs78("div", { ref: scrollContentRef, className: "thread-graph-scroll-content", children: [
-          /* @__PURE__ */ jsx89("div", { ref: topSentinelRef, "aria-hidden": "true", className: "h-px" }),
-          turns.length > 0 && (hiddenCount > 0 || showLoadAll) && /* @__PURE__ */ jsxs78("div", { className: "thread-graph-history-control", children: [
-            /* @__PURE__ */ jsx89("span", { className: "thread-history-rule", "aria-hidden": "true" }),
-            hiddenCount > 0 && /* @__PURE__ */ jsxs78(
-              "button",
-              {
-                type: "button",
-                onClick: handleLoadEarlierClick,
-                disabled: loadingEarlier,
-                "aria-busy": loadingEarlier,
-                className: "thread-history-earlier",
-                children: [
-                  /* @__PURE__ */ jsx89("span", { className: "thread-history-arrow", "aria-hidden": "true", children: "\u2191" }),
-                  loadingEarlier ? translate("chat.loadingEarlier") : translate("chat.earlierTurns", { count: hiddenCount })
-                ]
-              }
-            ),
-            showLoadAll && /* @__PURE__ */ jsx89("button", { type: "button", onClick: handleLoadAllClick, className: "thread-history-all", children: translate("chat.loadFullHistory") }),
-            /* @__PURE__ */ jsx89("span", { className: "thread-history-rule", "aria-hidden": "true" })
-          ] }),
-          turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && // The same centered empty state as an unselected workspace.
-          /* @__PURE__ */ jsxs78("div", { className: "thread-graph-empty-state is-new-thread px-3 py-8 text-sm sm:px-5", role: "status", children: [
-            /* @__PURE__ */ jsx89(MessageSquare4, { "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx89("strong", { children: translate("workbench.newThreadTitle") }),
-            /* @__PURE__ */ jsx89("span", { children: translate("chat.sendTheFirstPromptToStartThe") })
-          ] }),
-          (harnessSwitches.length > 0 || visibleTurns.length > 0 || optimisticTurn || activityNoteAnchors.leading.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsxs78("div", { className: "thread-graph-message-list", children: [
-            activityNoteAnchors.leading.length > 0 ? /* @__PURE__ */ jsx89(
-              ActivityNoteSection,
-              {
-                notes: activityNoteAnchors.leading,
-                onOpenThread,
-                onOpenLinkedThread: openLinkedThread
-              }
-            ) : null,
-            harnessSwitches.filter((entry) => !entry.afterTurnId && startIndex === 0 && effectiveTotalTurnCount <= turns.length).map((entry) => /* @__PURE__ */ jsx89(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null }, describeModel: describeHandoffModel }, entry.id)),
-            peerGroups.map(({ turn, index: visibleIndex, continuations }) => /* @__PURE__ */ jsxs78("div", { "data-timeline-turn": true, "data-turn-id": turn.id, children: [
-              (activityNoteAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+            handleWheel(event);
+          },
+          onTouchStart: (event) => {
+            resetNavigation();
+            handleTouchStart(event);
+          },
+          onPointerDown: (event) => {
+            resetNavigation();
+            if (event.target === event.currentTarget) releaseAnchor();
+          },
+          onKeyDown: (event) => {
+            if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+              resetNavigation();
+              releaseAnchor();
+            }
+          },
+          onTouchMove: handleTouchMove,
+          onTouchEnd: handleTouchEnd,
+          onTouchCancel: handleTouchEnd,
+          className: "thread-graph-scroll-container min-h-0 flex-1 overflow-y-auto overscroll-contain",
+          style: bottomSpacer > 0 ? { paddingBottom: bottomSpacer } : void 0,
+          children: /* @__PURE__ */ jsxs78("div", { ref: scrollContentRef, className: "thread-graph-scroll-content", children: [
+            /* @__PURE__ */ jsx89("div", { ref: topSentinelRef, "aria-hidden": "true", className: "h-px" }),
+            turns.length > 0 && (hiddenCount > 0 || showLoadAll) && /* @__PURE__ */ jsxs78("div", { className: "thread-graph-history-control", children: [
+              /* @__PURE__ */ jsx89("span", { className: "thread-history-rule", "aria-hidden": "true" }),
+              hiddenCount > 0 && /* @__PURE__ */ jsxs78(
+                "button",
+                {
+                  type: "button",
+                  onClick: handleLoadEarlierClick,
+                  disabled: loadingEarlier,
+                  "aria-busy": loadingEarlier,
+                  className: "thread-history-earlier",
+                  children: [
+                    /* @__PURE__ */ jsx89("span", { className: "thread-history-arrow", "aria-hidden": "true", children: "\u2191" }),
+                    loadingEarlier ? translate("chat.loadingEarlier") : translate("chat.earlierTurns", { count: hiddenCount })
+                  ]
+                }
+              ),
+              showLoadAll && /* @__PURE__ */ jsx89("button", { type: "button", onClick: handleLoadAllClick, className: "thread-history-all", children: translate("chat.loadFullHistory") }),
+              /* @__PURE__ */ jsx89("span", { className: "thread-history-rule", "aria-hidden": "true" })
+            ] }),
+            turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && // The same centered empty state as an unselected workspace.
+            /* @__PURE__ */ jsxs78("div", { className: "thread-graph-empty-state is-new-thread px-3 py-8 text-sm sm:px-5", role: "status", children: [
+              /* @__PURE__ */ jsx89(MessageSquare4, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx89("strong", { children: translate("workbench.newThreadTitle") }),
+              /* @__PURE__ */ jsx89("span", { children: translate("chat.sendTheFirstPromptToStartThe") })
+            ] }),
+            (harnessSwitches.length > 0 || visibleTurns.length > 0 || optimisticTurn || activityNoteAnchors.leading.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsxs78("div", { className: "thread-graph-message-list", children: [
+              activityNoteAnchors.leading.length > 0 ? /* @__PURE__ */ jsx89(
                 ActivityNoteSection,
                 {
-                  notes: activityNoteAnchors.beforeTurnId.get(turn.id) ?? [],
+                  notes: activityNoteAnchors.leading,
                   onOpenThread,
                   onOpenLinkedThread: openLinkedThread
                 }
               ) : null,
-              (requestEntryAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
-                RequestEntrySection,
-                {
-                  entries: requestEntryAnchors.beforeTurnId.get(turn.id) ?? [],
-                  respondingRequestId,
-                  onRespondToRequest: onRespondToRequest ?? void 0
-                }
-              ) : null,
-              !harnessSwitches.some((entry) => entry.afterTurnId === (visibleTurns[visibleIndex - 1]?.id ?? null)) && /* @__PURE__ */ jsx89(HarnessSwitchDivider, { describeModel: describeHandoffModel, turn, ...visibleTurns[visibleIndex - 1] ? { previous: visibleTurns[visibleIndex - 1] } : {} }),
-              /* @__PURE__ */ jsx89(TranscriptAgentProvider, { agent: transcriptAgentFor(turn), children: peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations) }),
-              harnessSwitches.filter((entry) => entry.afterTurnId === turn.id || continuations.some((child) => child.id === entry.afterTurnId)).map((entry) => /* @__PURE__ */ jsx89(HarnessSwitchDivider, { entry, turn, describeModel: describeHandoffModel }, entry.id)),
-              continuations.map((child) => /* @__PURE__ */ jsxs78("div", { children: [
-                (activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+              harnessSwitches.filter((entry) => !entry.afterTurnId && startIndex === 0 && effectiveTotalTurnCount <= turns.length).map((entry) => /* @__PURE__ */ jsx89(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null }, describeModel: describeHandoffModel }, entry.id)),
+              peerGroups.map(({ turn, index: visibleIndex, continuations }) => /* @__PURE__ */ jsxs78("div", { "data-timeline-turn": true, "data-turn-id": turn.id, children: [
+                (activityNoteAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
                   ActivityNoteSection,
                   {
-                    notes: activityNoteAnchors.beforeTurnId.get(child.id) ?? [],
+                    notes: activityNoteAnchors.beforeTurnId.get(turn.id) ?? [],
                     onOpenThread,
                     onOpenLinkedThread: openLinkedThread
                   }
                 ) : null,
-                (requestEntryAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                (requestEntryAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
                   RequestEntrySection,
                   {
-                    entries: requestEntryAnchors.beforeTurnId.get(child.id) ?? [],
+                    entries: requestEntryAnchors.beforeTurnId.get(turn.id) ?? [],
                     respondingRequestId,
                     onRespondToRequest: onRespondToRequest ?? void 0
                   }
                 ) : null,
-                (requestEntryAnchors.pendingRequestsByTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
-                  RequestEntrySectionForTurn,
-                  {
-                    notes: [],
-                    requests: requestEntryAnchors.pendingRequestsByTurnId.get(child.id) ?? [],
-                    respondingRequestId,
-                    onRespondToRequest: onRespondToRequest ?? void 0
-                  }
-                ) : null,
-                (activityNoteAnchors.afterTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                !harnessSwitches.some((entry) => entry.afterTurnId === (visibleTurns[visibleIndex - 1]?.id ?? null)) && /* @__PURE__ */ jsx89(HarnessSwitchDivider, { describeModel: describeHandoffModel, turn, ...visibleTurns[visibleIndex - 1] ? { previous: visibleTurns[visibleIndex - 1] } : {} }),
+                /* @__PURE__ */ jsx89(TranscriptAgentProvider, { agent: transcriptAgentFor(turn), children: peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations) }),
+                harnessSwitches.filter((entry) => entry.afterTurnId === turn.id || continuations.some((child) => child.id === entry.afterTurnId)).map((entry) => /* @__PURE__ */ jsx89(HarnessSwitchDivider, { entry, turn, describeModel: describeHandoffModel }, entry.id)),
+                continuations.map((child) => /* @__PURE__ */ jsxs78("div", { children: [
+                  (activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                    ActivityNoteSection,
+                    {
+                      notes: activityNoteAnchors.beforeTurnId.get(child.id) ?? [],
+                      onOpenThread,
+                      onOpenLinkedThread: openLinkedThread
+                    }
+                  ) : null,
+                  (requestEntryAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                    RequestEntrySection,
+                    {
+                      entries: requestEntryAnchors.beforeTurnId.get(child.id) ?? [],
+                      respondingRequestId,
+                      onRespondToRequest: onRespondToRequest ?? void 0
+                    }
+                  ) : null,
+                  (requestEntryAnchors.pendingRequestsByTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                    RequestEntrySectionForTurn,
+                    {
+                      notes: [],
+                      requests: requestEntryAnchors.pendingRequestsByTurnId.get(child.id) ?? [],
+                      respondingRequestId,
+                      onRespondToRequest: onRespondToRequest ?? void 0
+                    }
+                  ) : null,
+                  (activityNoteAnchors.afterTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                    ActivityNoteSection,
+                    {
+                      notes: activityNoteAnchors.afterTurnId.get(child.id) ?? [],
+                      onOpenThread,
+                      onOpenLinkedThread: openLinkedThread
+                    }
+                  ) : null
+                ] }, `peer-requests:${child.id}`)),
+                (activityNoteAnchors.afterTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
                   ActivityNoteSection,
                   {
-                    notes: activityNoteAnchors.afterTurnId.get(child.id) ?? [],
+                    notes: activityNoteAnchors.afterTurnId.get(turn.id) ?? [],
+                    onOpenThread,
+                    onOpenLinkedThread: openLinkedThread
+                  }
+                ) : null,
+                requestEntryAnchors.notesByTurnId.get(turn.id)?.length || requestEntryAnchors.pendingRequestsByTurnId.get(turn.id)?.length ? /* @__PURE__ */ jsx89(
+                  RequestEntrySectionForTurn,
+                  {
+                    notes: requestEntryAnchors.notesByTurnId.get(turn.id) ?? [],
+                    requests: requestEntryAnchors.pendingRequestsByTurnId.get(turn.id) ?? [],
+                    respondingRequestId,
+                    onRespondToRequest: onRespondToRequest ?? void 0
+                  }
+                ) : null
+              ] }, turn.id)),
+              optimisticTurn && visibleTurns.every((turn) => turn.id !== optimisticTurn.id) && /* @__PURE__ */ jsxs78(Fragment37, { children: [
+                (activityNoteAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                  ActivityNoteSection,
+                  {
+                    notes: activityNoteAnchors.beforeTurnId.get(optimisticTurn.id) ?? [],
+                    onOpenThread,
+                    onOpenLinkedThread: openLinkedThread
+                  }
+                ) : null,
+                (requestEntryAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                  RequestEntrySection,
+                  {
+                    entries: requestEntryAnchors.beforeTurnId.get(optimisticTurn.id) ?? [],
+                    respondingRequestId,
+                    onRespondToRequest: onRespondToRequest ?? void 0
+                  }
+                ) : null,
+                (() => {
+                  const rowLiveOutput = liveOutputAttachedToOptimisticTurn ? liveOutput : "";
+                  const rowLiveActivityAt = latestTimestamp(
+                    backendProgress?.turnId === optimisticTurn.id ? backendProgress.receivedAt : null,
+                    liveItemsTargetTurnId === optimisticTurn.id ? liveItems?.updatedAt : null,
+                    rowLiveOutput ? liveOutputActivityAt : null
+                  );
+                  const rowForceActive = activeTurnId === optimisticTurn.id || shouldForceLatestVisibleTurnActive && latestVisibleTurnId === optimisticTurn.id;
+                  const rowHasLiveActivity = Boolean(optimisticLiveItems && optimisticLiveItems.length > 0) || Boolean(rowLiveOutput);
+                  const rowCollapsed = collapsedStateForTurn(optimisticTurn, {
+                    forceActive: rowForceActive,
+                    hasLiveActivity: rowHasLiveActivity
+                  });
+                  return /* @__PURE__ */ jsx89(
+                    ThreadTurnRow,
+                    {
+                      threadId,
+                      ...adapter ? { adapter } : {},
+                      turn: optimisticTurn,
+                      backgroundAgentCount,
+                      renderTurnNotification,
+                      absoluteIndex: optimisticAbsoluteIndex,
+                      isCollapsed: rowCollapsed,
+                      livePlan: null,
+                      liveItems: optimisticLiveItems,
+                      liveActivityAt: rowLiveActivityAt,
+                      liveOutput: rowLiveOutput,
+                      forceActive: rowForceActive,
+                      onToggleCollapse: handleToggleCollapse,
+                      onLoadTurnItems: handleLoadTurnItems,
+                      onOpenExpandedText: handleOpenExpandedText,
+                      onOpenCommandDetail: handleOpenCommandDetail,
+                      onOpenToolCallDetail: handleOpenToolCallDetail,
+                      onOpenDeferredHistoryItemDetail: handleOpenDeferredHistoryItemDetail,
+                      onBeforeMessageResize: preserveScrollPositionForResize,
+                      ...onSelectArtifact ? { onSelectArtifact } : {},
+                      scrollRootRef: scrollContainerRef
+                    }
+                  );
+                })(),
+                (activityNoteAnchors.afterTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
+                  ActivityNoteSection,
+                  {
+                    notes: activityNoteAnchors.afterTurnId.get(optimisticTurn.id) ?? [],
                     onOpenThread,
                     onOpenLinkedThread: openLinkedThread
                   }
                 ) : null
-              ] }, `peer-requests:${child.id}`)),
-              (activityNoteAnchors.afterTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
-                ActivityNoteSection,
+              ] })
+            ] }),
+            queuedSteers.length > 0 && /* @__PURE__ */ jsx89("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: queuedSteers.map((steer) => /* @__PURE__ */ jsxs78("div", { className: "space-y-1.5", children: [
+              /* @__PURE__ */ jsx89(
+                GraphChatCompactMessageItem,
                 {
-                  notes: activityNoteAnchors.afterTurnId.get(turn.id) ?? [],
-                  onOpenThread,
-                  onOpenLinkedThread: openLinkedThread
+                  threadId,
+                  item: {
+                    id: steer.id,
+                    kind: "userMessage",
+                    text: steer.prompt,
+                    status: steer.status,
+                    sender: steer.sender
+                  },
+                  scrollRootRef: scrollContainerRef,
+                  onBeforeMessageResize: preserveScrollPositionForResize,
+                  ...adapter ? { adapter } : {}
                 }
-              ) : null,
-              requestEntryAnchors.notesByTurnId.get(turn.id)?.length || requestEntryAnchors.pendingRequestsByTurnId.get(turn.id)?.length ? /* @__PURE__ */ jsx89(
-                RequestEntrySectionForTurn,
+              ),
+              threadId && steer.canCancel && adapter?.cancelPendingSteer ? /* @__PURE__ */ jsx89("div", { className: "flex justify-end px-1", children: /* @__PURE__ */ jsx89(
+                "button",
                 {
-                  notes: requestEntryAnchors.notesByTurnId.get(turn.id) ?? [],
-                  requests: requestEntryAnchors.pendingRequestsByTurnId.get(turn.id) ?? [],
-                  respondingRequestId,
-                  onRespondToRequest: onRespondToRequest ?? void 0
+                  type: "button",
+                  className: "thread-graph-history-button rounded-full border px-2.5 py-1 text-xs transition disabled:cursor-not-allowed disabled:opacity-60",
+                  disabled: cancelingSteerIds.has(steer.id),
+                  onClick: () => {
+                    setCancelingSteerIds((current) => new Set(current).add(steer.id));
+                    void Promise.resolve(adapter.cancelPendingSteer?.(threadId, steer.id)).catch(() => void 0).finally(() => {
+                      setCancelingSteerIds((current) => {
+                        const next = new Set(current);
+                        next.delete(steer.id);
+                        return next;
+                      });
+                    });
+                  },
+                  children: cancelingSteerIds.has(steer.id) ? translate("chat.canceling") : translate("chat.cancel")
                 }
-              ) : null
-            ] }, turn.id)),
-            optimisticTurn && visibleTurns.every((turn) => turn.id !== optimisticTurn.id) && /* @__PURE__ */ jsxs78(Fragment37, { children: [
-              (activityNoteAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
-                ActivityNoteSection,
-                {
-                  notes: activityNoteAnchors.beforeTurnId.get(optimisticTurn.id) ?? [],
-                  onOpenThread,
-                  onOpenLinkedThread: openLinkedThread
-                }
-              ) : null,
-              (requestEntryAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
-                RequestEntrySection,
-                {
-                  entries: requestEntryAnchors.beforeTurnId.get(optimisticTurn.id) ?? [],
-                  respondingRequestId,
-                  onRespondToRequest: onRespondToRequest ?? void 0
-                }
-              ) : null,
-              (() => {
-                const rowLiveOutput = liveOutputAttachedToOptimisticTurn ? liveOutput : "";
-                const rowLiveActivityAt = latestTimestamp(
-                  backendProgress?.turnId === optimisticTurn.id ? backendProgress.receivedAt : null,
-                  liveItemsTargetTurnId === optimisticTurn.id ? liveItems?.updatedAt : null,
-                  rowLiveOutput ? liveOutputActivityAt : null
-                );
-                const rowForceActive = activeTurnId === optimisticTurn.id || shouldForceLatestVisibleTurnActive && latestVisibleTurnId === optimisticTurn.id;
-                const rowHasLiveActivity = Boolean(optimisticLiveItems && optimisticLiveItems.length > 0) || Boolean(rowLiveOutput);
-                const rowCollapsed = collapsedStateForTurn(optimisticTurn, {
-                  forceActive: rowForceActive,
-                  hasLiveActivity: rowHasLiveActivity
-                });
-                return /* @__PURE__ */ jsx89(
-                  ThreadTurnRow,
-                  {
-                    threadId,
-                    ...adapter ? { adapter } : {},
-                    turn: optimisticTurn,
-                    backgroundAgentCount,
-                    renderTurnNotification,
-                    absoluteIndex: optimisticAbsoluteIndex,
-                    isCollapsed: rowCollapsed,
-                    livePlan: null,
-                    liveItems: optimisticLiveItems,
-                    liveActivityAt: rowLiveActivityAt,
-                    liveOutput: rowLiveOutput,
-                    forceActive: rowForceActive,
-                    onToggleCollapse: handleToggleCollapse,
-                    onLoadTurnItems: handleLoadTurnItems,
-                    onOpenExpandedText: handleOpenExpandedText,
-                    onOpenCommandDetail: handleOpenCommandDetail,
-                    onOpenToolCallDetail: handleOpenToolCallDetail,
-                    onOpenDeferredHistoryItemDetail: handleOpenDeferredHistoryItemDetail,
-                    onBeforeMessageResize: preserveScrollPositionForResize,
-                    ...onSelectArtifact ? { onSelectArtifact } : {},
-                    scrollRootRef: scrollContainerRef
-                  }
-                );
-              })(),
-              (activityNoteAnchors.afterTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx89(
-                ActivityNoteSection,
-                {
-                  notes: activityNoteAnchors.afterTurnId.get(optimisticTurn.id) ?? [],
-                  onOpenThread,
-                  onOpenLinkedThread: openLinkedThread
-                }
-              ) : null
-            ] })
-          ] }),
-          queuedSteers.length > 0 && /* @__PURE__ */ jsx89("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: queuedSteers.map((steer) => /* @__PURE__ */ jsxs78("div", { className: "space-y-1.5", children: [
-            /* @__PURE__ */ jsx89(
+              ) }) : null
+            ] }, steer.id)) }),
+            (requestEntryAnchors.trailing.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsx89(
+              ActivityRequestEntrySection,
+              {
+                entries: [
+                  ...activityNoteAnchors.trailing.map((note) => ({
+                    kind: "activity",
+                    id: note.id,
+                    createdAt: note.createdAt,
+                    note
+                  })),
+                  ...requestEntryAnchors.trailing
+                ],
+                respondingRequestId,
+                onRespondToRequest: onRespondToRequest ?? void 0,
+                onOpenThread,
+                onOpenLinkedThread: openLinkedThread
+              }
+            ),
+            ephemeralUserNote && /* @__PURE__ */ jsx89("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: /* @__PURE__ */ jsx89(
               GraphChatCompactMessageItem,
               {
                 threadId,
                 item: {
-                  id: steer.id,
+                  id: "ephemeral-plan-decision-note",
                   kind: "userMessage",
-                  text: steer.prompt,
-                  status: steer.status,
-                  sender: steer.sender
+                  text: ephemeralUserNote
                 },
                 scrollRootRef: scrollContainerRef,
+                onBeforeMessageResize: preserveScrollPositionForResize
+              }
+            ) }),
+            unattachedLiveTurn && unattachedLiveItems && unattachedLiveItems.length > 0 && /* @__PURE__ */ jsx89(
+              ThreadTurnRow,
+              {
+                threadId,
+                ...adapter ? { adapter } : {},
+                turn: unattachedLiveTurn,
+                backgroundAgentCount,
+                renderTurnNotification,
+                absoluteIndex: unattachedLiveTurnIndex,
+                isCollapsed: collapsedTurnOverrides[unattachedLiveTurn.id] ?? false,
+                livePlan: livePlan?.turnId === unattachedLiveTurn.id ? livePlan : null,
+                liveItems: unattachedLiveItems,
+                liveActivityAt: latestTimestamp(
+                  backendProgress?.turnId === unattachedLiveTurn.id ? backendProgress.receivedAt : null,
+                  livePlan?.turnId === unattachedLiveTurn.id ? livePlan.updatedAt : null,
+                  liveItems?.turnId === unattachedLiveTurn.id ? liveItems.updatedAt : null
+                ),
+                liveOutput: "",
+                forceActive: true,
+                onToggleCollapse: handleToggleCollapse,
+                onLoadTurnItems: handleLoadTurnItems,
+                onOpenExpandedText: handleOpenExpandedText,
+                onOpenCommandDetail: handleOpenCommandDetail,
+                onOpenToolCallDetail: handleOpenToolCallDetail,
+                onOpenDeferredHistoryItemDetail: handleOpenDeferredHistoryItemDetail,
+                onBeforeMessageResize: preserveScrollPositionForResize,
+                ...onSelectArtifact ? { onSelectArtifact } : {},
+                scrollRootRef: scrollContainerRef
+              }
+            ),
+            liveOutput && !liveOutputAttachedToVisibleTurn && !liveOutputAttachedToOptimisticTurn && !hasStructuredLiveItems && /* @__PURE__ */ jsx89("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: unattachedLiveHookPromptItem ? /* @__PURE__ */ jsx89(
+              HistoryItemRow,
+              {
+                threadId,
+                item: unattachedLiveHookPromptItem,
+                scrollRootRef: scrollContainerRef,
+                onOpenExpandedText: handleOpenExpandedText,
+                onOpenCommandDetail: handleOpenCommandDetail,
+                onOpenToolCallDetail: handleOpenToolCallDetail,
+                onOpenDeferredHistoryItemDetail: handleOpenDeferredHistoryItemDetail,
+                onBeforeMessageResize: preserveScrollPositionForResize,
+                ...onSelectArtifact ? { onSelectArtifact } : {},
+                ...adapter ? { adapter } : {}
+              }
+            ) : /* @__PURE__ */ jsx89(
+              GraphChatCompactMessageItem,
+              {
+                threadId,
+                item: {
+                  id: "live-agent-message-fallback",
+                  kind: "agentMessage",
+                  text: liveOutput
+                },
+                scrollRootRef: scrollContainerRef,
+                streaming: true,
                 onBeforeMessageResize: preserveScrollPositionForResize,
                 ...adapter ? { adapter } : {}
               }
-            ),
-            threadId && steer.canCancel && adapter?.cancelPendingSteer ? /* @__PURE__ */ jsx89("div", { className: "flex justify-end px-1", children: /* @__PURE__ */ jsx89(
-              "button",
+            ) }),
+            /* @__PURE__ */ jsx89(
+              "div",
               {
-                type: "button",
-                className: "thread-graph-history-button rounded-full border px-2.5 py-1 text-xs transition disabled:cursor-not-allowed disabled:opacity-60",
-                disabled: cancelingSteerIds.has(steer.id),
-                onClick: () => {
-                  setCancelingSteerIds((current) => new Set(current).add(steer.id));
-                  void Promise.resolve(adapter.cancelPendingSteer?.(threadId, steer.id)).catch(() => void 0).finally(() => {
-                    setCancelingSteerIds((current) => {
-                      const next = new Set(current);
-                      next.delete(steer.id);
-                      return next;
-                    });
-                  });
-                },
-                children: cancelingSteerIds.has(steer.id) ? translate("chat.canceling") : translate("chat.cancel")
+                ref: tailSentinelRef,
+                "aria-hidden": "true",
+                className: "h-px w-full"
               }
-            ) }) : null
-          ] }, steer.id)) }),
-          (requestEntryAnchors.trailing.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsx89(
-            ActivityRequestEntrySection,
-            {
-              entries: [
-                ...activityNoteAnchors.trailing.map((note) => ({
-                  kind: "activity",
-                  id: note.id,
-                  createdAt: note.createdAt,
-                  note
-                })),
-                ...requestEntryAnchors.trailing
-              ],
-              respondingRequestId,
-              onRespondToRequest: onRespondToRequest ?? void 0,
-              onOpenThread,
-              onOpenLinkedThread: openLinkedThread
-            }
-          ),
-          ephemeralUserNote && /* @__PURE__ */ jsx89("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: /* @__PURE__ */ jsx89(
-            GraphChatCompactMessageItem,
-            {
-              threadId,
-              item: {
-                id: "ephemeral-plan-decision-note",
-                kind: "userMessage",
-                text: ephemeralUserNote
-              },
-              scrollRootRef: scrollContainerRef,
-              onBeforeMessageResize: preserveScrollPositionForResize
-            }
-          ) }),
-          unattachedLiveTurn && unattachedLiveItems && unattachedLiveItems.length > 0 && /* @__PURE__ */ jsx89(
-            ThreadTurnRow,
-            {
-              threadId,
-              ...adapter ? { adapter } : {},
-              turn: unattachedLiveTurn,
-              backgroundAgentCount,
-              renderTurnNotification,
-              absoluteIndex: unattachedLiveTurnIndex,
-              isCollapsed: collapsedTurnOverrides[unattachedLiveTurn.id] ?? false,
-              livePlan: livePlan?.turnId === unattachedLiveTurn.id ? livePlan : null,
-              liveItems: unattachedLiveItems,
-              liveActivityAt: latestTimestamp(
-                backendProgress?.turnId === unattachedLiveTurn.id ? backendProgress.receivedAt : null,
-                livePlan?.turnId === unattachedLiveTurn.id ? livePlan.updatedAt : null,
-                liveItems?.turnId === unattachedLiveTurn.id ? liveItems.updatedAt : null
-              ),
-              liveOutput: "",
-              forceActive: true,
-              onToggleCollapse: handleToggleCollapse,
-              onLoadTurnItems: handleLoadTurnItems,
-              onOpenExpandedText: handleOpenExpandedText,
-              onOpenCommandDetail: handleOpenCommandDetail,
-              onOpenToolCallDetail: handleOpenToolCallDetail,
-              onOpenDeferredHistoryItemDetail: handleOpenDeferredHistoryItemDetail,
-              onBeforeMessageResize: preserveScrollPositionForResize,
-              ...onSelectArtifact ? { onSelectArtifact } : {},
-              scrollRootRef: scrollContainerRef
-            }
-          ),
-          liveOutput && !liveOutputAttachedToVisibleTurn && !liveOutputAttachedToOptimisticTurn && !hasStructuredLiveItems && /* @__PURE__ */ jsx89("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: unattachedLiveHookPromptItem ? /* @__PURE__ */ jsx89(
-            HistoryItemRow,
-            {
-              threadId,
-              item: unattachedLiveHookPromptItem,
-              scrollRootRef: scrollContainerRef,
-              onOpenExpandedText: handleOpenExpandedText,
-              onOpenCommandDetail: handleOpenCommandDetail,
-              onOpenToolCallDetail: handleOpenToolCallDetail,
-              onOpenDeferredHistoryItemDetail: handleOpenDeferredHistoryItemDetail,
-              onBeforeMessageResize: preserveScrollPositionForResize,
-              ...onSelectArtifact ? { onSelectArtifact } : {},
-              ...adapter ? { adapter } : {}
-            }
-          ) : /* @__PURE__ */ jsx89(
-            GraphChatCompactMessageItem,
-            {
-              threadId,
-              item: {
-                id: "live-agent-message-fallback",
-                kind: "agentMessage",
-                text: liveOutput
-              },
-              scrollRootRef: scrollContainerRef,
-              streaming: true,
-              onBeforeMessageResize: preserveScrollPositionForResize,
-              ...adapter ? { adapter } : {}
-            }
-          ) }),
-          /* @__PURE__ */ jsx89(
-            "div",
-            {
-              ref: tailSentinelRef,
-              "aria-hidden": "true",
-              className: "h-px w-full"
-            }
-          )
-        ] })
-      }
-    ) }),
+            )
+          ] })
+        }
+      )
+    ] }),
     /* @__PURE__ */ jsx89(
       LongTextDialog,
       {
@@ -39334,6 +39482,7 @@ export {
   ThreadOpeningSkeleton,
   ThreadPluginScope,
   ThreadPluginsControl,
+  ThreadRefreshingBanner,
   ThreadShellPanel,
   ThreadTimeline,
   ThreadWorkspaceLayout,

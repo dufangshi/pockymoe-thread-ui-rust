@@ -70,6 +70,12 @@ import { activityParts, hasActivity, logStatus, resolveTurnFileSummary, storySeg
 import { MessagePreviewContext } from '../graph-chat/GraphChatMessageBody';
 import { ActivitySummary, ChangedFiles, isLogItem, LogRow, LogRun, opensDiff, Parts, RunPlaceholder } from './TranscriptLog';
 import { useAppShellNav } from '../../app-shell/AppShellNavContext';
+import { updateThreadReadingState } from './readingState';
+import {
+  readTurnReadingState,
+  usePersistedBoolean,
+  useThreadReadingStateKey,
+} from './readingStateContext';
 
 const FILE_PARTS = new Set(['edits', 'added', 'removed']);
 /** A finished turn's narration before its answer opens on about this much. */
@@ -679,15 +685,65 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     () => parseHookPromptText(visibleLiveOutput),
     [visibleLiveOutput, i18nLocale],
   );
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(
-    {},
+  const readingStateKey = useThreadReadingStateKey();
+  const [expandedGroups, setExpandedGroupsState] = useState<Record<string, boolean>>(
+    () => readTurnReadingState(readingStateKey, 'expandedGroups')?.[turn.id] ?? {},
+  );
+  const setExpandedGroups = useCallback(
+    (update: Record<string, boolean> | ((current: Record<string, boolean>) => Record<string, boolean>)) => {
+      setExpandedGroupsState((current) => {
+        const next = typeof update === 'function' ? update(current) : update;
+        if (readingStateKey) {
+          updateThreadReadingState(readingStateKey, (state) => ({
+            ...state,
+            expandedGroups: { ...state.expandedGroups, [turn.id]: next },
+          }));
+        }
+        return next;
+      });
+    },
+    [readingStateKey, turn.id],
   );
   // The run a reader opened from a folded turn's narration; null is the last run.
-  const [openRunBefore, setOpenRunBefore] = useState<string | null | undefined>(undefined);
+  const [openRunBefore, setOpenRunBeforeState] = useState<string | null | undefined>(
+    () => readTurnReadingState(readingStateKey, 'openRunBefore')?.[turn.id],
+  );
+  const setOpenRunBefore = useCallback(
+    (next: string | null | undefined) => {
+      setOpenRunBeforeState(next);
+      if (!readingStateKey) return;
+      updateThreadReadingState(readingStateKey, (state) => {
+        const nextMap = { ...state.openRunBefore };
+        if (next === undefined) delete nextMap[turn.id];
+        else nextMap[turn.id] = next;
+        return { ...state, openRunBefore: nextMap };
+      });
+    },
+    [readingStateKey, turn.id],
+  );
   // The reader unfolded the turn from its work line: work that is one run opens with it.
-  const [openSoleRun, setOpenSoleRun] = useState(false);
+  const [openSoleRun, setOpenSoleRun] = usePersistedBoolean('openSoleRun', turn.id, false);
   // Stretches of work opened in a folded turn, by the answer they precede ('end' for the last).
-  const [openStretches, setOpenStretches] = useState<Set<string>>(() => new Set());
+  const [openStretches, setOpenStretchesState] = useState<Set<string>>(
+    () => new Set(readTurnReadingState(readingStateKey, 'openStretches')?.[turn.id] ?? []),
+  );
+  const setOpenStretches = useCallback(
+    (update: Set<string> | ((current: Set<string>) => Set<string>)) => {
+      setOpenStretchesState((current) => {
+        const next = typeof update === 'function' ? update(current) : update;
+        if (readingStateKey) {
+          updateThreadReadingState(readingStateKey, (state) => {
+            const nextMap = { ...state.openStretches };
+            if (next.size === 0) delete nextMap[turn.id];
+            else nextMap[turn.id] = [...next];
+            return { ...state, openStretches: nextMap };
+          });
+        }
+        return next;
+      });
+    },
+    [readingStateKey, turn.id],
+  );
   const revealedSearch = useRef<number | null>(null);
   useEffect(() => {
     if (!revealTarget || revealedSearch.current === revealTarget.key) return;
@@ -844,8 +900,8 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   // The edit counts open the changed files on their own, without opening the work.
   const harnessFileParts = summaryParts.filter(part => FILE_PARTS.has(part.key));
   const workParts = summaryParts.filter(part => !FILE_PARTS.has(part.key));
-  const [filesOpen, setFilesOpen] = useState(false);
-  const [earlierOpen, setEarlierOpen] = useState(false);
+  const [filesOpen, setFilesOpen] = usePersistedBoolean('turnFilesOpen', turn.id, false);
+  const [earlierOpen, setEarlierOpen] = usePersistedBoolean('turnEarlierAnswersOpen', turn.id, false);
   const changedFiles = useMemo(() => turnChangedFiles(turn, mergedItems), [turn, mergedItems]);
   const externalTurnChanges = useMemo(
     () => (turn.status !== 'inProgress' ? adapter?.turnChanges?.(turn.id) ?? null : null),
@@ -896,6 +952,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   const changedFilesNode = (
     <Collapse open={filesOpen}>
       <ChangedFiles
+        turnId={turn.id}
         files={changedFiles}
         total={activityCounts?.fileCount}
         checkpoint={resolvedFiles.checkpoint}
@@ -914,7 +971,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   // output reached the Supervisor) still opens: to say so, and why.
   const recordedNothing = isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems && !fileParts.length
     && !groupedItems.some(entry => entry.kind !== 'item' || entry.item.kind !== 'userMessage');
-  const [emptyOpen, setEmptyOpen] = useState(false);
+  const [emptyOpen, setEmptyOpen] = usePersistedBoolean('turnEmptyOpen', turn.id, false);
   // Retry resends what the reader typed; a wake or delegate envelope is not theirs to resend.
   const retryablePrompt = groupedItems.find((entry): entry is TimelineHistoryEntry & { kind: 'item' } =>
     entry.kind === 'item' && entry.item.kind === 'userMessage' && (!entry.item.origin || entry.item.origin === 'user'))?.item.text ?? null;
@@ -1189,7 +1246,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     />
   );
 
-  if (nestedPeerWork) return <MessageExpansionScope key={`${threadId ?? ''}:${turn.id}`}>
+  if (nestedPeerWork) return <MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <div className="thread-peer-execution">{historyNode}{liveHookPromptNode}{liveOutputNode}
       {turn.error ? <ErrorMark message={describeTurnError(turn.error).message} detail={describeTurnError(turn.error).detail ?? undefined} announce={false} /> : null}
     </div>
@@ -1197,7 +1254,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
 
   return (
     <MessagePreviewContext.Provider value={narrationPreview}>
-    <MessageExpansionScope key={`${threadId ?? ''}:${turn.id}`}>
+    <MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <TurnPromptContext.Provider value={promptContext}>
     <GraphChatTurnFrame
       absoluteIndex={absoluteIndex}

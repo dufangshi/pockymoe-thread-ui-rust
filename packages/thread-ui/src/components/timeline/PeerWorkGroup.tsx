@@ -7,6 +7,7 @@ import { plainSearchText } from '../ConversationSearchControls';
 import { GraphChatAgentMessageBody, MessagePreviewContext } from '../graph-chat/GraphChatMessageBody';
 import { TokenUsageCost } from './TokenUsageCost';
 import { delegateWakeMessages, wakeState } from './delegateWake';
+import { usePersistedBoolean } from './readingStateContext';
 
 /** A report's first line as plain words, for its one-line row. */
 function firstLine(text: string | null | undefined) {
@@ -23,7 +24,7 @@ const noMessageFold = () => Number.POSITIVE_INFINITY;
 function WakeReply({ reply, scrollRootRef }: { reply: ThreadHistoryItemDto; scrollRootRef: RefObject<HTMLDivElement | null> }) {
   useI18n();
   const ref = useRef<HTMLDivElement | null>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean('peerDisclosureOpen', `wakeReply:${reply.id}`, false);
   const [clipped, setClipped] = useState(false);
   useLayoutEffect(() => {
     const node = ref.current;
@@ -58,7 +59,7 @@ function PeerReport({ message, source, scrollRootRef }: {
   message: ReturnType<typeof delegateWakeMessages>[number]; source: string; scrollRootRef: RefObject<HTMLDivElement | null>;
 }) {
   const question = message.kind === 'question';
-  const [open, setOpen] = useState(question);
+  const [open, setOpen] = usePersistedBoolean('peerDisclosureOpen', `peerReport:${message.id}`, question);
   const name = message.name ?? message.fromThreadId?.slice(0, 8) ?? source;
   const state = question ? translate('chat.peerQuestion') : wakeState(message.state);
   const text = message.text ?? (question ? message.subject ?? '' : null);

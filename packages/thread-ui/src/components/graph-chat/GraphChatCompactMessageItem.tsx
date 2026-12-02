@@ -1,11 +1,11 @@
 import { translate, useI18n } from '../../i18n';
 import {
   memo,
-  useState,
   type ReactNode,
   type RefObject,
 } from 'react';
 import { Brain, PencilLine } from 'lucide-react';
+import { usePersistedBoolean } from '../timeline/readingStateContext';
 import { CopyButton } from '../copy/CopyButton';
 import { ForkTurnButton } from './ForkTurnButton';
 
@@ -92,7 +92,11 @@ export const GraphChatCompactMessageItem = memo(
     onBeforeMessageResize?: (anchor?: Element | null) => void;
   }) {
   const { locale: i18nLocale } = useI18n();
-    const [reasoningOpen, setReasoningOpen] = useState(false);
+    const [reasoningOpen, setReasoningOpen] = usePersistedBoolean(
+      'messageReasoningOpen',
+      item.id,
+      false,
+    );
     const failure = useTurnFailure(item.id);
     const added = useAddedPrompt(item.id) && item.kind === 'userMessage';
     const editTurnId = useEditTurn(item.id);

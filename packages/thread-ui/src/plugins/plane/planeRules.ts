@@ -9,7 +9,9 @@ import type { TranslationKey } from '../../i18n';
 export const EVENTS = ['created', 'updated', 'commented', 'commentEdited'] as const;
 export const PRIORITIES = ['urgent', 'high', 'medium', 'low', 'none'] as const;
 export const STATE_GROUPS = ['backlog', 'unstarted', 'started', 'completed', 'cancelled', 'triage'] as const;
-export const ORIGINS = ['plane', 'slack'] as const;
+/** The origins the bridge documents; since FEED.md revision 3 a rule may list any origin token. */
+export const ORIGINS = ['plane', 'slack', 'github'] as const;
+const ORIGIN = /^[a-z][a-z0-9_-]{0,31}$/;
 export const KINDS = ['status', 'result', 'question', 'task'] as const;
 export const MAX_RULES = 50;
 export const MAX_PATTERN = 500;
@@ -87,7 +89,7 @@ export function fromJson(raw: unknown): PlaneRule {
     assignees: strings(match.assignees),
     creators: strings(match.creators),
     excludeActors: strings(match.excludeActors),
-    origins: strings(match.origins),
+    origins: strings(match.origins).map(o => o.trim().toLowerCase()),
     title: text(match.title),
     description: text(match.description),
     comment: text(match.comment),
@@ -184,6 +186,7 @@ export function ruleProblems(rule: PlaneRule, others: string[]): RuleProblem[] {
     const problem = patternProblem(rule[field], field);
     if (problem) problems.push(problem);
   }
+  if (rule.origins.some(origin => !ORIGIN.test(origin))) problems.push({ field: 'origins', key: 'plane.error.origin' });
   if (!THREAD.test(rule.thread.trim())) problems.push({ field: 'thread', key: 'plane.error.thread' });
   if (rule.mode === 'task' && rule.kind !== 'task') problems.push({ field: 'kind', key: 'plane.error.taskKind' });
   problems.push(...templateProblems(rule.subject, true, 'subject'), ...templateProblems(rule.body, false, 'body'));

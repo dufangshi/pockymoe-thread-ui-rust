@@ -136,7 +136,9 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
       {list('assignees', 'plane.rule.assignees', 'grace@example.com')}
       {list('creators', 'plane.rule.creators', '')}
       {list('excludeActors', 'plane.rule.excludeActors', 'agent-bot@example.com')}
-      {checks('plane.rule.origins', ORIGINS, rule.origins, origins => update({ origins }), v => t(`plane.origin.${v}` as TranslationKey))}
+      {/* A saved rule may list origins this form does not know (FEED.md revision 3); they stay visible so they can be unticked. */}
+      {checks('plane.rule.origins', [...ORIGINS, ...rule.origins.filter(o => !(ORIGINS as readonly string[]).includes(o))], rule.origins, origins => update({ origins }),
+        v => ((ORIGINS as readonly string[]).includes(v) ? t(`plane.origin.${v}` as TranslationKey) : v), 'origins')}
       <p className="plugin-settings-hint">{t('plane.rule.originsHint')}</p>
       {field('title', 'plane.rule.title', input('title', { mono: true }), t('plane.rule.patternHint'))}
       {field('description', 'plane.rule.description', input('description', { mono: true }))}

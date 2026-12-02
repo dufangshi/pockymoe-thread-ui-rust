@@ -866,6 +866,8 @@ type TimelineTurn = Omit<ThreadTurnDto, "status"> & {
 
 interface ThreadTimelineProps {
     threadId?: string | undefined;
+    /** Device + thread key (`${deviceId}:${threadId}`) used to isolate persisted reading state across devices. */
+    stateKey?: string | undefined;
     harnessSwitches?: ThreadHistoryItemDto[] | undefined;
     turns: ThreadTurnDto[];
     totalTurnCount?: number;
@@ -948,8 +950,97 @@ interface ThreadTimelineProps {
     describeHandoffModel?: ((agentId: string, model: string) => string | undefined) | undefined;
     autoCollapseCompletedTurns?: boolean;
 }
-declare function ThreadTimelineComponent({ threadId, turns: loadedTurns, totalTurnCount, pendingRequests, activeTurnId, threadRunning, backgroundAgentCount, renderTurnNotification, pendingSteers, livePlan, liveItems, backendProgress, respondingRequestId, onRespondToRequest, liveOutput, scrollRequestKey, searchTarget, previousTurnScrollRequestKey, nextTurnScrollRequestKey, bottomSpacer, className, onTailVisibilityChange, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange, loadingEarlier, onLoadEarlier, ephemeralUserNote, answeredRequestNotes, activityNotes, optimisticSteers, optimisticTurn, onLoadHistoryItemDetail, onLoadTurnDetail, detailRefreshing, onOpenThread, onSelectArtifact, onSelectHistoryItemDetail, adapter, harnessSwitches, autoCollapseCompletedTurns, describeHandoffModel, }: ThreadTimelineProps): react.JSX.Element;
+declare function ThreadTimelineComponent({ threadId, stateKey, turns: loadedTurns, totalTurnCount, pendingRequests, activeTurnId, threadRunning, backgroundAgentCount, renderTurnNotification, pendingSteers, livePlan, liveItems, backendProgress, respondingRequestId, onRespondToRequest, liveOutput, scrollRequestKey, searchTarget, previousTurnScrollRequestKey, nextTurnScrollRequestKey, bottomSpacer, className, onTailVisibilityChange, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange, loadingEarlier, onLoadEarlier, ephemeralUserNote, answeredRequestNotes, activityNotes, optimisticSteers, optimisticTurn, onLoadHistoryItemDetail, onLoadTurnDetail, detailRefreshing, onOpenThread, onSelectArtifact, onSelectHistoryItemDetail, adapter, harnessSwitches, autoCollapseCompletedTurns, describeHandoffModel, }: ThreadTimelineProps): react.JSX.Element;
 declare const ThreadTimeline: react.MemoExoticComponent<typeof ThreadTimelineComponent>;
+
+interface ThreadScrollAnchor {
+    /** Enclosing timeline turn id (`data-turn-id`). */
+    turnId: string;
+    /** Message id (`data-message-id`) anchored in the viewport, if any. */
+    messageId?: string;
+    /** Log row item id (`data-log-item-id`) anchored in the viewport, if any. */
+    itemId?: string;
+    /**
+     * Distance in CSS pixels from the anchored element's top edge to the scroll
+     * container's top edge (`containerRect.top - elementRect.top`).
+     * Positive when scrolled partway down into the element; negative when the
+     * element starts below the viewport's top edge.
+     */
+    offsetPx: number;
+}
+interface ThreadReadingState {
+    followingTail: boolean;
+    scrollAnchor: ThreadScrollAnchor | null;
+    /** Explicit per-turn fold choices (`true` = folded, `false` = expanded; `undefined` = automatic). */
+    collapsedTurns: Record<string, boolean>;
+    /** Message body "Show more" overrides keyed by `${turnId}:${messageId}` or `messageId`. */
+    expandedMessages: Record<string, boolean>;
+    /** Per-turn run expansion overrides (`turnId -> groupKey -> boolean`). */
+    expandedGroups: Record<string, Record<string, boolean>>;
+    /** Per-turn narration run opened before a message (`turnId -> messageId | null`). */
+    openRunBefore: Record<string, string | null>;
+    /** Per-turn sole-run open choice when unfolding a turn from its work line. */
+    openSoleRun: Record<string, boolean>;
+    /** Per-turn opened work stretches in folded narration (`turnId -> stretchKeys[]`). */
+    openStretches: Record<string, string[]>;
+    /** Per-turn changed-files disclosure state. */
+    turnFilesOpen: Record<string, boolean>;
+    /** Per-turn earlier-answers disclosure state. */
+    turnEarlierAnswersOpen: Record<string, boolean>;
+    /** Per-turn empty-turn detail disclosure state. */
+    turnEmptyOpen: Record<string, boolean>;
+    /** Turns where the reader requested all earlier steps ("Show N earlier steps"). */
+    fullTurnRequested: string[];
+    /** Reader-toggled log/tool/command/checkpoint/wake/batch rows (`key -> boolean`; `undefined` = automatic). */
+    logItemChoices: Record<string, boolean>;
+    /** Reader-revealed long runs ("Show all N", `runKey -> boolean`). */
+    logRunRevealed: Record<string, boolean>;
+    /** CoT reasoning accordion toggle (`messageId -> boolean`). */
+    messageReasoningOpen: Record<string, boolean>;
+    /** Peer work reply/report disclosure toggles (`key -> boolean`). */
+    peerDisclosureOpen: Record<string, boolean>;
+}
+declare function threadReadingStateKey(threadId: string | undefined, deviceId?: string | null): string | undefined;
+interface ThreadReadingStateStoreOptions {
+    storage?: Storage | null;
+    storageKey?: string;
+    maxUnpinned?: number;
+    maxTotal?: number;
+    flushDelayMs?: number;
+}
+declare class ThreadReadingStateStore {
+    private readonly entries;
+    private readonly pinnedKeys;
+    private readonly storageKey;
+    private readonly maxUnpinned;
+    private readonly maxTotal;
+    private readonly flushDelayMs;
+    private readonly customStorage;
+    private hydrated;
+    private flushTimer;
+    constructor(options?: ThreadReadingStateStoreOptions);
+    private getStorage;
+    private hydrate;
+    private prune;
+    private scheduleFlush;
+    peek(key: string): ThreadReadingState | undefined;
+    get(key: string): ThreadReadingState | undefined;
+    update(key: string, updater: (current: ThreadReadingState) => ThreadReadingState): ThreadReadingState;
+    setPinnedKeys(keys: Iterable<string>): void;
+    delete(key: string): void;
+    flush(): void;
+    clear(): void;
+    keys(): string[];
+    get size(): number;
+}
+declare const threadReadingStateStore: ThreadReadingStateStore;
+declare function peekThreadReadingState(key?: string): ThreadReadingState | undefined;
+declare function getThreadReadingState(key?: string): ThreadReadingState | undefined;
+declare function getInitialThreadFollowTail(key?: string): boolean;
+declare function updateThreadReadingState(key: string, updater: (current: ThreadReadingState) => ThreadReadingState): ThreadReadingState;
+declare function setPinnedThreadReadingKeys(keys: Iterable<string>): void;
+declare function flushThreadReadingState(): void;
+declare function clearThreadReadingState(): void;
 
 interface ThreadShellControlState {
     status: ShellStatusDto;
@@ -1740,4 +1831,4 @@ declare const ImageDiagnosisProvider: react.Provider<ImageFailureDiagnoser | und
  * Electron's rendering gate is separate from visibility so activity stays live. */
 declare function useVisibleClock(enabled: boolean, interval?: number, element?: Element | null): number;
 
-export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, ErrorMark, ExportTranscriptDialog, GraphChatThreadChatPanel, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, type ModelFacts, type ModelPickerAgent, PathChip, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, ThreadRefreshingBanner, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TurnNotificationButton, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, closeFilesPatch, confirmAsync, confirmWorkspaceDocumentLeave, copyText, createWorkspacePathResolver, displayThreadTitle, documentThemeFeatures, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, isAcpAgentKey, isMacPlatform, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, matchesModKey, matchesSendModKey, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, prepareWorkspaceDocumentUnloadApproval, relativeWorkspacePath, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, useAgentArt, useAppShellNav, useCopy, useDevicePlugins, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useVisibleClock, useWorkbenchPresentation };
+export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, ErrorMark, ExportTranscriptDialog, GraphChatThreadChatPanel, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, type ModelFacts, type ModelPickerAgent, PathChip, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TurnNotificationButton, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, clearThreadReadingState, closeFilesPatch, confirmAsync, confirmWorkspaceDocumentLeave, copyText, createWorkspacePathResolver, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, isAcpAgentKey, isMacPlatform, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, matchesModKey, matchesSendModKey, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, peekThreadReadingState, prepareWorkspaceDocumentUnloadApproval, relativeWorkspacePath, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, setPinnedThreadReadingKeys, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppShellNav, useCopy, useDevicePlugins, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useVisibleClock, useWorkbenchPresentation };

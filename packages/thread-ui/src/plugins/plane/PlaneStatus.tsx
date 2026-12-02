@@ -10,6 +10,8 @@ export interface PlaneStatusDto {
   connectionMissing: boolean;
   activity: { state?: string; error?: string; until?: string } | null;
   feed: { status: string; error: string | null; lastPollAt: string | null; lastPollOk: string | null; cursor: number | null; head: number | null; lastEventId: number | null; lastEventAt: string | null };
+  /** The work-item index (newer devices only). */
+  index?: { items?: number; ready?: boolean; lastSyncAt?: string | null; lastReconcileAt?: string | null; me?: { name?: string; email?: string } | null; errors?: Array<{ project: string; error: string }>; error?: string; agentQuery?: boolean; available?: boolean };
   sourceStatus: { kind?: string; requestsPerMinute?: number; intervalSeconds?: number; requestsLastCycle?: number; lastPlanePollAt?: string | null; nextPollAt?: string | null; backoffUntil?: string | null; projectErrors?: Array<{ project: string; error: string }>; sweeping?: boolean };
   pending: number;
   rules: Array<{ name: string; enabled: boolean; thread: string; mode: string; once: boolean; matched: number; delivered: number; failedAttempts: number; gaveUp: number; onceSkipped: number; lastError: string | null; lastDeliveredAt: string | null; retrying: number }>;
@@ -97,6 +99,27 @@ export function PlaneStatus({ status, failed, refreshing, onRefresh }: {
                   {api.backoffUntil ? ` · ${t('plane.rateLimited', { time: when(api.backoffUntil) })}` : ''}
                   {api.sweeping ? ` · ${t('plane.sweeping')}` : ''}
                 </dd>
+              </div>
+            )}
+            {status.index && status.source === 'api' && (
+              <div>
+                <dt>{t('plane.statusIndex')}</dt>
+                <dd>
+                  {status.index.ready
+                    ? t('plane.indexSummary', { items: formatNumber(status.index.items ?? 0), synced: when(status.index.lastSyncAt), reconciled: when(status.index.lastReconcileAt) })
+                    : t('plane.indexBuilding')}
+                  {status.index.agentQuery ? ` · ${t('plane.agentsCanQuery')}` : ''}
+                  {status.index.error || status.index.errors?.length ? (
+                    <ErrorMark message={t('plane.indexFailed')} announce={false}
+                      detail={[status.index.error, ...(status.index.errors ?? []).map(e => `${e.project}: ${e.error}`)].filter(Boolean).join('\n')} />
+                  ) : null}
+                </dd>
+              </div>
+            )}
+            {status.index && status.source === 'api' && (
+              <div>
+                <dt>{t('plane.statusMe')}</dt>
+                <dd>{status.index.me ? [status.index.me.name, status.index.me.email && `<${status.index.me.email}>`].filter(Boolean).join(' ') : t('plane.meUnknown')}</dd>
               </div>
             )}
             {api?.projectErrors?.length ? (

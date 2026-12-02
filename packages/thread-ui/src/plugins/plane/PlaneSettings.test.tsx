@@ -141,3 +141,48 @@ it('offers the import from the external plugin and asks first', async () => {
   expect(container.textContent).toContain('Imported 2 rules. The old plugin is off and this one is on.');
   expect(container.textContent).toContain('Not imported (invalid): broken.');
 });
+
+it('shows the agent query switch and the index status, and saves the switch', async () => {
+  const status = {
+    ...statusOutput(),
+    index: { items: 75, ready: true, lastSyncAt: '2026-11-29T18:00:00Z', lastReconcileAt: '2026-11-29T17:45:00Z', me: { name: 'aiwei', email: 'a@example.com' }, errors: [], agentQuery: false, available: true },
+  };
+  const { save } = await show(runner({ status }));
+  expect(container.textContent).toContain('Work-item index');
+  expect(container.textContent).toContain('75 items · synced');
+  expect(container.textContent).toContain('aiwei <a@example.com>');
+  const box = labelled('Let agents on this device query Plane');
+  expect(box.checked).toBe(false);
+  expect(box.disabled).toBe(false);
+  await act(async () => box.click());
+  await act(async () => button('Save')!.click());
+  const body = save.mock.calls[0]![0] as { values: Record<string, unknown> };
+  expect(body.values.agentQuery).toBe(true);
+  expect(body.values.indexReconcileMinutes).toBe(30);
+});
+
+it('leaves the query settings out for a device that does not have them', async () => {
+  const { save } = await show(runner({ status: statusOutput() }));
+  expect(container.textContent).not.toContain('Agent queries');
+  await act(async () => button('Add')!.click());
+  await type(labelled('Name'), 'more');
+  await type(labelled('Thread'), THREAD);
+  await act(async () => button('Done')!.click());
+  await act(async () => button('Save')!.click());
+  const body = save.mock.calls[0]![0] as { values: Record<string, unknown> };
+  expect('agentQuery' in body.values).toBe(false);
+  expect('indexReconcileMinutes' in body.values).toBe(false);
+});
+
+it('turns the agent query switch off for the bridge source and says why', async () => {
+  const status = { ...statusOutput(), source: 'bridge', index: { items: 0, ready: false, agentQuery: false, available: false } };
+  await show(runner({ status }));
+  await act(async () => ([...container.querySelectorAll('[role="radio"]')].find(r => r.textContent === 'Bridge feed') as HTMLButtonElement).click());
+  const box = labelled('Let agents on this device query Plane');
+  expect(box.disabled).toBe(true);
+  const why = box.closest('.plane-inline')!.querySelector('button')!;
+  await act(async () => why.click());
+  expect(document.body.textContent).toContain('Queries need the Plane API source');
+  expect(container.textContent).not.toContain('Check for deleted work items');
+  expect(container.textContent).not.toContain('Work-item index');
+});

@@ -52,6 +52,7 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
 .plane-section-header h3 { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; }
 .plane-settings-notice { display: grid; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--status-warning-bg, var(--theme-hover)); color: var(--status-warning-fg, var(--theme-fg)); font-size: 12.5px; line-height: 1.5; }
 .plane-segmented { justify-self: start; max-width: 100%; }
+.plane-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .plane-muted { color: var(--theme-fg-muted); }
 .plane-mono { font-family: var(--theme-font-mono, ui-monospace, monospace); font-size: 12.5px; }
 .plane-checks { margin: 0; padding: 0; border: 0; }

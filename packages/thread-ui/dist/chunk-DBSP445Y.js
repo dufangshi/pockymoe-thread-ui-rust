@@ -6238,7 +6238,20 @@ var planeEn = {
   "plane.dryRunCopy": "Copy message",
   "plane.sweeping": "catching up on many changes",
   "plane.statusProjects": "Projects",
-  "plane.projectsUnreadable": "{{count}} not readable with this key"
+  "plane.projectsUnreadable": "{{count}} not readable with this key",
+  "plane.queryTitle": "Agent queries",
+  "plane.agentQuery": "Let agents on this device query Plane",
+  "plane.agentQueryHint": "Threads on this device can find and read work items with pockymoe plane query and pockymoe plane show. They read the plugin's local copy of the projects above and never see the API key. Shared threads, isolated environments and other devices cannot.",
+  "plane.agentQueryNeedsApi": "Queries need the Plane API source",
+  "plane.indexReconcileMinutes": "Check for deleted work items every (minutes)",
+  "plane.indexReconcileMinutesHint": "{{min}}\u2013{{max}}. Plane does not report deletions; each check costs one request per project, plus one per module.",
+  "plane.statusIndex": "Work-item index",
+  "plane.indexSummary": "{{items}} items \xB7 synced {{synced}} \xB7 checked {{reconciled}}",
+  "plane.indexBuilding": "being built",
+  "plane.indexFailed": "The index could not be updated",
+  "plane.agentsCanQuery": "agents can query",
+  "plane.statusMe": "\u201Cme\u201D in queries",
+  "plane.meUnknown": "not known yet"
 };
 
 // src/i18n/orgs.en.ts
@@ -13457,7 +13470,20 @@ var planeZhCN = {
   "plane.dryRunCopy": "\u590D\u5236\u6D88\u606F",
   "plane.sweeping": "\u6B63\u5728\u8865\u8BFB\u5927\u91CF\u53D8\u5316",
   "plane.statusProjects": "\u9879\u76EE",
-  "plane.projectsUnreadable": "{{count}} \u4E2A\u9879\u76EE\u8FD9\u4E2A\u5BC6\u94A5\u8BFB\u4E0D\u5230"
+  "plane.projectsUnreadable": "{{count}} \u4E2A\u9879\u76EE\u8FD9\u4E2A\u5BC6\u94A5\u8BFB\u4E0D\u5230",
+  "plane.queryTitle": "\u667A\u80FD\u4F53\u67E5\u8BE2",
+  "plane.agentQuery": "\u5141\u8BB8\u8FD9\u53F0\u8BBE\u5907\u4E0A\u7684\u667A\u80FD\u4F53\u67E5\u8BE2 Plane",
+  "plane.agentQueryHint": "\u8FD9\u53F0\u8BBE\u5907\u4E0A\u7684\u7EBF\u7A0B\u53EF\u4EE5\u7528 pockymoe plane query \u548C pockymoe plane show \u67E5\u627E\u3001\u9605\u8BFB\u5DE5\u4F5C\u9879\u3002\u5B83\u4EEC\u8BFB\u7684\u662F\u63D2\u4EF6\u5728\u672C\u5730\u4FDD\u5B58\u7684\u4E0A\u8FF0\u9879\u76EE\u526F\u672C\uFF0C\u770B\u4E0D\u5230 API \u5BC6\u94A5\u3002\u5206\u4EAB\u6765\u7684\u7EBF\u7A0B\u3001\u9694\u79BB\u73AF\u5883\u548C\u5176\u4ED6\u8BBE\u5907\u4E0D\u80FD\u67E5\u8BE2\u3002",
+  "plane.agentQueryNeedsApi": "\u67E5\u8BE2\u9700\u8981 Plane API \u6765\u6E90",
+  "plane.indexReconcileMinutes": "\u6838\u5BF9\u5DF2\u5220\u9664\u5DE5\u4F5C\u9879\u7684\u95F4\u9694\uFF08\u5206\u949F\uFF09",
+  "plane.indexReconcileMinutesHint": "{{min}}\u2013{{max}}\u3002Plane \u4E0D\u901A\u77E5\u5220\u9664\uFF1B\u6BCF\u6B21\u6838\u5BF9\u6BCF\u4E2A\u9879\u76EE\u7528\u4E00\u6B21\u8BF7\u6C42\uFF0C\u6BCF\u4E2A\u6A21\u5757\u518D\u7528\u4E00\u6B21\u3002",
+  "plane.statusIndex": "\u5DE5\u4F5C\u9879\u7D22\u5F15",
+  "plane.indexSummary": "{{items}} \u4E2A\u5DE5\u4F5C\u9879 \xB7 \u540C\u6B65\u4E8E {{synced}} \xB7 \u6838\u5BF9\u4E8E {{reconciled}}",
+  "plane.indexBuilding": "\u6B63\u5728\u5EFA\u7ACB",
+  "plane.indexFailed": "\u7D22\u5F15\u6CA1\u6709\u66F4\u65B0",
+  "plane.agentsCanQuery": "\u667A\u80FD\u4F53\u53EF\u4EE5\u67E5\u8BE2",
+  "plane.statusMe": "\u67E5\u8BE2\u4E2D\u7684\u201Cme\u201D",
+  "plane.meUnknown": "\u5C1A\u672A\u8BFB\u53D6"
 };
 
 // src/i18n/orgs.zh-CN.ts

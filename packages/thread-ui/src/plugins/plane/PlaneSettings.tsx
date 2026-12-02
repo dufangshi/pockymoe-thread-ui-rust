@@ -20,18 +20,24 @@ export interface PlaneValues {
   apiRequestsPerMinute: number;
   pollWaitSeconds: number;
   maxAttempts: number;
+  agentQuery: boolean;
+  indexReconcileMinutes: number;
 }
 
 const DEFAULTS: PlaneValues = {
   source: 'api', connectionId: '', workspace: '', projects: [],
   apiPollSeconds: 30, apiRequestsPerMinute: 30, pollWaitSeconds: 45, maxAttempts: 5,
+  agentQuery: false, indexReconcileMinutes: 30,
 };
 const NUMBERS = {
   apiPollSeconds: [10, 3600],
   apiRequestsPerMinute: [1, 600],
   pollWaitSeconds: [0, 50],
   maxAttempts: [1, 20],
+  indexReconcileMinutes: [5, 1440],
 } as const;
+/** Settings an older Supervisor rejects as unknown: sent only when it has them. */
+const QUERY_KEYS = ['agentQuery', 'indexReconcileMinutes'] as const;
 const STATUS_POLL_MS = 10_000;
 
 export function readValues(values: Record<string, unknown>): { values: PlaneValues; rules: PlaneRule[] } {
@@ -46,17 +52,22 @@ export function readValues(values: Record<string, unknown>): { values: PlaneValu
       apiRequestsPerMinute: number('apiRequestsPerMinute'),
       pollWaitSeconds: number('pollWaitSeconds'),
       maxAttempts: number('maxAttempts'),
+      agentQuery: values.agentQuery === true,
+      indexReconcileMinutes: number('indexReconcileMinutes'),
     },
     rules: Array.isArray(values.rules) ? values.rules.map(fromJson) : [],
   };
 }
 
-export function settingsBody(values: PlaneValues, rules: PlaneRule[]): Record<string, unknown> {
-  return { ...values, workspace: values.workspace.trim(), rules: rules.map(toJson) };
+export function settingsBody(values: PlaneValues, rules: PlaneRule[], queries = true): Record<string, unknown> {
+  const body: Record<string, unknown> = { ...values, workspace: values.workspace.trim(), rules: rules.map(toJson) };
+  if (!queries) for (const key of QUERY_KEYS) delete body[key];
+  return body;
 }
 
-function numberProblem(values: PlaneValues) {
+function numberProblem(values: PlaneValues, queries: boolean) {
   return (Object.keys(NUMBERS) as Array<keyof typeof NUMBERS>).find(key => {
+    if (key === 'indexReconcileMinutes' && !queries) return false;
     const [lo, hi] = NUMBERS[key];
     const v = values[key];
     return !Number.isInteger(v) || v < lo || v > hi;
@@ -133,11 +144,13 @@ export function PlaneSettings({ pluginId, load, save, connections }: PluginSetti
     return () => clearInterval(timer);
   }, [refresh]);
 
-  const saved = useMemo(() => (snapshot ? JSON.stringify(settingsBody(readValues(snapshot.values).values, readValues(snapshot.values).rules)) : ''), [snapshot]);
-  const current = values ? JSON.stringify(settingsBody(values, rules)) : '';
+  // The device has the query settings when it saved them or reports an index.
+  const queries = !!snapshot && ('agentQuery' in snapshot.values || !!status?.index);
+  const saved = useMemo(() => (snapshot ? JSON.stringify(settingsBody(readValues(snapshot.values).values, readValues(snapshot.values).rules, queries)) : ''), [snapshot, queries]);
+  const current = values ? JSON.stringify(settingsBody(values, rules, queries)) : '';
   const dirty = !!values && current !== saved;
   const problems = rulesProblems(rules);
-  const badNumber = values ? numberProblem(values) : undefined;
+  const badNumber = values ? numberProblem(values, queries) : undefined;
   const update = (patch: Partial<PlaneValues>) => {
     setValues(v => (v ? { ...v, ...patch } : v));
     setSaveState({ state: 'idle' });
@@ -147,7 +160,7 @@ export function PlaneSettings({ pluginId, load, save, connections }: PluginSetti
     if (!values || !snapshot || problems.size || badNumber || editing) return;
     setSaveState({ state: 'saving' });
     try {
-      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules) } });
+      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules, queries) } });
       if (!mounted.current) return;
       const read = readValues(next.values);
       setSnapshot(next);
@@ -326,6 +339,25 @@ export function PlaneSettings({ pluginId, load, save, connections }: PluginSetti
         ) : num('pollWaitSeconds', 'plane.pollWaitSeconds', 'plane.pollWaitSecondsHint')}
         {num('maxAttempts', 'plane.maxAttempts', 'plane.maxAttemptsHint')}
       </section>
+
+      {queries && (
+        <section className="plane-settings-section" aria-labelledby={`${scope}-queries`}>
+          <header className="plane-section-header"><h3 id={`${scope}-queries`}>{t('plane.queryTitle')}</h3></header>
+          <div className="plugin-settings-field">
+            <div className="plane-inline">
+              <label className="plugin-settings-checkbox" htmlFor={`${scope}-agentQuery`}>
+                <input id={`${scope}-agentQuery`} type="checkbox" aria-describedby={`${scope}-agentQuery-hint`}
+                  checked={values.agentQuery} disabled={values.source !== 'api'}
+                  onChange={event => update({ agentQuery: event.target.checked })} />
+                <span>{t('plane.agentQuery')}</span>
+              </label>
+              {values.source !== 'api' ? <ErrorMark kind="unavailable" message={t('plane.agentQueryNeedsApi')} /> : null}
+            </div>
+            <p id={`${scope}-agentQuery-hint`}>{t('plane.agentQueryHint')}</p>
+          </div>
+          {values.source === 'api' ? num('indexReconcileMinutes', 'plane.indexReconcileMinutes', 'plane.indexReconcileMinutesHint') : null}
+        </section>
+      )}
 
       <section className="plane-settings-section" aria-labelledby={`${scope}-rules`}>
         <header className="plane-section-header">

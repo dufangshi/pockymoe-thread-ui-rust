@@ -101,6 +101,7 @@ export const environmentsZhCN = {
   "environments.create.signInEmpty": "未在此设备上检测到已安装的工具登录状态。",
   "environments.create.signInNotSignedIn": "已安装，未检测到登录文件",
   "environments.create.signInKeyring": "使用系统钥匙串存储登录态，不支持目录映射",
+  "environments.create.signInAntigravityKeyring": "使用系统钥匙串存储登录态。在「设置 → Harness → Google Antigravity」开启文件存储后即可挂载。",
   "environments.create.signInNotInImage": "未预装在默认镜像中",
   "environments.create.signInReadOnlyTag": "只读",
   "environments.create.signInReadWriteTag": "读写",

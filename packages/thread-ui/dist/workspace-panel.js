@@ -945,6 +945,22 @@ function useWorkspaceExplorerController({
           if (!restored) return;
           nextModel = restored;
         }
+        if (!firstLoad && !hasWorkspaceExplorerPath(nextModel, targetPath)) {
+          for (const directoryPath of ["", ...ancestors]) {
+            const reloaded = workspaceTreeNodeToGraphNode(
+              await workspaceAdapter.listTree({ ...workspaceIdentity, path: directoryPath })
+            );
+            if (!isCurrent()) return;
+            nextModel = mergeWorkspaceExplorerSubtree(nextModel, reloaded);
+          }
+          const reloadedTarget = findWorkspaceExplorerNodeByPath(nextModel, targetPath);
+          if (reloadedTarget?.kind === "directory") {
+            const loadedNode = workspaceTreeNodeToGraphNode(await workspaceAdapter.listTree({ ...workspaceIdentity, path: targetPath }));
+            if (!isCurrent()) return;
+            nextModel = mergeWorkspaceExplorerSubtree(nextModel, loadedNode);
+            setExpandedPaths((current) => new Set(current).add(targetPath));
+          }
+        }
         adapterModelRef.current = nextModel;
         setAdapterModel(nextModel);
         if (!hasWorkspaceExplorerPath(nextModel, targetPath)) {

@@ -389,6 +389,24 @@ describe('GraphWorkspaceExplorer', () => {
     });
   });
 
+  it('reads a cached directory again when a linked file is not in it yet', async () => {
+    let created = false;
+    const listTree = vi.fn<ThreadWorkspaceAdapter['listTree']>(async ({ path }) => {
+      if (path === 'docs') return directory('docs', created ? [file('docs/old.md'), file('docs/new.md')] : [file('docs/old.md')]);
+      return directory('', [directory('docs', [], false)]);
+    });
+    const readFile = vi.fn<ThreadWorkspaceAdapter['readFile']>(async ({ path }) => filePreview(path));
+    const adapter = { listTree, readFile } satisfies ThreadWorkspaceAdapter;
+    await renderExplorer(adapter, { path: '/workspace/demo/docs/old.md', requestId: 1 });
+    await vi.waitFor(() => expect(host?.querySelector('[data-testid="preview-file"]')?.textContent).toBe('docs/old.md'));
+
+    // The agent writes a new file into the directory already listed above.
+    created = true;
+    await renderExplorer(adapter, { path: '/workspace/demo/docs/new.md', requestId: 2 });
+    await vi.waitFor(() => expect(host?.querySelector('[data-testid="preview-file"]')?.textContent).toBe('docs/new.md'));
+    expect(host?.querySelector('.workspace-missing-file')).toBeNull();
+  });
+
   it('ignores a stale root response after a newer refresh completes', async () => {
     const firstRoot = deferred<ThreadWorkspaceTreeNode>();
     let rootRequestCount = 0;

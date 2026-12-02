@@ -2,20 +2,20 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-4EKBVQ66.js";
+} from "./chunk-K53QPK33.js";
 import {
   CopyButton,
   ErrorMark,
   confirmAsync,
   isMacPlatform
-} from "./chunk-LQZP6AP7.js";
+} from "./chunk-FNIH7H4R.js";
 import "./chunk-JIPNJR2N.js";
 import {
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-PXBVY4GH.js";
+} from "./chunk-EXOQ2RV5.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
@@ -921,7 +921,8 @@ import { useId as useId2, useState as useState3 } from "react";
 var EVENTS = ["created", "updated", "commented", "commentEdited"];
 var PRIORITIES = ["urgent", "high", "medium", "low", "none"];
 var STATE_GROUPS = ["backlog", "unstarted", "started", "completed", "cancelled", "triage"];
-var ORIGINS = ["plane", "slack"];
+var ORIGINS = ["plane", "slack", "github"];
+var ORIGIN = /^[a-z][a-z0-9_-]{0,31}$/;
 var KINDS = ["status", "result", "question", "task"];
 var MAX_RULES = 50;
 var MAX_PATTERN = 500;
@@ -986,7 +987,7 @@ function fromJson(raw) {
     assignees: strings(match.assignees),
     creators: strings(match.creators),
     excludeActors: strings(match.excludeActors),
-    origins: strings(match.origins),
+    origins: strings(match.origins).map((o) => o.trim().toLowerCase()),
     title: text2(match.title),
     description: text2(match.description),
     comment: text2(match.comment),
@@ -1066,6 +1067,7 @@ function ruleProblems(rule, others) {
     const problem = patternProblem(rule[field], field);
     if (problem) problems.push(problem);
   }
+  if (rule.origins.some((origin) => !ORIGIN.test(origin))) problems.push({ field: "origins", key: "plane.error.origin" });
   if (!THREAD.test(rule.thread.trim())) problems.push({ field: "thread", key: "plane.error.thread" });
   if (rule.mode === "task" && rule.kind !== "task") problems.push({ field: "kind", key: "plane.error.taskKind" });
   problems.push(...templateProblems(rule.subject, true, "subject"), ...templateProblems(rule.body, false, "body"));
@@ -1173,7 +1175,14 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
     list("assignees", "plane.rule.assignees", "grace@example.com"),
     list("creators", "plane.rule.creators", ""),
     list("excludeActors", "plane.rule.excludeActors", "agent-bot@example.com"),
-    checks("plane.rule.origins", ORIGINS, rule.origins, (origins) => update({ origins }), (v) => t(`plane.origin.${v}`)),
+    checks(
+      "plane.rule.origins",
+      [...ORIGINS, ...rule.origins.filter((o) => !ORIGINS.includes(o))],
+      rule.origins,
+      (origins) => update({ origins }),
+      (v) => ORIGINS.includes(v) ? t(`plane.origin.${v}`) : v,
+      "origins"
+    ),
     /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.originsHint") }),
     field("title", "plane.rule.title", input("title", { mono: true }), t("plane.rule.patternHint")),
     field("description", "plane.rule.description", input("description", { mono: true })),

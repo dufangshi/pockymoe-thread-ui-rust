@@ -2,20 +2,20 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-4EKBVQ66.js";
+} from "./chunk-JLEAX33O.js";
 import {
   CopyButton,
   ErrorMark,
   confirmAsync,
   isMacPlatform
-} from "./chunk-LQZP6AP7.js";
+} from "./chunk-JZAY4Y26.js";
 import "./chunk-JIPNJR2N.js";
 import {
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-PXBVY4GH.js";
+} from "./chunk-UUDSPCIE.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
@@ -1313,6 +1313,25 @@ function PlaneStatus({ status, failed, refreshing, onRefresh }) {
             api.sweeping ? ` \xB7 ${t("plane.sweeping")}` : ""
           ] })
         ] }),
+        status.index && status.source === "api" && /* @__PURE__ */ jsxs5("div", { children: [
+          /* @__PURE__ */ jsx7("dt", { children: t("plane.statusIndex") }),
+          /* @__PURE__ */ jsxs5("dd", { children: [
+            status.index.ready ? t("plane.indexSummary", { items: formatNumber2(status.index.items ?? 0), synced: when(status.index.lastSyncAt), reconciled: when(status.index.lastReconcileAt) }) : t("plane.indexBuilding"),
+            status.index.agentQuery ? ` \xB7 ${t("plane.agentsCanQuery")}` : "",
+            status.index.error || status.index.errors?.length ? /* @__PURE__ */ jsx7(
+              ErrorMark,
+              {
+                message: t("plane.indexFailed"),
+                announce: false,
+                detail: [status.index.error, ...(status.index.errors ?? []).map((e) => `${e.project}: ${e.error}`)].filter(Boolean).join("\n")
+              }
+            ) : null
+          ] })
+        ] }),
+        status.index && status.source === "api" && /* @__PURE__ */ jsxs5("div", { children: [
+          /* @__PURE__ */ jsx7("dt", { children: t("plane.statusMe") }),
+          /* @__PURE__ */ jsx7("dd", { children: status.index.me ? [status.index.me.name, status.index.me.email && `<${status.index.me.email}>`].filter(Boolean).join(" ") : t("plane.meUnknown") })
+        ] }),
         api?.projectErrors?.length ? /* @__PURE__ */ jsxs5("div", { children: [
           /* @__PURE__ */ jsx7("dt", { children: t("plane.statusProjects") }),
           /* @__PURE__ */ jsxs5("dd", { children: [
@@ -1479,14 +1498,18 @@ var DEFAULTS = {
   apiPollSeconds: 30,
   apiRequestsPerMinute: 30,
   pollWaitSeconds: 45,
-  maxAttempts: 5
+  maxAttempts: 5,
+  agentQuery: false,
+  indexReconcileMinutes: 30
 };
 var NUMBERS = {
   apiPollSeconds: [10, 3600],
   apiRequestsPerMinute: [1, 600],
   pollWaitSeconds: [0, 50],
-  maxAttempts: [1, 20]
+  maxAttempts: [1, 20],
+  indexReconcileMinutes: [5, 1440]
 };
+var QUERY_KEYS = ["agentQuery", "indexReconcileMinutes"];
 var STATUS_POLL_MS = 1e4;
 function readValues2(values) {
   const number = (key) => Number.isInteger(values[key]) ? values[key] : DEFAULTS[key];
@@ -1499,16 +1522,21 @@ function readValues2(values) {
       apiPollSeconds: number("apiPollSeconds"),
       apiRequestsPerMinute: number("apiRequestsPerMinute"),
       pollWaitSeconds: number("pollWaitSeconds"),
-      maxAttempts: number("maxAttempts")
+      maxAttempts: number("maxAttempts"),
+      agentQuery: values.agentQuery === true,
+      indexReconcileMinutes: number("indexReconcileMinutes")
     },
     rules: Array.isArray(values.rules) ? values.rules.map(fromJson) : []
   };
 }
-function settingsBody(values, rules) {
-  return { ...values, workspace: values.workspace.trim(), rules: rules.map(toJson) };
+function settingsBody(values, rules, queries = true) {
+  const body = { ...values, workspace: values.workspace.trim(), rules: rules.map(toJson) };
+  if (!queries) for (const key of QUERY_KEYS) delete body[key];
+  return body;
 }
-function numberProblem(values) {
+function numberProblem(values, queries) {
   return Object.keys(NUMBERS).find((key) => {
+    if (key === "indexReconcileMinutes" && !queries) return false;
     const [lo, hi] = NUMBERS[key];
     const v = values[key];
     return !Number.isInteger(v) || v < lo || v > hi;
@@ -1580,11 +1608,12 @@ function PlaneSettings({ pluginId, load, save, connections }) {
     }, STATUS_POLL_MS);
     return () => clearInterval(timer);
   }, [refresh]);
-  const saved = useMemo(() => snapshot ? JSON.stringify(settingsBody(readValues2(snapshot.values).values, readValues2(snapshot.values).rules)) : "", [snapshot]);
-  const current = values ? JSON.stringify(settingsBody(values, rules)) : "";
+  const queries = !!snapshot && ("agentQuery" in snapshot.values || !!status?.index);
+  const saved = useMemo(() => snapshot ? JSON.stringify(settingsBody(readValues2(snapshot.values).values, readValues2(snapshot.values).rules, queries)) : "", [snapshot, queries]);
+  const current = values ? JSON.stringify(settingsBody(values, rules, queries)) : "";
   const dirty = !!values && current !== saved;
   const problems = rulesProblems(rules);
-  const badNumber = values ? numberProblem(values) : void 0;
+  const badNumber = values ? numberProblem(values, queries) : void 0;
   const update = (patch) => {
     setValues((v) => v ? { ...v, ...patch } : v);
     setSaveState({ state: "idle" });
@@ -1593,7 +1622,7 @@ function PlaneSettings({ pluginId, load, save, connections }) {
     if (!values || !snapshot || problems.size || badNumber || editing) return;
     setSaveState({ state: "saving" });
     try {
-      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules) } });
+      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules, queries) } });
       if (!mounted.current) return;
       const read = readValues2(next.values);
       setSnapshot(next);
@@ -1766,6 +1795,30 @@ function PlaneSettings({ pluginId, load, save, connections }) {
         num("apiRequestsPerMinute", "plane.apiRequestsPerMinute", "plane.apiRequestsPerMinuteHint")
       ] }) : num("pollWaitSeconds", "plane.pollWaitSeconds", "plane.pollWaitSecondsHint"),
       num("maxAttempts", "plane.maxAttempts", "plane.maxAttemptsHint")
+    ] }),
+    queries && /* @__PURE__ */ jsxs7("section", { className: "plane-settings-section", "aria-labelledby": `${scope}-queries`, children: [
+      /* @__PURE__ */ jsx9("header", { className: "plane-section-header", children: /* @__PURE__ */ jsx9("h3", { id: `${scope}-queries`, children: t("plane.queryTitle") }) }),
+      /* @__PURE__ */ jsxs7("div", { className: "plugin-settings-field", children: [
+        /* @__PURE__ */ jsxs7("div", { className: "plane-inline", children: [
+          /* @__PURE__ */ jsxs7("label", { className: "plugin-settings-checkbox", htmlFor: `${scope}-agentQuery`, children: [
+            /* @__PURE__ */ jsx9(
+              "input",
+              {
+                id: `${scope}-agentQuery`,
+                type: "checkbox",
+                "aria-describedby": `${scope}-agentQuery-hint`,
+                checked: values.agentQuery,
+                disabled: values.source !== "api",
+                onChange: (event) => update({ agentQuery: event.target.checked })
+              }
+            ),
+            /* @__PURE__ */ jsx9("span", { children: t("plane.agentQuery") })
+          ] }),
+          values.source !== "api" ? /* @__PURE__ */ jsx9(ErrorMark, { kind: "unavailable", message: t("plane.agentQueryNeedsApi") }) : null
+        ] }),
+        /* @__PURE__ */ jsx9("p", { id: `${scope}-agentQuery-hint`, children: t("plane.agentQueryHint") })
+      ] }),
+      values.source === "api" ? num("indexReconcileMinutes", "plane.indexReconcileMinutes", "plane.indexReconcileMinutesHint") : null
     ] }),
     /* @__PURE__ */ jsxs7("section", { className: "plane-settings-section", "aria-labelledby": `${scope}-rules`, children: [
       /* @__PURE__ */ jsxs7("header", { className: "plane-section-header", children: [

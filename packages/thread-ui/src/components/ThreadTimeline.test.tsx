@@ -10,6 +10,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ThreadTurnDto } from '@pockymoe/shared';
 
 import { ThreadTimeline } from './ThreadTimeline';
+import {
+  clearThreadReadingState,
+  getThreadReadingState,
+  updateThreadReadingState,
+} from './timeline/readingState';
 import { WorkbenchContext } from './WorkbenchContext';
 const shellSettings = vi.hoisted(() => ({ showReasoningSummaries: true }));
 vi.mock('../app-shell/AppShellNavContext', () => ({ useAppShellNav: () => shellSettings }));
@@ -2089,5 +2094,524 @@ describe('cached refresh indicator and stall label gating', () => {
     expect(onLoadTurnDetail).toHaveBeenNthCalledWith(3, 'turn-race');
     await vi.waitFor(() => expect(el.textContent).toContain('Earliest step revealed'));
     expect(el.querySelector('[data-testid="thread-earlier-turn-items"]')).toBeNull();
+  });
+});
+
+describe('ThreadTimeline per-thread reading position and expansion persistence', () => {
+  afterEach(() => {
+    clearThreadReadingState();
+  });
+
+  function longMarkdownReply(label: string) {
+    return (
+      `## ${label}\n\n` +
+      Array.from(
+        { length: 28 },
+        (_, i) => `Paragraph ${i + 1} for ${label}: keeping reading position and expanded disclosure exact across tab switches.`,
+      ).join('\n\n')
+    );
+  }
+
+  function installDynamicLayout(
+    scrollEl: HTMLDivElement,
+    options: { clientHeight?: number; messageHeights?: Record<string, number>; turnPadding?: number } = {},
+  ) {
+    const clientHeight = options.clientHeight ?? 500;
+    const turnPadding = options.turnPadding ?? 40;
+    let scrollTop = 0;
+    const scrollTopWrites: number[] = [];
+
+    const computeLayout = () => {
+      const turns = Array.from(scrollEl.querySelectorAll<HTMLElement>('[data-timeline-turn]'));
+      const rects = new Map<Element, { top: number; height: number }>();
+      let cursor = 0;
+      for (const turnEl of turns) {
+        const turnStart = cursor;
+        cursor += turnPadding;
+        const messages = Array.from(turnEl.querySelectorAll<HTMLElement>('[data-message-id]'));
+        for (const msgEl of messages) {
+          const id = msgEl.dataset.messageId ?? '';
+          const toggle = msgEl.querySelector<HTMLButtonElement>('.thread-graph-show-more');
+          const expanded = toggle?.getAttribute('aria-expanded') === 'true';
+          const baseHeight = options.messageHeights?.[id] ?? (expanded ? 900 : 220);
+          rects.set(msgEl, { top: cursor, height: baseHeight });
+          cursor += baseHeight + 20;
+        }
+        const turnHeight = Math.max(180, cursor - turnStart);
+        rects.set(turnEl, { top: turnStart, height: turnHeight });
+        cursor = turnStart + turnHeight + 24;
+      }
+      const scrollHeight = Math.max(clientHeight, cursor + 40);
+      return { rects, scrollHeight };
+    };
+
+    const makeRect = (top: number, height: number): DOMRect =>
+      ({
+        top,
+        bottom: top + height,
+        left: 0,
+        right: 800,
+        width: 800,
+        height,
+        x: 0,
+        y: top,
+        toJSON: () => ({}),
+      }) as DOMRect;
+
+    Object.defineProperties(scrollEl, {
+      clientHeight: { configurable: true, get: () => clientHeight },
+      scrollHeight: { configurable: true, get: () => computeLayout().scrollHeight },
+      scrollTop: {
+        configurable: true,
+        get: () => scrollTop,
+        set: (value: number) => {
+          const { scrollHeight } = computeLayout();
+          const max = Math.max(0, scrollHeight - clientHeight);
+          scrollTop = Math.max(0, Math.min(max, value));
+          scrollTopWrites.push(scrollTop);
+        },
+      },
+    });
+    vi.spyOn(scrollEl, 'getBoundingClientRect').mockImplementation(() => makeRect(0, clientHeight));
+
+    const bindNodes = () => {
+      const nodes = Array.from(
+        scrollEl.querySelectorAll<HTMLElement>('[data-timeline-turn], [data-message-id]'),
+      );
+      for (const node of nodes) {
+        node.getBoundingClientRect = () => {
+          const box = computeLayout().rects.get(node);
+          if (!box) return makeRect(0, 0);
+          return makeRect(box.top - scrollTop, box.height);
+        };
+      }
+      const tail = scrollEl.querySelector<HTMLElement>('.thread-graph-scroll-content > div[aria-hidden="true"]:last-child');
+      if (tail) {
+        tail.getBoundingClientRect = () => {
+          const { scrollHeight } = computeLayout();
+          return makeRect(scrollHeight - 1 - scrollTop, 1);
+        };
+      }
+    };
+
+    bindNodes();
+    return {
+      bindNodes,
+      getScrollTop: () => scrollTop,
+      getScrollHeight: () => computeLayout().scrollHeight,
+      scrollTopWrites,
+      scrollTo(value: number) {
+        scrollEl.scrollTop = value;
+        flushSync(() => {
+          scrollEl.dispatchEvent(new Event('scroll', { bubbles: false }));
+        });
+      },
+    };
+  }
+
+  it('restores reading anchor, Show more expansion, and opened command row across thread switches without jumping to bottom', () => {
+    const turnA1: ThreadTurnDto = {
+      id: 'turn-a1',
+      status: 'completed',
+      startedAt: '2026-12-01T10:00:00.000Z',
+      completedAt: '2026-12-01T10:01:00.000Z',
+      error: null,
+      items: [
+        { id: 'user-a1', kind: 'userMessage', text: 'Explain the architecture in detail.' },
+        {
+          id: 'cmd-a1',
+          kind: 'commandExecution',
+          text: 'cargo test -p runtime',
+          detailText: 'test result: ok. 12 passed',
+          status: 'completed',
+        },
+        { id: 'msg-a1', kind: 'agentMessage', text: longMarkdownReply('Tab A deep report') },
+      ],
+    };
+    const turnA2: ThreadTurnDto = {
+      id: 'turn-a2',
+      status: 'completed',
+      startedAt: '2026-12-01T10:05:00.000Z',
+      completedAt: '2026-12-01T10:06:00.000Z',
+      error: null,
+      items: [
+        { id: 'user-a2', kind: 'userMessage', text: 'Follow-up question on A' },
+        { id: 'msg-a2', kind: 'agentMessage', text: 'Short follow-up answer on A.' },
+      ],
+    };
+    const turnB1: ThreadTurnDto = {
+      id: 'turn-b1',
+      status: 'completed',
+      startedAt: '2026-12-01T11:00:00.000Z',
+      completedAt: '2026-12-01T11:01:00.000Z',
+      error: null,
+      items: [
+        { id: 'user-b1', kind: 'userMessage', text: 'Work on tab B' },
+        { id: 'msg-b1', kind: 'agentMessage', text: longMarkdownReply('Tab B report') },
+      ],
+    };
+
+    const onTailVisibilityChange = vi.fn();
+    const el = render(
+      <ThreadTimeline
+        threadId="tab-a"
+        stateKey="dev-1:tab-a"
+        autoCollapseCompletedTurns
+        liveOutput=""
+        turns={[turnA1, turnA2]}
+        onTailVisibilityChange={onTailVisibilityChange}
+      />,
+    );
+    const scrollEl = el.querySelector<HTMLDivElement>('[data-testid="thread-scroll-container"]')!;
+    const geom = installDynamicLayout(scrollEl);
+
+    // Unfold turn A1's work line and open the command row by hand.
+    const workToggleA1 = el.querySelector<HTMLButtonElement>('[data-turn-id="turn-a1"] .thread-worked-toggle')!;
+    flushSync(() => workToggleA1.click());
+    const cmdHeadA1 = el.querySelector<HTMLButtonElement>('[data-log-item-id="cmd-a1"] .tlog-row-head')!;
+    expect(cmdHeadA1.getAttribute('aria-expanded')).toBe('false');
+    flushSync(() => cmdHeadA1.click());
+    expect(cmdHeadA1.getAttribute('aria-expanded')).toBe('true');
+
+    // Expand "Show more" on msg-a1 and scroll halfway into it.
+    const showMoreA1 = el.querySelector<HTMLButtonElement>('[data-message-id="msg-a1"] .thread-graph-show-more')!;
+    expect(showMoreA1.getAttribute('aria-expanded')).toBe('false');
+    flushSync(() => showMoreA1.click());
+    expect(showMoreA1.getAttribute('aria-expanded')).toBe('true');
+
+    geom.bindNodes();
+    const msgA1El = el.querySelector<HTMLElement>('[data-message-id="msg-a1"]')!;
+    const msgA1Start = geom.getScrollTop() + msgA1El.getBoundingClientRect().top;
+    const halfwayScrollTop = msgA1Start + 260;
+    geom.scrollTo(halfwayScrollTop);
+
+    const savedBeforeSwitch = getThreadReadingState('dev-1:tab-a');
+    expect(savedBeforeSwitch?.followingTail).toBe(false);
+    expect(savedBeforeSwitch?.scrollAnchor).toEqual({
+      turnId: 'turn-a1',
+      messageId: 'msg-a1',
+      offsetPx: 260,
+    });
+
+    // Switch to tab B: opens at the bottom and starts with its own folded message.
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="tab-b"
+          stateKey="dev-1:tab-b"
+          autoCollapseCompletedTurns
+          liveOutput=""
+          turns={[turnB1]}
+          onTailVisibilityChange={onTailVisibilityChange}
+        />,
+      );
+    });
+    geom.bindNodes();
+    const showMoreB1 = el.querySelector<HTMLButtonElement>('[data-message-id="msg-b1"] .thread-graph-show-more')!;
+    expect(showMoreB1.getAttribute('aria-expanded')).toBe('false');
+
+    // Switch back to tab A: must NOT jump to bottom first, and must restore exact anchor + disclosures.
+    geom.scrollTopWrites.length = 0;
+    onTailVisibilityChange.mockClear();
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="tab-a"
+          stateKey="dev-1:tab-a"
+          autoCollapseCompletedTurns
+          liveOutput=""
+          turns={[turnA1, turnA2]}
+          onTailVisibilityChange={onTailVisibilityChange}
+        />,
+      );
+    });
+    geom.bindNodes();
+    // Trigger one more layout pass with bound rects (jsdom creates new turn DOM nodes on key switch).
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="tab-a"
+          stateKey="dev-1:tab-a"
+          autoCollapseCompletedTurns
+          liveOutput=""
+          turns={[turnA1, turnA2]}
+          onTailVisibilityChange={onTailVisibilityChange}
+        />,
+      );
+    });
+
+    const maxBottom = geom.getScrollHeight() - 500;
+    expect(geom.scrollTopWrites.every((v) => v < maxBottom - 50)).toBe(true);
+    expect(geom.getScrollTop()).toBe(halfwayScrollTop);
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-message-id="msg-a1"] .thread-graph-show-more')?.getAttribute('aria-expanded'),
+    ).toBe('true');
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-turn-id="turn-a1"] .thread-worked-toggle')?.getAttribute('aria-expanded'),
+    ).toBe('true');
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-log-item-id="cmd-a1"] .tlog-row-head')?.getAttribute('aria-expanded'),
+    ).toBe('true');
+    expect(onTailVisibilityChange).toHaveBeenLastCalledWith(false);
+
+    // New output arriving in tab A while scrolled up must NOT auto-scroll to bottom.
+    const turnA3: ThreadTurnDto = {
+      id: 'turn-a3',
+      status: 'completed',
+      startedAt: '2026-12-01T10:10:00.000Z',
+      completedAt: '2026-12-01T10:11:00.000Z',
+      error: null,
+      items: [
+        { id: 'user-a3', kind: 'userMessage', text: 'Brand new prompt' },
+        { id: 'msg-a3', kind: 'agentMessage', text: 'Brand new reply at the bottom.' },
+      ],
+    };
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="tab-a"
+          stateKey="dev-1:tab-a"
+          autoCollapseCompletedTurns
+          liveOutput=""
+          turns={[turnA1, turnA2, turnA3]}
+          onTailVisibilityChange={onTailVisibilityChange}
+        />,
+      );
+    });
+    expect(geom.getScrollTop()).toBe(halfwayScrollTop);
+
+    // Same threadId on another device does NOT inherit dev-1's state.
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="tab-a"
+          stateKey="dev-2:tab-a"
+          autoCollapseCompletedTurns
+          liveOutput=""
+          turns={[turnA1, turnA2]}
+          onTailVisibilityChange={onTailVisibilityChange}
+        />,
+      );
+    });
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-message-id="msg-a1"] .thread-graph-show-more')?.getAttribute('aria-expanded'),
+    ).toBe('false');
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-turn-id="turn-a1"] .thread-worked-toggle')?.getAttribute('aria-expanded'),
+    ).toBe('false');
+  });
+
+  it('preserves automatic expansion rules on untouched turns while honoring reader overrides', () => {
+    const completedUntouched: ThreadTurnDto = {
+      id: 'turn-done-auto',
+      status: 'completed',
+      startedAt: '2026-12-01T10:00:00.000Z',
+      completedAt: '2026-12-01T10:01:00.000Z',
+      error: null,
+      items: [
+        { id: 'u1', kind: 'userMessage', text: 'Done turn' },
+        { id: 'cmd-done', kind: 'commandExecution', text: 'ls', detailText: 'ok', status: 'completed' },
+        { id: 'a1', kind: 'agentMessage', text: 'Done.' },
+      ],
+    };
+    const runningUntouched: ThreadTurnDto = {
+      id: 'turn-live',
+      status: 'inProgress',
+      startedAt: '2026-12-01T10:02:00.000Z',
+      completedAt: null,
+      error: null,
+      items: [
+        { id: 'u2', kind: 'userMessage', text: 'Run checks and edit file' },
+        { id: 'cmd-live', kind: 'commandExecution', text: 'pnpm test', detailText: 'running', status: 'completed' },
+        {
+          id: 'edit-live',
+          kind: 'fileChange',
+          text: 'src/app.ts',
+          detailText: '@@ -1 +1 @@\n-old\n+new',
+          addedLines: 1,
+          removedLines: 1,
+          status: 'completed',
+        },
+      ],
+    };
+
+    const el = render(
+      <ThreadTimeline
+        threadId="auto-rules"
+        stateKey="dev-1:auto-rules"
+        autoCollapseCompletedTurns
+        threadRunning
+        activeTurnId="turn-live"
+        liveOutput=""
+        turns={[completedUntouched, runningUntouched]}
+      />,
+    );
+
+    // Untouched completed turn starts folded; untouched working turn starts open.
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-turn-id="turn-done-auto"] .thread-worked-toggle')?.getAttribute('aria-expanded'),
+    ).toBe('false');
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-turn-id="turn-live"] .thread-worked-toggle')?.getAttribute('aria-expanded'),
+    ).toBe('true');
+    // Command output NEVER auto-opens even in a working turn; small live edit auto-opens.
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-log-item-id="cmd-live"] .tlog-row-head')?.getAttribute('aria-expanded'),
+    ).toBe('false');
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-log-item-id="edit-live"] .tlog-row-head')?.getAttribute('aria-expanded'),
+    ).toBe('true');
+
+    // Switch away and back without touching the working turn: it still follows auto rules when it finishes.
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="other"
+          stateKey="dev-1:other"
+          autoCollapseCompletedTurns
+          liveOutput=""
+          turns={[completedUntouched]}
+        />,
+      );
+    });
+    const finishedTurn: ThreadTurnDto = {
+      ...runningUntouched,
+      status: 'completed',
+      completedAt: '2026-12-01T10:03:00.000Z',
+      items: [
+        ...runningUntouched.items,
+        { id: 'a2', kind: 'agentMessage', text: 'All checks passed.' },
+      ],
+    };
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="auto-rules"
+          stateKey="dev-1:auto-rules"
+          autoCollapseCompletedTurns
+          threadRunning={false}
+          activeTurnId={null}
+          liveOutput=""
+          turns={[completedUntouched, finishedTurn]}
+        />,
+      );
+    });
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-turn-id="turn-live"] .thread-worked-toggle')?.getAttribute('aria-expanded'),
+    ).toBe('false');
+  });
+
+  it('auto-loads earlier server pages when a saved anchor points to a turn outside the initial page', () => {
+    const turn1: ThreadTurnDto = {
+      id: 'turn-old-1',
+      status: 'completed',
+      startedAt: '2026-12-01T09:00:00.000Z',
+      completedAt: '2026-12-01T09:01:00.000Z',
+      error: null,
+      items: [
+        { id: 'u-old-1', kind: 'userMessage', text: 'Earlier prompt' },
+        { id: 'msg-old-1', kind: 'agentMessage', text: longMarkdownReply('Earlier page message') },
+      ],
+    };
+    const turn2: ThreadTurnDto = {
+      id: 'turn-new-2',
+      status: 'completed',
+      startedAt: '2026-12-01T09:10:00.000Z',
+      completedAt: '2026-12-01T09:11:00.000Z',
+      error: null,
+      items: [
+        { id: 'u-new-2', kind: 'userMessage', text: 'Latest prompt' },
+        { id: 'msg-new-2', kind: 'agentMessage', text: 'Latest reply' },
+      ],
+    };
+
+    updateThreadReadingState('dev-1:cold-thread', (state) => ({
+      ...state,
+      followingTail: false,
+      scrollAnchor: { turnId: 'turn-old-1', messageId: 'msg-old-1', offsetPx: 140 },
+      expandedMessages: { 'turn-old-1:msg-old-1': true },
+    }));
+
+    const onLoadEarlier = vi.fn();
+    const el = render(
+      <ThreadTimeline
+        threadId="cold-thread"
+        stateKey="dev-1:cold-thread"
+        liveOutput=""
+        turns={[turn2]}
+        totalTurnCount={2}
+        onLoadEarlier={onLoadEarlier}
+      />,
+    );
+    const scrollEl = el.querySelector<HTMLDivElement>('[data-testid="thread-scroll-container"]')!;
+    const geom = installDynamicLayout(scrollEl);
+    // Rerender once geometry is active (simulates real browser layout where clientHeight > 0 on mount).
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="cold-thread"
+          stateKey="dev-1:cold-thread"
+          liveOutput=""
+          turns={[turn2]}
+          totalTurnCount={2}
+          loadingEarlier={false}
+          onLoadEarlier={onLoadEarlier}
+        />,
+      );
+    });
+    expect(onLoadEarlier).toHaveBeenCalledTimes(1);
+
+    // Earlier page arrives: anchor restores directly to msg-old-1 + 140px with expansion intact.
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="cold-thread"
+          stateKey="dev-1:cold-thread"
+          liveOutput=""
+          turns={[turn1, turn2]}
+          totalTurnCount={2}
+          loadingEarlier={false}
+          onLoadEarlier={onLoadEarlier}
+        />,
+      );
+    });
+    geom.bindNodes();
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="cold-thread"
+          stateKey="dev-1:cold-thread"
+          liveOutput=""
+          turns={[turn1, turn2]}
+          totalTurnCount={2}
+          loadingEarlier={false}
+          onLoadEarlier={onLoadEarlier}
+        />,
+      );
+    });
+    const msgOldEl = el.querySelector<HTMLElement>('[data-message-id="msg-old-1"]')!;
+    expect(Math.round(msgOldEl.getBoundingClientRect().top)).toBe(-140);
+    expect(
+      el.querySelector<HTMLButtonElement>('[data-message-id="msg-old-1"] .thread-graph-show-more')?.getAttribute('aria-expanded'),
+    ).toBe('true');
+
+    // Clicking "Latest" (incrementing scrollRequestKey) overrides restored anchor and resumes tail following.
+    flushSync(() => {
+      root?.render(
+        <ThreadTimeline
+          threadId="cold-thread"
+          stateKey="dev-1:cold-thread"
+          liveOutput=""
+          turns={[turn1, turn2]}
+          totalTurnCount={2}
+          scrollRequestKey={1}
+          loadingEarlier={false}
+          onLoadEarlier={onLoadEarlier}
+        />,
+      );
+    });
+    expect(geom.getScrollTop()).toBe(geom.getScrollHeight() - 500);
+    expect(getThreadReadingState('dev-1:cold-thread')?.followingTail).toBe(true);
+    expect(getThreadReadingState('dev-1:cold-thread')?.scrollAnchor).toBeNull();
   });
 });

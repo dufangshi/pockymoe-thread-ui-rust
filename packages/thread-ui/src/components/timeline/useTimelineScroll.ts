@@ -17,6 +17,18 @@ import {
   isElementVisible,
   isNearBottom,
 } from './timelineScroll';
+import {
+  applyScrollAnchor,
+  captureScrollAnchor,
+  findAnchorElement,
+  findFallbackAnchorElement,
+  flushThreadReadingState,
+  getThreadReadingState,
+  peekThreadReadingState,
+  threadReadingStateKey,
+  updateThreadReadingState,
+  type ThreadScrollAnchor,
+} from './readingState';
 
 // How long a clicked control is held in place; each resize while holding extends it,
 // so a detail that loads and then animates open stays under the pointer.
@@ -29,6 +41,22 @@ const FLING_STOP_MS = 120;
 /** The longest a load above holds before its turns arrive. */
 const LOADING_HOLD_MS = 15000;
 const TOUCH_SCROLL_SLOP_PX = 6;
+/** Maximum time to wait for earlier pages or deferred turn details while restoring a saved anchor. */
+const RESTORE_MAX_WAIT_MS = 4000;
+/** How long a restored anchor keeps compensating for late layout (images, Shiki, Markdown) unless the reader acts. */
+const RESTORE_STABILIZE_MS = 1200;
+/** Maximum on-demand earlier pages to fetch automatically while locating a saved anchor turn. */
+const MAX_RESTORE_EARLIER_PAGES = 10;
+
+interface PendingAnchorRestore {
+  key: string;
+  anchor: ThreadScrollAnchor;
+  deadline: number;
+  holdUntil: number;
+  autoLoadAttempts: number;
+  lastAutoLoadTurnsLength: number;
+  appliedExact: boolean;
+}
 
 function useChangeRevision(inputs: readonly unknown[]) {
   const previousInputsRef = useRef<readonly unknown[] | null>(null);
@@ -49,6 +77,9 @@ function useChangeRevision(inputs: readonly unknown[]) {
 
 export function useTimelineScroll({
   threadId,
+  stateKey,
+  hasPendingSearchTarget = false,
+  loadingTurnDetailIds,
   turnsLength,
   totalTurnCount,
   loadingEarlier,
@@ -59,6 +90,9 @@ export function useTimelineScroll({
   contentRevisionInputs,
 }: {
   threadId?: string | undefined;
+  stateKey?: string | undefined;
+  hasPendingSearchTarget?: boolean | undefined;
+  loadingTurnDetailIds?: ReadonlySet<string> | undefined;
   turnsLength: number;
   totalTurnCount?: number | undefined;
   loadingEarlier: boolean;
@@ -68,6 +102,10 @@ export function useTimelineScroll({
   onTailVisibilityChange?: ((isVisible: boolean) => void) | undefined;
   contentRevisionInputs: readonly unknown[];
 }) {
+  const effectiveStateKey = stateKey ?? threadReadingStateKey(threadId);
+  const initialFollowingTail = effectiveStateKey
+    ? (peekThreadReadingState(effectiveStateKey)?.followingTail ?? true)
+    : true;
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const scrollContentRef = useRef<HTMLDivElement | null>(null);
   const lastHandledScrollRequestKeyRef = useRef(scrollRequestKey);
@@ -86,9 +124,9 @@ export function useTimelineScroll({
   } | null>(null);
   const tailSentinelRef = useRef<HTMLDivElement | null>(null);
   const topSentinelRef = useRef<HTMLDivElement | null>(null);
-  const isTailVisibleRef = useRef(true);
-  const shouldStickToBottomRef = useRef(true);
-  const userScrolledAwayFromTailRef = useRef(false);
+  const isTailVisibleRef = useRef(initialFollowingTail);
+  const shouldStickToBottomRef = useRef(initialFollowingTail);
+  const userScrolledAwayFromTailRef = useRef(!initialFollowingTail);
   const userScrolledHistoryRef = useRef(false);
   const autoLoadedEarlierRef = useRef(false);
   const topLoadArmedRef = useRef(false);
@@ -98,10 +136,20 @@ export function useTimelineScroll({
   // changes size, and the reader's own scrolling (a swipe, its momentum, a jump)
   // moves where it is held instead of being undone.
   const anchorRef = useRef<{ element: Element; top: number; until: number; frame: number; follow?: boolean } | null>(null);
+  const pendingRestoreRef = useRef<PendingAnchorRestore | null>(null);
+  const restoreFrameRef = useRef<number | null>(null);
+  const postResizeSaveFrameRef = useRef<number | null>(null);
+  const programmaticScrollTopRef = useRef<number | null>(null);
+  const effectiveStateKeyRef = useRef(effectiveStateKey);
+  effectiveStateKeyRef.current = effectiveStateKey;
+  const hasPendingSearchTargetRef = useRef(hasPendingSearchTarget);
+  hasPendingSearchTargetRef.current = hasPendingSearchTarget;
+  const loadingTurnDetailIdsRef = useRef(loadingTurnDetailIds);
+  loadingTurnDetailIdsRef.current = loadingTurnDetailIds;
   const touchPullDistanceRef = useRef(0);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_TURNS);
   const [loadMoreClicks, setLoadMoreClicks] = useState(0);
-  const [isTailVisible, setIsTailVisible] = useState(true);
+  const [isTailVisible, setIsTailVisible] = useState(initialFollowingTail);
   const contentRevision = useChangeRevision(contentRevisionInputs);
   const serverManagedHistory =
     typeof onLoadEarlier === 'function' || totalTurnCount !== undefined;
@@ -185,6 +233,11 @@ export function useTimelineScroll({
     if (!container) {
       return;
     }
+    if (pendingRestoreRef.current && !pendingRestoreRef.current.appliedExact) {
+      isTailVisibleRef.current = false;
+      setIsTailVisible((current) => (current ? false : current));
+      return;
+    }
 
     const nextIsTailVisible = tailSentinel
       ? isElementVisible(container, tailSentinel)
@@ -201,11 +254,154 @@ export function useTimelineScroll({
     anchorRef.current = null;
   }, []);
 
+  const cancelPendingRestore = useCallback(() => {
+    pendingRestoreRef.current = null;
+    if (restoreFrameRef.current !== null) {
+      window.cancelAnimationFrame(restoreFrameRef.current);
+      restoreFrameRef.current = null;
+    }
+  }, []);
+
+  const saveCurrentReadingPosition = useCallback((overrideKey?: string) => {
+    const key = overrideKey ?? effectiveStateKeyRef.current;
+    if (!key || pendingRestoreRef.current) return;
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    if (container.dataset.readingStateKey && container.dataset.readingStateKey !== key) {
+      return;
+    }
+    const atBottom =
+      isNearBottom(container, 1) ||
+      (shouldStickToBottomRef.current &&
+        !userScrolledAwayFromTailRef.current &&
+        isNearBottom(container, FOLLOW_TAIL_THRESHOLD_PX));
+    if (atBottom) {
+      const existing = peekThreadReadingState(key);
+      if (existing && (!existing.followingTail || existing.scrollAnchor !== null)) {
+        updateThreadReadingState(key, (current) => ({
+          ...current,
+          followingTail: true,
+          scrollAnchor: null,
+        }));
+      }
+      return;
+    }
+    const anchor = captureScrollAnchor(container);
+    if (!anchor) return;
+    updateThreadReadingState(key, (current) => ({
+      ...current,
+      followingTail: false,
+      scrollAnchor: anchor,
+    }));
+  }, []);
+
+  const schedulePostResizeSave = useCallback(() => {
+    if (postResizeSaveFrameRef.current !== null) {
+      window.cancelAnimationFrame(postResizeSaveFrameRef.current);
+    }
+    postResizeSaveFrameRef.current = window.requestAnimationFrame(() => {
+      postResizeSaveFrameRef.current = null;
+      saveCurrentReadingPosition();
+    });
+  }, [saveCurrentReadingPosition]);
+
+  const applyPendingRestore = useCallback((options: { allowAutoLoad?: boolean } = {}) => {
+    const pending = pendingRestoreRef.current;
+    const container = scrollContainerRef.current;
+    const key = effectiveStateKeyRef.current;
+    if (!pending || !container || pending.key !== key) {
+      return false;
+    }
+    if (container.clientHeight <= 0) {
+      return false;
+    }
+    const found = findAnchorElement(container, pending.anchor);
+    if (found) {
+      const appliedTop = applyScrollAnchor(container, found.element, pending.anchor, found.exact);
+      programmaticScrollTopRef.current = appliedTop;
+      lastScrollTopRef.current = container.scrollTop;
+      lastObservedScrollHeightRef.current = container.scrollHeight;
+      shouldStickToBottomRef.current = false;
+      userScrolledAwayFromTailRef.current = true;
+      const now = performance.now();
+      if (found.exact) {
+        if (!pending.appliedExact) {
+          pending.appliedExact = true;
+          pending.holdUntil = now + RESTORE_STABILIZE_MS;
+        }
+        recomputeTailVisibility();
+        if (now >= pending.holdUntil) {
+          pendingRestoreRef.current = null;
+        }
+      } else {
+        const turnLoading = Boolean(loadingTurnDetailIdsRef.current?.has(pending.anchor.turnId));
+        if (!turnLoading && now >= pending.deadline) {
+          pending.appliedExact = true;
+          recomputeTailVisibility();
+          pendingRestoreRef.current = null;
+        } else {
+          isTailVisibleRef.current = false;
+          setIsTailVisible((current) => (current ? false : current));
+        }
+      }
+      return true;
+    }
+    // Anchor turn is not currently rendered: widen client slice or auto-load earlier pages.
+    if (!serverManagedHistory && startIndex > 0) {
+      setVisibleCount(turnsLength);
+      return false;
+    }
+    const now = performance.now();
+    if (canLoadEarlierFromServer) {
+      if (
+        options.allowAutoLoad &&
+        !loadingEarlier &&
+        pending.lastAutoLoadTurnsLength !== turnsLength &&
+        pending.autoLoadAttempts < MAX_RESTORE_EARLIER_PAGES &&
+        now < pending.deadline
+      ) {
+        pending.autoLoadAttempts += 1;
+        pending.lastAutoLoadTurnsLength = turnsLength;
+        pending.deadline = Math.max(pending.deadline, now + RESTORE_MAX_WAIT_MS);
+        onLoadEarlier?.();
+      }
+      return false;
+    }
+    if (!loadingEarlier && turnsLength > 0) {
+      const fallback = findFallbackAnchorElement(container);
+      if (fallback) {
+        const fallbackAnchor: ThreadScrollAnchor = {
+          turnId: fallback.dataset.turnId ?? pending.anchor.turnId,
+          offsetPx: 0,
+        };
+        const appliedTop = applyScrollAnchor(container, fallback, fallbackAnchor, true);
+        programmaticScrollTopRef.current = appliedTop;
+        lastScrollTopRef.current = container.scrollTop;
+        lastObservedScrollHeightRef.current = container.scrollHeight;
+        shouldStickToBottomRef.current = false;
+        userScrolledAwayFromTailRef.current = true;
+      }
+      pendingRestoreRef.current = null;
+      recomputeTailVisibility();
+      return true;
+    }
+    return false;
+  }, [
+    canLoadEarlierFromServer,
+    loadingEarlier,
+    onLoadEarlier,
+    recomputeTailVisibility,
+    serverManagedHistory,
+    startIndex,
+    turnsLength,
+  ]);
+
   /** The reader scrolls: stop holding a clicked control. A load above keeps
       following the reader's scrolling instead (see handleScroll). */
   const releaseAnchor = useCallback(() => {
+    cancelPendingRestore();
     if (!anchorRef.current?.follow) stopAnchor();
-  }, [stopAnchor]);
+  }, [cancelPendingRestore, stopAnchor]);
 
   // Keeps the control the reader clicked at the same height on screen while
   // what it opens or closes changes size, instead of following the tail.
@@ -260,6 +456,26 @@ export function useTimelineScroll({
 
   const handleScroll = useCallback(() => {
     const container = scrollContainerRef.current;
+    if (container && pendingRestoreRef.current) {
+      if (programmaticScrollTopRef.current !== null) {
+        const expected = programmaticScrollTopRef.current;
+        programmaticScrollTopRef.current = null;
+        if (Math.abs(container.scrollTop - expected) <= 1.5) {
+          lastScrollTopRef.current = container.scrollTop;
+          recomputeTailVisibility();
+          return;
+        }
+      }
+      // Ignore layout-clamp scroll events while waiting for earlier pages; once
+      // the anchor has landed, a non-programmatic scroll belongs to the reader.
+      if (!pendingRestoreRef.current.appliedExact) {
+        lastScrollTopRef.current = container.scrollTop;
+        return;
+      }
+      cancelPendingRestore();
+    } else {
+      programmaticScrollTopRef.current = null;
+    }
     if (container && anchorRef.current) {
       const anchor = anchorRef.current;
       const moved = container.scrollTop - lastScrollTopRef.current;
@@ -300,7 +516,13 @@ export function useTimelineScroll({
       }
     }
     recomputeTailVisibility();
-  }, [recomputeTailVisibility, rememberPrependScrollPosition]);
+    saveCurrentReadingPosition();
+  }, [
+    cancelPendingRestore,
+    recomputeTailVisibility,
+    rememberPrependScrollPosition,
+    saveCurrentReadingPosition,
+  ]);
 
   const scrollToBottom = useCallback(() => {
     const container = scrollContainerRef.current;
@@ -322,6 +544,7 @@ export function useTimelineScroll({
       they used to keep it where it is on screen. */
   const preserveScrollPositionForResize = useCallback((anchor?: Element | null) => {
     scrollIntentRevisionRef.current += 1;
+    cancelPendingRestore();
     // The reader acts (a jump, a toggle): a load above stops holding its turn.
     if (anchorRef.current?.follow) stopAnchor();
     const container = scrollContainerRef.current;
@@ -333,7 +556,8 @@ export function useTimelineScroll({
     shouldStickToBottomRef.current = false;
     userScrolledAwayFromTailRef.current = true;
     if (anchor) anchorScroll(anchor);
-  }, [anchorScroll]);
+    schedulePostResizeSave();
+  }, [anchorScroll, cancelPendingRestore, schedulePostResizeSave, stopAnchor]);
 
   const handleLoadEarlierClick = useCallback(() => {
     if (serverManagedHistory && loadedHiddenCount === 0) {
@@ -426,26 +650,98 @@ export function useTimelineScroll({
     setVisibleCount(turnsLength);
   }, [turnsLength]);
 
+  const applyPendingRestoreRef = useRef(applyPendingRestore);
+  applyPendingRestoreRef.current = applyPendingRestore;
+
   useLayoutEffect(() => {
-    const intent = scrollIntentRevisionRef.current;
-    // Before paint, so a thread never shows its top for a frame; again on the
-    // next frame for content that lays out late.
-    scrollToBottom();
-    const frame = window.requestAnimationFrame(() => {
-      if (intent === scrollIntentRevisionRef.current) scrollToBottom();
-    });
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-    };
-  }, [threadId, scrollToBottom]);
-
-  useEffect(() => {
+    const containerAtMount = scrollContainerRef.current;
+    cancelPendingRestore();
+    stopAnchor();
+    pendingPrependScrollRef.current = null;
     autoLoadedEarlierRef.current = false;
     userScrolledHistoryRef.current = false;
     topLoadArmedRef.current = false;
-    pendingPrependScrollRef.current = null;
-  }, [threadId]);
+    programmaticScrollTopRef.current = null;
+
+    if (hasPendingSearchTargetRef.current) {
+      return () => {
+        cancelPendingRestore();
+      };
+    }
+
+    const saved = effectiveStateKey ? getThreadReadingState(effectiveStateKey) : undefined;
+    let frame = 0;
+    if (effectiveStateKey && saved && !saved.followingTail && saved.scrollAnchor) {
+      shouldStickToBottomRef.current = false;
+      userScrolledAwayFromTailRef.current = true;
+      isTailVisibleRef.current = false;
+      setIsTailVisible(false);
+      const now = performance.now();
+      pendingRestoreRef.current = {
+        key: effectiveStateKey,
+        anchor: saved.scrollAnchor,
+        deadline: now + RESTORE_MAX_WAIT_MS,
+        holdUntil: now + RESTORE_STABILIZE_MS,
+        autoLoadAttempts: 0,
+        lastAutoLoadTurnsLength: -1,
+        appliedExact: false,
+      };
+      applyPendingRestoreRef.current({ allowAutoLoad: true });
+      restoreFrameRef.current = window.requestAnimationFrame(() => {
+        restoreFrameRef.current = null;
+        applyPendingRestoreRef.current({ allowAutoLoad: true });
+      });
+    } else {
+      const intent = scrollIntentRevisionRef.current;
+      // Before paint, so a thread never shows its top for a frame; again on the
+      // next frame for content that lays out late.
+      scrollToBottom();
+      frame = window.requestAnimationFrame(() => {
+        if (intent === scrollIntentRevisionRef.current && !pendingRestoreRef.current) {
+          scrollToBottom();
+        }
+      });
+    }
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      if (postResizeSaveFrameRef.current !== null) {
+        window.cancelAnimationFrame(postResizeSaveFrameRef.current);
+        postResizeSaveFrameRef.current = null;
+      }
+      if (effectiveStateKey) {
+        if (containerAtMount && containerAtMount.dataset.readingStateKey === effectiveStateKey) {
+          saveCurrentReadingPosition(effectiveStateKey);
+        }
+        flushThreadReadingState();
+      }
+      cancelPendingRestore();
+    };
+  }, [effectiveStateKey, cancelPendingRestore, saveCurrentReadingPosition, scrollToBottom, stopAnchor]);
+
+  // Re-apply a pending restore synchronously before paint whenever turns,
+  // earlier pages, or deferred turn details finish rendering.
+  useLayoutEffect(() => {
+    if (!pendingRestoreRef.current) return;
+    applyPendingRestore({ allowAutoLoad: true });
+  }, [applyPendingRestore, contentRevision, loadingEarlier, loadingTurnDetailIds, turnsLength, visibleCount]);
+
+  useEffect(() => {
+    if (!effectiveStateKey || typeof window === 'undefined') return;
+    const persist = () => {
+      saveCurrentReadingPosition(effectiveStateKey);
+      flushThreadReadingState();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') persist();
+    };
+    window.addEventListener('pagehide', persist);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', persist);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [effectiveStateKey, saveCurrentReadingPosition]);
 
   useEffect(() => {
     if (!loadingEarlier) {
@@ -497,7 +793,7 @@ export function useTimelineScroll({
   useEffect(() => {
     setVisibleCount((current) => {
       if (current >= turnsLength - 1) {
-        return turnsLength;
+        return Math.max(turnsLength, INITIAL_VISIBLE_TURNS);
       }
 
       return Math.max(current, INITIAL_VISIBLE_TURNS);
@@ -506,7 +802,7 @@ export function useTimelineScroll({
 
   useEffect(() => {
     const container = scrollContainerRef.current;
-    if (container && !anchorRef.current) {
+    if (container && !anchorRef.current && !pendingRestoreRef.current) {
       lastObservedScrollHeightRef.current = container.scrollHeight;
       lastScrollTopRef.current = container.scrollTop;
       if (isNearBottom(container, 1)) {
@@ -530,9 +826,12 @@ export function useTimelineScroll({
     const contentChanged =
       previousContentRevisionRef.current !== contentRevision;
     previousContentRevisionRef.current = contentRevision;
+    if (shouldForceScroll) {
+      cancelPendingRestore();
+    }
     const shouldAutoScroll =
       shouldForceScroll ||
-      (contentChanged && !anchorRef.current &&
+      (contentChanged && !anchorRef.current && !pendingRestoreRef.current &&
         shouldStickToBottomRef.current &&
         !userScrolledAwayFromTailRef.current);
 
@@ -542,8 +841,21 @@ export function useTimelineScroll({
 
     const intent = scrollIntentRevisionRef.current;
     scrollToBottom();
+    if (shouldForceScroll && effectiveStateKeyRef.current) {
+      const key = effectiveStateKeyRef.current;
+      const existing = peekThreadReadingState(key);
+      if (existing && (!existing.followingTail || existing.scrollAnchor !== null)) {
+        updateThreadReadingState(key, (current) => ({
+          ...current,
+          followingTail: true,
+          scrollAnchor: null,
+        }));
+      }
+    }
     const frame = window.requestAnimationFrame(() => {
-      if (intent === scrollIntentRevisionRef.current) scrollToBottom();
+      if (intent === scrollIntentRevisionRef.current && !pendingRestoreRef.current) {
+        scrollToBottom();
+      }
     });
 
     if (scrollRequestKey !== lastHandledScrollRequestKeyRef.current) {
@@ -553,7 +865,7 @@ export function useTimelineScroll({
     return () => {
       window.cancelAnimationFrame(frame);
     };
-  }, [contentRevision, isTailVisible, scrollToBottom, scrollRequestKey]);
+  }, [cancelPendingRestore, contentRevision, isTailVisible, scrollToBottom, scrollRequestKey]);
 
   useEffect(() => {
     const container = scrollContainerRef.current;
@@ -567,6 +879,11 @@ export function useTimelineScroll({
       const nextScrollHeight = container.scrollHeight;
       const previousScrollHeight = lastObservedScrollHeightRef.current;
       lastObservedScrollHeightRef.current = nextScrollHeight;
+
+      if (pendingRestoreRef.current) {
+        applyPendingRestoreRef.current({ allowAutoLoad: false });
+        return;
+      }
 
       const anchor = anchorRef.current;
       if (anchor) {
@@ -595,7 +912,7 @@ export function useTimelineScroll({
       }
 
       window.requestAnimationFrame(() => {
-        if (!userScrolledAwayFromTailRef.current) scrollToBottom();
+        if (!userScrolledAwayFromTailRef.current && !pendingRestoreRef.current) scrollToBottom();
       });
     });
 
@@ -612,13 +929,14 @@ export function useTimelineScroll({
         return;
       }
       if (
+        pendingRestoreRef.current ||
         userScrolledAwayFromTailRef.current ||
         !(shouldStickToBottomRef.current || isTailVisibleRef.current)
       ) {
         return;
       }
       window.requestAnimationFrame(() => {
-        if (!userScrolledAwayFromTailRef.current) scrollToBottom();
+        if (!userScrolledAwayFromTailRef.current && !pendingRestoreRef.current) scrollToBottom();
       });
     });
     viewportObserver.observe(container);

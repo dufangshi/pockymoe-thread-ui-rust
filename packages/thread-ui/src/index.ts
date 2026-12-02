@@ -85,6 +85,20 @@ export {
   type ThreadTimelineProps,
 } from './components/ThreadTimeline';
 export {
+  ThreadReadingStateStore,
+  threadReadingStateStore,
+  threadReadingStateKey,
+  getThreadReadingState,
+  peekThreadReadingState,
+  getInitialThreadFollowTail,
+  updateThreadReadingState,
+  setPinnedThreadReadingKeys,
+  flushThreadReadingState,
+  clearThreadReadingState,
+  type ThreadReadingState,
+  type ThreadScrollAnchor,
+} from './components/timeline/readingState';
+export {
   ThreadShellPanel,
   type ThreadShellPanelHandle,
 } from './components/ThreadShellPanel';

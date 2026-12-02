@@ -2,6 +2,7 @@ import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRe
 import { BellRing, ChevronRight, GitBranch, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
 import { ErrorMark } from '../copy/ErrorMark';
+import { usePersistedBoolean, usePersistedChoice } from './readingStateContext';
 
 import type { ThreadHistoryItemDetailDto, ThreadHistoryItemDto, ThreadTurnActivitySegmentDto, ThreadTurnChangedFileDto } from '@pockymoe/shared';
 import type { TurnChangedFileEntry, TurnChangesData, TurnFileChangeKind } from '../../adapters';
@@ -64,11 +65,11 @@ const wakeFailed = (item: ThreadHistoryItemDto) => ['failed', 'failure', 'error'
 function WakeRow({ item }: { item: ThreadHistoryItemDto }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean('logItemChoices', `wake:${item.id}`, false);
   const failed = wakeFailed(item);
   const label = translate(failed ? 'chat.backgroundTaskFailed' : 'chat.backgroundAwakened');
   return (
-    <div className="tlog-row" data-kind="wake" data-status={failed ? 'failed' : 'done'} data-open={open || undefined}>
+    <div className="tlog-row" data-kind="wake" data-log-item-id={item.id} data-status={failed ? 'failed' : 'done'} data-open={open || undefined}>
       <div className="tlog-row-line">
         <button type="button" className="tlog-row-head" aria-expanded={open} onClick={(event) => { actions?.anchor?.(event.currentTarget); setOpen(!open); }} title={item.text}>
           <ChevronRight className="tlog-chev tlog-row-chev" aria-hidden="true" />
@@ -90,7 +91,11 @@ function WakeRow({ item }: { item: ThreadHistoryItemDto }) {
 /** Wakes in a row are one line, "Woken 3 times"; opened, it lists each. */
 function WakeBatch({ items }: { items: ThreadHistoryItemDto[] }) {
   const actions = useContext(TranscriptLogContext);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean(
+    'logItemChoices',
+    items[0]?.id ? `wakes:${items[0].id}` : undefined,
+    false,
+  );
   const failed = items.filter(wakeFailed).length;
   return (
     <div className="tlog-row" data-kind="wake" data-batch="true" data-open={open || undefined}>
@@ -378,14 +383,14 @@ function OperationRow({ item, defaultOpen = false, path, trailing }: { item: Thr
   const actions = useContext(TranscriptLogContext);
   // An edit the turn is making shows open and folds once the turn moves on,
   // unless the reader has opened or closed it.
-  const [chosen, setChosen] = useState<boolean | null>(null);
+  const [chosen, setChosen] = usePersistedChoice('logItemChoices', `op:${item.id}`);
   const open = chosen ?? defaultOpen;
   const status = rowStatus(item);
   const title = rowTitle(item, actions?.workspaceRoot);
   const titleRef = useRef<HTMLSpanElement | null>(null);
   const [titleClipped, setTitleClipped] = useState(false);
   return (
-    <div className="tlog-row" data-kind={item.kind} data-status={status} data-open={open || undefined}>
+    <div className="tlog-row" data-kind={item.kind} data-log-item-id={item.id} data-status={status} data-open={open || undefined}>
       <div className="tlog-row-line">
         <button type="button" className="tlog-row-head" aria-expanded={open} onClick={(event) => {
           actions?.anchor?.(event.currentTarget);
@@ -420,7 +425,11 @@ function DeltaBadges({ added, removed }: { added?: number | null | undefined; re
 /** Three or more reads in a row are one line; opened, it lists the files. */
 function ReadBatch({ items }: { items: ThreadHistoryItemDto[] }) {
   const actions = useContext(TranscriptLogContext);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean(
+    'logItemChoices',
+    items[0]?.id ? `reads:${items[0].id}` : undefined,
+    false,
+  );
   return (
     <div className="tlog-row" data-kind="fileRead" data-batch="true" data-open={open || undefined}>
       <div className="tlog-row-line">
@@ -540,7 +549,7 @@ export const LogRun = memo(function LogRun({
   const blocks = useMemo(() => rowBlocks(items, live), [items, live]);
   // Only the run being worked on shows its edits; finished runs keep them folded.
   const openDiffs = useMemo(() => new Set(live ? items.filter(opensDiff).slice(0, OPEN_DIFFS).map((item) => item.id) : []), [items, live]);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = usePersistedBoolean('logRunRevealed', items[0]?.id, false);
   const limit = live ? LIVE_ROWS : INITIAL_ROWS;
   const hidden = revealed ? 0 : Math.max(0, blocks.length - limit);
   const shown = hidden ? (live ? blocks.slice(-limit) : blocks.slice(0, limit)) : blocks;
@@ -706,11 +715,13 @@ function CheckpointFileDetail({
 }
 
 function CheckpointFileRow({
+  turnId,
   file,
   defaultOpen,
   loadDiff,
   trailing,
 }: {
+  turnId?: string | undefined;
   file: TurnChangedFileEntry;
   defaultOpen: boolean;
   loadDiff?: ((path: string) => Promise<string>) | undefined;
@@ -718,7 +729,8 @@ function CheckpointFileRow({
 }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
-  const [chosen, setChosen] = useState<boolean | null>(null);
+  const ckptKey = `ckpt:${turnId ?? ''}:${file.path}`;
+  const [chosen, setChosen] = usePersistedChoice('logItemChoices', ckptKey);
   const open = chosen ?? defaultOpen;
   const change: TurnFileChangeKind = file.change ?? (file.oldPath ? 'renamed' : 'modified');
   const shownPath = displayPath(file.path, actions?.workspaceRoot);
@@ -726,7 +738,7 @@ function CheckpointFileRow({
   const fullTitle = file.oldPath ? `${file.oldPath} → ${file.path}` : file.path;
 
   return (
-    <div className="tlog-row" data-kind="fileChange" data-change={change} data-status="done" data-open={open || undefined}>
+    <div className="tlog-row" data-kind="fileChange" data-log-item-id={ckptKey} data-change={change} data-status="done" data-open={open || undefined}>
       <div className="tlog-row-line">
         <button
           type="button"
@@ -751,7 +763,7 @@ function CheckpointFileRow({
   );
 }
 
-function CheckpointChangedFiles({ source, openInGit }: { source: TurnChangesData; openInGit?: (() => void) | undefined }) {
+function CheckpointChangedFiles({ turnId, source, openInGit }: { turnId?: string | undefined; source: TurnChangesData; openInGit?: (() => void) | undefined }) {
   useI18n();
   const [state, setState] = useState<{ source: TurnChangesData; files?: TurnChangedFileEntry[]; error?: string } | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -816,6 +828,7 @@ function CheckpointChangedFiles({ source, openInGit }: { source: TurnChangesData
       {files.map((file, index) => (
         <CheckpointFileRow
           key={file.path}
+          turnId={turnId}
           file={file}
           defaultOpen={small.has(file.path)}
           loadDiff={source.loadDiff}
@@ -829,11 +842,13 @@ function CheckpointChangedFiles({ source, openInGit }: { source: TurnChangesData
 /** The files a turn changed, opened from its work line without opening the work:
     one row each, the first few small edits showing their diff. */
 export function ChangedFiles({
+  turnId,
   files,
   total,
   checkpoint,
   openInGit,
 }: {
+  turnId?: string | undefined;
   files: ThreadTurnChangedFileDto[];
   total?: number;
   checkpoint?: TurnChangesData | null;
@@ -841,7 +856,7 @@ export function ChangedFiles({
 }) {
   useI18n();
   if (checkpoint) {
-    return <CheckpointChangedFiles source={checkpoint} openInGit={openInGit} />;
+    return <CheckpointChangedFiles turnId={turnId} source={checkpoint} openInGit={openInGit} />;
   }
   if (!files.length) return null;
   const small = new Set(files.filter((file) => opensDiff({ id: file.itemId, kind: 'fileChange', text: file.path, addedLines: file.addedLines ?? null, removedLines: file.removedLines ?? null }))

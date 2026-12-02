@@ -16,6 +16,7 @@ import {
 } from 'react';
 
 import { useMessageExpansion } from './MessageExpansionScope';
+import { useIsSavedAnchorMessage } from '../timeline/readingStateContext';
 import { ScrollAnchorContext } from '../timeline/scrollAnchor';
 import { MessageAttachment } from '../attachments/AttachmentTile';
 import type { ThreadTimelineAdapter } from '../../adapters';
@@ -245,6 +246,7 @@ export const GraphChatMarkdownAwareBody = memo(
     const toggleRef = useRef<HTMLButtonElement | null>(null);
     const scrollAnchorRef = useRef<ScrollAnchor | null>(null);
     const [expanded, setExpanded] = useMessageExpansion(messageId, text, streaming);
+    const isAnchorMessage = useIsSavedAnchorMessage(messageId);
     const shouldRenderMarkdown = hasLikelyMarkdownSyntax(text) || Boolean(resolveWorkspacePath && hasWorkspacePathSyntax(text));
     const previewChars = useContext(MessagePreviewContext)(messageId) ?? LARGE_MESSAGE_PREVIEW_CHARS;
     const isLargeText = !streaming && text.length > previewChars;
@@ -252,8 +254,10 @@ export const GraphChatMarkdownAwareBody = memo(
       isLargeText && !expanded
         ? foldReply(text, previewChars)
         : text;
+    // Activate Markdown immediately on frame 1 for expanded or restored anchor
+    // messages so tab return never flashes plain text and shifts height.
     const [isActivated, setIsActivated] = useState(
-      streaming || typeof IntersectionObserver === 'undefined',
+      streaming || typeof IntersectionObserver === 'undefined' || expanded || isAnchorMessage,
     );
 
     const toggleExpanded = useCallback(() => {

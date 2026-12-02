@@ -98,6 +98,7 @@ import { useComposerPromptDomSync } from './composer/useComposerPromptDomSync';
 import { useComposerPromptSlots } from './composer/useComposerPromptSlots';
 import { useComposerSettingsActions } from './composer/useComposerSettingsActions';
 import { useComposerToolbarProps } from './composer/useComposerToolbarProps';
+import { useTouchKeyboard } from './composer/ComposerSheet';
 
 export type ThreadComposerAttachmentPicker = (input: {
   kind: PromptAttachmentKindDto;
@@ -399,6 +400,7 @@ export function ThreadComposer({
   );
   const renderedPreviewSignatureRef = useRef('');
   const isShellView = activeView === 'shell';
+  const touchKeyboard = useTouchKeyboard();
   const canToggleShellView = shellAvailable || isShellView;
   const isMobileShell = Boolean(
     isShellView && shellControlState?.isMobileShell,
@@ -1038,7 +1040,7 @@ export function ThreadComposer({
       ctrlKey: event.ctrlKey,
       shiftKey: event.shiftKey,
       altKey: event.altKey,
-      sendShortcut: isShellView ? 'ctrlEnter' : sendShortcut,
+      sendShortcut: isShellView || touchKeyboard ? 'ctrlEnter' : sendShortcut,
       busy,
       disabled,
     });
@@ -1070,7 +1072,8 @@ export function ThreadComposer({
     settingsBusy,
     supportedEffortCount: supportedEfforts.length,
     fastMode,
-    sendShortcut,
+    sendShortcut: touchKeyboard ? 'ctrlEnter' : sendShortcut,
+    touchKeyboard,
     turnRunning: canInterrupt,
   });
   const {

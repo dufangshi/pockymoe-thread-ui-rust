@@ -4657,10 +4657,11 @@ function buildComposerControlState({
   supportedEffortCount,
   fastMode,
   sendShortcut = "ctrlEnter",
+  touchKeyboard = false,
   turnRunning = false
 }) {
   const promptPlaceholder = goalComposeMode ? translate("chat.describeTheGoalTheBackendShouldContinue") : disabledPlaceholder ?? (isShellView ? translate("chat.sendShellInputToTheAttachedTerminal") : turnRunning ? translate("chat.queueNextPrompt") : translate("chat.typeMessage"));
-  const promptPlaceholderHint = goalComposeMode || disabledPlaceholder || isShellView ? "" : turnRunning ? sendShortcut === "enter" ? translate("chat.enterToQueueCtrlEnterToSteer", { steer: formatShortcut("Mod+Enter") }) : translate("chat.ctrlEnterToQueueCtrlShiftEnterToSteer", { queue: formatShortcut("Mod+Enter"), steer: formatShortcut("Mod+Shift+Enter") }) : sendShortcut === "enter" ? translate("chat.enterToSend") : translate("chat.ctrlEnterToSend", { shortcut: formatShortcut("Mod+Enter") });
+  const promptPlaceholderHint = goalComposeMode || disabledPlaceholder || isShellView || touchKeyboard ? "" : turnRunning ? sendShortcut === "enter" ? translate("chat.enterToQueueCtrlEnterToSteer", { steer: formatShortcut("Mod+Enter") }) : translate("chat.ctrlEnterToQueueCtrlShiftEnterToSteer", { queue: formatShortcut("Mod+Enter"), steer: formatShortcut("Mod+Shift+Enter") }) : sendShortcut === "enter" ? translate("chat.enterToSend") : translate("chat.ctrlEnterToSend", { shortcut: formatShortcut("Mod+Enter") });
   const sendButtonLabel = goalComposeMode ? goalBusy ? translate("chat.setting") : translate("chat.setGoal") : !threadConnected && busy ? translate("chat.connecting") : !threadConnected ? translate("chat.send") : busy && !isShellView ? translate("chat.sending") : translate("chat.send");
   const sendButtonClassName = !threadConnected ? "ui-action-danger" : goalComposeMode ? "ui-action-info" : "ui-action-primary";
   const modelControlsDisabled = settingsBusy;
@@ -9335,6 +9336,13 @@ function subscribePhone(onChange) {
   query?.addEventListener("change", onChange);
   return () => query?.removeEventListener("change", onChange);
 }
+var TOUCH_KEYBOARD = "(hover: none) and (pointer: coarse)";
+function subscribeTouchKeyboard(onChange) {
+  const query = typeof window === "undefined" ? void 0 : window.matchMedia?.(TOUCH_KEYBOARD);
+  query?.addEventListener("change", onChange);
+  return () => query?.removeEventListener("change", onChange);
+}
+var useTouchKeyboard = () => useSyncExternalStore(subscribeTouchKeyboard, () => Boolean(window.matchMedia?.(TOUCH_KEYBOARD).matches), () => false);
 var useIsPhone = () => useSyncExternalStore(subscribePhone, () => Boolean(window.matchMedia?.(PHONE).matches), () => false);
 function ComposerSheet({ label, closeLabel, trigger, onClose, className = "", children: children2 }) {
   const theme = shellThemeProps(trigger);
@@ -15451,6 +15459,7 @@ function ThreadComposer({
   );
   const renderedPreviewSignatureRef = useRef23("");
   const isShellView = activeView === "shell";
+  const touchKeyboard = useTouchKeyboard();
   const canToggleShellView = shellAvailable || isShellView;
   const isMobileShell = Boolean(
     isShellView && shellControlState?.isMobileShell
@@ -15997,7 +16006,7 @@ ${current.prompt}` : text,
       ctrlKey: event.ctrlKey,
       shiftKey: event.shiftKey,
       altKey: event.altKey,
-      sendShortcut: isShellView ? "ctrlEnter" : sendShortcut,
+      sendShortcut: isShellView || touchKeyboard ? "ctrlEnter" : sendShortcut,
       busy,
       disabled
     });
@@ -16027,7 +16036,8 @@ ${current.prompt}` : text,
     settingsBusy,
     supportedEffortCount: supportedEfforts.length,
     fastMode,
-    sendShortcut,
+    sendShortcut: touchKeyboard ? "ctrlEnter" : sendShortcut,
+    touchKeyboard,
     turnRunning: canInterrupt
   });
   const {

@@ -100,6 +100,7 @@ export const environmentsEn = {
   "environments.create.signInEmpty": "No supported harness sign-ins detected on this device.",
   "environments.create.signInNotSignedIn": "Installed, no sign-in file found",
   "environments.create.signInKeyring": "Uses OS keyring / Keychain — directory mount unsupported",
+  "environments.create.signInAntigravityKeyring": "Uses OS keyring. Enable file sign-in in Settings → Harnesses → Google Antigravity to mount it.",
   "environments.create.signInNotInImage": "Not bundled in default harness image",
   "environments.create.signInReadOnlyTag": "Read-only",
   "environments.create.signInReadWriteTag": "Read-write",

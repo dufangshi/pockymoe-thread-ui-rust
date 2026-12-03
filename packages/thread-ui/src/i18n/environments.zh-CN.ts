@@ -91,7 +91,7 @@ export const environmentsZhCN = {
   "environments.create.signInDefaultRo": "默认只读（会话写入容器内）",
   "environments.create.signInDefaultRw": "默认读写（工具会在此目录写入会话）",
   "environments.create.signInSshTitle": "Git 用的 SSH 密钥",
-  "environments.create.signInSshNote": "环境里的智能体可以读取并复制这把密钥，建议使用专用的部署密钥。Git 只用这把密钥，新主机记在环境内。带口令的密钥会被拒绝。",
+  "environments.create.signInSshNote": "沙盒里的智能体可以读取并复制这把密钥，建议使用专用的部署密钥。Git 只用这把密钥，新主机记在沙盒内。带口令的密钥会被拒绝。",
   "environments.create.signInSshMissing": "~/.ssh 中没有 SSH 密钥",
   "environments.create.signInSshUnusable": "~/.ssh 中没有可用的 SSH 密钥",
   "environments.create.signInSshUnusableKey": "{{value1}} 无法挂载",

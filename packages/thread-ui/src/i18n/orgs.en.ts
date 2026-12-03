@@ -34,6 +34,9 @@ export const orgsEn = {
 
   "orgs.invitationTo": "Invitation to {{org}}",
   "orgs.invitedBy": "{{name}} invited you to {{org}}",
+  "orgs.invitedByAdmin": "{{name}} invited you to join {{org}} as an admin",
+  "orgs.invitationToAdmin": "Invitation to join {{org}} as an admin",
+  "orgs.adminInviteConsent": "Accepting means you agree to become an admin. You are one as soon as an admin approves.",
   "orgs.acceptLead": "Before you join, compare one admin's safety code with them, in person or over a channel you trust. Matching codes prove the relay shows you that admin's real account key.",
   "orgs.checkWhichAdmin": "Compare the code of",
   "orgs.adminCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not join, and tell them.",
@@ -123,6 +126,7 @@ export const orgsEn = {
   "orgs.invitationSent": "Waiting for them to accept",
   "orgs.invitationAccepted": "Accepted, waiting for you",
   "orgs.approveLead": "{{name}} accepted. Compare their safety code with them; when it matches, they join as a member.",
+  "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Compare their safety code with them; when it matches, they join as an admin.",
   "orgs.inviteeCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not approve, and cancel the invitation.",
   "orgs.cancelInvitation": "Cancel invitation",
   "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}",

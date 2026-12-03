@@ -35,6 +35,9 @@ export const orgsZhCN: Record<keyof typeof orgsEn, string | { one: string; other
 
   "orgs.invitationTo": "{{org}} 的邀请",
   "orgs.invitedBy": "{{name}} 邀请你加入 {{org}}",
+  "orgs.invitedByAdmin": "{{name}} 邀请你以管理员身份加入 {{org}}",
+  "orgs.invitationToAdmin": "以管理员身份加入 {{org}} 的邀请",
+  "orgs.adminInviteConsent": "接受即表示同意成为管理员，管理员批准后立即生效。",
   "orgs.acceptLead": "加入前，请当面或通过你信任的渠道，和一位管理员核对安全码。安全码一致，说明 Relay 给你看的是这位管理员真正的账号密钥。",
   "orgs.checkWhichAdmin": "核对谁的安全码",
   "orgs.adminCodeMismatch": "这个安全码与 {{name}} 看到的不一致。对方的密钥可能被替换了：不要加入，并告诉对方。",
@@ -124,6 +127,7 @@ export const orgsZhCN: Record<keyof typeof orgsEn, string | { one: string; other
   "orgs.invitationSent": "等待对方接受",
   "orgs.invitationAccepted": "对方已接受，等你确认",
   "orgs.approveLead": "{{name}} 已接受。请和对方核对安全码；一致后对方以成员身份加入。",
+  "orgs.approveLeadAdmin": "{{name}} 已接受以管理员身份加入。请和对方核对安全码；一致后对方以管理员身份加入。",
   "orgs.inviteeCodeMismatch": "这个安全码与 {{name}} 看到的不一致。对方的密钥可能被替换了：不要批准，并取消邀请。",
   "orgs.cancelInvitation": "取消邀请",
   "orgs.cancelInvitationFor": "取消对 {{name}} 的邀请",

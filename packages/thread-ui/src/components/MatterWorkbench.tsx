@@ -11,7 +11,6 @@ import {
   Bot,
   ChevronDown,
   ChevronRight,
-  Home,
   Box,
   FolderKanban,
   FolderOpen,
@@ -201,6 +200,8 @@ export interface MatterWorkbenchOptions {
   notifications: WorkbenchNotification[];
   unreadCount: number;
   onReadNotifications: () => void;
+  /** Optional site-wide inbox trigger rendered next to the notification bell. */
+  inboxSlot?: ReactNode;
   /** A thread's menu: its ⋯ button in a row, or, with `context`, the same menu
       opened where the thread was right-clicked (a tab or a row). */
   renderThreadMenu?: (thread: WorkbenchThread, context?: ThreadMenuContext) => ReactNode;
@@ -374,7 +375,7 @@ export function MatterWorkbench({
     return () => query.removeEventListener('change', change);
   }, []);
   // A theme with phone drawer tools keeps the phone top bar to touch-sized
-  // essentials and moves Home and Chat into the drawer; the device monitor stays.
+  // essentials and drops Chat from the top bar; the device monitor stays.
   const [narrowPhone, setNarrowPhone] = useState(() => typeof window !== 'undefined' && window.innerWidth < 420);
   useEffect(() => {
     const update = () => setNarrowPhone(window.innerWidth < 420);
@@ -799,8 +800,6 @@ export function MatterWorkbench({
       </button>
       <button aria-label={translate("workbench.goBack")} title={translate("workbench.goBack")} onClick={() => history.back()}><ArrowLeft data-icon="back" /></button>
       <button data-action="go-forward" aria-label={translate("workbench.goForward")} title={translate("workbench.goForward")} onClick={() => history.forward()}><ArrowRight data-icon="forward" /></button>
-      {/* Out of the conversations, back to choosing a workspace. */}
-      {homeHref && <a href={homeHref} onClick={goHome} aria-label={translate("workbench.backToWorkspaces")} title={translate("workbench.workspaces")}><Home data-icon="home" /></a>}
     </div>
   );
   // Right-click (or the menu key) on a tab or a row opens the thread's own ⋯ menu
@@ -990,7 +989,7 @@ export function MatterWorkbench({
   return (
     <div
       ref={rootRef}
-      style={!mobile ? { ...(sidebarWidth ? { '--matter-sidebar-width': `${sidebarWidth}px` } : {}), ...(navigationFrame ? { '--matter-frame-nav-width': homeHref ? '142px' : '110px' } : {}) } as CSSProperties : undefined}
+      style={!mobile ? { ...(sidebarWidth ? { '--matter-sidebar-width': `${sidebarWidth}px` } : {}), ...(navigationFrame ? { '--matter-frame-nav-width': '110px' } : {}) } as CSSProperties : undefined}
       className={`matter-workbench ${navigationFrame ? 'is-navigation-frame' : ''} ${hostedNavigation ? 'is-navigation-hosted' : ''} ${sidebarHidden ? 'is-sidebar-hidden' : ''} ${dock ? 'has-phone-dock' : ''} ${leftHanded ? 'is-left-handed' : ''} ${dock && typing ? 'is-typing' : ''}`}
       onClick={(e) => {
         if (
@@ -1065,6 +1064,7 @@ export function MatterWorkbench({
           <span>{runningCount}</span><span className="matter-running-label">{translate('workbench.running')}</span>
         </button>}
         <div className="matter-connection">{connection}</div>
+        {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
         {bell}
       </header> : mobile && <header className={`matter-topbar ${o.searchOpen ? 'is-search-open' : ''}`}>
         <button
@@ -1085,9 +1085,6 @@ export function MatterWorkbench({
         <button data-action="go-forward" aria-label={translate("workbench.goForward")} onClick={() => history.forward()}>
           <ArrowRight data-icon="forward" />
         </button>
-        {!drawerTools && homeHref && <a href={homeHref} onClick={goHome} aria-label={translate("workbench.backToWorkspaces")} title={translate("workbench.workspaces")}>
-          <Home data-icon="home" />
-        </a>}
         <div className="matter-topbar-search">{o.search ?? <button
           className="matter-search-trigger"
           aria-label={translate("workbench.searchConversation")}
@@ -1116,6 +1113,7 @@ export function MatterWorkbench({
             {!mobile && settings}
           </>}
           <div className="matter-connection">{connection}</div>
+          {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
           {bell}
           {mobile && settings}
         </div>
@@ -1153,14 +1151,6 @@ export function MatterWorkbench({
             <X data-icon="close" />
           </button>
         </div>}
-        {/* The drawer's one way out, when the top bar has no Home. Chat needs no
-            button here: the top bar's Terminal and Files buttons toggle back to it.
-            A phone has it at the foot, with the thread map. */}
-        {!mobile && (dock || drawerTools) && homeHref && (
-          <a className="matter-drawer-home" href={homeHref} onClick={goHome}>
-            <Home data-icon="home" /><span>{translate("workbench.allWorkspaces")}</span><ChevronRight aria-hidden="true" />
-          </a>
-        )}
         <div className="matter-sidebar-scroll">
         {o.sidebarLeading}
         {/* A phone's drawer starts with the conversations opened in this
@@ -1234,10 +1224,8 @@ export function MatterWorkbench({
           )}
         </div>}
         {/* On a phone the drawer's destinations sit in one row at its foot,
-            under the thumb: all workspaces (when the top bar has no Home), the
-            thread map, the host's own. */}
-        {mobile ? (((dock || drawerTools) && homeHref) || openThreadMap || o.railBottomLeading) && <div className="matter-drawer-foot">
-          {(dock || drawerTools) && homeHref && <a href={homeHref} onClick={goHome} aria-label={translate('workbench.allWorkspaces')} title={translate('workbench.allWorkspaces')}><Home data-icon="home" /></a>}
+            under the thumb: the thread map and the host's own actions. */}
+        {mobile ? (openThreadMap || o.railBottomLeading) && <div className="matter-drawer-foot">
           {openThreadMap && <button type="button" aria-label={translate('workbench.threadMap')} title={translate('workbench.threadMap')} onClick={() => { setSidebarOpen(false); openThreadMap(); }}>
             <LayoutDashboard data-icon="thread-map" /></button>}
           {o.railBottomLeading ? <div className="matter-sidebar-host-actions">{o.railBottomLeading}</div> : null}
@@ -1292,6 +1280,7 @@ export function MatterWorkbench({
         </div>
         {!mobile && <div className="matter-tabs-end">
           <div className="matter-connection">{connection}</div>
+          {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
           {bell}
         </div>}
         </div>}
@@ -1389,7 +1378,6 @@ export function MatterWorkbench({
           footer={<nav className="matter-phone-sheet-apps" aria-label={translate('workbench.app')}>
             {openThreadMap && <button type="button" onClick={() => { setMoreOpen(false); openThreadMap(); }}><LayoutDashboard data-icon="thread-map" /><span>{translate('workbench.threadMap')}</span></button>}
             <button type="button" aria-label={translate('workbench.workspaceAndShortcuts')} onClick={() => setSidebarOpen(true)}><PanelLeft data-icon="sidebar" /><span>{translate('workbench.drawerShort')}</span></button>
-            {homeHref && <a href={homeHref} aria-label={translate('workbench.backToWorkspaces')} onClick={goHome}><Home data-icon="home" /><span>{translate('workbench.homeShort')}</span></a>}
             <button type="button" onClick={() => history.back()}><ArrowLeft data-icon="back" /><span>{translate('workbench.goBack')}</span></button>
             <div className="matter-phone-sheet-settings">{settings}<span>{translate('workbench.settings')}</span></div>
           </nav>}>

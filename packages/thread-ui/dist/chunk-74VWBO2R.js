@@ -1,7 +1,7 @@
 // src/components/themeHooks.ts
 import { useSyncExternalStore } from "react";
 var THEME_FEATURES = [
-  /** Phones: Home and Chat move from the top bar into the thread drawer. */
+  /** Phones: Chat moves out of the compact top bar; Terminal and Files toggle back. */
   "workbench.phoneDrawerTools",
   /** The model chip shows the agent's avatar and a menu chevron. */
   "composer.modelAvatar",

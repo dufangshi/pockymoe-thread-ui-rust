@@ -536,6 +536,94 @@ declare const en: {
         readonly one: "{{count}} device";
         readonly other: "{{count}} devices";
     };
+    readonly "inbox.title": "Inbox";
+    readonly "inbox.open": "Open inbox";
+    readonly "inbox.openWithUnread": {
+        readonly one: "Inbox ({{count}} unread)";
+        readonly other: "Inbox ({{count}} unread)";
+    };
+    readonly "inbox.chipLabel": {
+        readonly one: "{{count}} item in inbox";
+        readonly other: "{{count}} items in inbox";
+    };
+    readonly "inbox.close": "Close inbox";
+    readonly "inbox.refresh": "Refresh inbox";
+    readonly "inbox.loadFailed": "Could not load inbox.";
+    readonly "inbox.actionFailed": "Could not complete this action.";
+    readonly "inbox.tabActionable": "Actionable";
+    readonly "inbox.tabHistory": "History";
+    readonly "inbox.emptyActionableTitle": "All caught up";
+    readonly "inbox.emptyActionableBody": "No invitations or approvals are waiting for you.";
+    readonly "inbox.emptyHistoryTitle": "No inbox history yet";
+    readonly "inbox.emptyHistoryBody": "Completed, declined, or cancelled invitations will appear here.";
+    readonly "inbox.accept": "Accept";
+    readonly "inbox.decline": "Decline";
+    readonly "inbox.approve": "Approve";
+    readonly "inbox.accepting": "Accepting…";
+    readonly "inbox.declining": "Declining…";
+    readonly "inbox.approving": "Approving…";
+    readonly "inbox.finishSetup": "Finish setup";
+    readonly "inbox.finishingSetup": "Setting up…";
+    readonly "inbox.signGenesis": "Sign & become admin";
+    readonly "inbox.signingGenesis": "Signing…";
+    readonly "inbox.openOrg": "Open organization";
+    readonly "inbox.openSandbox": "Open sandbox";
+    readonly "inbox.openDevices": "Manage sharing";
+    readonly "inbox.kind.share_invite": "Share invitation";
+    readonly "inbox.kind.grant_invite": "Access invitation";
+    readonly "inbox.kind.share_confirm": "Safety code check";
+    readonly "inbox.kind.org_invite": "Organization invite";
+    readonly "inbox.kind.org_invite_approve": "Member approval";
+    readonly "inbox.kind.org_genesis": "First admin";
+    readonly "inbox.kind.org_admin_invite": "Admin invitation";
+    readonly "inbox.kind.sandbox_invite": "Sandbox assignment";
+    readonly "inbox.kind.project_approval": "Project approval";
+    readonly "inbox.status.pending": "Pending";
+    readonly "inbox.status.accepted": "Accepted";
+    readonly "inbox.status.accepted_waiting_confirm": "Waiting for owner check";
+    readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
+    readonly "inbox.status.approved": "Approved";
+    readonly "inbox.status.enrolled": "Ready";
+    readonly "inbox.status.declined": "Declined";
+    readonly "inbox.status.cancelled": "Cancelled";
+    readonly "inbox.status.revoked": "Revoked";
+    readonly "inbox.status.expired": "Expired";
+    readonly "inbox.status.closed": "Closed";
+    readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
+    readonly "inbox.shareConfirmFor": "Confirm safety code for {{actor}}";
+    readonly "inbox.shareConfirmOffline": "{{device}} must be online to sign this protected share.";
+    readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
+    readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
+    readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+    readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
+    readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+    readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
+    readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
+    readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
+    readonly "inbox.orgAdminInviteNoActor": "Invited to become an admin of “{{org}}”";
+    readonly "inbox.orgAdminInviteBody": "Accepting activates the pre-signed admin roster (revision {{revision}}).";
+    readonly "inbox.sandboxInviteTitle": "Finish setting up sandbox “{{name}}”";
+    readonly "inbox.sandboxInviteFrom": "Assigned by {{actor}} in {{org}}";
+    readonly "inbox.sandboxDeclineTitle": "Decline sandbox “{{name}}”?";
+    readonly "inbox.sandboxDeclineBody": "This closes the sandbox assignment in {{org}}. An admin can reassign it later if needed.";
+    readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
+    readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
+    readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+    readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
+    readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
+    readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
+    readonly "inbox.fromActor": "From {{actor}}";
+    readonly "inbox.onDevice": "On {{device}}";
+    readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
+    readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
+    readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+    readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+    readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+    readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+    readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
+    readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+    readonly "inbox.accessRead": "View";
+    readonly "inbox.accessControl": "Control";
     readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
     readonly "tour.openWorkspaces": "Open workspaces";
     readonly "tour.openDevices": "Open devices";
@@ -760,19 +848,18 @@ declare const en: {
     readonly "environments.dokploy.dockerUnavailable": "Local Docker is unavailable";
     readonly "environments.dokploy.dockerReady": "Local Docker ready";
     readonly "environments.dokploy.connectAction": "Connect";
-    readonly "environments.dokploy.reconnectAction": "Reconnect";
     readonly "environments.dokploy.installAction": "Install Dokploy";
     readonly "environments.dokploy.updateAction": "Update to {{value1}}";
     readonly "environments.dokploy.updateAvailable": "Update available ({{value1}})";
     readonly "environments.dokploy.notInstalledHint": "Dokploy is not detected on this device. Install it locally on Linux, or connect a Dokploy instance in Advanced settings.";
     readonly "environments.dokploy.stoppedHint": "Dokploy is installed on this device but not currently running. Start the Dokploy service, then refresh.";
     readonly "environments.dokploy.unsupportedHint": "Detected Dokploy {{value1}} is outside the validated range ({{value2}}). Update Dokploy to {{value3}} before connecting.";
-    readonly "environments.dokploy.runningUnconnectedHint": "Dokploy is running locally. Paste an API key once to create a dedicated Pockymoe project and start creating isolated environments.";
+    readonly "environments.dokploy.runningUnconnectedHint": "Dokploy is running locally. Paste an API key once to create a dedicated Pockymoe project and start creating persistent sandboxes.";
     readonly "environments.dokploy.installTitle": "Install Dokploy on this Linux device?";
     readonly "environments.dokploy.installBody": "Runs the official Dokploy installer on this device and streams logs below. Requires Docker privileges on the host.";
     readonly "environments.dokploy.installConfirm": "Install Dokploy";
     readonly "environments.dokploy.updateTitle": "Update local Dokploy to {{value1}}?";
-    readonly "environments.dokploy.updateBody": "Updates the local Dokploy Swarm service to the validated image. Running Dokploy services and isolated environments may restart during the update.";
+    readonly "environments.dokploy.updateBody": "Updates the local Dokploy Swarm service to the validated image. Running Dokploy services may restart during the update.";
     readonly "environments.dokploy.updateConfirm": "Update Dokploy";
     readonly "environments.dokploy.commandLabel": "Command";
     readonly "environments.dokploy.jobRunning": "Running {{value1}}…";
@@ -782,7 +869,6 @@ declare const en: {
     readonly "environments.dokploy.jobActionUpdate": "Dokploy update";
     readonly "environments.dokploy.jobActionPullImage": "image pull";
     readonly "environments.dokploy.jobLogs": "Logs";
-    readonly "environments.dokploy.jobConflict": "Another Dokploy management job is already running.";
     readonly "environments.connect.title": "Connect local Dokploy";
     readonly "environments.connect.subtitle": "Address: {{value1}}";
     readonly "environments.connect.description": "Paste a Dokploy API key once. Pockymoe automatically finds or creates a dedicated Pockymoe project and fills sensible defaults.";
@@ -790,35 +876,22 @@ declare const en: {
     readonly "environments.connect.apiKeyPlaceholder": "Paste API key";
     readonly "environments.connect.apiKeyHint": "Write only. Never shown again or stored in the browser.";
     readonly "environments.connect.createKeyLink": "Create key in Dokploy";
-    readonly "environments.connect.openExternalTitle": "Open local Dokploy in a new tab?";
-    readonly "environments.connect.openExternalBody": "Opens {{value1}} so you can create an API key under Profile.";
-    readonly "environments.connect.openExternalConfirm": "Open Dokploy";
     readonly "environments.connect.submit": "Connect";
     readonly "environments.connect.connecting": "Connecting…";
-    readonly "environments.connect.failed": "Could not connect to Dokploy. Verify the API key and that Dokploy is reachable.";
     readonly "environments.advanced.heading": "Advanced settings";
-    readonly "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, and device budget.";
-    readonly "environments.advanced.imageLabel": "Harness image";
+    readonly "environments.advanced.summary": "Remote Dokploy URL, sandbox image, allowed mount roots, and device budget.";
+    readonly "environments.advanced.imageLabel": "Sandbox image";
     readonly "environments.advanced.imagePulled": "Pulled locally";
     readonly "environments.advanced.imageNotPulled": "Not pulled locally";
     readonly "environments.advanced.pullImage": "Pull image";
     readonly "environments.advanced.pulling": "Pulling…";
-    readonly "environments.advanced.pullTitle": "Pull harness image?";
+    readonly "environments.advanced.pullTitle": "Pull sandbox image?";
     readonly "environments.advanced.pullBody": "Pulls {{value1}} using local Docker.";
     readonly "environments.advanced.addManual": "Add remote or custom connection";
-    readonly "environments.create.title": "New isolated environment";
-    readonly "environments.create.subtitle": "Every field is optional. Click Create directly to use defaults.";
-    readonly "environments.create.workspaceLabel": "Workspace";
-    readonly "environments.create.workspaceMountNote": "Mounted read-write automatically";
     readonly "environments.create.nameLabel": "Name (optional)";
-    readonly "environments.create.namePlaceholder": "Auto-generated from workspace";
-    readonly "environments.create.limitsLabel": "Resource limits (optional)";
     readonly "environments.create.cpuLabel": "CPU (cores)";
     readonly "environments.create.memoryLabel": "Memory (GiB)";
     readonly "environments.create.defaultPlaceholder": "Default {{value1}}";
-    readonly "environments.create.diskLabel": "Disk";
-    readonly "environments.create.diskUnlimited": "Max available without pre-allocation";
-    readonly "environments.create.diskNote": "Docker bind mounts do not enforce a hard disk quota. Blank CPU/memory keeps the connection defaults and mandatory cgroup limits.";
     readonly "environments.create.limitsInvalid": "Enter positive numbers for CPU and memory, or leave them blank.";
     readonly "environments.create.mountsLabel": "Mounted directories";
     readonly "environments.create.addDirectory": "Add directory";
@@ -831,14 +904,13 @@ declare const en: {
     readonly "environments.create.pathExists": "Directory exists and is allowed.";
     readonly "environments.create.pathNotFound": "Directory does not exist on this device.";
     readonly "environments.create.pathNotDirectory": "Path is a file, not a directory.";
-    readonly "environments.create.pathForbidden": "Forbidden path; cannot be mounted into an environment.";
+    readonly "environments.create.pathForbidden": "Protected path; it can never be mounted into a sandbox.";
     readonly "environments.create.pathInvalid": "Enter an absolute directory path.";
     readonly "environments.create.pathOutsideRoots": "Outside allowed mount roots.";
     readonly "environments.create.allowRootAction": "Allow this directory";
     readonly "environments.create.allowRootTitle": "Allow mounting this directory?";
-    readonly "environments.create.allowRootBody": "Adds {{value1}} to this connection’s allowed mount roots so environments on this device can bind directories inside it.";
+    readonly "environments.create.allowRootBody": "Adds {{value1}} to this connection's allowed mount roots. Sandboxes on this device can then mount directories inside it.";
     readonly "environments.create.allowRootConfirm": "Allow directory";
-    readonly "environments.create.allowRootSuccess": "Added to allowed mount roots.";
     readonly "environments.create.signInLabel": "Sign-in mounts (optional)";
     readonly "environments.create.signInHint": "Quick picks for harnesses installed on this device. Original login files are bind-mounted directly without copying.";
     readonly "environments.create.signInEmpty": "No supported harness sign-ins detected on this device.";
@@ -857,17 +929,53 @@ declare const en: {
     readonly "environments.create.signInSshUnusableKey": "{{value1}} can't be mounted";
     readonly "environments.create.signInSshKeyLabel": "SSH key";
     readonly "environments.create.submit": "Create";
-    readonly "environments.create.submitAndSwitch": "Create and switch";
     readonly "environments.create.creating": "Creating…";
-    readonly "environments.card.createdByAgent": "Created by agent";
     readonly "environments.card.signInBadge": "{{value1}} sign-in mounted";
     readonly "environments.card.extraMounts": "Extra directories";
     readonly "environments.card.signInMounts": "Mounted sign-ins";
-    readonly "environments.card.unassigned": "Not bound to a thread";
-    readonly "environments.list.emptySimple": "No isolated environments yet. Create one here, in a thread, or let an agent run pockymoe env create.";
-    readonly "environments.dock.connectLocalHint": "Dokploy is running on this device. Connect it once to create environments.";
-    readonly "environments.dock.unassignedHeading": "Available for this workspace";
-    readonly "environments.dock.directCliEmpty": "Agents on this device can create environments directly with pockymoe env create.";
+    readonly "environments.sandbox.heading": "Persistent sandboxes";
+    readonly "environments.sandbox.newAction": "New persistent sandbox";
+    readonly "environments.sandbox.empty": "No persistent sandboxes yet. Create a standalone Linux sandbox here, or run pockymoe sandbox create.";
+    readonly "environments.sandbox.createTitle": "New persistent sandbox";
+    readonly "environments.sandbox.createSubtitle": "Dokploy-managed persistent Linux container running its own Pockymoe instance. Host Supervisor restarts never interrupt or rebuild it.";
+    readonly "environments.sandbox.connectionLabel": "Dokploy connection";
+    readonly "environments.sandbox.namePlaceholder": "e.g. dev-box";
+    readonly "environments.sandbox.sizeLabel": "Size";
+    readonly "environments.sandbox.sizeCustom": "Custom";
+    readonly "environments.sandbox.profileLabel": "Privilege profile";
+    readonly "environments.sandbox.profileStandard": "Standard development · sudo";
+    readonly "environments.sandbox.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (never --privileged).";
+    readonly "environments.sandbox.profileLocked": "Locked · read-only";
+    readonly "environments.sandbox.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+    readonly "environments.sandbox.allowTunLabel": "Allow virtual network interface (TUN / Tailscale)";
+    readonly "environments.sandbox.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged, enabling native Tailscale or WireGuard. Standard profile only.";
+    readonly "environments.sandbox.relaySectionLabel": "Relay device registration (optional)";
+    readonly "environments.sandbox.relaySectionHint": "Optional. Paste the command from Devices → Add device, from your account or a friend's. The sandbox then connects to Relay as that account's device. Leave it blank to run the sandbox in Dokploy only.";
+    readonly "environments.sandbox.relayCommandLabel": "Add device command";
+    readonly "environments.sandbox.relayCommandPlaceholder": "Paste the command that Add device shows…";
+    readonly "environments.sandbox.startImmediately": "Start it after creating";
+    readonly "environments.sandbox.remoteMountsDisabled": "Host directory and sign-in mounts are only available on a local Dokploy connection.";
+    readonly "environments.sandbox.badgeStandard": "Standard · sudo";
+    readonly "environments.sandbox.badgeLocked": "Locked";
+    readonly "environments.sandbox.badgeTun": "TUN";
+    readonly "environments.sandbox.badgeOrg": "Org sandbox";
+    readonly "environments.sandbox.badgeStandalone": "Standalone";
+    readonly "environments.sandbox.badgeRelay": "Relay configured";
+    readonly "environments.sandbox.badgeLocal": "Local only";
+    readonly "environments.sandbox.deleteTitle": "Delete persistent sandbox {{value1}}?";
+    readonly "environments.sandbox.deleteBody": "Stops and removes the Dokploy container and its state and workspace volumes (host mounted directories are never deleted). This cannot be undone.";
+    readonly "environments.sandbox.deleteConfirm": "Delete sandbox";
+    readonly "environments.sandbox.rebuildTitle": "Rebuild persistent sandbox {{value1}}?";
+    readonly "environments.sandbox.rebuildBody": "Recreates the container from its image while keeping the state and workspace volumes. Running processes inside the container will stop.";
+    readonly "environments.sandbox.rebuildConfirm": "Rebuild";
+    readonly "environments.sandbox.volumesLabel": "Persistent volumes";
+    readonly "environments.sandbox.persistentNote": "Independent container — host Supervisor restarts do not interrupt it.";
+    readonly "environments.sandbox.sizeLine": "{{cpu}} CPU · {{memory}} GiB";
+    readonly "environments.sandbox.diskNote": "Named volumes have no hard disk quota; they use the free space on the Dokploy host.";
+    readonly "environments.sandbox.mountsHint": "Mounted at the same absolute path inside the sandbox, only from the connection's allowed roots.";
+    readonly "environments.sandbox.relayParsed": "Connects to {{value1}} as a device";
+    readonly "environments.sandbox.relayParsedBound": "Connects to {{value1}} as a device bound to the account key";
+    readonly "environments.sandbox.relayCommandInvalid": "Not recognised. Paste the whole command that Add device shows.";
     readonly "projects.title": "Projects";
     readonly "projects.pageTitle": "Project";
     readonly "projects.addToProject": "Add to project…";
@@ -1091,7 +1199,7 @@ declare const en: {
     readonly "sandboxes.provisionerLineOnline": "Provisioner: {{name}} · online · connection {{connection}}";
     readonly "sandboxes.provisionerLineOffline": "Provisioner: {{name}} · offline · connection {{connection}}";
     readonly "sandboxes.noProvisionerShort": "No provisioner.";
-    readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Isolated environments.";
+    readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Persistent sandboxes.";
     readonly "sandboxes.noProvisionerMember": "No provisioner. An admin of this organization designates one.";
     readonly "sandboxes.yourDevices": "Your devices";
     readonly "sandboxes.theProvisioner": "the provisioner";
@@ -1219,9 +1327,25 @@ declare const en: {
     readonly "sandboxes.replaceKeyMenu": "Replace key…";
     readonly "sandboxes.replaceKey": "Replace";
     readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
-    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
     readonly "sandboxes.copyPublicKey": "Copy public key";
     readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+    readonly "sandboxes.importKeyMenu": "Import SSH key…";
+    readonly "sandboxes.importKeyTitle": "Import SSH key";
+    readonly "sandboxes.importKeyLabel": "Private key";
+    readonly "sandboxes.importKeyFile": "Choose file…";
+    readonly "sandboxes.importKeyNote": "Sent only over the encrypted device channel; the relay sees only ciphertext. Keys with a passphrase are not accepted, because agents cannot type it. ed25519, ECDSA and RSA (2048 bits or more) keys are installed at ~/.ssh/id_ed25519, id_ecdsa or id_rsa.";
+    readonly "sandboxes.importKey": "Import";
+    readonly "sandboxes.importingKey": "Importing…";
+    readonly "sandboxes.keyImported": "Key imported.";
+    readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
+    readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
+    readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
+    readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
+    readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
+    readonly "sandboxes.importDiscard": "Discard";
     readonly "sandboxes.noRepositories": "No repository yet.";
     readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
     readonly "sandboxes.repoUnreadable": "Could not read its state";
@@ -1340,6 +1464,7 @@ declare const en: {
     readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
     readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
     readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+    readonly "sandboxes.error.ssh_key_passphrase": "This key has a passphrase. Agents cannot type it; remove it with ssh-keygen -p or generate a dedicated key.";
     readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
     readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
     readonly "sandboxes.error.account_missing": "Unlock your account key first.";
@@ -1363,6 +1488,19 @@ declare const en: {
     readonly "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.";
     readonly "sandboxes.review.baseNoProjects": "It stays in no project.";
     readonly "sandboxes.review.baseSize": "It keeps size {{size}}.";
+    readonly "sandboxes.profile": "Privilege profile";
+    readonly "sandboxes.profileStandard": "Standard development · sudo";
+    readonly "sandboxes.profileLocked": "Locked · read-only";
+    readonly "sandboxes.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (no --privileged).";
+    readonly "sandboxes.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+    readonly "sandboxes.allowTun": "Allow virtual network interface (TUN / Tailscale)";
+    readonly "sandboxes.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged (standard profile only), enabling native Tailscale or WireGuard.";
+    readonly "sandboxes.badgeStandard": "Standard · sudo";
+    readonly "sandboxes.badgeLocked": "Locked";
+    readonly "sandboxes.badgeTun": "TUN";
+    readonly "sandboxes.review.profileStandard": "Privilege profile: Standard development (UID 1000 with unrestricted in-container sudo, no --privileged).";
+    readonly "sandboxes.review.profileStandardTun": "Privilege profile: Standard development (sudo) with TUN enabled (NET_ADMIN + /dev/net/tun).";
+    readonly "sandboxes.review.profileLocked": "Privilege profile: Locked (read-only root filesystem, sudo disabled).";
     readonly "orgs.title": "Organizations";
     readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
     readonly "orgs.waitingForYou": "Waiting for you";
@@ -1632,6 +1770,177 @@ declare const en: {
     readonly "orgs.error.channel_exists": "This channel is already open.";
     readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
     readonly "orgs.error.channel_same_project": "Choose two different projects.";
+    readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
+    readonly "orgs.error.already_admin": "This member is already an admin.";
+    readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+    readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
+    readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
+    readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
+    readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
+    readonly "orgs.error.stale_policy": "A newer policy is already saved. Reload and try again.";
+    readonly "orgs.tabDevices": "Devices & Sandboxes";
+    readonly "orgs.tabSettings": "Settings";
+    readonly "orgs.stateActive": "Active";
+    readonly "orgs.deviceCount": {
+        readonly one: "{{count}} device";
+        readonly other: "{{count}} devices";
+    };
+    readonly "orgs.projectCount": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "orgs.kpiDevices": "Devices & sandboxes";
+    readonly "orgs.kpiDevicesSub": "{{online}} online";
+    readonly "orgs.kpiMembers": "Members";
+    readonly "orgs.kpiMembersSub": {
+        readonly one: "{{count}} admin";
+        readonly other: "{{count}} admins";
+    };
+    readonly "orgs.kpiProjects": "Projects";
+    readonly "orgs.kpiProjectsSub": {
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
+    };
+    readonly "orgs.kpiInvitations": "Pending invitations";
+    readonly "orgs.kpiInvitationsSub": {
+        readonly one: "{{count}} waiting for you";
+        readonly other: "{{count}} waiting for you";
+    };
+    readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
+    readonly "orgs.openOrg": "Open organization";
+    readonly "orgs.devices.filterAll": "All";
+    readonly "orgs.devices.filterNormal": "Devices";
+    readonly "orgs.devices.filterSandbox": "Sandboxes";
+    readonly "orgs.devices.searchPlaceholder": "Search devices or sandboxes…";
+    readonly "orgs.devices.addDevice": "Add device";
+    readonly "orgs.devices.addTitle": "Add a device to {{org}}";
+    readonly "orgs.devices.editCeilingTitle": "Edit access ceiling for {{device}}";
+    readonly "orgs.devices.editCeilingMenu": "Edit ceiling…";
+    readonly "orgs.devices.configurePolicyMenu": "Visibility & permissions…";
+    readonly "orgs.devices.configurePolicyTitle": "Visibility & permissions — {{device}}";
+    readonly "orgs.devices.removeMenu": "Remove from organization…";
+    readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
+    readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
+    readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
+    readonly "orgs.devices.removeConfirm": "Remove";
+    readonly "orgs.devices.typeDevice": "Device";
+    readonly "orgs.devices.typeSandbox": "Sandbox";
+    readonly "orgs.devices.visAllMembers": "All members";
+    readonly "orgs.devices.visProjects": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "orgs.devices.visMembers": {
+        readonly one: "{{count}} member";
+        readonly other: "{{count}} members";
+    };
+    readonly "orgs.devices.visAllLabel": "All org members";
+    readonly "orgs.devices.visProjectsLabel": "Specific projects";
+    readonly "orgs.devices.visMembersLabel": "Specific members";
+    readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
+    readonly "orgs.devices.tagControl": "Threads: work";
+    readonly "orgs.devices.tagRead": "Threads: read";
+    readonly "orgs.devices.tagFilesRead": "Files: read";
+    readonly "orgs.devices.tagFilesWrite": "Files: write";
+    readonly "orgs.devices.tagCreateThreads": "New threads";
+    readonly "orgs.devices.tagTerminal": "Terminal";
+    readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+    readonly "orgs.devices.openDevice": "Open {{device}}";
+    readonly "orgs.devices.ownerYou": "Your device";
+    readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+    readonly "orgs.devices.scopeLabel": "The organization may use";
+    readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+    readonly "orgs.kpiDevicesNone": "No devices yet";
+    readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+    readonly "orgs.devices.allowTerminal": "Allow terminal";
+    readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+    readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+    readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+    readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
+    readonly "orgs.devices.selectDevice": "Device";
+    readonly "orgs.devices.chooseDevice": "Choose one of your devices";
+    readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
+    readonly "orgs.devices.ceilingHeading": "Owner access ceiling";
+    readonly "orgs.devices.ceilingHint": "Organization admins can grant permissions up to this ceiling, never above it.";
+    readonly "orgs.devices.initialVisibility": "Initial visibility";
+    readonly "orgs.devices.visibilityHeading": "Who can see and access this device";
+    readonly "orgs.devices.defaultPermissions": "Default permissions";
+    readonly "orgs.devices.ceilingSummary": "Owner ceiling: {{summary}}";
+    readonly "orgs.devices.selectProjects": "Projects";
+    readonly "orgs.devices.selectMembers": "Members";
+    readonly "orgs.devices.overridesHeading": "Per-member overrides";
+    readonly "orgs.devices.overridesHint": "Deny a specific member or give them custom permissions within the owner's ceiling.";
+    readonly "orgs.devices.addOverride": "Add override";
+    readonly "orgs.devices.overrideDeny": "Deny access";
+    readonly "orgs.devices.overrideCustom": "Custom permissions";
+    readonly "orgs.devices.savePolicy": "Sign & save policy";
+    readonly "orgs.devices.saveDevice": "Sign & add device";
+    readonly "orgs.devices.saveCeiling": "Sign & update ceiling";
+    readonly "orgs.devices.emptyTitle": "No devices or sandboxes yet";
+    readonly "orgs.devices.emptyHint": "Add one of your devices to share it with the organization, or create an org sandbox.";
+    readonly "orgs.devices.noMatches": "No devices match the current filter.";
+    readonly "orgs.devices.viaOrg": "via {{org}}";
+    readonly "orgs.devices.throughOrgs": "Through organizations";
+    readonly "orgs.devices.switcherViaOrg": "{{org}} · {{owner}}";
+    readonly "orgs.devices.signerNotCurrent": "Policy signer is no longer an admin. Save policy again to restore member access.";
+    readonly "orgs.members.searchPlaceholder": "Search members or invitations…";
+    readonly "orgs.members.filterAll": "All";
+    readonly "orgs.members.filterAdmins": "Admins";
+    readonly "orgs.members.filterMembers": "Members";
+    readonly "orgs.members.filterPending": "Pending";
+    readonly "orgs.members.inviteButton": "Invite member";
+    readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
+    readonly "orgs.members.showMyCode": "Show my safety code";
+    readonly "orgs.members.noMatches": "No members match your filter.";
+    readonly "orgs.members.pendingEmpty": "No pending invitations.";
+    readonly "orgs.members.statusKeyChanged": "Key changed";
+    readonly "orgs.members.statusActive": "Verified";
+    readonly "orgs.members.adminInvitation": "Admin invitation";
+    readonly "orgs.projects.openPage": "Open project";
+    readonly "orgs.projects.manageMembers": "Manage members";
+    readonly "orgs.projects.hideMembers": "Hide members";
+    readonly "orgs.projects.channelCount": {
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
+    };
+    readonly "orgs.activity.filterAll": "All";
+    readonly "orgs.activity.filterMembers": "Members";
+    readonly "orgs.activity.filterDevices": "Devices";
+    readonly "orgs.activity.filterSandboxes": "Sandboxes";
+    readonly "orgs.activity.filterProjects": "Projects";
+    readonly "orgs.activity.noMatches": "No activity in this category yet.";
+    readonly "orgs.audit.org_device_added": "{{actor}} added a device to the organization";
+    readonly "orgs.audit.org_device_updated": "{{actor}} updated a device's organization access ceiling";
+    readonly "orgs.audit.org_device_policy_updated": "{{actor}} updated a device's visibility and permissions";
+    readonly "orgs.audit.org_device_removed": "{{actor}} removed a device from the organization";
+    readonly "orgs.audit.sandbox_created": "{{actor}} created a sandbox";
+    readonly "orgs.audit.sandbox_reassigned": "{{actor}} reassigned a sandbox";
+    readonly "orgs.audit.sandbox_closed": "{{actor}} closed a sandbox";
+    readonly "orgs.audit.sandbox_deleted": "{{actor}} deleted a sandbox";
+    readonly "orgs.audit.provisioner_designated": "{{actor}} designated a sandbox provisioner";
+    readonly "orgs.audit.provisioner_removed": "{{actor}} removed the sandbox provisioner";
+    readonly "orgs.audit.channel_opened": "{{actor}} opened a project messaging channel";
+    readonly "orgs.audit.channel_revoked": "{{actor}} revoked a project messaging channel";
+    readonly "orgs.settings.infoTitle": "Organization profile";
+    readonly "orgs.settings.infoLead": "Update the organization's display name.";
+    readonly "orgs.settings.nameLabel": "Organization name";
+    readonly "orgs.settings.saveName": "Save name";
+    readonly "orgs.settings.saved": "Saved";
+    readonly "orgs.settings.securityTitle": "Security & verification";
+    readonly "orgs.settings.requireSafetyCode": "Require safety code verification for new members";
+    readonly "orgs.settings.requireSafetyCodeHint": "Both the invitee and an approving admin must compare safety codes before joining.";
+    readonly "orgs.settings.safetyCodeReadOnlyOn": "Safety code verification is required for new invitations.";
+    readonly "orgs.settings.safetyCodeReadOnlyOff": "Safety code verification is optional for new invitations.";
+    readonly "orgs.settings.mySafetyCodeTitle": "Your account safety code";
+    readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
+    readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
+    readonly "orgs.settings.dangerTitle": "Danger zone";
+    readonly "orgs.settings.leaveDescription": "Leave this organization and give up membership in all of its projects.";
+    readonly "orgs.settings.leaveLastAdminHint": "You are the only admin. Promote another member to admin before leaving, or close the organization below.";
+    readonly "orgs.settings.closeOrg": "Close organization";
+    readonly "orgs.settings.closeOrgDescription": "Sign a final closing admin list. All projects and org devices immediately stop granting access; this cannot be undone.";
+    readonly "orgs.settings.closeOrgTitle": "Close {{org}} permanently?";
+    readonly "orgs.settings.closeOrgBody": "You will sign a closing roster revision with your account key. Every project and org device stops granting access immediately, and the organization cannot be reopened.";
     readonly "plane.name": string;
     readonly "plane.description": string;
     readonly "plane.noDevice": string;
@@ -2476,7 +2785,6 @@ declare const en: {
     readonly "workbench.webPanelNotInstalled": "{{panel}} is not installed on this device. Install it in Settings → Plugins.";
     readonly "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.";
     readonly "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.";
-    readonly "workbench.webPanelEnvironment": "{{panel}} is not available in threads that run in an isolated environment.";
     readonly "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.";
     readonly "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.";
     readonly "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.";
@@ -2883,7 +3191,7 @@ declare const en: {
     readonly "sharing.shareWorkspace": "Share workspace";
     readonly "sharing.shareThread": "Share thread";
     readonly "sharing.noTerminalForShares": "People you share with never get a terminal.";
-    readonly "sharing.pageTabs": "Devices and sharing";
+    readonly "sharing.pageTabs": "Devices, sharing, and organizations";
     readonly "sharing.tabSharing": "Sharing";
     readonly "sharing.toReview": "{{count}} to review";
     readonly "sharing.direction": "Direction";
@@ -2989,6 +3297,12 @@ declare const en: {
     readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
     readonly "sharing.copyCode": "Copy safety code";
     readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
+    readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
+    readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
+    readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+    readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+    readonly "sharing.invitationPageTitle": "{{name}} invited you";
+    readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
     readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
     readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
     readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -4477,7 +4791,7 @@ declare const en: {
     readonly "devices.signInDetails": "Details";
     readonly "devices.signInDetailsEnded": "Command exited.";
     readonly "devices.signInDone": "Done";
-    readonly "devices.antigravityFileSignInLabel": "Keep sign-in in a file (lets isolated environments use it)";
+    readonly "devices.antigravityFileSignInLabel": "Keep sign-in in a file (lets sandboxes mount it)";
     readonly "devices.antigravityFileSignInTradeoff": "The file holds an OAuth token with broad Google Cloud access, stored with 0600 permissions in ~/.gemini/antigravity-cli/.";
     readonly "devices.antigravitySignInLocationLabel": "Sign-in storage";
     readonly "devices.antigravityLocationKeyring": "OS keyring";
@@ -4486,7 +4800,7 @@ declare const en: {
     readonly "devices.antigravityLocationNone": "Not signed in";
     readonly "devices.antigravityKeyringNeedsFileSignIn": "File mode cannot see your existing keyring sign-in. Sign in once to save credentials to the file.";
     readonly "devices.antigravityFileModeNeedsSignIn": "No sign-in file found yet. Sign in once to save credentials to the file.";
-    readonly "devices.antigravityEnvVarIgnored": "Antigravity signed in without creating the token file. This version of agy may no longer honor AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true, so isolated environments cannot mount it.";
+    readonly "devices.antigravityEnvVarIgnored": "Antigravity signed in without creating the token file. This version of agy may no longer honor AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true, so sandboxes cannot mount it.";
     readonly "devices.antigravitySaved": "Saved";
     readonly "devices.harnessComponents": "{{value1}} components";
     readonly "devices.commandLineTool": "Command-line tool";
@@ -7953,6 +8267,94 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "inbox.title": string;
+    "inbox.open": string;
+    "inbox.openWithUnread": {
+        one: string;
+        other: string;
+    };
+    "inbox.chipLabel": {
+        one: string;
+        other: string;
+    };
+    "inbox.close": string;
+    "inbox.refresh": string;
+    "inbox.loadFailed": string;
+    "inbox.actionFailed": string;
+    "inbox.tabActionable": string;
+    "inbox.tabHistory": string;
+    "inbox.emptyActionableTitle": string;
+    "inbox.emptyActionableBody": string;
+    "inbox.emptyHistoryTitle": string;
+    "inbox.emptyHistoryBody": string;
+    "inbox.accept": string;
+    "inbox.decline": string;
+    "inbox.approve": string;
+    "inbox.accepting": string;
+    "inbox.declining": string;
+    "inbox.approving": string;
+    "inbox.finishSetup": string;
+    "inbox.finishingSetup": string;
+    "inbox.signGenesis": string;
+    "inbox.signingGenesis": string;
+    "inbox.openOrg": string;
+    "inbox.openSandbox": string;
+    "inbox.openDevices": string;
+    "inbox.kind.share_invite": string;
+    "inbox.kind.grant_invite": string;
+    "inbox.kind.share_confirm": string;
+    "inbox.kind.org_invite": string;
+    "inbox.kind.org_invite_approve": string;
+    "inbox.kind.org_genesis": string;
+    "inbox.kind.org_admin_invite": string;
+    "inbox.kind.sandbox_invite": string;
+    "inbox.kind.project_approval": string;
+    "inbox.status.pending": string;
+    "inbox.status.accepted": string;
+    "inbox.status.accepted_waiting_confirm": string;
+    "inbox.status.accepted_waiting_approval": string;
+    "inbox.status.approved": string;
+    "inbox.status.enrolled": string;
+    "inbox.status.declined": string;
+    "inbox.status.cancelled": string;
+    "inbox.status.revoked": string;
+    "inbox.status.expired": string;
+    "inbox.status.closed": string;
+    "inbox.shareInviteFrom": string;
+    "inbox.shareConfirmFor": string;
+    "inbox.shareConfirmOffline": string;
+    "inbox.shareAcceptedWaitOwner": string;
+    "inbox.orgInviteFrom": string;
+    "inbox.orgInviteNoActor": string;
+    "inbox.orgInviteSafetyHint": string;
+    "inbox.orgInviteApproveFor": string;
+    "inbox.orgGenesisTitle": string;
+    "inbox.orgGenesisBody": string;
+    "inbox.orgAdminInviteFrom": string;
+    "inbox.orgAdminInviteNoActor": string;
+    "inbox.orgAdminInviteBody": string;
+    "inbox.sandboxInviteTitle": string;
+    "inbox.sandboxInviteFrom": string;
+    "inbox.sandboxDeclineTitle": string;
+    "inbox.sandboxDeclineBody": string;
+    "inbox.sandboxProvisionerOffline": string;
+    "inbox.sandboxDeviceOffline": string;
+    "inbox.projectApprovalTitle": string;
+    "inbox.projectApprovalMeta": string;
+    "inbox.projectDeclineConfirmTitle": string;
+    "inbox.projectDeclineConfirmBody": string;
+    "inbox.fromActor": string;
+    "inbox.onDevice": string;
+    "inbox.waitingOwnerCheck": string;
+    "inbox.waitingAdminApproval": string;
+    "inbox.unlockAccountHint": string;
+    "inbox.shareStartedTitle": string;
+    "inbox.shareAcceptedBy": string;
+    "inbox.shareDeclinedBy": string;
+    "inbox.shareConfirmedFor": string;
+    "inbox.orgAdminInviteAnswered": string;
+    "inbox.accessRead": string;
+    "inbox.accessControl": string;
     "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
     "tour.openWorkspaces": "前往工作区";
     "tour.openDevices": "前往设备管理";
@@ -8177,19 +8579,18 @@ declare const zhCN: {
     "environments.dokploy.dockerUnavailable": "本机 Docker 不可用";
     "environments.dokploy.dockerReady": "本机 Docker 可用";
     "environments.dokploy.connectAction": "一键连接";
-    "environments.dokploy.reconnectAction": "重新连接";
     "environments.dokploy.installAction": "安装 Dokploy";
     "environments.dokploy.updateAction": "更新到 {{value1}}";
     "environments.dokploy.updateAvailable": "有可用更新（{{value1}}）";
     "environments.dokploy.notInstalledHint": "未在此设备上检测到 Dokploy。可在 Linux 上一键安装，或在「高级设置」中连接远程实例。";
     "environments.dokploy.stoppedHint": "此设备已安装 Dokploy，但当前未运行。启动 Dokploy 服务后刷新。";
     "environments.dokploy.unsupportedHint": "检测到的 Dokploy {{value1}} 不在已验证范围（{{value2}}）内。请先更新至 {{value3}} 再连接。";
-    "environments.dokploy.runningUnconnectedHint": "本机 Dokploy 正在运行。粘贴一次 API 密钥即可自动创建 Pockymoe 专用项目并开始使用隔离环境。";
+    "environments.dokploy.runningUnconnectedHint": "本机 Dokploy 正在运行。粘贴一次 API 密钥即可自动创建 Pockymoe 专用项目并开始创建持久沙盒。";
     "environments.dokploy.installTitle": "在此 Linux 设备上安装 Dokploy？";
     "environments.dokploy.installBody": "将在本机运行官方 Dokploy 安装脚本并在下方显示日志。需要本机 Docker 权限。";
     "environments.dokploy.installConfirm": "安装 Dokploy";
     "environments.dokploy.updateTitle": "将本机 Dokploy 更新到 {{value1}}？";
-    "environments.dokploy.updateBody": "将更新本机 Dokploy Swarm 服务至已验证镜像。更新期间，运行中的 Dokploy 服务与隔离环境可能会重启。";
+    "environments.dokploy.updateBody": "将更新本机 Dokploy Swarm 服务至已验证镜像。更新期间，运行中的 Dokploy 服务可能会重启。";
     "environments.dokploy.updateConfirm": "更新 Dokploy";
     "environments.dokploy.commandLabel": "执行命令";
     "environments.dokploy.jobRunning": "正在执行{{value1}}…";
@@ -8199,7 +8600,6 @@ declare const zhCN: {
     "environments.dokploy.jobActionUpdate": "更新 Dokploy";
     "environments.dokploy.jobActionPullImage": "拉取镜像";
     "environments.dokploy.jobLogs": "查看日志";
-    "environments.dokploy.jobConflict": "已有另一个 Dokploy 管理任务正在运行。";
     "environments.connect.title": "一键连接本机 Dokploy";
     "environments.connect.subtitle": "检测到地址：{{value1}}";
     "environments.connect.description": "粘贴一次 Dokploy API 密钥。Pockymoe 会自动查找或创建专用的 Pockymoe 项目，并填入合理的默认设置。";
@@ -8207,35 +8607,22 @@ declare const zhCN: {
     "environments.connect.apiKeyPlaceholder": "粘贴 API 密钥";
     "environments.connect.apiKeyHint": "仅写入。不会再次显示，也不会保存在浏览器中。";
     "environments.connect.createKeyLink": "去 Dokploy 创建";
-    "environments.connect.openExternalTitle": "在新标签页打开本机 Dokploy？";
-    "environments.connect.openExternalBody": "将打开 {{value1}}，可在个人资料页创建 API 密钥。";
-    "environments.connect.openExternalConfirm": "打开 Dokploy";
     "environments.connect.submit": "连接";
     "environments.connect.connecting": "连接中…";
-    "environments.connect.failed": "无法连接 Dokploy。请确认 API 密钥有效且 Dokploy 可访问。";
     "environments.advanced.heading": "高级设置";
-    "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录与设备资源预算。";
-    "environments.advanced.imageLabel": "环境镜像";
+    "environments.advanced.summary": "远程 Dokploy 地址、沙盒镜像、允许挂载根目录与设备资源预算。";
+    "environments.advanced.imageLabel": "沙盒镜像";
     "environments.advanced.imagePulled": "本地已拉取";
     "environments.advanced.imageNotPulled": "本地未拉取";
     "environments.advanced.pullImage": "拉取";
     "environments.advanced.pulling": "拉取中…";
-    "environments.advanced.pullTitle": "拉取环境镜像？";
+    "environments.advanced.pullTitle": "拉取沙盒镜像？";
     "environments.advanced.pullBody": "将使用本机 Docker 拉取 {{value1}}。";
     "environments.advanced.addManual": "手动添加连接";
-    "environments.create.title": "新建隔离环境";
-    "environments.create.subtitle": "所有选项均可留空，直接点击「创建」即可使用默认设置。";
-    "environments.create.workspaceLabel": "工作区";
-    "environments.create.workspaceMountNote": "默认读写挂载";
     "environments.create.nameLabel": "名称（可选）";
-    "environments.create.namePlaceholder": "留空自动按工作区生成";
-    "environments.create.limitsLabel": "资源上限（可选）";
     "environments.create.cpuLabel": "CPU（核）";
     "environments.create.memoryLabel": "内存（GiB）";
     "environments.create.defaultPlaceholder": "默认 {{value1}}";
-    "environments.create.diskLabel": "磁盘";
-    "environments.create.diskUnlimited": "默认使用可用空间（不预分配）";
-    "environments.create.diskNote": "Docker 绑定存储不支持磁盘硬配额。CPU 和内存留空时沿用连接默认值并保持强制 cgroup 隔离。";
     "environments.create.limitsInvalid": "CPU 和内存请填正数，或留空使用默认值。";
     "environments.create.mountsLabel": "映射目录";
     "environments.create.addDirectory": "添加目录";
@@ -8248,14 +8635,13 @@ declare const zhCN: {
     "environments.create.pathExists": "目录存在且允许挂载。";
     "environments.create.pathNotFound": "此设备上不存在该目录。";
     "environments.create.pathNotDirectory": "该路径不是目录。";
-    "environments.create.pathForbidden": "受保护路径，禁止挂载到隔离环境。";
+    "environments.create.pathForbidden": "受保护路径，不能挂载到沙盒。";
     "environments.create.pathInvalid": "请输入绝对目录路径。";
     "environments.create.pathOutsideRoots": "不在允许挂载的根目录内。";
     "environments.create.allowRootAction": "允许此目录";
     "environments.create.allowRootTitle": "允许挂载此目录？";
-    "environments.create.allowRootBody": "将把 {{value1}} 加入此连接的允许挂载根目录，之后此设备上的隔离环境可以挂载其下的目录。";
+    "environments.create.allowRootBody": "将把 {{value1}} 加入此连接的允许挂载根目录，之后此设备上的沙盒可以挂载其下的目录。";
     "environments.create.allowRootConfirm": "允许此目录";
-    "environments.create.allowRootSuccess": "已加入允许挂载根目录。";
     "environments.create.signInLabel": "登录状态映射（可选）";
     "environments.create.signInHint": "仅显示本机已安装的工具。直接绑定挂载原登录文件，不复制密钥内容。";
     "environments.create.signInEmpty": "未在此设备上检测到已安装的工具登录状态。";
@@ -8274,17 +8660,53 @@ declare const zhCN: {
     "environments.create.signInSshUnusableKey": "{{value1}} 无法挂载";
     "environments.create.signInSshKeyLabel": "SSH 密钥";
     "environments.create.submit": "创建";
-    "environments.create.submitAndSwitch": "创建并切换";
     "environments.create.creating": "创建中…";
-    "environments.card.createdByAgent": "智能体创建";
     "environments.card.signInBadge": "挂载了 {{value1}} 登录";
     "environments.card.extraMounts": "附加映射目录";
     "environments.card.signInMounts": "挂载的登录态";
-    "environments.card.unassigned": "未绑定线程";
-    "environments.list.emptySimple": "还没有隔离环境。可在此处或线程中新建，也可由智能体通过 pockymoe env create 直接创建。";
-    "environments.dock.connectLocalHint": "检测到本机 Dokploy 正在运行，一键连接后即可新建隔离环境。";
-    "environments.dock.unassignedHeading": "可用于此工作区的环境";
-    "environments.dock.directCliEmpty": "本机线程的智能体可通过 pockymoe env create 直接创建隔离环境，无需审批。";
+    "environments.sandbox.heading": "持久沙盒";
+    "environments.sandbox.newAction": "新建持久沙盒";
+    "environments.sandbox.empty": "还没有持久沙盒。可在此新建独立 Linux 沙盒，或运行 pockymoe sandbox create。";
+    "environments.sandbox.createTitle": "新建持久沙盒";
+    "environments.sandbox.createSubtitle": "由 Dokploy 管理的持久独立 Linux 容器，内置独立 Pockymoe 实例。宿主机 Supervisor 重启或升级不会中断或重建。";
+    "environments.sandbox.connectionLabel": "Dokploy 连接";
+    "environments.sandbox.namePlaceholder": "例如 dev-box";
+    "environments.sandbox.sizeLabel": "规格";
+    "environments.sandbox.sizeCustom": "自定义";
+    "environments.sandbox.profileLabel": "权限配置";
+    "environments.sandbox.profileStandard": "标准开发 · 允许 sudo";
+    "environments.sandbox.profileStandardHint": "默认以 UID 1000 运行，容器内可无限制使用 sudo 并持久安装软件包（不使用 --privileged）。";
+    "environments.sandbox.profileLocked": "锁定 · 只读";
+    "environments.sandbox.profileLockedHint": "只读根文件系统并启用 no-new-privileges（自动禁用 sudo）。";
+    "environments.sandbox.allowTunLabel": "允许虚拟网卡（TUN / Tailscale）";
+    "environments.sandbox.allowTunHint": "添加 NET_ADMIN 与 /dev/net/tun（不使用 --privileged），支持原生 Tailscale 或 WireGuard。仅标准开发配置可用。";
+    "environments.sandbox.relaySectionLabel": "Relay 设备注册（可选）";
+    "environments.sandbox.relaySectionHint": "可选。粘贴「设备 → 添加设备」显示的命令（你的账户或朋友的账户都可以），沙盒启动后会作为该账户的设备接入 Relay。留空则只在 Dokploy 中运行。";
+    "environments.sandbox.relayCommandLabel": "添加设备命令";
+    "environments.sandbox.relayCommandPlaceholder": "粘贴「添加设备」显示的命令…";
+    "environments.sandbox.startImmediately": "创建后启动";
+    "environments.sandbox.remoteMountsDisabled": "宿主机目录与登录态挂载仅支持本机 Dokploy 连接。";
+    "environments.sandbox.badgeStandard": "标准开发 · sudo";
+    "environments.sandbox.badgeLocked": "锁定";
+    "environments.sandbox.badgeTun": "TUN";
+    "environments.sandbox.badgeOrg": "组织沙盒";
+    "environments.sandbox.badgeStandalone": "独立沙盒";
+    "environments.sandbox.badgeRelay": "已配置 Relay";
+    "environments.sandbox.badgeLocal": "仅本地";
+    "environments.sandbox.deleteTitle": "删除持久沙盒 {{value1}}？";
+    "environments.sandbox.deleteBody": "将停止并移除 Dokploy 容器以及状态卷和工作卷（不会删除宿主机挂载目录）。此操作无法撤销。";
+    "environments.sandbox.deleteConfirm": "删除沙盒";
+    "environments.sandbox.rebuildTitle": "重建持久沙盒 {{value1}}？";
+    "environments.sandbox.rebuildBody": "将按镜像重新创建容器，同时保留状态卷和工作卷；容器内正在运行的进程会停止。";
+    "environments.sandbox.rebuildConfirm": "重建";
+    "environments.sandbox.volumesLabel": "持久卷";
+    "environments.sandbox.persistentNote": "独立持久容器，宿主机 Supervisor 重启不会中断。";
+    "environments.sandbox.sizeLine": "{{cpu}} 核 · {{memory}} GiB";
+    "environments.sandbox.diskNote": "持久卷没有磁盘硬配额，使用 Dokploy 主机的可用空间。";
+    "environments.sandbox.mountsHint": "挂载到沙盒内相同的绝对路径，只能来自此连接允许的根目录。";
+    "environments.sandbox.relayParsed": "将作为设备接入 {{value1}}";
+    "environments.sandbox.relayParsedBound": "将作为设备接入 {{value1}}，并绑定账户密钥";
+    "environments.sandbox.relayCommandInvalid": "无法识别。请粘贴「添加设备」显示的完整命令。";
     "projects.title": string | {
         one: string;
         other: string;
@@ -9617,6 +10039,70 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "sandboxes.importKeyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyLabel": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyFile": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyNote": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importingKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.keyImported": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyTooLarge": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyUnreadable": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyUpdateDevice": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importReplaceBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importReplaceBodyUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscardTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscardBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscard": string | {
+        one: string;
+        other: string;
+    };
     "sandboxes.noRepositories": string | {
         one: string;
         other: string;
@@ -10077,6 +10563,10 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "sandboxes.error.ssh_key_passphrase": string | {
+        one: string;
+        other: string;
+    };
     "sandboxes.error.enrollment_failed": string | {
         one: string;
         other: string;
@@ -10166,6 +10656,58 @@ declare const zhCN: {
         other: string;
     };
     "sandboxes.review.baseSize": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profile": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileStandard": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileLocked": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileStandardHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileLockedHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.allowTun": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.allowTunHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.badgeStandard": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.badgeLocked": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.badgeTun": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.profileStandard": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.profileStandardTun": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.profileLocked": string | {
         one: string;
         other: string;
     };
@@ -11197,6 +11739,594 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "orgs.adminInviteSent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.genesis_declined": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.admin_invitation_required": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.device_in_other_org": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_attached": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.sandbox_device": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.stale_policy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabSettings": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.deviceCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevicesSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiMembersSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiProjectsSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitations": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitationsSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noOrgsHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterNormal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.searchPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.editCeilingTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.editCeilingMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.configurePolicyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.configurePolicyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeBodyOwner": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeBodyAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeConfirm": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.typeDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.typeSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAllMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAllLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visProjectsLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visMembersLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAssigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagControl": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagRead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagFilesRead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagFilesWrite": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagCreateThreads": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagTerminal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visUnconfigured": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.openDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerYou": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerOther": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.scopeLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.terminalWarning": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevicesNone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitationsNone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalCeilingHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalBlockedByCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalNeedsControl": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.createBlockedByCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.chooseDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.noOwnedDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.initialVisibility": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visibilityHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.defaultPermissions": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingSummary": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overridesHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overridesHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addOverride": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overrideDeny": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overrideCustom": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.savePolicy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.saveDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.saveCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.emptyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.emptyHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.viaOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.throughOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.switcherViaOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.signerNotCurrent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.searchPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterPending": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.inviteButton": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.inviteTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.showMyCode": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.pendingEmpty": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.statusKeyChanged": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.statusActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.adminInvitation": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.openPage": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.manageMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.hideMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.channelCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterSandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_policy_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_reassigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_deleted": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.provisioner_designated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.provisioner_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.channel_opened": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.channel_revoked": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.infoTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.infoLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.nameLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.saveName": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.saved": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.securityTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.requireSafetyCode": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.requireSafetyCodeHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.safetyCodeReadOnlyOn": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.safetyCodeReadOnlyOff": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.mySafetyCodeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.provisionerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.provisionerLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.dangerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.leaveDescription": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.leaveLastAdminHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgDescription": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgBody": string | {
+        one: string;
+        other: string;
+    };
     "plane.name": string;
     "plane.description": string;
     "plane.noDevice": string;
@@ -12041,7 +13171,6 @@ declare const zhCN: {
     "workbench.webPanelNotInstalled": "这台设备还没有安装 {{panel}}。请在「设置 → 插件」里安装。";
     "workbench.webPanelInstalling": "这台设备正在安装 {{panel}}，请稍后再试。";
     "workbench.webPanelDisabled": "这个线程关闭了 {{panel}}。";
-    "workbench.webPanelEnvironment": "在隔离环境里运行的线程不能使用 {{panel}}。";
     "workbench.webPanelNeedsRelay": "{{panel}} 要经 Relay 的预览网关打开，这台设备没有。";
     "workbench.deepseekHarnessPluginDescription": "为 DeepSeek Harness 线程提供运行模式、DSH 插件、配置项、命令和 DSH 原生控制台。";
     "workbench.deepseekHarnessNotRunning": "本线程的 DSH 会话尚未运行。";
@@ -12448,7 +13577,7 @@ declare const zhCN: {
     "sharing.shareWorkspace": "共享工作区";
     "sharing.shareThread": "共享线程";
     "sharing.noTerminalForShares": "共享对象无法使用终端。";
-    "sharing.pageTabs": "设备与共享";
+    "sharing.pageTabs": "设备、共享与组织";
     "sharing.tabSharing": "共享";
     "sharing.toReview": "{{count}} 待处理";
     "sharing.direction": "方向";
@@ -12554,6 +13683,12 @@ declare const zhCN: {
     "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
     "sharing.copyCode": "复制安全码";
     "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
+    "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
+    "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
+    "sharing.attentionWaitingAccept": "等待对方接受";
+    "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+    "sharing.invitationPageTitle": "{{name}} 邀请了你";
+    "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
     "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
     "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
     "settings.pricesSyncedAt": "价格上次同步：{{value1}}";
@@ -14042,7 +15177,7 @@ declare const zhCN: {
     "devices.signInDetails": "详细信息";
     "devices.signInDetailsEnded": "命令已结束。";
     "devices.signInDone": "完成";
-    "devices.antigravityFileSignInLabel": "将登录保存在文件中（供隔离环境使用）";
+    "devices.antigravityFileSignInLabel": "将登录保存在文件中（供沙盒挂载）";
     "devices.antigravityFileSignInTradeoff": "该文件保存具有较广 Google Cloud 访问权限的 OAuth 令牌，以 0600 权限存放在 ~/.gemini/antigravity-cli/ 中。";
     "devices.antigravitySignInLocationLabel": "登录存储位置";
     "devices.antigravityLocationKeyring": "系统密钥环";
@@ -14051,7 +15186,7 @@ declare const zhCN: {
     "devices.antigravityLocationNone": "未登录";
     "devices.antigravityKeyringNeedsFileSignIn": "文件模式无法读取系统密钥环中的现有登录。请重新登录一次，将凭据保存到文件。";
     "devices.antigravityFileModeNeedsSignIn": "尚未检测到登录文件。请登录一次以将凭据保存到文件。";
-    "devices.antigravityEnvVarIgnored": "Antigravity 已完成登录但未生成令牌文件。当前版本的 agy 可能已不再支持 AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true，隔离环境将无法挂载该登录。";
+    "devices.antigravityEnvVarIgnored": "Antigravity 已完成登录但未生成令牌文件。当前版本的 agy 可能已不再支持 AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true，沙盒将无法挂载该登录。";
     "devices.antigravitySaved": "已保存";
     "devices.harnessComponents": "{{value1}} 组件";
     "devices.commandLineTool": "命令行工具";
@@ -17540,6 +18675,94 @@ declare const resources: {
             readonly one: "{{count}} device";
             readonly other: "{{count}} devices";
         };
+        readonly "inbox.title": "Inbox";
+        readonly "inbox.open": "Open inbox";
+        readonly "inbox.openWithUnread": {
+            readonly one: "Inbox ({{count}} unread)";
+            readonly other: "Inbox ({{count}} unread)";
+        };
+        readonly "inbox.chipLabel": {
+            readonly one: "{{count}} item in inbox";
+            readonly other: "{{count}} items in inbox";
+        };
+        readonly "inbox.close": "Close inbox";
+        readonly "inbox.refresh": "Refresh inbox";
+        readonly "inbox.loadFailed": "Could not load inbox.";
+        readonly "inbox.actionFailed": "Could not complete this action.";
+        readonly "inbox.tabActionable": "Actionable";
+        readonly "inbox.tabHistory": "History";
+        readonly "inbox.emptyActionableTitle": "All caught up";
+        readonly "inbox.emptyActionableBody": "No invitations or approvals are waiting for you.";
+        readonly "inbox.emptyHistoryTitle": "No inbox history yet";
+        readonly "inbox.emptyHistoryBody": "Completed, declined, or cancelled invitations will appear here.";
+        readonly "inbox.accept": "Accept";
+        readonly "inbox.decline": "Decline";
+        readonly "inbox.approve": "Approve";
+        readonly "inbox.accepting": "Accepting…";
+        readonly "inbox.declining": "Declining…";
+        readonly "inbox.approving": "Approving…";
+        readonly "inbox.finishSetup": "Finish setup";
+        readonly "inbox.finishingSetup": "Setting up…";
+        readonly "inbox.signGenesis": "Sign & become admin";
+        readonly "inbox.signingGenesis": "Signing…";
+        readonly "inbox.openOrg": "Open organization";
+        readonly "inbox.openSandbox": "Open sandbox";
+        readonly "inbox.openDevices": "Manage sharing";
+        readonly "inbox.kind.share_invite": "Share invitation";
+        readonly "inbox.kind.grant_invite": "Access invitation";
+        readonly "inbox.kind.share_confirm": "Safety code check";
+        readonly "inbox.kind.org_invite": "Organization invite";
+        readonly "inbox.kind.org_invite_approve": "Member approval";
+        readonly "inbox.kind.org_genesis": "First admin";
+        readonly "inbox.kind.org_admin_invite": "Admin invitation";
+        readonly "inbox.kind.sandbox_invite": "Sandbox assignment";
+        readonly "inbox.kind.project_approval": "Project approval";
+        readonly "inbox.status.pending": "Pending";
+        readonly "inbox.status.accepted": "Accepted";
+        readonly "inbox.status.accepted_waiting_confirm": "Waiting for owner check";
+        readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
+        readonly "inbox.status.approved": "Approved";
+        readonly "inbox.status.enrolled": "Ready";
+        readonly "inbox.status.declined": "Declined";
+        readonly "inbox.status.cancelled": "Cancelled";
+        readonly "inbox.status.revoked": "Revoked";
+        readonly "inbox.status.expired": "Expired";
+        readonly "inbox.status.closed": "Closed";
+        readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
+        readonly "inbox.shareConfirmFor": "Confirm safety code for {{actor}}";
+        readonly "inbox.shareConfirmOffline": "{{device}} must be online to sign this protected share.";
+        readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
+        readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
+        readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+        readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
+        readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+        readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
+        readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
+        readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
+        readonly "inbox.orgAdminInviteNoActor": "Invited to become an admin of “{{org}}”";
+        readonly "inbox.orgAdminInviteBody": "Accepting activates the pre-signed admin roster (revision {{revision}}).";
+        readonly "inbox.sandboxInviteTitle": "Finish setting up sandbox “{{name}}”";
+        readonly "inbox.sandboxInviteFrom": "Assigned by {{actor}} in {{org}}";
+        readonly "inbox.sandboxDeclineTitle": "Decline sandbox “{{name}}”?";
+        readonly "inbox.sandboxDeclineBody": "This closes the sandbox assignment in {{org}}. An admin can reassign it later if needed.";
+        readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
+        readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
+        readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+        readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
+        readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
+        readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
+        readonly "inbox.fromActor": "From {{actor}}";
+        readonly "inbox.onDevice": "On {{device}}";
+        readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
+        readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
+        readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+        readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+        readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+        readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+        readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
+        readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+        readonly "inbox.accessRead": "View";
+        readonly "inbox.accessControl": "Control";
         readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
         readonly "tour.openWorkspaces": "Open workspaces";
         readonly "tour.openDevices": "Open devices";
@@ -17764,19 +18987,18 @@ declare const resources: {
         readonly "environments.dokploy.dockerUnavailable": "Local Docker is unavailable";
         readonly "environments.dokploy.dockerReady": "Local Docker ready";
         readonly "environments.dokploy.connectAction": "Connect";
-        readonly "environments.dokploy.reconnectAction": "Reconnect";
         readonly "environments.dokploy.installAction": "Install Dokploy";
         readonly "environments.dokploy.updateAction": "Update to {{value1}}";
         readonly "environments.dokploy.updateAvailable": "Update available ({{value1}})";
         readonly "environments.dokploy.notInstalledHint": "Dokploy is not detected on this device. Install it locally on Linux, or connect a Dokploy instance in Advanced settings.";
         readonly "environments.dokploy.stoppedHint": "Dokploy is installed on this device but not currently running. Start the Dokploy service, then refresh.";
         readonly "environments.dokploy.unsupportedHint": "Detected Dokploy {{value1}} is outside the validated range ({{value2}}). Update Dokploy to {{value3}} before connecting.";
-        readonly "environments.dokploy.runningUnconnectedHint": "Dokploy is running locally. Paste an API key once to create a dedicated Pockymoe project and start creating isolated environments.";
+        readonly "environments.dokploy.runningUnconnectedHint": "Dokploy is running locally. Paste an API key once to create a dedicated Pockymoe project and start creating persistent sandboxes.";
         readonly "environments.dokploy.installTitle": "Install Dokploy on this Linux device?";
         readonly "environments.dokploy.installBody": "Runs the official Dokploy installer on this device and streams logs below. Requires Docker privileges on the host.";
         readonly "environments.dokploy.installConfirm": "Install Dokploy";
         readonly "environments.dokploy.updateTitle": "Update local Dokploy to {{value1}}?";
-        readonly "environments.dokploy.updateBody": "Updates the local Dokploy Swarm service to the validated image. Running Dokploy services and isolated environments may restart during the update.";
+        readonly "environments.dokploy.updateBody": "Updates the local Dokploy Swarm service to the validated image. Running Dokploy services may restart during the update.";
         readonly "environments.dokploy.updateConfirm": "Update Dokploy";
         readonly "environments.dokploy.commandLabel": "Command";
         readonly "environments.dokploy.jobRunning": "Running {{value1}}…";
@@ -17786,7 +19008,6 @@ declare const resources: {
         readonly "environments.dokploy.jobActionUpdate": "Dokploy update";
         readonly "environments.dokploy.jobActionPullImage": "image pull";
         readonly "environments.dokploy.jobLogs": "Logs";
-        readonly "environments.dokploy.jobConflict": "Another Dokploy management job is already running.";
         readonly "environments.connect.title": "Connect local Dokploy";
         readonly "environments.connect.subtitle": "Address: {{value1}}";
         readonly "environments.connect.description": "Paste a Dokploy API key once. Pockymoe automatically finds or creates a dedicated Pockymoe project and fills sensible defaults.";
@@ -17794,35 +19015,22 @@ declare const resources: {
         readonly "environments.connect.apiKeyPlaceholder": "Paste API key";
         readonly "environments.connect.apiKeyHint": "Write only. Never shown again or stored in the browser.";
         readonly "environments.connect.createKeyLink": "Create key in Dokploy";
-        readonly "environments.connect.openExternalTitle": "Open local Dokploy in a new tab?";
-        readonly "environments.connect.openExternalBody": "Opens {{value1}} so you can create an API key under Profile.";
-        readonly "environments.connect.openExternalConfirm": "Open Dokploy";
         readonly "environments.connect.submit": "Connect";
         readonly "environments.connect.connecting": "Connecting…";
-        readonly "environments.connect.failed": "Could not connect to Dokploy. Verify the API key and that Dokploy is reachable.";
         readonly "environments.advanced.heading": "Advanced settings";
-        readonly "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, and device budget.";
-        readonly "environments.advanced.imageLabel": "Harness image";
+        readonly "environments.advanced.summary": "Remote Dokploy URL, sandbox image, allowed mount roots, and device budget.";
+        readonly "environments.advanced.imageLabel": "Sandbox image";
         readonly "environments.advanced.imagePulled": "Pulled locally";
         readonly "environments.advanced.imageNotPulled": "Not pulled locally";
         readonly "environments.advanced.pullImage": "Pull image";
         readonly "environments.advanced.pulling": "Pulling…";
-        readonly "environments.advanced.pullTitle": "Pull harness image?";
+        readonly "environments.advanced.pullTitle": "Pull sandbox image?";
         readonly "environments.advanced.pullBody": "Pulls {{value1}} using local Docker.";
         readonly "environments.advanced.addManual": "Add remote or custom connection";
-        readonly "environments.create.title": "New isolated environment";
-        readonly "environments.create.subtitle": "Every field is optional. Click Create directly to use defaults.";
-        readonly "environments.create.workspaceLabel": "Workspace";
-        readonly "environments.create.workspaceMountNote": "Mounted read-write automatically";
         readonly "environments.create.nameLabel": "Name (optional)";
-        readonly "environments.create.namePlaceholder": "Auto-generated from workspace";
-        readonly "environments.create.limitsLabel": "Resource limits (optional)";
         readonly "environments.create.cpuLabel": "CPU (cores)";
         readonly "environments.create.memoryLabel": "Memory (GiB)";
         readonly "environments.create.defaultPlaceholder": "Default {{value1}}";
-        readonly "environments.create.diskLabel": "Disk";
-        readonly "environments.create.diskUnlimited": "Max available without pre-allocation";
-        readonly "environments.create.diskNote": "Docker bind mounts do not enforce a hard disk quota. Blank CPU/memory keeps the connection defaults and mandatory cgroup limits.";
         readonly "environments.create.limitsInvalid": "Enter positive numbers for CPU and memory, or leave them blank.";
         readonly "environments.create.mountsLabel": "Mounted directories";
         readonly "environments.create.addDirectory": "Add directory";
@@ -17835,14 +19043,13 @@ declare const resources: {
         readonly "environments.create.pathExists": "Directory exists and is allowed.";
         readonly "environments.create.pathNotFound": "Directory does not exist on this device.";
         readonly "environments.create.pathNotDirectory": "Path is a file, not a directory.";
-        readonly "environments.create.pathForbidden": "Forbidden path; cannot be mounted into an environment.";
+        readonly "environments.create.pathForbidden": "Protected path; it can never be mounted into a sandbox.";
         readonly "environments.create.pathInvalid": "Enter an absolute directory path.";
         readonly "environments.create.pathOutsideRoots": "Outside allowed mount roots.";
         readonly "environments.create.allowRootAction": "Allow this directory";
         readonly "environments.create.allowRootTitle": "Allow mounting this directory?";
-        readonly "environments.create.allowRootBody": "Adds {{value1}} to this connection’s allowed mount roots so environments on this device can bind directories inside it.";
+        readonly "environments.create.allowRootBody": "Adds {{value1}} to this connection's allowed mount roots. Sandboxes on this device can then mount directories inside it.";
         readonly "environments.create.allowRootConfirm": "Allow directory";
-        readonly "environments.create.allowRootSuccess": "Added to allowed mount roots.";
         readonly "environments.create.signInLabel": "Sign-in mounts (optional)";
         readonly "environments.create.signInHint": "Quick picks for harnesses installed on this device. Original login files are bind-mounted directly without copying.";
         readonly "environments.create.signInEmpty": "No supported harness sign-ins detected on this device.";
@@ -17861,17 +19068,53 @@ declare const resources: {
         readonly "environments.create.signInSshUnusableKey": "{{value1}} can't be mounted";
         readonly "environments.create.signInSshKeyLabel": "SSH key";
         readonly "environments.create.submit": "Create";
-        readonly "environments.create.submitAndSwitch": "Create and switch";
         readonly "environments.create.creating": "Creating…";
-        readonly "environments.card.createdByAgent": "Created by agent";
         readonly "environments.card.signInBadge": "{{value1}} sign-in mounted";
         readonly "environments.card.extraMounts": "Extra directories";
         readonly "environments.card.signInMounts": "Mounted sign-ins";
-        readonly "environments.card.unassigned": "Not bound to a thread";
-        readonly "environments.list.emptySimple": "No isolated environments yet. Create one here, in a thread, or let an agent run pockymoe env create.";
-        readonly "environments.dock.connectLocalHint": "Dokploy is running on this device. Connect it once to create environments.";
-        readonly "environments.dock.unassignedHeading": "Available for this workspace";
-        readonly "environments.dock.directCliEmpty": "Agents on this device can create environments directly with pockymoe env create.";
+        readonly "environments.sandbox.heading": "Persistent sandboxes";
+        readonly "environments.sandbox.newAction": "New persistent sandbox";
+        readonly "environments.sandbox.empty": "No persistent sandboxes yet. Create a standalone Linux sandbox here, or run pockymoe sandbox create.";
+        readonly "environments.sandbox.createTitle": "New persistent sandbox";
+        readonly "environments.sandbox.createSubtitle": "Dokploy-managed persistent Linux container running its own Pockymoe instance. Host Supervisor restarts never interrupt or rebuild it.";
+        readonly "environments.sandbox.connectionLabel": "Dokploy connection";
+        readonly "environments.sandbox.namePlaceholder": "e.g. dev-box";
+        readonly "environments.sandbox.sizeLabel": "Size";
+        readonly "environments.sandbox.sizeCustom": "Custom";
+        readonly "environments.sandbox.profileLabel": "Privilege profile";
+        readonly "environments.sandbox.profileStandard": "Standard development · sudo";
+        readonly "environments.sandbox.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (never --privileged).";
+        readonly "environments.sandbox.profileLocked": "Locked · read-only";
+        readonly "environments.sandbox.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+        readonly "environments.sandbox.allowTunLabel": "Allow virtual network interface (TUN / Tailscale)";
+        readonly "environments.sandbox.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged, enabling native Tailscale or WireGuard. Standard profile only.";
+        readonly "environments.sandbox.relaySectionLabel": "Relay device registration (optional)";
+        readonly "environments.sandbox.relaySectionHint": "Optional. Paste the command from Devices → Add device, from your account or a friend's. The sandbox then connects to Relay as that account's device. Leave it blank to run the sandbox in Dokploy only.";
+        readonly "environments.sandbox.relayCommandLabel": "Add device command";
+        readonly "environments.sandbox.relayCommandPlaceholder": "Paste the command that Add device shows…";
+        readonly "environments.sandbox.startImmediately": "Start it after creating";
+        readonly "environments.sandbox.remoteMountsDisabled": "Host directory and sign-in mounts are only available on a local Dokploy connection.";
+        readonly "environments.sandbox.badgeStandard": "Standard · sudo";
+        readonly "environments.sandbox.badgeLocked": "Locked";
+        readonly "environments.sandbox.badgeTun": "TUN";
+        readonly "environments.sandbox.badgeOrg": "Org sandbox";
+        readonly "environments.sandbox.badgeStandalone": "Standalone";
+        readonly "environments.sandbox.badgeRelay": "Relay configured";
+        readonly "environments.sandbox.badgeLocal": "Local only";
+        readonly "environments.sandbox.deleteTitle": "Delete persistent sandbox {{value1}}?";
+        readonly "environments.sandbox.deleteBody": "Stops and removes the Dokploy container and its state and workspace volumes (host mounted directories are never deleted). This cannot be undone.";
+        readonly "environments.sandbox.deleteConfirm": "Delete sandbox";
+        readonly "environments.sandbox.rebuildTitle": "Rebuild persistent sandbox {{value1}}?";
+        readonly "environments.sandbox.rebuildBody": "Recreates the container from its image while keeping the state and workspace volumes. Running processes inside the container will stop.";
+        readonly "environments.sandbox.rebuildConfirm": "Rebuild";
+        readonly "environments.sandbox.volumesLabel": "Persistent volumes";
+        readonly "environments.sandbox.persistentNote": "Independent container — host Supervisor restarts do not interrupt it.";
+        readonly "environments.sandbox.sizeLine": "{{cpu}} CPU · {{memory}} GiB";
+        readonly "environments.sandbox.diskNote": "Named volumes have no hard disk quota; they use the free space on the Dokploy host.";
+        readonly "environments.sandbox.mountsHint": "Mounted at the same absolute path inside the sandbox, only from the connection's allowed roots.";
+        readonly "environments.sandbox.relayParsed": "Connects to {{value1}} as a device";
+        readonly "environments.sandbox.relayParsedBound": "Connects to {{value1}} as a device bound to the account key";
+        readonly "environments.sandbox.relayCommandInvalid": "Not recognised. Paste the whole command that Add device shows.";
         readonly "projects.title": "Projects";
         readonly "projects.pageTitle": "Project";
         readonly "projects.addToProject": "Add to project…";
@@ -18095,7 +19338,7 @@ declare const resources: {
         readonly "sandboxes.provisionerLineOnline": "Provisioner: {{name}} · online · connection {{connection}}";
         readonly "sandboxes.provisionerLineOffline": "Provisioner: {{name}} · offline · connection {{connection}}";
         readonly "sandboxes.noProvisionerShort": "No provisioner.";
-        readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Isolated environments.";
+        readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Persistent sandboxes.";
         readonly "sandboxes.noProvisionerMember": "No provisioner. An admin of this organization designates one.";
         readonly "sandboxes.yourDevices": "Your devices";
         readonly "sandboxes.theProvisioner": "the provisioner";
@@ -18223,9 +19466,25 @@ declare const resources: {
         readonly "sandboxes.replaceKeyMenu": "Replace key…";
         readonly "sandboxes.replaceKey": "Replace";
         readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
-        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
         readonly "sandboxes.copyPublicKey": "Copy public key";
         readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+        readonly "sandboxes.importKeyMenu": "Import SSH key…";
+        readonly "sandboxes.importKeyTitle": "Import SSH key";
+        readonly "sandboxes.importKeyLabel": "Private key";
+        readonly "sandboxes.importKeyFile": "Choose file…";
+        readonly "sandboxes.importKeyNote": "Sent only over the encrypted device channel; the relay sees only ciphertext. Keys with a passphrase are not accepted, because agents cannot type it. ed25519, ECDSA and RSA (2048 bits or more) keys are installed at ~/.ssh/id_ed25519, id_ecdsa or id_rsa.";
+        readonly "sandboxes.importKey": "Import";
+        readonly "sandboxes.importingKey": "Importing…";
+        readonly "sandboxes.keyImported": "Key imported.";
+        readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
+        readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
+        readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
+        readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
+        readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
+        readonly "sandboxes.importDiscard": "Discard";
         readonly "sandboxes.noRepositories": "No repository yet.";
         readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
         readonly "sandboxes.repoUnreadable": "Could not read its state";
@@ -18344,6 +19603,7 @@ declare const resources: {
         readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
         readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
         readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+        readonly "sandboxes.error.ssh_key_passphrase": "This key has a passphrase. Agents cannot type it; remove it with ssh-keygen -p or generate a dedicated key.";
         readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
         readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
         readonly "sandboxes.error.account_missing": "Unlock your account key first.";
@@ -18367,6 +19627,19 @@ declare const resources: {
         readonly "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.";
         readonly "sandboxes.review.baseNoProjects": "It stays in no project.";
         readonly "sandboxes.review.baseSize": "It keeps size {{size}}.";
+        readonly "sandboxes.profile": "Privilege profile";
+        readonly "sandboxes.profileStandard": "Standard development · sudo";
+        readonly "sandboxes.profileLocked": "Locked · read-only";
+        readonly "sandboxes.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (no --privileged).";
+        readonly "sandboxes.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+        readonly "sandboxes.allowTun": "Allow virtual network interface (TUN / Tailscale)";
+        readonly "sandboxes.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged (standard profile only), enabling native Tailscale or WireGuard.";
+        readonly "sandboxes.badgeStandard": "Standard · sudo";
+        readonly "sandboxes.badgeLocked": "Locked";
+        readonly "sandboxes.badgeTun": "TUN";
+        readonly "sandboxes.review.profileStandard": "Privilege profile: Standard development (UID 1000 with unrestricted in-container sudo, no --privileged).";
+        readonly "sandboxes.review.profileStandardTun": "Privilege profile: Standard development (sudo) with TUN enabled (NET_ADMIN + /dev/net/tun).";
+        readonly "sandboxes.review.profileLocked": "Privilege profile: Locked (read-only root filesystem, sudo disabled).";
         readonly "orgs.title": "Organizations";
         readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
         readonly "orgs.waitingForYou": "Waiting for you";
@@ -18636,6 +19909,177 @@ declare const resources: {
         readonly "orgs.error.channel_exists": "This channel is already open.";
         readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
         readonly "orgs.error.channel_same_project": "Choose two different projects.";
+        readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
+        readonly "orgs.error.already_admin": "This member is already an admin.";
+        readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+        readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
+        readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
+        readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
+        readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
+        readonly "orgs.error.stale_policy": "A newer policy is already saved. Reload and try again.";
+        readonly "orgs.tabDevices": "Devices & Sandboxes";
+        readonly "orgs.tabSettings": "Settings";
+        readonly "orgs.stateActive": "Active";
+        readonly "orgs.deviceCount": {
+            readonly one: "{{count}} device";
+            readonly other: "{{count}} devices";
+        };
+        readonly "orgs.projectCount": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "orgs.kpiDevices": "Devices & sandboxes";
+        readonly "orgs.kpiDevicesSub": "{{online}} online";
+        readonly "orgs.kpiMembers": "Members";
+        readonly "orgs.kpiMembersSub": {
+            readonly one: "{{count}} admin";
+            readonly other: "{{count}} admins";
+        };
+        readonly "orgs.kpiProjects": "Projects";
+        readonly "orgs.kpiProjectsSub": {
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
+        };
+        readonly "orgs.kpiInvitations": "Pending invitations";
+        readonly "orgs.kpiInvitationsSub": {
+            readonly one: "{{count}} waiting for you";
+            readonly other: "{{count}} waiting for you";
+        };
+        readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
+        readonly "orgs.openOrg": "Open organization";
+        readonly "orgs.devices.filterAll": "All";
+        readonly "orgs.devices.filterNormal": "Devices";
+        readonly "orgs.devices.filterSandbox": "Sandboxes";
+        readonly "orgs.devices.searchPlaceholder": "Search devices or sandboxes…";
+        readonly "orgs.devices.addDevice": "Add device";
+        readonly "orgs.devices.addTitle": "Add a device to {{org}}";
+        readonly "orgs.devices.editCeilingTitle": "Edit access ceiling for {{device}}";
+        readonly "orgs.devices.editCeilingMenu": "Edit ceiling…";
+        readonly "orgs.devices.configurePolicyMenu": "Visibility & permissions…";
+        readonly "orgs.devices.configurePolicyTitle": "Visibility & permissions — {{device}}";
+        readonly "orgs.devices.removeMenu": "Remove from organization…";
+        readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
+        readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
+        readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
+        readonly "orgs.devices.removeConfirm": "Remove";
+        readonly "orgs.devices.typeDevice": "Device";
+        readonly "orgs.devices.typeSandbox": "Sandbox";
+        readonly "orgs.devices.visAllMembers": "All members";
+        readonly "orgs.devices.visProjects": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "orgs.devices.visMembers": {
+            readonly one: "{{count}} member";
+            readonly other: "{{count}} members";
+        };
+        readonly "orgs.devices.visAllLabel": "All org members";
+        readonly "orgs.devices.visProjectsLabel": "Specific projects";
+        readonly "orgs.devices.visMembersLabel": "Specific members";
+        readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
+        readonly "orgs.devices.tagControl": "Threads: work";
+        readonly "orgs.devices.tagRead": "Threads: read";
+        readonly "orgs.devices.tagFilesRead": "Files: read";
+        readonly "orgs.devices.tagFilesWrite": "Files: write";
+        readonly "orgs.devices.tagCreateThreads": "New threads";
+        readonly "orgs.devices.tagTerminal": "Terminal";
+        readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+        readonly "orgs.devices.openDevice": "Open {{device}}";
+        readonly "orgs.devices.ownerYou": "Your device";
+        readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+        readonly "orgs.devices.scopeLabel": "The organization may use";
+        readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+        readonly "orgs.kpiDevicesNone": "No devices yet";
+        readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+        readonly "orgs.devices.allowTerminal": "Allow terminal";
+        readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+        readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+        readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+        readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
+        readonly "orgs.devices.selectDevice": "Device";
+        readonly "orgs.devices.chooseDevice": "Choose one of your devices";
+        readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
+        readonly "orgs.devices.ceilingHeading": "Owner access ceiling";
+        readonly "orgs.devices.ceilingHint": "Organization admins can grant permissions up to this ceiling, never above it.";
+        readonly "orgs.devices.initialVisibility": "Initial visibility";
+        readonly "orgs.devices.visibilityHeading": "Who can see and access this device";
+        readonly "orgs.devices.defaultPermissions": "Default permissions";
+        readonly "orgs.devices.ceilingSummary": "Owner ceiling: {{summary}}";
+        readonly "orgs.devices.selectProjects": "Projects";
+        readonly "orgs.devices.selectMembers": "Members";
+        readonly "orgs.devices.overridesHeading": "Per-member overrides";
+        readonly "orgs.devices.overridesHint": "Deny a specific member or give them custom permissions within the owner's ceiling.";
+        readonly "orgs.devices.addOverride": "Add override";
+        readonly "orgs.devices.overrideDeny": "Deny access";
+        readonly "orgs.devices.overrideCustom": "Custom permissions";
+        readonly "orgs.devices.savePolicy": "Sign & save policy";
+        readonly "orgs.devices.saveDevice": "Sign & add device";
+        readonly "orgs.devices.saveCeiling": "Sign & update ceiling";
+        readonly "orgs.devices.emptyTitle": "No devices or sandboxes yet";
+        readonly "orgs.devices.emptyHint": "Add one of your devices to share it with the organization, or create an org sandbox.";
+        readonly "orgs.devices.noMatches": "No devices match the current filter.";
+        readonly "orgs.devices.viaOrg": "via {{org}}";
+        readonly "orgs.devices.throughOrgs": "Through organizations";
+        readonly "orgs.devices.switcherViaOrg": "{{org}} · {{owner}}";
+        readonly "orgs.devices.signerNotCurrent": "Policy signer is no longer an admin. Save policy again to restore member access.";
+        readonly "orgs.members.searchPlaceholder": "Search members or invitations…";
+        readonly "orgs.members.filterAll": "All";
+        readonly "orgs.members.filterAdmins": "Admins";
+        readonly "orgs.members.filterMembers": "Members";
+        readonly "orgs.members.filterPending": "Pending";
+        readonly "orgs.members.inviteButton": "Invite member";
+        readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
+        readonly "orgs.members.showMyCode": "Show my safety code";
+        readonly "orgs.members.noMatches": "No members match your filter.";
+        readonly "orgs.members.pendingEmpty": "No pending invitations.";
+        readonly "orgs.members.statusKeyChanged": "Key changed";
+        readonly "orgs.members.statusActive": "Verified";
+        readonly "orgs.members.adminInvitation": "Admin invitation";
+        readonly "orgs.projects.openPage": "Open project";
+        readonly "orgs.projects.manageMembers": "Manage members";
+        readonly "orgs.projects.hideMembers": "Hide members";
+        readonly "orgs.projects.channelCount": {
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
+        };
+        readonly "orgs.activity.filterAll": "All";
+        readonly "orgs.activity.filterMembers": "Members";
+        readonly "orgs.activity.filterDevices": "Devices";
+        readonly "orgs.activity.filterSandboxes": "Sandboxes";
+        readonly "orgs.activity.filterProjects": "Projects";
+        readonly "orgs.activity.noMatches": "No activity in this category yet.";
+        readonly "orgs.audit.org_device_added": "{{actor}} added a device to the organization";
+        readonly "orgs.audit.org_device_updated": "{{actor}} updated a device's organization access ceiling";
+        readonly "orgs.audit.org_device_policy_updated": "{{actor}} updated a device's visibility and permissions";
+        readonly "orgs.audit.org_device_removed": "{{actor}} removed a device from the organization";
+        readonly "orgs.audit.sandbox_created": "{{actor}} created a sandbox";
+        readonly "orgs.audit.sandbox_reassigned": "{{actor}} reassigned a sandbox";
+        readonly "orgs.audit.sandbox_closed": "{{actor}} closed a sandbox";
+        readonly "orgs.audit.sandbox_deleted": "{{actor}} deleted a sandbox";
+        readonly "orgs.audit.provisioner_designated": "{{actor}} designated a sandbox provisioner";
+        readonly "orgs.audit.provisioner_removed": "{{actor}} removed the sandbox provisioner";
+        readonly "orgs.audit.channel_opened": "{{actor}} opened a project messaging channel";
+        readonly "orgs.audit.channel_revoked": "{{actor}} revoked a project messaging channel";
+        readonly "orgs.settings.infoTitle": "Organization profile";
+        readonly "orgs.settings.infoLead": "Update the organization's display name.";
+        readonly "orgs.settings.nameLabel": "Organization name";
+        readonly "orgs.settings.saveName": "Save name";
+        readonly "orgs.settings.saved": "Saved";
+        readonly "orgs.settings.securityTitle": "Security & verification";
+        readonly "orgs.settings.requireSafetyCode": "Require safety code verification for new members";
+        readonly "orgs.settings.requireSafetyCodeHint": "Both the invitee and an approving admin must compare safety codes before joining.";
+        readonly "orgs.settings.safetyCodeReadOnlyOn": "Safety code verification is required for new invitations.";
+        readonly "orgs.settings.safetyCodeReadOnlyOff": "Safety code verification is optional for new invitations.";
+        readonly "orgs.settings.mySafetyCodeTitle": "Your account safety code";
+        readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
+        readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
+        readonly "orgs.settings.dangerTitle": "Danger zone";
+        readonly "orgs.settings.leaveDescription": "Leave this organization and give up membership in all of its projects.";
+        readonly "orgs.settings.leaveLastAdminHint": "You are the only admin. Promote another member to admin before leaving, or close the organization below.";
+        readonly "orgs.settings.closeOrg": "Close organization";
+        readonly "orgs.settings.closeOrgDescription": "Sign a final closing admin list. All projects and org devices immediately stop granting access; this cannot be undone.";
+        readonly "orgs.settings.closeOrgTitle": "Close {{org}} permanently?";
+        readonly "orgs.settings.closeOrgBody": "You will sign a closing roster revision with your account key. Every project and org device stops granting access immediately, and the organization cannot be reopened.";
         readonly "plane.name": string;
         readonly "plane.description": string;
         readonly "plane.noDevice": string;
@@ -19480,7 +20924,6 @@ declare const resources: {
         readonly "workbench.webPanelNotInstalled": "{{panel}} is not installed on this device. Install it in Settings → Plugins.";
         readonly "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.";
         readonly "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.";
-        readonly "workbench.webPanelEnvironment": "{{panel}} is not available in threads that run in an isolated environment.";
         readonly "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.";
         readonly "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.";
         readonly "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.";
@@ -19887,7 +21330,7 @@ declare const resources: {
         readonly "sharing.shareWorkspace": "Share workspace";
         readonly "sharing.shareThread": "Share thread";
         readonly "sharing.noTerminalForShares": "People you share with never get a terminal.";
-        readonly "sharing.pageTabs": "Devices and sharing";
+        readonly "sharing.pageTabs": "Devices, sharing, and organizations";
         readonly "sharing.tabSharing": "Sharing";
         readonly "sharing.toReview": "{{count}} to review";
         readonly "sharing.direction": "Direction";
@@ -19993,6 +21436,12 @@ declare const resources: {
         readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
         readonly "sharing.copyCode": "Copy safety code";
         readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
+        readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
+        readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
+        readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+        readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+        readonly "sharing.invitationPageTitle": "{{name}} invited you";
+        readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
         readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
         readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
         readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -21481,7 +22930,7 @@ declare const resources: {
         readonly "devices.signInDetails": "Details";
         readonly "devices.signInDetailsEnded": "Command exited.";
         readonly "devices.signInDone": "Done";
-        readonly "devices.antigravityFileSignInLabel": "Keep sign-in in a file (lets isolated environments use it)";
+        readonly "devices.antigravityFileSignInLabel": "Keep sign-in in a file (lets sandboxes mount it)";
         readonly "devices.antigravityFileSignInTradeoff": "The file holds an OAuth token with broad Google Cloud access, stored with 0600 permissions in ~/.gemini/antigravity-cli/.";
         readonly "devices.antigravitySignInLocationLabel": "Sign-in storage";
         readonly "devices.antigravityLocationKeyring": "OS keyring";
@@ -21490,7 +22939,7 @@ declare const resources: {
         readonly "devices.antigravityLocationNone": "Not signed in";
         readonly "devices.antigravityKeyringNeedsFileSignIn": "File mode cannot see your existing keyring sign-in. Sign in once to save credentials to the file.";
         readonly "devices.antigravityFileModeNeedsSignIn": "No sign-in file found yet. Sign in once to save credentials to the file.";
-        readonly "devices.antigravityEnvVarIgnored": "Antigravity signed in without creating the token file. This version of agy may no longer honor AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true, so isolated environments cannot mount it.";
+        readonly "devices.antigravityEnvVarIgnored": "Antigravity signed in without creating the token file. This version of agy may no longer honor AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true, so sandboxes cannot mount it.";
         readonly "devices.antigravitySaved": "Saved";
         readonly "devices.harnessComponents": "{{value1}} components";
         readonly "devices.commandLineTool": "Command-line tool";
@@ -24956,6 +26405,94 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "inbox.title": string;
+        "inbox.open": string;
+        "inbox.openWithUnread": {
+            one: string;
+            other: string;
+        };
+        "inbox.chipLabel": {
+            one: string;
+            other: string;
+        };
+        "inbox.close": string;
+        "inbox.refresh": string;
+        "inbox.loadFailed": string;
+        "inbox.actionFailed": string;
+        "inbox.tabActionable": string;
+        "inbox.tabHistory": string;
+        "inbox.emptyActionableTitle": string;
+        "inbox.emptyActionableBody": string;
+        "inbox.emptyHistoryTitle": string;
+        "inbox.emptyHistoryBody": string;
+        "inbox.accept": string;
+        "inbox.decline": string;
+        "inbox.approve": string;
+        "inbox.accepting": string;
+        "inbox.declining": string;
+        "inbox.approving": string;
+        "inbox.finishSetup": string;
+        "inbox.finishingSetup": string;
+        "inbox.signGenesis": string;
+        "inbox.signingGenesis": string;
+        "inbox.openOrg": string;
+        "inbox.openSandbox": string;
+        "inbox.openDevices": string;
+        "inbox.kind.share_invite": string;
+        "inbox.kind.grant_invite": string;
+        "inbox.kind.share_confirm": string;
+        "inbox.kind.org_invite": string;
+        "inbox.kind.org_invite_approve": string;
+        "inbox.kind.org_genesis": string;
+        "inbox.kind.org_admin_invite": string;
+        "inbox.kind.sandbox_invite": string;
+        "inbox.kind.project_approval": string;
+        "inbox.status.pending": string;
+        "inbox.status.accepted": string;
+        "inbox.status.accepted_waiting_confirm": string;
+        "inbox.status.accepted_waiting_approval": string;
+        "inbox.status.approved": string;
+        "inbox.status.enrolled": string;
+        "inbox.status.declined": string;
+        "inbox.status.cancelled": string;
+        "inbox.status.revoked": string;
+        "inbox.status.expired": string;
+        "inbox.status.closed": string;
+        "inbox.shareInviteFrom": string;
+        "inbox.shareConfirmFor": string;
+        "inbox.shareConfirmOffline": string;
+        "inbox.shareAcceptedWaitOwner": string;
+        "inbox.orgInviteFrom": string;
+        "inbox.orgInviteNoActor": string;
+        "inbox.orgInviteSafetyHint": string;
+        "inbox.orgInviteApproveFor": string;
+        "inbox.orgGenesisTitle": string;
+        "inbox.orgGenesisBody": string;
+        "inbox.orgAdminInviteFrom": string;
+        "inbox.orgAdminInviteNoActor": string;
+        "inbox.orgAdminInviteBody": string;
+        "inbox.sandboxInviteTitle": string;
+        "inbox.sandboxInviteFrom": string;
+        "inbox.sandboxDeclineTitle": string;
+        "inbox.sandboxDeclineBody": string;
+        "inbox.sandboxProvisionerOffline": string;
+        "inbox.sandboxDeviceOffline": string;
+        "inbox.projectApprovalTitle": string;
+        "inbox.projectApprovalMeta": string;
+        "inbox.projectDeclineConfirmTitle": string;
+        "inbox.projectDeclineConfirmBody": string;
+        "inbox.fromActor": string;
+        "inbox.onDevice": string;
+        "inbox.waitingOwnerCheck": string;
+        "inbox.waitingAdminApproval": string;
+        "inbox.unlockAccountHint": string;
+        "inbox.shareStartedTitle": string;
+        "inbox.shareAcceptedBy": string;
+        "inbox.shareDeclinedBy": string;
+        "inbox.shareConfirmedFor": string;
+        "inbox.orgAdminInviteAnswered": string;
+        "inbox.accessRead": string;
+        "inbox.accessControl": string;
         "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
         "tour.openWorkspaces": "前往工作区";
         "tour.openDevices": "前往设备管理";
@@ -25180,19 +26717,18 @@ declare const resources: {
         "environments.dokploy.dockerUnavailable": "本机 Docker 不可用";
         "environments.dokploy.dockerReady": "本机 Docker 可用";
         "environments.dokploy.connectAction": "一键连接";
-        "environments.dokploy.reconnectAction": "重新连接";
         "environments.dokploy.installAction": "安装 Dokploy";
         "environments.dokploy.updateAction": "更新到 {{value1}}";
         "environments.dokploy.updateAvailable": "有可用更新（{{value1}}）";
         "environments.dokploy.notInstalledHint": "未在此设备上检测到 Dokploy。可在 Linux 上一键安装，或在「高级设置」中连接远程实例。";
         "environments.dokploy.stoppedHint": "此设备已安装 Dokploy，但当前未运行。启动 Dokploy 服务后刷新。";
         "environments.dokploy.unsupportedHint": "检测到的 Dokploy {{value1}} 不在已验证范围（{{value2}}）内。请先更新至 {{value3}} 再连接。";
-        "environments.dokploy.runningUnconnectedHint": "本机 Dokploy 正在运行。粘贴一次 API 密钥即可自动创建 Pockymoe 专用项目并开始使用隔离环境。";
+        "environments.dokploy.runningUnconnectedHint": "本机 Dokploy 正在运行。粘贴一次 API 密钥即可自动创建 Pockymoe 专用项目并开始创建持久沙盒。";
         "environments.dokploy.installTitle": "在此 Linux 设备上安装 Dokploy？";
         "environments.dokploy.installBody": "将在本机运行官方 Dokploy 安装脚本并在下方显示日志。需要本机 Docker 权限。";
         "environments.dokploy.installConfirm": "安装 Dokploy";
         "environments.dokploy.updateTitle": "将本机 Dokploy 更新到 {{value1}}？";
-        "environments.dokploy.updateBody": "将更新本机 Dokploy Swarm 服务至已验证镜像。更新期间，运行中的 Dokploy 服务与隔离环境可能会重启。";
+        "environments.dokploy.updateBody": "将更新本机 Dokploy Swarm 服务至已验证镜像。更新期间，运行中的 Dokploy 服务可能会重启。";
         "environments.dokploy.updateConfirm": "更新 Dokploy";
         "environments.dokploy.commandLabel": "执行命令";
         "environments.dokploy.jobRunning": "正在执行{{value1}}…";
@@ -25202,7 +26738,6 @@ declare const resources: {
         "environments.dokploy.jobActionUpdate": "更新 Dokploy";
         "environments.dokploy.jobActionPullImage": "拉取镜像";
         "environments.dokploy.jobLogs": "查看日志";
-        "environments.dokploy.jobConflict": "已有另一个 Dokploy 管理任务正在运行。";
         "environments.connect.title": "一键连接本机 Dokploy";
         "environments.connect.subtitle": "检测到地址：{{value1}}";
         "environments.connect.description": "粘贴一次 Dokploy API 密钥。Pockymoe 会自动查找或创建专用的 Pockymoe 项目，并填入合理的默认设置。";
@@ -25210,35 +26745,22 @@ declare const resources: {
         "environments.connect.apiKeyPlaceholder": "粘贴 API 密钥";
         "environments.connect.apiKeyHint": "仅写入。不会再次显示，也不会保存在浏览器中。";
         "environments.connect.createKeyLink": "去 Dokploy 创建";
-        "environments.connect.openExternalTitle": "在新标签页打开本机 Dokploy？";
-        "environments.connect.openExternalBody": "将打开 {{value1}}，可在个人资料页创建 API 密钥。";
-        "environments.connect.openExternalConfirm": "打开 Dokploy";
         "environments.connect.submit": "连接";
         "environments.connect.connecting": "连接中…";
-        "environments.connect.failed": "无法连接 Dokploy。请确认 API 密钥有效且 Dokploy 可访问。";
         "environments.advanced.heading": "高级设置";
-        "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录与设备资源预算。";
-        "environments.advanced.imageLabel": "环境镜像";
+        "environments.advanced.summary": "远程 Dokploy 地址、沙盒镜像、允许挂载根目录与设备资源预算。";
+        "environments.advanced.imageLabel": "沙盒镜像";
         "environments.advanced.imagePulled": "本地已拉取";
         "environments.advanced.imageNotPulled": "本地未拉取";
         "environments.advanced.pullImage": "拉取";
         "environments.advanced.pulling": "拉取中…";
-        "environments.advanced.pullTitle": "拉取环境镜像？";
+        "environments.advanced.pullTitle": "拉取沙盒镜像？";
         "environments.advanced.pullBody": "将使用本机 Docker 拉取 {{value1}}。";
         "environments.advanced.addManual": "手动添加连接";
-        "environments.create.title": "新建隔离环境";
-        "environments.create.subtitle": "所有选项均可留空，直接点击「创建」即可使用默认设置。";
-        "environments.create.workspaceLabel": "工作区";
-        "environments.create.workspaceMountNote": "默认读写挂载";
         "environments.create.nameLabel": "名称（可选）";
-        "environments.create.namePlaceholder": "留空自动按工作区生成";
-        "environments.create.limitsLabel": "资源上限（可选）";
         "environments.create.cpuLabel": "CPU（核）";
         "environments.create.memoryLabel": "内存（GiB）";
         "environments.create.defaultPlaceholder": "默认 {{value1}}";
-        "environments.create.diskLabel": "磁盘";
-        "environments.create.diskUnlimited": "默认使用可用空间（不预分配）";
-        "environments.create.diskNote": "Docker 绑定存储不支持磁盘硬配额。CPU 和内存留空时沿用连接默认值并保持强制 cgroup 隔离。";
         "environments.create.limitsInvalid": "CPU 和内存请填正数，或留空使用默认值。";
         "environments.create.mountsLabel": "映射目录";
         "environments.create.addDirectory": "添加目录";
@@ -25251,14 +26773,13 @@ declare const resources: {
         "environments.create.pathExists": "目录存在且允许挂载。";
         "environments.create.pathNotFound": "此设备上不存在该目录。";
         "environments.create.pathNotDirectory": "该路径不是目录。";
-        "environments.create.pathForbidden": "受保护路径，禁止挂载到隔离环境。";
+        "environments.create.pathForbidden": "受保护路径，不能挂载到沙盒。";
         "environments.create.pathInvalid": "请输入绝对目录路径。";
         "environments.create.pathOutsideRoots": "不在允许挂载的根目录内。";
         "environments.create.allowRootAction": "允许此目录";
         "environments.create.allowRootTitle": "允许挂载此目录？";
-        "environments.create.allowRootBody": "将把 {{value1}} 加入此连接的允许挂载根目录，之后此设备上的隔离环境可以挂载其下的目录。";
+        "environments.create.allowRootBody": "将把 {{value1}} 加入此连接的允许挂载根目录，之后此设备上的沙盒可以挂载其下的目录。";
         "environments.create.allowRootConfirm": "允许此目录";
-        "environments.create.allowRootSuccess": "已加入允许挂载根目录。";
         "environments.create.signInLabel": "登录状态映射（可选）";
         "environments.create.signInHint": "仅显示本机已安装的工具。直接绑定挂载原登录文件，不复制密钥内容。";
         "environments.create.signInEmpty": "未在此设备上检测到已安装的工具登录状态。";
@@ -25277,17 +26798,53 @@ declare const resources: {
         "environments.create.signInSshUnusableKey": "{{value1}} 无法挂载";
         "environments.create.signInSshKeyLabel": "SSH 密钥";
         "environments.create.submit": "创建";
-        "environments.create.submitAndSwitch": "创建并切换";
         "environments.create.creating": "创建中…";
-        "environments.card.createdByAgent": "智能体创建";
         "environments.card.signInBadge": "挂载了 {{value1}} 登录";
         "environments.card.extraMounts": "附加映射目录";
         "environments.card.signInMounts": "挂载的登录态";
-        "environments.card.unassigned": "未绑定线程";
-        "environments.list.emptySimple": "还没有隔离环境。可在此处或线程中新建，也可由智能体通过 pockymoe env create 直接创建。";
-        "environments.dock.connectLocalHint": "检测到本机 Dokploy 正在运行，一键连接后即可新建隔离环境。";
-        "environments.dock.unassignedHeading": "可用于此工作区的环境";
-        "environments.dock.directCliEmpty": "本机线程的智能体可通过 pockymoe env create 直接创建隔离环境，无需审批。";
+        "environments.sandbox.heading": "持久沙盒";
+        "environments.sandbox.newAction": "新建持久沙盒";
+        "environments.sandbox.empty": "还没有持久沙盒。可在此新建独立 Linux 沙盒，或运行 pockymoe sandbox create。";
+        "environments.sandbox.createTitle": "新建持久沙盒";
+        "environments.sandbox.createSubtitle": "由 Dokploy 管理的持久独立 Linux 容器，内置独立 Pockymoe 实例。宿主机 Supervisor 重启或升级不会中断或重建。";
+        "environments.sandbox.connectionLabel": "Dokploy 连接";
+        "environments.sandbox.namePlaceholder": "例如 dev-box";
+        "environments.sandbox.sizeLabel": "规格";
+        "environments.sandbox.sizeCustom": "自定义";
+        "environments.sandbox.profileLabel": "权限配置";
+        "environments.sandbox.profileStandard": "标准开发 · 允许 sudo";
+        "environments.sandbox.profileStandardHint": "默认以 UID 1000 运行，容器内可无限制使用 sudo 并持久安装软件包（不使用 --privileged）。";
+        "environments.sandbox.profileLocked": "锁定 · 只读";
+        "environments.sandbox.profileLockedHint": "只读根文件系统并启用 no-new-privileges（自动禁用 sudo）。";
+        "environments.sandbox.allowTunLabel": "允许虚拟网卡（TUN / Tailscale）";
+        "environments.sandbox.allowTunHint": "添加 NET_ADMIN 与 /dev/net/tun（不使用 --privileged），支持原生 Tailscale 或 WireGuard。仅标准开发配置可用。";
+        "environments.sandbox.relaySectionLabel": "Relay 设备注册（可选）";
+        "environments.sandbox.relaySectionHint": "可选。粘贴「设备 → 添加设备」显示的命令（你的账户或朋友的账户都可以），沙盒启动后会作为该账户的设备接入 Relay。留空则只在 Dokploy 中运行。";
+        "environments.sandbox.relayCommandLabel": "添加设备命令";
+        "environments.sandbox.relayCommandPlaceholder": "粘贴「添加设备」显示的命令…";
+        "environments.sandbox.startImmediately": "创建后启动";
+        "environments.sandbox.remoteMountsDisabled": "宿主机目录与登录态挂载仅支持本机 Dokploy 连接。";
+        "environments.sandbox.badgeStandard": "标准开发 · sudo";
+        "environments.sandbox.badgeLocked": "锁定";
+        "environments.sandbox.badgeTun": "TUN";
+        "environments.sandbox.badgeOrg": "组织沙盒";
+        "environments.sandbox.badgeStandalone": "独立沙盒";
+        "environments.sandbox.badgeRelay": "已配置 Relay";
+        "environments.sandbox.badgeLocal": "仅本地";
+        "environments.sandbox.deleteTitle": "删除持久沙盒 {{value1}}？";
+        "environments.sandbox.deleteBody": "将停止并移除 Dokploy 容器以及状态卷和工作卷（不会删除宿主机挂载目录）。此操作无法撤销。";
+        "environments.sandbox.deleteConfirm": "删除沙盒";
+        "environments.sandbox.rebuildTitle": "重建持久沙盒 {{value1}}？";
+        "environments.sandbox.rebuildBody": "将按镜像重新创建容器，同时保留状态卷和工作卷；容器内正在运行的进程会停止。";
+        "environments.sandbox.rebuildConfirm": "重建";
+        "environments.sandbox.volumesLabel": "持久卷";
+        "environments.sandbox.persistentNote": "独立持久容器，宿主机 Supervisor 重启不会中断。";
+        "environments.sandbox.sizeLine": "{{cpu}} 核 · {{memory}} GiB";
+        "environments.sandbox.diskNote": "持久卷没有磁盘硬配额，使用 Dokploy 主机的可用空间。";
+        "environments.sandbox.mountsHint": "挂载到沙盒内相同的绝对路径，只能来自此连接允许的根目录。";
+        "environments.sandbox.relayParsed": "将作为设备接入 {{value1}}";
+        "environments.sandbox.relayParsedBound": "将作为设备接入 {{value1}}，并绑定账户密钥";
+        "environments.sandbox.relayCommandInvalid": "无法识别。请粘贴「添加设备」显示的完整命令。";
         "projects.title": string | {
             one: string;
             other: string;
@@ -26620,6 +28177,70 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "sandboxes.importKeyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyLabel": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyFile": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyNote": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importingKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.keyImported": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyTooLarge": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyUnreadable": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyUpdateDevice": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importReplaceBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importReplaceBodyUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscardTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscardBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscard": string | {
+            one: string;
+            other: string;
+        };
         "sandboxes.noRepositories": string | {
             one: string;
             other: string;
@@ -27080,6 +28701,10 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "sandboxes.error.ssh_key_passphrase": string | {
+            one: string;
+            other: string;
+        };
         "sandboxes.error.enrollment_failed": string | {
             one: string;
             other: string;
@@ -27169,6 +28794,58 @@ declare const resources: {
             other: string;
         };
         "sandboxes.review.baseSize": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profile": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileStandard": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileLocked": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileStandardHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileLockedHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.allowTun": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.allowTunHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.badgeStandard": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.badgeLocked": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.badgeTun": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.profileStandard": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.profileStandardTun": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.profileLocked": string | {
             one: string;
             other: string;
         };
@@ -28200,6 +29877,594 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "orgs.adminInviteSent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.genesis_declined": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.admin_invitation_required": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.device_in_other_org": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_attached": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.sandbox_device": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.stale_policy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabSettings": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.deviceCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevicesSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiMembersSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiProjectsSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitations": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitationsSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noOrgsHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterNormal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.searchPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.editCeilingTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.editCeilingMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.configurePolicyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.configurePolicyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeBodyOwner": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeBodyAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeConfirm": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.typeDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.typeSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAllMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAllLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visProjectsLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visMembersLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAssigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagControl": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagRead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagFilesRead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagFilesWrite": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagCreateThreads": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagTerminal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visUnconfigured": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.openDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerYou": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerOther": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.scopeLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.terminalWarning": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevicesNone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitationsNone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalCeilingHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalBlockedByCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalNeedsControl": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.createBlockedByCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.chooseDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.noOwnedDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.initialVisibility": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visibilityHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.defaultPermissions": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingSummary": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overridesHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overridesHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addOverride": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overrideDeny": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overrideCustom": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.savePolicy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.saveDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.saveCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.emptyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.emptyHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.viaOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.throughOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.switcherViaOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.signerNotCurrent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.searchPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterPending": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.inviteButton": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.inviteTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.showMyCode": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.pendingEmpty": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.statusKeyChanged": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.statusActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.adminInvitation": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.openPage": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.manageMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.hideMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.channelCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterSandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_policy_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_reassigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_deleted": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.provisioner_designated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.provisioner_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.channel_opened": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.channel_revoked": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.infoTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.infoLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.nameLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.saveName": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.saved": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.securityTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.requireSafetyCode": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.requireSafetyCodeHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.safetyCodeReadOnlyOn": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.safetyCodeReadOnlyOff": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.mySafetyCodeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.provisionerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.provisionerLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.dangerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.leaveDescription": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.leaveLastAdminHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgDescription": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgBody": string | {
+            one: string;
+            other: string;
+        };
         "plane.name": string;
         "plane.description": string;
         "plane.noDevice": string;
@@ -29044,7 +31309,6 @@ declare const resources: {
         "workbench.webPanelNotInstalled": "这台设备还没有安装 {{panel}}。请在「设置 → 插件」里安装。";
         "workbench.webPanelInstalling": "这台设备正在安装 {{panel}}，请稍后再试。";
         "workbench.webPanelDisabled": "这个线程关闭了 {{panel}}。";
-        "workbench.webPanelEnvironment": "在隔离环境里运行的线程不能使用 {{panel}}。";
         "workbench.webPanelNeedsRelay": "{{panel}} 要经 Relay 的预览网关打开，这台设备没有。";
         "workbench.deepseekHarnessPluginDescription": "为 DeepSeek Harness 线程提供运行模式、DSH 插件、配置项、命令和 DSH 原生控制台。";
         "workbench.deepseekHarnessNotRunning": "本线程的 DSH 会话尚未运行。";
@@ -29451,7 +31715,7 @@ declare const resources: {
         "sharing.shareWorkspace": "共享工作区";
         "sharing.shareThread": "共享线程";
         "sharing.noTerminalForShares": "共享对象无法使用终端。";
-        "sharing.pageTabs": "设备与共享";
+        "sharing.pageTabs": "设备、共享与组织";
         "sharing.tabSharing": "共享";
         "sharing.toReview": "{{count}} 待处理";
         "sharing.direction": "方向";
@@ -29557,6 +31821,12 @@ declare const resources: {
         "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
         "sharing.copyCode": "复制安全码";
         "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
+        "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
+        "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
+        "sharing.attentionWaitingAccept": "等待对方接受";
+        "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+        "sharing.invitationPageTitle": "{{name}} 邀请了你";
+        "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
         "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
         "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
         "settings.pricesSyncedAt": "价格上次同步：{{value1}}";
@@ -31045,7 +33315,7 @@ declare const resources: {
         "devices.signInDetails": "详细信息";
         "devices.signInDetailsEnded": "命令已结束。";
         "devices.signInDone": "完成";
-        "devices.antigravityFileSignInLabel": "将登录保存在文件中（供隔离环境使用）";
+        "devices.antigravityFileSignInLabel": "将登录保存在文件中（供沙盒挂载）";
         "devices.antigravityFileSignInTradeoff": "该文件保存具有较广 Google Cloud 访问权限的 OAuth 令牌，以 0600 权限存放在 ~/.gemini/antigravity-cli/ 中。";
         "devices.antigravitySignInLocationLabel": "登录存储位置";
         "devices.antigravityLocationKeyring": "系统密钥环";
@@ -31054,7 +33324,7 @@ declare const resources: {
         "devices.antigravityLocationNone": "未登录";
         "devices.antigravityKeyringNeedsFileSignIn": "文件模式无法读取系统密钥环中的现有登录。请重新登录一次，将凭据保存到文件。";
         "devices.antigravityFileModeNeedsSignIn": "尚未检测到登录文件。请登录一次以将凭据保存到文件。";
-        "devices.antigravityEnvVarIgnored": "Antigravity 已完成登录但未生成令牌文件。当前版本的 agy 可能已不再支持 AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true，隔离环境将无法挂载该登录。";
+        "devices.antigravityEnvVarIgnored": "Antigravity 已完成登录但未生成令牌文件。当前版本的 agy 可能已不再支持 AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true，沙盒将无法挂载该登录。";
         "devices.antigravitySaved": "已保存";
         "devices.harnessComponents": "{{value1}} 组件";
         "devices.commandLineTool": "命令行工具";

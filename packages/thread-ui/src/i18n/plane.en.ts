@@ -208,7 +208,7 @@ export const planeEn = {
   "plane.projectsUnreadable": "{{count}} not readable with this key",
   "plane.queryTitle": "Agent queries",
   "plane.agentQuery": "Let agents on this device query Plane",
-  "plane.agentQueryHint": "Threads on this device can find and read work items with pockymoe plane query and pockymoe plane show. They read the plugin's local copy of the projects above and never see the API key. Shared threads, isolated environments and other devices cannot.",
+  "plane.agentQueryHint": "Threads on this device can find and read work items with pockymoe plane query and pockymoe plane show. They read the plugin's local copy of the projects above and never see the API key. Shared threads and other devices cannot.",
   "plane.agentQueryNeedsApi": "Queries need the Plane API source",
   "plane.indexReconcileMinutes": "Check for deleted work items every (minutes)",
   "plane.indexReconcileMinutesHint": "{{min}}–{{max}}. Plane does not report deletions; each check costs one request per project, plus one per module.",

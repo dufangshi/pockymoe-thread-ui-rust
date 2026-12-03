@@ -52,22 +52,23 @@ afterEach(() => {
 describe('phone top bar without the dock', () => {
   beforeEach(() => { phoneDock = false; });
 
-  it('keeps every control in the Classic top bar', () => {
+  it('keeps Chat and the device monitor in the Classic top bar without a duplicate Home icon', () => {
     render();
-    expect(topbar().querySelector('a[href="/workspaces"]')).not.toBeNull();
+    expect(topbar().querySelector('a[href="/workspaces"]')).toBeNull();
+    expect(host.querySelector('[data-icon="home"]')).toBeNull();
     expect(topbar().querySelector('button[aria-label="Chat"]')).not.toBeNull();
     expect(topbar().querySelector('button[aria-label="Device monitor"]')).not.toBeNull();
     expect(drawer().querySelector('.matter-drawer-home')).toBeNull();
   });
 
-  it('moves Home into the drawer for themes with phone drawer tools and keeps the device monitor in the top bar', () => {
+  it('drops Chat from the top bar for themes with phone drawer tools and keeps the device monitor', () => {
     document.documentElement.dataset.themeFeatures = 'workbench.phoneDrawerTools';
     render();
     expect(topbar().querySelector('a[href="/workspaces"]')).toBeNull();
-    expect(host.querySelectorAll('a[href="/workspaces"]')).toHaveLength(1);
+    expect(host.querySelector('[data-icon="home"]')).toBeNull();
     expect(topbar().querySelector('button[aria-label="Device monitor"]')).not.toBeNull();
     expect(host.querySelectorAll('button[aria-label="Device monitor"]')).toHaveLength(1);
-    expect(drawer().querySelector('.matter-drawer-foot a[href="/workspaces"]')?.getAttribute('aria-label')).toBe('All workspaces');
+    expect(drawer().querySelector('.matter-drawer-foot a[href="/workspaces"]')).toBeNull();
     // No Chat button anywhere: Terminal and Files toggle back to the conversation.
     expect(host.querySelector('button[aria-label="Chat"]')).toBeNull();
     expect([...drawer().querySelectorAll('button')].some(button => button.textContent === 'Chat')).toBe(false);
@@ -106,10 +107,10 @@ describe('phone top bar without the dock', () => {
 
   it('follows a live theme feature switch', async () => {
     render();
+    expect(topbar().querySelector('button[aria-label="Chat"]')).not.toBeNull();
     await act(async () => { document.documentElement.dataset.themeFeatures = 'composer.richMenus workbench.phoneDrawerTools'; await Promise.resolve(); });
-    expect(drawer().querySelector('.matter-drawer-foot a[href="/workspaces"]')).not.toBeNull();
+    expect(topbar().querySelector('button[aria-label="Chat"]')).toBeNull();
     await act(async () => { document.documentElement.dataset.themeFeatures = ''; await Promise.resolve(); });
-    expect(drawer().querySelector('.matter-drawer-foot a[href="/workspaces"]')).toBeNull();
     expect(topbar().querySelector('button[aria-label="Chat"]')).not.toBeNull();
   });
 });
@@ -257,7 +258,7 @@ describe('one-handed phone dock', () => {
     expect([...sheet.querySelectorAll('.matter-thread-row')].map(row => row.textContent)).toEqual(['C', 'B', 'A']);
   });
 
-  it('opens a drawer with no heading row, all workspaces at its foot and ordered shortcuts, without a Files button', () => {
+  it('opens a drawer with no heading row and ordered shortcuts, without a Home or Files button', () => {
     const onReorderShortcuts = vi.fn();
     options = { ...baseOptions, onReorderShortcuts, threads: [
       { ...thread('a'), favorite: true }, { ...thread('b'), favorite: true, shortcutOrder: 0 }, thread('c'),
@@ -266,7 +267,8 @@ describe('one-handed phone dock', () => {
     const drawer = host.querySelector('aside.matter-sidebar')!;
     expect(drawer.querySelector('.matter-sidebar-heading')).toBeNull();
     expect(drawer.querySelector('button[aria-label="Open Explorer"]')).toBeNull();
-    expect(drawer.querySelector('.matter-drawer-foot a[aria-label="All workspaces"]')?.getAttribute('href')).toBe('/workspaces');
+    expect(drawer.querySelector('.matter-drawer-foot')).toBeNull();
+    expect(host.querySelector('[data-icon="home"]')).toBeNull();
     // Shortcuts start folded and need no reorder hint.
     const shortcuts = drawer.querySelector<HTMLButtonElement>('button.matter-section-heading')!;
     expect(shortcuts.getAttribute('aria-expanded')).toBe('false');
@@ -303,6 +305,7 @@ describe('one-handed phone dock', () => {
     const more = host.querySelector('section.matter-phone-sheet[aria-label="More actions"]')!;
     expect(more.querySelector('button[aria-label="Open settings"]')).not.toBeNull();
     expect(more.querySelector('button[aria-label="Automations"]')).not.toBeNull();
+    expect(more.querySelector('[data-icon="home"]')).toBeNull();
     expect(more.hasAttribute('inert')).toBe(true);
     act(() => button('More actions')!.click());
     expect(more.hasAttribute('data-open')).toBe(true);
@@ -641,16 +644,23 @@ describe('desktop tabs', () => {
     expect(onCloseTab).toHaveBeenLastCalledWith('local:b');
   });
 
-  it('keeps the sidebar switch, Back and Forward atop the sidebar, then in the tabs row when it folds', () => {
+  it('keeps the sidebar switch, Back and Forward atop the sidebar, then in the tabs row when it folds, while pm brand navigates home', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    const onNavigate = vi.fn();
+    options = { ...baseOptions, onNavigate };
     render();
     const strip = () => host.querySelector('.matter-nav-strip');
     expect(strip()?.parentElement?.classList.contains('matter-sidebar')).toBe(true);
     expect(host.querySelector('nav.matter-rail button[aria-label="Go back"]')).toBeNull();
+    expect(host.querySelector('[data-icon="home"]')).toBeNull();
     act(() => host.querySelector<HTMLButtonElement>('.matter-nav-strip button[aria-expanded]')!.click());
     expect(strip()?.parentElement?.classList.contains('matter-tabs-row')).toBe(true);
-    expect([...strip()!.querySelectorAll('button, a')].map(control => control.getAttribute('aria-label'))).toEqual(['Toggle shortcuts sidebar', 'Go back', 'Go forward', 'Back to workspaces']);
-    expect(strip()!.querySelector('a')?.getAttribute('href')).toBe('/workspaces');
+    expect([...strip()!.querySelectorAll('button, a')].map(control => control.getAttribute('aria-label'))).toEqual(['Toggle shortcuts sidebar', 'Go back', 'Go forward']);
+    expect(strip()!.querySelector('a')).toBeNull();
+    const brand = host.querySelector<HTMLAnchorElement>('.matter-rail a.matter-brand')!;
+    expect(brand.getAttribute('href')).toBe('/workspaces');
+    act(() => brand.click());
+    expect(onNavigate).toHaveBeenCalledWith('/workspaces');
   });
 
   it('offers New thread right after this workspace\'s count', () => {
@@ -734,6 +744,7 @@ describe('persistent routed navigation', () => {
     const frame = host.querySelector<HTMLElement>('.is-navigation-frame')!;
     const width = frame.style.getPropertyValue('--matter-sidebar-width');
     act(() => root.render(page('thread')));
+    expect(frame.style.getPropertyValue('--matter-frame-nav-width')).toBe('110px');
     expect(host.querySelector('.matter-sidebar')).toBe(sidebar);
     expect(scroll.scrollTop).toBe(70);
     expect(frame.style.getPropertyValue('--matter-sidebar-width')).toBe(width);
@@ -743,6 +754,7 @@ describe('persistent routed navigation', () => {
     act(() => fold.click());
     act(() => root.render(page('workspaces')));
     expect(frame.classList.contains('is-sidebar-hidden')).toBe(true);
+    expect(frame.style.getPropertyValue('--matter-frame-nav-width')).toBe('110px');
     expect(host.querySelector('.matter-sidebar')).toBe(sidebar);
     expect(host.textContent).toContain('workspaces content');
   });
@@ -782,4 +794,38 @@ it('uses shortLabel and tooltip on unified tool panels and surfaces attention on
   const tile = host.querySelector<HTMLButtonElement>('.matter-phone-sheet-tools button[aria-label="Thread panel · Schedules · run failed"]')!;
   expect(tile.textContent).toBe('Thread panel');
   expect(tile.getAttribute('title')).toBe('Thread panel (Git · Environments · Schedules) · Schedules · run failed');
+});
+
+describe('inboxSlot', () => {
+  it('renders inboxSlot next to the notification bell on desktop', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    options = { ...baseOptions, inboxSlot: <button data-testid="inbox-chip">3</button> };
+    render();
+    const desktopEnd = host.querySelector('.matter-tabs-end')!;
+    const desktopSlot = desktopEnd.querySelector('.matter-inbox-slot');
+    expect(desktopSlot?.querySelector('[data-testid="inbox-chip"]')?.textContent).toBe('3');
+    expect(desktopSlot?.nextElementSibling?.getAttribute('aria-label')).toContain('Notifications');
+  });
+
+  it('renders inboxSlot next to the notification bell in phone dock topbar', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    phoneDock = true;
+    options = { ...baseOptions, inboxSlot: <button data-testid="inbox-chip">3</button> };
+    render();
+    const dockBar = topbar();
+    const dockSlot = dockBar.querySelector('.matter-inbox-slot');
+    expect(dockSlot?.querySelector('[data-testid="inbox-chip"]')?.textContent).toBe('3');
+    expect(dockSlot?.nextElementSibling?.getAttribute('aria-label')).toContain('Notifications');
+  });
+
+  it('renders inboxSlot next to the notification bell in classic phone topbar', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    phoneDock = false;
+    options = { ...baseOptions, inboxSlot: <button data-testid="inbox-chip">3</button> };
+    render();
+    const classicEnd = topbar().querySelector('.matter-topbar-end')!;
+    const classicSlot = classicEnd.querySelector('.matter-inbox-slot');
+    expect(classicSlot?.querySelector('[data-testid="inbox-chip"]')?.textContent).toBe('3');
+    expect(classicSlot?.nextElementSibling?.getAttribute('aria-label')).toContain('Notifications');
+  });
 });

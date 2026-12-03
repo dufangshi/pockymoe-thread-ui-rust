@@ -1642,18 +1642,21 @@ declare const en: {
         readonly other: "{{count}} projects";
     };
     readonly "orgs.kpiDevices": "Devices & sandboxes";
-    readonly "orgs.kpiDevicesSub": "{{online}} online of {{total}}";
+    readonly "orgs.kpiDevicesSub": "{{online}} online";
     readonly "orgs.kpiMembers": "Members";
-    readonly "orgs.kpiMembersSub": "{{admins}} admins · {{total}} total";
+    readonly "orgs.kpiMembersSub": {
+        readonly one: "{{count}} admin";
+        readonly other: "{{count}} admins";
+    };
     readonly "orgs.kpiProjects": "Projects";
     readonly "orgs.kpiProjectsSub": {
-        readonly one: "{{count}} open project";
-        readonly other: "{{count}} open projects";
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
     };
     readonly "orgs.kpiInvitations": "Pending invitations";
     readonly "orgs.kpiInvitationsSub": {
-        readonly one: "{{count}} awaiting response";
-        readonly other: "{{count}} awaiting response";
+        readonly one: "{{count}} waiting for you";
+        readonly other: "{{count}} waiting for you";
     };
     readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
     readonly "orgs.openOrg": "Open organization";
@@ -1671,7 +1674,7 @@ declare const en: {
     readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
     readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
     readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
-    readonly "orgs.devices.removeConfirm": "Remove device";
+    readonly "orgs.devices.removeConfirm": "Remove";
     readonly "orgs.devices.typeDevice": "Device";
     readonly "orgs.devices.typeSandbox": "Sandbox";
     readonly "orgs.devices.visAllMembers": "All members";
@@ -1687,16 +1690,25 @@ declare const en: {
     readonly "orgs.devices.visProjectsLabel": "Specific projects";
     readonly "orgs.devices.visMembersLabel": "Specific members";
     readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
-    readonly "orgs.devices.tagControl": "Collaborate";
-    readonly "orgs.devices.tagRead": "Read-only";
-    readonly "orgs.devices.tagFilesRead": "Read files";
-    readonly "orgs.devices.tagFilesWrite": "Edit files";
+    readonly "orgs.devices.tagControl": "Threads: work";
+    readonly "orgs.devices.tagRead": "Threads: read";
+    readonly "orgs.devices.tagFilesRead": "Files: read";
+    readonly "orgs.devices.tagFilesWrite": "Files: write";
     readonly "orgs.devices.tagCreateThreads": "New threads";
     readonly "orgs.devices.tagTerminal": "Terminal";
-    readonly "orgs.devices.allowTerminal": "Allow terminal access";
-    readonly "orgs.devices.allowTerminalCeilingHint": "Allows org admins to grant shell/terminal access on this device (ordinary shares and project attachments never grant terminal).";
-    readonly "orgs.devices.allowTerminalBlockedByCeiling": "Disabled: the device owner's ceiling does not allow terminal access.";
-    readonly "orgs.devices.allowTerminalNeedsControl": "Terminal access requires Collaborate (control) thread access.";
+    readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+    readonly "orgs.devices.openDevice": "Open {{device}}";
+    readonly "orgs.devices.ownerYou": "Your device";
+    readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+    readonly "orgs.devices.scopeLabel": "The organization may use";
+    readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+    readonly "orgs.kpiDevicesNone": "No devices yet";
+    readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+    readonly "orgs.devices.allowTerminal": "Allow terminal";
+    readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+    readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+    readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+    readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
     readonly "orgs.devices.selectDevice": "Device";
     readonly "orgs.devices.chooseDevice": "Choose one of your devices";
     readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
@@ -1738,6 +1750,10 @@ declare const en: {
     readonly "orgs.projects.openPage": "Open project";
     readonly "orgs.projects.manageMembers": "Manage members";
     readonly "orgs.projects.hideMembers": "Hide members";
+    readonly "orgs.projects.channelCount": {
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
+    };
     readonly "orgs.activity.filterAll": "All";
     readonly "orgs.activity.filterMembers": "Members";
     readonly "orgs.activity.filterDevices": "Devices";
@@ -11531,6 +11547,38 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "orgs.devices.visUnconfigured": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.openDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerYou": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerOther": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.scopeLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.terminalWarning": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevicesNone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitationsNone": string | {
+        one: string;
+        other: string;
+    };
     "orgs.devices.allowTerminal": string | {
         one: string;
         other: string;
@@ -11544,6 +11592,10 @@ declare const zhCN: {
         other: string;
     };
     "orgs.devices.allowTerminalNeedsControl": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.createBlockedByCeiling": string | {
         one: string;
         other: string;
     };
@@ -11708,6 +11760,10 @@ declare const zhCN: {
         other: string;
     };
     "orgs.projects.hideMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.channelCount": string | {
         one: string;
         other: string;
     };
@@ -19312,18 +19368,21 @@ declare const resources: {
             readonly other: "{{count}} projects";
         };
         readonly "orgs.kpiDevices": "Devices & sandboxes";
-        readonly "orgs.kpiDevicesSub": "{{online}} online of {{total}}";
+        readonly "orgs.kpiDevicesSub": "{{online}} online";
         readonly "orgs.kpiMembers": "Members";
-        readonly "orgs.kpiMembersSub": "{{admins}} admins · {{total}} total";
+        readonly "orgs.kpiMembersSub": {
+            readonly one: "{{count}} admin";
+            readonly other: "{{count}} admins";
+        };
         readonly "orgs.kpiProjects": "Projects";
         readonly "orgs.kpiProjectsSub": {
-            readonly one: "{{count}} open project";
-            readonly other: "{{count}} open projects";
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
         };
         readonly "orgs.kpiInvitations": "Pending invitations";
         readonly "orgs.kpiInvitationsSub": {
-            readonly one: "{{count}} awaiting response";
-            readonly other: "{{count}} awaiting response";
+            readonly one: "{{count}} waiting for you";
+            readonly other: "{{count}} waiting for you";
         };
         readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
         readonly "orgs.openOrg": "Open organization";
@@ -19341,7 +19400,7 @@ declare const resources: {
         readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
         readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
         readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
-        readonly "orgs.devices.removeConfirm": "Remove device";
+        readonly "orgs.devices.removeConfirm": "Remove";
         readonly "orgs.devices.typeDevice": "Device";
         readonly "orgs.devices.typeSandbox": "Sandbox";
         readonly "orgs.devices.visAllMembers": "All members";
@@ -19357,16 +19416,25 @@ declare const resources: {
         readonly "orgs.devices.visProjectsLabel": "Specific projects";
         readonly "orgs.devices.visMembersLabel": "Specific members";
         readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
-        readonly "orgs.devices.tagControl": "Collaborate";
-        readonly "orgs.devices.tagRead": "Read-only";
-        readonly "orgs.devices.tagFilesRead": "Read files";
-        readonly "orgs.devices.tagFilesWrite": "Edit files";
+        readonly "orgs.devices.tagControl": "Threads: work";
+        readonly "orgs.devices.tagRead": "Threads: read";
+        readonly "orgs.devices.tagFilesRead": "Files: read";
+        readonly "orgs.devices.tagFilesWrite": "Files: write";
         readonly "orgs.devices.tagCreateThreads": "New threads";
         readonly "orgs.devices.tagTerminal": "Terminal";
-        readonly "orgs.devices.allowTerminal": "Allow terminal access";
-        readonly "orgs.devices.allowTerminalCeilingHint": "Allows org admins to grant shell/terminal access on this device (ordinary shares and project attachments never grant terminal).";
-        readonly "orgs.devices.allowTerminalBlockedByCeiling": "Disabled: the device owner's ceiling does not allow terminal access.";
-        readonly "orgs.devices.allowTerminalNeedsControl": "Terminal access requires Collaborate (control) thread access.";
+        readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+        readonly "orgs.devices.openDevice": "Open {{device}}";
+        readonly "orgs.devices.ownerYou": "Your device";
+        readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+        readonly "orgs.devices.scopeLabel": "The organization may use";
+        readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+        readonly "orgs.kpiDevicesNone": "No devices yet";
+        readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+        readonly "orgs.devices.allowTerminal": "Allow terminal";
+        readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+        readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+        readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+        readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
         readonly "orgs.devices.selectDevice": "Device";
         readonly "orgs.devices.chooseDevice": "Choose one of your devices";
         readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
@@ -19408,6 +19476,10 @@ declare const resources: {
         readonly "orgs.projects.openPage": "Open project";
         readonly "orgs.projects.manageMembers": "Manage members";
         readonly "orgs.projects.hideMembers": "Hide members";
+        readonly "orgs.projects.channelCount": {
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
+        };
         readonly "orgs.activity.filterAll": "All";
         readonly "orgs.activity.filterMembers": "Members";
         readonly "orgs.activity.filterDevices": "Devices";
@@ -29200,6 +29272,38 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "orgs.devices.visUnconfigured": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.openDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerYou": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerOther": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.scopeLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.terminalWarning": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevicesNone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitationsNone": string | {
+            one: string;
+            other: string;
+        };
         "orgs.devices.allowTerminal": string | {
             one: string;
             other: string;
@@ -29213,6 +29317,10 @@ declare const resources: {
             other: string;
         };
         "orgs.devices.allowTerminalNeedsControl": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.createBlockedByCeiling": string | {
             one: string;
             other: string;
         };
@@ -29377,6 +29485,10 @@ declare const resources: {
             other: string;
         };
         "orgs.projects.hideMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.channelCount": string | {
             one: string;
             other: string;
         };

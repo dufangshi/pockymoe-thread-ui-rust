@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-X3TN7FID.js";
+} from "./chunk-ETJYKKBF.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-PNZVE72G.js";
+} from "./chunk-HSPASIEY.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -74,7 +74,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-WSADJ4W7.js";
+} from "./chunk-MTPF22MF.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -104,7 +104,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-GAMYOUYO.js";
+} from "./chunk-GDKIIBP4.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -33912,6 +33912,7 @@ function ThreadActionsDialog({
     setEditingShare(null);
     setShareScope(defaultScope);
     setCanCreateThreads(false);
+    setOwnProfile(false);
     void onLoadTurns();
   }, [defaultScope, initialMode, onLoadTurns, open]);
   useEffect57(() => {
@@ -34003,10 +34004,13 @@ function ThreadActionsDialog({
       label: shareLabel.trim() || null,
       ...shareScope === "thread" ? {} : { canCreateThreads },
       // An edit that narrows the grant must say so too (docs/account-key-trust.md#grant-values).
-      ...shareScope !== "thread" && ownProfileOffer ? { ownProfile: ownProfileEligible && ownProfile } : {}
+      // A new share gives it only on a device that can (`available`); an edit
+      // keeps what the grant has or takes it away, never adds it unchecked.
+      ...shareScope !== "thread" && ownProfileOffer ? { ownProfile: ownProfileEligible && ownProfile && (ownProfileOffer.available || Boolean(editingShare)) } : {}
     })).then(() => {
       setEditingShare(null);
       setTargetIdentifier("");
+      setOwnProfile(false);
     }).catch(() => {
     });
   }
@@ -34142,7 +34146,7 @@ function ThreadActionsDialog({
                         ] })
                       ] }) : null,
                       ownProfileOffer && ownProfileEligible ? /* @__PURE__ */ jsxs88("label", { className: "matter-share-scope matter-share-new-threads", "data-testid": "share-own-profile", children: [
-                        /* @__PURE__ */ jsx100("input", { type: "checkbox", checked: ownProfile, disabled: busy || !ownProfileOffer.available, onChange: (event) => setOwnProfile(event.target.checked) }),
+                        /* @__PURE__ */ jsx100("input", { type: "checkbox", checked: ownProfile, disabled: busy || !ownProfileOffer.available && !ownProfile, onChange: (event) => setOwnProfile(event.target.checked) }),
                         /* @__PURE__ */ jsxs88("span", { children: [
                           /* @__PURE__ */ jsxs88("strong", { children: [
                             translate("profiles.shareOption"),

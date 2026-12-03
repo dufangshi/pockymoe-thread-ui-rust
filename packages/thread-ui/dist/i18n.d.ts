@@ -1247,10 +1247,11 @@ declare const en: {
     readonly "profiles.readOnlyDisabledUnnamed": "The access of the person whose sign-ins this conversation uses has ended; it is read-only.";
     readonly "profiles.readOnlyDeletedUnnamed": "The setup this conversation runs with was deleted; it is read-only.";
     readonly "profiles.readOnlyMismatchUnnamed": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+    readonly "profiles.readOnlyMineDisabled": "This device no longer gives you your own sign-ins; this conversation is read-only.";
     readonly "profiles.error.profile_mismatch": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
     readonly "profiles.error.profile_disabled": "The sign-ins this conversation runs with are no longer given on this device; it is read-only.";
-    readonly "profiles.error.profile_launch_unavailable": "Conversations with your own sign-ins run on Linux devices only.";
-    readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins: Cursor and Copilot keep their sign-ins in the device's shared keyring.";
+    readonly "profiles.error.profile_launch_unavailable": "This device cannot run conversations with your own sign-ins.";
+    readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins on this device.";
     readonly "profiles.error.profile_key_mismatch": "Your setup on this device belongs to another account key. Ask the owner to delete it.";
     readonly "profiles.error.profile_unavailable": "The device cannot read the setup this conversation runs with.";
     readonly "profiles.error.profile_busy": "A conversation of this setup is running. Stop it first.";
@@ -9790,6 +9791,10 @@ declare const zhCN: {
         other: string;
     };
     "profiles.readOnlyMismatchUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyMineDisabled": string | {
         one: string;
         other: string;
     };
@@ -19804,10 +19809,11 @@ declare const resources: {
         readonly "profiles.readOnlyDisabledUnnamed": "The access of the person whose sign-ins this conversation uses has ended; it is read-only.";
         readonly "profiles.readOnlyDeletedUnnamed": "The setup this conversation runs with was deleted; it is read-only.";
         readonly "profiles.readOnlyMismatchUnnamed": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+        readonly "profiles.readOnlyMineDisabled": "This device no longer gives you your own sign-ins; this conversation is read-only.";
         readonly "profiles.error.profile_mismatch": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
         readonly "profiles.error.profile_disabled": "The sign-ins this conversation runs with are no longer given on this device; it is read-only.";
-        readonly "profiles.error.profile_launch_unavailable": "Conversations with your own sign-ins run on Linux devices only.";
-        readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins: Cursor and Copilot keep their sign-ins in the device's shared keyring.";
+        readonly "profiles.error.profile_launch_unavailable": "This device cannot run conversations with your own sign-ins.";
+        readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins on this device.";
         readonly "profiles.error.profile_key_mismatch": "Your setup on this device belongs to another account key. Ask the owner to delete it.";
         readonly "profiles.error.profile_unavailable": "The device cannot read the setup this conversation runs with.";
         readonly "profiles.error.profile_busy": "A conversation of this setup is running. Stop it first.";
@@ -28346,6 +28352,10 @@ declare const resources: {
             other: string;
         };
         "profiles.readOnlyMismatchUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyMineDisabled": string | {
             one: string;
             other: string;
         };

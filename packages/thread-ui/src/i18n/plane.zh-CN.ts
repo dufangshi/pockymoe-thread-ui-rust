@@ -208,7 +208,7 @@ export const planeZhCN = {
   "plane.projectsUnreadable": "{{count}} 个项目这个密钥读不到",
   "plane.queryTitle": "智能体查询",
   "plane.agentQuery": "允许这台设备上的智能体查询 Plane",
-  "plane.agentQueryHint": "这台设备上的线程可以用 pockymoe plane query 和 pockymoe plane show 查找、阅读工作项。它们读的是插件在本地保存的上述项目副本，看不到 API 密钥。分享来的线程、隔离环境和其他设备不能查询。",
+  "plane.agentQueryHint": "这台设备上的线程可以用 pockymoe plane query 和 pockymoe plane show 查找、阅读工作项。它们读的是插件在本地保存的上述项目副本，看不到 API 密钥。分享来的线程和其他设备不能查询。",
   "plane.agentQueryNeedsApi": "查询需要 Plane API 来源",
   "plane.indexReconcileMinutes": "核对已删除工作项的间隔（分钟）",
   "plane.indexReconcileMinutesHint": "{{min}}–{{max}}。Plane 不通知删除；每次核对每个项目用一次请求，每个模块再用一次。",

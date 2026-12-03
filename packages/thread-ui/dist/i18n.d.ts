@@ -1175,6 +1175,93 @@ declare const en: {
     readonly "projects.mailReplyTo": "Reply address";
     readonly "projects.mailCopyReplyTo": "Copy reply address";
     readonly "projects.mailClose": "Close";
+    readonly "profiles.shareOption": "Their own sign-ins";
+    readonly "profiles.shareOptionHint": "Their conversations use their own Codex, Claude, GitHub and git identity instead of yours (Linux devices). Everyone on this device runs as the same user, so give this only to someone you would trust with your own sign-ins.";
+    readonly "profiles.shareUnprotected": "Only a device protected with your account key can give someone their own sign-ins.";
+    readonly "profiles.shareUpdateDevice": "Update the device to offer this.";
+    readonly "profiles.shareChecking": "Checking the device…";
+    readonly "profiles.shareDetail": "Own sign-ins";
+    readonly "profiles.shareDetailYes": "Yes";
+    readonly "profiles.reviewOwnProfile": "Their own sign-ins";
+    readonly "profiles.reviewYes": "Yes. Not a security boundary.";
+    readonly "profiles.reviewNo": "No";
+    readonly "profiles.securityBoundary": "A personal setup keeps each person's sign-ins, git identity and keys apart, so commits, pushes and harness usage are theirs and are billed to them. It is not a security boundary. Every setup's agents run as the same operating-system user as yours. Any agent on this device, yours or theirs, can read every setup's credential files, including yours. Give a setup only to someone you would trust with your own sign-ins.";
+    readonly "profiles.ownerTitle": "Personal setups";
+    readonly "profiles.ownerHint": "People who sign in with their own accounts on this device. You see only whether something is set up, never their accounts or keys.";
+    readonly "profiles.stateActive": "Active";
+    readonly "profiles.stateDisabled": "Disabled";
+    readonly "profiles.stateKeyMismatch": "Account key changed";
+    readonly "profiles.keyMismatchHint": "{{name}} now uses another account key than this setup was made for, so it stays disabled. Delete it; their next conversation starts a new setup.";
+    readonly "profiles.created": "Created {{date}}";
+    readonly "profiles.lastUsed": "Last used {{date}}";
+    readonly "profiles.neverUsed": "Not used yet";
+    readonly "profiles.conversations": {
+        readonly one: "{{count}} conversation";
+        readonly other: "{{count}} conversations";
+    };
+    readonly "profiles.signIns": "Has files for";
+    readonly "profiles.signInsNone": "Nothing yet";
+    readonly "profiles.homeGithubCli": "GitHub CLI";
+    readonly "profiles.homeSsh": "SSH";
+    readonly "profiles.size": "Size";
+    readonly "profiles.deleteMenu": "Delete setup…";
+    readonly "profiles.deleteTitle": "Delete {{name}}'s setup?";
+    readonly "profiles.deleteBody": "Deletes {{name}}'s sign-ins, git identity, keys and harness history on this device ({{size}}). {{count}} of their conversations stay as read-only history. This cannot be undone.";
+    readonly "profiles.deleteBodyLive": "{{name}} still has their own sign-ins through your share. Deleting ends their running harnesses and removes their sign-ins, git identity, keys and harness history ({{size}}); their next conversation starts an empty setup. {{count}} of their conversations stay as read-only history. This cannot be undone.";
+    readonly "profiles.delete": "Delete setup";
+    readonly "profiles.deleted": "Deleted";
+    readonly "profiles.loadFailed": "Could not read the personal setups.";
+    readonly "profiles.mySetup": "My setup";
+    readonly "profiles.mySetupTitle": "My setup on {{device}}";
+    readonly "profiles.mySetupLead": "Your sign-ins on {{device}}. Conversations you start here use them. The owner and their agents can read these files.";
+    readonly "profiles.mySetupLinux": "Conversations run with your setup on Linux devices only.";
+    readonly "profiles.mySetupDisabled": "Your access to this device ended, so your setup is disabled. Its files stay until you or the owner delete them.";
+    readonly "profiles.mySetupNone": "This device has not given you your own setup.";
+    readonly "profiles.mySetupOffline": "The device is offline.";
+    readonly "profiles.deleteMine": "Delete my setup…";
+    readonly "profiles.deleteMineTitle": "Delete your setup on {{device}}?";
+    readonly "profiles.deleteMineBody": "Deletes your sign-ins, git identity, keys and harness history on {{device}}. Your conversations there stay as read-only history. Your next conversation starts an empty setup.";
+    readonly "profiles.deleteMineConfirm": "Delete my setup";
+    readonly "profiles.deletedMine": "Your setup was deleted.";
+    readonly "profiles.signInGemini": "Gemini signs in through its interactive agent, which is not offered in a personal setup.";
+    readonly "profiles.signInUnsupported": "Keeps its sign-in in the device's shared keyring, so it cannot run with your own sign-ins.";
+    readonly "profiles.signInUnavailable": "This sign-in is not offered in a personal setup.";
+    readonly "profiles.unavailableTag": "Not available";
+    readonly "profiles.sshHint": "The private key stays in your setup on the device. Add the public key to your Git host as a user or deploy key.";
+    readonly "profiles.githubTokenNote": "The token goes to your setup only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it in your setup; Pockymoe does not store or show it.";
+    readonly "profiles.ghNotInstalled": "GitHub CLI (gh) is not installed on this device.";
+    readonly "profiles.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519 in your setup; the old pair is kept as id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting it until you add the new one.";
+    readonly "profiles.statusUnknown": "The device has not reported this yet.";
+    readonly "profiles.chipYours": "Your sign-ins";
+    readonly "profiles.chipNamed": "{{name}}'s sign-ins";
+    readonly "profiles.chipSomeone": "Someone else's sign-ins";
+    readonly "profiles.chipTitleYours": "Runs with your own sign-ins, git identity and keys on this device.";
+    readonly "profiles.chipTitleNamed": "Runs with {{name}}'s sign-ins, git identity and keys.";
+    readonly "profiles.chipTitleSomeone": "Runs with another person's sign-ins, git identity and keys.";
+    readonly "profiles.ownerNotice": "You are prompting {{name}}'s thread; it runs on {{name}}'s sign-ins.";
+    readonly "profiles.holderOnOwnerNotice": "This thread runs on the device owner's sign-ins, not yours.";
+    readonly "profiles.readOnlyDisabled": "{{name}}'s access to this device ended; this conversation is read-only.";
+    readonly "profiles.readOnlyDeleted": "{{name}}'s setup was deleted; this conversation is read-only.";
+    readonly "profiles.readOnlyMismatch": "This conversation runs with {{name}}'s sign-ins; only they or the device owner can continue it.";
+    readonly "profiles.ownerNoticeUnnamed": "You are prompting another person's thread; it runs on their sign-ins.";
+    readonly "profiles.readOnlyDisabledUnnamed": "The access of the person whose sign-ins this conversation uses has ended; it is read-only.";
+    readonly "profiles.readOnlyDeletedUnnamed": "The setup this conversation runs with was deleted; it is read-only.";
+    readonly "profiles.readOnlyMismatchUnnamed": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+    readonly "profiles.readOnlyMineDisabled": "This device no longer gives you your own sign-ins; this conversation is read-only.";
+    readonly "profiles.error.profile_mismatch": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+    readonly "profiles.error.profile_disabled": "The sign-ins this conversation runs with are no longer given on this device; it is read-only.";
+    readonly "profiles.error.profile_launch_unavailable": "This device cannot run conversations with your own sign-ins.";
+    readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins on this device.";
+    readonly "profiles.error.profile_key_mismatch": "Your setup on this device belongs to another account key. Ask the owner to delete it.";
+    readonly "profiles.error.profile_unavailable": "The device cannot read the setup this conversation runs with.";
+    readonly "profiles.error.profile_busy": "A conversation of this setup is running. Stop it first.";
+    readonly "profiles.error.profile_enabled": "This person still has their own sign-ins through your share.";
+    readonly "profiles.error.profile_not_found": "This setup no longer exists.";
+    readonly "profiles.error.profile_required": "This device has not given you your own setup.";
+    readonly "profiles.error.profile_host_unsupported": "This action uses the device owner's host settings, which a personal setup cannot use.";
+    readonly "profiles.error.profile_connection_refused": "This uses the device owner's connections, which a personal setup cannot use.";
+    readonly "profiles.error.profile_sign_in_unsupported": "This sign-in is not offered in a personal setup.";
+    readonly "profiles.error.device_unprotected": "Only a device protected with its owner's account key gives personal setups.";
     readonly "sandboxes.tab": "Sandboxes";
     readonly "sandboxes.deviceTab": "Sandbox";
     readonly "sandboxes.sandbox": "Sandbox";
@@ -9428,6 +9515,342 @@ declare const zhCN: {
         other: string;
     };
     "projects.mailClose": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareOption": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareOptionHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareUnprotected": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareUpdateDevice": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareChecking": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareDetail": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareDetailYes": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.reviewOwnProfile": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.reviewYes": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.reviewNo": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.securityBoundary": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.stateActive": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.stateDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.stateKeyMismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.keyMismatchHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.created": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.lastUsed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.neverUsed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.conversations": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signIns": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInsNone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.homeGithubCli": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.homeSsh": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.size": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMenu": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteBody": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteBodyLive": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.delete": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleted": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.loadFailed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetup": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupLead": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupLinux": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupNone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupOffline": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMine": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMineTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMineBody": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMineConfirm": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deletedMine": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInGemini": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInUnsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInUnavailable": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.unavailableTag": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.sshHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.githubTokenNote": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ghNotInstalled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.replaceKeyBody": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.statusUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipYours": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipNamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipSomeone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipTitleYours": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipTitleNamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipTitleSomeone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerNotice": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.holderOnOwnerNotice": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDeleted": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyMismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerNoticeUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDisabledUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDeletedUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyMismatchUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyMineDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_launch_unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_harness_unsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_key_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_busy": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_enabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_not_found": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_required": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_host_unsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_connection_refused": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_sign_in_unsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.device_unprotected": string | {
         one: string;
         other: string;
     };
@@ -19314,6 +19737,93 @@ declare const resources: {
         readonly "projects.mailReplyTo": "Reply address";
         readonly "projects.mailCopyReplyTo": "Copy reply address";
         readonly "projects.mailClose": "Close";
+        readonly "profiles.shareOption": "Their own sign-ins";
+        readonly "profiles.shareOptionHint": "Their conversations use their own Codex, Claude, GitHub and git identity instead of yours (Linux devices). Everyone on this device runs as the same user, so give this only to someone you would trust with your own sign-ins.";
+        readonly "profiles.shareUnprotected": "Only a device protected with your account key can give someone their own sign-ins.";
+        readonly "profiles.shareUpdateDevice": "Update the device to offer this.";
+        readonly "profiles.shareChecking": "Checking the device…";
+        readonly "profiles.shareDetail": "Own sign-ins";
+        readonly "profiles.shareDetailYes": "Yes";
+        readonly "profiles.reviewOwnProfile": "Their own sign-ins";
+        readonly "profiles.reviewYes": "Yes. Not a security boundary.";
+        readonly "profiles.reviewNo": "No";
+        readonly "profiles.securityBoundary": "A personal setup keeps each person's sign-ins, git identity and keys apart, so commits, pushes and harness usage are theirs and are billed to them. It is not a security boundary. Every setup's agents run as the same operating-system user as yours. Any agent on this device, yours or theirs, can read every setup's credential files, including yours. Give a setup only to someone you would trust with your own sign-ins.";
+        readonly "profiles.ownerTitle": "Personal setups";
+        readonly "profiles.ownerHint": "People who sign in with their own accounts on this device. You see only whether something is set up, never their accounts or keys.";
+        readonly "profiles.stateActive": "Active";
+        readonly "profiles.stateDisabled": "Disabled";
+        readonly "profiles.stateKeyMismatch": "Account key changed";
+        readonly "profiles.keyMismatchHint": "{{name}} now uses another account key than this setup was made for, so it stays disabled. Delete it; their next conversation starts a new setup.";
+        readonly "profiles.created": "Created {{date}}";
+        readonly "profiles.lastUsed": "Last used {{date}}";
+        readonly "profiles.neverUsed": "Not used yet";
+        readonly "profiles.conversations": {
+            readonly one: "{{count}} conversation";
+            readonly other: "{{count}} conversations";
+        };
+        readonly "profiles.signIns": "Has files for";
+        readonly "profiles.signInsNone": "Nothing yet";
+        readonly "profiles.homeGithubCli": "GitHub CLI";
+        readonly "profiles.homeSsh": "SSH";
+        readonly "profiles.size": "Size";
+        readonly "profiles.deleteMenu": "Delete setup…";
+        readonly "profiles.deleteTitle": "Delete {{name}}'s setup?";
+        readonly "profiles.deleteBody": "Deletes {{name}}'s sign-ins, git identity, keys and harness history on this device ({{size}}). {{count}} of their conversations stay as read-only history. This cannot be undone.";
+        readonly "profiles.deleteBodyLive": "{{name}} still has their own sign-ins through your share. Deleting ends their running harnesses and removes their sign-ins, git identity, keys and harness history ({{size}}); their next conversation starts an empty setup. {{count}} of their conversations stay as read-only history. This cannot be undone.";
+        readonly "profiles.delete": "Delete setup";
+        readonly "profiles.deleted": "Deleted";
+        readonly "profiles.loadFailed": "Could not read the personal setups.";
+        readonly "profiles.mySetup": "My setup";
+        readonly "profiles.mySetupTitle": "My setup on {{device}}";
+        readonly "profiles.mySetupLead": "Your sign-ins on {{device}}. Conversations you start here use them. The owner and their agents can read these files.";
+        readonly "profiles.mySetupLinux": "Conversations run with your setup on Linux devices only.";
+        readonly "profiles.mySetupDisabled": "Your access to this device ended, so your setup is disabled. Its files stay until you or the owner delete them.";
+        readonly "profiles.mySetupNone": "This device has not given you your own setup.";
+        readonly "profiles.mySetupOffline": "The device is offline.";
+        readonly "profiles.deleteMine": "Delete my setup…";
+        readonly "profiles.deleteMineTitle": "Delete your setup on {{device}}?";
+        readonly "profiles.deleteMineBody": "Deletes your sign-ins, git identity, keys and harness history on {{device}}. Your conversations there stay as read-only history. Your next conversation starts an empty setup.";
+        readonly "profiles.deleteMineConfirm": "Delete my setup";
+        readonly "profiles.deletedMine": "Your setup was deleted.";
+        readonly "profiles.signInGemini": "Gemini signs in through its interactive agent, which is not offered in a personal setup.";
+        readonly "profiles.signInUnsupported": "Keeps its sign-in in the device's shared keyring, so it cannot run with your own sign-ins.";
+        readonly "profiles.signInUnavailable": "This sign-in is not offered in a personal setup.";
+        readonly "profiles.unavailableTag": "Not available";
+        readonly "profiles.sshHint": "The private key stays in your setup on the device. Add the public key to your Git host as a user or deploy key.";
+        readonly "profiles.githubTokenNote": "The token goes to your setup only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it in your setup; Pockymoe does not store or show it.";
+        readonly "profiles.ghNotInstalled": "GitHub CLI (gh) is not installed on this device.";
+        readonly "profiles.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519 in your setup; the old pair is kept as id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting it until you add the new one.";
+        readonly "profiles.statusUnknown": "The device has not reported this yet.";
+        readonly "profiles.chipYours": "Your sign-ins";
+        readonly "profiles.chipNamed": "{{name}}'s sign-ins";
+        readonly "profiles.chipSomeone": "Someone else's sign-ins";
+        readonly "profiles.chipTitleYours": "Runs with your own sign-ins, git identity and keys on this device.";
+        readonly "profiles.chipTitleNamed": "Runs with {{name}}'s sign-ins, git identity and keys.";
+        readonly "profiles.chipTitleSomeone": "Runs with another person's sign-ins, git identity and keys.";
+        readonly "profiles.ownerNotice": "You are prompting {{name}}'s thread; it runs on {{name}}'s sign-ins.";
+        readonly "profiles.holderOnOwnerNotice": "This thread runs on the device owner's sign-ins, not yours.";
+        readonly "profiles.readOnlyDisabled": "{{name}}'s access to this device ended; this conversation is read-only.";
+        readonly "profiles.readOnlyDeleted": "{{name}}'s setup was deleted; this conversation is read-only.";
+        readonly "profiles.readOnlyMismatch": "This conversation runs with {{name}}'s sign-ins; only they or the device owner can continue it.";
+        readonly "profiles.ownerNoticeUnnamed": "You are prompting another person's thread; it runs on their sign-ins.";
+        readonly "profiles.readOnlyDisabledUnnamed": "The access of the person whose sign-ins this conversation uses has ended; it is read-only.";
+        readonly "profiles.readOnlyDeletedUnnamed": "The setup this conversation runs with was deleted; it is read-only.";
+        readonly "profiles.readOnlyMismatchUnnamed": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+        readonly "profiles.readOnlyMineDisabled": "This device no longer gives you your own sign-ins; this conversation is read-only.";
+        readonly "profiles.error.profile_mismatch": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+        readonly "profiles.error.profile_disabled": "The sign-ins this conversation runs with are no longer given on this device; it is read-only.";
+        readonly "profiles.error.profile_launch_unavailable": "This device cannot run conversations with your own sign-ins.";
+        readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins on this device.";
+        readonly "profiles.error.profile_key_mismatch": "Your setup on this device belongs to another account key. Ask the owner to delete it.";
+        readonly "profiles.error.profile_unavailable": "The device cannot read the setup this conversation runs with.";
+        readonly "profiles.error.profile_busy": "A conversation of this setup is running. Stop it first.";
+        readonly "profiles.error.profile_enabled": "This person still has their own sign-ins through your share.";
+        readonly "profiles.error.profile_not_found": "This setup no longer exists.";
+        readonly "profiles.error.profile_required": "This device has not given you your own setup.";
+        readonly "profiles.error.profile_host_unsupported": "This action uses the device owner's host settings, which a personal setup cannot use.";
+        readonly "profiles.error.profile_connection_refused": "This uses the device owner's connections, which a personal setup cannot use.";
+        readonly "profiles.error.profile_sign_in_unsupported": "This sign-in is not offered in a personal setup.";
+        readonly "profiles.error.device_unprotected": "Only a device protected with its owner's account key gives personal setups.";
         readonly "sandboxes.tab": "Sandboxes";
         readonly "sandboxes.deviceTab": "Sandbox";
         readonly "sandboxes.sandbox": "Sandbox";
@@ -27566,6 +28076,342 @@ declare const resources: {
             other: string;
         };
         "projects.mailClose": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareOption": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareOptionHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareUnprotected": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareUpdateDevice": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareChecking": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareDetail": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareDetailYes": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.reviewOwnProfile": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.reviewYes": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.reviewNo": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.securityBoundary": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.stateActive": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.stateDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.stateKeyMismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.keyMismatchHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.created": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.lastUsed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.neverUsed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.conversations": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signIns": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInsNone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.homeGithubCli": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.homeSsh": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.size": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMenu": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteBody": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteBodyLive": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.delete": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleted": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.loadFailed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetup": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupLead": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupLinux": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupNone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupOffline": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMine": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMineTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMineBody": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMineConfirm": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deletedMine": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInGemini": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInUnsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInUnavailable": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.unavailableTag": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.sshHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.githubTokenNote": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ghNotInstalled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.replaceKeyBody": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.statusUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipYours": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipNamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipSomeone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipTitleYours": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipTitleNamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipTitleSomeone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerNotice": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.holderOnOwnerNotice": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDeleted": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyMismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerNoticeUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDisabledUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDeletedUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyMismatchUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyMineDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_launch_unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_harness_unsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_key_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_busy": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_enabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_not_found": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_required": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_host_unsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_connection_refused": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_sign_in_unsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.device_unprotected": string | {
             one: string;
             other: string;
         };

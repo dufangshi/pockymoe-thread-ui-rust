@@ -35,6 +35,9 @@ export interface CreateThreadShareInput {
   label?: string | null;
   /** Workspace and device scope only: may the recipient start threads there. */
   canCreateThreads?: boolean;
+  /** Sent only when the window offers it (`ownProfileOffer`): their own
+      sign-ins on the device, only with control and new threads. */
+  ownProfile?: boolean;
 }
 
 export interface ThreadShareSummary {
@@ -46,6 +49,8 @@ export interface ThreadShareSummary {
   threadAccess?: RelayThreadAccess;
   workspaceAccess?: RelayWorkspaceAccess;
   canCreateThreads?: boolean;
+  /** The recipient has their own sign-ins on the device. */
+  ownProfile?: boolean;
   /** The shared workspace's name, for a workspace-scope row. */
   workspaceLabel?: string | null;
   createdAt?: string | null;
@@ -81,7 +86,15 @@ export interface ThreadActionsDialogProps {
   workspaceOnly?: boolean;
   linkContent?: ReactNode;
   onUpdateShare?: (id: string, input: CreateThreadShareInput) => void | Promise<void>;
+  /**
+   * Offer "Their own sign-ins" for a workspace or device share with control and
+   * new threads (docs/device-profiles.md). Absent: not offered. Unavailable:
+   * shown greyed with the reason after it (ui-principles §11).
+   */
+  ownProfileOffer?: OwnProfileOffer | undefined;
 }
+
+export type OwnProfileOffer = { available: true } | { available: false; reason: string };
 
 function shareScopePrefix(share: ThreadShareSummary) {
   if (share.scope === 'device') {
@@ -186,7 +199,7 @@ export function ThreadActionsDialog({
   workspaceShareAvailable = false,
   workspaceLabel = null,
   workspaceOnly = false,
-  linkContent, onUpdateShare,
+  linkContent, onUpdateShare, ownProfileOffer,
 }: ThreadActionsDialogProps) {
   useI18n();
   const turns = useMemo(() => turnsState.data?.turns ?? [], [turnsState.data?.turns]);
@@ -203,6 +216,7 @@ export function ThreadActionsDialog({
   const defaultScope: ThreadShareScope = workspaceOnly ? 'workspace' : 'thread';
   const [shareScope, setShareScope] = useState<ThreadShareScope>(defaultScope);
   const [canCreateThreads, setCanCreateThreads] = useState(false);
+  const [ownProfile, setOwnProfile] = useState(false);
   const [editingShare, setEditingShare] = useState<string | null>(null);
   const [effectiveTheme, setEffectiveTheme] = useState<'light' | 'dark'>(() =>
     typeof document !== 'undefined' &&
@@ -222,7 +236,7 @@ export function ThreadActionsDialog({
     setTargetIdentifier('');
     setThreadAccess('read');
     setWorkspaceAccess('none');
-    setShareLabel(''); setEditingShare(null); setShareScope(defaultScope); setCanCreateThreads(false);
+    setShareLabel(''); setEditingShare(null); setShareScope(defaultScope); setCanCreateThreads(false); setOwnProfile(false);
     void onLoadTurns();
   }, [defaultScope, initialMode, onLoadTurns, open]);
 
@@ -285,6 +299,7 @@ export function ThreadActionsDialog({
     (latestSelectedLimit !== null ||
       turnSelection === 'all-loaded' ||
       selectedTurnIds.size > 0);
+  const ownProfileEligible = shareScope !== 'thread' && threadAccess === 'control' && canCreateThreads;
   const canShare =
     !busy &&
     shareAvailable &&
@@ -350,7 +365,11 @@ export function ThreadActionsDialog({
       workspaceAccess,
       label: shareLabel.trim() || null,
       ...(shareScope === 'thread' ? {} : { canCreateThreads }),
-    })).then(() => {setEditingShare(null);setTargetIdentifier('');}).catch(() => {});
+      // An edit that narrows the grant must say so too (docs/account-key-trust.md#grant-values).
+      // A new share gives it only on a device that can (`available`); an edit
+      // keeps what the grant has or takes it away, never adds it unchecked.
+      ...(shareScope !== 'thread' && ownProfileOffer ? { ownProfile: ownProfileEligible && ownProfile && (ownProfileOffer.available || Boolean(editingShare)) } : {}),
+    })).then(() => {setEditingShare(null);setTargetIdentifier('');setOwnProfile(false);}).catch(() => {});
   }
 
   const actionTabs: Array<{ mode: ThreadActionMode; label: string }> = [
@@ -446,10 +465,11 @@ export function ThreadActionsDialog({
                           <p className="thread-export-dialog-subtitle mt-0.5 text-xs">
                             {shareScopePrefix(share)}{share.label ? `${share.label} · ` : ''}
                             {shareThreadAccessLabel(share.threadAccess)} / {shareWorkspaceAccessLabel(share.workspaceAccess)}
+                            {share.ownProfile ? ` · ${translate('profiles.shareDetail')}` : ''}
                           </p>
                           {share.trustContent}
                         </div>
-                        {onUpdateShare && <button type="button" aria-label={translate("sharing.editPermissionsFor", { value1: share.targetUsername })} className="thread-export-dialog-secondary-button ml-auto flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs" disabled={busy} onClick={() => {setEditingShare(share.id);setShareScope(share.scope ?? 'thread');setCanCreateThreads(Boolean(share.canCreateThreads));setTargetIdentifier(share.targetUsername);setThreadAccess(share.threadAccess ?? 'read');setWorkspaceAccess(share.workspaceAccess ?? 'none');setShareLabel(share.label ?? '');}}><Pencil size={13}/>{translate("sharing.edit")}</button>}
+                        {onUpdateShare && <button type="button" aria-label={translate("sharing.editPermissionsFor", { value1: share.targetUsername })} className="thread-export-dialog-secondary-button ml-auto flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs" disabled={busy} onClick={() => {setEditingShare(share.id);setShareScope(share.scope ?? 'thread');setCanCreateThreads(Boolean(share.canCreateThreads));setOwnProfile(Boolean(share.ownProfile));setTargetIdentifier(share.targetUsername);setThreadAccess(share.threadAccess ?? 'read');setWorkspaceAccess(share.workspaceAccess ?? 'none');setShareLabel(share.label ?? '');}}><Pencil size={13}/>{translate("sharing.edit")}</button>}
                         {onRevokeShare ? (
                           <button
                             type="button"
@@ -482,6 +502,16 @@ export function ThreadActionsDialog({
                       <span><strong>{translate("sharing.canCreateNewThreads")}</strong><small>{shareScope === 'workspace' ? translate("sharing.newThreadsInThisWorkspace") : translate("sharing.newThreadsAnywhere")}</small></span>
                     </label>
                   ) : null}
+                  {/* Only with control and new threads: a setup is useless without starting conversations. */}
+                  {ownProfileOffer && ownProfileEligible ? (
+                    <label className="matter-share-scope matter-share-new-threads" data-testid="share-own-profile">
+                      <input type="checkbox" checked={ownProfile} disabled={busy || (!ownProfileOffer.available && !ownProfile)} onChange={(event) => setOwnProfile(event.target.checked)} />
+                      <span>
+                        <strong>{translate('profiles.shareOption')}{!ownProfileOffer.available ? <ErrorMark kind="unavailable" message={ownProfileOffer.reason} /> : null}</strong>
+                        <small>{translate('profiles.shareOptionHint')}</small>
+                      </span>
+                    </label>
+                  ) : null}
                 </fieldset>
               ) : null}
 
@@ -497,7 +527,7 @@ export function ThreadActionsDialog({
                 />
               </label>
 
-              {editingShare && <button type="button" className="thread-export-dialog-muted-action text-xs" onClick={() => {setEditingShare(null);setShareScope(defaultScope);setTargetIdentifier('');setThreadAccess('read');setWorkspaceAccess('none');setShareLabel('');}}>{translate("sharing.cancelEditing")}</button>}
+              {editingShare && <button type="button" className="thread-export-dialog-muted-action text-xs" onClick={() => {setEditingShare(null);setOwnProfile(false);setShareScope(defaultScope);setTargetIdentifier('');setThreadAccess('read');setWorkspaceAccess('none');setShareLabel('');}}>{translate("sharing.cancelEditing")}</button>}
               <fieldset className="thread-export-dialog-box rounded-2xl border p-3">
                 <legend className="thread-export-dialog-subtitle px-1 text-xs">{translate("sharing.threadAccess")}</legend>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">

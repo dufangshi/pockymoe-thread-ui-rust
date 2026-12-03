@@ -7,6 +7,7 @@ import {
   KeyboardEvent,
   useCallback,
   useEffect,
+  type ReactNode,
   type SetStateAction,
   useMemo,
   useRef,
@@ -149,6 +150,9 @@ export interface ThreadComposerProps {
   /** Why sending cannot work right now (the device's connection dropped): the
       send key greys out and says so, while the draft stays editable. */
   sendUnavailableReason?: string | null | undefined;
+  /** One muted standing line above the composer, such as whose sign-ins the
+      thread runs with when someone else drives it (docs/device-profiles.md). */
+  notice?: ReactNode;
   shellControlState?: ThreadShellControlState | null;
   draftPrompt?: string | undefined;
   draftAttachments?: PromptAttachmentUpload[] | undefined;
@@ -260,6 +264,7 @@ export function ThreadComposer({
   disabled = false,
   disabledPlaceholder,
   sendUnavailableReason = null,
+  notice = null,
   shellControlState = null,
   draftPrompt,
   draftAttachments,
@@ -1328,6 +1333,7 @@ export function ThreadComposer({
       cornerSlot={!isShellView && pendingWakes.length > 0 ? <ComposerPendingWakes wakes={pendingWakes} /> : null}
       pendingQueueSlot={
         <>
+          {notice && !isShellView ? <p className="thread-composer-notice" role="note" data-testid="composer-notice">{notice}</p> : null}
           {uploadProgress ? <ComposerUploadProgress progress={uploadProgress} onCancel={onCancelUpload} /> : null}
           {!isShellView && pendingPrompts.length > 0 ? (
             <ComposerPendingQueue

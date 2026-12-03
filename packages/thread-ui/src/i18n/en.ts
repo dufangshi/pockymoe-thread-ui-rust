@@ -1,3 +1,4 @@
+import { profilesEn } from './profiles.en';
 import { schedulesEn } from './schedules.en';
 import { adminEn } from './admin.en';
 import { automationEn } from './automation.en';
@@ -35,6 +36,7 @@ export const en = {
   ...planeEn,
   ...orgsEn,
   ...sandboxesEn,
+  ...profilesEn,
   ...projectsEn,
   ...environmentsEn,
   ...searchEn,

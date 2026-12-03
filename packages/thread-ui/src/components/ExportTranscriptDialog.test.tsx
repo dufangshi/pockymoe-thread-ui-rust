@@ -357,6 +357,56 @@ describe('ThreadActionsDialog', () => {
     expect(onCreateShare).toHaveBeenLastCalledWith(expect.objectContaining({ threadAccess: 'read', ownProfile: false }));
   });
 
+  it('forgets a ticked own-sign-ins after sharing and when opened again, and never gives it once the device cannot', async () => {
+    const onCreateShare = vi.fn();
+    const props = renderDialog({
+      initialMode: 'share', shareAvailable: true,
+      shareState: { status: 'ready', error: null, shares: [] },
+      onCreateShare, workspaceOnly: true, workspaceLabel: 'docs-site',
+      ownProfileOffer: { available: true },
+    });
+    const box = () => document.body.querySelector('[data-testid="share-own-profile"] input') as HTMLInputElement;
+    const invite = () => changeInput([...document.body.querySelectorAll('input')].find((input) => input.getAttribute('placeholder') === 'username or email') as HTMLInputElement, 'bob');
+    click(checkedInput('Can create new threads'));
+    click(checkedInput('Collaborator'));
+    click(box());
+    invite();
+    await act(async () => { click(exportButton('Share workspace')); });
+    expect(onCreateShare).toHaveBeenLastCalledWith(expect.objectContaining({ ownProfile: true }));
+    // After a successful share the next one starts unticked.
+    expect(box().checked).toBe(false);
+    click(box());
+    // The check now fails (offline, an older Supervisor): a ticked box is not sent as a grant, and it can still be unticked.
+    act(() => { root?.render(<ThreadActionsDialog {...props} ownProfileOffer={{ available: false, reason: 'Offline.' }} />); });
+    expect(box().disabled).toBe(false);
+    invite();
+    await act(async () => { click(exportButton('Share workspace')); });
+    expect(onCreateShare).toHaveBeenLastCalledWith(expect.objectContaining({ ownProfile: false }));
+    // Closed and opened again: unticked.
+    act(() => { root?.render(<ThreadActionsDialog {...props} open={false} />); });
+    act(() => { root?.render(<ThreadActionsDialog {...props} open ownProfileOffer={{ available: true }} />); });
+    click(checkedInput('Can create new threads'));
+    click(checkedInput('Collaborator'));
+    expect(box().checked).toBe(false);
+  });
+
+  it('lets the owner untick an existing grant\'s own sign-ins even when the device check failed', async () => {
+    const onUpdateShare = vi.fn();
+    renderDialog({
+      initialMode: 'share', shareAvailable: true,
+      shareState: { status: 'ready', error: null, shares: [{ id: 'grant:g', scope: 'workspace', workspaceLabel: 'docs-site', targetUsername: 'bob', label: null, threadAccess: 'control', workspaceAccess: 'read', canCreateThreads: true, ownProfile: true }] },
+      onUpdateShare, workspaceOnly: true, workspaceLabel: 'docs-site',
+      ownProfileOffer: { available: false, reason: 'Offline.' },
+    });
+    click([...document.body.querySelectorAll('button')].find((b) => b.getAttribute('aria-label')?.startsWith('Edit permissions for bob')) ?? null);
+    const box = document.body.querySelector('[data-testid="share-own-profile"] input') as HTMLInputElement;
+    expect([box.checked, box.disabled]).toEqual([true, false]);
+    click(box);
+    expect(box.disabled).toBe(true);
+    await act(async () => { click(exportButton('Save permissions') ?? exportButton('Update') ?? document.querySelector('form#thread-actions-share-form button[type="submit"]')); });
+    expect(onUpdateShare).toHaveBeenCalledWith('grant:g', expect.objectContaining({ ownProfile: false }));
+  });
+
   it('greys their own sign-ins with the reason, and sends no field when not offered', async () => {
     const onCreateShare = vi.fn();
     renderDialog({

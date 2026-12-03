@@ -236,7 +236,7 @@ export function ThreadActionsDialog({
     setTargetIdentifier('');
     setThreadAccess('read');
     setWorkspaceAccess('none');
-    setShareLabel(''); setEditingShare(null); setShareScope(defaultScope); setCanCreateThreads(false);
+    setShareLabel(''); setEditingShare(null); setShareScope(defaultScope); setCanCreateThreads(false); setOwnProfile(false);
     void onLoadTurns();
   }, [defaultScope, initialMode, onLoadTurns, open]);
 
@@ -366,8 +366,10 @@ export function ThreadActionsDialog({
       label: shareLabel.trim() || null,
       ...(shareScope === 'thread' ? {} : { canCreateThreads }),
       // An edit that narrows the grant must say so too (docs/account-key-trust.md#grant-values).
-      ...(shareScope !== 'thread' && ownProfileOffer ? { ownProfile: ownProfileEligible && ownProfile } : {}),
-    })).then(() => {setEditingShare(null);setTargetIdentifier('');}).catch(() => {});
+      // A new share gives it only on a device that can (`available`); an edit
+      // keeps what the grant has or takes it away, never adds it unchecked.
+      ...(shareScope !== 'thread' && ownProfileOffer ? { ownProfile: ownProfileEligible && ownProfile && (ownProfileOffer.available || Boolean(editingShare)) } : {}),
+    })).then(() => {setEditingShare(null);setTargetIdentifier('');setOwnProfile(false);}).catch(() => {});
   }
 
   const actionTabs: Array<{ mode: ThreadActionMode; label: string }> = [
@@ -503,7 +505,7 @@ export function ThreadActionsDialog({
                   {/* Only with control and new threads: a setup is useless without starting conversations. */}
                   {ownProfileOffer && ownProfileEligible ? (
                     <label className="matter-share-scope matter-share-new-threads" data-testid="share-own-profile">
-                      <input type="checkbox" checked={ownProfile} disabled={busy || !ownProfileOffer.available} onChange={(event) => setOwnProfile(event.target.checked)} />
+                      <input type="checkbox" checked={ownProfile} disabled={busy || (!ownProfileOffer.available && !ownProfile)} onChange={(event) => setOwnProfile(event.target.checked)} />
                       <span>
                         <strong>{translate('profiles.shareOption')}{!ownProfileOffer.available ? <ErrorMark kind="unavailable" message={ownProfileOffer.reason} /> : null}</strong>
                         <small>{translate('profiles.shareOptionHint')}</small>

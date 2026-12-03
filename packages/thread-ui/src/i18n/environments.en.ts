@@ -90,7 +90,7 @@ export const environmentsEn = {
   "environments.create.signInDefaultRo": "Read-only default (sessions stay in container)",
   "environments.create.signInDefaultRw": "Read-write (CLI writes session files here)",
   "environments.create.signInSshTitle": "SSH key for Git",
-  "environments.create.signInSshNote": "Agents in the environment can read and copy this key, so use a dedicated deploy key. Git uses only this key; new hosts are remembered inside the environment. Keys with a passphrase are refused.",
+  "environments.create.signInSshNote": "Agents in the sandbox can read and copy this key, so use a dedicated deploy key. Git uses only this key; new hosts are remembered inside the sandbox. Keys with a passphrase are refused.",
   "environments.create.signInSshMissing": "No SSH key in ~/.ssh",
   "environments.create.signInSshUnusable": "No usable SSH key in ~/.ssh",
   "environments.create.signInSshUnusableKey": "{{value1}} can't be mounted",

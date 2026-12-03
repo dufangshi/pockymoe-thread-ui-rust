@@ -1213,7 +1213,7 @@ declare const en: {
     readonly "sandboxes.replaceKeyMenu": "Replace key…";
     readonly "sandboxes.replaceKey": "Replace";
     readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
-    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
     readonly "sandboxes.copyPublicKey": "Copy public key";
     readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
     readonly "sandboxes.importKeyMenu": "Import SSH key…";
@@ -1227,8 +1227,8 @@ declare const en: {
     readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
     readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
     readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
-    readonly "sandboxes.importReplaceBody": "The imported key replaces ~/.ssh/{{name}} ({{fingerprint}}). Hosts that know only the old public key stop accepting this device until you add the new one.";
-    readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of the same type in ~/.ssh. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
     readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
     readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
     readonly "sandboxes.importDiscard": "Discard";
@@ -18290,7 +18290,7 @@ declare const resources: {
         readonly "sandboxes.replaceKeyMenu": "Replace key…";
         readonly "sandboxes.replaceKey": "Replace";
         readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
-        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
         readonly "sandboxes.copyPublicKey": "Copy public key";
         readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
         readonly "sandboxes.importKeyMenu": "Import SSH key…";
@@ -18304,8 +18304,8 @@ declare const resources: {
         readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
         readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
         readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
-        readonly "sandboxes.importReplaceBody": "The imported key replaces ~/.ssh/{{name}} ({{fingerprint}}). Hosts that know only the old public key stop accepting this device until you add the new one.";
-        readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of the same type in ~/.ssh. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
         readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
         readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
         readonly "sandboxes.importDiscard": "Discard";

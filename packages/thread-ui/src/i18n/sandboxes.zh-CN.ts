@@ -26,7 +26,7 @@ export const sandboxesZhCN: Record<keyof typeof sandboxesEn, string | { one: str
   "sandboxes.provisionerLineOnline": "供应设备：{{name}} · 在线 · 连接 {{connection}}",
   "sandboxes.provisionerLineOffline": "供应设备：{{name}} · 离线 · 连接 {{connection}}",
   "sandboxes.noProvisionerShort": "没有供应设备。",
-  "sandboxes.noProvisionerAdmin": "没有供应设备。有 Dokploy 连接的管理员在自己某台设备的「设置 → 持久沙箱」里指定它。",
+  "sandboxes.noProvisionerAdmin": "没有供应设备。有 Dokploy 连接的管理员在自己某台设备的「设置 → 持久沙盒」里指定它。",
   "sandboxes.noProvisionerMember": "没有供应设备。由本组织的管理员指定。",
   "sandboxes.yourDevices": "你的设备",
   "sandboxes.theProvisioner": "供应设备",

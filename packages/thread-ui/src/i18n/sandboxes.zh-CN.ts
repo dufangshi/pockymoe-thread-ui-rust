@@ -169,6 +169,7 @@ export const sandboxesZhCN: Record<keyof typeof sandboxesEn, string | { one: str
   "sandboxes.keyImported": "密钥已导入。",
   "sandboxes.importKeyTooLarge": "这个文件超过 16 KiB，不是私钥。",
   "sandboxes.importKeyUnreadable": "读不了这个文件。",
+  "sandboxes.importKeyUpdateDevice": "先更新这台设备再导入密钥：它的 Supervisor 还不支持导入密钥。",
   "sandboxes.importReplaceBody": "导入的密钥会替换 ~/.ssh/{{name}}（{{fingerprint}}）。只认旧公钥的主机会拒绝这台设备，直到你加上新公钥。",
   "sandboxes.importReplaceBodyUnknown": "导入的密钥会替换 ~/.ssh 里同类型的现有密钥。只认旧公钥的主机会拒绝这台设备，直到你加上新公钥。",
   "sandboxes.importDiscardTitle": "丢弃粘贴的密钥？",

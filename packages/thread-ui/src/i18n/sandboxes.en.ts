@@ -167,6 +167,7 @@ export const sandboxesEn = {
   "sandboxes.keyImported": "Key imported.",
   "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.",
   "sandboxes.importKeyUnreadable": "This file could not be read.",
+  "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.",
   "sandboxes.importReplaceBody": "The imported key replaces ~/.ssh/{{name}} ({{fingerprint}}). Hosts that know only the old public key stop accepting this device until you add the new one.",
   "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of the same type in ~/.ssh. Hosts that know only the old public key stop accepting this device until you add the new one.",
   "sandboxes.importDiscardTitle": "Discard the pasted key?",

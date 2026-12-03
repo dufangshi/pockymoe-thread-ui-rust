@@ -536,6 +536,94 @@ declare const en: {
         readonly one: "{{count}} device";
         readonly other: "{{count}} devices";
     };
+    readonly "inbox.title": "Inbox";
+    readonly "inbox.open": "Open inbox";
+    readonly "inbox.openWithUnread": {
+        readonly one: "Inbox ({{count}} unread)";
+        readonly other: "Inbox ({{count}} unread)";
+    };
+    readonly "inbox.chipLabel": {
+        readonly one: "{{count}} item in inbox";
+        readonly other: "{{count}} items in inbox";
+    };
+    readonly "inbox.close": "Close inbox";
+    readonly "inbox.refresh": "Refresh inbox";
+    readonly "inbox.loadFailed": "Could not load inbox.";
+    readonly "inbox.actionFailed": "Could not complete this action.";
+    readonly "inbox.tabActionable": "Actionable";
+    readonly "inbox.tabHistory": "History";
+    readonly "inbox.emptyActionableTitle": "All caught up";
+    readonly "inbox.emptyActionableBody": "No invitations or approvals are waiting for you.";
+    readonly "inbox.emptyHistoryTitle": "No inbox history yet";
+    readonly "inbox.emptyHistoryBody": "Completed, declined, or cancelled invitations will appear here.";
+    readonly "inbox.accept": "Accept";
+    readonly "inbox.decline": "Decline";
+    readonly "inbox.approve": "Approve";
+    readonly "inbox.accepting": "Accepting…";
+    readonly "inbox.declining": "Declining…";
+    readonly "inbox.approving": "Approving…";
+    readonly "inbox.finishSetup": "Finish setup";
+    readonly "inbox.finishingSetup": "Setting up…";
+    readonly "inbox.signGenesis": "Sign & become admin";
+    readonly "inbox.signingGenesis": "Signing…";
+    readonly "inbox.openOrg": "Open organization";
+    readonly "inbox.openSandbox": "Open sandbox";
+    readonly "inbox.openDevices": "Manage sharing";
+    readonly "inbox.kind.share_invite": "Share invitation";
+    readonly "inbox.kind.grant_invite": "Access invitation";
+    readonly "inbox.kind.share_confirm": "Safety code check";
+    readonly "inbox.kind.org_invite": "Organization invite";
+    readonly "inbox.kind.org_invite_approve": "Member approval";
+    readonly "inbox.kind.org_genesis": "First admin";
+    readonly "inbox.kind.org_admin_invite": "Admin invitation";
+    readonly "inbox.kind.sandbox_invite": "Sandbox assignment";
+    readonly "inbox.kind.project_approval": "Project approval";
+    readonly "inbox.status.pending": "Pending";
+    readonly "inbox.status.accepted": "Accepted";
+    readonly "inbox.status.accepted_waiting_confirm": "Waiting for owner check";
+    readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
+    readonly "inbox.status.approved": "Approved";
+    readonly "inbox.status.enrolled": "Ready";
+    readonly "inbox.status.declined": "Declined";
+    readonly "inbox.status.cancelled": "Cancelled";
+    readonly "inbox.status.revoked": "Revoked";
+    readonly "inbox.status.expired": "Expired";
+    readonly "inbox.status.closed": "Closed";
+    readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
+    readonly "inbox.shareConfirmFor": "Confirm safety code for {{actor}}";
+    readonly "inbox.shareConfirmOffline": "{{device}} must be online to sign this protected share.";
+    readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
+    readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
+    readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+    readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
+    readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+    readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
+    readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
+    readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
+    readonly "inbox.orgAdminInviteNoActor": "Invited to become an admin of “{{org}}”";
+    readonly "inbox.orgAdminInviteBody": "Accepting activates the pre-signed admin roster (revision {{revision}}).";
+    readonly "inbox.sandboxInviteTitle": "Finish setting up sandbox “{{name}}”";
+    readonly "inbox.sandboxInviteFrom": "Assigned by {{actor}} in {{org}}";
+    readonly "inbox.sandboxDeclineTitle": "Decline sandbox “{{name}}”?";
+    readonly "inbox.sandboxDeclineBody": "This closes the sandbox assignment in {{org}}. An admin can reassign it later if needed.";
+    readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
+    readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
+    readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+    readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
+    readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
+    readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
+    readonly "inbox.fromActor": "From {{actor}}";
+    readonly "inbox.onDevice": "On {{device}}";
+    readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
+    readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
+    readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+    readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+    readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+    readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+    readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
+    readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+    readonly "inbox.accessRead": "View";
+    readonly "inbox.accessControl": "Control";
     readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
     readonly "tour.openWorkspaces": "Open workspaces";
     readonly "tour.openDevices": "Open devices";
@@ -1659,6 +1747,177 @@ declare const en: {
     readonly "orgs.error.channel_exists": "This channel is already open.";
     readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
     readonly "orgs.error.channel_same_project": "Choose two different projects.";
+    readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
+    readonly "orgs.error.already_admin": "This member is already an admin.";
+    readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+    readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
+    readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
+    readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
+    readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
+    readonly "orgs.error.stale_policy": "A newer policy is already saved. Reload and try again.";
+    readonly "orgs.tabDevices": "Devices & Sandboxes";
+    readonly "orgs.tabSettings": "Settings";
+    readonly "orgs.stateActive": "Active";
+    readonly "orgs.deviceCount": {
+        readonly one: "{{count}} device";
+        readonly other: "{{count}} devices";
+    };
+    readonly "orgs.projectCount": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "orgs.kpiDevices": "Devices & sandboxes";
+    readonly "orgs.kpiDevicesSub": "{{online}} online";
+    readonly "orgs.kpiMembers": "Members";
+    readonly "orgs.kpiMembersSub": {
+        readonly one: "{{count}} admin";
+        readonly other: "{{count}} admins";
+    };
+    readonly "orgs.kpiProjects": "Projects";
+    readonly "orgs.kpiProjectsSub": {
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
+    };
+    readonly "orgs.kpiInvitations": "Pending invitations";
+    readonly "orgs.kpiInvitationsSub": {
+        readonly one: "{{count}} waiting for you";
+        readonly other: "{{count}} waiting for you";
+    };
+    readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
+    readonly "orgs.openOrg": "Open organization";
+    readonly "orgs.devices.filterAll": "All";
+    readonly "orgs.devices.filterNormal": "Devices";
+    readonly "orgs.devices.filterSandbox": "Sandboxes";
+    readonly "orgs.devices.searchPlaceholder": "Search devices or sandboxes…";
+    readonly "orgs.devices.addDevice": "Add device";
+    readonly "orgs.devices.addTitle": "Add a device to {{org}}";
+    readonly "orgs.devices.editCeilingTitle": "Edit access ceiling for {{device}}";
+    readonly "orgs.devices.editCeilingMenu": "Edit ceiling…";
+    readonly "orgs.devices.configurePolicyMenu": "Visibility & permissions…";
+    readonly "orgs.devices.configurePolicyTitle": "Visibility & permissions — {{device}}";
+    readonly "orgs.devices.removeMenu": "Remove from organization…";
+    readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
+    readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
+    readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
+    readonly "orgs.devices.removeConfirm": "Remove";
+    readonly "orgs.devices.typeDevice": "Device";
+    readonly "orgs.devices.typeSandbox": "Sandbox";
+    readonly "orgs.devices.visAllMembers": "All members";
+    readonly "orgs.devices.visProjects": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "orgs.devices.visMembers": {
+        readonly one: "{{count}} member";
+        readonly other: "{{count}} members";
+    };
+    readonly "orgs.devices.visAllLabel": "All org members";
+    readonly "orgs.devices.visProjectsLabel": "Specific projects";
+    readonly "orgs.devices.visMembersLabel": "Specific members";
+    readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
+    readonly "orgs.devices.tagControl": "Threads: work";
+    readonly "orgs.devices.tagRead": "Threads: read";
+    readonly "orgs.devices.tagFilesRead": "Files: read";
+    readonly "orgs.devices.tagFilesWrite": "Files: write";
+    readonly "orgs.devices.tagCreateThreads": "New threads";
+    readonly "orgs.devices.tagTerminal": "Terminal";
+    readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+    readonly "orgs.devices.openDevice": "Open {{device}}";
+    readonly "orgs.devices.ownerYou": "Your device";
+    readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+    readonly "orgs.devices.scopeLabel": "The organization may use";
+    readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+    readonly "orgs.kpiDevicesNone": "No devices yet";
+    readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+    readonly "orgs.devices.allowTerminal": "Allow terminal";
+    readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+    readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+    readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+    readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
+    readonly "orgs.devices.selectDevice": "Device";
+    readonly "orgs.devices.chooseDevice": "Choose one of your devices";
+    readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
+    readonly "orgs.devices.ceilingHeading": "Owner access ceiling";
+    readonly "orgs.devices.ceilingHint": "Organization admins can grant permissions up to this ceiling, never above it.";
+    readonly "orgs.devices.initialVisibility": "Initial visibility";
+    readonly "orgs.devices.visibilityHeading": "Who can see and access this device";
+    readonly "orgs.devices.defaultPermissions": "Default permissions";
+    readonly "orgs.devices.ceilingSummary": "Owner ceiling: {{summary}}";
+    readonly "orgs.devices.selectProjects": "Projects";
+    readonly "orgs.devices.selectMembers": "Members";
+    readonly "orgs.devices.overridesHeading": "Per-member overrides";
+    readonly "orgs.devices.overridesHint": "Deny a specific member or give them custom permissions within the owner's ceiling.";
+    readonly "orgs.devices.addOverride": "Add override";
+    readonly "orgs.devices.overrideDeny": "Deny access";
+    readonly "orgs.devices.overrideCustom": "Custom permissions";
+    readonly "orgs.devices.savePolicy": "Sign & save policy";
+    readonly "orgs.devices.saveDevice": "Sign & add device";
+    readonly "orgs.devices.saveCeiling": "Sign & update ceiling";
+    readonly "orgs.devices.emptyTitle": "No devices or sandboxes yet";
+    readonly "orgs.devices.emptyHint": "Add one of your devices to share it with the organization, or create an org sandbox.";
+    readonly "orgs.devices.noMatches": "No devices match the current filter.";
+    readonly "orgs.devices.viaOrg": "via {{org}}";
+    readonly "orgs.devices.throughOrgs": "Through organizations";
+    readonly "orgs.devices.switcherViaOrg": "{{org}} · {{owner}}";
+    readonly "orgs.devices.signerNotCurrent": "Policy signer is no longer an admin. Save policy again to restore member access.";
+    readonly "orgs.members.searchPlaceholder": "Search members or invitations…";
+    readonly "orgs.members.filterAll": "All";
+    readonly "orgs.members.filterAdmins": "Admins";
+    readonly "orgs.members.filterMembers": "Members";
+    readonly "orgs.members.filterPending": "Pending";
+    readonly "orgs.members.inviteButton": "Invite member";
+    readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
+    readonly "orgs.members.showMyCode": "Show my safety code";
+    readonly "orgs.members.noMatches": "No members match your filter.";
+    readonly "orgs.members.pendingEmpty": "No pending invitations.";
+    readonly "orgs.members.statusKeyChanged": "Key changed";
+    readonly "orgs.members.statusActive": "Verified";
+    readonly "orgs.members.adminInvitation": "Admin invitation";
+    readonly "orgs.projects.openPage": "Open project";
+    readonly "orgs.projects.manageMembers": "Manage members";
+    readonly "orgs.projects.hideMembers": "Hide members";
+    readonly "orgs.projects.channelCount": {
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
+    };
+    readonly "orgs.activity.filterAll": "All";
+    readonly "orgs.activity.filterMembers": "Members";
+    readonly "orgs.activity.filterDevices": "Devices";
+    readonly "orgs.activity.filterSandboxes": "Sandboxes";
+    readonly "orgs.activity.filterProjects": "Projects";
+    readonly "orgs.activity.noMatches": "No activity in this category yet.";
+    readonly "orgs.audit.org_device_added": "{{actor}} added a device to the organization";
+    readonly "orgs.audit.org_device_updated": "{{actor}} updated a device's organization access ceiling";
+    readonly "orgs.audit.org_device_policy_updated": "{{actor}} updated a device's visibility and permissions";
+    readonly "orgs.audit.org_device_removed": "{{actor}} removed a device from the organization";
+    readonly "orgs.audit.sandbox_created": "{{actor}} created a sandbox";
+    readonly "orgs.audit.sandbox_reassigned": "{{actor}} reassigned a sandbox";
+    readonly "orgs.audit.sandbox_closed": "{{actor}} closed a sandbox";
+    readonly "orgs.audit.sandbox_deleted": "{{actor}} deleted a sandbox";
+    readonly "orgs.audit.provisioner_designated": "{{actor}} designated a sandbox provisioner";
+    readonly "orgs.audit.provisioner_removed": "{{actor}} removed the sandbox provisioner";
+    readonly "orgs.audit.channel_opened": "{{actor}} opened a project messaging channel";
+    readonly "orgs.audit.channel_revoked": "{{actor}} revoked a project messaging channel";
+    readonly "orgs.settings.infoTitle": "Organization profile";
+    readonly "orgs.settings.infoLead": "Update the organization's display name.";
+    readonly "orgs.settings.nameLabel": "Organization name";
+    readonly "orgs.settings.saveName": "Save name";
+    readonly "orgs.settings.saved": "Saved";
+    readonly "orgs.settings.securityTitle": "Security & verification";
+    readonly "orgs.settings.requireSafetyCode": "Require safety code verification for new members";
+    readonly "orgs.settings.requireSafetyCodeHint": "Both the invitee and an approving admin must compare safety codes before joining.";
+    readonly "orgs.settings.safetyCodeReadOnlyOn": "Safety code verification is required for new invitations.";
+    readonly "orgs.settings.safetyCodeReadOnlyOff": "Safety code verification is optional for new invitations.";
+    readonly "orgs.settings.mySafetyCodeTitle": "Your account safety code";
+    readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
+    readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
+    readonly "orgs.settings.dangerTitle": "Danger zone";
+    readonly "orgs.settings.leaveDescription": "Leave this organization and give up membership in all of its projects.";
+    readonly "orgs.settings.leaveLastAdminHint": "You are the only admin. Promote another member to admin before leaving, or close the organization below.";
+    readonly "orgs.settings.closeOrg": "Close organization";
+    readonly "orgs.settings.closeOrgDescription": "Sign a final closing admin list. All projects and org devices immediately stop granting access; this cannot be undone.";
+    readonly "orgs.settings.closeOrgTitle": "Close {{org}} permanently?";
+    readonly "orgs.settings.closeOrgBody": "You will sign a closing roster revision with your account key. Every project and org device stops granting access immediately, and the organization cannot be reopened.";
     readonly "plane.name": string;
     readonly "plane.description": string;
     readonly "plane.noDevice": string;
@@ -2909,7 +3168,7 @@ declare const en: {
     readonly "sharing.shareWorkspace": "Share workspace";
     readonly "sharing.shareThread": "Share thread";
     readonly "sharing.noTerminalForShares": "People you share with never get a terminal.";
-    readonly "sharing.pageTabs": "Devices and sharing";
+    readonly "sharing.pageTabs": "Devices, sharing, and organizations";
     readonly "sharing.tabSharing": "Sharing";
     readonly "sharing.toReview": "{{count}} to review";
     readonly "sharing.direction": "Direction";
@@ -3015,6 +3274,12 @@ declare const en: {
     readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
     readonly "sharing.copyCode": "Copy safety code";
     readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
+    readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
+    readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
+    readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+    readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+    readonly "sharing.invitationPageTitle": "{{name}} invited you";
+    readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
     readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
     readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
     readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -7979,6 +8244,94 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "inbox.title": string;
+    "inbox.open": string;
+    "inbox.openWithUnread": {
+        one: string;
+        other: string;
+    };
+    "inbox.chipLabel": {
+        one: string;
+        other: string;
+    };
+    "inbox.close": string;
+    "inbox.refresh": string;
+    "inbox.loadFailed": string;
+    "inbox.actionFailed": string;
+    "inbox.tabActionable": string;
+    "inbox.tabHistory": string;
+    "inbox.emptyActionableTitle": string;
+    "inbox.emptyActionableBody": string;
+    "inbox.emptyHistoryTitle": string;
+    "inbox.emptyHistoryBody": string;
+    "inbox.accept": string;
+    "inbox.decline": string;
+    "inbox.approve": string;
+    "inbox.accepting": string;
+    "inbox.declining": string;
+    "inbox.approving": string;
+    "inbox.finishSetup": string;
+    "inbox.finishingSetup": string;
+    "inbox.signGenesis": string;
+    "inbox.signingGenesis": string;
+    "inbox.openOrg": string;
+    "inbox.openSandbox": string;
+    "inbox.openDevices": string;
+    "inbox.kind.share_invite": string;
+    "inbox.kind.grant_invite": string;
+    "inbox.kind.share_confirm": string;
+    "inbox.kind.org_invite": string;
+    "inbox.kind.org_invite_approve": string;
+    "inbox.kind.org_genesis": string;
+    "inbox.kind.org_admin_invite": string;
+    "inbox.kind.sandbox_invite": string;
+    "inbox.kind.project_approval": string;
+    "inbox.status.pending": string;
+    "inbox.status.accepted": string;
+    "inbox.status.accepted_waiting_confirm": string;
+    "inbox.status.accepted_waiting_approval": string;
+    "inbox.status.approved": string;
+    "inbox.status.enrolled": string;
+    "inbox.status.declined": string;
+    "inbox.status.cancelled": string;
+    "inbox.status.revoked": string;
+    "inbox.status.expired": string;
+    "inbox.status.closed": string;
+    "inbox.shareInviteFrom": string;
+    "inbox.shareConfirmFor": string;
+    "inbox.shareConfirmOffline": string;
+    "inbox.shareAcceptedWaitOwner": string;
+    "inbox.orgInviteFrom": string;
+    "inbox.orgInviteNoActor": string;
+    "inbox.orgInviteSafetyHint": string;
+    "inbox.orgInviteApproveFor": string;
+    "inbox.orgGenesisTitle": string;
+    "inbox.orgGenesisBody": string;
+    "inbox.orgAdminInviteFrom": string;
+    "inbox.orgAdminInviteNoActor": string;
+    "inbox.orgAdminInviteBody": string;
+    "inbox.sandboxInviteTitle": string;
+    "inbox.sandboxInviteFrom": string;
+    "inbox.sandboxDeclineTitle": string;
+    "inbox.sandboxDeclineBody": string;
+    "inbox.sandboxProvisionerOffline": string;
+    "inbox.sandboxDeviceOffline": string;
+    "inbox.projectApprovalTitle": string;
+    "inbox.projectApprovalMeta": string;
+    "inbox.projectDeclineConfirmTitle": string;
+    "inbox.projectDeclineConfirmBody": string;
+    "inbox.fromActor": string;
+    "inbox.onDevice": string;
+    "inbox.waitingOwnerCheck": string;
+    "inbox.waitingAdminApproval": string;
+    "inbox.unlockAccountHint": string;
+    "inbox.shareStartedTitle": string;
+    "inbox.shareAcceptedBy": string;
+    "inbox.shareDeclinedBy": string;
+    "inbox.shareConfirmedFor": string;
+    "inbox.orgAdminInviteAnswered": string;
+    "inbox.accessRead": string;
+    "inbox.accessControl": string;
     "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
     "tour.openWorkspaces": "前往工作区";
     "tour.openDevices": "前往设备管理";
@@ -11289,6 +11642,594 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "orgs.adminInviteSent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.genesis_declined": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.admin_invitation_required": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.device_in_other_org": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_attached": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.sandbox_device": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.stale_policy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabSettings": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.deviceCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevicesSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiMembersSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiProjectsSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitations": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitationsSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noOrgsHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterNormal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.searchPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.editCeilingTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.editCeilingMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.configurePolicyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.configurePolicyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeBodyOwner": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeBodyAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeConfirm": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.typeDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.typeSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAllMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAllLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visProjectsLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visMembersLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAssigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagControl": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagRead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagFilesRead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagFilesWrite": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagCreateThreads": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagTerminal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visUnconfigured": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.openDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerYou": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerOther": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.scopeLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.terminalWarning": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevicesNone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitationsNone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalCeilingHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalBlockedByCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalNeedsControl": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.createBlockedByCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.chooseDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.noOwnedDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.initialVisibility": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visibilityHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.defaultPermissions": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingSummary": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overridesHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overridesHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addOverride": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overrideDeny": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overrideCustom": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.savePolicy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.saveDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.saveCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.emptyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.emptyHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.viaOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.throughOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.switcherViaOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.signerNotCurrent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.searchPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterPending": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.inviteButton": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.inviteTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.showMyCode": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.pendingEmpty": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.statusKeyChanged": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.statusActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.adminInvitation": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.openPage": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.manageMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.hideMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.channelCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterSandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_policy_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_reassigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_deleted": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.provisioner_designated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.provisioner_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.channel_opened": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.channel_revoked": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.infoTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.infoLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.nameLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.saveName": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.saved": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.securityTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.requireSafetyCode": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.requireSafetyCodeHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.safetyCodeReadOnlyOn": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.safetyCodeReadOnlyOff": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.mySafetyCodeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.provisionerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.provisionerLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.dangerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.leaveDescription": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.leaveLastAdminHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgDescription": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgBody": string | {
+        one: string;
+        other: string;
+    };
     "plane.name": string;
     "plane.description": string;
     "plane.noDevice": string;
@@ -12539,7 +13480,7 @@ declare const zhCN: {
     "sharing.shareWorkspace": "共享工作区";
     "sharing.shareThread": "共享线程";
     "sharing.noTerminalForShares": "共享对象无法使用终端。";
-    "sharing.pageTabs": "设备与共享";
+    "sharing.pageTabs": "设备、共享与组织";
     "sharing.tabSharing": "共享";
     "sharing.toReview": "{{count}} 待处理";
     "sharing.direction": "方向";
@@ -12645,6 +13586,12 @@ declare const zhCN: {
     "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
     "sharing.copyCode": "复制安全码";
     "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
+    "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
+    "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
+    "sharing.attentionWaitingAccept": "等待对方接受";
+    "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+    "sharing.invitationPageTitle": "{{name}} 邀请了你";
+    "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
     "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
     "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
     "settings.pricesSyncedAt": "价格上次同步：{{value1}}";
@@ -17631,6 +18578,94 @@ declare const resources: {
             readonly one: "{{count}} device";
             readonly other: "{{count}} devices";
         };
+        readonly "inbox.title": "Inbox";
+        readonly "inbox.open": "Open inbox";
+        readonly "inbox.openWithUnread": {
+            readonly one: "Inbox ({{count}} unread)";
+            readonly other: "Inbox ({{count}} unread)";
+        };
+        readonly "inbox.chipLabel": {
+            readonly one: "{{count}} item in inbox";
+            readonly other: "{{count}} items in inbox";
+        };
+        readonly "inbox.close": "Close inbox";
+        readonly "inbox.refresh": "Refresh inbox";
+        readonly "inbox.loadFailed": "Could not load inbox.";
+        readonly "inbox.actionFailed": "Could not complete this action.";
+        readonly "inbox.tabActionable": "Actionable";
+        readonly "inbox.tabHistory": "History";
+        readonly "inbox.emptyActionableTitle": "All caught up";
+        readonly "inbox.emptyActionableBody": "No invitations or approvals are waiting for you.";
+        readonly "inbox.emptyHistoryTitle": "No inbox history yet";
+        readonly "inbox.emptyHistoryBody": "Completed, declined, or cancelled invitations will appear here.";
+        readonly "inbox.accept": "Accept";
+        readonly "inbox.decline": "Decline";
+        readonly "inbox.approve": "Approve";
+        readonly "inbox.accepting": "Accepting…";
+        readonly "inbox.declining": "Declining…";
+        readonly "inbox.approving": "Approving…";
+        readonly "inbox.finishSetup": "Finish setup";
+        readonly "inbox.finishingSetup": "Setting up…";
+        readonly "inbox.signGenesis": "Sign & become admin";
+        readonly "inbox.signingGenesis": "Signing…";
+        readonly "inbox.openOrg": "Open organization";
+        readonly "inbox.openSandbox": "Open sandbox";
+        readonly "inbox.openDevices": "Manage sharing";
+        readonly "inbox.kind.share_invite": "Share invitation";
+        readonly "inbox.kind.grant_invite": "Access invitation";
+        readonly "inbox.kind.share_confirm": "Safety code check";
+        readonly "inbox.kind.org_invite": "Organization invite";
+        readonly "inbox.kind.org_invite_approve": "Member approval";
+        readonly "inbox.kind.org_genesis": "First admin";
+        readonly "inbox.kind.org_admin_invite": "Admin invitation";
+        readonly "inbox.kind.sandbox_invite": "Sandbox assignment";
+        readonly "inbox.kind.project_approval": "Project approval";
+        readonly "inbox.status.pending": "Pending";
+        readonly "inbox.status.accepted": "Accepted";
+        readonly "inbox.status.accepted_waiting_confirm": "Waiting for owner check";
+        readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
+        readonly "inbox.status.approved": "Approved";
+        readonly "inbox.status.enrolled": "Ready";
+        readonly "inbox.status.declined": "Declined";
+        readonly "inbox.status.cancelled": "Cancelled";
+        readonly "inbox.status.revoked": "Revoked";
+        readonly "inbox.status.expired": "Expired";
+        readonly "inbox.status.closed": "Closed";
+        readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
+        readonly "inbox.shareConfirmFor": "Confirm safety code for {{actor}}";
+        readonly "inbox.shareConfirmOffline": "{{device}} must be online to sign this protected share.";
+        readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
+        readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
+        readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+        readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
+        readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+        readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
+        readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
+        readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
+        readonly "inbox.orgAdminInviteNoActor": "Invited to become an admin of “{{org}}”";
+        readonly "inbox.orgAdminInviteBody": "Accepting activates the pre-signed admin roster (revision {{revision}}).";
+        readonly "inbox.sandboxInviteTitle": "Finish setting up sandbox “{{name}}”";
+        readonly "inbox.sandboxInviteFrom": "Assigned by {{actor}} in {{org}}";
+        readonly "inbox.sandboxDeclineTitle": "Decline sandbox “{{name}}”?";
+        readonly "inbox.sandboxDeclineBody": "This closes the sandbox assignment in {{org}}. An admin can reassign it later if needed.";
+        readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
+        readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
+        readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+        readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
+        readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
+        readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
+        readonly "inbox.fromActor": "From {{actor}}";
+        readonly "inbox.onDevice": "On {{device}}";
+        readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
+        readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
+        readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+        readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+        readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+        readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+        readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
+        readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+        readonly "inbox.accessRead": "View";
+        readonly "inbox.accessControl": "Control";
         readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
         readonly "tour.openWorkspaces": "Open workspaces";
         readonly "tour.openDevices": "Open devices";
@@ -18754,6 +19789,177 @@ declare const resources: {
         readonly "orgs.error.channel_exists": "This channel is already open.";
         readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
         readonly "orgs.error.channel_same_project": "Choose two different projects.";
+        readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
+        readonly "orgs.error.already_admin": "This member is already an admin.";
+        readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+        readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
+        readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
+        readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
+        readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
+        readonly "orgs.error.stale_policy": "A newer policy is already saved. Reload and try again.";
+        readonly "orgs.tabDevices": "Devices & Sandboxes";
+        readonly "orgs.tabSettings": "Settings";
+        readonly "orgs.stateActive": "Active";
+        readonly "orgs.deviceCount": {
+            readonly one: "{{count}} device";
+            readonly other: "{{count}} devices";
+        };
+        readonly "orgs.projectCount": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "orgs.kpiDevices": "Devices & sandboxes";
+        readonly "orgs.kpiDevicesSub": "{{online}} online";
+        readonly "orgs.kpiMembers": "Members";
+        readonly "orgs.kpiMembersSub": {
+            readonly one: "{{count}} admin";
+            readonly other: "{{count}} admins";
+        };
+        readonly "orgs.kpiProjects": "Projects";
+        readonly "orgs.kpiProjectsSub": {
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
+        };
+        readonly "orgs.kpiInvitations": "Pending invitations";
+        readonly "orgs.kpiInvitationsSub": {
+            readonly one: "{{count}} waiting for you";
+            readonly other: "{{count}} waiting for you";
+        };
+        readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
+        readonly "orgs.openOrg": "Open organization";
+        readonly "orgs.devices.filterAll": "All";
+        readonly "orgs.devices.filterNormal": "Devices";
+        readonly "orgs.devices.filterSandbox": "Sandboxes";
+        readonly "orgs.devices.searchPlaceholder": "Search devices or sandboxes…";
+        readonly "orgs.devices.addDevice": "Add device";
+        readonly "orgs.devices.addTitle": "Add a device to {{org}}";
+        readonly "orgs.devices.editCeilingTitle": "Edit access ceiling for {{device}}";
+        readonly "orgs.devices.editCeilingMenu": "Edit ceiling…";
+        readonly "orgs.devices.configurePolicyMenu": "Visibility & permissions…";
+        readonly "orgs.devices.configurePolicyTitle": "Visibility & permissions — {{device}}";
+        readonly "orgs.devices.removeMenu": "Remove from organization…";
+        readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
+        readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
+        readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
+        readonly "orgs.devices.removeConfirm": "Remove";
+        readonly "orgs.devices.typeDevice": "Device";
+        readonly "orgs.devices.typeSandbox": "Sandbox";
+        readonly "orgs.devices.visAllMembers": "All members";
+        readonly "orgs.devices.visProjects": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "orgs.devices.visMembers": {
+            readonly one: "{{count}} member";
+            readonly other: "{{count}} members";
+        };
+        readonly "orgs.devices.visAllLabel": "All org members";
+        readonly "orgs.devices.visProjectsLabel": "Specific projects";
+        readonly "orgs.devices.visMembersLabel": "Specific members";
+        readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
+        readonly "orgs.devices.tagControl": "Threads: work";
+        readonly "orgs.devices.tagRead": "Threads: read";
+        readonly "orgs.devices.tagFilesRead": "Files: read";
+        readonly "orgs.devices.tagFilesWrite": "Files: write";
+        readonly "orgs.devices.tagCreateThreads": "New threads";
+        readonly "orgs.devices.tagTerminal": "Terminal";
+        readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+        readonly "orgs.devices.openDevice": "Open {{device}}";
+        readonly "orgs.devices.ownerYou": "Your device";
+        readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+        readonly "orgs.devices.scopeLabel": "The organization may use";
+        readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+        readonly "orgs.kpiDevicesNone": "No devices yet";
+        readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+        readonly "orgs.devices.allowTerminal": "Allow terminal";
+        readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+        readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+        readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+        readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
+        readonly "orgs.devices.selectDevice": "Device";
+        readonly "orgs.devices.chooseDevice": "Choose one of your devices";
+        readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
+        readonly "orgs.devices.ceilingHeading": "Owner access ceiling";
+        readonly "orgs.devices.ceilingHint": "Organization admins can grant permissions up to this ceiling, never above it.";
+        readonly "orgs.devices.initialVisibility": "Initial visibility";
+        readonly "orgs.devices.visibilityHeading": "Who can see and access this device";
+        readonly "orgs.devices.defaultPermissions": "Default permissions";
+        readonly "orgs.devices.ceilingSummary": "Owner ceiling: {{summary}}";
+        readonly "orgs.devices.selectProjects": "Projects";
+        readonly "orgs.devices.selectMembers": "Members";
+        readonly "orgs.devices.overridesHeading": "Per-member overrides";
+        readonly "orgs.devices.overridesHint": "Deny a specific member or give them custom permissions within the owner's ceiling.";
+        readonly "orgs.devices.addOverride": "Add override";
+        readonly "orgs.devices.overrideDeny": "Deny access";
+        readonly "orgs.devices.overrideCustom": "Custom permissions";
+        readonly "orgs.devices.savePolicy": "Sign & save policy";
+        readonly "orgs.devices.saveDevice": "Sign & add device";
+        readonly "orgs.devices.saveCeiling": "Sign & update ceiling";
+        readonly "orgs.devices.emptyTitle": "No devices or sandboxes yet";
+        readonly "orgs.devices.emptyHint": "Add one of your devices to share it with the organization, or create an org sandbox.";
+        readonly "orgs.devices.noMatches": "No devices match the current filter.";
+        readonly "orgs.devices.viaOrg": "via {{org}}";
+        readonly "orgs.devices.throughOrgs": "Through organizations";
+        readonly "orgs.devices.switcherViaOrg": "{{org}} · {{owner}}";
+        readonly "orgs.devices.signerNotCurrent": "Policy signer is no longer an admin. Save policy again to restore member access.";
+        readonly "orgs.members.searchPlaceholder": "Search members or invitations…";
+        readonly "orgs.members.filterAll": "All";
+        readonly "orgs.members.filterAdmins": "Admins";
+        readonly "orgs.members.filterMembers": "Members";
+        readonly "orgs.members.filterPending": "Pending";
+        readonly "orgs.members.inviteButton": "Invite member";
+        readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
+        readonly "orgs.members.showMyCode": "Show my safety code";
+        readonly "orgs.members.noMatches": "No members match your filter.";
+        readonly "orgs.members.pendingEmpty": "No pending invitations.";
+        readonly "orgs.members.statusKeyChanged": "Key changed";
+        readonly "orgs.members.statusActive": "Verified";
+        readonly "orgs.members.adminInvitation": "Admin invitation";
+        readonly "orgs.projects.openPage": "Open project";
+        readonly "orgs.projects.manageMembers": "Manage members";
+        readonly "orgs.projects.hideMembers": "Hide members";
+        readonly "orgs.projects.channelCount": {
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
+        };
+        readonly "orgs.activity.filterAll": "All";
+        readonly "orgs.activity.filterMembers": "Members";
+        readonly "orgs.activity.filterDevices": "Devices";
+        readonly "orgs.activity.filterSandboxes": "Sandboxes";
+        readonly "orgs.activity.filterProjects": "Projects";
+        readonly "orgs.activity.noMatches": "No activity in this category yet.";
+        readonly "orgs.audit.org_device_added": "{{actor}} added a device to the organization";
+        readonly "orgs.audit.org_device_updated": "{{actor}} updated a device's organization access ceiling";
+        readonly "orgs.audit.org_device_policy_updated": "{{actor}} updated a device's visibility and permissions";
+        readonly "orgs.audit.org_device_removed": "{{actor}} removed a device from the organization";
+        readonly "orgs.audit.sandbox_created": "{{actor}} created a sandbox";
+        readonly "orgs.audit.sandbox_reassigned": "{{actor}} reassigned a sandbox";
+        readonly "orgs.audit.sandbox_closed": "{{actor}} closed a sandbox";
+        readonly "orgs.audit.sandbox_deleted": "{{actor}} deleted a sandbox";
+        readonly "orgs.audit.provisioner_designated": "{{actor}} designated a sandbox provisioner";
+        readonly "orgs.audit.provisioner_removed": "{{actor}} removed the sandbox provisioner";
+        readonly "orgs.audit.channel_opened": "{{actor}} opened a project messaging channel";
+        readonly "orgs.audit.channel_revoked": "{{actor}} revoked a project messaging channel";
+        readonly "orgs.settings.infoTitle": "Organization profile";
+        readonly "orgs.settings.infoLead": "Update the organization's display name.";
+        readonly "orgs.settings.nameLabel": "Organization name";
+        readonly "orgs.settings.saveName": "Save name";
+        readonly "orgs.settings.saved": "Saved";
+        readonly "orgs.settings.securityTitle": "Security & verification";
+        readonly "orgs.settings.requireSafetyCode": "Require safety code verification for new members";
+        readonly "orgs.settings.requireSafetyCodeHint": "Both the invitee and an approving admin must compare safety codes before joining.";
+        readonly "orgs.settings.safetyCodeReadOnlyOn": "Safety code verification is required for new invitations.";
+        readonly "orgs.settings.safetyCodeReadOnlyOff": "Safety code verification is optional for new invitations.";
+        readonly "orgs.settings.mySafetyCodeTitle": "Your account safety code";
+        readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
+        readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
+        readonly "orgs.settings.dangerTitle": "Danger zone";
+        readonly "orgs.settings.leaveDescription": "Leave this organization and give up membership in all of its projects.";
+        readonly "orgs.settings.leaveLastAdminHint": "You are the only admin. Promote another member to admin before leaving, or close the organization below.";
+        readonly "orgs.settings.closeOrg": "Close organization";
+        readonly "orgs.settings.closeOrgDescription": "Sign a final closing admin list. All projects and org devices immediately stop granting access; this cannot be undone.";
+        readonly "orgs.settings.closeOrgTitle": "Close {{org}} permanently?";
+        readonly "orgs.settings.closeOrgBody": "You will sign a closing roster revision with your account key. Every project and org device stops granting access immediately, and the organization cannot be reopened.";
         readonly "plane.name": string;
         readonly "plane.description": string;
         readonly "plane.noDevice": string;
@@ -20004,7 +21210,7 @@ declare const resources: {
         readonly "sharing.shareWorkspace": "Share workspace";
         readonly "sharing.shareThread": "Share thread";
         readonly "sharing.noTerminalForShares": "People you share with never get a terminal.";
-        readonly "sharing.pageTabs": "Devices and sharing";
+        readonly "sharing.pageTabs": "Devices, sharing, and organizations";
         readonly "sharing.tabSharing": "Sharing";
         readonly "sharing.toReview": "{{count}} to review";
         readonly "sharing.direction": "Direction";
@@ -20110,6 +21316,12 @@ declare const resources: {
         readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
         readonly "sharing.copyCode": "Copy safety code";
         readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
+        readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
+        readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
+        readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+        readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+        readonly "sharing.invitationPageTitle": "{{name}} invited you";
+        readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
         readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
         readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
         readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -25073,6 +26285,94 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "inbox.title": string;
+        "inbox.open": string;
+        "inbox.openWithUnread": {
+            one: string;
+            other: string;
+        };
+        "inbox.chipLabel": {
+            one: string;
+            other: string;
+        };
+        "inbox.close": string;
+        "inbox.refresh": string;
+        "inbox.loadFailed": string;
+        "inbox.actionFailed": string;
+        "inbox.tabActionable": string;
+        "inbox.tabHistory": string;
+        "inbox.emptyActionableTitle": string;
+        "inbox.emptyActionableBody": string;
+        "inbox.emptyHistoryTitle": string;
+        "inbox.emptyHistoryBody": string;
+        "inbox.accept": string;
+        "inbox.decline": string;
+        "inbox.approve": string;
+        "inbox.accepting": string;
+        "inbox.declining": string;
+        "inbox.approving": string;
+        "inbox.finishSetup": string;
+        "inbox.finishingSetup": string;
+        "inbox.signGenesis": string;
+        "inbox.signingGenesis": string;
+        "inbox.openOrg": string;
+        "inbox.openSandbox": string;
+        "inbox.openDevices": string;
+        "inbox.kind.share_invite": string;
+        "inbox.kind.grant_invite": string;
+        "inbox.kind.share_confirm": string;
+        "inbox.kind.org_invite": string;
+        "inbox.kind.org_invite_approve": string;
+        "inbox.kind.org_genesis": string;
+        "inbox.kind.org_admin_invite": string;
+        "inbox.kind.sandbox_invite": string;
+        "inbox.kind.project_approval": string;
+        "inbox.status.pending": string;
+        "inbox.status.accepted": string;
+        "inbox.status.accepted_waiting_confirm": string;
+        "inbox.status.accepted_waiting_approval": string;
+        "inbox.status.approved": string;
+        "inbox.status.enrolled": string;
+        "inbox.status.declined": string;
+        "inbox.status.cancelled": string;
+        "inbox.status.revoked": string;
+        "inbox.status.expired": string;
+        "inbox.status.closed": string;
+        "inbox.shareInviteFrom": string;
+        "inbox.shareConfirmFor": string;
+        "inbox.shareConfirmOffline": string;
+        "inbox.shareAcceptedWaitOwner": string;
+        "inbox.orgInviteFrom": string;
+        "inbox.orgInviteNoActor": string;
+        "inbox.orgInviteSafetyHint": string;
+        "inbox.orgInviteApproveFor": string;
+        "inbox.orgGenesisTitle": string;
+        "inbox.orgGenesisBody": string;
+        "inbox.orgAdminInviteFrom": string;
+        "inbox.orgAdminInviteNoActor": string;
+        "inbox.orgAdminInviteBody": string;
+        "inbox.sandboxInviteTitle": string;
+        "inbox.sandboxInviteFrom": string;
+        "inbox.sandboxDeclineTitle": string;
+        "inbox.sandboxDeclineBody": string;
+        "inbox.sandboxProvisionerOffline": string;
+        "inbox.sandboxDeviceOffline": string;
+        "inbox.projectApprovalTitle": string;
+        "inbox.projectApprovalMeta": string;
+        "inbox.projectDeclineConfirmTitle": string;
+        "inbox.projectDeclineConfirmBody": string;
+        "inbox.fromActor": string;
+        "inbox.onDevice": string;
+        "inbox.waitingOwnerCheck": string;
+        "inbox.waitingAdminApproval": string;
+        "inbox.unlockAccountHint": string;
+        "inbox.shareStartedTitle": string;
+        "inbox.shareAcceptedBy": string;
+        "inbox.shareDeclinedBy": string;
+        "inbox.shareConfirmedFor": string;
+        "inbox.orgAdminInviteAnswered": string;
+        "inbox.accessRead": string;
+        "inbox.accessControl": string;
         "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
         "tour.openWorkspaces": "前往工作区";
         "tour.openDevices": "前往设备管理";
@@ -28383,6 +29683,594 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "orgs.adminInviteSent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.genesis_declined": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.admin_invitation_required": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.device_in_other_org": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_attached": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.sandbox_device": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.stale_policy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabSettings": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.deviceCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevicesSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiMembersSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiProjectsSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitations": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitationsSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noOrgsHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterNormal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.searchPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.editCeilingTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.editCeilingMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.configurePolicyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.configurePolicyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeBodyOwner": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeBodyAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeConfirm": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.typeDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.typeSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAllMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAllLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visProjectsLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visMembersLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAssigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagControl": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagRead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagFilesRead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagFilesWrite": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagCreateThreads": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagTerminal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visUnconfigured": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.openDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerYou": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerOther": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.scopeLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.terminalWarning": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevicesNone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitationsNone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalCeilingHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalBlockedByCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalNeedsControl": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.createBlockedByCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.chooseDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.noOwnedDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.initialVisibility": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visibilityHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.defaultPermissions": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingSummary": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overridesHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overridesHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addOverride": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overrideDeny": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overrideCustom": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.savePolicy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.saveDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.saveCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.emptyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.emptyHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.viaOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.throughOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.switcherViaOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.signerNotCurrent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.searchPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterPending": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.inviteButton": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.inviteTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.showMyCode": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.pendingEmpty": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.statusKeyChanged": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.statusActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.adminInvitation": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.openPage": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.manageMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.hideMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.channelCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterSandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_policy_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_reassigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_deleted": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.provisioner_designated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.provisioner_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.channel_opened": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.channel_revoked": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.infoTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.infoLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.nameLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.saveName": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.saved": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.securityTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.requireSafetyCode": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.requireSafetyCodeHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.safetyCodeReadOnlyOn": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.safetyCodeReadOnlyOff": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.mySafetyCodeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.provisionerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.provisionerLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.dangerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.leaveDescription": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.leaveLastAdminHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgDescription": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgBody": string | {
+            one: string;
+            other: string;
+        };
         "plane.name": string;
         "plane.description": string;
         "plane.noDevice": string;
@@ -29633,7 +31521,7 @@ declare const resources: {
         "sharing.shareWorkspace": "共享工作区";
         "sharing.shareThread": "共享线程";
         "sharing.noTerminalForShares": "共享对象无法使用终端。";
-        "sharing.pageTabs": "设备与共享";
+        "sharing.pageTabs": "设备、共享与组织";
         "sharing.tabSharing": "共享";
         "sharing.toReview": "{{count}} 待处理";
         "sharing.direction": "方向";
@@ -29739,6 +31627,12 @@ declare const resources: {
         "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
         "sharing.copyCode": "复制安全码";
         "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
+        "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
+        "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
+        "sharing.attentionWaitingAccept": "等待对方接受";
+        "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+        "sharing.invitationPageTitle": "{{name}} 邀请了你";
+        "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
         "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
         "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
         "settings.pricesSyncedAt": "价格上次同步：{{value1}}";

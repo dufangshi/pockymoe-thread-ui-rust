@@ -675,6 +675,8 @@ interface MatterWorkbenchOptions {
     notifications: WorkbenchNotification[];
     unreadCount: number;
     onReadNotifications: () => void;
+    /** Optional site-wide inbox trigger rendered next to the notification bell. */
+    inboxSlot?: ReactNode;
     /** A thread's menu: its ⋯ button in a row, or, with `context`, the same menu
         opened where the thread was right-clicked (a tab or a row). */
     renderThreadMenu?: (thread: WorkbenchThread, context?: ThreadMenuContext) => ReactNode;

@@ -1,12 +1,12 @@
 import {
   editorThemeFor
-} from "./chunk-I2I6NW2H.js";
+} from "./chunk-NWQWZFYP.js";
 import {
   useDocumentThemeRevision
 } from "./chunk-JIPNJR2N.js";
 import {
   translate
-} from "./chunk-OTOS4EUB.js";
+} from "./chunk-YW3TCV3B.js";
 import {
   editor
 } from "./chunk-PEHPFHY2.js";

@@ -327,4 +327,7 @@ export const sharingZhCN = {
   "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。",
   "sharing.copyCode": "复制安全码",
   "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。",
+  "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受",
+  "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。",
+  "sharing.attentionWaitingAccept": "等待对方接受",
 } as const;

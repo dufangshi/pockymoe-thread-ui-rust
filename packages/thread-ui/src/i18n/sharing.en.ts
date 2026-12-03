@@ -327,4 +327,7 @@ export const sharingEn = {
   "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.",
   "sharing.copyCode": "Copy safety code",
   "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.",
+  "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept",
+  "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.",
+  "sharing.attentionWaitingAccept": "Waiting for recipient to accept",
 } as const;

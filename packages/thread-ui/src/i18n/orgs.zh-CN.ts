@@ -268,4 +268,7 @@ export const orgsZhCN: Record<keyof typeof orgsEn, string | { one: string; other
   "orgs.error.channel_exists": "这个通道已经开通。",
   "orgs.error.channel_limit": "这个组织的通道数已达设备能接受的上限（256 个，含已撤销的）。",
   "orgs.error.channel_same_project": "请选两个不同的项目。",
+  "orgs.adminInviteSent": "已向 {{name}} 发送管理员邀请，对方在收件箱接受后将正式成为管理员。",
+  "orgs.error.already_admin": "该成员已经是管理员。",
+  "orgs.error.genesis_declined": "指定的首位管理员已拒绝该组织。",
 };

@@ -38,7 +38,8 @@
   .matter-topbar.is-status-only.is-search-open .matter-topbar-usage { display: none; }
   .matter-topbar.is-status-only.is-search-open .matter-topbar-status,
   .matter-topbar.is-status-only.is-search-open .matter-topbar-spacer,
-  .matter-topbar.is-status-only.is-search-open .matter-running-chip { display: none; }
+  .matter-topbar.is-status-only.is-search-open .matter-running-chip,
+  .matter-topbar.is-status-only.is-search-open .matter-inbox-slot { display: none; }
   .matter-topbar.is-status-only.is-search-open .matter-topbar-search { flex: 1; min-width: 0; }
   .matter-topbar.is-status-only:not(#_) > button,
   .matter-topbar.is-status-only:not(#_) .matter-connection > button {
@@ -76,7 +77,12 @@
     .matter-topbar.is-status-only:not(#_) .matter-topbar-usage .thread-subscription-usage { gap: 6px; padding: 0 3px; }
     .matter-topbar.is-status-only:not(#_) > .matter-running-chip { padding: 0 7px; }
   }
-  .matter-topbar.is-status-only .matter-connection:empty { display: none; }
+  .matter-topbar.is-status-only .matter-connection:empty,
+  .matter-topbar.is-status-only .matter-inbox-slot:empty { display: none; }
+  .matter-topbar.is-status-only:not(#_) .matter-inbox-slot > button {
+    width: auto;
+    min-width: 0;
+  }
 
   /* The bottom navigation row. */
   .thread-ui-shell .matter-workbench.has-phone-dock .matter-phone-dock {

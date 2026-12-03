@@ -267,4 +267,7 @@ export const orgsEn = {
   "orgs.error.channel_exists": "This channel is already open.",
   "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).",
   "orgs.error.channel_same_project": "Choose two different projects.",
+  "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.",
+  "orgs.error.already_admin": "This member is already an admin.",
+  "orgs.error.genesis_declined": "The named first admin already declined this organization.",
 } as const;

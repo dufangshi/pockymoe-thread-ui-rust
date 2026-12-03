@@ -269,6 +269,10 @@ export const orgsZhCN: Record<keyof typeof orgsEn, string | { one: string; other
   "orgs.error.channel_limit": "这个组织的通道数已达设备能接受的上限（256 个，含已撤销的）。",
   "orgs.error.channel_same_project": "请选两个不同的项目。",
   "orgs.adminInviteSent": "已向 {{name}} 发送管理员邀请，对方在收件箱接受后将正式成为管理员。",
+  "orgs.error.already_admin": "该成员已经是管理员。",
+  "orgs.error.genesis_declined": "指定的首位管理员已拒绝该组织。",
+  "orgs.error.admin_invitation_required": "请邀请该成员成为管理员；对方在收件箱接受后才会成为管理员。",
+
   "orgs.error.device_in_other_org": "这台设备已经属于另一个组织。",
   "orgs.error.already_attached": "这台设备或工作区已经添加到这个组织了。",
   "orgs.error.sandbox_device": "沙盒本身已由组织托管，无需重复添加。",

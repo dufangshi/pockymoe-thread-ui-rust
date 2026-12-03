@@ -683,7 +683,9 @@
 @media (prefers-reduced-motion: reduce) { .matter-tabs-search .workbench-search.is-open { animation: none; } }
 /* Connection and notifications close the row on the right. */
 .matter-tabs-end { display: flex; flex: none; align-items: center; gap: 2px; padding: 0 6px; border-left: 1px solid var(--theme-border); }
-.matter-tabs-end .matter-connection:empty { display: none; }
+.matter-tabs-end .matter-connection:empty,
+.matter-inbox-slot:empty { display: none; }
+.matter-inbox-slot { display: inline-flex; flex: none; align-items: center; }
 .thread-ui-shell .matter-workbench .matter-tabs-end > button {
   position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
   border: 0; border-radius: 8px; background: transparent; color: var(--theme-fg-soft);

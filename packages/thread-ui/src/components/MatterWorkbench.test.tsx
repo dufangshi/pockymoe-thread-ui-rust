@@ -783,3 +783,37 @@ it('uses shortLabel and tooltip on unified tool panels and surfaces attention on
   expect(tile.textContent).toBe('Thread panel');
   expect(tile.getAttribute('title')).toBe('Thread panel (Git · Environments · Schedules) · Schedules · run failed');
 });
+
+describe('inboxSlot', () => {
+  it('renders inboxSlot next to the notification bell on desktop', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    options = { ...baseOptions, inboxSlot: <button data-testid="inbox-chip">3</button> };
+    render();
+    const desktopEnd = host.querySelector('.matter-tabs-end')!;
+    const desktopSlot = desktopEnd.querySelector('.matter-inbox-slot');
+    expect(desktopSlot?.querySelector('[data-testid="inbox-chip"]')?.textContent).toBe('3');
+    expect(desktopSlot?.nextElementSibling?.getAttribute('aria-label')).toContain('Notifications');
+  });
+
+  it('renders inboxSlot next to the notification bell in phone dock topbar', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    phoneDock = true;
+    options = { ...baseOptions, inboxSlot: <button data-testid="inbox-chip">3</button> };
+    render();
+    const dockBar = topbar();
+    const dockSlot = dockBar.querySelector('.matter-inbox-slot');
+    expect(dockSlot?.querySelector('[data-testid="inbox-chip"]')?.textContent).toBe('3');
+    expect(dockSlot?.nextElementSibling?.getAttribute('aria-label')).toContain('Notifications');
+  });
+
+  it('renders inboxSlot next to the notification bell in classic phone topbar', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    phoneDock = false;
+    options = { ...baseOptions, inboxSlot: <button data-testid="inbox-chip">3</button> };
+    render();
+    const classicEnd = topbar().querySelector('.matter-topbar-end')!;
+    const classicSlot = classicEnd.querySelector('.matter-inbox-slot');
+    expect(classicSlot?.querySelector('[data-testid="inbox-chip"]')?.textContent).toBe('3');
+    expect(classicSlot?.nextElementSibling?.getAttribute('aria-label')).toContain('Notifications');
+  });
+});

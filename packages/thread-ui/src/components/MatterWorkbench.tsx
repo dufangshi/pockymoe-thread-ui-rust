@@ -201,6 +201,8 @@ export interface MatterWorkbenchOptions {
   notifications: WorkbenchNotification[];
   unreadCount: number;
   onReadNotifications: () => void;
+  /** Optional site-wide inbox trigger rendered next to the notification bell. */
+  inboxSlot?: ReactNode;
   /** A thread's menu: its ⋯ button in a row, or, with `context`, the same menu
       opened where the thread was right-clicked (a tab or a row). */
   renderThreadMenu?: (thread: WorkbenchThread, context?: ThreadMenuContext) => ReactNode;
@@ -1065,6 +1067,7 @@ export function MatterWorkbench({
           <span>{runningCount}</span><span className="matter-running-label">{translate('workbench.running')}</span>
         </button>}
         <div className="matter-connection">{connection}</div>
+        {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
         {bell}
       </header> : mobile && <header className={`matter-topbar ${o.searchOpen ? 'is-search-open' : ''}`}>
         <button
@@ -1116,6 +1119,7 @@ export function MatterWorkbench({
             {!mobile && settings}
           </>}
           <div className="matter-connection">{connection}</div>
+          {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
           {bell}
           {mobile && settings}
         </div>
@@ -1292,6 +1296,7 @@ export function MatterWorkbench({
         </div>
         {!mobile && <div className="matter-tabs-end">
           <div className="matter-connection">{connection}</div>
+          {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
           {bell}
         </div>}
         </div>}

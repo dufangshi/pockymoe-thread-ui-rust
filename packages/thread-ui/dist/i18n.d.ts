@@ -1321,9 +1321,25 @@ declare const en: {
     readonly "sandboxes.replaceKeyMenu": "Replace key…";
     readonly "sandboxes.replaceKey": "Replace";
     readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
-    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
     readonly "sandboxes.copyPublicKey": "Copy public key";
     readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+    readonly "sandboxes.importKeyMenu": "Import SSH key…";
+    readonly "sandboxes.importKeyTitle": "Import SSH key";
+    readonly "sandboxes.importKeyLabel": "Private key";
+    readonly "sandboxes.importKeyFile": "Choose file…";
+    readonly "sandboxes.importKeyNote": "Sent only over the encrypted device channel; the relay sees only ciphertext. Keys with a passphrase are not accepted, because agents cannot type it. ed25519, ECDSA and RSA (2048 bits or more) keys are installed at ~/.ssh/id_ed25519, id_ecdsa or id_rsa.";
+    readonly "sandboxes.importKey": "Import";
+    readonly "sandboxes.importingKey": "Importing…";
+    readonly "sandboxes.keyImported": "Key imported.";
+    readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
+    readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
+    readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
+    readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
+    readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
+    readonly "sandboxes.importDiscard": "Discard";
     readonly "sandboxes.noRepositories": "No repository yet.";
     readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
     readonly "sandboxes.repoUnreadable": "Could not read its state";
@@ -1442,6 +1458,7 @@ declare const en: {
     readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
     readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
     readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+    readonly "sandboxes.error.ssh_key_passphrase": "This key has a passphrase. Agents cannot type it; remove it with ssh-keygen -p or generate a dedicated key.";
     readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
     readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
     readonly "sandboxes.error.account_missing": "Unlock your account key first.";
@@ -10010,6 +10027,70 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "sandboxes.importKeyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyLabel": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyFile": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyNote": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importingKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.keyImported": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyTooLarge": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyUnreadable": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyUpdateDevice": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importReplaceBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importReplaceBodyUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscardTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscardBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscard": string | {
+        one: string;
+        other: string;
+    };
     "sandboxes.noRepositories": string | {
         one: string;
         other: string;
@@ -10467,6 +10548,10 @@ declare const zhCN: {
         other: string;
     };
     "sandboxes.error.ssh_key_exists": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.ssh_key_passphrase": string | {
         one: string;
         other: string;
     };
@@ -19363,9 +19448,25 @@ declare const resources: {
         readonly "sandboxes.replaceKeyMenu": "Replace key…";
         readonly "sandboxes.replaceKey": "Replace";
         readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
-        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
         readonly "sandboxes.copyPublicKey": "Copy public key";
         readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+        readonly "sandboxes.importKeyMenu": "Import SSH key…";
+        readonly "sandboxes.importKeyTitle": "Import SSH key";
+        readonly "sandboxes.importKeyLabel": "Private key";
+        readonly "sandboxes.importKeyFile": "Choose file…";
+        readonly "sandboxes.importKeyNote": "Sent only over the encrypted device channel; the relay sees only ciphertext. Keys with a passphrase are not accepted, because agents cannot type it. ed25519, ECDSA and RSA (2048 bits or more) keys are installed at ~/.ssh/id_ed25519, id_ecdsa or id_rsa.";
+        readonly "sandboxes.importKey": "Import";
+        readonly "sandboxes.importingKey": "Importing…";
+        readonly "sandboxes.keyImported": "Key imported.";
+        readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
+        readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
+        readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
+        readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
+        readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
+        readonly "sandboxes.importDiscard": "Discard";
         readonly "sandboxes.noRepositories": "No repository yet.";
         readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
         readonly "sandboxes.repoUnreadable": "Could not read its state";
@@ -19484,6 +19585,7 @@ declare const resources: {
         readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
         readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
         readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+        readonly "sandboxes.error.ssh_key_passphrase": "This key has a passphrase. Agents cannot type it; remove it with ssh-keygen -p or generate a dedicated key.";
         readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
         readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
         readonly "sandboxes.error.account_missing": "Unlock your account key first.";
@@ -28051,6 +28153,70 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "sandboxes.importKeyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyLabel": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyFile": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyNote": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importingKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.keyImported": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyTooLarge": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyUnreadable": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyUpdateDevice": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importReplaceBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importReplaceBodyUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscardTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscardBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscard": string | {
+            one: string;
+            other: string;
+        };
         "sandboxes.noRepositories": string | {
             one: string;
             other: string;
@@ -28508,6 +28674,10 @@ declare const resources: {
             other: string;
         };
         "sandboxes.error.ssh_key_exists": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.ssh_key_passphrase": string | {
             one: string;
             other: string;
         };

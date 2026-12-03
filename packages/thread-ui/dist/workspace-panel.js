@@ -50,7 +50,7 @@ import {
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-R4U3OVQK.js";
+} from "./chunk-6JM2CNVP.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -58,12 +58,12 @@ import {
   confirmAsync,
   copyText,
   matchesModKey
-} from "./chunk-QCR5WNWD.js";
+} from "./chunk-WHSGNQNW.js";
 import {
   shellThemeProps,
   surfaceBehind,
   useThemeFeature
-} from "./chunk-JIPNJR2N.js";
+} from "./chunk-74VWBO2R.js";
 import {
   Select,
   en,
@@ -71,7 +71,7 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-OTOS4EUB.js";
+} from "./chunk-BCF7LI3H.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
@@ -4360,7 +4360,7 @@ function WorkspaceFileTabs({
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
 import { Fragment as Fragment5, jsx as jsx18, jsxs as jsxs13 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-S2NCFJI2.js")
+  () => import("./GraphWorkspaceMonacoEditor-URMY5J5J.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -4489,7 +4489,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-Q7IDXAEK.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-WTAIIKWF.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -5864,7 +5864,7 @@ function GraphWorkspaceExplorer({
 
 // src/components/ThreadGraphWorkspacePanel.tsx
 import { jsx as jsx21, jsxs as jsxs16 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-WNM4Y3WJ.js").then((module) => ({ default: module.GraphVisualization })));
+var GraphVisualization = lazy2(() => import("./GraphVisualization-OUC3BAGY.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,

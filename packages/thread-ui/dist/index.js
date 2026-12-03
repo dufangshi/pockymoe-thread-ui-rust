@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-N4GX5G3W.js";
+} from "./chunk-KQPRCGWR.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-R4U3OVQK.js";
+} from "./chunk-6JM2CNVP.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -74,7 +74,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-QCR5WNWD.js";
+} from "./chunk-WHSGNQNW.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -83,7 +83,7 @@ import {
   shellThemeProps,
   useDocumentThemeRevision,
   useThemeFeature
-} from "./chunk-JIPNJR2N.js";
+} from "./chunk-74VWBO2R.js";
 import {
   DEFAULT_LOCALE,
   I18nProvider,
@@ -104,7 +104,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-OTOS4EUB.js";
+} from "./chunk-BCF7LI3H.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -17937,7 +17937,6 @@ import {
   Bot as Bot2,
   ChevronDown as ChevronDown3,
   ChevronRight as ChevronRight5,
-  Home,
   Box,
   FolderKanban,
   FolderOpen as FolderOpen4,
@@ -19376,8 +19375,7 @@ function MatterWorkbench({
       }
     ),
     /* @__PURE__ */ jsx59("button", { "aria-label": translate("workbench.goBack"), title: translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx59(ArrowLeft2, { "data-icon": "back" }) }),
-    /* @__PURE__ */ jsx59("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), title: translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx59(ArrowRight, { "data-icon": "forward" }) }),
-    homeHref && /* @__PURE__ */ jsx59("a", { href: homeHref, onClick: goHome, "aria-label": translate("workbench.backToWorkspaces"), title: translate("workbench.workspaces"), children: /* @__PURE__ */ jsx59(Home, { "data-icon": "home" }) })
+    /* @__PURE__ */ jsx59("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), title: translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx59(ArrowRight, { "data-icon": "forward" }) })
   ] });
   const [contextMenu, setContextMenu] = useState46(null);
   const openThreadMenuAt = (thread, x, y, returnFocus, fromTab = false) => {
@@ -19602,7 +19600,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
     "div",
     {
       ref: rootRef,
-      style: !mobile ? { ...sidebarWidth ? { "--matter-sidebar-width": `${sidebarWidth}px` } : {}, ...navigationFrame ? { "--matter-frame-nav-width": homeHref ? "142px" : "110px" } : {} } : void 0,
+      style: !mobile ? { ...sidebarWidth ? { "--matter-sidebar-width": `${sidebarWidth}px` } : {}, ...navigationFrame ? { "--matter-frame-nav-width": "110px" } : {} } : void 0,
       className: `matter-workbench ${navigationFrame ? "is-navigation-frame" : ""} ${hostedNavigation ? "is-navigation-hosted" : ""} ${sidebarHidden ? "is-sidebar-hidden" : ""} ${dock ? "has-phone-dock" : ""} ${leftHanded ? "is-left-handed" : ""} ${dock && typing ? "is-typing" : ""}`,
       onClick: (e) => {
         if (e.target instanceof Element && !e.target.closest(".matter-thread-menu")) {
@@ -19728,7 +19726,6 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
           /* @__PURE__ */ jsx59("span", { className: "matter-topbar-separator" }),
           /* @__PURE__ */ jsx59("button", { "aria-label": translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx59(ArrowLeft2, { "data-icon": "back" }) }),
           /* @__PURE__ */ jsx59("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx59(ArrowRight, { "data-icon": "forward" }) }),
-          !drawerTools && homeHref && /* @__PURE__ */ jsx59("a", { href: homeHref, onClick: goHome, "aria-label": translate("workbench.backToWorkspaces"), title: translate("workbench.workspaces"), children: /* @__PURE__ */ jsx59(Home, { "data-icon": "home" }) }),
           /* @__PURE__ */ jsx59("div", { className: "matter-topbar-search", children: o.search ?? /* @__PURE__ */ jsxs52(
             "button",
             {
@@ -19800,11 +19797,6 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                     }
                   )
                 ] }),
-                !mobile && (dock || drawerTools) && homeHref && /* @__PURE__ */ jsxs52("a", { className: "matter-drawer-home", href: homeHref, onClick: goHome, children: [
-                  /* @__PURE__ */ jsx59(Home, { "data-icon": "home" }),
-                  /* @__PURE__ */ jsx59("span", { children: translate("workbench.allWorkspaces") }),
-                  /* @__PURE__ */ jsx59(ChevronRight5, { "aria-hidden": "true" })
-                ] }),
                 /* @__PURE__ */ jsxs52("div", { className: "matter-sidebar-scroll", children: [
                   o.sidebarLeading,
                   phoneOpenTabs && /* @__PURE__ */ jsxs52(Fragment26, { children: [
@@ -19870,8 +19862,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 ),
                 recentsOpen && /* @__PURE__ */ jsx59("div", { className: "matter-thread-section matter-sidebar-scroll", "data-testid": "recent-chats", children: renderThreadGroups(recentThreads) })
               ] }),
-              mobile ? ((dock || drawerTools) && homeHref || openThreadMap || o.railBottomLeading) && /* @__PURE__ */ jsxs52("div", { className: "matter-drawer-foot", children: [
-                (dock || drawerTools) && homeHref && /* @__PURE__ */ jsx59("a", { href: homeHref, onClick: goHome, "aria-label": translate("workbench.allWorkspaces"), title: translate("workbench.allWorkspaces"), children: /* @__PURE__ */ jsx59(Home, { "data-icon": "home" }) }),
+              mobile ? (openThreadMap || o.railBottomLeading) && /* @__PURE__ */ jsxs52("div", { className: "matter-drawer-foot", children: [
                 openThreadMap && /* @__PURE__ */ jsx59("button", { type: "button", "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: () => {
                   setSidebarOpen(false);
                   openThreadMap();
@@ -20160,10 +20151,6 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 /* @__PURE__ */ jsxs52("button", { type: "button", "aria-label": translate("workbench.workspaceAndShortcuts"), onClick: () => setSidebarOpen(true), children: [
                   /* @__PURE__ */ jsx59(PanelLeft, { "data-icon": "sidebar" }),
                   /* @__PURE__ */ jsx59("span", { children: translate("workbench.drawerShort") })
-                ] }),
-                homeHref && /* @__PURE__ */ jsxs52("a", { href: homeHref, "aria-label": translate("workbench.backToWorkspaces"), onClick: goHome, children: [
-                  /* @__PURE__ */ jsx59(Home, { "data-icon": "home" }),
-                  /* @__PURE__ */ jsx59("span", { children: translate("workbench.homeShort") })
                 ] }),
                 /* @__PURE__ */ jsxs52("button", { type: "button", onClick: () => history.back(), children: [
                   /* @__PURE__ */ jsx59(ArrowLeft2, { "data-icon": "back" }),

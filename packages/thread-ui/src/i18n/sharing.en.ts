@@ -221,7 +221,7 @@ export const sharingEn = {
   "sharing.shareWorkspace": "Share workspace",
   "sharing.shareThread": "Share thread",
   "sharing.noTerminalForShares": "People you share with never get a terminal.",
-  "sharing.pageTabs": "Devices and sharing",
+  "sharing.pageTabs": "Devices, sharing, and organizations",
   "sharing.tabSharing": "Sharing",
   "sharing.toReview": "{{count}} to review",
   "sharing.direction": "Direction",

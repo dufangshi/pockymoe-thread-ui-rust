@@ -10,7 +10,7 @@ import { useSyncExternalStore } from 'react';
 /** Capability flags a theme pack may declare in `theme.json` `features`. Unknown
  *  flags are ignored. Version 1 of the catalog; see docs/theme-packs.md. */
 export const THEME_FEATURES = [
-  /** Phones: Home and Chat move from the top bar into the thread drawer. */
+  /** Phones: Chat moves out of the compact top bar; Terminal and Files toggle back. */
   'workbench.phoneDrawerTools',
   /** The model chip shows the agent's avatar and a menu chevron. */
   'composer.modelAvatar',

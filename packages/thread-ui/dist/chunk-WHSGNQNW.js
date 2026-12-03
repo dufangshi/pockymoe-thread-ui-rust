@@ -1,11 +1,11 @@
 import {
   shellThemeProps,
   surfaceBehind
-} from "./chunk-JIPNJR2N.js";
+} from "./chunk-74VWBO2R.js";
 import {
   translate,
   useI18n
-} from "./chunk-OTOS4EUB.js";
+} from "./chunk-BCF7LI3H.js";
 
 // src/components/copy/ErrorMark.tsx
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";

@@ -52,7 +52,7 @@ export const environmentsEn = {
   "environments.connect.failed": "Could not connect to Dokploy. Verify the API key and that Dokploy is reachable.",
 
   "environments.advanced.heading": "Advanced settings",
-  "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, outbound hosts, and device budget.",
+  "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, and device budget.",
   "environments.advanced.imageLabel": "Harness image",
   "environments.advanced.imagePulled": "Pulled locally",
   "environments.advanced.imageNotPulled": "Not pulled locally",

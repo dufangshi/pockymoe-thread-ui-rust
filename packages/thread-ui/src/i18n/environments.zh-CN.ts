@@ -53,7 +53,7 @@ export const environmentsZhCN = {
   "environments.connect.failed": "无法连接 Dokploy。请确认 API 密钥有效且 Dokploy 可访问。",
 
   "environments.advanced.heading": "高级设置",
-  "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录、出站域名与设备资源预算。",
+  "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录与设备资源预算。",
   "environments.advanced.imageLabel": "环境镜像",
   "environments.advanced.imagePulled": "本地已拉取",
   "environments.advanced.imageNotPulled": "本地未拉取",

@@ -221,7 +221,7 @@ export const sharingZhCN = {
   "sharing.shareWorkspace": "共享工作区",
   "sharing.shareThread": "共享线程",
   "sharing.noTerminalForShares": "共享对象无法使用终端。",
-  "sharing.pageTabs": "设备与共享",
+  "sharing.pageTabs": "设备、共享与组织",
   "sharing.tabSharing": "共享",
   "sharing.toReview": "{{count}} 待处理",
   "sharing.direction": "方向",

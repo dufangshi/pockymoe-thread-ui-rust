@@ -320,6 +320,73 @@ describe('ThreadActionsDialog', () => {
     expect(text('Can create new threads')).toBe(false);
   });
 
+  it('offers their own sign-ins only for control with new threads, and sends it only when offered', async () => {
+    const onCreateShare = vi.fn();
+    renderDialog({
+      initialMode: 'share',
+      shareAvailable: true,
+      shareState: { status: 'ready', error: null, shares: [] },
+      onCreateShare,
+      deviceShareAvailable: true,
+      ownProfileOffer: { available: true },
+    });
+    const ownProfile = () => document.body.querySelector('[data-testid="share-own-profile"] input') as HTMLInputElement | null;
+    expect(ownProfile()).toBeNull();
+    click(checkedInput('Whole device'));
+    expect(ownProfile()).toBeNull();
+    click(checkedInput('Can create new threads'));
+    expect(ownProfile()).toBeNull();
+    click(checkedInput('Collaborator'));
+    expect(ownProfile()).not.toBeNull();
+    expect(text('give this only to someone you would trust with your own sign-ins')).toBe(true);
+    changeInput(
+      [...document.body.querySelectorAll('input')].find((input) => input.getAttribute('placeholder') === 'username or email') as HTMLInputElement,
+      'bob',
+    );
+    click(ownProfile());
+    await act(async () => { click(exportButton('Share device')); });
+    expect(onCreateShare).toHaveBeenLastCalledWith(expect.objectContaining({ scope: 'device', threadAccess: 'control', canCreateThreads: true, ownProfile: true }));
+    // Narrowed to read: the option goes, and the share says so.
+    click(checkedInput('View only'));
+    expect(ownProfile()).toBeNull();
+    changeInput(
+      [...document.body.querySelectorAll('input')].find((input) => input.getAttribute('placeholder') === 'username or email') as HTMLInputElement,
+      'bob',
+    );
+    await act(async () => { click(exportButton('Share device')); });
+    expect(onCreateShare).toHaveBeenLastCalledWith(expect.objectContaining({ threadAccess: 'read', ownProfile: false }));
+  });
+
+  it('greys their own sign-ins with the reason, and sends no field when not offered', async () => {
+    const onCreateShare = vi.fn();
+    renderDialog({
+      initialMode: 'share', shareAvailable: true,
+      shareState: { status: 'ready', error: null, shares: [] },
+      onCreateShare, workspaceOnly: true, workspaceLabel: 'docs-site',
+      ownProfileOffer: { available: false, reason: 'Update the device to offer this.' },
+    });
+    click(checkedInput('Can create new threads'));
+    click(checkedInput('Collaborator'));
+    const box = document.body.querySelector('[data-testid="share-own-profile"] input') as HTMLInputElement;
+    expect(box.disabled).toBe(true);
+    expect(document.body.querySelector('[data-testid="share-own-profile"] .error-mark')).not.toBeNull();
+    act(() => { root?.unmount(); }); root = null; document.body.innerHTML = '';
+    renderDialog({
+      initialMode: 'share', shareAvailable: true,
+      shareState: { status: 'ready', error: null, shares: [] },
+      onCreateShare, workspaceOnly: true, workspaceLabel: 'docs-site',
+    });
+    click(checkedInput('Can create new threads'));
+    click(checkedInput('Collaborator'));
+    expect(document.body.querySelector('[data-testid="share-own-profile"]')).toBeNull();
+    changeInput(
+      [...document.body.querySelectorAll('input')].find((input) => input.getAttribute('placeholder') === 'username or email') as HTMLInputElement,
+      'dave',
+    );
+    await act(async () => { click(exportButton('Share workspace')); });
+    expect('ownProfile' in onCreateShare.mock.calls.at(-1)![0]).toBe(false);
+  });
+
   it('shares only the workspace when opened from a workspace menu', async () => {
     const onCreateShare = vi.fn();
     renderDialog({

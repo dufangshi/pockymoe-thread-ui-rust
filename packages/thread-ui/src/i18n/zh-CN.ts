@@ -1,3 +1,4 @@
+import { profilesZhCN } from './profiles.zh-CN';
 import { schedulesZhCN } from './schedules.zh-CN';
 import { adminZhCN } from './admin.zh-CN';
 import { automationZhCN } from './automation.zh-CN';
@@ -36,6 +37,7 @@ export const zhCN = {
   ...planeZhCN,
   ...orgsZhCN,
   ...sandboxesZhCN,
+  ...profilesZhCN,
   ...projectsZhCN,
   ...environmentsZhCN,
   ...searchZhCN,

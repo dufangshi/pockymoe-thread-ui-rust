@@ -117,6 +117,7 @@ export {
   ThreadActionsDialog,
   type CreateThreadShareInput,
   type ThreadActionsDialogProps,
+  type OwnProfileOffer,
   type ThreadShareSummary,
   type ThreadShareScope,
 } from './components/ExportTranscriptDialog';

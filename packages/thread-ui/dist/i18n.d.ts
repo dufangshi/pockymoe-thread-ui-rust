@@ -797,7 +797,7 @@ declare const en: {
     readonly "environments.connect.connecting": "Connecting…";
     readonly "environments.connect.failed": "Could not connect to Dokploy. Verify the API key and that Dokploy is reachable.";
     readonly "environments.advanced.heading": "Advanced settings";
-    readonly "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, outbound hosts, and device budget.";
+    readonly "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, and device budget.";
     readonly "environments.advanced.imageLabel": "Harness image";
     readonly "environments.advanced.imagePulled": "Pulled locally";
     readonly "environments.advanced.imageNotPulled": "Not pulled locally";
@@ -8208,7 +8208,7 @@ declare const zhCN: {
     "environments.connect.connecting": "连接中…";
     "environments.connect.failed": "无法连接 Dokploy。请确认 API 密钥有效且 Dokploy 可访问。";
     "environments.advanced.heading": "高级设置";
-    "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录、出站域名与设备资源预算。";
+    "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录与设备资源预算。";
     "environments.advanced.imageLabel": "环境镜像";
     "environments.advanced.imagePulled": "本地已拉取";
     "environments.advanced.imageNotPulled": "本地未拉取";
@@ -17789,7 +17789,7 @@ declare const resources: {
         readonly "environments.connect.connecting": "Connecting…";
         readonly "environments.connect.failed": "Could not connect to Dokploy. Verify the API key and that Dokploy is reachable.";
         readonly "environments.advanced.heading": "Advanced settings";
-        readonly "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, outbound hosts, and device budget.";
+        readonly "environments.advanced.summary": "Remote Dokploy URL, harness image, allowed mount roots, and device budget.";
         readonly "environments.advanced.imageLabel": "Harness image";
         readonly "environments.advanced.imagePulled": "Pulled locally";
         readonly "environments.advanced.imageNotPulled": "Not pulled locally";
@@ -25199,7 +25199,7 @@ declare const resources: {
         "environments.connect.connecting": "连接中…";
         "environments.connect.failed": "无法连接 Dokploy。请确认 API 密钥有效且 Dokploy 可访问。";
         "environments.advanced.heading": "高级设置";
-        "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录、出站域名与设备资源预算。";
+        "environments.advanced.summary": "远程 Dokploy 地址、容器镜像、允许挂载根目录与设备资源预算。";
         "environments.advanced.imageLabel": "环境镜像";
         "environments.advanced.imagePulled": "本地已拉取";
         "environments.advanced.imageNotPulled": "本地未拉取";

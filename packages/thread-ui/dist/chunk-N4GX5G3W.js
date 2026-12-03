@@ -1,6 +1,6 @@
 import {
   translate
-} from "./chunk-DBSP445Y.js";
+} from "./chunk-OTOS4EUB.js";
 
 // src/plugins/plugin-context.ts
 import { createContext } from "react";

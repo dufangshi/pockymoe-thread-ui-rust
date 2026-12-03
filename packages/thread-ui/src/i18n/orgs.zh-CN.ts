@@ -271,4 +271,5 @@ export const orgsZhCN: Record<keyof typeof orgsEn, string | { one: string; other
   "orgs.adminInviteSent": "已向 {{name}} 发送管理员邀请，对方在收件箱接受后将正式成为管理员。",
   "orgs.error.already_admin": "该成员已经是管理员。",
   "orgs.error.genesis_declined": "指定的首位管理员已拒绝该组织。",
+  "orgs.error.admin_invitation_required": "请邀请该成员成为管理员；对方在收件箱接受后才会成为管理员。",
 };

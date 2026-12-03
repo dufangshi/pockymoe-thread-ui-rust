@@ -589,4 +589,11 @@ export const en = {
   "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check",
   "inbox.waitingAdminApproval": "Accepted · waiting for admin approval",
   "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.",
+  "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you",
+  "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”",
+  "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”",
+  "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed",
+  "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”",
+  "inbox.accessRead": "View",
+  "inbox.accessControl": "Control",
 } as const;

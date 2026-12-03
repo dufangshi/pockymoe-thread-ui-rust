@@ -330,4 +330,7 @@ export const sharingEn = {
   "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept",
   "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.",
   "sharing.attentionWaitingAccept": "Waiting for recipient to accept",
+  "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.",
+  "sharing.invitationPageTitle": "{{name}} invited you",
+  "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.",
 } as const;

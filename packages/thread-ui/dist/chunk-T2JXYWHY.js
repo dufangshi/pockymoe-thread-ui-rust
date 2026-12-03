@@ -5243,7 +5243,10 @@ var sharingEn = {
   "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.",
   "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept",
   "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.",
-  "sharing.attentionWaitingAccept": "Waiting for recipient to accept"
+  "sharing.attentionWaitingAccept": "Waiting for recipient to accept",
+  "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.",
+  "sharing.invitationPageTitle": "{{name}} invited you",
+  "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did."
 };
 
 // src/i18n/workbench.en.ts
@@ -6518,7 +6521,8 @@ var orgsEn = {
   "orgs.error.channel_same_project": "Choose two different projects.",
   "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.",
   "orgs.error.already_admin": "This member is already an admin.",
-  "orgs.error.genesis_declined": "The named first admin already declined this organization."
+  "orgs.error.genesis_declined": "The named first admin already declined this organization.",
+  "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox."
 };
 
 // src/i18n/sandboxes.en.ts
@@ -7687,7 +7691,14 @@ var en = {
   "inbox.onDevice": "On {{device}}",
   "inbox.waitingOwnerCheck": "Accepted \xB7 waiting for owner safety code check",
   "inbox.waitingAdminApproval": "Accepted \xB7 waiting for admin approval",
-  "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action."
+  "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.",
+  "inbox.shareStartedTitle": "{{actor}} shared \u201C{{resource}}\u201D with you",
+  "inbox.shareAcceptedBy": "{{actor}} accepted \u201C{{resource}}\u201D",
+  "inbox.shareDeclinedBy": "{{actor}} declined \u201C{{resource}}\u201D",
+  "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed",
+  "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for \u201C{{org}}\u201D",
+  "inbox.accessRead": "View",
+  "inbox.accessControl": "Control"
 };
 
 // src/i18n/schedules.zh-CN.ts
@@ -12556,7 +12567,10 @@ var sharingZhCN = {
   "sharing.orphanGrant": "\u4E0E {{name}} \u7684\u5171\u4EAB\u5DF2\u7ED3\u675F\uFF0C\u4F46 {{device}} \u4E0A\u4ECD\u4FDD\u7559\u4ED6\u7684\u7B7E\u540D\u6388\u6743\u3002",
   "sharing.stateWaitingAcceptTitle": "\u7B49\u5F85 {{name}} \u63A5\u53D7",
   "sharing.stateWaitingAcceptText": "{{name}} \u5C1A\u672A\u63A5\u53D7\u6B64\u5171\u4EAB\u9080\u8BF7\u3002\u5728\u5BF9\u65B9\u4E8E\u6536\u4EF6\u7BB1\u63A5\u53D7\u4E4B\u524D\uFF0C\u8BBF\u95EE\u6743\u9650\u4E0D\u4F1A\u751F\u6548\u3002",
-  "sharing.attentionWaitingAccept": "\u7B49\u5F85\u5BF9\u65B9\u63A5\u53D7"
+  "sharing.attentionWaitingAccept": "\u7B49\u5F85\u5BF9\u65B9\u63A5\u53D7",
+  "sharing.invitationPendingText": "{{name}} \u9080\u8BF7\u4E86\u4F60\u3002\u63A5\u53D7\u9080\u8BF7\u540E\uFF0C\u8FD9\u9879\u5171\u4EAB\u624D\u4F1A\u5F00\u59CB\u3002",
+  "sharing.invitationPageTitle": "{{name}} \u9080\u8BF7\u4E86\u4F60",
+  "sharing.invitationExplain": "\u63A5\u53D7\u4E4B\u524D\u4E0D\u4F1A\u5411\u4F60\u5171\u4EAB\u4EFB\u4F55\u5185\u5BB9\u3002\u62D2\u7EDD\u540E\uFF0C\u5BF9\u65B9\u4F1A\u770B\u5230\u4F60\u5DF2\u62D2\u7EDD\u3002"
 };
 
 // src/i18n/workbench.zh-CN.ts
@@ -13831,7 +13845,8 @@ var orgsZhCN = {
   "orgs.error.channel_same_project": "\u8BF7\u9009\u4E24\u4E2A\u4E0D\u540C\u7684\u9879\u76EE\u3002",
   "orgs.adminInviteSent": "\u5DF2\u5411 {{name}} \u53D1\u9001\u7BA1\u7406\u5458\u9080\u8BF7\uFF0C\u5BF9\u65B9\u5728\u6536\u4EF6\u7BB1\u63A5\u53D7\u540E\u5C06\u6B63\u5F0F\u6210\u4E3A\u7BA1\u7406\u5458\u3002",
   "orgs.error.already_admin": "\u8BE5\u6210\u5458\u5DF2\u7ECF\u662F\u7BA1\u7406\u5458\u3002",
-  "orgs.error.genesis_declined": "\u6307\u5B9A\u7684\u9996\u4F4D\u7BA1\u7406\u5458\u5DF2\u62D2\u7EDD\u8BE5\u7EC4\u7EC7\u3002"
+  "orgs.error.genesis_declined": "\u6307\u5B9A\u7684\u9996\u4F4D\u7BA1\u7406\u5458\u5DF2\u62D2\u7EDD\u8BE5\u7EC4\u7EC7\u3002",
+  "orgs.error.admin_invitation_required": "\u8BF7\u9080\u8BF7\u8BE5\u6210\u5458\u6210\u4E3A\u7BA1\u7406\u5458\uFF1B\u5BF9\u65B9\u5728\u6536\u4EF6\u7BB1\u63A5\u53D7\u540E\u624D\u4F1A\u6210\u4E3A\u7BA1\u7406\u5458\u3002"
 };
 
 // src/i18n/sandboxes.zh-CN.ts
@@ -15000,7 +15015,14 @@ var zhCN = {
   "inbox.onDevice": "\u8BBE\u5907\uFF1A{{device}}",
   "inbox.waitingOwnerCheck": "\u5DF2\u63A5\u53D7 \xB7 \u7B49\u5F85\u6240\u6709\u8005\u6838\u5BF9\u5B89\u5168\u7801",
   "inbox.waitingAdminApproval": "\u5DF2\u63A5\u53D7 \xB7 \u7B49\u5F85\u7BA1\u7406\u5458\u6279\u51C6",
-  "inbox.unlockAccountHint": "\u8BF7\u5728\u8D26\u53F7\u8BBE\u7F6E\u4E2D\u89E3\u9501\u8D26\u53F7\u5BC6\u94A5\u540E\u518D\u6267\u884C\u6B64\u7B7E\u540D\u64CD\u4F5C\u3002"
+  "inbox.unlockAccountHint": "\u8BF7\u5728\u8D26\u53F7\u8BBE\u7F6E\u4E2D\u89E3\u9501\u8D26\u53F7\u5BC6\u94A5\u540E\u518D\u6267\u884C\u6B64\u7B7E\u540D\u64CD\u4F5C\u3002",
+  "inbox.shareStartedTitle": "{{actor}} \u4E0E\u4F60\u5171\u4EAB\u4E86\u300C{{resource}}\u300D",
+  "inbox.shareAcceptedBy": "{{actor}} \u63A5\u53D7\u4E86\u300C{{resource}}\u300D",
+  "inbox.shareDeclinedBy": "{{actor}} \u62D2\u7EDD\u4E86\u300C{{resource}}\u300D",
+  "inbox.shareConfirmedFor": "\u5DF2\u6838\u5BF9 {{actor}} \u7684\u5B89\u5168\u7801",
+  "inbox.orgAdminInviteAnswered": "{{actor}} \u5DF2\u56DE\u590D\u4F60\u53D1\u51FA\u7684\u300C{{org}}\u300D\u7BA1\u7406\u5458\u9080\u8BF7",
+  "inbox.accessRead": "\u67E5\u770B",
+  "inbox.accessControl": "\u63A7\u5236"
 };
 
 // src/i18n/locales.ts

@@ -617,6 +617,13 @@ declare const en: {
     readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
     readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
     readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+    readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+    readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+    readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+    readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
+    readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+    readonly "inbox.accessRead": "View";
+    readonly "inbox.accessControl": "Control";
     readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
     readonly "tour.openWorkspaces": "Open workspaces";
     readonly "tour.openDevices": "Open devices";
@@ -1710,6 +1717,7 @@ declare const en: {
     readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
     readonly "orgs.error.already_admin": "This member is already an admin.";
     readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+    readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
     readonly "plane.name": string;
     readonly "plane.description": string;
     readonly "plane.noDevice": string;
@@ -3070,6 +3078,9 @@ declare const en: {
     readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
     readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
     readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+    readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+    readonly "sharing.invitationPageTitle": "{{name}} invited you";
+    readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
     readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
     readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
     readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -8115,6 +8126,13 @@ declare const zhCN: {
     "inbox.waitingOwnerCheck": string;
     "inbox.waitingAdminApproval": string;
     "inbox.unlockAccountHint": string;
+    "inbox.shareStartedTitle": string;
+    "inbox.shareAcceptedBy": string;
+    "inbox.shareDeclinedBy": string;
+    "inbox.shareConfirmedFor": string;
+    "inbox.orgAdminInviteAnswered": string;
+    "inbox.accessRead": string;
+    "inbox.accessControl": string;
     "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
     "tour.openWorkspaces": "前往工作区";
     "tour.openDevices": "前往设备管理";
@@ -11365,6 +11383,10 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "orgs.error.admin_invitation_required": string | {
+        one: string;
+        other: string;
+    };
     "plane.name": string;
     "plane.description": string;
     "plane.noDevice": string;
@@ -12725,6 +12747,9 @@ declare const zhCN: {
     "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
     "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
     "sharing.attentionWaitingAccept": "等待对方接受";
+    "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+    "sharing.invitationPageTitle": "{{name}} 邀请了你";
+    "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
     "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
     "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
     "settings.pricesSyncedAt": "价格上次同步：{{value1}}";
@@ -17792,6 +17817,13 @@ declare const resources: {
         readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
         readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
         readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+        readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+        readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+        readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+        readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
+        readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+        readonly "inbox.accessRead": "View";
+        readonly "inbox.accessControl": "Control";
         readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
         readonly "tour.openWorkspaces": "Open workspaces";
         readonly "tour.openDevices": "Open devices";
@@ -18885,6 +18917,7 @@ declare const resources: {
         readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
         readonly "orgs.error.already_admin": "This member is already an admin.";
         readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+        readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
         readonly "plane.name": string;
         readonly "plane.description": string;
         readonly "plane.noDevice": string;
@@ -20245,6 +20278,9 @@ declare const resources: {
         readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
         readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
         readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+        readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+        readonly "sharing.invitationPageTitle": "{{name}} invited you";
+        readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
         readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
         readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
         readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -25289,6 +25325,13 @@ declare const resources: {
         "inbox.waitingOwnerCheck": string;
         "inbox.waitingAdminApproval": string;
         "inbox.unlockAccountHint": string;
+        "inbox.shareStartedTitle": string;
+        "inbox.shareAcceptedBy": string;
+        "inbox.shareDeclinedBy": string;
+        "inbox.shareConfirmedFor": string;
+        "inbox.orgAdminInviteAnswered": string;
+        "inbox.accessRead": string;
+        "inbox.accessControl": string;
         "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
         "tour.openWorkspaces": "前往工作区";
         "tour.openDevices": "前往设备管理";
@@ -28539,6 +28582,10 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "orgs.error.admin_invitation_required": string | {
+            one: string;
+            other: string;
+        };
         "plane.name": string;
         "plane.description": string;
         "plane.noDevice": string;
@@ -29899,6 +29946,9 @@ declare const resources: {
         "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
         "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
         "sharing.attentionWaitingAccept": "等待对方接受";
+        "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+        "sharing.invitationPageTitle": "{{name}} 邀请了你";
+        "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
         "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
         "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
         "settings.pricesSyncedAt": "价格上次同步：{{value1}}";

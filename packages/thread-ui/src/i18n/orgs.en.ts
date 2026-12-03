@@ -270,4 +270,5 @@ export const orgsEn = {
   "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.",
   "orgs.error.already_admin": "This member is already an admin.",
   "orgs.error.genesis_declined": "The named first admin already declined this organization.",
+  "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.",
 } as const;

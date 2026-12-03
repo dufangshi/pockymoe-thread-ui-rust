@@ -330,4 +330,7 @@ export const sharingZhCN = {
   "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受",
   "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。",
   "sharing.attentionWaitingAccept": "等待对方接受",
+  "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。",
+  "sharing.invitationPageTitle": "{{name}} 邀请了你",
+  "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。",
 } as const;

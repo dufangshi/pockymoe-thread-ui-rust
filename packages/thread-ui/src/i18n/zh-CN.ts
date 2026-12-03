@@ -590,4 +590,11 @@ export const zhCN = {
   "inbox.waitingOwnerCheck": "已接受 · 等待所有者核对安全码",
   "inbox.waitingAdminApproval": "已接受 · 等待管理员批准",
   "inbox.unlockAccountHint": "请在账号设置中解锁账号密钥后再执行此签名操作。",
+  "inbox.shareStartedTitle": "{{actor}} 与你共享了「{{resource}}」",
+  "inbox.shareAcceptedBy": "{{actor}} 接受了「{{resource}}」",
+  "inbox.shareDeclinedBy": "{{actor}} 拒绝了「{{resource}}」",
+  "inbox.shareConfirmedFor": "已核对 {{actor}} 的安全码",
+  "inbox.orgAdminInviteAnswered": "{{actor}} 已回复你发出的「{{org}}」管理员邀请",
+  "inbox.accessRead": "查看",
+  "inbox.accessControl": "控制",
 } satisfies Record<keyof typeof en, string | { readonly one: string; readonly other: string }>;

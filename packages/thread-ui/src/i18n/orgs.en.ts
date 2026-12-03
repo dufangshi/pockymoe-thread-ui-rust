@@ -267,6 +267,7 @@ export const orgsEn = {
   "orgs.error.channel_exists": "This channel is already open.",
   "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).",
   "orgs.error.channel_same_project": "Choose two different projects.",
+  "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.",
   "orgs.error.device_in_other_org": "This device already belongs to another organization.",
   "orgs.error.already_attached": "This device or workspace is already added to this organization.",
   "orgs.error.sandbox_device": "A sandbox is already managed by its organization.",
@@ -370,6 +371,7 @@ export const orgsEn = {
   "orgs.members.pendingEmpty": "No pending invitations.",
   "orgs.members.statusKeyChanged": "Key changed",
   "orgs.members.statusActive": "Verified",
+  "orgs.members.adminInvitation": "Admin invitation",
 
   "orgs.projects.openPage": "Open project",
   "orgs.projects.manageMembers": "Manage members",

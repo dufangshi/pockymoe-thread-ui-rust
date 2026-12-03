@@ -268,6 +268,7 @@ export const orgsZhCN: Record<keyof typeof orgsEn, string | { one: string; other
   "orgs.error.channel_exists": "这个通道已经开通。",
   "orgs.error.channel_limit": "这个组织的通道数已达设备能接受的上限（256 个，含已撤销的）。",
   "orgs.error.channel_same_project": "请选两个不同的项目。",
+  "orgs.adminInviteSent": "已向 {{name}} 发送管理员邀请，对方在收件箱接受后将正式成为管理员。",
   "orgs.error.device_in_other_org": "这台设备已经属于另一个组织。",
   "orgs.error.already_attached": "这台设备或工作区已经添加到这个组织了。",
   "orgs.error.sandbox_device": "沙盒本身已由组织托管，无需重复添加。",
@@ -371,6 +372,7 @@ export const orgsZhCN: Record<keyof typeof orgsEn, string | { one: string; other
   "orgs.members.pendingEmpty": "暂无待处理邀请。",
   "orgs.members.statusKeyChanged": "密钥已变更",
   "orgs.members.statusActive": "已验证",
+  "orgs.members.adminInvitation": "管理员邀请",
 
   "orgs.projects.openPage": "打开项目",
   "orgs.projects.manageMembers": "管理成员",

@@ -1626,6 +1626,7 @@ declare const en: {
     readonly "orgs.error.channel_exists": "This channel is already open.";
     readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
     readonly "orgs.error.channel_same_project": "Choose two different projects.";
+    readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
     readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
     readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
     readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
@@ -1747,6 +1748,7 @@ declare const en: {
     readonly "orgs.members.pendingEmpty": "No pending invitations.";
     readonly "orgs.members.statusKeyChanged": "Key changed";
     readonly "orgs.members.statusActive": "Verified";
+    readonly "orgs.members.adminInvitation": "Admin invitation";
     readonly "orgs.projects.openPage": "Open project";
     readonly "orgs.projects.manageMembers": "Manage members";
     readonly "orgs.projects.hideMembers": "Hide members";
@@ -11351,6 +11353,10 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "orgs.adminInviteSent": string | {
+        one: string;
+        other: string;
+    };
     "orgs.error.device_in_other_org": string | {
         one: string;
         other: string;
@@ -11748,6 +11754,10 @@ declare const zhCN: {
         other: string;
     };
     "orgs.members.statusActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.adminInvitation": string | {
         one: string;
         other: string;
     };
@@ -19352,6 +19362,7 @@ declare const resources: {
         readonly "orgs.error.channel_exists": "This channel is already open.";
         readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
         readonly "orgs.error.channel_same_project": "Choose two different projects.";
+        readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
         readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
         readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
         readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
@@ -19473,6 +19484,7 @@ declare const resources: {
         readonly "orgs.members.pendingEmpty": "No pending invitations.";
         readonly "orgs.members.statusKeyChanged": "Key changed";
         readonly "orgs.members.statusActive": "Verified";
+        readonly "orgs.members.adminInvitation": "Admin invitation";
         readonly "orgs.projects.openPage": "Open project";
         readonly "orgs.projects.manageMembers": "Manage members";
         readonly "orgs.projects.hideMembers": "Hide members";
@@ -29076,6 +29088,10 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "orgs.adminInviteSent": string | {
+            one: string;
+            other: string;
+        };
         "orgs.error.device_in_other_org": string | {
             one: string;
             other: string;
@@ -29473,6 +29489,10 @@ declare const resources: {
             other: string;
         };
         "orgs.members.statusActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.adminInvitation": string | {
             one: string;
             other: string;
         };

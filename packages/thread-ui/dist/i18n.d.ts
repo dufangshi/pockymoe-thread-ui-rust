@@ -595,8 +595,11 @@ declare const en: {
     readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
     readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
     readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+    readonly "inbox.orgInviteAdminFrom": "{{actor}} invited you to join “{{org}}” as an admin";
+    readonly "inbox.orgInviteAdminNoActor": "Invitation to join “{{org}}” as an admin";
     readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
     readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+    readonly "inbox.orgInviteApproveAdminFor": "Approve {{actor}} joining “{{org}}” as an admin";
     readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
     readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
     readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
@@ -609,6 +612,7 @@ declare const en: {
     readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
     readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
     readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+    readonly "inbox.projectApprovalDeclined": "{{actor}} did not approve you using {{device}} through project “{{project}}”";
     readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
     readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
     readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
@@ -1623,6 +1627,9 @@ declare const en: {
     readonly "orgs.genesisSign": "Sign as first admin";
     readonly "orgs.invitationTo": "Invitation to {{org}}";
     readonly "orgs.invitedBy": "{{name}} invited you to {{org}}";
+    readonly "orgs.invitedByAdmin": "{{name}} invited you to join {{org}} as an admin";
+    readonly "orgs.invitationToAdmin": "Invitation to join {{org}} as an admin";
+    readonly "orgs.adminInviteConsent": "Accepting means you agree to become an admin. You are one as soon as an admin approves.";
     readonly "orgs.acceptLead": "Before you join, compare one admin's safety code with them, in person or over a channel you trust. Matching codes prove the relay shows you that admin's real account key.";
     readonly "orgs.checkWhichAdmin": "Compare the code of";
     readonly "orgs.adminCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not join, and tell them.";
@@ -1717,6 +1724,7 @@ declare const en: {
     readonly "orgs.invitationSent": "Waiting for them to accept";
     readonly "orgs.invitationAccepted": "Accepted, waiting for you";
     readonly "orgs.approveLead": "{{name}} accepted. Compare their safety code with them; when it matches, they join as a member.";
+    readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Compare their safety code with them; when it matches, they join as an admin.";
     readonly "orgs.inviteeCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not approve, and cancel the invitation.";
     readonly "orgs.cancelInvitation": "Cancel invitation";
     readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
@@ -8413,8 +8421,11 @@ declare const zhCN: {
     "inbox.shareAcceptedWaitOwner": string;
     "inbox.orgInviteFrom": string;
     "inbox.orgInviteNoActor": string;
+    "inbox.orgInviteAdminFrom": string;
+    "inbox.orgInviteAdminNoActor": string;
     "inbox.orgInviteSafetyHint": string;
     "inbox.orgInviteApproveFor": string;
+    "inbox.orgInviteApproveAdminFor": string;
     "inbox.orgGenesisTitle": string;
     "inbox.orgGenesisBody": string;
     "inbox.orgAdminInviteFrom": string;
@@ -8427,6 +8438,7 @@ declare const zhCN: {
     "inbox.sandboxProvisionerOffline": string;
     "inbox.sandboxDeviceOffline": string;
     "inbox.projectApprovalTitle": string;
+    "inbox.projectApprovalDeclined": string;
     "inbox.projectApprovalMeta": string;
     "inbox.projectDeclineConfirmTitle": string;
     "inbox.projectDeclineConfirmBody": string;
@@ -11262,6 +11274,18 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "orgs.invitedByAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationToAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.adminInviteConsent": string | {
+        one: string;
+        other: string;
+    };
     "orgs.acceptLead": string | {
         one: string;
         other: string;
@@ -11599,6 +11623,10 @@ declare const zhCN: {
         other: string;
     };
     "orgs.approveLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.approveLeadAdmin": string | {
         one: string;
         other: string;
     };
@@ -19157,8 +19185,11 @@ declare const resources: {
         readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
         readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
         readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+        readonly "inbox.orgInviteAdminFrom": "{{actor}} invited you to join “{{org}}” as an admin";
+        readonly "inbox.orgInviteAdminNoActor": "Invitation to join “{{org}}” as an admin";
         readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
         readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+        readonly "inbox.orgInviteApproveAdminFor": "Approve {{actor}} joining “{{org}}” as an admin";
         readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
         readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
         readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
@@ -19171,6 +19202,7 @@ declare const resources: {
         readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
         readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
         readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+        readonly "inbox.projectApprovalDeclined": "{{actor}} did not approve you using {{device}} through project “{{project}}”";
         readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
         readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
         readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
@@ -20185,6 +20217,9 @@ declare const resources: {
         readonly "orgs.genesisSign": "Sign as first admin";
         readonly "orgs.invitationTo": "Invitation to {{org}}";
         readonly "orgs.invitedBy": "{{name}} invited you to {{org}}";
+        readonly "orgs.invitedByAdmin": "{{name}} invited you to join {{org}} as an admin";
+        readonly "orgs.invitationToAdmin": "Invitation to join {{org}} as an admin";
+        readonly "orgs.adminInviteConsent": "Accepting means you agree to become an admin. You are one as soon as an admin approves.";
         readonly "orgs.acceptLead": "Before you join, compare one admin's safety code with them, in person or over a channel you trust. Matching codes prove the relay shows you that admin's real account key.";
         readonly "orgs.checkWhichAdmin": "Compare the code of";
         readonly "orgs.adminCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not join, and tell them.";
@@ -20279,6 +20314,7 @@ declare const resources: {
         readonly "orgs.invitationSent": "Waiting for them to accept";
         readonly "orgs.invitationAccepted": "Accepted, waiting for you";
         readonly "orgs.approveLead": "{{name}} accepted. Compare their safety code with them; when it matches, they join as a member.";
+        readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Compare their safety code with them; when it matches, they join as an admin.";
         readonly "orgs.inviteeCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not approve, and cancel the invitation.";
         readonly "orgs.cancelInvitation": "Cancel invitation";
         readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
@@ -26974,8 +27010,11 @@ declare const resources: {
         "inbox.shareAcceptedWaitOwner": string;
         "inbox.orgInviteFrom": string;
         "inbox.orgInviteNoActor": string;
+        "inbox.orgInviteAdminFrom": string;
+        "inbox.orgInviteAdminNoActor": string;
         "inbox.orgInviteSafetyHint": string;
         "inbox.orgInviteApproveFor": string;
+        "inbox.orgInviteApproveAdminFor": string;
         "inbox.orgGenesisTitle": string;
         "inbox.orgGenesisBody": string;
         "inbox.orgAdminInviteFrom": string;
@@ -26988,6 +27027,7 @@ declare const resources: {
         "inbox.sandboxProvisionerOffline": string;
         "inbox.sandboxDeviceOffline": string;
         "inbox.projectApprovalTitle": string;
+        "inbox.projectApprovalDeclined": string;
         "inbox.projectApprovalMeta": string;
         "inbox.projectDeclineConfirmTitle": string;
         "inbox.projectDeclineConfirmBody": string;
@@ -29823,6 +29863,18 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "orgs.invitedByAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationToAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.adminInviteConsent": string | {
+            one: string;
+            other: string;
+        };
         "orgs.acceptLead": string | {
             one: string;
             other: string;
@@ -30160,6 +30212,10 @@ declare const resources: {
             other: string;
         };
         "orgs.approveLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.approveLeadAdmin": string | {
             one: string;
             other: string;
         };

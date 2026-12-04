@@ -2275,7 +2275,7 @@ styleInject(`.thread-ui-shell .thread-graph-panel-expand-fab.left-3 {
 }
 .thread-ui-shell .thread-graph-code-scroll {
   overflow-x: auto;
-  padding: 10px 12px;
+  padding: calc(var(--code-head-height, 27px) + 10px) 12px 10px;
 }
 .thread-ui-shell .thread-graph-code-scroll pre {
   white-space: pre;
@@ -3857,11 +3857,18 @@ button.error-mark.error-mark.error-mark.thread-interrupted-mark {
   opacity: 0.7;
 }
 .thread-ui-shell .thread-graph-code-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 26px;
+  box-sizing: border-box;
+  height: var(--code-head-height, 27px);
   padding: 0 3px 0 12px;
   border-bottom: 1px solid color-mix(in srgb, currentColor 9%, transparent);
   font: 11px/1 var(--tlog-font-mono, ui-monospace, monospace);

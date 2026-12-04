@@ -2550,7 +2550,12 @@
   color: inherit;
 }
 
-.thread-ui-shell .thread-graph-code-scroll { overflow-x: auto; padding: 10px 12px; }
+.thread-ui-shell .thread-graph-code-scroll {
+  overflow-x: auto;
+  /* Starts below the head row, which overlays the block's top (see
+     .thread-graph-code-head). */
+  padding: calc(var(--code-head-height, 27px) + 10px) 12px 10px;
+}
 .thread-ui-shell .thread-graph-code-scroll pre { white-space: pre; }
 /* Copy floats over the code's top-right corner on a translucent chip; it takes
    no room of its own. */
@@ -3812,10 +3817,16 @@ button.error-mark.error-mark.error-mark.thread-interrupted-mark { color: var(--s
 }
 
 /* The code block's head row: language on the left, copy on the right, never
-   over the code. Copy keeps its hover / focus / tap visibility rules. */
+   over the code. Copy keeps its hover / focus / tap visibility rules.
+   It overlays the top of the block instead of taking a row in the flow: iOS
+   WebKit does not pan the horizontal code scroller when an in-flow sibling
+   sits above it (the code is cut at the edge and a swipe does nothing), so the
+   scroller covers the whole block and pads its code below the head. Only the
+   copy key takes touches. */
 .thread-ui-shell .thread-graph-code-head {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 1; pointer-events: none;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  min-height: 26px; padding: 0 3px 0 12px;
+  box-sizing: border-box; height: var(--code-head-height, 27px); padding: 0 3px 0 12px;
   border-bottom: 1px solid color-mix(in srgb, currentColor 9%, transparent);
   font: 11px/1 var(--tlog-font-mono, ui-monospace, monospace);
   color: color-mix(in srgb, currentColor 55%, transparent);

@@ -1,6 +1,5 @@
 export const filesZhCN = {
   "files.colorModeShowing": "选择此浏览器的颜色模式。当前显示为{{value1}}。",
-  "files.pluginHarnessMissing": "在这台设备上安装 DeepSeek Harness（dsh）后才能使用此插件。",
   "files.pluginUnsupportedPlatform": "此平台不支持终端。",
   "files.terminalPluginDescription": "内置的持久终端面板，由 Supervisor 的 PTY 主机提供。",
   "files.pluginsEnabledCount": "已启用 {{value1}}/{{value2}}",

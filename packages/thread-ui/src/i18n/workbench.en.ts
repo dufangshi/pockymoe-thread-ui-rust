@@ -580,7 +580,6 @@ export const workbenchEn = {
   "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.",
   "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.",
   "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.",
-  "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.",
   "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.",
   "workbench.terminalNew": "New terminal",
   "workbench.terminalSplit": "Split terminal",

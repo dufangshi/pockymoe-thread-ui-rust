@@ -3681,7 +3681,6 @@ var devicesEn = {
 // src/i18n/files.en.ts
 var filesEn = {
   "files.colorModeShowing": "Choose the color mode for this browser. Currently showing {{value1}}.",
-  "files.pluginHarnessMissing": "Install DeepSeek Harness (dsh) on this device to use this plugin.",
   "files.pluginUnsupportedPlatform": "Terminal is unavailable on this platform.",
   "files.terminalPluginDescription": "Built-in durable terminal panel backed by the supervisor PTY host.",
   "files.pluginsEnabledCount": "{{value1}}/{{value2}} enabled",
@@ -5923,7 +5922,6 @@ var workbenchEn = {
   "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.",
   "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.",
   "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.",
-  "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.",
   "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.",
   "workbench.terminalNew": "New terminal",
   "workbench.terminalSplit": "Split terminal",
@@ -11327,7 +11325,6 @@ var devicesZhCN = {
 // src/i18n/files.zh-CN.ts
 var filesZhCN = {
   "files.colorModeShowing": "\u9009\u62E9\u6B64\u6D4F\u89C8\u5668\u7684\u989C\u8272\u6A21\u5F0F\u3002\u5F53\u524D\u663E\u793A\u4E3A{{value1}}\u3002",
-  "files.pluginHarnessMissing": "\u5728\u8FD9\u53F0\u8BBE\u5907\u4E0A\u5B89\u88C5 DeepSeek Harness\uFF08dsh\uFF09\u540E\u624D\u80FD\u4F7F\u7528\u6B64\u63D2\u4EF6\u3002",
   "files.pluginUnsupportedPlatform": "\u6B64\u5E73\u53F0\u4E0D\u652F\u6301\u7EC8\u7AEF\u3002",
   "files.terminalPluginDescription": "\u5185\u7F6E\u7684\u6301\u4E45\u7EC8\u7AEF\u9762\u677F\uFF0C\u7531 Supervisor \u7684 PTY \u4E3B\u673A\u63D0\u4F9B\u3002",
   "files.pluginsEnabledCount": "\u5DF2\u542F\u7528 {{value1}}/{{value2}}",
@@ -13569,7 +13566,6 @@ var workbenchZhCN = {
   "workbench.webPanelInstalling": "\u8FD9\u53F0\u8BBE\u5907\u6B63\u5728\u5B89\u88C5 {{panel}}\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",
   "workbench.webPanelDisabled": "\u8FD9\u4E2A\u7EBF\u7A0B\u5173\u95ED\u4E86 {{panel}}\u3002",
   "workbench.webPanelNeedsRelay": "{{panel}} \u8981\u7ECF Relay \u7684\u9884\u89C8\u7F51\u5173\u6253\u5F00\uFF0C\u8FD9\u53F0\u8BBE\u5907\u6CA1\u6709\u3002",
-  "workbench.deepseekHarnessPluginDescription": "\u4E3A DeepSeek Harness \u7EBF\u7A0B\u63D0\u4F9B\u8FD0\u884C\u6A21\u5F0F\u3001DSH \u63D2\u4EF6\u3001\u914D\u7F6E\u9879\u3001\u547D\u4EE4\u548C DSH \u539F\u751F\u63A7\u5236\u53F0\u3002",
   "workbench.deepseekHarnessNotRunning": "\u672C\u7EBF\u7A0B\u7684 DSH \u4F1A\u8BDD\u5C1A\u672A\u8FD0\u884C\u3002",
   "workbench.terminalNew": "\u65B0\u5EFA\u7EC8\u7AEF",
   "workbench.terminalSplit": "\u62C6\u5206\u7EC8\u7AEF",

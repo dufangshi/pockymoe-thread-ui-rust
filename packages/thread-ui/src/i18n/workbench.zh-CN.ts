@@ -580,7 +580,6 @@ export const workbenchZhCN = {
   "workbench.webPanelInstalling": "这台设备正在安装 {{panel}}，请稍后再试。",
   "workbench.webPanelDisabled": "这个线程关闭了 {{panel}}。",
   "workbench.webPanelNeedsRelay": "{{panel}} 要经 Relay 的预览网关打开，这台设备没有。",
-  "workbench.deepseekHarnessPluginDescription": "为 DeepSeek Harness 线程提供运行模式、DSH 插件、配置项、命令和 DSH 原生控制台。",
   "workbench.deepseekHarnessNotRunning": "本线程的 DSH 会话尚未运行。",
   "workbench.terminalNew": "新建终端",
   "workbench.terminalSplit": "拆分终端",

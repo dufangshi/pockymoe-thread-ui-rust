@@ -169,10 +169,28 @@ export function pluginCapabilities(
   };
 }
 
+/**
+ * Built-in plugins devices no longer ship. A device that has not updated yet
+ * still lists them; they are dropped so they never show a switch that does
+ * nothing. `remote-codex.deepseek-harness`: a DeepSeek Harness thread shows its
+ * panel because it is one, so the plugin's per-conversation switch did nothing.
+ */
+const RETIRED_PLUGIN_IDS: ReadonlySet<string> = new Set([
+  'remote-codex.deepseek-harness',
+]);
+
+/** A device's plugin list without the built-ins it no longer ships. */
+export function withoutRetiredPlugins<T extends { id: string }>(
+  plugins: readonly T[],
+): T[] {
+  return plugins.filter((plugin) => !RETIRED_PLUGIN_IDS.has(plugin.id));
+}
+
 export function mergePluginState(
   modules: FrontendPluginModule[],
-  serverPlugins: PluginDto[],
+  reported: PluginDto[],
 ): PluginDto[] {
+  const serverPlugins = withoutRetiredPlugins(reported);
   const byId = new Map(serverPlugins.map((plugin) => [plugin.id, plugin]));
   const merged: PluginDto[] = modules.map((module) => ({
     // Keep the device's availability report (for example a missing harness).

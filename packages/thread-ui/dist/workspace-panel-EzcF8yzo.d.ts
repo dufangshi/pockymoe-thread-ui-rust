@@ -512,7 +512,7 @@ type PluginCapabilities = Pick<PluginContextValue, 'renderArtifact' | 'renderInl
  * new work without hiding what it already produced.
  */
 declare function pluginCapabilities(modules: FrontendPluginModule[], plugins: PluginDto[]): PluginCapabilities;
-declare function mergePluginState(modules: FrontendPluginModule[], serverPlugins: PluginDto[]): PluginDto[];
+declare function mergePluginState(modules: FrontendPluginModule[], reported: PluginDto[]): PluginDto[];
 declare function createDefaultPluginContextValue(modules?: FrontendPluginModule[]): PluginContextValue;
 declare const PluginContext: react.Context<PluginContextValue>;
 

@@ -2,55 +2,24 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-X3RLG65D.js";
+} from "./chunk-OTBOJ2SY.js";
 import {
   CopyButton,
   ErrorMark,
   confirmAsync,
   isMacPlatform
-} from "./chunk-FNLJTDX6.js";
+} from "./chunk-L7RH4D6G.js";
 import "./chunk-74VWBO2R.js";
 import {
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-PWPCVXL7.js";
+} from "./chunk-FB43MZIE.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
 import { terminalPluginManifest } from "@pockymoe/plugin-terminal";
-
-// src/plugins/deepseek-harness-plugin.ts
-var DEEPSEEK_HARNESS_PLUGIN_ID = "remote-codex.deepseek-harness";
-var DEEPSEEK_HARNESS_PANEL_KIND = "harness:deepseek";
-var deepseekHarnessPlugin = {
-  manifest: {
-    id: DEEPSEEK_HARNESS_PLUGIN_ID,
-    name: "DeepSeek Harness",
-    version: "0.1.0",
-    get description() {
-      return translate("workbench.deepseekHarnessPluginDescription");
-    },
-    remoteCodex: ">=0.12.0",
-    capabilities: {
-      artifactTypes: [],
-      timelineRenderers: [],
-      threadPanels: [
-        { id: "deepseek-harness", label: "DeepSeek Harness", kind: DEEPSEEK_HARNESS_PANEL_KIND, artifactTypes: [] }
-      ]
-    }
-  },
-  threadPanels: [
-    {
-      id: "deepseek-harness",
-      kind: DEEPSEEK_HARNESS_PANEL_KIND,
-      get label() {
-        return translate("workbench.deepseekHarness");
-      }
-    }
-  ]
-};
 
 // src/plugins/ContentQualitySettings.tsx
 import {
@@ -2151,15 +2120,12 @@ var builtinFrontendPlugins = [
       render: () => /* @__PURE__ */ jsx12(TerminalSettings, {})
     }]
   },
-  deepseekHarnessPlugin,
   contentQualityPlugin,
   vscodePlugin,
   planePlugin
 ];
 export {
   CONTENT_QUALITY_PLUGIN_ID,
-  DEEPSEEK_HARNESS_PANEL_KIND,
-  DEEPSEEK_HARNESS_PLUGIN_ID,
   PLANE_PLUGIN_ID,
   builtinFrontendPlugins,
   builtinFrontendPlugins as defaultBuiltinFrontendPlugins

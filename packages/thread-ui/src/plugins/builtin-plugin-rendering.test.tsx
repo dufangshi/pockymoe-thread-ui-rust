@@ -12,7 +12,6 @@ describe('built-in plugin rendering', () => {
     const plugins = createDefaultPluginContextValue(builtinFrontendPlugins);
     expect(plugins.plugins.map((plugin) => plugin.id)).toEqual([
       'remote-codex.terminal',
-      'remote-codex.deepseek-harness',
       'pockymoe.content-quality',
       'pockymoe.vscode',
       'pockymoe.plane',
@@ -23,7 +22,6 @@ describe('built-in plugin rendering', () => {
     expect(plugins.getWebPanels()).toEqual([]);
     expect(plugins.getThreadPanels()).toEqual([
       { id: 'terminal', kind: 'terminal', label: 'Terminal' },
-      { id: 'deepseek-harness', kind: 'harness:deepseek', label: 'DeepSeek Harness' },
     ]);
     expect(
       plugins.renderInlineCode({
@@ -36,17 +34,28 @@ describe('built-in plugin rendering', () => {
 
   it('keeps the device availability report for built-in plugins', () => {
     const reported = {
-      id: 'remote-codex.deepseek-harness',
+      id: 'remote-codex.terminal',
       enabled: false,
       source: 'builtin',
       available: false,
-      unavailableReason: 'Install DeepSeek Harness (dsh) on this device to use this plugin.',
+      unavailableReasonCode: 'unsupported_platform',
+      unavailableReason: 'Terminal is unavailable on this platform.',
     } as unknown as PluginDto;
     const merged = mergePluginState(builtinFrontendPlugins, [reported]);
-    const dsh = merged.find((plugin) => plugin.id === reported.id) as PluginDto & { available?: boolean; unavailableReason?: string };
-    expect(dsh).toMatchObject({ name: 'DeepSeek Harness', enabled: false, available: false });
-    expect(dsh.unavailableReason).toMatch(/Install DeepSeek Harness/);
-    expect(dsh.capabilities.threadPanels[0]?.kind).toBe('harness:deepseek');
+    const terminal = merged.find((plugin) => plugin.id === reported.id) as PluginDto & { available?: boolean; unavailableReason?: string };
+    expect(terminal).toMatchObject({ name: 'Terminal', enabled: false, available: false });
+    expect(terminal.unavailableReason).toBe('Terminal is unavailable on this platform.');
+    expect(terminal.capabilities.threadPanels[0]?.kind).toBe('terminal');
+  });
+
+  it('drops the retired DeepSeek Harness plugin that a device not yet updated still reports', () => {
+    const reported = {
+      id: 'remote-codex.deepseek-harness', name: 'DeepSeek Harness', version: '1', description: '', remoteCodex: '*', enabled: true, source: 'builtin', available: true,
+      capabilities: { artifactTypes: [], timelineRenderers: [], threadPanels: [{ id: 'deepseek-harness', label: 'DeepSeek Harness', kind: 'harness:deepseek', artifactTypes: [] }] },
+    } as PluginDto;
+    const merged = mergePluginState(builtinFrontendPlugins, [reported]);
+    expect(merged.map((plugin) => plugin.id)).not.toContain(reported.id);
+    expect(pluginCapabilities(builtinFrontendPlugins, merged).getThreadPanels().map((panel) => panel.kind)).toEqual(['terminal']);
   });
 
   it('lists the web panels the device declares, for enabled and available plugins only', () => {

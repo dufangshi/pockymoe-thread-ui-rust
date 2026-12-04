@@ -11,6 +11,7 @@ import { translate } from '../i18n';
 import {
   PluginContext,
   pluginCapabilities,
+  withoutRetiredPlugins,
   type PluginContextValue,
   type ThreadPluginScopeState,
   type ThreadPluginScopeStatus,
@@ -101,7 +102,7 @@ export function ThreadPluginScope({
       setLoaded({
         threadId,
         status: 'ready',
-        plugins: Array.isArray(plugins) ? plugins : [],
+        plugins: Array.isArray(plugins) ? withoutRetiredPlugins(plugins) : [],
         error: null,
       });
     } catch (error) {

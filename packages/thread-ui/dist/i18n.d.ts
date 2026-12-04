@@ -2908,7 +2908,6 @@ declare const en: {
     readonly "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.";
     readonly "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.";
     readonly "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.";
-    readonly "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.";
     readonly "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.";
     readonly "workbench.terminalNew": "New terminal";
     readonly "workbench.terminalSplit": "Split terminal";
@@ -4066,7 +4065,6 @@ declare const en: {
     readonly "settings.openDevicePage": "Open device page";
     readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
     readonly "files.colorModeShowing": "Choose the color mode for this browser. Currently showing {{value1}}.";
-    readonly "files.pluginHarnessMissing": "Install DeepSeek Harness (dsh) on this device to use this plugin.";
     readonly "files.pluginUnsupportedPlatform": "Terminal is unavailable on this platform.";
     readonly "files.terminalPluginDescription": "Built-in durable terminal panel backed by the supervisor PTY host.";
     readonly "files.pluginsEnabledCount": "{{value1}}/{{value2}} enabled";
@@ -13677,7 +13675,6 @@ declare const zhCN: {
     "workbench.webPanelInstalling": "这台设备正在安装 {{panel}}，请稍后再试。";
     "workbench.webPanelDisabled": "这个线程关闭了 {{panel}}。";
     "workbench.webPanelNeedsRelay": "{{panel}} 要经 Relay 的预览网关打开，这台设备没有。";
-    "workbench.deepseekHarnessPluginDescription": "为 DeepSeek Harness 线程提供运行模式、DSH 插件、配置项、命令和 DSH 原生控制台。";
     "workbench.deepseekHarnessNotRunning": "本线程的 DSH 会话尚未运行。";
     "workbench.terminalNew": "新建终端";
     "workbench.terminalSplit": "拆分终端";
@@ -14835,7 +14832,6 @@ declare const zhCN: {
     "settings.openDevicePage": "在设备页打开";
     "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
     "files.colorModeShowing": "选择此浏览器的颜色模式。当前显示为{{value1}}。";
-    "files.pluginHarnessMissing": "在这台设备上安装 DeepSeek Harness（dsh）后才能使用此插件。";
     "files.pluginUnsupportedPlatform": "此平台不支持终端。";
     "files.terminalPluginDescription": "内置的持久终端面板，由 Supervisor 的 PTY 主机提供。";
     "files.pluginsEnabledCount": "已启用 {{value1}}/{{value2}}";
@@ -21552,7 +21548,6 @@ declare const resources: {
         readonly "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.";
         readonly "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.";
         readonly "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.";
-        readonly "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.";
         readonly "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.";
         readonly "workbench.terminalNew": "New terminal";
         readonly "workbench.terminalSplit": "Split terminal";
@@ -22710,7 +22705,6 @@ declare const resources: {
         readonly "settings.openDevicePage": "Open device page";
         readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
         readonly "files.colorModeShowing": "Choose the color mode for this browser. Currently showing {{value1}}.";
-        readonly "files.pluginHarnessMissing": "Install DeepSeek Harness (dsh) on this device to use this plugin.";
         readonly "files.pluginUnsupportedPlatform": "Terminal is unavailable on this platform.";
         readonly "files.terminalPluginDescription": "Built-in durable terminal panel backed by the supervisor PTY host.";
         readonly "files.pluginsEnabledCount": "{{value1}}/{{value2}} enabled";
@@ -32320,7 +32314,6 @@ declare const resources: {
         "workbench.webPanelInstalling": "这台设备正在安装 {{panel}}，请稍后再试。";
         "workbench.webPanelDisabled": "这个线程关闭了 {{panel}}。";
         "workbench.webPanelNeedsRelay": "{{panel}} 要经 Relay 的预览网关打开，这台设备没有。";
-        "workbench.deepseekHarnessPluginDescription": "为 DeepSeek Harness 线程提供运行模式、DSH 插件、配置项、命令和 DSH 原生控制台。";
         "workbench.deepseekHarnessNotRunning": "本线程的 DSH 会话尚未运行。";
         "workbench.terminalNew": "新建终端";
         "workbench.terminalSplit": "拆分终端";
@@ -33478,7 +33471,6 @@ declare const resources: {
         "settings.openDevicePage": "在设备页打开";
         "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
         "files.colorModeShowing": "选择此浏览器的颜色模式。当前显示为{{value1}}。";
-        "files.pluginHarnessMissing": "在这台设备上安装 DeepSeek Harness（dsh）后才能使用此插件。";
         "files.pluginUnsupportedPlatform": "此平台不支持终端。";
         "files.terminalPluginDescription": "内置的持久终端面板，由 Supervisor 的 PTY 主机提供。";
         "files.pluginsEnabledCount": "已启用 {{value1}}/{{value2}}";

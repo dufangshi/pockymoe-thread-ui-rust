@@ -1,6 +1,6 @@
 import {
   translate
-} from "./chunk-PWPCVXL7.js";
+} from "./chunk-FB43MZIE.js";
 
 // src/plugins/plugin-context.ts
 import { createContext } from "react";
@@ -50,7 +50,14 @@ function pluginCapabilities(modules, plugins) {
     renderActionOutput: (pluginId, context) => modules.find((module) => module.manifest.id === pluginId)?.renderActionOutput?.(context) ?? null
   };
 }
-function mergePluginState(modules, serverPlugins) {
+var RETIRED_PLUGIN_IDS = /* @__PURE__ */ new Set([
+  "remote-codex.deepseek-harness"
+]);
+function withoutRetiredPlugins(plugins) {
+  return plugins.filter((plugin) => !RETIRED_PLUGIN_IDS.has(plugin.id));
+}
+function mergePluginState(modules, reported) {
+  const serverPlugins = withoutRetiredPlugins(reported);
   const byId = new Map(serverPlugins.map((plugin) => [plugin.id, plugin]));
   const merged = modules.map((module) => ({
     // Keep the device's availability report (for example a missing harness).
@@ -157,7 +164,7 @@ function ThreadPluginScope({
       setLoaded({
         threadId,
         status: "ready",
-        plugins: Array.isArray(plugins2) ? plugins2 : [],
+        plugins: Array.isArray(plugins2) ? withoutRetiredPlugins(plugins2) : [],
         error: null
       });
     } catch (error) {

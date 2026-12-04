@@ -1,6 +1,5 @@
 import { translate } from '../i18n';
 import { terminalPluginManifest } from '@pockymoe/plugin-terminal';
-import { deepseekHarnessPlugin } from './deepseek-harness-plugin';
 import { contentQualityPlugin } from './content-quality-plugin';
 import { vscodePlugin } from './vscode-plugin';
 import { planePlugin } from './plane-plugin';
@@ -24,7 +23,6 @@ export const builtinFrontendPlugins: FrontendPluginModule[] = [
       render: () => <TerminalSettings />,
     }],
   },
-  deepseekHarnessPlugin,
   contentQualityPlugin,
   vscodePlugin,
   planePlugin,

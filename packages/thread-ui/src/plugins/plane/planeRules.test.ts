@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyRule, fromJson, ruleProblems, rulesProblems, splitList, toJson, type PlaneRule } from './planeRules';
+import { DEFAULT_SLACK_SUBJECT, emptyRule, fromJson, ruleProblems, rulesProblems, splitList, switchKind, toJson, type PlaneRule } from './planeRules';
 import { dryRunInput } from './PlaneDryRun';
 
 const THREAD = '11111111-2222-3333-4444-555555555555';
@@ -82,5 +82,31 @@ describe('dry-run input', () => {
     expect(dryRunInput('event', '', '{"type":"work_item.created"}')).toEqual({ input: { event: { type: 'work_item.created' } } });
     expect(dryRunInput('event', '', '[1]')).toEqual({ error: 'json' });
     expect(dryRunInput('event', '', '{nope')).toEqual({ error: 'json' });
+  });
+});
+
+describe('Slack report rules', () => {
+  const slack = (patch: Partial<PlaneRule> = {}) => ({ ...switchKind(rule(), true), ...patch });
+  it('switch defaults and drop work item conditions on save', () => {
+    const r = slack({ projects: ['PROJ'], slackChannels: ['bugs'], triggers: ['mention'] });
+    expect(r.events).toEqual(['slack.report']);
+    expect(r.subject).toBe(DEFAULT_SLACK_SUBJECT);
+    expect(keys(r)).toEqual([]);
+    expect(toJson(r)).toEqual({ name: 'bugs', enabled: true, events: ['slack.report'], match: { slackChannels: ['bugs'], triggers: ['mention'] }, deliver: { thread: THREAD, mode: 'inbox', kind: 'status' } });
+    expect(toJson(fromJson(toJson(r)))).toEqual(toJson(r));
+    expect(switchKind(r, false).subject).toBe('Plane {identifier}: {event}');
+    expect(toJson(slack({ slackPrivate: false })).match).toEqual({ slackPrivate: false });
+    expect(fromJson({ events: ['slack.report'], match: { slackPrivate: true } }).slackPrivate).toBe(true);
+  });
+  it('mirror the device checks', () => {
+    expect(keys(slack({ events: ['slack.report', 'created'] }))).toContain('events:plane.error.slackAlone');
+    expect(keys(slack({ slackChannels: ['bad name'] }))).toEqual(['slackChannels:plane.error.channel']);
+    expect(keys(slack({ body: '{identifier}' }))).toEqual(['body:plane.error.unknownPlaceholder']);
+    expect(keys(slack({ body: '{reporter}' }))).toEqual(['body:plane.error.freeTextInBody']);
+    expect(keys(slack({ subject: '{reporter} in {channelName}', body: '{ref} {permalink}' }))).toEqual([]);
+  });
+  it('dry run takes a Slack ref', () => {
+    expect(dryRunInput('identifier', 'slack:T012:C034:1764800000.123456', '')).toEqual({ input: { identifier: 'slack:T012:C034:1764800000.123456' } });
+    expect(dryRunInput('identifier', 'slack:T012:C034:1', '')).toEqual({ error: 'identifier' });
   });
 });

@@ -120,7 +120,7 @@ it('tries the unsaved rules on the device and shows the exact message', async ()
     },
   });
   await show(run);
-  await type(labelled('Work item'), 'PROJ-12');
+  await type(labelled('Work item or Slack ref'), 'PROJ-12');
   await act(async () => button('Try')!.click());
   expect(run).toHaveBeenCalledWith('pockymoe.plane', 'test', { identifier: 'PROJ-12', rules: [settings.rules[0]] });
   expect(container.textContent).toContain('matches; would send to the Inbox');
@@ -185,4 +185,49 @@ it('turns the agent query switch off for the bridge source and says why', async 
   expect(document.body.textContent).toContain('Queries need the Plane API source');
   expect(container.textContent).not.toContain('Check for deleted work items');
   expect(container.textContent).not.toContain('Work-item index');
+});
+
+it('makes a Slack report rule with only the Slack conditions', async () => {
+  const { save } = await show(runner({ status: statusOutput() }));
+  await act(async () => button('Add')!.click());
+  await type(labelled('Name'), 'slack bugs');
+  await act(async () => ([...container.querySelectorAll('[role="radio"]')].find(r => r.textContent === 'Slack reports') as HTMLButtonElement).click());
+  // Work item conditions are gone; the Slack ones are offered.
+  expect(container.textContent).not.toContain('Projects (identifiers)');
+  expect(container.textContent).toContain('{ref}');
+  await type(labelled('Channels'), 'bugs, C0123ABCD');
+  const trigger = [...container.querySelectorAll('label')].find(l => l.textContent === '[bug] in the message')!.querySelector('input')!;
+  await act(async () => trigger.click());
+  await type(labelled('Thread'), THREAD);
+  await act(async () => button('Done')!.click());
+  expect(container.textContent).toContain('Slack report → Inbox');
+  await act(async () => button('Save')!.click());
+  const body = save.mock.calls[0]![0] as { values: { rules: Array<Record<string, unknown>> } };
+  expect(body.values.rules[1]).toEqual({
+    name: 'slack bugs', enabled: true, events: ['slack.report'],
+    match: { slackChannels: ['bugs', 'C0123ABCD'], triggers: ['bug_tag'] },
+    deliver: { thread: THREAD, mode: 'inbox', kind: 'status' },
+  });
+});
+
+it('saves the agent write switch and, with the bridge, its Plane API connection', async () => {
+  const status = { ...statusOutput(), source: 'bridge', writes: { agentCreate: false, available: false, error: 'needs a Plane API connection' } };
+  const renderPicker = vi.fn((p: { protocols: string[] }) => <span data-picker={p.protocols.join(',')} />);
+  const load = vi.fn().mockResolvedValue({ revision: 4, values: { ...settings, source: 'bridge' } });
+  const save = vi.fn().mockImplementation(async (s: { revision: number; values: Record<string, unknown> }) => ({ revision: s.revision + 1, values: s.values }));
+  await act(async () => root.render(
+    <PluginProvider adapter={{ fetchPlugins: () => [], runPluginAction: runner({ status }) }} builtinPlugins={[]}>
+      <PlaneSettings pluginId="pockymoe.plane" load={load} save={save} connections={{ renderPicker } as never} />
+    </PluginProvider>,
+  ));
+  await act(async () => {});
+  expect(container.textContent).toContain('Agent writes');
+  expect(container.querySelector('[data-picker="plane_api"]')).not.toBeNull();
+  const box = labelled('Let agents create Plane work items');
+  expect(box.checked).toBe(false);
+  await act(async () => box.click());
+  await act(async () => button('Save')!.click());
+  const body = save.mock.calls[0]![0] as { values: Record<string, unknown> };
+  expect(body.values.agentCreate).toBe(true);
+  expect(body.values.writeConnectionId).toBe('');
 });

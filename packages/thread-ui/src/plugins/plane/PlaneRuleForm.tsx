@@ -8,15 +8,20 @@ import {
   KINDS,
   ORIGINS,
   PRIORITIES,
+  SLACK_BODY_FIELDS,
+  SLACK_FREE_TEXT_FIELDS,
   STATE_GROUPS,
+  TRIGGERS,
+  isSlackRule,
   ruleProblems,
+  switchKind,
   splitList,
   type PlaneEvent,
   type PlaneRule,
   type RuleProblem,
 } from './planeRules';
 
-type ListKey = 'fields' | 'labelsAdded' | 'assigneesAdded' | 'projects' | 'labelsAny' | 'labelsAll' | 'labelsNone' | 'assignees' | 'creators' | 'excludeActors';
+type ListKey = 'fields' | 'labelsAdded' | 'assigneesAdded' | 'projects' | 'labelsAny' | 'labelsAll' | 'labelsNone' | 'assignees' | 'creators' | 'excludeActors' | 'slackChannels';
 type TextKey = 'name' | 'title' | 'description' | 'comment' | 'thread' | 'subject' | 'body';
 
 /**
@@ -36,7 +41,7 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
   // Lists are edited as text and parsed on each change, so commas can be typed.
   const [lists, setLists] = useState<Record<ListKey, string>>(() => {
     const out = {} as Record<ListKey, string>;
-    for (const key of ['fields', 'labelsAdded', 'assigneesAdded', 'projects', 'labelsAny', 'labelsAll', 'labelsNone', 'assignees', 'creators', 'excludeActors'] as ListKey[])
+    for (const key of ['fields', 'labelsAdded', 'assigneesAdded', 'projects', 'labelsAny', 'labelsAll', 'labelsNone', 'assignees', 'creators', 'excludeActors', 'slackChannels'] as ListKey[])
       out[key] = initial[key].join(', ');
     return out;
   });
@@ -74,7 +79,7 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
       onChange={event => update({ [key]: event.target.value } as Partial<PlaneRule>)}
     />
   );
-  const list = (key: ListKey, label: TranslationKey, placeholder: string) => (
+  const list = (key: ListKey, label: TranslationKey, placeholder: string, hint?: string) => (
     <div className="plugin-settings-field">
       <label htmlFor={`${scope}-${key}`}>{t(label)}</label>
       <input
@@ -89,6 +94,8 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
           update({ [key]: splitList(value) } as Partial<PlaneRule>);
         }}
       />
+      {hint && <p>{hint}</p>}
+      {problemLines(key)}
     </div>
   );
   const checks = <T extends string>(legend: TranslationKey, values: readonly T[], selected: T[], onChange: (next: T[]) => void, label: (v: T) => string, field?: string) => (
@@ -106,6 +113,10 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
     </fieldset>
   );
 
+  const slack = isSlackRule(rule);
+  const bodyFields = slack ? SLACK_BODY_FIELDS : BODY_FIELDS;
+  const freeFields = slack ? SLACK_FREE_TEXT_FIELDS : FREE_TEXT_FIELDS;
+
   return (
     <div className="plane-rule-form" role="group" aria-label={t(initial.name ? 'plane.rule.editTitle' : 'plane.rule.addTitle')}>
       <h4>{t(initial.name ? 'plane.rule.editTitle' : 'plane.rule.addTitle')}</h4>
@@ -116,7 +127,41 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
           <span>{t('plane.rule.enabled')}</span>
         </label>
       </div>
-      {checks<PlaneEvent>('plane.rule.events', EVENTS, rule.events, events => update({ events }), v => t(`plane.event.${v}`), 'events')}
+      <div className="plugin-settings-field">
+        <span id={`${scope}-kind-of`}>{t('plane.rule.for')}</span>
+        {/* Two choices: the host's segmented control (ui-principles §15). A Slack report rule takes no other event. */}
+        <div role="radiogroup" aria-labelledby={`${scope}-kind-of`} className="product-segmented is-compact plane-segmented">
+          {([false, true] as const).map(value => (
+            <button key={String(value)} type="button" role="radio" aria-checked={slack === value} className="product-segment"
+              onClick={() => { if (slack !== value) setRule(current => switchKind(current, value)); }}>
+              {t(value ? 'plane.rule.forSlack' : 'plane.rule.forWorkItems')}
+            </button>
+          ))}
+        </div>
+        <p>{t(slack ? 'plane.rule.forSlackHint' : 'plane.rule.forWorkItemsHint')}</p>
+      </div>
+      {slack ? (
+        <>
+          <h5>{t('plane.rule.conditions')}</h5>
+          <p className="plugin-settings-hint">{t('plane.rule.conditionsHint')}</p>
+          {list('slackChannels', 'plane.rule.slackChannels', 'bugs, C0123ABCD', t('plane.rule.slackChannelsHint'))}
+          {checks('plane.rule.triggers', TRIGGERS, rule.triggers, triggers => update({ triggers }), v => t(`plane.trigger.${v}` as TranslationKey), 'triggers')}
+          <p className="plugin-settings-hint">{t('plane.rule.triggersHint')}</p>
+          <div className="plugin-settings-field">
+            <span id={`${scope}-private`}>{t('plane.rule.slackPrivate')}</span>
+            <div role="radiogroup" aria-labelledby={`${scope}-private`} className="product-segmented is-compact plane-segmented">
+              {([null, true, false] as const).map(value => (
+                <button key={String(value)} type="button" role="radio" aria-checked={rule.slackPrivate === value} className="product-segment"
+                  onClick={() => update({ slackPrivate: value })}>
+                  {t(value === null ? 'plane.rule.slackPrivateAny' : value ? 'plane.rule.slackPrivateOnly' : 'plane.rule.slackPublicOnly')}
+                </button>
+              ))}
+            </div>
+            <p>{t('plane.rule.slackPrivateHint')}</p>
+          </div>
+        </>
+      ) : <>
+      {checks<PlaneEvent>('plane.rule.events', EVENTS, rule.events, events => update({ events }), v => t(`plane.event.${v}` as TranslationKey), 'events')}
       {rule.events.includes('updated') && (
         <div className="plane-rule-group">
           {list('fields', 'plane.rule.fields', 'labels, priority, state')}
@@ -143,6 +188,7 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
       {field('title', 'plane.rule.title', input('title', { mono: true }), t('plane.rule.patternHint'))}
       {field('description', 'plane.rule.description', input('description', { mono: true }))}
       {field('comment', 'plane.rule.comment', input('comment', { mono: true }))}
+      </>}
       <h5>{t('plane.rule.delivery')}</h5>
       {field('thread', 'plane.rule.thread', input('thread', { mono: true, placeholder: '00000000-0000-0000-0000-000000000000' }), t('plane.rule.threadHint'))}
       <div className="plugin-settings-field">
@@ -166,12 +212,12 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
           </Select>
         </div>
       )}
-      {field('subject', 'plane.rule.subject', input('subject'), t('plane.rule.subjectHint', { fields: [...BODY_FIELDS, ...FREE_TEXT_FIELDS].map(f => `{${f}}`).join(' ') }))}
+      {field('subject', 'plane.rule.subject', input('subject'), t('plane.rule.subjectHint', { fields: [...bodyFields, ...freeFields].map(f => `{${f}}`).join(' ') }))}
       {field('body', 'plane.rule.body', (
         <textarea id={`${scope}-body`} rows={3} value={rule.body} spellCheck={false}
           aria-invalid={touched && problemsFor('body').length ? true : undefined}
           onChange={event => update({ body: event.target.value })} />
-      ), t('plane.rule.bodyHint', { fields: BODY_FIELDS.map(f => `{${f}}`).join(' ') }))}
+      ), t(slack ? 'plane.rule.slackBodyHint' : 'plane.rule.bodyHint', { fields: bodyFields.map(f => `{${f}}`).join(' ') }))}
       <div className="plugin-settings-field">
         <label className="plugin-settings-checkbox">
           <input type="checkbox" checked={rule.once} onChange={event => update({ once: event.target.checked })} />

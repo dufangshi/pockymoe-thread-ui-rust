@@ -22,7 +22,9 @@ export interface DryRunResult {
 export function dryRunInput(mode: 'identifier' | 'event', identifier: string, eventText: string): { input?: Record<string, unknown>; error?: 'identifier' | 'json' } {
   if (mode === 'identifier') {
     const value = identifier.trim();
-    return /^[A-Za-z0-9]{1,12}-\d{1,9}$/.test(value) ? { input: { identifier: value } } : { error: 'identifier' };
+    // A work item identifier, or a Slack report's ref.
+    return /^[A-Za-z0-9]{1,12}-\d{1,9}$/.test(value) || /^slack:T[A-Z0-9]{1,20}:[CG][A-Z0-9]{1,20}:\d{9,10}\.\d{6}$/.test(value)
+      ? { input: { identifier: value } } : { error: 'identifier' };
   }
   try {
     const event: unknown = JSON.parse(eventText);
@@ -81,7 +83,7 @@ export function PlaneDryRun({ run, rules }: {
         {mode === 'identifier' ? (
           <>
             <label htmlFor={`${scope}-identifier`}>{t('plane.dryRunIdentifier')}</label>
-            <input id={`${scope}-identifier`} value={identifier} placeholder="PROJ-12" spellCheck={false} autoComplete="off"
+            <input id={`${scope}-identifier`} value={identifier} placeholder="PROJ-12 / slack:T…:C…:ts" spellCheck={false} autoComplete="off"
               onChange={event => setIdentifier(event.target.value)} />
           </>
         ) : (

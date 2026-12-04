@@ -12,6 +12,8 @@ export interface PlaneStatusDto {
   feed: { status: string; error: string | null; lastPollAt: string | null; lastPollOk: string | null; cursor: number | null; head: number | null; lastEventId: number | null; lastEventAt: string | null };
   /** The work-item index (newer devices only). */
   index?: { items?: number; ready?: boolean; lastSyncAt?: string | null; lastReconcileAt?: string | null; me?: { name?: string; email?: string } | null; errors?: Array<{ project: string; error: string }>; error?: string; agentQuery?: boolean; available?: boolean };
+  /** Agent writes (newer devices only). */
+  writes?: { agentCreate?: boolean; available?: boolean; connection?: { id: string; name: string }; error?: string };
   sourceStatus: { kind?: string; requestsPerMinute?: number; intervalSeconds?: number; requestsLastCycle?: number; lastPlanePollAt?: string | null; nextPollAt?: string | null; backoffUntil?: string | null; projectErrors?: Array<{ project: string; error: string }>; sweeping?: boolean };
   pending: number;
   rules: Array<{ name: string; enabled: boolean; thread: string; mode: string; once: boolean; matched: number; delivered: number; failedAttempts: number; gaveUp: number; onceSkipped: number; lastError: string | null; lastDeliveredAt: string | null; retrying: number }>;

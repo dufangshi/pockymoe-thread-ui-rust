@@ -2,20 +2,20 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-H5OBU4W4.js";
+} from "./chunk-X3RLG65D.js";
 import {
   CopyButton,
   ErrorMark,
   confirmAsync,
   isMacPlatform
-} from "./chunk-C3DZOQO5.js";
+} from "./chunk-FNLJTDX6.js";
 import "./chunk-74VWBO2R.js";
 import {
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-5QCVKHT3.js";
+} from "./chunk-PWPCVXL7.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
@@ -919,6 +919,9 @@ import { useId as useId2, useState as useState3 } from "react";
 
 // src/plugins/plane/planeRules.ts
 var EVENTS = ["created", "updated", "commented", "commentEdited"];
+var SLACK_REPORT = "slack.report";
+var TRIGGERS = ["bug_tag", "mention"];
+var CHANNEL = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
 var PRIORITIES = ["urgent", "high", "medium", "low", "none"];
 var STATE_GROUPS = ["backlog", "unstarted", "started", "completed", "cancelled", "triage"];
 var ORIGINS = ["plane", "slack", "github"];
@@ -931,6 +934,11 @@ var DEFAULT_SUBJECT = "Plane {identifier}: {event}";
 var DEFAULT_BODY = 'Plane work item {identifier} matched rule "{rule}" ({event}). Link: {url}';
 var BODY_FIELDS = ["identifier", "url", "project", "priority", "stateGroup", "event", "rule", "workItemId", "changedFields", "origin"];
 var FREE_TEXT_FIELDS = ["title", "state", "labels", "assignees", "actor", "projectName"];
+var DEFAULT_SLACK_SUBJECT = "Slack report in #{channelName} ({trigger})";
+var DEFAULT_SLACK_BODY = 'New Slack report {ref} matched rule "{rule}". Message: {permalink}';
+var SLACK_BODY_FIELDS = ["ref", "channel", "channelName", "trigger", "permalink", "event", "rule", "origin"];
+var SLACK_FREE_TEXT_FIELDS = ["reporter"];
+var isSlackRule = (rule) => rule.events.includes(SLACK_REPORT);
 function emptyRule() {
   return {
     name: "",
@@ -949,6 +957,9 @@ function emptyRule() {
     creators: [],
     excludeActors: [],
     origins: [],
+    slackChannels: [],
+    triggers: [],
+    slackPrivate: null,
     title: "",
     description: "",
     comment: "",
@@ -963,6 +974,16 @@ function emptyRule() {
 var strings = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
 var text2 = (v, fallback = "") => typeof v === "string" ? v : fallback;
 var obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+function switchKind(rule, slack) {
+  const [subject, body] = slack ? [DEFAULT_SUBJECT, DEFAULT_BODY] : [DEFAULT_SLACK_SUBJECT, DEFAULT_SLACK_BODY];
+  const [nextSubject, nextBody] = slack ? [DEFAULT_SLACK_SUBJECT, DEFAULT_SLACK_BODY] : [DEFAULT_SUBJECT, DEFAULT_BODY];
+  return {
+    ...rule,
+    events: slack ? [SLACK_REPORT] : ["created"],
+    subject: rule.subject === subject ? nextSubject : rule.subject,
+    body: rule.body === body ? nextBody : rule.body
+  };
+}
 function fromJson(raw) {
   const r = obj(raw);
   const updated = obj(r.updated);
@@ -971,10 +992,12 @@ function fromJson(raw) {
   const deliver = obj(r.deliver);
   const mode = deliver.mode === "task" ? "task" : "inbox";
   const kind = KINDS.includes(deliver.kind) ? deliver.kind : mode === "task" ? "task" : "status";
+  const events = strings(r.events).filter((e) => EVENTS.includes(e) || e === SLACK_REPORT);
+  const slack = events.includes(SLACK_REPORT);
   return {
     name: text2(r.name),
     enabled: r.enabled !== false,
-    events: strings(r.events).filter((e) => EVENTS.includes(e)),
+    events,
     fields: strings(updated.fields),
     labelsAdded: strings(updated.labelsAdded),
     assigneesAdded: strings(updated.assigneesAdded),
@@ -988,14 +1011,17 @@ function fromJson(raw) {
     creators: strings(match.creators),
     excludeActors: strings(match.excludeActors),
     origins: strings(match.origins).map((o) => o.trim().toLowerCase()),
+    slackChannels: strings(match.slackChannels),
+    triggers: strings(match.triggers).map((t) => t.trim().toLowerCase()),
+    slackPrivate: typeof match.slackPrivate === "boolean" ? match.slackPrivate : null,
     title: text2(match.title),
     description: text2(match.description),
     comment: text2(match.comment),
     thread: text2(deliver.thread),
     mode,
     kind,
-    subject: text2(deliver.subject, DEFAULT_SUBJECT),
-    body: text2(deliver.body, DEFAULT_BODY),
+    subject: text2(deliver.subject, slack ? DEFAULT_SLACK_SUBJECT : DEFAULT_SUBJECT),
+    body: text2(deliver.body, slack ? DEFAULT_SLACK_BODY : DEFAULT_BODY),
     once: deliver.once === true
   };
 }
@@ -1003,8 +1029,9 @@ function toJson(rule) {
   const put = (target, key, value) => {
     if (Array.isArray(value) ? value.length : value) target[key] = value;
   };
+  const slack = isSlackRule(rule);
   const updated = {};
-  if (rule.events.includes("updated")) {
+  if (!slack && rule.events.includes("updated")) {
     put(updated, "fields", rule.fields);
     put(updated, "labelsAdded", rule.labelsAdded);
     put(updated, "assigneesAdded", rule.assigneesAdded);
@@ -1014,14 +1041,20 @@ function toJson(rule) {
   put(labels, "all", rule.labelsAll);
   put(labels, "none", rule.labelsNone);
   const match = {};
-  put(match, "projects", rule.projects);
-  if (Object.keys(labels).length) match.labels = labels;
-  for (const key of ["priorities", "stateGroups", "assignees", "creators", "excludeActors", "origins", "title", "description", "comment"])
-    put(match, key, rule[key]);
+  if (slack) {
+    put(match, "slackChannels", rule.slackChannels);
+    put(match, "triggers", rule.triggers);
+    if (rule.slackPrivate !== null) match.slackPrivate = rule.slackPrivate;
+  } else {
+    put(match, "projects", rule.projects);
+    if (Object.keys(labels).length) match.labels = labels;
+    for (const key of ["priorities", "stateGroups", "assignees", "creators", "excludeActors", "origins", "title", "description", "comment"])
+      put(match, key, rule[key]);
+  }
   const deliver = { thread: rule.thread.trim(), mode: rule.mode };
   if (rule.mode !== "task") deliver.kind = rule.kind;
-  if (rule.subject !== DEFAULT_SUBJECT) deliver.subject = rule.subject;
-  if (rule.body !== DEFAULT_BODY) deliver.body = rule.body;
+  if (rule.subject !== (slack ? DEFAULT_SLACK_SUBJECT : DEFAULT_SUBJECT)) deliver.subject = rule.subject;
+  if (rule.body !== (slack ? DEFAULT_SLACK_BODY : DEFAULT_BODY)) deliver.body = rule.body;
   if (rule.once) deliver.once = true;
   const out = { name: rule.name.trim(), enabled: rule.enabled, events: rule.events };
   if (Object.keys(updated).length) out.updated = updated;
@@ -1035,13 +1068,14 @@ function splitList(value) {
 var NAME = /^[A-Za-z0-9][A-Za-z0-9 _.:-]{0,63}$/;
 var THREAD = /^[A-Za-z0-9][A-Za-z0-9_./:-]{0,199}$/;
 var PLACEHOLDER = /\{([A-Za-z][A-Za-z0-9]*)\}/g;
-function templateProblems(template, subject, field) {
+function templateProblems(template, subject, field, slack = false) {
   const problems = [];
   if ([...template].length > TEMPLATE_MAX) problems.push({ field, key: "plane.error.templateLong", values: { max: TEMPLATE_MAX } });
-  const allowed = subject ? [...BODY_FIELDS, ...FREE_TEXT_FIELDS] : BODY_FIELDS;
+  const [body, free] = slack ? [SLACK_BODY_FIELDS, SLACK_FREE_TEXT_FIELDS] : [BODY_FIELDS, FREE_TEXT_FIELDS];
+  const allowed = subject ? [...body, ...free] : body;
   for (const [, name] of template.matchAll(PLACEHOLDER)) {
     if (allowed.includes(name)) continue;
-    problems.push(FREE_TEXT_FIELDS.includes(name) && !subject ? { field, key: "plane.error.freeTextInBody", values: { name: `{${name}}` } } : { field, key: "plane.error.unknownPlaceholder", values: { name: `{${name}}` } });
+    problems.push(free.includes(name) && !subject ? { field, key: "plane.error.freeTextInBody", values: { name: `{${name}}` } } : { field, key: "plane.error.unknownPlaceholder", values: { name: `{${name}}` } });
   }
   return problems;
 }
@@ -1060,17 +1094,21 @@ function ruleProblems(rule, others) {
   const name = rule.name.trim();
   if (!NAME.test(name)) problems.push({ field: "name", key: "plane.error.name" });
   else if (others.some((other) => other.trim().toLowerCase() === name.toLowerCase())) problems.push({ field: "name", key: "plane.error.duplicate" });
+  const slack = isSlackRule(rule);
   if (!rule.events.length) problems.push({ field: "events", key: "plane.error.events" });
-  if (!rule.events.includes("updated") && (rule.fields.length || rule.labelsAdded.length || rule.assigneesAdded.length))
+  if (slack && rule.events.length > 1) problems.push({ field: "events", key: "plane.error.slackAlone" });
+  if (!slack && !rule.events.includes("updated") && (rule.fields.length || rule.labelsAdded.length || rule.assigneesAdded.length))
     problems.push({ field: "updated", key: "plane.error.updatedNeedsEvent" });
-  for (const field of ["title", "description", "comment"]) {
+  if (slack && rule.slackChannels.some((c) => !CHANNEL.test(c.trim().replace(/^#/, "")))) problems.push({ field: "slackChannels", key: "plane.error.channel" });
+  if (slack && rule.triggers.some((t) => !TRIGGERS.includes(t))) problems.push({ field: "triggers", key: "plane.error.trigger" });
+  for (const field of slack ? [] : ["title", "description", "comment"]) {
     const problem = patternProblem(rule[field], field);
     if (problem) problems.push(problem);
   }
-  if (rule.origins.some((origin) => !ORIGIN.test(origin))) problems.push({ field: "origins", key: "plane.error.origin" });
+  if (!slack && rule.origins.some((origin) => !ORIGIN.test(origin))) problems.push({ field: "origins", key: "plane.error.origin" });
   if (!THREAD.test(rule.thread.trim())) problems.push({ field: "thread", key: "plane.error.thread" });
   if (rule.mode === "task" && rule.kind !== "task") problems.push({ field: "kind", key: "plane.error.taskKind" });
-  problems.push(...templateProblems(rule.subject, true, "subject"), ...templateProblems(rule.body, false, "body"));
+  problems.push(...templateProblems(rule.subject, true, "subject", slack), ...templateProblems(rule.body, false, "body", slack));
   return problems;
 }
 function rulesProblems(rules) {
@@ -1084,14 +1122,14 @@ function rulesProblems(rules) {
 }
 
 // src/plugins/plane/PlaneRuleForm.tsx
-import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
 function PlaneRuleForm({ initial, others, onDone, onCancel }) {
   const { t } = useI18n();
   const scope = useId2();
   const [rule, setRule] = useState3(initial);
   const [lists, setLists] = useState3(() => {
     const out = {};
-    for (const key of ["fields", "labelsAdded", "assigneesAdded", "projects", "labelsAny", "labelsAll", "labelsNone", "assignees", "creators", "excludeActors"])
+    for (const key of ["fields", "labelsAdded", "assigneesAdded", "projects", "labelsAny", "labelsAll", "labelsNone", "assignees", "creators", "excludeActors", "slackChannels"])
       out[key] = initial[key].join(", ");
     return out;
   });
@@ -1124,7 +1162,7 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
       onChange: (event) => update({ [key]: event.target.value })
     }
   );
-  const list = (key, label, placeholder) => /* @__PURE__ */ jsxs4("div", { className: "plugin-settings-field", children: [
+  const list = (key, label, placeholder, hint) => /* @__PURE__ */ jsxs4("div", { className: "plugin-settings-field", children: [
     /* @__PURE__ */ jsx6("label", { htmlFor: `${scope}-${key}`, children: t(label) }),
     /* @__PURE__ */ jsx6(
       "input",
@@ -1140,7 +1178,9 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
           update({ [key]: splitList(value) });
         }
       }
-    )
+    ),
+    hint && /* @__PURE__ */ jsx6("p", { children: hint }),
+    problemLines(key)
   ] });
   const checks = (legend, values, selected, onChange, label, field2) => /* @__PURE__ */ jsxs4("fieldset", { className: "plugin-settings-field plane-checks", children: [
     /* @__PURE__ */ jsx6("legend", { children: t(legend) }),
@@ -1150,6 +1190,9 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
     ] }, value)) }),
     field2 ? problemLines(field2) : null
   ] });
+  const slack = isSlackRule(rule);
+  const bodyFields = slack ? SLACK_BODY_FIELDS : BODY_FIELDS;
+  const freeFields = slack ? SLACK_FREE_TEXT_FIELDS : FREE_TEXT_FIELDS;
   return /* @__PURE__ */ jsxs4("div", { className: "plane-rule-form", role: "group", "aria-label": t(initial.name ? "plane.rule.editTitle" : "plane.rule.addTitle"), children: [
     /* @__PURE__ */ jsx6("h4", { children: t(initial.name ? "plane.rule.editTitle" : "plane.rule.addTitle") }),
     field("name", "plane.rule.name", input("name"), t("plane.rule.nameHint")),
@@ -1157,36 +1200,78 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
       /* @__PURE__ */ jsx6("input", { type: "checkbox", checked: rule.enabled, onChange: (event) => update({ enabled: event.target.checked }) }),
       /* @__PURE__ */ jsx6("span", { children: t("plane.rule.enabled") })
     ] }) }),
-    checks("plane.rule.events", EVENTS, rule.events, (events) => update({ events }), (v) => t(`plane.event.${v}`), "events"),
-    rule.events.includes("updated") && /* @__PURE__ */ jsxs4("div", { className: "plane-rule-group", children: [
-      list("fields", "plane.rule.fields", "labels, priority, state"),
-      list("labelsAdded", "plane.rule.labelsAdded", "agent"),
-      list("assigneesAdded", "plane.rule.assigneesAdded", "bot@example.com")
+    /* @__PURE__ */ jsxs4("div", { className: "plugin-settings-field", children: [
+      /* @__PURE__ */ jsx6("span", { id: `${scope}-kind-of`, children: t("plane.rule.for") }),
+      /* @__PURE__ */ jsx6("div", { role: "radiogroup", "aria-labelledby": `${scope}-kind-of`, className: "product-segmented is-compact plane-segmented", children: [false, true].map((value) => /* @__PURE__ */ jsx6(
+        "button",
+        {
+          type: "button",
+          role: "radio",
+          "aria-checked": slack === value,
+          className: "product-segment",
+          onClick: () => {
+            if (slack !== value) setRule((current) => switchKind(current, value));
+          },
+          children: t(value ? "plane.rule.forSlack" : "plane.rule.forWorkItems")
+        },
+        String(value)
+      )) }),
+      /* @__PURE__ */ jsx6("p", { children: t(slack ? "plane.rule.forSlackHint" : "plane.rule.forWorkItemsHint") })
     ] }),
-    problemLines("updated"),
-    /* @__PURE__ */ jsx6("h5", { children: t("plane.rule.conditions") }),
-    /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.conditionsHint") }),
-    list("projects", "plane.rule.projects", "PROJ"),
-    list("labelsAny", "plane.rule.labelsAny", "bug, regression"),
-    list("labelsAll", "plane.rule.labelsAll", ""),
-    list("labelsNone", "plane.rule.labelsNone", "wontfix"),
-    checks("plane.rule.priorities", PRIORITIES, rule.priorities, (priorities) => update({ priorities }), (v) => t(`plane.priority.${v}`)),
-    checks("plane.rule.stateGroups", STATE_GROUPS, rule.stateGroups, (stateGroups) => update({ stateGroups }), (v) => t(`plane.stateGroup.${v}`)),
-    list("assignees", "plane.rule.assignees", "grace@example.com"),
-    list("creators", "plane.rule.creators", ""),
-    list("excludeActors", "plane.rule.excludeActors", "agent-bot@example.com"),
-    checks(
-      "plane.rule.origins",
-      [...ORIGINS, ...rule.origins.filter((o) => !ORIGINS.includes(o))],
-      rule.origins,
-      (origins) => update({ origins }),
-      (v) => ORIGINS.includes(v) ? t(`plane.origin.${v}`) : v,
-      "origins"
-    ),
-    /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.originsHint") }),
-    field("title", "plane.rule.title", input("title", { mono: true }), t("plane.rule.patternHint")),
-    field("description", "plane.rule.description", input("description", { mono: true })),
-    field("comment", "plane.rule.comment", input("comment", { mono: true })),
+    slack ? /* @__PURE__ */ jsxs4(Fragment2, { children: [
+      /* @__PURE__ */ jsx6("h5", { children: t("plane.rule.conditions") }),
+      /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.conditionsHint") }),
+      list("slackChannels", "plane.rule.slackChannels", "bugs, C0123ABCD", t("plane.rule.slackChannelsHint")),
+      checks("plane.rule.triggers", TRIGGERS, rule.triggers, (triggers) => update({ triggers }), (v) => t(`plane.trigger.${v}`), "triggers"),
+      /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.triggersHint") }),
+      /* @__PURE__ */ jsxs4("div", { className: "plugin-settings-field", children: [
+        /* @__PURE__ */ jsx6("span", { id: `${scope}-private`, children: t("plane.rule.slackPrivate") }),
+        /* @__PURE__ */ jsx6("div", { role: "radiogroup", "aria-labelledby": `${scope}-private`, className: "product-segmented is-compact plane-segmented", children: [null, true, false].map((value) => /* @__PURE__ */ jsx6(
+          "button",
+          {
+            type: "button",
+            role: "radio",
+            "aria-checked": rule.slackPrivate === value,
+            className: "product-segment",
+            onClick: () => update({ slackPrivate: value }),
+            children: t(value === null ? "plane.rule.slackPrivateAny" : value ? "plane.rule.slackPrivateOnly" : "plane.rule.slackPublicOnly")
+          },
+          String(value)
+        )) }),
+        /* @__PURE__ */ jsx6("p", { children: t("plane.rule.slackPrivateHint") })
+      ] })
+    ] }) : /* @__PURE__ */ jsxs4(Fragment2, { children: [
+      checks("plane.rule.events", EVENTS, rule.events, (events) => update({ events }), (v) => t(`plane.event.${v}`), "events"),
+      rule.events.includes("updated") && /* @__PURE__ */ jsxs4("div", { className: "plane-rule-group", children: [
+        list("fields", "plane.rule.fields", "labels, priority, state"),
+        list("labelsAdded", "plane.rule.labelsAdded", "agent"),
+        list("assigneesAdded", "plane.rule.assigneesAdded", "bot@example.com")
+      ] }),
+      problemLines("updated"),
+      /* @__PURE__ */ jsx6("h5", { children: t("plane.rule.conditions") }),
+      /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.conditionsHint") }),
+      list("projects", "plane.rule.projects", "PROJ"),
+      list("labelsAny", "plane.rule.labelsAny", "bug, regression"),
+      list("labelsAll", "plane.rule.labelsAll", ""),
+      list("labelsNone", "plane.rule.labelsNone", "wontfix"),
+      checks("plane.rule.priorities", PRIORITIES, rule.priorities, (priorities) => update({ priorities }), (v) => t(`plane.priority.${v}`)),
+      checks("plane.rule.stateGroups", STATE_GROUPS, rule.stateGroups, (stateGroups) => update({ stateGroups }), (v) => t(`plane.stateGroup.${v}`)),
+      list("assignees", "plane.rule.assignees", "grace@example.com"),
+      list("creators", "plane.rule.creators", ""),
+      list("excludeActors", "plane.rule.excludeActors", "agent-bot@example.com"),
+      checks(
+        "plane.rule.origins",
+        [...ORIGINS, ...rule.origins.filter((o) => !ORIGINS.includes(o))],
+        rule.origins,
+        (origins) => update({ origins }),
+        (v) => ORIGINS.includes(v) ? t(`plane.origin.${v}`) : v,
+        "origins"
+      ),
+      /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.originsHint") }),
+      field("title", "plane.rule.title", input("title", { mono: true }), t("plane.rule.patternHint")),
+      field("description", "plane.rule.description", input("description", { mono: true })),
+      field("comment", "plane.rule.comment", input("comment", { mono: true }))
+    ] }),
     /* @__PURE__ */ jsx6("h5", { children: t("plane.rule.delivery") }),
     field("thread", "plane.rule.thread", input("thread", { mono: true, placeholder: "00000000-0000-0000-0000-000000000000" }), t("plane.rule.threadHint")),
     /* @__PURE__ */ jsxs4("div", { className: "plugin-settings-field", children: [
@@ -1209,7 +1294,7 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
       /* @__PURE__ */ jsx6("label", { htmlFor: `${scope}-kind`, children: t("plane.rule.kind") }),
       /* @__PURE__ */ jsx6(Select, { id: `${scope}-kind`, value: rule.kind, onValueChange: (value) => update({ kind: value }), children: KINDS.filter((kind) => kind !== "task").map((kind) => /* @__PURE__ */ jsx6("option", { value: kind, children: t(`plane.kind.${kind}`) }, kind)) })
     ] }),
-    field("subject", "plane.rule.subject", input("subject"), t("plane.rule.subjectHint", { fields: [...BODY_FIELDS, ...FREE_TEXT_FIELDS].map((f) => `{${f}}`).join(" ") })),
+    field("subject", "plane.rule.subject", input("subject"), t("plane.rule.subjectHint", { fields: [...bodyFields, ...freeFields].map((f) => `{${f}}`).join(" ") })),
     field("body", "plane.rule.body", /* @__PURE__ */ jsx6(
       "textarea",
       {
@@ -1220,7 +1305,7 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
         "aria-invalid": touched && problemsFor("body").length ? true : void 0,
         onChange: (event) => update({ body: event.target.value })
       }
-    ), t("plane.rule.bodyHint", { fields: BODY_FIELDS.map((f) => `{${f}}`).join(" ") })),
+    ), t(slack ? "plane.rule.slackBodyHint" : "plane.rule.bodyHint", { fields: bodyFields.map((f) => `{${f}}`).join(" ") })),
     /* @__PURE__ */ jsxs4("div", { className: "plugin-settings-field", children: [
       /* @__PURE__ */ jsxs4("label", { className: "plugin-settings-checkbox", children: [
         /* @__PURE__ */ jsx6("input", { type: "checkbox", checked: rule.once, onChange: (event) => update({ once: event.target.checked }) }),
@@ -1249,7 +1334,7 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
 
 // src/plugins/plane/PlaneStatus.tsx
 import { RefreshCw } from "lucide-react";
-import { Fragment as Fragment2, jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
 function readStatus(output) {
   if (!output || typeof output !== "object") return null;
   const value = output;
@@ -1274,7 +1359,7 @@ function PlaneStatus({ status, failed, refreshing, onRefresh }) {
       /* @__PURE__ */ jsx7("button", { type: "button", className: "plane-icon-button", "aria-label": t("plane.refresh"), title: t("plane.refresh"), disabled: refreshing, onClick: onRefresh, children: /* @__PURE__ */ jsx7(RefreshCw, { size: 14, "aria-hidden": true }) }),
       failed && !status && /* @__PURE__ */ jsx7(ErrorMark, { message: t("plane.statusFailed"), detail: failed, onRetry: onRefresh })
     ] }),
-    status && /* @__PURE__ */ jsxs5(Fragment2, { children: [
+    status && /* @__PURE__ */ jsxs5(Fragment3, { children: [
       /* @__PURE__ */ jsxs5("dl", { className: "plane-status-list", children: [
         /* @__PURE__ */ jsxs5("div", { children: [
           /* @__PURE__ */ jsx7("dt", { children: t("plane.statusState") }),
@@ -1387,11 +1472,11 @@ function PlaneStatus({ status, failed, refreshing, onRefresh }) {
 
 // src/plugins/plane/PlaneDryRun.tsx
 import { useId as useId3, useState as useState4 } from "react";
-import { Fragment as Fragment3, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 function dryRunInput(mode, identifier, eventText) {
   if (mode === "identifier") {
     const value = identifier.trim();
-    return /^[A-Za-z0-9]{1,12}-\d{1,9}$/.test(value) ? { input: { identifier: value } } : { error: "identifier" };
+    return /^[A-Za-z0-9]{1,12}-\d{1,9}$/.test(value) || /^slack:T[A-Z0-9]{1,20}:[CG][A-Z0-9]{1,20}:\d{9,10}\.\d{6}$/.test(value) ? { input: { identifier: value } } : { error: "identifier" };
   }
   try {
     const event = JSON.parse(eventText);
@@ -1433,20 +1518,20 @@ function PlaneDryRun({ run, rules }) {
       event.preventDefault();
       void go();
     }, children: [
-      mode === "identifier" ? /* @__PURE__ */ jsxs6(Fragment3, { children: [
+      mode === "identifier" ? /* @__PURE__ */ jsxs6(Fragment4, { children: [
         /* @__PURE__ */ jsx8("label", { htmlFor: `${scope}-identifier`, children: t("plane.dryRunIdentifier") }),
         /* @__PURE__ */ jsx8(
           "input",
           {
             id: `${scope}-identifier`,
             value: identifier,
-            placeholder: "PROJ-12",
+            placeholder: "PROJ-12 / slack:T\u2026:C\u2026:ts",
             spellCheck: false,
             autoComplete: "off",
             onChange: (event) => setIdentifier(event.target.value)
           }
         )
-      ] }) : /* @__PURE__ */ jsxs6(Fragment3, { children: [
+      ] }) : /* @__PURE__ */ jsxs6(Fragment4, { children: [
         /* @__PURE__ */ jsx8("label", { htmlFor: `${scope}-event`, children: t("plane.dryRunEventLabel") }),
         /* @__PURE__ */ jsx8(
           "textarea",
@@ -1498,7 +1583,7 @@ function PlaneDryRun({ run, rules }) {
 }
 
 // src/plugins/plane/PlaneSettings.tsx
-import { Fragment as Fragment4, jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
 var DEFAULTS = {
   source: "api",
   connectionId: "",
@@ -1509,7 +1594,9 @@ var DEFAULTS = {
   pollWaitSeconds: 45,
   maxAttempts: 5,
   agentQuery: false,
-  indexReconcileMinutes: 30
+  indexReconcileMinutes: 30,
+  agentCreate: false,
+  writeConnectionId: ""
 };
 var NUMBERS = {
   apiPollSeconds: [10, 3600],
@@ -1519,6 +1606,7 @@ var NUMBERS = {
   indexReconcileMinutes: [5, 1440]
 };
 var QUERY_KEYS = ["agentQuery", "indexReconcileMinutes"];
+var WRITE_KEYS = ["agentCreate", "writeConnectionId"];
 var STATUS_POLL_MS = 1e4;
 function readValues2(values) {
   const number = (key) => Number.isInteger(values[key]) ? values[key] : DEFAULTS[key];
@@ -1533,14 +1621,17 @@ function readValues2(values) {
       pollWaitSeconds: number("pollWaitSeconds"),
       maxAttempts: number("maxAttempts"),
       agentQuery: values.agentQuery === true,
-      indexReconcileMinutes: number("indexReconcileMinutes")
+      indexReconcileMinutes: number("indexReconcileMinutes"),
+      agentCreate: values.agentCreate === true,
+      writeConnectionId: typeof values.writeConnectionId === "string" ? values.writeConnectionId : ""
     },
     rules: Array.isArray(values.rules) ? values.rules.map(fromJson) : []
   };
 }
-function settingsBody(values, rules, queries = true) {
+function settingsBody(values, rules, queries = true, writes = true) {
   const body = { ...values, workspace: values.workspace.trim(), rules: rules.map(toJson) };
   if (!queries) for (const key of QUERY_KEYS) delete body[key];
+  if (!writes) for (const key of WRITE_KEYS) delete body[key];
   return body;
 }
 function numberProblem(values, queries) {
@@ -1618,8 +1709,9 @@ function PlaneSettings({ pluginId, load, save, connections }) {
     return () => clearInterval(timer);
   }, [refresh]);
   const queries = !!snapshot && ("agentQuery" in snapshot.values || !!status?.index);
-  const saved = useMemo(() => snapshot ? JSON.stringify(settingsBody(readValues2(snapshot.values).values, readValues2(snapshot.values).rules, queries)) : "", [snapshot, queries]);
-  const current = values ? JSON.stringify(settingsBody(values, rules, queries)) : "";
+  const writes = !!snapshot && ("agentCreate" in snapshot.values || !!status?.writes);
+  const saved = useMemo(() => snapshot ? JSON.stringify(settingsBody(readValues2(snapshot.values).values, readValues2(snapshot.values).rules, queries, writes)) : "", [snapshot, queries, writes]);
+  const current = values ? JSON.stringify(settingsBody(values, rules, queries, writes)) : "";
   const dirty = !!values && current !== saved;
   const problems = rulesProblems(rules);
   const badNumber = values ? numberProblem(values, queries) : void 0;
@@ -1631,7 +1723,7 @@ function PlaneSettings({ pluginId, load, save, connections }) {
     if (!values || !snapshot || problems.size || badNumber || editing) return;
     setSaveState({ state: "saving" });
     try {
-      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules, queries) } });
+      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules, queries, writes) } });
       if (!mounted.current) return;
       const read = readValues2(next.values);
       setSnapshot(next);
@@ -1764,7 +1856,7 @@ function PlaneSettings({ pluginId, load, save, connections }) {
         connections ? connections.renderPicker({ connectionId: values.connectionId, model: "", protocols: [protocol], disabled: saving, onChange: (next) => update({ connectionId: next.connectionId }) }) : /* @__PURE__ */ jsx9(ErrorMark, { kind: "unavailable", message: t("plane.connectionUnavailable") }),
         /* @__PURE__ */ jsx9("p", { children: t("plane.connectionHint") })
       ] }),
-      values.source === "api" ? /* @__PURE__ */ jsxs7(Fragment4, { children: [
+      values.source === "api" ? /* @__PURE__ */ jsxs7(Fragment5, { children: [
         /* @__PURE__ */ jsxs7("div", { className: "plugin-settings-field", children: [
           /* @__PURE__ */ jsx9("label", { htmlFor: `${scope}-workspace`, children: t("plane.workspace") }),
           /* @__PURE__ */ jsx9(
@@ -1828,6 +1920,51 @@ function PlaneSettings({ pluginId, load, save, connections }) {
         /* @__PURE__ */ jsx9("p", { id: `${scope}-agentQuery-hint`, children: t("plane.agentQueryHint") })
       ] }),
       values.source === "api" ? num("indexReconcileMinutes", "plane.indexReconcileMinutes", "plane.indexReconcileMinutesHint") : null
+    ] }),
+    writes && /* @__PURE__ */ jsxs7("section", { className: "plane-settings-section", "aria-labelledby": `${scope}-writes`, children: [
+      /* @__PURE__ */ jsx9("header", { className: "plane-section-header", children: /* @__PURE__ */ jsx9("h3", { id: `${scope}-writes`, children: t("plane.writeTitle") }) }),
+      /* @__PURE__ */ jsxs7("div", { className: "plugin-settings-field", children: [
+        /* @__PURE__ */ jsxs7("div", { className: "plane-inline", children: [
+          /* @__PURE__ */ jsxs7("label", { className: "plugin-settings-checkbox", htmlFor: `${scope}-agentCreate`, children: [
+            /* @__PURE__ */ jsx9(
+              "input",
+              {
+                id: `${scope}-agentCreate`,
+                type: "checkbox",
+                "aria-describedby": `${scope}-agentCreate-hint`,
+                checked: values.agentCreate,
+                onChange: (event) => update({ agentCreate: event.target.checked })
+              }
+            ),
+            /* @__PURE__ */ jsx9("span", { children: t("plane.agentCreate") })
+          ] }),
+          values.agentCreate && !dirty && status?.writes && status.writes.available === false ? /* @__PURE__ */ jsx9(ErrorMark, { kind: "unavailable", message: t("plane.writesUnavailable"), detail: status.writes.error }) : null
+        ] }),
+        /* @__PURE__ */ jsx9("p", { id: `${scope}-agentCreate-hint`, children: t("plane.agentCreateHint") })
+      ] }),
+      values.source === "bridge" && /* @__PURE__ */ jsxs7(Fragment5, { children: [
+        /* @__PURE__ */ jsxs7("div", { className: "plugin-settings-field", role: "group", "aria-labelledby": `${scope}-writeConnection`, children: [
+          /* @__PURE__ */ jsx9("span", { id: `${scope}-writeConnection`, children: t("plane.writeConnection") }),
+          connections ? connections.renderPicker({ connectionId: values.writeConnectionId, model: "", protocols: ["plane_api"], disabled: saving, onChange: (next) => update({ writeConnectionId: next.connectionId }) }) : /* @__PURE__ */ jsx9(ErrorMark, { kind: "unavailable", message: t("plane.connectionUnavailable") }),
+          /* @__PURE__ */ jsx9("p", { children: t("plane.writeConnectionHint") })
+        ] }),
+        /* @__PURE__ */ jsxs7("div", { className: "plugin-settings-field", children: [
+          /* @__PURE__ */ jsx9("label", { htmlFor: `${scope}-writeWorkspace`, children: t("plane.workspace") }),
+          /* @__PURE__ */ jsx9(
+            "input",
+            {
+              id: `${scope}-writeWorkspace`,
+              value: values.workspace,
+              placeholder: "acme",
+              spellCheck: false,
+              autoComplete: "off",
+              "aria-describedby": `${scope}-writeWorkspace-hint`,
+              onChange: (event) => update({ workspace: event.target.value })
+            }
+          ),
+          /* @__PURE__ */ jsx9("p", { id: `${scope}-writeWorkspace-hint`, children: t("plane.workspaceHint") })
+        ] })
+      ] })
     ] }),
     /* @__PURE__ */ jsxs7("section", { className: "plane-settings-section", "aria-labelledby": `${scope}-rules`, children: [
       /* @__PURE__ */ jsxs7("header", { className: "plane-section-header", children: [

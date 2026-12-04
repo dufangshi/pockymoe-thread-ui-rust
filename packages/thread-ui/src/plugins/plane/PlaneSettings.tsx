@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
-import { useI18n } from '../../i18n';
+import { useI18n, type TranslationKey } from '../../i18n';
 import { Select } from '../../components/Select';
 import { ErrorMark } from '../../components/copy/ErrorMark';
 import { confirmAsync } from '../../components/menu/confirmAsync';
@@ -22,12 +22,14 @@ export interface PlaneValues {
   maxAttempts: number;
   agentQuery: boolean;
   indexReconcileMinutes: number;
+  agentCreate: boolean;
+  writeConnectionId: string;
 }
 
 const DEFAULTS: PlaneValues = {
   source: 'api', connectionId: '', workspace: '', projects: [],
   apiPollSeconds: 30, apiRequestsPerMinute: 30, pollWaitSeconds: 45, maxAttempts: 5,
-  agentQuery: false, indexReconcileMinutes: 30,
+  agentQuery: false, indexReconcileMinutes: 30, agentCreate: false, writeConnectionId: '',
 };
 const NUMBERS = {
   apiPollSeconds: [10, 3600],
@@ -38,6 +40,7 @@ const NUMBERS = {
 } as const;
 /** Settings an older Supervisor rejects as unknown: sent only when it has them. */
 const QUERY_KEYS = ['agentQuery', 'indexReconcileMinutes'] as const;
+const WRITE_KEYS = ['agentCreate', 'writeConnectionId'] as const;
 const STATUS_POLL_MS = 10_000;
 
 export function readValues(values: Record<string, unknown>): { values: PlaneValues; rules: PlaneRule[] } {
@@ -54,14 +57,17 @@ export function readValues(values: Record<string, unknown>): { values: PlaneValu
       maxAttempts: number('maxAttempts'),
       agentQuery: values.agentQuery === true,
       indexReconcileMinutes: number('indexReconcileMinutes'),
+      agentCreate: values.agentCreate === true,
+      writeConnectionId: typeof values.writeConnectionId === 'string' ? values.writeConnectionId : '',
     },
     rules: Array.isArray(values.rules) ? values.rules.map(fromJson) : [],
   };
 }
 
-export function settingsBody(values: PlaneValues, rules: PlaneRule[], queries = true): Record<string, unknown> {
+export function settingsBody(values: PlaneValues, rules: PlaneRule[], queries = true, writes = true): Record<string, unknown> {
   const body: Record<string, unknown> = { ...values, workspace: values.workspace.trim(), rules: rules.map(toJson) };
   if (!queries) for (const key of QUERY_KEYS) delete body[key];
+  if (!writes) for (const key of WRITE_KEYS) delete body[key];
   return body;
 }
 
@@ -146,8 +152,10 @@ export function PlaneSettings({ pluginId, load, save, connections }: PluginSetti
 
   // The device has the query settings when it saved them or reports an index.
   const queries = !!snapshot && ('agentQuery' in snapshot.values || !!status?.index);
-  const saved = useMemo(() => (snapshot ? JSON.stringify(settingsBody(readValues(snapshot.values).values, readValues(snapshot.values).rules, queries)) : ''), [snapshot, queries]);
-  const current = values ? JSON.stringify(settingsBody(values, rules, queries)) : '';
+  // Likewise for agent writes (a device without them rejects the keys).
+  const writes = !!snapshot && ('agentCreate' in snapshot.values || !!status?.writes);
+  const saved = useMemo(() => (snapshot ? JSON.stringify(settingsBody(readValues(snapshot.values).values, readValues(snapshot.values).rules, queries, writes)) : ''), [snapshot, queries, writes]);
+  const current = values ? JSON.stringify(settingsBody(values, rules, queries, writes)) : '';
   const dirty = !!values && current !== saved;
   const problems = rulesProblems(rules);
   const badNumber = values ? numberProblem(values, queries) : undefined;
@@ -160,7 +168,7 @@ export function PlaneSettings({ pluginId, load, save, connections }: PluginSetti
     if (!values || !snapshot || problems.size || badNumber || editing) return;
     setSaveState({ state: 'saving' });
     try {
-      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules, queries) } });
+      const next = await save({ revision: snapshot.revision, values: { ...snapshot.values, ...settingsBody(values, rules, queries, writes) } });
       if (!mounted.current) return;
       const read = readValues(next.values);
       setSnapshot(next);
@@ -359,6 +367,43 @@ export function PlaneSettings({ pluginId, load, save, connections }: PluginSetti
         </section>
       )}
 
+      {writes && (
+        <section className="plane-settings-section" aria-labelledby={`${scope}-writes`}>
+          <header className="plane-section-header"><h3 id={`${scope}-writes`}>{t('plane.writeTitle')}</h3></header>
+          <div className="plugin-settings-field">
+            <div className="plane-inline">
+              <label className="plugin-settings-checkbox" htmlFor={`${scope}-agentCreate`}>
+                <input id={`${scope}-agentCreate`} type="checkbox" aria-describedby={`${scope}-agentCreate-hint`}
+                  checked={values.agentCreate} onChange={event => update({ agentCreate: event.target.checked })} />
+                <span>{t('plane.agentCreate')}</span>
+              </label>
+              {/* Why writes cannot work yet, from the device (saved settings only). */}
+              {values.agentCreate && !dirty && status?.writes && status.writes.available === false
+                ? <ErrorMark kind="unavailable" message={t('plane.writesUnavailable')} detail={status.writes.error} />
+                : null}
+            </div>
+            <p id={`${scope}-agentCreate-hint`}>{t('plane.agentCreateHint')}</p>
+          </div>
+          {values.source === 'bridge' && (
+            <>
+              <div className="plugin-settings-field" role="group" aria-labelledby={`${scope}-writeConnection`}>
+                <span id={`${scope}-writeConnection`}>{t('plane.writeConnection')}</span>
+                {connections
+                  ? connections.renderPicker({ connectionId: values.writeConnectionId, model: '', protocols: ['plane_api'], disabled: saving, onChange: next => update({ writeConnectionId: next.connectionId }) })
+                  : <ErrorMark kind="unavailable" message={t('plane.connectionUnavailable')} />}
+                <p>{t('plane.writeConnectionHint')}</p>
+              </div>
+              <div className="plugin-settings-field">
+                <label htmlFor={`${scope}-writeWorkspace`}>{t('plane.workspace')}</label>
+                <input id={`${scope}-writeWorkspace`} value={values.workspace} placeholder="acme" spellCheck={false} autoComplete="off"
+                  aria-describedby={`${scope}-writeWorkspace-hint`} onChange={event => update({ workspace: event.target.value })} />
+                <p id={`${scope}-writeWorkspace-hint`}>{t('plane.workspaceHint')}</p>
+              </div>
+            </>
+          )}
+        </section>
+      )}
+
       <section className="plane-settings-section" aria-labelledby={`${scope}-rules`}>
         <header className="plane-section-header">
           <h3 id={`${scope}-rules`}>{t('plane.rules')}</h3>
@@ -391,7 +436,7 @@ export function PlaneSettings({ pluginId, load, save, connections }: PluginSetti
                 <div className="plane-rule-summary">
                   <span className="plane-rule-name">{rule.name}</span>
                   <span className="plane-muted">
-                    {rule.events.map(e => t(`plane.event.${e}`)).join(', ')} → {t(rule.mode === 'task' ? 'plane.mode.task' : 'plane.mode.inbox')}{rule.once ? ` · ${t('plane.onceShort')}` : ''}
+                    {rule.events.map(e => t(`plane.event.${e}` as TranslationKey)).join(', ')} → {t(rule.mode === 'task' ? 'plane.mode.task' : 'plane.mode.inbox')}{rule.once ? ` · ${t('plane.onceShort')}` : ''}
                   </span>
                 </div>
                 {problems.has(index) ? <ErrorMark message={t('plane.ruleInvalid')} detail={problems.get(index)!.map(p => t(p.key, p.values)).join(' · ')} announce={false} /> : null}

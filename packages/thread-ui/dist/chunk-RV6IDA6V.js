@@ -3,12 +3,12 @@ import {
   ErrorMark,
   copyText,
   useModalFocus
-} from "./chunk-C3DZOQO5.js";
+} from "./chunk-IDNJ4EUV.js";
 import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-5QCVKHT3.js";
+} from "./chunk-B6UZ3XXA.js";
 
 // src/components/copy/PathChip.tsx
 import { useState } from "react";

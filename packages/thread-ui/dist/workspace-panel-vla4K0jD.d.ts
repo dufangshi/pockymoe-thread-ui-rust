@@ -33,6 +33,8 @@ interface PromptQuote {
     turnId: string | null;
     itemId: string | null;
 }
+/** A long passage keeps its start and end, joined by an ellipsis. */
+declare function clipQuote(text: string): string;
 
 /**
  * One conversation pane's quoting: its composer takes quotes in, and anything in
@@ -46,6 +48,19 @@ interface QuoteScope {
     insert: (quote: PromptQuote) => boolean;
     /** Shows the quoted passage where it was, over the conversation. */
     preview: (quote: PromptQuote) => void;
+    /**
+     * Opens a side chat (a fork of this pane's thread) with the passage quoted in
+     * its first prompt; absent where the host offers none (docs/side-chats.md).
+     */
+    onAskInSideChat?: (quote: SideChatQuote) => void;
+}
+/** A selected passage of a reply, as "Ask in side chat" hands it to the host. */
+interface SideChatQuote {
+    text: string;
+    turnId: string;
+    itemId: string;
+    /** `TURN/ITEM`, as a sent quote's `ref` attribute. */
+    ref: string;
 }
 
 interface PromptAttachmentUpload extends PromptAttachmentManifestEntryDto {
@@ -328,6 +343,8 @@ interface ThreadDetailUiAdapter {
     turnChanges?: (turnId: string) => TurnChangesData | null;
     openTurnInGit?: (turnId: string) => void;
     onQuoteScope?: (scope: QuoteScope | null) => void;
+    /** Offered as the pane's `QuoteScope.onAskInSideChat`: opens a side chat of this thread. */
+    askInSideChat?: (quote: SideChatQuote) => void;
     openThread(threadId: string): void;
     /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
     forkTurn?: (turnId: string) => Promise<void>;
@@ -545,4 +562,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { ThreadGraphWorkspacePanel as A, type DescribeThread as D, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteScope as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type SendPromptInput as m, type ShellSocketConnection as n, type ShellSocketHandlers as o, type ThreadImageAssetVariant as p, type ThreadLinkInfo as q, type TurnChangedFileEntry as r, type TurnChangesData as s, type TurnFileChangeKind as t, type WorkspaceDocumentSnapshot as u, type WorkspaceSaveReceipt as v, type WorkspaceTab as w, createDefaultPluginContextValue as x, mergePluginState as y, pluginCapabilities as z };
+export { mergePluginState as A, pluginCapabilities as B, ThreadGraphWorkspacePanel as C, type DescribeThread as D, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteScope as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type SendPromptInput as m, type ShellSocketConnection as n, type ShellSocketHandlers as o, type SideChatQuote as p, type ThreadImageAssetVariant as q, type ThreadLinkInfo as r, type TurnChangedFileEntry as s, type TurnChangesData as t, type TurnFileChangeKind as u, type WorkspaceDocumentSnapshot as v, type WorkspaceSaveReceipt as w, type WorkspaceTab as x, clipQuote as y, createDefaultPluginContextValue as z };

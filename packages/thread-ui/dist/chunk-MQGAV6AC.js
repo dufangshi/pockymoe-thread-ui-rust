@@ -25,6 +25,9 @@ function useExclusiveSecondary(root, open, onClose, kind = "menu", replaceSheets
     return () => window.removeEventListener(opened, replace);
   }, [root, open, kind, replaceSheets]);
 }
+function closeSecondaries() {
+  window.dispatchEvent(new CustomEvent(opened, { detail: { owner: document.body, replaceSheets: true } }));
+}
 
 // src/components/menu/useMenuKeyboard.ts
 import { useEffect, useRef as useRef2 } from "react";
@@ -6079,7 +6082,19 @@ var workbenchEn = {
   "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty",
   "workbench.createAndSend": "Create and send",
   "workbench.openingThread": "Opening\u2026",
-  "workbench.openingThreadTitle": "Opening {{title}}\u2026"
+  "workbench.openingThreadTitle": "Opening {{title}}\u2026",
+  "workbench.sideChat": "Side chat",
+  "workbench.sideChats": "Side chats",
+  "workbench.sideChatsCount": "Side chats \xB7 {{count}}",
+  "workbench.askInSideChat": "Ask in side chat",
+  "workbench.sideChatForking": "Forking the conversation\u2026",
+  "workbench.sideChatHandoff": "This harness could not fork the conversation; the side chat continues from its text.",
+  "workbench.sideChatUnavailable": "Side chat unavailable",
+  "workbench.sideChatNotAsked": "Nothing asked yet",
+  "workbench.sideChatDelete": "Delete side chat",
+  "workbench.sideChatDeleteTitle": "Delete this side chat?",
+  "workbench.sideChatDeleteBody": "\u201C{{title}}\u201D and its messages will be deleted. The thread is not affected.",
+  "workbench.sideChatClose": "Close side chat"
 };
 
 // src/i18n/vscode.en.ts
@@ -13723,7 +13738,19 @@ var workbenchZhCN = {
   "workbench.firstPromptPlaceholder": "\u5199\u4E0B\u7B2C\u4E00\u6761\u63D0\u793A\u8BCD\uFF0C\u521B\u5EFA\u540E\u7ACB\u5373\u53D1\u9001\uFF1B\u4E5F\u53EF\u4EE5\u7559\u7A7A",
   "workbench.createAndSend": "\u521B\u5EFA\u5E76\u53D1\u9001",
   "workbench.openingThread": "\u6B63\u5728\u6253\u5F00\u2026",
-  "workbench.openingThreadTitle": "\u6B63\u5728\u6253\u5F00 {{title}}\u2026"
+  "workbench.openingThreadTitle": "\u6B63\u5728\u6253\u5F00 {{title}}\u2026",
+  "workbench.sideChat": "\u4FA7\u8FB9\u5BF9\u8BDD",
+  "workbench.sideChats": "\u4FA7\u8FB9\u5BF9\u8BDD",
+  "workbench.sideChatsCount": "\u4FA7\u8FB9\u5BF9\u8BDD \xB7 {{count}}",
+  "workbench.askInSideChat": "\u5728\u4FA7\u8FB9\u5BF9\u8BDD\u4E2D\u63D0\u95EE",
+  "workbench.sideChatForking": "\u6B63\u5728\u5206\u53C9\u5BF9\u8BDD\u2026",
+  "workbench.sideChatHandoff": "\u8FD9\u4E2A harness \u65E0\u6CD5\u5206\u53C9\u539F\u5BF9\u8BDD\uFF0C\u4FA7\u8FB9\u5BF9\u8BDD\u4ECE\u5BF9\u8BDD\u6587\u672C\u63A5\u7740\u804A\u3002",
+  "workbench.sideChatUnavailable": "\u4FA7\u8FB9\u5BF9\u8BDD\u4E0D\u53EF\u7528",
+  "workbench.sideChatNotAsked": "\u8FD8\u6CA1\u6709\u63D0\u95EE",
+  "workbench.sideChatDelete": "\u5220\u9664\u4FA7\u8FB9\u5BF9\u8BDD",
+  "workbench.sideChatDeleteTitle": "\u5220\u9664\u8FD9\u4E2A\u4FA7\u8FB9\u5BF9\u8BDD\uFF1F",
+  "workbench.sideChatDeleteBody": "\u5C06\u5220\u9664\u300C{{title}}\u300D\u53CA\u5176\u6D88\u606F\uFF0C\u4E3B\u7EBF\u7A0B\u4E0D\u53D7\u5F71\u54CD\u3002",
+  "workbench.sideChatClose": "\u5173\u95ED\u4FA7\u8FB9\u5BF9\u8BDD"
 };
 
 // src/i18n/vscode.zh-CN.ts
@@ -15802,6 +15829,7 @@ function LanguageSwitcher({ className, hideLabel = false }) {
 
 export {
   useExclusiveSecondary,
+  closeSecondaries,
   useMenuKeyboard,
   Select,
   en,

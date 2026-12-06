@@ -260,6 +260,11 @@ export interface ThreadDetailUiAdapter {
   onQuoteScope?: (scope: QuoteScope | null) => void;
   /** Offered as the pane's `QuoteScope.onAskInSideChat`: opens a side chat of this thread. */
   askInSideChat?: (quote: SideChatQuote) => void;
+  /**
+   * Puts a turn that is not loaded (older history) into the conversation, so a
+   * quote from it can be shown where it was. Without it such a quote shows its card.
+   */
+  revealTurn?: (turnId: string) => Promise<void> | void;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
   forkTurn?: (turnId: string) => Promise<void>;

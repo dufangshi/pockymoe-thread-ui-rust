@@ -97,7 +97,11 @@ export interface ThreadTimelineProps {
   liveOutput: string;
   scrollRequestKey?: number;
   /** `query` is marked in the message the search landed on. */
-  searchTarget?: { turnId: string; itemId: string; key: number; query?: string };
+  /**
+   * A message to open and bring into view: a search hit (its words marked) or a
+   * quote's source (`onLand` gets the message, or null when only its turn showed).
+   */
+  searchTarget?: { turnId: string; itemId: string; key: number; query?: string; onLand?: (message: HTMLElement | null) => void };
   previousTurnScrollRequestKey?: number;
   nextTurnScrollRequestKey?: number;
   bottomSpacer?: number;
@@ -599,6 +603,7 @@ function ThreadTimelineComponent({
       lastSearchKeyRef.current = searchTarget.key;
       container.scrollTo({ top, behavior: 'instant' });
       target.animate([{ backgroundColor: 'var(--theme-accent-soft)' }, { backgroundColor: 'transparent' }], { duration: 1400 });
+      searchTarget.onLand?.(message ?? null);
       // A long message may hold the words far below its start: bring the first into view.
       if (searchTarget.query) markSearchHits(target, searchTarget.query, (first) => {
         const hit = first.getBoundingClientRect();

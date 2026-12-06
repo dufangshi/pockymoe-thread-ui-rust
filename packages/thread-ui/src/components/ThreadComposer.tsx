@@ -49,6 +49,9 @@ import {
   buildComposerSubmitInput,
   buildQuoteInsertionDraft,
   isQuoteDraft,
+  removeAllQuotesFromDraft,
+  removeQuoteFromDraft,
+  setQuoteComment,
   type ComposerQuoteDraft,
   derivePromptDropAction,
   derivePromptFileDragAction,
@@ -710,13 +713,27 @@ export function ThreadComposer({
     [appendAttachments, dismissPromptFocus, onPickAttachment],
   );
 
-  // A quote from this pane's conversation joins the end of the draft, folded or
-  // not, focused or not. With a keyboard the caret follows it; a phone keeps its
-  // keyboard down, so more passages can be picked first.
+  // Where the caret last was in the prompt. Selecting a passage takes the
+  // selection (and focus) away from the prompt, so it is kept as it moves.
+  const quoteCaretRef = useRef<{ start: number; end: number } | null>(null);
+  useEffect(() => {
+    const record = () => {
+      const editor = promptRef.current;
+      const selection = editor ? snapshotEditorSelection(editor) : null;
+      if (selection) quoteCaretRef.current = selection;
+    };
+    document.addEventListener('selectionchange', record);
+    return () => document.removeEventListener('selectionchange', record);
+  }, []);
+  // A quote from this pane's conversation goes where the caret last was in the
+  // prompt (at the end when it never had it), folded or not, focused or not.
+  // With a keyboard the caret follows it; a phone keeps its keyboard down, so
+  // more passages can be picked first.
   useQuoteSink((quote) => {
     if (isShellView) return;
     const clientId = `quote-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId);
+    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId, quoteCaretRef.current);
+    quoteCaretRef.current = { start: next.caret, end: next.caret };
     updateDraft(() => next.draft);
     if (!(window.matchMedia?.('(pointer: coarse)').matches ?? false)) {
       pendingSelectionRef.current = { start: next.caret, end: next.caret };
@@ -1254,6 +1271,9 @@ export function ThreadComposer({
     promptRef,
     prompt,
     quotes: promptQuotes,
+    onQuoteComment: (clientId, comment) => updateDraft((current) => setQuoteComment(current, clientId, comment)),
+    onRemoveQuote: (clientId) => updateDraft((current) => removeQuoteFromDraft(current, clientId)),
+    onClearQuotes: () => updateDraft((current) => removeAllQuotesFromDraft(current)),
     hasUnsupportedImage,
     imageSupported: modelSupportsImages,
     disabled,

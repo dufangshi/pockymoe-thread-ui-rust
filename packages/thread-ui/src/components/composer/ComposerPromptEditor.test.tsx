@@ -90,6 +90,9 @@ describe('ComposerPromptEditor', () => {
             promptRef={promptRef}
             prompt={quotes.map(q => q.placeholder).join(' ')}
             quotes={quotes}
+            onQuoteComment={vi.fn()}
+            onRemoveQuote={vi.fn()}
+            onClearQuotes={vi.fn()}
             disabled={false}
             promptPlaceholder="Ask Codex"
             canInterrupt={false}
@@ -131,10 +134,14 @@ describe('ComposerPromptEditor', () => {
     };
     renderWith([arrived]);
 
-    const chip = host.querySelector<HTMLButtonElement>('.composer-quote-mark')!;
+    const chip = host.querySelector<HTMLElement>('.composer-quote-stack')!;
     expect(chip).toBeTruthy();
-    expect(chip.textContent).toContain('auth.ts:12');
-    expect(chip.getAttribute('data-file-quote')).toBe('true');
+    expect(chip.textContent).toContain('1 annotation');
+    flushSync(() => chip.querySelector<HTMLButtonElement>('.composer-quote-stack-open')!.click());
+    const row = document.querySelector<HTMLButtonElement>('.quote-stack-go')!;
+    expect(row.textContent).toContain('auth.ts:12');
+    expect(row.getAttribute('data-file-quote')).toBe('true');
+    expect(document.querySelector('.quote-stack-comment')?.textContent).toBe('Check expiry edge case');
     await vi.waitFor(() => {
       expect(chip.getAttribute('data-just-added')).toBe('true');
       expect(host.querySelector('[role="status"]')?.textContent).toContain('auth.ts:12');

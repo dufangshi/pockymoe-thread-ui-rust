@@ -292,21 +292,73 @@ export function buildComposerSubmitInput({
 }
 
 /**
- * The draft with a quote added at its end, after a space when the text before
- * it does not end in one, and a space after it to type on. Where the caret was
- * does not matter: the composer may be folded or not focused at all.
+ * The draft with a quote added where the caret last was in the prompt (after a
+ * selection, which stays), or at its end when the prompt never had the caret.
+ * A space separates it from the words on either side; the caret lands after it.
  */
-export function buildQuoteInsertionDraft(draft: ComposerDraft, quote: PromptQuote, clientId: string) {
+export function buildQuoteInsertionDraft(draft: ComposerDraft, quote: PromptQuote, clientId: string, selection: PromptSelectionRange | null = null) {
   const used = new Set(draft.attachments.map((attachment) => attachment.placeholder));
   for (const match of draft.prompt.matchAll(QUOTE_TOKEN)) used.add(match[0]);
   let n = 1;
   while (used.has(quotePlaceholder(n))) n += 1;
   const placeholder = quotePlaceholder(n);
-  const text = draft.prompt.replace(/[ \t]+$/, '');
-  const prefix = text && !/\s$/.test(text) ? ' ' : '';
-  const prompt = `${text}${prefix}${placeholder} `;
   const attachment: ComposerQuoteDraft = { clientId, kind: 'quote', originalName: `❝${n}`, placeholder, quote: { ...quote, text: clipQuote(quote.text) } };
-  return { draft: { prompt, attachments: [...draft.attachments, attachment] }, caret: prompt.length };
+  const attachments = [...draft.attachments, attachment];
+  const at = selection ? Math.min(Math.max(selection.start, selection.end), draft.prompt.length) : null;
+  // Never inside another tile's text: a caret that lands in one goes after it.
+  const inside = at === null ? null : [...draft.prompt.matchAll(/\[(?:QUOTE \d+|PHOTO [^\]]+|FILE [^\]]+)\]/g)]
+    .find((match) => match.index! < at && at < match.index! + match[0].length);
+  const point = inside ? inside.index! + inside[0].length : at;
+  if (point === null || point >= draft.prompt.replace(/[ \t]+$/, '').length) {
+    const text = draft.prompt.replace(/[ \t]+$/, '');
+    const prefix = text && !/\s$/.test(text) ? ' ' : '';
+    const prompt = `${text}${prefix}${placeholder} `;
+    return { draft: { prompt, attachments }, caret: prompt.length };
+  }
+  const before = draft.prompt.slice(0, point);
+  const after = draft.prompt.slice(point);
+  const prefix = before && !/\s$/.test(before) ? ' ' : '';
+  const suffix = /^\s/.test(after) ? '' : ' ';
+  const prompt = `${before}${prefix}${placeholder}${suffix}${after}`;
+  // The caret goes past the space after the tile, ready for the next word.
+  return { draft: { prompt, attachments }, caret: before.length + prefix.length + placeholder.length + 1 };
+}
+
+/** The draft without one quote: its tile and one space beside it go. */
+export function removeQuoteFromDraft(draft: ComposerDraft, clientId: string): ComposerDraft {
+  const target = draft.attachments.find((attachment) => attachment.clientId === clientId);
+  if (!target) return draft;
+  const prompt = removeToken(draft.prompt, target.placeholder);
+  return { prompt, attachments: draft.attachments.filter((attachment) => attachment.clientId !== clientId) };
+}
+
+/** The draft without any quote. */
+export function removeAllQuotesFromDraft(draft: ComposerDraft): ComposerDraft {
+  let prompt = draft.prompt;
+  for (const attachment of draft.attachments) if (isQuoteDraft(attachment)) prompt = removeToken(prompt, attachment.placeholder);
+  return { prompt, attachments: draft.attachments.filter((attachment) => !isQuoteDraft(attachment)) };
+}
+
+/** The draft with a quote's comment set (an empty one removes it). */
+export function setQuoteComment(draft: ComposerDraft, clientId: string, comment: string): ComposerDraft {
+  const clean = comment.trim();
+  return {
+    prompt: draft.prompt,
+    attachments: draft.attachments.map((attachment) => {
+      if (attachment.clientId !== clientId || !isQuoteDraft(attachment)) return attachment;
+      const { comment: _previous, ...quote } = attachment.quote;
+      return { ...attachment, quote: clean ? { ...quote, comment: clean } : quote };
+    }),
+  };
+}
+
+function removeToken(prompt: string, placeholder: string) {
+  const at = prompt.indexOf(placeholder);
+  if (at < 0) return prompt;
+  let start = at, end = at + placeholder.length;
+  if (prompt[end] === ' ') end += 1;
+  else if (start > 0 && prompt[start - 1] === ' ') start -= 1;
+  return `${prompt.slice(0, start)}${prompt.slice(end)}`;
 }
 
 export function derivePromptPasteAction({

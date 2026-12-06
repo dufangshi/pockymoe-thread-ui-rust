@@ -36,32 +36,40 @@ interface PromptQuote {
 /** A long passage keeps its start and end, joined by an ellipsis. */
 declare function clipQuote(text: string): string;
 
+/** A quote still in the composer: its comment can be changed and it can be removed. */
+interface QuoteAnnotation {
+    save: (comment: string) => void;
+    remove: () => void;
+}
+/** What "Ask in side chat" receives: the selected passage and where it is. */
+interface SideChatQuote {
+    text: string;
+    turnId: string;
+    itemId: string;
+    /** `TURN_ID/ITEM_ID`, as in the `ref` of a sent quote. */
+    ref: string;
+}
 /**
  * One conversation pane's quoting: its composer takes quotes in, and anything in
- * the pane (a tile in the composer, a quote in a sent prompt) can show where a
- * quote came from. Each pane of a split has its own scope.
+ * the pane (the composer's annotations, a quote in a sent prompt) can go to where
+ * a quote came from. Each pane of a split has its own scope.
  */
 interface QuoteScope {
     /** The composer that takes quotes registers here; it returns the release. */
     connect: (insert: (quote: PromptQuote) => void) => () => void;
     /** Adds a quote to this pane's composer; false when it has none. */
     insert: (quote: PromptQuote) => boolean;
-    /** Shows the quoted passage where it was, over the conversation. */
-    preview: (quote: PromptQuote) => void;
     /**
-     * Opens a side chat (a fork of this pane's thread) with the passage quoted in
-     * its first prompt; absent where the host offers none (docs/side-chats.md).
+     * Goes to the quoted passage in the conversation and marks it with its number.
+     * With an annotation (a quote still in the composer) the mark offers its
+     * comment. `from` is the control that asked, for focus and the fallback card.
      */
+    reveal: (quote: PromptQuote, n: number | string, from: HTMLElement | null, annotation?: QuoteAnnotation) => void;
+    /** When given, a selection also offers "Ask in side chat". */
     onAskInSideChat?: (quote: SideChatQuote) => void;
 }
-/** A selected passage of a reply, as "Ask in side chat" hands it to the host. */
-interface SideChatQuote {
-    text: string;
-    turnId: string;
-    itemId: string;
-    /** `TURN/ITEM`, as a sent quote's `ref` attribute. */
-    ref: string;
-}
+declare const QuoteScopeContext: react.Context<QuoteScope | null>;
+declare function useQuoteScope(): QuoteScope | null;
 
 interface PromptAttachmentUpload extends PromptAttachmentManifestEntryDto {
     file: File;
@@ -345,6 +353,11 @@ interface ThreadDetailUiAdapter {
     onQuoteScope?: (scope: QuoteScope | null) => void;
     /** Offered as the pane's `QuoteScope.onAskInSideChat`: opens a side chat of this thread. */
     askInSideChat?: (quote: SideChatQuote) => void;
+    /**
+     * Puts a turn that is not loaded (older history) into the conversation, so a
+     * quote from it can be shown where it was. Without it such a quote shows its card.
+     */
+    revealTurn?: (turnId: string) => Promise<void> | void;
     openThread(threadId: string): void;
     /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
     forkTurn?: (turnId: string) => Promise<void>;
@@ -562,4 +575,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { mergePluginState as A, pluginCapabilities as B, ThreadGraphWorkspacePanel as C, type DescribeThread as D, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteScope as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type SendPromptInput as m, type ShellSocketConnection as n, type ShellSocketHandlers as o, type SideChatQuote as p, type ThreadImageAssetVariant as q, type ThreadLinkInfo as r, type TurnChangedFileEntry as s, type TurnChangesData as t, type TurnFileChangeKind as u, type WorkspaceDocumentSnapshot as v, type WorkspaceSaveReceipt as w, type WorkspaceTab as x, clipQuote as y, createDefaultPluginContextValue as z };
+export { clipQuote as A, createDefaultPluginContextValue as B, mergePluginState as C, type DescribeThread as D, pluginCapabilities as E, useQuoteScope as F, ThreadGraphWorkspacePanel as G, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type TurnChangedFileEntry as u, type TurnChangesData as v, type TurnFileChangeKind as w, type WorkspaceDocumentSnapshot as x, type WorkspaceSaveReceipt as y, type WorkspaceTab as z };

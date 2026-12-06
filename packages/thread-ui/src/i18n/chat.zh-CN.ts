@@ -56,6 +56,8 @@ export const chatZhCN = {
   "chat.quoteTurn": "第 {{turn}} 轮",
   "chat.quoteNotLoaded": "原消息没有加载在对话里，这里只显示引用的文字。",
   "chat.quoteAskSideChat": "在侧边对话中提问",
+  "chat.quoteQuickAsk": "顺便问",
+  "chat.quoteQuickAskHint": "就这段问一句：用这个线程的上下文回答，不加入对话",
   "chat.quoteSelectionActions": "选中的文字",
   "chat.quoteAnnotations": { one: "{{count}} 条批注", other: "{{count}} 条批注" },
   "chat.quoteAnnotationsOpen": "查看批注",

@@ -3136,6 +3136,21 @@ declare const en: {
     readonly "workbench.openingThread": "Opening…";
     readonly "workbench.openingThreadTitle": "Opening {{title}}…";
     readonly "workbench.sideChat": "Side chat";
+    readonly "workbench.quickAsk": "Ask aside";
+    readonly "workbench.quickAskNote": "Answered from this thread’s context, not added to it";
+    readonly "workbench.quickAskPlaceholder": "Ask about this…";
+    readonly "workbench.quickAskFollowUp": "Ask a follow-up…";
+    readonly "workbench.quickAskSend": "Ask";
+    readonly "workbench.quickAskAnswering": "Answering…";
+    readonly "workbench.quickAskFailed": "No answer";
+    readonly "workbench.quickAskRetry": "Retry";
+    readonly "workbench.quickAskToSideChat": "Continue in side chat";
+    readonly "workbench.quickAskToSideChatHint": "Keep talking in a side chat; these questions and answers go with it";
+    readonly "workbench.quickAskClose": "Close Ask aside";
+    readonly "workbench.quickAskNoTools": "The model wanted to look something up, which an aside can’t do. Continue in a side chat to ask further.";
+    readonly "workbench.quickAskQuoted": "Quoted passage";
+    readonly "workbench.quickAskCopy": "Copy answer";
+    readonly "workbench.quickAskConversation": "Ask aside questions and answers";
     readonly "workbench.sideChats": "Side chats";
     readonly "workbench.sideChatsCount": "Side chats · {{count}}";
     readonly "workbench.askInSideChat": "Ask in side chat";
@@ -5404,6 +5419,8 @@ declare const en: {
     readonly "chat.quoteTurn": "turn {{turn}}";
     readonly "chat.quoteNotLoaded": "Its message is not loaded in this conversation; only the quoted text is shown.";
     readonly "chat.quoteAskSideChat": "Ask in side chat";
+    readonly "chat.quoteQuickAsk": "Ask aside";
+    readonly "chat.quoteQuickAskHint": "Ask about this passage: answered from the thread’s context, not added to it";
     readonly "chat.quoteSelectionActions": "Selected text";
     readonly "chat.quoteAnnotations": {
         readonly one: "{{count}} annotation";
@@ -13977,6 +13994,21 @@ declare const zhCN: {
     "workbench.openingThread": "正在打开…";
     "workbench.openingThreadTitle": "正在打开 {{title}}…";
     "workbench.sideChat": "侧边对话";
+    "workbench.quickAsk": "顺便问";
+    "workbench.quickAskNote": "用这个线程的上下文回答，不加入对话";
+    "workbench.quickAskPlaceholder": "就这段问点什么…";
+    "workbench.quickAskFollowUp": "接着问…";
+    "workbench.quickAskSend": "发送";
+    "workbench.quickAskAnswering": "正在回答…";
+    "workbench.quickAskFailed": "没有回答";
+    "workbench.quickAskRetry": "重试";
+    "workbench.quickAskToSideChat": "转成侧边对话";
+    "workbench.quickAskToSideChatHint": "在侧边对话里接着聊，这些问答会带过去";
+    "workbench.quickAskClose": "关闭顺便问";
+    "workbench.quickAskNoTools": "模型想用工具查一下，但顺便问不能用工具。可以转成侧边对话接着问。";
+    "workbench.quickAskQuoted": "引用的内容";
+    "workbench.quickAskCopy": "复制回答";
+    "workbench.quickAskConversation": "顺便问的问答";
     "workbench.sideChats": "侧边对话";
     "workbench.sideChatsCount": "侧边对话 · {{count}}";
     "workbench.askInSideChat": "在侧边对话中提问";
@@ -16245,6 +16277,8 @@ declare const zhCN: {
     "chat.quoteTurn": "第 {{turn}} 轮";
     "chat.quoteNotLoaded": "原消息没有加载在对话里，这里只显示引用的文字。";
     "chat.quoteAskSideChat": "在侧边对话中提问";
+    "chat.quoteQuickAsk": "顺便问";
+    "chat.quoteQuickAskHint": "就这段问一句：用这个线程的上下文回答，不加入对话";
     "chat.quoteSelectionActions": "选中的文字";
     "chat.quoteAnnotations": {
         readonly one: "{{count}} 条批注";
@@ -21924,6 +21958,21 @@ declare const resources: {
         readonly "workbench.openingThread": "Opening…";
         readonly "workbench.openingThreadTitle": "Opening {{title}}…";
         readonly "workbench.sideChat": "Side chat";
+        readonly "workbench.quickAsk": "Ask aside";
+        readonly "workbench.quickAskNote": "Answered from this thread’s context, not added to it";
+        readonly "workbench.quickAskPlaceholder": "Ask about this…";
+        readonly "workbench.quickAskFollowUp": "Ask a follow-up…";
+        readonly "workbench.quickAskSend": "Ask";
+        readonly "workbench.quickAskAnswering": "Answering…";
+        readonly "workbench.quickAskFailed": "No answer";
+        readonly "workbench.quickAskRetry": "Retry";
+        readonly "workbench.quickAskToSideChat": "Continue in side chat";
+        readonly "workbench.quickAskToSideChatHint": "Keep talking in a side chat; these questions and answers go with it";
+        readonly "workbench.quickAskClose": "Close Ask aside";
+        readonly "workbench.quickAskNoTools": "The model wanted to look something up, which an aside can’t do. Continue in a side chat to ask further.";
+        readonly "workbench.quickAskQuoted": "Quoted passage";
+        readonly "workbench.quickAskCopy": "Copy answer";
+        readonly "workbench.quickAskConversation": "Ask aside questions and answers";
         readonly "workbench.sideChats": "Side chats";
         readonly "workbench.sideChatsCount": "Side chats · {{count}}";
         readonly "workbench.askInSideChat": "Ask in side chat";
@@ -24192,6 +24241,8 @@ declare const resources: {
         readonly "chat.quoteTurn": "turn {{turn}}";
         readonly "chat.quoteNotLoaded": "Its message is not loaded in this conversation; only the quoted text is shown.";
         readonly "chat.quoteAskSideChat": "Ask in side chat";
+        readonly "chat.quoteQuickAsk": "Ask aside";
+        readonly "chat.quoteQuickAskHint": "Ask about this passage: answered from the thread’s context, not added to it";
         readonly "chat.quoteSelectionActions": "Selected text";
         readonly "chat.quoteAnnotations": {
             readonly one: "{{count}} annotation";
@@ -32764,6 +32815,21 @@ declare const resources: {
         "workbench.openingThread": "正在打开…";
         "workbench.openingThreadTitle": "正在打开 {{title}}…";
         "workbench.sideChat": "侧边对话";
+        "workbench.quickAsk": "顺便问";
+        "workbench.quickAskNote": "用这个线程的上下文回答，不加入对话";
+        "workbench.quickAskPlaceholder": "就这段问点什么…";
+        "workbench.quickAskFollowUp": "接着问…";
+        "workbench.quickAskSend": "发送";
+        "workbench.quickAskAnswering": "正在回答…";
+        "workbench.quickAskFailed": "没有回答";
+        "workbench.quickAskRetry": "重试";
+        "workbench.quickAskToSideChat": "转成侧边对话";
+        "workbench.quickAskToSideChatHint": "在侧边对话里接着聊，这些问答会带过去";
+        "workbench.quickAskClose": "关闭顺便问";
+        "workbench.quickAskNoTools": "模型想用工具查一下，但顺便问不能用工具。可以转成侧边对话接着问。";
+        "workbench.quickAskQuoted": "引用的内容";
+        "workbench.quickAskCopy": "复制回答";
+        "workbench.quickAskConversation": "顺便问的问答";
         "workbench.sideChats": "侧边对话";
         "workbench.sideChatsCount": "侧边对话 · {{count}}";
         "workbench.askInSideChat": "在侧边对话中提问";
@@ -35032,6 +35098,8 @@ declare const resources: {
         "chat.quoteTurn": "第 {{turn}} 轮";
         "chat.quoteNotLoaded": "原消息没有加载在对话里，这里只显示引用的文字。";
         "chat.quoteAskSideChat": "在侧边对话中提问";
+        "chat.quoteQuickAsk": "顺便问";
+        "chat.quoteQuickAskHint": "就这段问一句：用这个线程的上下文回答，不加入对话";
         "chat.quoteSelectionActions": "选中的文字";
         "chat.quoteAnnotations": {
             readonly one: "{{count}} 条批注";

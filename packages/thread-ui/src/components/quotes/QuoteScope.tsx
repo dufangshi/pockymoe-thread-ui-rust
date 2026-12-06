@@ -33,8 +33,14 @@ export interface QuoteScope {
    * comment. `from` is the control that asked, for focus and the fallback card.
    */
   reveal: (quote: PromptQuote, n: number | string, from: HTMLElement | null, annotation?: QuoteAnnotation) => void;
-  /** When given, a selection also offers "Ask in side chat". */
+  /** When given (and no quick ask is), a selection also offers "Ask in side chat". */
   onAskInSideChat?: (quote: SideChatQuote) => void;
+  /**
+   * When given, a selection also offers "Ask aside": a quick side question
+   * answered once from the thread's context, outside its history. It takes
+   * the pill's second segment in place of the side chat.
+   */
+  onQuickAsk?: (quote: SideChatQuote) => void;
 }
 
 export const QuoteScopeContext = createContext<QuoteScope | null>(null);

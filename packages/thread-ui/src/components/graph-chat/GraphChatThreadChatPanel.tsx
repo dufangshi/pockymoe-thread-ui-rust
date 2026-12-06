@@ -403,6 +403,9 @@ export function GraphChatThreadChatPanel({
   const askInSideChat = useRef(adapter.askInSideChat);
   askInSideChat.current = adapter.askInSideChat;
   const offersSideChat = Boolean(adapter.askInSideChat);
+  const quickAsk = useRef(adapter.quickAsk);
+  quickAsk.current = adapter.quickAsk;
+  const offersQuickAsk = Boolean(adapter.quickAsk);
   const quoteScope = useMemo<QuoteScope>(() => {
     const card = (reveal: Reveal, missing: boolean) => {
       setQuoteMark(null);
@@ -434,8 +437,9 @@ export function GraphChatThreadChatPanel({
         else card(reveal, true);
       },
       ...(offersSideChat ? { onAskInSideChat: (quote) => askInSideChat.current?.(quote) } : {}),
+      ...(offersQuickAsk ? { onQuickAsk: (quote) => quickAsk.current?.(quote) } : {}),
     };
-  }, [revealTurn, offersSideChat]);
+  }, [revealTurn, offersSideChat, offersQuickAsk]);
   useEffect(() => { adapter.onQuoteScope?.(quoteScope); return () => adapter.onQuoteScope?.(null); }, [adapter.onQuoteScope, quoteScope]);
   // The newer of a search hit from the host and a quote's source.
   const hostSearchTarget = timelineProps?.searchTarget;

@@ -56,6 +56,8 @@ export const chatEn = {
   "chat.quoteTurn": "turn {{turn}}",
   "chat.quoteNotLoaded": "Its message is not loaded in this conversation; only the quoted text is shown.",
   "chat.quoteAskSideChat": "Ask in side chat",
+  "chat.quoteQuickAsk": "Ask aside",
+  "chat.quoteQuickAskHint": "Ask about this passage: answered from the thread’s context, not added to it",
   "chat.quoteSelectionActions": "Selected text",
   "chat.quoteAnnotations": { one: "{{count}} annotation", other: "{{count}} annotations" },
   "chat.quoteAnnotationsOpen": "Show annotations",

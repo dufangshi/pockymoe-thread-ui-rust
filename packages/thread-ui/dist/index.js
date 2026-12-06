@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-XASA3EE5.js";
+} from "./chunk-M4EFAZ2Z.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-TYO63FFG.js";
+} from "./chunk-I4VVTSLT.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -74,7 +74,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-ZOO3QJFJ.js";
+} from "./chunk-RHCWXBIS.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -105,7 +105,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-XKTYJBX5.js";
+} from "./chunk-QPK4OGW4.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -34940,10 +34940,10 @@ function ThreadRelationBar({ parentThreadId, parent, currentWorkspaceId, href, o
 }
 
 // src/components/quotes/QuoteSelectionPill.tsx
-import { MessageSquareText, Quote as Quote5 } from "lucide-react";
+import { MessageCircleQuestion, MessageSquareText, Quote as Quote5 } from "lucide-react";
 import { useEffect as useEffect60, useRef as useRef63, useState as useState81 } from "react";
 import { createPortal as createPortal10 } from "react-dom";
-import { jsx as jsx105, jsxs as jsxs93 } from "react/jsx-runtime";
+import { Fragment as Fragment41, jsx as jsx105, jsxs as jsxs93 } from "react/jsx-runtime";
 var MESSAGE = '[data-testid="chat-message"]';
 function selectedQuote(root, turnNumber) {
   const selection = window.getSelection();
@@ -34973,6 +34973,7 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
   useI18n();
   const scope = useQuoteScope();
   const askInSideChat = scope?.onAskInSideChat;
+  const quickAsk = scope?.onQuickAsk;
   const [offer, setOffer] = useState81(null);
   const pill = useRef63(null);
   const pressing = useRef63(false);
@@ -35039,8 +35040,9 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
     finish();
   };
   const { turnId, itemId } = offer.quote;
-  const ask = askInSideChat && turnId && itemId ? () => {
-    askInSideChat({ text: offer.quote.text, turnId, itemId, ref: `${turnId}/${itemId}` });
+  const second = quickAsk ?? askInSideChat;
+  const ask = second && turnId && itemId ? () => {
+    second({ text: offer.quote.text, turnId, itemId, ref: `${turnId}/${itemId}` });
     finish();
   } : null;
   const keys = (event) => {
@@ -35079,10 +35081,23 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
             /* @__PURE__ */ jsx105(Quote5, { "aria-hidden": "true" }),
             translate("chat.quoteSelection")
           ] }),
-          ask ? /* @__PURE__ */ jsxs93("button", { type: "button", className: "quote-selection-action", ...hold, onClick: ask, children: [
-            /* @__PURE__ */ jsx105(MessageSquareText, { "aria-hidden": "true" }),
-            translate("chat.quoteAskSideChat")
-          ] }) : null
+          ask ? /* @__PURE__ */ jsx105(
+            "button",
+            {
+              type: "button",
+              className: "quote-selection-action",
+              ...hold,
+              onClick: ask,
+              title: quickAsk ? translate("chat.quoteQuickAskHint") : void 0,
+              children: quickAsk ? /* @__PURE__ */ jsxs93(Fragment41, { children: [
+                /* @__PURE__ */ jsx105(MessageCircleQuestion, { "aria-hidden": "true" }),
+                translate("chat.quoteQuickAsk")
+              ] }) : /* @__PURE__ */ jsxs93(Fragment41, { children: [
+                /* @__PURE__ */ jsx105(MessageSquareText, { "aria-hidden": "true" }),
+                translate("chat.quoteAskSideChat")
+              ] })
+            }
+          ) : null
         ]
       }
     ) }),
@@ -35342,6 +35357,9 @@ function GraphChatThreadChatPanel({
   const askInSideChat = useRef64(adapter.askInSideChat);
   askInSideChat.current = adapter.askInSideChat;
   const offersSideChat = Boolean(adapter.askInSideChat);
+  const quickAsk = useRef64(adapter.quickAsk);
+  quickAsk.current = adapter.quickAsk;
+  const offersQuickAsk = Boolean(adapter.quickAsk);
   const quoteScope = useMemo20(() => {
     const card = (reveal, missing) => {
       setQuoteMark(null);
@@ -35386,9 +35404,10 @@ function GraphChatThreadChatPanel({
         else if (revealTurn) void Promise.resolve(revealTurn(turnId)).then(land, () => card(reveal, true));
         else card(reveal, true);
       },
-      ...offersSideChat ? { onAskInSideChat: (quote) => askInSideChat.current?.(quote) } : {}
+      ...offersSideChat ? { onAskInSideChat: (quote) => askInSideChat.current?.(quote) } : {},
+      ...offersQuickAsk ? { onQuickAsk: (quote) => quickAsk.current?.(quote) } : {}
     };
-  }, [revealTurn, offersSideChat]);
+  }, [revealTurn, offersSideChat, offersQuickAsk]);
   useEffect61(() => {
     adapter.onQuoteScope?.(quoteScope);
     return () => adapter.onQuoteScope?.(null);
@@ -36155,7 +36174,7 @@ function PluginProvider({
 }
 
 // src/plugins/PluginActionOutput.tsx
-import { Fragment as Fragment41, jsx as jsx109, jsxs as jsxs96 } from "react/jsx-runtime";
+import { Fragment as Fragment42, jsx as jsx109, jsxs as jsxs96 } from "react/jsx-runtime";
 var OUTPUT_LIMIT = 24e3;
 function PluginActionOutput({
   pluginId,
@@ -36171,7 +36190,7 @@ function PluginActionOutput({
   } catch {
     json = String(output);
   }
-  const raw = /* @__PURE__ */ jsxs96(Fragment41, { children: [
+  const raw = /* @__PURE__ */ jsxs96(Fragment42, { children: [
     /* @__PURE__ */ jsx109("pre", { className: "plugin-report-pre", children: json.slice(0, OUTPUT_LIMIT) }),
     json.length > OUTPUT_LIMIT && /* @__PURE__ */ jsx109("p", { className: "plugin-report-note", children: t2("automation.outputTruncated") })
   ] });
@@ -36191,7 +36210,7 @@ import { useRef as useRef67, useState as useState85 } from "react";
 // src/plugins/InstalledPluginPanel.tsx
 import { CircleAlert as CircleAlert2, CircleCheck, CircleDashed, RefreshCw, TriangleAlert as TriangleAlert4 } from "lucide-react";
 import { useCallback as useCallback30, useEffect as useEffect63, useState as useState84 } from "react";
-import { Fragment as Fragment42, jsx as jsx110, jsxs as jsxs97 } from "react/jsx-runtime";
+import { Fragment as Fragment43, jsx as jsx110, jsxs as jsxs97 } from "react/jsx-runtime";
 var HEALTH = {
   ok: { icon: CircleCheck, label: "settings.healthOk" },
   needs_reauth: { icon: TriangleAlert4, label: "settings.healthNeedsReauth" },
@@ -36296,21 +36315,21 @@ function InstalledPluginPanel({ plugin }) {
         /* @__PURE__ */ jsx110("dd", { children: plugin.version }),
         /* @__PURE__ */ jsx110("dt", { children: t2("settings.installedPermissions") }),
         /* @__PURE__ */ jsx110("dd", { children: permissions.length ? permissions.map((p) => /* @__PURE__ */ jsx110("span", { className: "installed-plugin-permission", children: p === "pockymoeCli" ? t2("settings.permissionPockymoeCli") : p }, p)) : t2("settings.installedNoPermissions") }),
-        install?.source && /* @__PURE__ */ jsxs97(Fragment42, { children: [
+        install?.source && /* @__PURE__ */ jsxs97(Fragment43, { children: [
           /* @__PURE__ */ jsx110("dt", { children: t2("settings.installedSource") }),
           /* @__PURE__ */ jsxs97("dd", { className: "installed-plugin-source", children: [
             /* @__PURE__ */ jsx110("span", { children: install.source }),
             /* @__PURE__ */ jsx110(CopyButton, { value: install.source, label: t2("settings.installedCopySource") })
           ] })
         ] }),
-        install?.commit && /* @__PURE__ */ jsxs97(Fragment42, { children: [
+        install?.commit && /* @__PURE__ */ jsxs97(Fragment43, { children: [
           /* @__PURE__ */ jsx110("dt", { children: t2("settings.installedCommit") }),
           /* @__PURE__ */ jsxs97("dd", { className: "installed-plugin-source", children: [
             /* @__PURE__ */ jsx110("code", { children: install.commit.slice(0, 12) }),
             /* @__PURE__ */ jsx110(CopyButton, { value: install.commit, label: t2("settings.installedCopyCommit") })
           ] })
         ] }),
-        install?.updatedAt && /* @__PURE__ */ jsxs97(Fragment42, { children: [
+        install?.updatedAt && /* @__PURE__ */ jsxs97(Fragment43, { children: [
           /* @__PURE__ */ jsx110("dt", { children: t2("settings.installedUpdated") }),
           /* @__PURE__ */ jsx110("dd", { children: time(install.updatedAt, locale) })
         ] })
@@ -36380,7 +36399,7 @@ function PluginSettingsButton({ plugin, className }) {
 // src/plugins/ThreadPluginsControl.tsx
 import { Puzzle, RotateCcw as RotateCcw2, Settings as Settings3 } from "lucide-react";
 import { useEffect as useEffect64, useId as useId8, useMemo as useMemo23, useRef as useRef68, useState as useState86 } from "react";
-import { Fragment as Fragment43, jsx as jsx112, jsxs as jsxs99 } from "react/jsx-runtime";
+import { Fragment as Fragment44, jsx as jsx112, jsxs as jsxs99 } from "react/jsx-runtime";
 var choiceOf = (plugin) => plugin.enabledOverride === null ? "inherit" : plugin.enabledOverride ? "on" : "off";
 var overrideOf = (choice) => choice === "inherit" ? null : choice === "on";
 function threadScoped(plugin) {
@@ -36413,7 +36432,7 @@ function ThreadPluginsControl({
     (plugin) => plugin.enabledOverride !== null || plugin.settingsOverridden
   );
   const label = t2("settings.threadPluginsTitle");
-  return /* @__PURE__ */ jsxs99(Fragment43, { children: [
+  return /* @__PURE__ */ jsxs99(Fragment44, { children: [
     /* @__PURE__ */ jsxs99(
       "button",
       {
@@ -36633,7 +36652,7 @@ function PluginRow({
         /* @__PURE__ */ jsx112(Settings3, { size: 13, "aria-hidden": true }),
         t2("settings.threadPluginsSettings")
       ] }),
-      plugin.settingsOverridden && /* @__PURE__ */ jsxs99(Fragment43, { children: [
+      plugin.settingsOverridden && /* @__PURE__ */ jsxs99(Fragment44, { children: [
         /* @__PURE__ */ jsx112("span", { className: "thread-plugins-tag", children: t2("settings.threadPluginsCustom") }),
         !readOnly && /* @__PURE__ */ jsxs99(
           "button",
@@ -37438,7 +37457,7 @@ function phoneTileTier(box) {
 }
 
 // src/components/threadMap/ThreadTile.tsx
-import { Fragment as Fragment44, jsx as jsx115, jsxs as jsxs102 } from "react/jsx-runtime";
+import { Fragment as Fragment45, jsx as jsx115, jsxs as jsxs102 } from "react/jsx-runtime";
 var MINUTE2 = 6e4;
 var HOUR = 60 * MINUTE2;
 var DAY2 = 24 * HOUR;
@@ -37642,7 +37661,7 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
         ),
         tier !== "dot" ? /* @__PURE__ */ jsxs102("span", { className: "thread-map-tile-head", children: [
           chip,
-          opening ? /* @__PURE__ */ jsx115("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsxs102(Fragment44, { children: [
+          opening ? /* @__PURE__ */ jsx115("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsxs102(Fragment45, { children: [
             waiting ? /* @__PURE__ */ jsx115(StatusMark, { status: "waiting" }) : (thread.failed || thread.interrupted) && !thread.running ? /* @__PURE__ */ jsx115(StatusMark, { status: thread.failed ? "failed" : "interrupted" }) : null,
             thread.unread && /* @__PURE__ */ jsx115(StatusMark, { status: "unread" })
           ] }),
@@ -37760,7 +37779,7 @@ function MapScrollList({ children: children2, label }) {
 import { useRef as useRef71, useState as useState89 } from "react";
 import { createPortal as createPortal11 } from "react-dom";
 import { MoreHorizontal } from "lucide-react";
-import { Fragment as Fragment45, jsx as jsx117, jsxs as jsxs104 } from "react/jsx-runtime";
+import { Fragment as Fragment46, jsx as jsx117, jsxs as jsxs104 } from "react/jsx-runtime";
 function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinations, onGoTo }) {
   const [open, setOpen] = useState89(false), [goTo, setGoTo] = useState89(false);
   const menu = useRef71(null), trigger = useRef71(null);
@@ -37775,11 +37794,11 @@ function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinat
     setGoTo(true);
     requestAnimationFrame(() => menu.current?.querySelector('[role="menuitem"]')?.focus());
   };
-  return /* @__PURE__ */ jsxs104(Fragment45, { children: [
+  return /* @__PURE__ */ jsxs104(Fragment46, { children: [
     /* @__PURE__ */ jsx117("button", { ref: trigger, type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapActions"), "aria-haspopup": "menu", "aria-expanded": open, onClick: () => open ? close() : setOpen(true), children: /* @__PURE__ */ jsx117(MoreHorizontal, { "aria-hidden": "true" }) }),
     open && createPortal11(/* @__PURE__ */ jsx117("div", { className: "thread-map-phone-menu-backdrop", onClick: (event) => {
       if (event.target === event.currentTarget) close();
-    }, children: /* @__PURE__ */ jsx117("div", { ref: menu, className: "thread-map-phone-menu", role: "menu", "aria-label": translate(goTo ? "workbench.threadMapGoTo" : "workbench.threadMapActions"), children: goTo ? /* @__PURE__ */ jsxs104(Fragment45, { children: [
+    }, children: /* @__PURE__ */ jsx117("div", { ref: menu, className: "thread-map-phone-menu", role: "menu", "aria-label": translate(goTo ? "workbench.threadMapGoTo" : "workbench.threadMapActions"), children: goTo ? /* @__PURE__ */ jsxs104(Fragment46, { children: [
       /* @__PURE__ */ jsx117("button", { type: "button", role: "menuitem", onClick: () => {
         setGoTo(false);
         requestAnimationFrame(() => menu.current?.querySelector('[role^="menuitem"]')?.focus());
@@ -37788,7 +37807,7 @@ function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinat
         onGoTo(item.id);
         close();
       }, children: item.label }, item.id))
-    ] }) : /* @__PURE__ */ jsxs104(Fragment45, { children: [
+    ] }) : /* @__PURE__ */ jsxs104(Fragment46, { children: [
       ["all", "active", "week"].map((value) => /* @__PURE__ */ jsx117("button", { type: "button", role: "menuitemradio", "aria-checked": value === scope, onClick: () => {
         setScope(value);
         close();
@@ -37829,7 +37848,7 @@ import {
 import { useEffect as useEffect67, useRef as useRef72, useState as useState90 } from "react";
 import { createPortal as createPortal12 } from "react-dom";
 import { Ellipsis as Ellipsis3, Info as Info4 } from "lucide-react";
-import { Fragment as Fragment46, jsx as jsx118, jsxs as jsxs105 } from "react/jsx-runtime";
+import { Fragment as Fragment47, jsx as jsx118, jsxs as jsxs105 } from "react/jsx-runtime";
 function DeviceStateMark({ offline = false }) {
   return /* @__PURE__ */ jsx118(
     "span",
@@ -37874,7 +37893,7 @@ function DeviceMenu({ device, items }) {
       window.visualViewport?.removeEventListener("scroll", moved);
     };
   }, [anchor]);
-  return /* @__PURE__ */ jsxs105(Fragment46, { children: [
+  return /* @__PURE__ */ jsxs105(Fragment47, { children: [
     /* @__PURE__ */ jsx118(
       "button",
       {
@@ -38274,7 +38293,7 @@ function mapTipData(node, hours = 24, extra) {
 }
 
 // src/components/threadMap/MapTooltip.tsx
-import { Fragment as Fragment47, jsx as jsx119, jsxs as jsxs106 } from "react/jsx-runtime";
+import { Fragment as Fragment48, jsx as jsx119, jsxs as jsxs106 } from "react/jsx-runtime";
 function placeMapTooltip(anchor, tip, viewport) {
   const gap = 8, left = viewport.x + gap, top = viewport.y + gap;
   const right = viewport.x + viewport.width - gap, bottom = viewport.y + viewport.height - gap;
@@ -38319,7 +38338,7 @@ function MapTipContent({ data }) {
   const count = data.metrics.find((metric) => metric.kind === "threads");
   const metrics = data.metrics.filter((metric) => metric.kind !== "threads");
   const peak = Math.max(1, ...data.hourly ?? []);
-  return /* @__PURE__ */ jsxs106(Fragment47, { children: [
+  return /* @__PURE__ */ jsxs106(Fragment48, { children: [
     /* @__PURE__ */ jsxs106("div", { className: "thread-map-tip-header", children: [
       data.status && /* @__PURE__ */ jsx119(StatusMark, { status: data.status }),
       data.agent ? /* @__PURE__ */ jsx119(
@@ -38503,7 +38522,7 @@ function MapTooltip({
           visibility: position ? "visible" : "hidden",
           width: Math.max(0, Math.min(300, viewportWidth - 16))
         },
-        children: data ? /* @__PURE__ */ jsx119(MapTipContent, { data }) : /* @__PURE__ */ jsxs106(Fragment47, { children: [
+        children: data ? /* @__PURE__ */ jsx119(MapTipContent, { data }) : /* @__PURE__ */ jsxs106(Fragment48, { children: [
           /* @__PURE__ */ jsx119("div", { className: "thread-map-tip-header", children: /* @__PURE__ */ jsx119("b", { children: lines[0] }) }),
           lines.slice(1).map((line, i) => /* @__PURE__ */ jsx119("p", { className: "thread-map-tip-subtitle", children: line }, i))
         ] })
@@ -38516,7 +38535,7 @@ function MapTooltip({
 // src/components/threadMap/DenseMap.tsx
 import { createPortal as createPortal14 } from "react-dom";
 import {
-  Fragment as Fragment49,
+  Fragment as Fragment50,
   memo as memo12,
   useRef as useRef75,
   useState as useState93,
@@ -38856,7 +38875,7 @@ var DenseLayout = class {
 // src/components/threadMap/ReadableMap.tsx
 import { memo as memo11, useRef as useRef74, useState as useState92 } from "react";
 import { ArrowUpRight, ChevronRight as ChevronRight11, Folder as Folder4, Layers as Layers2, Monitor as Monitor3 } from "lucide-react";
-import { Fragment as Fragment48, jsx as jsx120, jsxs as jsxs107 } from "react/jsx-runtime";
+import { Fragment as Fragment49, jsx as jsx120, jsxs as jsxs107 } from "react/jsx-runtime";
 var inset = (r) => ({ x: r.x + 3, y: r.y + 3, width: Math.max(0, r.width - 6), height: Math.max(0, r.height - 6) });
 var kindFor = (node) => node.kind === "workspace" || node.kind === "thread" ? "threads" : node.kind === "device" ? "workspaces" : "devices";
 var status = (node) => isWaiting(node.thread) ? "waiting" : isLive(node.thread) ? "running" : node.thread.failed ? "failed" : node.thread.interrupted ? "interrupted" : node.thread.unread ? "unread" : "idle";
@@ -39060,7 +39079,7 @@ function ReadableMap(props) {
           setListFor(parent.id);
         }
       };
-      const header2 = /* @__PURE__ */ jsxs107(Fragment48, { children: [
+      const header2 = /* @__PURE__ */ jsxs107(Fragment49, { children: [
         /* @__PURE__ */ jsxs107("span", { className: "thread-map-overflow-title", children: [
           /* @__PURE__ */ jsx120(Layers2, { "aria-hidden": "true" }),
           /* @__PURE__ */ jsx120("b", { children: label }),
@@ -39145,11 +39164,11 @@ function ReadableMap(props) {
   };
   const content = bounds.width > 0 && bounds.height > 0 ? render(current, bounds, 0, { x: 0, y: 0 }) : null;
   props.register(targets);
-  return /* @__PURE__ */ jsx120(Fragment48, { children: content });
+  return /* @__PURE__ */ jsx120(Fragment49, { children: content });
 }
 
 // src/components/threadMap/DenseMap.tsx
-import { Fragment as Fragment50, jsx as jsx121, jsxs as jsxs108 } from "react/jsx-runtime";
+import { Fragment as Fragment51, jsx as jsx121, jsxs as jsxs108 } from "react/jsx-runtime";
 function status2(n) {
   const t2 = n.thread;
   return isWaiting(t2) ? "waiting" : isLive(t2) ? "running" : t2.failed ? "failed" : t2.interrupted ? "interrupted" : t2.unread ? "unread" : "idle";
@@ -39168,7 +39187,7 @@ var DenseTileContent = memo12(
   }) {
     useI18n();
     const t2 = node.thread, mark = status2(node), detailed = contentTier > 0;
-    return /* @__PURE__ */ jsxs108(Fragment50, { children: [
+    return /* @__PURE__ */ jsxs108(Fragment51, { children: [
       /* @__PURE__ */ jsx121(
         "a",
         {
@@ -39337,7 +39356,7 @@ function OverflowCell({
     groups ? node.kind === "device" ? "workbench.threadMapOtherDevices" : "workbench.threadMapOtherWorkspaces" : "workbench.threadMapRemainingThreads",
     { count: items.length }
   );
-  return /* @__PURE__ */ jsxs108(Fragment50, { children: [
+  return /* @__PURE__ */ jsxs108(Fragment51, { children: [
     /* @__PURE__ */ jsxs108(
       "button",
       {
@@ -39475,7 +39494,7 @@ function DenseMap(props) {
       );
     }
     const device = node.kind === "device", extra = device ? extras?.[node.device.id] : void 0;
-    return /* @__PURE__ */ jsxs108(Fragment49, { children: [
+    return /* @__PURE__ */ jsxs108(Fragment50, { children: [
       /* @__PURE__ */ jsx121(
         "section",
         {
@@ -39544,7 +39563,7 @@ function DenseMap(props) {
   });
   const content = render(boxes);
   props.register(targets);
-  return /* @__PURE__ */ jsx121(Fragment50, { children: content });
+  return /* @__PURE__ */ jsx121(Fragment51, { children: content });
 }
 
 // src/components/threadMap/useMapMotion.ts
@@ -39669,7 +39688,7 @@ function spatialNeighbor(items, from, direction) {
 }
 
 // src/components/threadMap/ThreadMap.tsx
-import { Fragment as Fragment51, jsx as jsx122, jsxs as jsxs109 } from "react/jsx-runtime";
+import { Fragment as Fragment52, jsx as jsx122, jsxs as jsxs109 } from "react/jsx-runtime";
 var HEADER = 26;
 function describe(node, hours) {
   if (node.thread) return threadDetails(node, hours);
@@ -40324,7 +40343,7 @@ function ThreadMap({
     const named = box.width >= 72;
     const Icon = item.kind === "device" ? Monitor4 : Folder6;
     const zoomable = !unlisted;
-    const head = /* @__PURE__ */ jsxs109(Fragment51, { children: [
+    const head = /* @__PURE__ */ jsxs109(Fragment52, { children: [
       named && (extra ? /* @__PURE__ */ jsx122(DeviceStateMark, {}) : /* @__PURE__ */ jsx122(Icon, { "aria-hidden": "true" })),
       /* @__PURE__ */ jsx122("span", { className: "thread-map-section-label", children: item.label }),
       extra && box.width >= 280 && /* @__PURE__ */ jsx122(DeviceReadings, { extra }),
@@ -40403,7 +40422,7 @@ function ThreadMap({
   const bounds = { x: 0, y: 0, width: size.width, height: size.height };
   const [phoneList, setPhoneList] = useState94(false);
   const [legendOpen, setLegendOpen] = useState94(false);
-  const breadcrumb = /* @__PURE__ */ jsxs109(Fragment51, { children: [
+  const breadcrumb = /* @__PURE__ */ jsxs109(Fragment52, { children: [
     /* @__PURE__ */ jsx122("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), disabled: current === root, onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx122(ArrowLeft5, { "aria-hidden": "true" }) }),
     /* @__PURE__ */ jsx122("nav", { ref: crumbs, tabIndex: -1, className: "thread-map-crumbs", "aria-label": translate("workbench.threadMapPath"), children: chain.map((node, index) => {
       const href = page && node.kind === "thread" ? void 0 : node.workspace ? node.workspace.href : node.device?.href;
@@ -40457,19 +40476,19 @@ function ThreadMap({
       ] }),
       actions
     ] }),
-    phone && /* @__PURE__ */ jsxs109(Fragment51, { children: [
+    phone && /* @__PURE__ */ jsxs109(Fragment52, { children: [
       /* @__PURE__ */ jsxs109("div", { className: "thread-map-phone-header", children: [
         current !== root ? /* @__PURE__ */ jsx122("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx122(ArrowLeft5, { "aria-hidden": "true" }) }) : actions,
         /* @__PURE__ */ jsxs109("span", { className: "thread-map-phone-title", children: [
           /* @__PURE__ */ jsx122("span", { children: current === root ? heading : current.label }),
           /* @__PURE__ */ jsxs109("small", { children: [
             translate("workbench.threadMapThreads", { count: summary2.threads }),
-            summary2.running > 0 && /* @__PURE__ */ jsxs109(Fragment51, { children: [
+            summary2.running > 0 && /* @__PURE__ */ jsxs109(Fragment52, { children: [
               " \xB7 ",
               /* @__PURE__ */ jsx122("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
               translate("workbench.threadMapRunningCount", { count: summary2.running })
             ] }),
-            summary2.usd > 0 && /* @__PURE__ */ jsxs109(Fragment51, { children: [
+            summary2.usd > 0 && /* @__PURE__ */ jsxs109(Fragment52, { children: [
               " \xB7 ",
               translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) })
             ] })
@@ -40495,7 +40514,7 @@ function ThreadMap({
       ] }),
       /* @__PURE__ */ jsxs109("label", { className: "thread-map-filter thread-map-phone-search", children: [
         /* @__PURE__ */ jsx122("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
-        query.trim() && /* @__PURE__ */ jsxs109(Fragment51, { children: [
+        query.trim() && /* @__PURE__ */ jsxs109(Fragment52, { children: [
           /* @__PURE__ */ jsx122("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }),
           /* @__PURE__ */ jsx122("button", { type: "button", "aria-label": translate("workbench.threadMapClearSearch"), onClick: () => setFilter(""), children: /* @__PURE__ */ jsx122(X17, { "aria-hidden": "true" }) })
         ] })
@@ -40505,12 +40524,12 @@ function ThreadMap({
       heading,
       /* @__PURE__ */ jsxs109("span", { className: "thread-map-summary", children: [
         translate("workbench.threadMapThreads", { count: summary2.threads }),
-        summary2.running > 0 && /* @__PURE__ */ jsxs109(Fragment51, { children: [
+        summary2.running > 0 && /* @__PURE__ */ jsxs109(Fragment52, { children: [
           " \xB7 ",
           /* @__PURE__ */ jsx122("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
           translate("workbench.threadMapRunningCount", { count: summary2.running })
         ] }),
-        summary2.usd > 0 && /* @__PURE__ */ jsxs109(Fragment51, { children: [
+        summary2.usd > 0 && /* @__PURE__ */ jsxs109(Fragment52, { children: [
           " \xB7 ",
           translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) })
         ] })
@@ -40558,7 +40577,7 @@ function ThreadMap({
       ] }),
       current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsxs109("span", { className: "thread-map-cached-label", children: [
         translate("workbench.threadMapCached"),
-        current.device.cachedAt && /* @__PURE__ */ jsxs109(Fragment51, { children: [
+        current.device.cachedAt && /* @__PURE__ */ jsxs109(Fragment52, { children: [
           " \xB7 ",
           relativeCache(current.device.cachedAt)
         ] })
@@ -40940,6 +40959,7 @@ export {
   clipQuote,
   closeFilesPatch,
   closeSecondaries,
+  composeQuotedPrompt,
   confirmAsync,
   confirmWorkspaceDocumentLeave,
   copyText,

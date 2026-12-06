@@ -81,6 +81,20 @@ it('offers Ask in side chat when the scope has one, with the passage and where i
   expect(onAskInSideChat).toHaveBeenCalledWith({ text: 'retry twice', turnId: 't1', itemId: 'm1', ref: 't1/m1' });
 });
 
+it('offers Ask aside in the second part when the scope has a quick ask, in place of the side chat', async () => {
+  const onQuickAsk = vi.fn();
+  const onAskInSideChat = vi.fn();
+  renderPill({ onQuickAsk, onAskInSideChat });
+  select('retry twice');
+  await frame();
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.quote-selection-pill button')];
+  expect(buttons.map((button) => button.textContent)).toEqual(['Add to chat', 'Ask aside']);
+  act(() => buttons[1]!.click());
+  expect(onQuickAsk).toHaveBeenCalledWith({ text: 'retry twice', turnId: 't1', itemId: 'm1', ref: 't1/m1' });
+  expect(onAskInSideChat).not.toHaveBeenCalled();
+  expect(document.querySelector('.quote-selection-pill')).toBeNull();
+});
+
 it('puts the pill away with Esc until the selection changes', async () => {
   renderPill({});
   select('a queue');

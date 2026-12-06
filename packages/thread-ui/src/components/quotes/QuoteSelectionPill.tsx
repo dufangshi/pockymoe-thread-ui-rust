@@ -1,4 +1,4 @@
-import { MessageSquareText, Quote } from 'lucide-react';
+import { MessageCircleQuestion, MessageSquareText, Quote } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { shellThemeProps } from '../themeHooks';
@@ -38,8 +38,9 @@ function selectedQuote(root: HTMLElement, turnNumber: (turnId: string) => number
 type Offer = { quote: PromptQuote; left: number; top: number; place: 'above' | 'below' | 'docked' };
 
 /**
- * Selecting text in one message offers "Add to chat" (and "Ask in side chat"
- * when the pane has one) in a small two-part pill. With a mouse it floats just
+ * Selecting text in one message offers "Add to chat" and, as the second part,
+ * "Ask aside" (a quick ask) where the pane offers one, else "Ask in side chat"
+ * where it has that, in a small two-part pill. With a mouse it floats just
  * above the selection (below it when there is no room), follows it as the
  * conversation scrolls and goes when it leaves the view. On touch the system's
  * own selection menu takes the space by the selection and browsers give pages
@@ -55,6 +56,7 @@ export function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }: {
   useI18n();
   const scope = useQuoteScope();
   const askInSideChat = scope?.onAskInSideChat;
+  const quickAsk = scope?.onQuickAsk;
   const [offer, setOffer] = useState<Offer | null>(null);
   const pill = useRef<HTMLDivElement>(null);
   const pressing = useRef(false);
@@ -122,8 +124,10 @@ export function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }: {
   };
   const add = () => { onQuote(offer.quote); finish(); };
   const { turnId, itemId } = offer.quote;
-  const ask = askInSideChat && turnId && itemId
-    ? () => { askInSideChat({ text: offer.quote.text, turnId, itemId, ref: `${turnId}/${itemId}` }); finish(); }
+  // The second segment: a quick ask where the host offers one, else a side chat.
+  const second = quickAsk ?? askInSideChat;
+  const ask = second && turnId && itemId
+    ? () => { second({ text: offer.quote.text, turnId, itemId, ref: `${turnId}/${itemId}` }); finish(); }
     : null;
   const keys = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button')];
@@ -150,8 +154,11 @@ export function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }: {
           <Quote aria-hidden="true" />{translate('chat.quoteSelection')}
         </button>
         {ask ? (
-          <button type="button" className="quote-selection-action" {...hold} onClick={ask}>
-            <MessageSquareText aria-hidden="true" />{translate('chat.quoteAskSideChat')}
+          <button type="button" className="quote-selection-action" {...hold} onClick={ask}
+            title={quickAsk ? translate('chat.quoteQuickAskHint') : undefined}>
+            {quickAsk
+              ? <><MessageCircleQuestion aria-hidden="true" />{translate('chat.quoteQuickAsk')}</>
+              : <><MessageSquareText aria-hidden="true" />{translate('chat.quoteAskSideChat')}</>}
           </button>
         ) : null}
       </div>

@@ -35,6 +35,11 @@ interface PromptQuote {
 }
 /** A long passage keeps its start and end, joined by an ellipsis. */
 declare function clipQuote(text: string): string;
+/**
+ * The prompt as sent: quotes numbered in the order the body refers to them (a
+ * quote the body no longer refers to is dropped), then the body.
+ */
+declare function composeQuotedPrompt(body: string, quotes: Map<string, PromptQuote>): string;
 
 /** A quote still in the composer: its comment can be changed and it can be removed. */
 interface QuoteAnnotation {
@@ -65,8 +70,14 @@ interface QuoteScope {
      * comment. `from` is the control that asked, for focus and the fallback card.
      */
     reveal: (quote: PromptQuote, n: number | string, from: HTMLElement | null, annotation?: QuoteAnnotation) => void;
-    /** When given, a selection also offers "Ask in side chat". */
+    /** When given (and no quick ask is), a selection also offers "Ask in side chat". */
     onAskInSideChat?: (quote: SideChatQuote) => void;
+    /**
+     * When given, a selection also offers "Ask aside": a quick side question
+     * answered once from the thread's context, outside its history. It takes
+     * the pill's second segment in place of the side chat.
+     */
+    onQuickAsk?: (quote: SideChatQuote) => void;
 }
 declare const QuoteScopeContext: react.Context<QuoteScope | null>;
 declare function useQuoteScope(): QuoteScope | null;
@@ -353,6 +364,8 @@ interface ThreadDetailUiAdapter {
     onQuoteScope?: (scope: QuoteScope | null) => void;
     /** Offered as the pane's `QuoteScope.onAskInSideChat`: opens a side chat of this thread. */
     askInSideChat?: (quote: SideChatQuote) => void;
+    /** Offered as the pane's `QuoteScope.onQuickAsk`: asks aside about the selection. */
+    quickAsk?: (quote: SideChatQuote) => void;
     /**
      * Puts a turn that is not loaded (older history) into the conversation, so a
      * quote from it can be shown where it was. Without it such a quote shows its card.
@@ -575,4 +588,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { clipQuote as A, createDefaultPluginContextValue as B, mergePluginState as C, type DescribeThread as D, pluginCapabilities as E, useQuoteScope as F, ThreadGraphWorkspacePanel as G, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type TurnChangedFileEntry as u, type TurnChangesData as v, type TurnFileChangeKind as w, type WorkspaceDocumentSnapshot as x, type WorkspaceSaveReceipt as y, type WorkspaceTab as z };
+export { clipQuote as A, composeQuotedPrompt as B, createDefaultPluginContextValue as C, type DescribeThread as D, mergePluginState as E, pluginCapabilities as F, useQuoteScope as G, ThreadGraphWorkspacePanel as H, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type TurnChangedFileEntry as u, type TurnChangesData as v, type TurnFileChangeKind as w, type WorkspaceDocumentSnapshot as x, type WorkspaceSaveReceipt as y, type WorkspaceTab as z };

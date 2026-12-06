@@ -425,11 +425,16 @@ export function GraphChatThreadChatPanel({
   // Quoting in this pane: its composer takes quotes in; a quote shows where it came from.
   const quoteSink = useRef<((quote: PromptQuote) => void) | null>(null);
   const [lensQuote, setLensQuote] = useState<PromptQuote | null>(null);
+  // The host's side chat, read when asked, so a new adapter does not remake the scope.
+  const askInSideChat = useRef(adapter.askInSideChat);
+  askInSideChat.current = adapter.askInSideChat;
+  const offersSideChat = Boolean(adapter.askInSideChat);
   const quoteScope = useMemo<QuoteScope>(() => ({
     connect: (insert) => { quoteSink.current = insert; return () => { if (quoteSink.current === insert) quoteSink.current = null; }; },
     insert: (quote) => { if (!quoteSink.current) return false; quoteSink.current(quote); return true; },
     preview: (quote) => setLensQuote(quote),
-  }), []);
+    ...(offersSideChat ? { onAskInSideChat: (quote) => askInSideChat.current?.(quote) } : {}),
+  }), [offersSideChat]);
   useEffect(() => { adapter.onQuoteScope?.(quoteScope); return () => adapter.onQuoteScope?.(null); }, [adapter.onQuoteScope, quoteScope]);
   const turnsRef = useRef(detail);
   turnsRef.current = detail;

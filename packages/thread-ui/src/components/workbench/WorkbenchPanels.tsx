@@ -46,7 +46,11 @@ export interface WorkbenchPanelsOptions {
   marks?: Partial<Record<WorkbenchPane, string | undefined>>;
   referenceContent?: ReactNode;
   collaborationContent?: ReactNode;
-  onMakePrimary: () => void;
+  /** A new value brings the reference pane forward where one pane shows at a
+      time (a side chat just asked for, docs/side-chats.md). */
+  revealReference?: number | undefined;
+  /** Absent for a side chat, which stays beside its thread (docs/side-chats.md). */
+  onMakePrimary?: (() => void) | undefined;
   /** A desktop tab dropped on a side of the conversation opens it there, split. */
   onSplitThread?: ((key: string, side: 'left' | 'right') => void) | undefined;
   storageFailed?: boolean;
@@ -119,6 +123,9 @@ export function WorkbenchPanels({
         setMobileView('reference');
     }
   }, [mode, compact, o.onFocusPane]);
+  useEffect(() => {
+    if (o.revealReference) setMobileView('reference');
+  }, [o.revealReference]);
   const [filesVisited, setFilesVisited] = useState(mode === 'files');
   // Keep terminals mounted after the first open: hiding the panel must not
   // close their sockets or drop scrollback.
@@ -564,7 +571,7 @@ export function WorkbenchPanels({
                 <FolderOpen size={16} />
               </button>
             )}
-            {showThread && (
+            {showThread && o.onMakePrimary && (
               <button onClick={o.onMakePrimary} data-testid="make-primary">
                 {t('workbench.makePrimary')}
               </button>

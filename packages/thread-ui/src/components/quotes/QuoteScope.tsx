@@ -14,6 +14,20 @@ export interface QuoteScope {
   insert: (quote: PromptQuote) => boolean;
   /** Shows the quoted passage where it was, over the conversation. */
   preview: (quote: PromptQuote) => void;
+  /**
+   * Opens a side chat (a fork of this pane's thread) with the passage quoted in
+   * its first prompt; absent where the host offers none (docs/side-chats.md).
+   */
+  onAskInSideChat?: (quote: SideChatQuote) => void;
+}
+
+/** A selected passage of a reply, as "Ask in side chat" hands it to the host. */
+export interface SideChatQuote {
+  text: string;
+  turnId: string;
+  itemId: string;
+  /** `TURN/ITEM`, as a sent quote's `ref` attribute. */
+  ref: string;
 }
 
 export const QuoteScopeContext = createContext<QuoteScope | null>(null);

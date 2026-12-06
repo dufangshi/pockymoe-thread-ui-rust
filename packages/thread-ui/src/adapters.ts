@@ -1,4 +1,4 @@
-import type { QuoteScope } from './components/quotes/QuoteScope';
+import type { QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 import type {
   ShellEventEnvelope,
   ShellSessionDto,
@@ -258,6 +258,8 @@ export interface ThreadDetailUiAdapter {
   turnChanges?: (turnId: string) => TurnChangesData | null;
   openTurnInGit?: (turnId: string) => void;
   onQuoteScope?: (scope: QuoteScope | null) => void;
+  /** Offered as the pane's `QuoteScope.onAskInSideChat`: opens a side chat of this thread. */
+  askInSideChat?: (quote: SideChatQuote) => void;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
   forkTurn?: (turnId: string) => Promise<void>;

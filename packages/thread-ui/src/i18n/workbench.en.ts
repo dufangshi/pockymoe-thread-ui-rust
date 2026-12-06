@@ -765,4 +765,7 @@ export const workbenchEn = {
   "workbench.sideChatDeleteTitle": "Delete this side chat?",
   "workbench.sideChatDeleteBody": "“{{title}}” and its messages will be deleted. The thread is not affected.",
   "workbench.sideChatClose": "Close side chat",
+  "workbench.newThreadNotAllowed": "This share does not allow new threads.",
+  "workbench.noDeviceForNewThread": "None of your devices can take a new thread right now.",
+  "workbench.chooseADevice": "Choose a device",
 } as const;

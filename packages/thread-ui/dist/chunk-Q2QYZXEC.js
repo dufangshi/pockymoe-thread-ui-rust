@@ -3,7 +3,7 @@ import {
 } from "./chunk-7O5E2ZHX.js";
 
 // src/components/Select.tsx
-import { Children, Fragment, isValidElement, useCallback, useEffect as useEffect2, useId, useLayoutEffect as useLayoutEffect2, useMemo, useRef as useRef3, useState } from "react";
+import { Children, Fragment as Fragment2, isValidElement, useCallback as useCallback2, useEffect as useEffect3, useId as useId2, useLayoutEffect as useLayoutEffect3, useMemo, useRef as useRef4, useState as useState2 } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, ChevronDown } from "lucide-react";
 
@@ -65,11 +65,230 @@ function useMenuKeyboard(menuRef, open, onClose, itemSelector = '[role^="menuite
   }, [menuRef, open, itemSelector]);
 }
 
+// src/components/copy/ErrorMark.tsx
+import { useCallback, useEffect as useEffect2, useId, useLayoutEffect as useLayoutEffect2, useRef as useRef3, useState } from "react";
+import { createPortal } from "react-dom";
+import { CircleAlert, RotateCw } from "lucide-react";
+
+// src/components/themeHooks.ts
+import { useSyncExternalStore } from "react";
+var THEME_FEATURES = [
+  /** Phones: Chat moves out of the compact top bar; Terminal and Files toggle back. */
+  "workbench.phoneDrawerTools",
+  /** The model chip shows the agent's avatar and a menu chevron. */
+  "composer.modelAvatar",
+  /** Icon rows in the slash toolbox and attach menu, a "/" glyph and a paperclip trigger. */
+  "composer.richMenus",
+  /** A paper plane for Send; the send intents themselves show in every theme. */
+  "composer.intentIcons",
+  /** Each reply opens with the agent's avatar and name, ahead of the work summary. */
+  "transcript.agentByline",
+  /** Short Explorer row-menu labels; the node name stays in the accessible name. */
+  "explorer.shortMenuLabels",
+  /** Code blocks use the CSS-variable Shiki theme (`--shiki-*`). */
+  "code.cssSyntaxPalette"
+];
+function isThemeFeature(value) {
+  return typeof value === "string" && THEME_FEATURES.includes(value);
+}
+var THEME_ATTRIBUTES = ["data-theme-preset", "data-theme-features"];
+function subscribe(onChange) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: THEME_ATTRIBUTES });
+  return () => observer.disconnect();
+}
+var readPreset = () => document.documentElement.dataset.themePreset ?? "";
+var readFeatures = () => document.documentElement.dataset.themeFeatures ?? "";
+var readRevision = () => `${readPreset()}|${readFeatures()}`;
+function documentThemeFeatures() {
+  return readFeatures().split(/\s+/).filter(isThemeFeature);
+}
+function hasThemeFeature(flag) {
+  return readFeatures().split(/\s+/).includes(flag);
+}
+function useThemeFeature(flag) {
+  return useSyncExternalStore(subscribe, () => hasThemeFeature(flag), () => false);
+}
+function useDocumentThemeRevision() {
+  return useSyncExternalStore(subscribe, readRevision, () => "");
+}
+function shellThemeProps(element) {
+  const shell = element?.closest(".thread-ui-shell");
+  const effective = shell?.dataset.themeEffective;
+  return {
+    themeClass: effective === "dark" ? "thread-ui-theme-dark dark" : "",
+    "data-theme-effective": effective,
+    "data-theme-mode": shell?.dataset.themeMode
+  };
+}
+function cssHexVariable(element, name) {
+  if (!element) return void 0;
+  const value = getComputedStyle(element).getPropertyValue(name).trim();
+  return /^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value) ? value : void 0;
+}
+function surfaceBehind(element) {
+  for (let node = element; node instanceof Element; node = node.parentElement) {
+    const color = getComputedStyle(node).backgroundColor;
+    if (color && color !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(color)) return color;
+  }
+  return void 0;
+}
+
+// src/components/copy/ErrorMark.tsx
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+function ErrorMark({
+  message,
+  detail,
+  kind = "error",
+  label,
+  onRetry,
+  retryLabel,
+  retryDisabled = false,
+  secondaryAction,
+  children,
+  className = "",
+  announce = true,
+  tabIndex
+}) {
+  useI18n();
+  const id = useId();
+  const trigger = useRef3(null);
+  const bubble = useRef3(null);
+  const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState({ left: -9999, top: -9999 });
+  const name = label ?? translate(kind === "unavailable" ? "common.whyUnavailable" : "common.whyFailed");
+  const placeBubble = useCallback(() => {
+    const button = trigger.current?.getBoundingClientRect();
+    const box = bubble.current?.getBoundingClientRect();
+    if (!button || !box) return;
+    const width = Math.min(box.width, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(button.left + button.width / 2 - width / 2, window.innerWidth - width - 8));
+    const below = button.bottom + 6 + box.height <= window.innerHeight - 8 || button.top - 6 - box.height < 8;
+    setPlace((current) => ({ ...current, left, top: below ? button.bottom + 6 : button.top - 6 - box.height }));
+  }, []);
+  useLayoutEffect2(() => {
+    if (!open) return;
+    const host = trigger.current?.parentElement ?? trigger.current;
+    const ink = host ? getComputedStyle(host).color : void 0;
+    setPlace((current) => ({
+      ...current,
+      ...ink ? { color: ink, borderColor: `color-mix(in srgb, ${ink} 22%, transparent)` } : {},
+      // The mark's hover tint may be translucent; the popup needs its parent surface.
+      background: surfaceBehind(trigger.current?.parentElement)
+    }));
+    placeBubble();
+  }, [open, message, detail, placeBubble]);
+  useEffect2(() => {
+    if (!open) return;
+    const outside = (event) => {
+      const target = event.target;
+      if (!bubble.current?.contains(target) && !trigger.current?.contains(target)) setOpen(false);
+    };
+    const key = (event) => {
+      if (event.key !== "Escape") return;
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      setOpen(false);
+      trigger.current?.focus();
+    };
+    const follow = (event) => {
+      if (event.target instanceof Node && bubble.current?.contains(event.target)) return;
+      const button = trigger.current?.getBoundingClientRect();
+      if (!button || button.bottom < 0 || button.top > window.innerHeight) setOpen(false);
+      else placeBubble();
+    };
+    const own = bubble.current;
+    const keep = (event) => event.stopPropagation();
+    own?.addEventListener("pointerdown", keep);
+    own?.addEventListener("mousedown", keep);
+    document.addEventListener("pointerdown", outside, true);
+    window.addEventListener("keydown", key, true);
+    window.addEventListener("resize", follow);
+    window.addEventListener("scroll", follow, true);
+    return () => {
+      document.removeEventListener("pointerdown", outside, true);
+      window.removeEventListener("keydown", key, true);
+      window.removeEventListener("resize", follow);
+      window.removeEventListener("scroll", follow, true);
+      own?.removeEventListener("pointerdown", keep);
+      own?.removeEventListener("mousedown", keep);
+    };
+  }, [open, placeBubble]);
+  const theme = shellThemeProps(trigger.current);
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx(
+      "button",
+      {
+        ref: trigger,
+        type: "button",
+        className: `error-mark ${className}`.trim(),
+        "data-kind": kind,
+        "aria-label": name,
+        title: name,
+        "aria-expanded": open,
+        "aria-controls": open ? id : void 0,
+        tabIndex,
+        onClick: (event) => {
+          event.stopPropagation();
+          setOpen((current) => !current);
+        },
+        children: /* @__PURE__ */ jsx(CircleAlert, { "aria-hidden": "true" })
+      }
+    ),
+    kind === "error" && announce ? /* @__PURE__ */ jsx("span", { className: "sr-only", role: "alert", children: message }) : null,
+    open ? createPortal(
+      /* @__PURE__ */ jsxs(
+        "div",
+        {
+          ref: bubble,
+          id,
+          role: "dialog",
+          "aria-label": name,
+          className: `thread-ui-shell error-mark-bubble ${theme.themeClass}`.trim(),
+          "data-theme-effective": theme["data-theme-effective"],
+          "data-kind": kind,
+          style: place,
+          onClick: (event) => {
+            event.stopPropagation();
+          },
+          children: [
+            /* @__PURE__ */ jsx("p", { className: "error-mark-message", children: message }),
+            detail ? /* @__PURE__ */ jsx("pre", { className: "error-mark-detail", children: detail }) : null,
+            children ? /* @__PURE__ */ jsx(
+              "div",
+              {
+                className: "error-mark-extra",
+                onClick: (event) => {
+                  if (event.target.closest("a, button")) setOpen(false);
+                },
+                children
+              }
+            ) : null,
+            onRetry ? /* @__PURE__ */ jsxs("button", { type: "button", className: "error-mark-retry", disabled: retryDisabled, onClick: () => {
+              setOpen(false);
+              onRetry();
+            }, children: [
+              /* @__PURE__ */ jsx(RotateCw, { "aria-hidden": "true" }),
+              retryLabel ?? translate("common.retry")
+            ] }) : null,
+            secondaryAction ? /* @__PURE__ */ jsx("button", { type: "button", className: "error-mark-retry", onClick: () => {
+              setOpen(false);
+              secondaryAction.onClick();
+            }, children: secondaryAction.label }) : null
+          ]
+        }
+      ),
+      // Inside a menu on the browser's top layer, the page's body would paint under it.
+      trigger.current?.closest("[popover]") ?? document.body
+    ) : null
+  ] });
+}
+
 // src/styles/form-controls.css
-styleInject('.pm-select {\n  display: inline-flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  min-height: 32px;\n  box-sizing: border-box;\n  padding: 6px 10px;\n  appearance: none;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel, var(--theme-bg));\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  text-align: start;\n  vertical-align: middle;\n  cursor: pointer;\n  user-select: none;\n  -webkit-app-region: no-drag;\n}\n.pm-select-value-label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.pm-select > svg {\n  flex: none;\n  color: var(--theme-fg-muted);\n}\n.pm-select:disabled {\n  cursor: default;\n  opacity: .5;\n}\n.pm-select:focus-visible,\n.pm-select-menu [role=option]:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 2px;\n}\n.pm-select:active:not(:disabled),\n.pm-select[aria-expanded=true] {\n  background: var(--theme-hover);\n}\n.pm-select[aria-invalid=true] {\n  border-color: var(--status-danger-fg, #d65353);\n}\n.pm-select-a11y-title,\n.pm-select-form-value {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  border: 0;\n  opacity: 0;\n  clip-path: inset(50%);\n  pointer-events: none;\n}\n.pm-select-menu.pm-select-menu.thread-ui-shell {\n  position: fixed;\n  z-index: 1200;\n  display: flex;\n  flex-direction: column;\n  width: max-content;\n  height: auto;\n  min-height: 0;\n  box-sizing: border-box;\n  margin: 0;\n  padding: 4px;\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel, var(--theme-bg));\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 13px;\n  box-shadow: var(--theme-shadow, 0 8px 30px rgb(0 0 0 / .16));\n  -webkit-app-region: no-drag;\n}\n.pm-select-menu:not([data-ready]) {\n  visibility: hidden;\n}\n.pm-select-options {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding-right: 6px;\n  overscroll-behavior: contain;\n  scrollbar-width: none;\n}\n.pm-select-options::-webkit-scrollbar {\n  display: none;\n}\n.pm-select-menu [role=option] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  width: 100%;\n  min-height: 30px;\n  margin: 0;\n  box-sizing: border-box;\n  padding: 5px 8px;\n  border: 0;\n  border-radius: 4px;\n  background: none;\n  color: inherit;\n  font: inherit;\n  font-size: inherit;\n  line-height: 20px;\n  text-align: start;\n  cursor: pointer;\n}\n.pm-select-menu [role=option] > span {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.pm-select-menu [role=option] > svg {\n  flex: none;\n  color: var(--theme-accent-solid);\n  visibility: hidden;\n}\n.pm-select-menu [role=option] > svg[data-selected] {\n  visibility: visible;\n}\n.pm-select-menu [role=option]:disabled {\n  opacity: .4;\n  cursor: default;\n}\n.pm-select-menu [role=option]:active:not(:disabled),\n.pm-select-menu [role=option]:focus-visible {\n  background: var(--theme-hover);\n  outline-offset: -2px;\n}\n.pm-select-group {\n  padding: 8px 8px 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 16px;\n}\n.pm-select-scroll-track {\n  position: absolute;\n  inset-block: 4px;\n  right: 1px;\n  width: var(--scrollbar-size, 8px);\n  pointer-events: none;\n  background: var(--scrollbar-rail-y, transparent);\n}\n.pm-select-scroll-thumb {\n  position: absolute;\n  top: 0;\n  left: 2px;\n  right: 2px;\n  border-radius: var(--scrollbar-radius, 999px);\n  background: var(--scrollbar-thumb-idle, var(--theme-border));\n  pointer-events: auto;\n  touch-action: none;\n}\n.pm-select-scroll-thumb:active {\n  background: var(--scrollbar-thumb-active, var(--theme-accent-solid));\n}\n@media (hover: hover) {\n  .pm-select:hover:not(:disabled),\n  .pm-select-menu [role=option]:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n  .pm-select-menu:hover .pm-select-scroll-thumb {\n    background: var(--scrollbar-thumb, var(--theme-fg-muted));\n  }\n}\n[data-theme-preset=terminal] :is(.pm-select, .pm-select-menu, .pm-select-menu [role=option]) {\n  border-radius: 0;\n}\n[data-theme-preset=plum-pocket] .pm-select {\n  border-radius: 10px;\n}\n[data-theme-preset=plum-pocket] .pm-select-menu {\n  border-radius: 12px;\n}\n:where(input[type=checkbox], input[type=radio]) {\n  appearance: none;\n  -webkit-appearance: none;\n  box-sizing: border-box;\n  display: inline-grid;\n  place-content: center;\n  width: 15px;\n  height: 15px;\n  min-width: 15px;\n  min-height: 15px;\n  margin: 0;\n  padding: 0;\n  flex-shrink: 0;\n  vertical-align: -2px;\n  border: 1.5px solid var(--theme-border-contrast, var(--theme-border-strong, var(--theme-border)));\n  border-radius: 4px;\n  background: var(--theme-panel);\n  color: var(--theme-accent-solid);\n  cursor: pointer;\n}\n:where(input[type=radio]) {\n  border-radius: 50%;\n}\n:where(input[type=checkbox], input[type=radio]):checked {\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]):checked {\n  background: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]):checked::after {\n  content: "";\n  width: 4px;\n  height: 8px;\n  margin-top: -2px;\n  border: solid var(--theme-accent-solid-fg, white);\n  border-width: 0 1.5px 1.5px 0;\n  transform: rotate(45deg);\n}\n:where(input[type=checkbox]):indeterminate {\n  background: var(--theme-accent-solid);\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]):indeterminate::after {\n  content: "";\n  width: 7px;\n  height: 1.5px;\n  background: var(--theme-accent-solid-fg, white);\n}\n:where(input[type=radio]):checked::after {\n  content: "";\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])) {\n  position: relative;\n  display: inline-block;\n  width: 34px;\n  height: 20px;\n  min-width: 34px;\n  min-height: 20px;\n  border-radius: 999px;\n  background: var(--theme-surface-strong, var(--theme-muted, var(--theme-hover)));\n  vertical-align: middle;\n  transition: background-color 140ms ease, border-color 140ms ease;\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch]))::after {\n  content: "";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 13px;\n  height: 13px;\n  margin: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--theme-fg-muted);\n  transform: none;\n  transition: transform 140ms ease, background-color 140ms ease;\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):checked {\n  background: var(--theme-accent-solid);\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):checked::after {\n  content: "";\n  width: 13px;\n  height: 13px;\n  margin: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--theme-accent-solid-fg, white);\n  transform: translateX(14px);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):indeterminate {\n  background: var(--theme-accent-solid);\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):indeterminate::after {\n  content: "";\n  top: 7px;\n  left: 10px;\n  width: 11px;\n  height: 2.5px;\n  margin: 0;\n  border: 0;\n  border-radius: 2px;\n  background: var(--theme-accent-solid-fg, white);\n  transform: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  :where(input[type=checkbox]:is([role=switch], [data-switch])),\n  :where(input[type=checkbox]:is([role=switch], [data-switch]))::after {\n    transition: none;\n  }\n}\n:where(input[type=checkbox], input[type=radio], input[type=range]):focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 3px;\n}\n:where(input[type=checkbox], input[type=radio], input[type=range]):disabled {\n  opacity: .45;\n  cursor: default;\n}\n:where(input[type=number], input[type=date], input[type=time], input[type=datetime-local]) {\n  appearance: none;\n  -moz-appearance: textfield;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  font: inherit;\n  font-variant-numeric: tabular-nums;\n}\n:where(input[type=number])::-webkit-inner-spin-button,\n:where(input[type=number])::-webkit-outer-spin-button {\n  appearance: none;\n  margin: 0;\n}\n:where(input[type=date], input[type=time], input[type=datetime-local])::-webkit-calendar-picker-indicator {\n  opacity: .6;\n  cursor: pointer;\n}\n[data-theme-effective=dark] :where(input[type=date], input[type=time], input[type=datetime-local]) {\n  color-scheme: dark;\n}\n:where(input[type=range]) {\n  appearance: none;\n  -webkit-appearance: none;\n  min-height: 20px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--theme-accent-solid);\n  cursor: pointer;\n}\n:where(input[type=range])::-webkit-slider-runnable-track {\n  height: 4px;\n  border-radius: 999px;\n  background: var(--theme-border-strong, var(--theme-border));\n}\n:where(input[type=range])::-webkit-slider-thumb {\n  appearance: none;\n  width: 14px;\n  height: 14px;\n  margin-top: -5px;\n  border: 2px solid var(--theme-panel);\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n  box-shadow: 0 0 0 1px var(--theme-accent-solid);\n}\n:where(input[type=range])::-moz-range-track {\n  height: 4px;\n  border-radius: 999px;\n  background: var(--theme-border);\n}\n:where(input[type=range])::-moz-range-progress {\n  height: 4px;\n  border-radius: 999px;\n  background: var(--theme-accent-solid);\n}\n:where(input[type=range])::-moz-range-thumb {\n  width: 12px;\n  height: 12px;\n  border: 2px solid var(--theme-panel);\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n}\n[data-theme-preset=terminal] :where(input[type=checkbox], input[type=number], input[type=date], input[type=time], input[type=datetime-local]) {\n  border-radius: 0;\n}\n[data-theme-preset=terminal] :where(input[type=checkbox]:is([role=switch], [data-switch]))::after {\n  border-radius: 0;\n}\n@media (pointer: coarse) {\n  .pm-select {\n    min-height: 40px;\n  }\n  .pm-select-menu [role=option] {\n    min-height: 44px;\n  }\n  :where(input[type=checkbox]:is([role=switch], [data-switch]))::before {\n    content: "";\n    position: absolute;\n    inset: -11px -4px;\n  }\n}\n:is([role=dialog], [role=alertdialog]):is([data-slot=dialog-content], .host-dialog),\n:is([role=dialog], [role=alertdialog]) :is(.overflow-y-auto, .host-secondary-window-body):not(.overflow-x-auto, .overflow-x-scroll) {\n  overflow-x: hidden;\n}\n');
+styleInject('.pm-select {\n  display: inline-flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  min-height: 32px;\n  box-sizing: border-box;\n  padding: 6px 10px;\n  appearance: none;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel, var(--theme-bg));\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  text-align: start;\n  vertical-align: middle;\n  cursor: pointer;\n  user-select: none;\n  -webkit-app-region: no-drag;\n}\n.pm-select-value-label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.pm-select > svg {\n  flex: none;\n  color: var(--theme-fg-muted);\n}\n.pm-select:disabled {\n  cursor: default;\n  opacity: .5;\n}\n.pm-select:focus-visible,\n.pm-select-menu [role=option]:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 2px;\n}\n.pm-select:active:not(:disabled),\n.pm-select[aria-expanded=true] {\n  background: var(--theme-hover);\n}\n.pm-select[aria-invalid=true] {\n  border-color: var(--status-danger-fg, #d65353);\n}\n.pm-select-a11y-title,\n.pm-select-form-value {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  border: 0;\n  opacity: 0;\n  clip-path: inset(50%);\n  pointer-events: none;\n}\n.pm-select-menu.pm-select-menu.thread-ui-shell {\n  position: fixed;\n  z-index: 1200;\n  display: flex;\n  flex-direction: column;\n  width: max-content;\n  height: auto;\n  min-height: 0;\n  box-sizing: border-box;\n  margin: 0;\n  padding: 4px;\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel, var(--theme-bg));\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 13px;\n  box-shadow: var(--theme-shadow, 0 8px 30px rgb(0 0 0 / .16));\n  -webkit-app-region: no-drag;\n}\n.pm-select-menu:not([data-ready]) {\n  visibility: hidden;\n}\n.pm-select-options {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding-right: 6px;\n  overscroll-behavior: contain;\n  scrollbar-width: none;\n}\n.pm-select-options::-webkit-scrollbar {\n  display: none;\n}\n.pm-select-menu [role=option] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  width: 100%;\n  min-height: 30px;\n  margin: 0;\n  box-sizing: border-box;\n  padding: 5px 8px;\n  border: 0;\n  border-radius: 4px;\n  background: none;\n  color: inherit;\n  font: inherit;\n  font-size: inherit;\n  line-height: 20px;\n  text-align: start;\n  cursor: pointer;\n}\n.pm-select-menu [role=option] > span {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.pm-select-menu [role=option] > svg {\n  flex: none;\n  color: var(--theme-accent-solid);\n  visibility: hidden;\n}\n.pm-select-menu [role=option] > svg[data-selected] {\n  visibility: visible;\n}\n.pm-select-menu [role=option]:disabled {\n  opacity: .4;\n  cursor: default;\n}\n.pm-select-menu [role=option]:active:not(:disabled),\n.pm-select-menu [role=option]:focus-visible {\n  background: var(--theme-hover);\n  outline-offset: -2px;\n}\n.pm-select-row {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.pm-select-row > [role=option] {\n  flex: 1;\n  min-width: 0;\n}\n.pm-select-group {\n  padding: 8px 8px 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 16px;\n}\n.pm-select-scroll-track {\n  position: absolute;\n  inset-block: 4px;\n  right: 1px;\n  width: var(--scrollbar-size, 8px);\n  pointer-events: none;\n  background: var(--scrollbar-rail-y, transparent);\n}\n.pm-select-scroll-thumb {\n  position: absolute;\n  top: 0;\n  left: 2px;\n  right: 2px;\n  border-radius: var(--scrollbar-radius, 999px);\n  background: var(--scrollbar-thumb-idle, var(--theme-border));\n  pointer-events: auto;\n  touch-action: none;\n}\n.pm-select-scroll-thumb:active {\n  background: var(--scrollbar-thumb-active, var(--theme-accent-solid));\n}\n@media (hover: hover) {\n  .pm-select:hover:not(:disabled),\n  .pm-select-menu [role=option]:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n  .pm-select-menu:hover .pm-select-scroll-thumb {\n    background: var(--scrollbar-thumb, var(--theme-fg-muted));\n  }\n}\n[data-theme-preset=terminal] :is(.pm-select, .pm-select-menu, .pm-select-menu [role=option]) {\n  border-radius: 0;\n}\n[data-theme-preset=plum-pocket] .pm-select {\n  border-radius: 10px;\n}\n[data-theme-preset=plum-pocket] .pm-select-menu {\n  border-radius: 12px;\n}\n:where(input[type=checkbox], input[type=radio]) {\n  appearance: none;\n  -webkit-appearance: none;\n  box-sizing: border-box;\n  display: inline-grid;\n  place-content: center;\n  width: 15px;\n  height: 15px;\n  min-width: 15px;\n  min-height: 15px;\n  margin: 0;\n  padding: 0;\n  flex-shrink: 0;\n  vertical-align: -2px;\n  border: 1.5px solid var(--theme-border-contrast, var(--theme-border-strong, var(--theme-border)));\n  border-radius: 4px;\n  background: var(--theme-panel);\n  color: var(--theme-accent-solid);\n  cursor: pointer;\n}\n:where(input[type=radio]) {\n  border-radius: 50%;\n}\n:where(input[type=checkbox], input[type=radio]):checked {\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]):checked {\n  background: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]):checked::after {\n  content: "";\n  width: 4px;\n  height: 8px;\n  margin-top: -2px;\n  border: solid var(--theme-accent-solid-fg, white);\n  border-width: 0 1.5px 1.5px 0;\n  transform: rotate(45deg);\n}\n:where(input[type=checkbox]):indeterminate {\n  background: var(--theme-accent-solid);\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]):indeterminate::after {\n  content: "";\n  width: 7px;\n  height: 1.5px;\n  background: var(--theme-accent-solid-fg, white);\n}\n:where(input[type=radio]):checked::after {\n  content: "";\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])) {\n  position: relative;\n  display: inline-block;\n  width: 34px;\n  height: 20px;\n  min-width: 34px;\n  min-height: 20px;\n  border-radius: 999px;\n  background: var(--theme-surface-strong, var(--theme-muted, var(--theme-hover)));\n  vertical-align: middle;\n  transition: background-color 140ms ease, border-color 140ms ease;\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch]))::after {\n  content: "";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 13px;\n  height: 13px;\n  margin: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--theme-fg-muted);\n  transform: none;\n  transition: transform 140ms ease, background-color 140ms ease;\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):checked {\n  background: var(--theme-accent-solid);\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):checked::after {\n  content: "";\n  width: 13px;\n  height: 13px;\n  margin: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--theme-accent-solid-fg, white);\n  transform: translateX(14px);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):indeterminate {\n  background: var(--theme-accent-solid);\n  border-color: var(--theme-accent-solid);\n}\n:where(input[type=checkbox]:is([role=switch], [data-switch])):indeterminate::after {\n  content: "";\n  top: 7px;\n  left: 10px;\n  width: 11px;\n  height: 2.5px;\n  margin: 0;\n  border: 0;\n  border-radius: 2px;\n  background: var(--theme-accent-solid-fg, white);\n  transform: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  :where(input[type=checkbox]:is([role=switch], [data-switch])),\n  :where(input[type=checkbox]:is([role=switch], [data-switch]))::after {\n    transition: none;\n  }\n}\n:where(input[type=checkbox], input[type=radio], input[type=range]):focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 3px;\n}\n:where(input[type=checkbox], input[type=radio], input[type=range]):disabled {\n  opacity: .45;\n  cursor: default;\n}\n:where(input[type=number], input[type=date], input[type=time], input[type=datetime-local]) {\n  appearance: none;\n  -moz-appearance: textfield;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  font: inherit;\n  font-variant-numeric: tabular-nums;\n}\n:where(input[type=number])::-webkit-inner-spin-button,\n:where(input[type=number])::-webkit-outer-spin-button {\n  appearance: none;\n  margin: 0;\n}\n:where(input[type=date], input[type=time], input[type=datetime-local])::-webkit-calendar-picker-indicator {\n  opacity: .6;\n  cursor: pointer;\n}\n[data-theme-effective=dark] :where(input[type=date], input[type=time], input[type=datetime-local]) {\n  color-scheme: dark;\n}\n:where(input[type=range]) {\n  appearance: none;\n  -webkit-appearance: none;\n  min-height: 20px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--theme-accent-solid);\n  cursor: pointer;\n}\n:where(input[type=range])::-webkit-slider-runnable-track {\n  height: 4px;\n  border-radius: 999px;\n  background: var(--theme-border-strong, var(--theme-border));\n}\n:where(input[type=range])::-webkit-slider-thumb {\n  appearance: none;\n  width: 14px;\n  height: 14px;\n  margin-top: -5px;\n  border: 2px solid var(--theme-panel);\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n  box-shadow: 0 0 0 1px var(--theme-accent-solid);\n}\n:where(input[type=range])::-moz-range-track {\n  height: 4px;\n  border-radius: 999px;\n  background: var(--theme-border);\n}\n:where(input[type=range])::-moz-range-progress {\n  height: 4px;\n  border-radius: 999px;\n  background: var(--theme-accent-solid);\n}\n:where(input[type=range])::-moz-range-thumb {\n  width: 12px;\n  height: 12px;\n  border: 2px solid var(--theme-panel);\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n}\n[data-theme-preset=terminal] :where(input[type=checkbox], input[type=number], input[type=date], input[type=time], input[type=datetime-local]) {\n  border-radius: 0;\n}\n[data-theme-preset=terminal] :where(input[type=checkbox]:is([role=switch], [data-switch]))::after {\n  border-radius: 0;\n}\n@media (pointer: coarse) {\n  .pm-select {\n    min-height: 40px;\n  }\n  .pm-select-menu [role=option] {\n    min-height: 44px;\n  }\n  :where(input[type=checkbox]:is([role=switch], [data-switch]))::before {\n    content: "";\n    position: absolute;\n    inset: -11px -4px;\n  }\n}\n:is([role=dialog], [role=alertdialog]):is([data-slot=dialog-content], .host-dialog),\n:is([role=dialog], [role=alertdialog]) :is(.overflow-y-auto, .host-secondary-window-body):not(.overflow-x-auto, .overflow-x-scroll) {\n  overflow-x: hidden;\n}\n');
 
 // src/components/Select.tsx
-import { jsx, jsxs } from "react/jsx-runtime";
+import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
 var FLOATING_SCROLL = ".pm-select-menu, [role=menu], [role=listbox], [data-floating-scroll]";
 var floatingScrollInstalled = false;
 function installFloatingScroll() {
@@ -92,7 +311,7 @@ function optionChildren(children, group, groupDisabled = false) {
   const rows = [];
   Children.forEach(children, (child) => {
     if (!isValidElement(child)) return;
-    if (child.type === Fragment) rows.push(...optionChildren(child.props.children, group, groupDisabled));
+    if (child.type === Fragment2) rows.push(...optionChildren(child.props.children, group, groupDisabled));
     else if (child.type === "optgroup") rows.push(...optionChildren(child.props.children, child.props.label, groupDisabled || Boolean(child.props.disabled)));
     else if (child.type === "option") rows.push({
       value: child.props.value ?? plainText(child.props.children),
@@ -107,31 +326,31 @@ function optionChildren(children, group, groupDisabled = false) {
 function Select({ value, defaultValue, onValueChange, options, children, name, required, placeholder, className = "", disabled, form, onKeyDown, onClick, ...buttonProps }) {
   const rows = useMemo(() => options ? [...options] : optionChildren(children), [options, children]);
   const firstValue = String(defaultValue ?? rows.find((row) => !row.disabled && !row.hidden)?.value ?? "");
-  const [internal, setInternal] = useState(firstValue), [open, setOpen] = useState(false), [menuReady, setMenuReady] = useState(false), [invalid, setInvalid] = useState(false);
+  const [internal, setInternal] = useState2(firstValue), [open, setOpen] = useState2(false), [menuReady, setMenuReady] = useState2(false), [invalid, setInvalid] = useState2(false);
   const selected = String(value ?? internal);
   const current = rows.find((row) => String(row.value) === selected);
-  const trigger = useRef3(null), menu = useRef3(null), viewport = useRef3(null), field = useRef3(null);
-  const popupId = useId(), typeahead = useRef3({ text: "", at: 0 });
-  const [position, setPosition] = useState({ left: 8, top: 8, minWidth: 120, maxWidth: 320, maxHeight: 320 });
-  const [thumb, setThumb] = useState({ size: 0, top: 0 });
-  const close = useCallback((restore) => {
+  const trigger = useRef4(null), menu = useRef4(null), viewport = useRef4(null), field = useRef4(null);
+  const popupId = useId2(), typeahead = useRef4({ text: "", at: 0 });
+  const [position, setPosition] = useState2({ left: 8, top: 8, minWidth: 120, maxWidth: 320, maxHeight: 320 });
+  const [thumb, setThumb] = useState2({ size: 0, top: 0 });
+  const close = useCallback2((restore) => {
     setOpen(false);
     setMenuReady(false);
     typeahead.current.text = "";
     if (restore) trigger.current?.focus({ preventScroll: true });
   }, []);
   useMenuKeyboard(menu, open && menuReady, close, '[role="option"]:not([disabled])');
-  const measureScroll = useCallback(() => {
+  const measureScroll = useCallback2(() => {
     const el = viewport.current;
     if (!el) return;
     const size = el.scrollHeight > el.clientHeight ? Math.max(24, el.clientHeight ** 2 / el.scrollHeight) : 0;
     const top = size ? el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight) * (el.clientHeight - size) : 0;
     setThumb((old) => old.size === size && old.top === top ? old : { size, top });
   }, []);
-  useEffect2(() => {
+  useEffect3(() => {
     if (value === void 0 && !rows.some((row) => String(row.value) === internal && !row.hidden)) setInternal(firstValue);
   }, [rows, internal, value, firstValue]);
-  useEffect2(() => {
+  useEffect3(() => {
     const reset = () => {
       if (value === void 0) setInternal(firstValue);
       setInvalid(false);
@@ -141,17 +360,17 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
     owner?.addEventListener("reset", reset);
     return () => owner?.removeEventListener("reset", reset);
   }, [value, firstValue, form, close]);
-  useEffect2(() => {
+  useEffect3(() => {
     if (disabled) close(false);
   }, [disabled, close]);
-  useEffect2(() => {
+  useEffect3(() => {
     if (!open || !menuReady) return;
     const typed = typeahead.current.text;
     const selectedOption = typed ? [...menu.current?.querySelectorAll('[role="option"]:not([disabled])') ?? []].find((option) => option.textContent?.trim().toLocaleLowerCase().startsWith(typed)) : menu.current?.querySelector('[role="option"][aria-selected="true"]:not([disabled])');
     selectedOption?.focus({ preventScroll: true });
     selectedOption?.scrollIntoView?.({ block: "nearest" });
   }, [open, menuReady]);
-  useLayoutEffect2(() => {
+  useLayoutEffect3(() => {
     if (!open || !menuReady) return;
     const place = () => {
       const rect = trigger.current?.getBoundingClientRect();
@@ -232,13 +451,13 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
     close(false);
     candidates[index + (backwards ? -1 : 1)]?.focus();
   };
-  useEffect2(installFloatingScroll, []);
+  useEffect3(installFloatingScroll, []);
   const popupLabel = buttonProps["aria-label"] ?? ([...trigger.current?.labels ?? []].map((label) => label.textContent).join(" ").trim() || plainText(current?.label ?? placeholder));
-  return /* @__PURE__ */ jsxs(Dialog.Root, { open, onOpenChange: (next) => {
+  return /* @__PURE__ */ jsxs2(Dialog.Root, { open, onOpenChange: (next) => {
     setMenuReady(false);
     setOpen(next);
   }, modal: false, children: [
-    /* @__PURE__ */ jsx(Dialog.Trigger, { asChild: true, children: /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsx2(Dialog.Trigger, { asChild: true, children: /* @__PURE__ */ jsxs2(
       "button",
       {
         ...buttonProps,
@@ -270,12 +489,12 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
           }
         },
         children: [
-          /* @__PURE__ */ jsx("span", { className: "pm-select-value-label", title: plainText(current?.label ?? placeholder), children: current?.label ?? placeholder ?? (selected || "\u2014") }),
-          /* @__PURE__ */ jsx(ChevronDown, { size: 14, "data-icon": "chevron-down", "aria-hidden": "true" })
+          /* @__PURE__ */ jsx2("span", { className: "pm-select-value-label", title: plainText(current?.label ?? placeholder), children: current?.label ?? placeholder ?? (selected || "\u2014") }),
+          /* @__PURE__ */ jsx2(ChevronDown, { size: 14, "data-icon": "chevron-down", "aria-hidden": "true" })
         ]
       }
     ) }),
-    (name || required) && /* @__PURE__ */ jsx(
+    (name || required) && /* @__PURE__ */ jsx2(
       "input",
       {
         ref: field,
@@ -296,7 +515,7 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
         }
       }
     ),
-    /* @__PURE__ */ jsx(Dialog.Portal, { forceMount: true, children: open && /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsx2(Dialog.Portal, { forceMount: true, children: open && /* @__PURE__ */ jsx2(
       Dialog.Content,
       {
         asChild: true,
@@ -310,7 +529,7 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
           event.preventDefault();
           close(true);
         },
-        children: /* @__PURE__ */ jsxs(
+        children: /* @__PURE__ */ jsxs2(
           "div",
           {
             ref: menu,
@@ -340,18 +559,25 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
               }
             },
             children: [
-              /* @__PURE__ */ jsx(Dialog.Title, { className: "pm-select-a11y-title", children: popupLabel }),
-              /* @__PURE__ */ jsx("div", { ref: viewport, className: "pm-select-options", onScroll: measureScroll, onFocusCapture: (event) => {
+              /* @__PURE__ */ jsx2(Dialog.Title, { className: "pm-select-a11y-title", children: popupLabel }),
+              /* @__PURE__ */ jsx2("div", { ref: viewport, className: "pm-select-options", onScroll: measureScroll, onFocusCapture: (event) => {
                 event.target.scrollIntoView?.({ block: "nearest" });
                 measureScroll();
-              }, children: rows.map((row, index) => row.hidden ? null : /* @__PURE__ */ jsxs(Fragment, { children: [
-                row.group && row.group !== rows[index - 1]?.group ? /* @__PURE__ */ jsx("div", { className: "pm-select-group", role: "presentation", children: row.group }) : null,
-                /* @__PURE__ */ jsxs("button", { id: `${popupId}-${index}`, type: "button", role: "option", "data-value": String(row.value), tabIndex: -1, disabled: row.disabled, "aria-selected": String(row.value) === selected, onClick: () => choose(row), children: [
-                  /* @__PURE__ */ jsx("span", { children: row.label }),
-                  /* @__PURE__ */ jsx(Check, { size: 14, "aria-hidden": "true", "data-selected": String(row.value) === selected || void 0 })
+              }, children: rows.map((row, index) => row.hidden ? null : /* @__PURE__ */ jsxs2(Fragment2, { children: [
+                row.group && row.group !== rows[index - 1]?.group ? /* @__PURE__ */ jsx2("div", { className: "pm-select-group", role: "presentation", children: row.group }) : null,
+                row.disabled && row.disabledReason ? /* @__PURE__ */ jsxs2("div", { className: "pm-select-row", role: "none", children: [
+                  /* @__PURE__ */ jsxs2("button", { id: `${popupId}-${index}`, type: "button", role: "option", "data-value": String(row.value), tabIndex: -1, disabled: true, "aria-selected": String(row.value) === selected, "aria-describedby": `${popupId}-${index}-reason`, children: [
+                    /* @__PURE__ */ jsx2("span", { children: row.label }),
+                    /* @__PURE__ */ jsx2(Check, { size: 14, "aria-hidden": "true", "data-selected": String(row.value) === selected || void 0 })
+                  ] }),
+                  /* @__PURE__ */ jsx2("span", { id: `${popupId}-${index}-reason`, className: "pm-select-a11y-title", children: row.disabledReason }),
+                  /* @__PURE__ */ jsx2(ErrorMark, { kind: "unavailable", message: row.disabledReason, announce: false })
+                ] }) : /* @__PURE__ */ jsxs2("button", { id: `${popupId}-${index}`, type: "button", role: "option", "data-value": String(row.value), tabIndex: -1, disabled: row.disabled, "aria-selected": String(row.value) === selected, onClick: () => choose(row), children: [
+                  /* @__PURE__ */ jsx2("span", { children: row.label }),
+                  /* @__PURE__ */ jsx2(Check, { size: 14, "aria-hidden": "true", "data-selected": String(row.value) === selected || void 0 })
                 ] })
               ] }, `${row.value}:${index}`)) }),
-              thumb.size > 0 && /* @__PURE__ */ jsx("div", { className: "pm-select-scroll-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx("div", { className: "pm-select-scroll-thumb", style: { height: thumb.size, transform: `translateY(${thumb.top}px)` }, onPointerDown: (event) => {
+              thumb.size > 0 && /* @__PURE__ */ jsx2("div", { className: "pm-select-scroll-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx2("div", { className: "pm-select-scroll-thumb", style: { height: thumb.size, transform: `translateY(${thumb.top}px)` }, onPointerDown: (event) => {
                 event.preventDefault();
                 const el = viewport.current;
                 const start = event.clientY, at = el.scrollTop;
@@ -378,7 +604,7 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
 }
 
 // src/i18n/index.tsx
-import { createContext, useContext, useEffect as useEffect3, useMemo as useMemo2, useSyncExternalStore } from "react";
+import { createContext, useContext, useEffect as useEffect4, useMemo as useMemo2, useSyncExternalStore as useSyncExternalStore2 } from "react";
 
 // src/i18n/profiles.en.ts
 var profilesEn = {
@@ -1780,7 +2006,7 @@ var tourEn = {
   "tour.devices.list.title": "Open a workspace",
   "tour.devices.list.body": "A workspace is the project folder where agents read files and run commands. Click one for its threads; \u22EF pins, renames or removes it from the list.",
   "tour.devices.add.title": "Add a workspace",
-  "tour.devices.add.body": "Click + to open the form.",
+  "tour.devices.add.body": "Click + to open the Add workspace window.",
   "tour.devices.source.title": "Pick a source",
   "tour.devices.source.body": "Create a new folder under the default root, register an existing path, or clone a Git repository.",
   "tour.devices.form.title": "Created when you submit",
@@ -4375,7 +4601,9 @@ var filesEn = {
   "files.terminalProgramClipboardHint": "Live programs may replace the clipboard. Clipboard reads and recorded output are always ignored.",
   "files.removeWorkspaceTitle": "Remove workspace?",
   "files.removeWorkspaceConfirm": "Remove workspace",
-  "files.removingWorkspace": "Removing\u2026"
+  "files.removingWorkspace": "Removing\u2026",
+  "files.cloningStatus": "Cloning the repository. Large repositories can take a few minutes.",
+  "files.workspaceDevice": "On {{device}}"
 };
 
 // src/i18n/settings.en.ts
@@ -6125,7 +6353,10 @@ var workbenchEn = {
   "workbench.sideChatDelete": "Delete side chat",
   "workbench.sideChatDeleteTitle": "Delete this side chat?",
   "workbench.sideChatDeleteBody": "\u201C{{title}}\u201D and its messages will be deleted. The thread is not affected.",
-  "workbench.sideChatClose": "Close side chat"
+  "workbench.sideChatClose": "Close side chat",
+  "workbench.newThreadNotAllowed": "This share does not allow new threads.",
+  "workbench.noDeviceForNewThread": "None of your devices can take a new thread right now.",
+  "workbench.chooseADevice": "Choose a device"
 };
 
 // src/i18n/vscode.en.ts
@@ -9512,7 +9743,7 @@ var tourZhCN = {
   "tour.devices.list.title": "\u6253\u5F00\u5DE5\u4F5C\u533A",
   "tour.devices.list.body": "\u5DE5\u4F5C\u533A\u662F Agent \u8BFB\u5199\u6587\u4EF6\u3001\u8FD0\u884C\u547D\u4EE4\u7684\u9879\u76EE\u76EE\u5F55\u3002\u70B9\u51FB\u8FDB\u5165\u5B83\u7684\u5BF9\u8BDD\uFF1B\u22EF \u53EF\u56FA\u5B9A\u3001\u91CD\u547D\u540D\u6216\u4ECE\u5217\u8868\u79FB\u9664\u3002",
   "tour.devices.add.title": "\u6DFB\u52A0\u5DE5\u4F5C\u533A",
-  "tour.devices.add.body": "\u70B9\u51FB + \u6253\u5F00\u521B\u5EFA\u9875\u3002",
+  "tour.devices.add.body": "\u70B9\u51FB + \u6253\u5F00\u6DFB\u52A0\u5DE5\u4F5C\u533A\u7A97\u53E3\u3002",
   "tour.devices.source.title": "\u9009\u62E9\u6765\u6E90",
   "tour.devices.source.body": "\u5728\u9ED8\u8BA4\u6839\u76EE\u5F55\u4E0B\u65B0\u5EFA\u6587\u4EF6\u5939\u3001\u767B\u8BB0\u5DF2\u6709\u8DEF\u5F84\uFF0C\u6216\u514B\u9686 Git \u4ED3\u5E93\u3002",
   "tour.devices.form.title": "\u63D0\u4EA4\u540E\u624D\u4F1A\u521B\u5EFA",
@@ -12107,7 +12338,9 @@ var filesZhCN = {
   "files.terminalProgramClipboardHint": "\u8FD0\u884C\u4E2D\u7684\u7A0B\u5E8F\u53EF\u4EE5\u66FF\u6362\u526A\u8D34\u677F\u5185\u5BB9\uFF1B\u59CB\u7EC8\u5FFD\u7565\u8BFB\u53D6\u8BF7\u6C42\u4E0E\u5386\u53F2\u56DE\u653E\u3002",
   "files.removeWorkspaceTitle": "\u79FB\u9664\u5DE5\u4F5C\u533A\uFF1F",
   "files.removeWorkspaceConfirm": "\u79FB\u9664\u5DE5\u4F5C\u533A",
-  "files.removingWorkspace": "\u6B63\u5728\u79FB\u9664\u2026"
+  "files.removingWorkspace": "\u6B63\u5728\u79FB\u9664\u2026",
+  "files.cloningStatus": "\u6B63\u5728\u514B\u9686\u4ED3\u5E93\uFF0C\u5927\u578B\u4ED3\u5E93\u53EF\u80FD\u9700\u8981\u51E0\u5206\u949F\u3002",
+  "files.workspaceDevice": "\u4F4D\u4E8E {{device}}"
 };
 
 // src/i18n/settings.zh-CN.ts
@@ -13857,7 +14090,10 @@ var workbenchZhCN = {
   "workbench.sideChatDelete": "\u5220\u9664\u4FA7\u8FB9\u5BF9\u8BDD",
   "workbench.sideChatDeleteTitle": "\u5220\u9664\u8FD9\u4E2A\u4FA7\u8FB9\u5BF9\u8BDD\uFF1F",
   "workbench.sideChatDeleteBody": "\u5C06\u5220\u9664\u300C{{title}}\u300D\u53CA\u5176\u6D88\u606F\uFF0C\u4E3B\u7EBF\u7A0B\u4E0D\u53D7\u5F71\u54CD\u3002",
-  "workbench.sideChatClose": "\u5173\u95ED\u4FA7\u8FB9\u5BF9\u8BDD"
+  "workbench.sideChatClose": "\u5173\u95ED\u4FA7\u8FB9\u5BF9\u8BDD",
+  "workbench.newThreadNotAllowed": "\u6B64\u5171\u4EAB\u4E0D\u5141\u8BB8\u65B0\u5EFA\u7EBF\u7A0B\u3002",
+  "workbench.noDeviceForNewThread": "\u76EE\u524D\u6CA1\u6709\u53EF\u4EE5\u65B0\u5EFA\u7EBF\u7A0B\u7684\u8BBE\u5907\u3002",
+  "workbench.chooseADevice": "\u9009\u62E9\u8BBE\u5907"
 };
 
 // src/i18n/vscode.zh-CN.ts
@@ -15873,7 +16109,7 @@ function detectLocale(stored, languages = []) {
 }
 
 // src/i18n/index.tsx
-import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
 var resources = { en, "zh-CN": zhCN };
 var storeKey = /* @__PURE__ */ Symbol.for("remote-codex.i18n");
 var globalStore = globalThis;
@@ -15914,7 +16150,7 @@ function setLocale(value, persist = true) {
   applyDocumentLocale();
   if (changed) store.listeners.forEach((listener) => listener());
 }
-function subscribe(listener) {
+function subscribe2(listener) {
   store.listeners.add(listener);
   return () => {
     store.listeners.delete(listener);
@@ -15942,24 +16178,24 @@ function formatNumber(value, options) {
 }
 var I18nContext = createContext(null);
 function I18nProvider({ children }) {
-  const locale = useSyncExternalStore(subscribe, getLocale, () => DEFAULT_LOCALE);
-  useEffect3(() => {
+  const locale = useSyncExternalStore2(subscribe2, getLocale, () => DEFAULT_LOCALE);
+  useEffect4(() => {
     const change = (event) => {
       if (event.key === LOCALE_STORAGE_KEY || event.key === null) setLocale(event.newValue ?? detectLocale(null, navigator.languages), false);
     };
     window.addEventListener("storage", change);
     return () => window.removeEventListener("storage", change);
   }, []);
-  return /* @__PURE__ */ jsx2(I18nContext.Provider, { value: locale, children });
+  return /* @__PURE__ */ jsx3(I18nContext.Provider, { value: locale, children });
 }
 function useI18n() {
   useContext(I18nContext);
-  const locale = useSyncExternalStore(subscribe, getLocale, () => DEFAULT_LOCALE);
+  const locale = useSyncExternalStore2(subscribe2, getLocale, () => DEFAULT_LOCALE);
   return useMemo2(() => ({ locale, setLocale, t: translate, formatDate, formatNumber }), [locale]);
 }
 function LanguageSwitcher({ className, hideLabel = false }) {
   const { locale, setLocale: setLocale2, t: t2 } = useI18n();
-  const select = /* @__PURE__ */ jsxs2(
+  const select = /* @__PURE__ */ jsxs3(
     Select,
     {
       "aria-label": t2("common.language"),
@@ -15967,14 +16203,14 @@ function LanguageSwitcher({ className, hideLabel = false }) {
       onValueChange: (selectedValue) => setLocale2(selectedValue),
       style: { background: "var(--theme-panel)", color: "var(--theme-fg)", border: "1px solid var(--theme-border)", borderRadius: 6, padding: "8px 10px", minHeight: 40 },
       children: [
-        /* @__PURE__ */ jsx2("option", { value: "en", children: "English" }),
-        /* @__PURE__ */ jsx2("option", { value: "zh-CN", children: "\u7B80\u4F53\u4E2D\u6587" })
+        /* @__PURE__ */ jsx3("option", { value: "en", children: "English" }),
+        /* @__PURE__ */ jsx3("option", { value: "zh-CN", children: "\u7B80\u4F53\u4E2D\u6587" })
       ]
     }
   );
-  if (hideLabel) return /* @__PURE__ */ jsx2("span", { className, children: select });
-  return /* @__PURE__ */ jsxs2("label", { className, style: { display: "inline-flex", alignItems: "center", gap: 8 }, children: [
-    /* @__PURE__ */ jsx2("span", { children: t2("common.language") }),
+  if (hideLabel) return /* @__PURE__ */ jsx3("span", { className, children: select });
+  return /* @__PURE__ */ jsxs3("label", { className, style: { display: "inline-flex", alignItems: "center", gap: 8 }, children: [
+    /* @__PURE__ */ jsx3("span", { children: t2("common.language") }),
     select
   ] });
 }
@@ -15983,6 +16219,15 @@ export {
   useExclusiveSecondary,
   closeSecondaries,
   useMenuKeyboard,
+  THEME_FEATURES,
+  isThemeFeature,
+  documentThemeFeatures,
+  useThemeFeature,
+  useDocumentThemeRevision,
+  shellThemeProps,
+  cssHexVariable,
+  surfaceBehind,
+  ErrorMark,
   Select,
   en,
   zhCN,

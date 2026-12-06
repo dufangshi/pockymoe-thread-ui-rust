@@ -64,7 +64,7 @@ export const tourZhCN = {
   "tour.devices.list.title": "打开工作区",
   "tour.devices.list.body": "工作区是 Agent 读写文件、运行命令的项目目录。点击进入它的对话；⋯ 可固定、重命名或从列表移除。",
   "tour.devices.add.title": "添加工作区",
-  "tour.devices.add.body": "点击 + 打开创建页。",
+  "tour.devices.add.body": "点击 + 打开添加工作区窗口。",
   "tour.devices.source.title": "选择来源",
   "tour.devices.source.body": "在默认根目录下新建文件夹、登记已有路径，或克隆 Git 仓库。",
   "tour.devices.form.title": "提交后才会创建",

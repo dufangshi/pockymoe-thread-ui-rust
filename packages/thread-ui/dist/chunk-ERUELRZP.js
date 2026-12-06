@@ -1,172 +1,16 @@
 import {
-  shellThemeProps,
-  surfaceBehind
-} from "./chunk-74VWBO2R.js";
-import {
+  ErrorMark,
   translate,
   useI18n
-} from "./chunk-QPK4OGW4.js";
-
-// src/components/copy/ErrorMark.tsx
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { CircleAlert, RotateCw } from "lucide-react";
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-function ErrorMark({
-  message,
-  detail,
-  kind = "error",
-  label,
-  onRetry,
-  retryLabel,
-  retryDisabled = false,
-  secondaryAction,
-  children,
-  className = "",
-  announce = true,
-  tabIndex
-}) {
-  useI18n();
-  const id = useId();
-  const trigger = useRef(null);
-  const bubble = useRef(null);
-  const [open, setOpen] = useState(false);
-  const [place, setPlace] = useState({ left: -9999, top: -9999 });
-  const name = label ?? translate(kind === "unavailable" ? "common.whyUnavailable" : "common.whyFailed");
-  const placeBubble = useCallback(() => {
-    const button = trigger.current?.getBoundingClientRect();
-    const box = bubble.current?.getBoundingClientRect();
-    if (!button || !box) return;
-    const width = Math.min(box.width, window.innerWidth - 16);
-    const left = Math.max(8, Math.min(button.left + button.width / 2 - width / 2, window.innerWidth - width - 8));
-    const below = button.bottom + 6 + box.height <= window.innerHeight - 8 || button.top - 6 - box.height < 8;
-    setPlace((current) => ({ ...current, left, top: below ? button.bottom + 6 : button.top - 6 - box.height }));
-  }, []);
-  useLayoutEffect(() => {
-    if (!open) return;
-    const host = trigger.current?.parentElement ?? trigger.current;
-    const ink = host ? getComputedStyle(host).color : void 0;
-    setPlace((current) => ({
-      ...current,
-      ...ink ? { color: ink, borderColor: `color-mix(in srgb, ${ink} 22%, transparent)` } : {},
-      // The mark's hover tint may be translucent; the popup needs its parent surface.
-      background: surfaceBehind(trigger.current?.parentElement)
-    }));
-    placeBubble();
-  }, [open, message, detail, placeBubble]);
-  useEffect(() => {
-    if (!open) return;
-    const outside = (event) => {
-      const target = event.target;
-      if (!bubble.current?.contains(target) && !trigger.current?.contains(target)) setOpen(false);
-    };
-    const key = (event) => {
-      if (event.key !== "Escape") return;
-      event.stopImmediatePropagation();
-      event.preventDefault();
-      setOpen(false);
-      trigger.current?.focus();
-    };
-    const follow = (event) => {
-      if (event.target instanceof Node && bubble.current?.contains(event.target)) return;
-      const button = trigger.current?.getBoundingClientRect();
-      if (!button || button.bottom < 0 || button.top > window.innerHeight) setOpen(false);
-      else placeBubble();
-    };
-    const own = bubble.current;
-    const keep = (event) => event.stopPropagation();
-    own?.addEventListener("pointerdown", keep);
-    own?.addEventListener("mousedown", keep);
-    document.addEventListener("pointerdown", outside, true);
-    window.addEventListener("keydown", key, true);
-    window.addEventListener("resize", follow);
-    window.addEventListener("scroll", follow, true);
-    return () => {
-      document.removeEventListener("pointerdown", outside, true);
-      window.removeEventListener("keydown", key, true);
-      window.removeEventListener("resize", follow);
-      window.removeEventListener("scroll", follow, true);
-      own?.removeEventListener("pointerdown", keep);
-      own?.removeEventListener("mousedown", keep);
-    };
-  }, [open, placeBubble]);
-  const theme = shellThemeProps(trigger.current);
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx(
-      "button",
-      {
-        ref: trigger,
-        type: "button",
-        className: `error-mark ${className}`.trim(),
-        "data-kind": kind,
-        "aria-label": name,
-        title: name,
-        "aria-expanded": open,
-        "aria-controls": open ? id : void 0,
-        tabIndex,
-        onClick: (event) => {
-          event.stopPropagation();
-          setOpen((current) => !current);
-        },
-        children: /* @__PURE__ */ jsx(CircleAlert, { "aria-hidden": "true" })
-      }
-    ),
-    kind === "error" && announce ? /* @__PURE__ */ jsx("span", { className: "sr-only", role: "alert", children: message }) : null,
-    open ? createPortal(
-      /* @__PURE__ */ jsxs(
-        "div",
-        {
-          ref: bubble,
-          id,
-          role: "dialog",
-          "aria-label": name,
-          className: `thread-ui-shell error-mark-bubble ${theme.themeClass}`.trim(),
-          "data-theme-effective": theme["data-theme-effective"],
-          "data-kind": kind,
-          style: place,
-          onClick: (event) => {
-            event.stopPropagation();
-          },
-          children: [
-            /* @__PURE__ */ jsx("p", { className: "error-mark-message", children: message }),
-            detail ? /* @__PURE__ */ jsx("pre", { className: "error-mark-detail", children: detail }) : null,
-            children ? /* @__PURE__ */ jsx(
-              "div",
-              {
-                className: "error-mark-extra",
-                onClick: (event) => {
-                  if (event.target.closest("a, button")) setOpen(false);
-                },
-                children
-              }
-            ) : null,
-            onRetry ? /* @__PURE__ */ jsxs("button", { type: "button", className: "error-mark-retry", disabled: retryDisabled, onClick: () => {
-              setOpen(false);
-              onRetry();
-            }, children: [
-              /* @__PURE__ */ jsx(RotateCw, { "aria-hidden": "true" }),
-              retryLabel ?? translate("common.retry")
-            ] }) : null,
-            secondaryAction ? /* @__PURE__ */ jsx("button", { type: "button", className: "error-mark-retry", onClick: () => {
-              setOpen(false);
-              secondaryAction.onClick();
-            }, children: secondaryAction.label }) : null
-          ]
-        }
-      ),
-      // Inside a menu on the browser's top layer, the page's body would paint under it.
-      trigger.current?.closest("[popover]") ?? document.body
-    ) : null
-  ] });
-}
+} from "./chunk-Q2QYZXEC.js";
 
 // src/components/menu/useModalFocus.ts
-import { useEffect as useEffect2, useRef as useRef2 } from "react";
+import { useEffect, useRef } from "react";
 var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 function useModalFocus(windowRef, open, onClose, initial) {
-  const close = useRef2(onClose);
+  const close = useRef(onClose);
   close.current = onClose;
-  useEffect2(() => {
+  useEffect(() => {
     if (!open) return;
     const root = windowRef.current;
     if (!root) return;
@@ -224,9 +68,9 @@ function useModalFocus(windowRef, open, onClose, initial) {
 
 // src/components/ConfirmDialog.tsx
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { useRef as useRef3 } from "react";
-import { createPortal as createPortal2 } from "react-dom";
-import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+import { useRef as useRef2 } from "react";
+import { createPortal } from "react-dom";
+import { jsx, jsxs } from "react/jsx-runtime";
 function ConfirmDialog({
   open,
   title,
@@ -243,20 +87,20 @@ function ConfirmDialog({
   tone = "danger"
 }) {
   useI18n();
-  const windowRef = useRef3(null);
+  const windowRef = useRef2(null);
   useModalFocus(windowRef, open, busy ? void 0 : onCancel, "[data-initial-focus]");
   if (!open) {
     return null;
   }
-  return createPortal2(
-    /* @__PURE__ */ jsx2(DialogPrimitive.Root, { open, modal: false, children: /* @__PURE__ */ jsxs2(
+  return createPortal(
+    /* @__PURE__ */ jsx(DialogPrimitive.Root, { open, modal: false, children: /* @__PURE__ */ jsxs(
       "div",
       {
         "data-confirm-dialog": "true",
         className: "fixed inset-0 z-[250] pointer-events-auto flex items-end justify-center p-0 sm:items-center sm:p-6",
         style: { zIndex: 250, pointerEvents: "auto" },
         children: [
-          /* @__PURE__ */ jsx2(
+          /* @__PURE__ */ jsx(
             "button",
             {
               type: "button",
@@ -267,7 +111,7 @@ function ConfirmDialog({
               className: "absolute inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm disabled:cursor-not-allowed"
             }
           ),
-          /* @__PURE__ */ jsx2(
+          /* @__PURE__ */ jsx(
             DialogPrimitive.Content,
             {
               asChild: true,
@@ -281,7 +125,7 @@ function ConfirmDialog({
               onFocusOutside: (event) => event.preventDefault(),
               onInteractOutside: (event) => event.preventDefault(),
               onEscapeKeyDown: (event) => event.preventDefault(),
-              children: /* @__PURE__ */ jsxs2(
+              children: /* @__PURE__ */ jsxs(
                 "div",
                 {
                   ref: windowRef,
@@ -290,12 +134,12 @@ function ConfirmDialog({
                   "aria-label": title,
                   className: "relative z-[1] w-full max-w-md rounded-t-2xl border border-b-0 border-[var(--theme-border)] bg-[var(--theme-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--theme-fg)] shadow-[var(--theme-shadow)] sm:rounded-xl sm:border-b sm:p-6",
                   children: [
-                    /* @__PURE__ */ jsxs2("div", { className: "flex items-start justify-between gap-3", children: [
-                      /* @__PURE__ */ jsxs2("div", { className: "min-w-0 flex-1", children: [
-                        /* @__PURE__ */ jsx2(DialogPrimitive.Title, { asChild: true, children: /* @__PURE__ */ jsx2("p", { className: "text-sm font-medium", children: title }) }),
-                        /* @__PURE__ */ jsx2(DialogPrimitive.Description, { asChild: true, children: /* @__PURE__ */ jsx2("p", { tabIndex: 0, className: "mt-2 max-h-[min(45dvh,20rem)] overflow-y-auto whitespace-pre-line text-sm leading-6 text-[var(--theme-fg-muted)]", style: { overflowWrap: "anywhere" }, children: description }) })
+                    /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between gap-3", children: [
+                      /* @__PURE__ */ jsxs("div", { className: "min-w-0 flex-1", children: [
+                        /* @__PURE__ */ jsx(DialogPrimitive.Title, { asChild: true, children: /* @__PURE__ */ jsx("p", { className: "text-sm font-medium", children: title }) }),
+                        /* @__PURE__ */ jsx(DialogPrimitive.Description, { asChild: true, children: /* @__PURE__ */ jsx("p", { tabIndex: 0, className: "mt-2 max-h-[min(45dvh,20rem)] overflow-y-auto whitespace-pre-line text-sm leading-6 text-[var(--theme-fg-muted)]", style: { overflowWrap: "anywhere" }, children: description }) })
                       ] }),
-                      /* @__PURE__ */ jsx2(
+                      /* @__PURE__ */ jsx(
                         "button",
                         {
                           type: "button",
@@ -303,12 +147,12 @@ function ConfirmDialog({
                           onClick: onCancel,
                           disabled: busy,
                           className: "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                          children: /* @__PURE__ */ jsx2("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx2("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                          children: /* @__PURE__ */ jsx("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
                         }
                       )
                     ] }),
-                    /* @__PURE__ */ jsxs2("div", { className: "mt-5 flex flex-wrap items-center justify-end gap-2", children: [
-                      /* @__PURE__ */ jsx2(
+                    /* @__PURE__ */ jsxs("div", { className: "mt-5 flex flex-wrap items-center justify-end gap-2", children: [
+                      /* @__PURE__ */ jsx(
                         "button",
                         {
                           type: "button",
@@ -319,7 +163,7 @@ function ConfirmDialog({
                           children: cancelLabel ?? translate("workbench.cancel")
                         }
                       ),
-                      secondaryLabel && onSecondary ? /* @__PURE__ */ jsx2(
+                      secondaryLabel && onSecondary ? /* @__PURE__ */ jsx(
                         "button",
                         {
                           type: "button",
@@ -329,7 +173,7 @@ function ConfirmDialog({
                           children: secondaryLabel
                         }
                       ) : null,
-                      /* @__PURE__ */ jsx2(
+                      /* @__PURE__ */ jsx(
                         "button",
                         {
                           type: "button",
@@ -339,7 +183,7 @@ function ConfirmDialog({
                           children: busy ? busyLabel : confirmLabel
                         }
                       ),
-                      error ? /* @__PURE__ */ jsx2(ErrorMark, { message: error }) : null
+                      error ? /* @__PURE__ */ jsx(ErrorMark, { message: error }) : null
                     ] })
                   ]
                 }
@@ -355,7 +199,7 @@ function ConfirmDialog({
 
 // src/components/menu/confirmAsync.tsx
 import { createRoot } from "react-dom/client";
-import { jsx as jsx3 } from "react/jsx-runtime";
+import { jsx as jsx2 } from "react/jsx-runtime";
 function confirmAsync({ title, description, confirmLabel, cancelLabel, tone, signal }) {
   return new Promise((resolve) => {
     if (signal?.aborted) {
@@ -377,7 +221,7 @@ function confirmAsync({ title, description, confirmLabel, cancelLabel, tone, sig
     const abort = () => finish(false);
     signal?.addEventListener("abort", abort, { once: true });
     root.render(
-      /* @__PURE__ */ jsx3(
+      /* @__PURE__ */ jsx2(
         ConfirmDialog,
         {
           open: true,
@@ -437,13 +281,13 @@ function pastedLineCount(text) {
 }
 
 // src/components/copy/CopyButton.tsx
-import { useEffect as useEffect3, useRef as useRef4, useState as useState2 } from "react";
+import { useEffect as useEffect2, useRef as useRef3, useState } from "react";
 import { Check, Copy, TriangleAlert } from "lucide-react";
-import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
+import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
 function useCopy() {
-  const [state2, setState] = useState2("idle");
-  const timer = useRef4(void 0);
-  useEffect3(() => () => window.clearTimeout(timer.current), []);
+  const [state2, setState] = useState("idle");
+  const timer = useRef3(void 0);
+  useEffect2(() => () => window.clearTimeout(timer.current), []);
   const copy = async (value) => {
     const ok = await copyText(value);
     setState(ok ? "copied" : "failed");
@@ -457,7 +301,7 @@ function CopyButton({ value, label, className, onCopied }) {
   useI18n();
   const { state: state2, copy } = useCopy();
   const text = state2 === "copied" ? translate("common.copied") : state2 === "failed" ? translate("common.copyFailed") : label;
-  return /* @__PURE__ */ jsxs3(
+  return /* @__PURE__ */ jsxs2(
     "button",
     {
       type: "button",
@@ -470,9 +314,9 @@ function CopyButton({ value, label, className, onCopied }) {
         if (await copy(typeof value === "function" ? value() : value)) onCopied?.();
       },
       children: [
-        state2 === "copied" ? /* @__PURE__ */ jsx4(Check, { "aria-hidden": "true" }) : state2 === "failed" ? /* @__PURE__ */ jsx4(TriangleAlert, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx4(Copy, { "aria-hidden": "true" }),
-        state2 === "failed" ? /* @__PURE__ */ jsx4("span", { className: "copy-button-note", "aria-hidden": "true", children: text }) : null,
-        /* @__PURE__ */ jsx4("span", { className: "copy-button-status", role: "status", children: state2 === "idle" ? "" : text })
+        state2 === "copied" ? /* @__PURE__ */ jsx3(Check, { "aria-hidden": "true" }) : state2 === "failed" ? /* @__PURE__ */ jsx3(TriangleAlert, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx3(Copy, { "aria-hidden": "true" }),
+        state2 === "failed" ? /* @__PURE__ */ jsx3("span", { className: "copy-button-note", "aria-hidden": "true", children: text }) : null,
+        /* @__PURE__ */ jsx3("span", { className: "copy-button-status", role: "status", children: state2 === "idle" ? "" : text })
       ]
     }
   );
@@ -510,7 +354,6 @@ function formatShortcut(shortcut) {
 }
 
 export {
-  ErrorMark,
   useModalFocus,
   ConfirmDialog,
   confirmAsync,

@@ -97,3 +97,20 @@ it('keeps option focus inside a parent Radix modal and returns without dismissin
   key(choices()[0]!, 'Escape'); expect(document.activeElement).toBe(control);
   expect(document.querySelector('[role=dialog]')).toBe(dialog); expect(dialog.scrollLeft).toBe(0);
 });
+
+it('keeps a disabled option in place with the reason after it, and never chooses it', () => {
+  const change = vi.fn();
+  render(<Select aria-label="Device" value="a" onValueChange={change} options={[
+    { value: 'a', label: 'Laptop' },
+    { value: 'b', label: 'Old box', disabled: true, disabledReason: 'The device is offline.' },
+  ]} />);
+  click(trigger());
+  const [, offline] = choices();
+  expect(offline!.disabled).toBe(true);
+  // Read with the option, and shown on an unavailable mark beside it.
+  const description = document.getElementById(offline!.getAttribute('aria-describedby')!);
+  expect(description?.textContent).toBe('The device is offline.');
+  expect(offline!.parentElement?.querySelector('button[aria-label]:not([role=option])')).not.toBeNull();
+  click(offline!);
+  expect(change).not.toHaveBeenCalled();
+});

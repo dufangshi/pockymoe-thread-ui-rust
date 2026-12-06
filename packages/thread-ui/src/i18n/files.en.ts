@@ -678,4 +678,6 @@ export const filesEn = {
   "files.removeWorkspaceTitle": "Remove workspace?",
   "files.removeWorkspaceConfirm": "Remove workspace",
   "files.removingWorkspace": "Removing…",
+  "files.cloningStatus": "Cloning the repository. Large repositories can take a few minutes.",
+  "files.workspaceDevice": "On {{device}}",
 } as const;

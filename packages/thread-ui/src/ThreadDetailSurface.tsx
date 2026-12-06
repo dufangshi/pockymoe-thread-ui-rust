@@ -628,6 +628,9 @@ export function ThreadDetailSurface({
       {...(adapter.renderNewThreadDialogContent
         ? { renderNewThreadDialogContent: adapter.renderNewThreadDialogContent }
         : {})}
+      {...(adapter.openNewThread
+        ? { onOpenNewThread: adapter.openNewThread }
+        : {})}
       {...(adapter.renameThread
         ? { onRenameThread: adapter.renameThread }
         : {})}

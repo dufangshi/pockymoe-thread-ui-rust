@@ -2,6 +2,7 @@ import { Children, Fragment, isValidElement, useCallback, useEffect, useId, useL
 import * as Dialog from '@radix-ui/react-dialog';
 import { Check, ChevronDown } from 'lucide-react';
 import { useMenuKeyboard } from './menu/useMenuKeyboard';
+import { ErrorMark } from './copy/ErrorMark';
 import '../styles/form-controls.css';
 
 /**
@@ -27,7 +28,11 @@ export function installFloatingScroll() {
   document.body.addEventListener('wheel', pass, { passive: true });
 }
 
-export interface SelectOption { value: string | number; label: ReactNode; disabled?: boolean; hidden?: boolean; group?: string; }
+export interface SelectOption {
+  value: string | number; label: ReactNode; disabled?: boolean; hidden?: boolean; group?: string;
+  /** Why a disabled option cannot be chosen: an unavailable mark after it (docs/ui-principles.md §11). */
+  disabledReason?: string;
+}
 export interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'defaultValue' | 'onChange' | 'children' | 'name' | 'type' | 'role'> {
   value?: string | number;
   defaultValue?: string | number;
@@ -166,9 +171,15 @@ export function Select({ value, defaultValue, onValueChange, options, children, 
       <div ref={viewport} className="pm-select-options" onScroll={measureScroll} onFocusCapture={event => { (event.target as HTMLElement).scrollIntoView?.({ block: 'nearest' }); measureScroll(); }}>
         {rows.map((row, index) => row.hidden ? null : <Fragment key={`${row.value}:${index}`}>
           {row.group && row.group !== rows[index - 1]?.group ? <div className="pm-select-group" role="presentation">{row.group}</div> : null}
-          <button id={`${popupId}-${index}`} type="button" role="option" data-value={String(row.value)} tabIndex={-1} disabled={row.disabled} aria-selected={String(row.value) === selected} onClick={() => choose(row)}>
+          {row.disabled && row.disabledReason ? <div className="pm-select-row" role="none">
+            <button id={`${popupId}-${index}`} type="button" role="option" data-value={String(row.value)} tabIndex={-1} disabled aria-selected={String(row.value) === selected} aria-describedby={`${popupId}-${index}-reason`}>
+              <span>{row.label}</span><Check size={14} aria-hidden="true" data-selected={String(row.value) === selected || undefined} />
+            </button>
+            <span id={`${popupId}-${index}-reason`} className="pm-select-a11y-title">{row.disabledReason}</span>
+            <ErrorMark kind="unavailable" message={row.disabledReason} announce={false} />
+          </div> : <button id={`${popupId}-${index}`} type="button" role="option" data-value={String(row.value)} tabIndex={-1} disabled={row.disabled} aria-selected={String(row.value) === selected} onClick={() => choose(row)}>
             <span>{row.label}</span><Check size={14} aria-hidden="true" data-selected={String(row.value) === selected || undefined} />
-          </button>
+          </button>}
         </Fragment>)}
       </div>
       {thumb.size > 0 && <div className="pm-select-scroll-track" aria-hidden="true"><div className="pm-select-scroll-thumb" style={{ height: thumb.size, transform: `translateY(${thumb.top}px)` }} onPointerDown={event => {

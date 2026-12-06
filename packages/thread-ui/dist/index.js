@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-M4EFAZ2Z.js";
+} from "./chunk-VO3H7NTC.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,11 +57,10 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-I4VVTSLT.js";
+} from "./chunk-GVMZQ4CK.js";
 import {
   ConfirmDialog,
   CopyButton,
-  ErrorMark,
   confirmAsync,
   copyText,
   formatShortcut,
@@ -74,38 +73,37 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-RHCWXBIS.js";
-import {
-  THEME_FEATURES,
-  cssHexVariable,
-  documentThemeFeatures,
-  isThemeFeature,
-  shellThemeProps,
-  useDocumentThemeRevision,
-  useThemeFeature
-} from "./chunk-74VWBO2R.js";
+} from "./chunk-ERUELRZP.js";
 import {
   DEFAULT_LOCALE,
+  ErrorMark,
   I18nProvider,
   LOCALE_OPTIONS,
   LOCALE_STORAGE_KEY,
   LanguageSwitcher,
   SUPPORTED_LOCALES,
   Select,
+  THEME_FEATURES,
   closeSecondaries,
+  cssHexVariable,
   detectLocale,
+  documentThemeFeatures,
   formatDate,
   formatNumber,
   getLocale,
   initializeI18n,
+  isThemeFeature,
   normalizeLocale,
   setLocale,
+  shellThemeProps,
   t,
   translate,
+  useDocumentThemeRevision,
   useExclusiveSecondary,
   useI18n,
-  useMenuKeyboard
-} from "./chunk-QPK4OGW4.js";
+  useMenuKeyboard,
+  useThemeFeature
+} from "./chunk-Q2QYZXEC.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -21111,6 +21109,7 @@ function ThreadWorkspaceLayout({
   onNewThread,
   onNewThreadTitle,
   renderNewThreadDialogContent,
+  onOpenNewThread,
   renderThreadLink,
   onCloseAppNavigation,
   onRenameThread,
@@ -21332,11 +21331,15 @@ function ThreadWorkspaceLayout({
         type: "button",
         "aria-label": compact ? newThreadLabel : void 0,
         "aria-haspopup": "dialog",
-        "aria-expanded": createThreadDialogOpen,
-        "aria-controls": createThreadDialogId,
+        ...onOpenNewThread ? {} : { "aria-expanded": createThreadDialogOpen, "aria-controls": createThreadDialogId },
         title: newThreadLabel,
         className,
         onClick: (event) => {
+          if (onOpenNewThread) {
+            closeNavigationSurfaces();
+            onOpenNewThread({ workspaceId: currentWorkspaceId ?? null });
+            return;
+          }
           createThreadTrigger.current = event.currentTarget;
           setCreateThreadDialogOpen(true);
         },
@@ -21345,6 +21348,7 @@ function ThreadWorkspaceLayout({
     );
   }
   function renderNewThreadDialog() {
+    if (onOpenNewThread) return null;
     return /* @__PURE__ */ jsx64(
       Dialog,
       {
@@ -35942,6 +35946,7 @@ ${pageMark}` : pageMark } : composerProps,
       ...adapter.getThreadHref ? { getThreadHref: adapter.getThreadHref } : {},
       ...adapter.getNewThreadHref ? { getNewThreadHref: adapter.getNewThreadHref } : {},
       ...adapter.renderNewThreadDialogContent ? { renderNewThreadDialogContent: adapter.renderNewThreadDialogContent } : {},
+      ...adapter.openNewThread ? { onOpenNewThread: adapter.openNewThread } : {},
       ...adapter.renameThread ? { onRenameThread: adapter.renameThread } : {},
       ...adapter.deleteThread ? { onDeleteThread: adapter.deleteThread } : {},
       children: defaultContent

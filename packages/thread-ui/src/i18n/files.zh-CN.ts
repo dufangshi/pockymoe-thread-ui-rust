@@ -678,4 +678,6 @@ export const filesZhCN = {
   "files.removeWorkspaceTitle": "移除工作区？",
   "files.removeWorkspaceConfirm": "移除工作区",
   "files.removingWorkspace": "正在移除…",
+  "files.cloningStatus": "正在克隆仓库，大型仓库可能需要几分钟。",
+  "files.workspaceDevice": "位于 {{device}}",
 } as const;

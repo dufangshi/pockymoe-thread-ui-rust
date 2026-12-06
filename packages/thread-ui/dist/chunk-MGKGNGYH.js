@@ -1,11 +1,9 @@
 import {
   cssHexVariable,
-  useDocumentThemeRevision
-} from "./chunk-74VWBO2R.js";
-import {
   translate,
+  useDocumentThemeRevision,
   useI18n
-} from "./chunk-QPK4OGW4.js";
+} from "./chunk-Q2QYZXEC.js";
 import {
   KeyCode,
   KeyMod,

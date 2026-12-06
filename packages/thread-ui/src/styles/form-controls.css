@@ -32,6 +32,8 @@
 .pm-select-menu [role=option] > svg[data-selected] { visibility: visible; }
 .pm-select-menu [role=option]:disabled { opacity: .4; cursor: default; }
 .pm-select-menu [role=option]:active:not(:disabled), .pm-select-menu [role=option]:focus-visible { background: var(--theme-hover); outline-offset: -2px; }
+.pm-select-row { display: flex; align-items: center; gap: 2px; }
+.pm-select-row > [role=option] { flex: 1; min-width: 0; }
 .pm-select-group { padding: 8px 8px 3px; color: var(--theme-fg-muted); font-size: 11px; line-height: 16px; }
 .pm-select-scroll-track { position: absolute; inset-block: 4px; right: 1px; width: var(--scrollbar-size, 8px); pointer-events: none; background: var(--scrollbar-rail-y, transparent); }
 .pm-select-scroll-thumb { position: absolute; top: 0; left: 2px; right: 2px; border-radius: var(--scrollbar-radius, 999px); background: var(--scrollbar-thumb-idle, var(--theme-border)); pointer-events: auto; touch-action: none; }

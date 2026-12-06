@@ -282,6 +282,8 @@ export interface ThreadDetailUiAdapter {
     closeNavigation: () => void;
     currentWorkspaceId?: string | null;
   }) => ReactNode;
+  /** See ThreadWorkspaceLayout's `onOpenNewThread`: the host's own new-thread window. */
+  openNewThread?: (input: { workspaceId?: string | null }) => void;
   renameThread?: (threadId: string, title: string) => Promise<void> | void;
   deleteThread?: (thread: ThreadDto) => Promise<void> | void;
   cancelPendingSteer?: (

@@ -702,7 +702,7 @@ declare const en: {
     readonly "tour.devices.list.title": "Open a workspace";
     readonly "tour.devices.list.body": "A workspace is the project folder where agents read files and run commands. Click one for its threads; ⋯ pins, renames or removes it from the list.";
     readonly "tour.devices.add.title": "Add a workspace";
-    readonly "tour.devices.add.body": "Click + to open the form.";
+    readonly "tour.devices.add.body": "Click + to open the Add workspace window.";
     readonly "tour.devices.source.title": "Pick a source";
     readonly "tour.devices.source.body": "Create a new folder under the default root, register an existing path, or clone a Git repository.";
     readonly "tour.devices.form.title": "Created when you submit";
@@ -3162,6 +3162,9 @@ declare const en: {
     readonly "workbench.sideChatDeleteTitle": "Delete this side chat?";
     readonly "workbench.sideChatDeleteBody": "“{{title}}” and its messages will be deleted. The thread is not affected.";
     readonly "workbench.sideChatClose": "Close side chat";
+    readonly "workbench.newThreadNotAllowed": "This share does not allow new threads.";
+    readonly "workbench.noDeviceForNewThread": "None of your devices can take a new thread right now.";
+    readonly "workbench.chooseADevice": "Choose a device";
     readonly "sharing.stopSharingConfirm": "Stop sharing {{device}} with {{name}}? They will lose this access.";
     readonly "sharing.stopSharing": "Stop sharing";
     readonly "sharing.codeDisagrees": "They do not match";
@@ -4819,6 +4822,8 @@ declare const en: {
     readonly "files.removeWorkspaceTitle": "Remove workspace?";
     readonly "files.removeWorkspaceConfirm": "Remove workspace";
     readonly "files.removingWorkspace": "Removing…";
+    readonly "files.cloningStatus": "Cloning the repository. Large repositories can take a few minutes.";
+    readonly "files.workspaceDevice": "On {{device}}";
     readonly "devices.discardChangesTitle": "Discard unsaved changes?";
     readonly "devices.discardChangesDescription": "Your unsaved changes will be discarded.";
     readonly "devices.discardChanges": "Discard changes";
@@ -8644,7 +8649,7 @@ declare const zhCN: {
     "tour.devices.list.title": "打开工作区";
     "tour.devices.list.body": "工作区是 Agent 读写文件、运行命令的项目目录。点击进入它的对话；⋯ 可固定、重命名或从列表移除。";
     "tour.devices.add.title": "添加工作区";
-    "tour.devices.add.body": "点击 + 打开创建页。";
+    "tour.devices.add.body": "点击 + 打开添加工作区窗口。";
     "tour.devices.source.title": "选择来源";
     "tour.devices.source.body": "在默认根目录下新建文件夹、登记已有路径，或克隆 Git 仓库。";
     "tour.devices.form.title": "提交后才会创建";
@@ -14020,6 +14025,9 @@ declare const zhCN: {
     "workbench.sideChatDeleteTitle": "删除这个侧边对话？";
     "workbench.sideChatDeleteBody": "将删除「{{title}}」及其消息，主线程不受影响。";
     "workbench.sideChatClose": "关闭侧边对话";
+    "workbench.newThreadNotAllowed": "此共享不允许新建线程。";
+    "workbench.noDeviceForNewThread": "目前没有可以新建线程的设备。";
+    "workbench.chooseADevice": "选择设备";
     "sharing.stopSharingConfirm": "停止与 {{name}} 共享 {{device}}？对方将失去这项访问权限。";
     "sharing.stopSharing": "停止共享";
     "sharing.codeDisagrees": "不一致";
@@ -15677,6 +15685,8 @@ declare const zhCN: {
     "files.removeWorkspaceTitle": "移除工作区？";
     "files.removeWorkspaceConfirm": "移除工作区";
     "files.removingWorkspace": "正在移除…";
+    "files.cloningStatus": "正在克隆仓库，大型仓库可能需要几分钟。";
+    "files.workspaceDevice": "位于 {{device}}";
     "devices.discardChangesTitle": "放弃未保存的更改？";
     "devices.discardChangesDescription": "未保存的更改将被丢弃。";
     "devices.discardChanges": "放弃更改";
@@ -19524,7 +19534,7 @@ declare const resources: {
         readonly "tour.devices.list.title": "Open a workspace";
         readonly "tour.devices.list.body": "A workspace is the project folder where agents read files and run commands. Click one for its threads; ⋯ pins, renames or removes it from the list.";
         readonly "tour.devices.add.title": "Add a workspace";
-        readonly "tour.devices.add.body": "Click + to open the form.";
+        readonly "tour.devices.add.body": "Click + to open the Add workspace window.";
         readonly "tour.devices.source.title": "Pick a source";
         readonly "tour.devices.source.body": "Create a new folder under the default root, register an existing path, or clone a Git repository.";
         readonly "tour.devices.form.title": "Created when you submit";
@@ -21984,6 +21994,9 @@ declare const resources: {
         readonly "workbench.sideChatDeleteTitle": "Delete this side chat?";
         readonly "workbench.sideChatDeleteBody": "“{{title}}” and its messages will be deleted. The thread is not affected.";
         readonly "workbench.sideChatClose": "Close side chat";
+        readonly "workbench.newThreadNotAllowed": "This share does not allow new threads.";
+        readonly "workbench.noDeviceForNewThread": "None of your devices can take a new thread right now.";
+        readonly "workbench.chooseADevice": "Choose a device";
         readonly "sharing.stopSharingConfirm": "Stop sharing {{device}} with {{name}}? They will lose this access.";
         readonly "sharing.stopSharing": "Stop sharing";
         readonly "sharing.codeDisagrees": "They do not match";
@@ -23641,6 +23654,8 @@ declare const resources: {
         readonly "files.removeWorkspaceTitle": "Remove workspace?";
         readonly "files.removeWorkspaceConfirm": "Remove workspace";
         readonly "files.removingWorkspace": "Removing…";
+        readonly "files.cloningStatus": "Cloning the repository. Large repositories can take a few minutes.";
+        readonly "files.workspaceDevice": "On {{device}}";
         readonly "devices.discardChangesTitle": "Discard unsaved changes?";
         readonly "devices.discardChangesDescription": "Your unsaved changes will be discarded.";
         readonly "devices.discardChanges": "Discard changes";
@@ -27465,7 +27480,7 @@ declare const resources: {
         "tour.devices.list.title": "打开工作区";
         "tour.devices.list.body": "工作区是 Agent 读写文件、运行命令的项目目录。点击进入它的对话；⋯ 可固定、重命名或从列表移除。";
         "tour.devices.add.title": "添加工作区";
-        "tour.devices.add.body": "点击 + 打开创建页。";
+        "tour.devices.add.body": "点击 + 打开添加工作区窗口。";
         "tour.devices.source.title": "选择来源";
         "tour.devices.source.body": "在默认根目录下新建文件夹、登记已有路径，或克隆 Git 仓库。";
         "tour.devices.form.title": "提交后才会创建";
@@ -32841,6 +32856,9 @@ declare const resources: {
         "workbench.sideChatDeleteTitle": "删除这个侧边对话？";
         "workbench.sideChatDeleteBody": "将删除「{{title}}」及其消息，主线程不受影响。";
         "workbench.sideChatClose": "关闭侧边对话";
+        "workbench.newThreadNotAllowed": "此共享不允许新建线程。";
+        "workbench.noDeviceForNewThread": "目前没有可以新建线程的设备。";
+        "workbench.chooseADevice": "选择设备";
         "sharing.stopSharingConfirm": "停止与 {{name}} 共享 {{device}}？对方将失去这项访问权限。";
         "sharing.stopSharing": "停止共享";
         "sharing.codeDisagrees": "不一致";
@@ -34498,6 +34516,8 @@ declare const resources: {
         "files.removeWorkspaceTitle": "移除工作区？";
         "files.removeWorkspaceConfirm": "移除工作区";
         "files.removingWorkspace": "正在移除…";
+        "files.cloningStatus": "正在克隆仓库，大型仓库可能需要几分钟。";
+        "files.workspaceDevice": "位于 {{device}}";
         "devices.discardChangesTitle": "放弃未保存的更改？";
         "devices.discardChangesDescription": "未保存的更改将被丢弃。";
         "devices.discardChanges": "放弃更改";

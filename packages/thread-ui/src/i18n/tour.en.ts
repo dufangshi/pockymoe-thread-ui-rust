@@ -64,7 +64,7 @@ export const tourEn = {
   "tour.devices.list.title": "Open a workspace",
   "tour.devices.list.body": "A workspace is the project folder where agents read files and run commands. Click one for its threads; ⋯ pins, renames or removes it from the list.",
   "tour.devices.add.title": "Add a workspace",
-  "tour.devices.add.body": "Click + to open the form.",
+  "tour.devices.add.body": "Click + to open the Add workspace window.",
   "tour.devices.source.title": "Pick a source",
   "tour.devices.source.body": "Create a new folder under the default root, register an existing path, or clone a Git repository.",
   "tour.devices.form.title": "Created when you submit",

@@ -765,4 +765,7 @@ export const workbenchZhCN = {
   "workbench.sideChatDeleteTitle": "删除这个侧边对话？",
   "workbench.sideChatDeleteBody": "将删除「{{title}}」及其消息，主线程不受影响。",
   "workbench.sideChatClose": "关闭侧边对话",
+  "workbench.newThreadNotAllowed": "此共享不允许新建线程。",
+  "workbench.noDeviceForNewThread": "目前没有可以新建线程的设备。",
+  "workbench.chooseADevice": "选择设备",
 } as const;

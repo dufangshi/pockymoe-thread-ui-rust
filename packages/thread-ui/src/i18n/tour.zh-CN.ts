@@ -95,8 +95,8 @@ export const tourZhCN = {
   "tour.threads.stop.body": "Agent 工作时，这个按钮停止当前回合，已生成的内容会保留。运行中再发消息会插入当前回合。",
   "tour.threads.stop.prereq": "先发送一条消息：Agent 运行时，它会出现在「发送」的位置。",
   "tour.threads.quote.title": "引用回复",
-  "tour.threads.quote.body": "选中回复里的一段文字，会出现「引用」，点它把这段带进输入框，Agent 会知道你指的是哪句。",
-  "tour.threads.quotePill.body": "点「引用」：这段文字会作为引用加到输入框末尾，可以继续补充你的问题。",
+  "tour.threads.quote.body": "选中回复里的一段文字，会出现「添加到对话」，把这段带进输入框，Agent 会知道你指的是哪句。",
+  "tour.threads.quotePill.body": "点「添加到对话」：这段文字会作为引用插到输入框里光标所在处，可以给它写批注，再补充你的问题。",
   "tour.threads.search.title": "查找历史消息",
   "tour.threads.search.body": "在当前对话的历史中搜索，向上滚动查看完整记录。",
 

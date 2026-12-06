@@ -2,8 +2,8 @@ import * as react from 'react';
 import { ReactNode, ButtonHTMLAttributes, RefObject, TouchEvent, MouseEvent, DependencyList, Dispatch, SetStateAction, Component, ErrorInfo, Ref, ComponentType, ForwardRefExoticComponent, RefAttributes, ComponentProps, CSSProperties } from 'react';
 import * as _pockymoe_shared from '@pockymoe/shared';
 import { ReasoningEffortDto, ContextInspectionDetailDto, ThreadContextInspectionDto, ThreadContextStepsDto, ModelOptionDto, CollaborationModeDto, ThreadContextUsageDto, AgentProviderCapabilitiesDto, AgentBackendToolboxItemSchemaDto, AgentBackendHookCommandTemplateDto, AgentBackendManagementSchemaDto, PromptAttachmentKindDto, ThreadSkillsDto, ThreadMcpServersDto, ThreadHooksDto, ThreadForkTurnOptionDto, ThreadGoalDto, CreateThreadHookInput, UpdateThreadHookInput, ThreadGoalStatusDto, ProviderHostFileDto, AgentSubscriptionUsageDto, UpdateThreadSettingsInput, ThreadPendingWakeDto, ThreadTurnTokenBreakdownDto, ThreadTurnPriceEstimateDto, AgentBackendIdDto, ThreadDto, AgentRuntimeStatusDto, ThreadTurnDto, ThreadHistoryItemDto, ThreadActionRequestDto, RespondThreadActionRequestInput, ThreadAnsweredRequestNoteDto, ThreadActivityNoteDto, ThreadPendingSteerDto, ThreadHistoryItemDetailDto, ShellStatusDto, ShellSessionDto, ThreadExportTurnOptionsDto, ThreadExportFormatDto, ExportThreadTranscriptInput, ThreadDetailDto, PluginDto, ImportPluginInput } from '@pockymoe/shared';
-import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadShellAdapter, c as ThreadGraphWorkspacePanelProps, d as PluginContextValue, e as ThreadDetailUiAdapter, f as ThreadGraphWorkspaceFeatures, g as SettingsPanels, h as ThreadWorkspaceAdapter } from './workspace-panel-EzcF8yzo.js';
-export { D as DescribeThread, i as PluginContext, j as PluginProvider, k as PluginProviderAdapter, l as PromptQuote, Q as QuoteScope, m as SendPromptInput, n as ShellSocketConnection, o as ShellSocketHandlers, p as ThreadImageAssetVariant, q as ThreadLinkInfo, r as TurnChangedFileEntry, s as TurnChangesData, t as TurnFileChangeKind, W as WorkspaceDocumentSaveInput, u as WorkspaceDocumentSnapshot, v as WorkspaceSaveReceipt, w as WorkspaceTab, x as createDefaultPluginContextValue, y as mergePluginState, z as pluginCapabilities } from './workspace-panel-EzcF8yzo.js';
+import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadShellAdapter, c as ThreadGraphWorkspacePanelProps, d as PluginContextValue, e as ThreadDetailUiAdapter, f as ThreadGraphWorkspaceFeatures, g as SettingsPanels, h as ThreadWorkspaceAdapter } from './workspace-panel-1Kr1MIez.js';
+export { D as DescribeThread, i as PluginContext, j as PluginProvider, k as PluginProviderAdapter, l as PromptQuote, Q as QuoteAnnotation, m as QuoteScope, n as QuoteScopeContext, o as SendPromptInput, p as ShellSocketConnection, q as ShellSocketHandlers, r as SideChatQuote, s as ThreadImageAssetVariant, t as ThreadLinkInfo, u as TurnChangedFileEntry, v as TurnChangesData, w as TurnFileChangeKind, W as WorkspaceDocumentSaveInput, x as WorkspaceDocumentSnapshot, y as WorkspaceSaveReceipt, z as WorkspaceTab, A as createDefaultPluginContextValue, B as mergePluginState, C as pluginCapabilities, E as useQuoteScope } from './workspace-panel-1Kr1MIez.js';
 import { P as PluginActionOutputContext, T as ThreadPluginAdapter } from './plugin-types-Bdu-3UkT.js';
 export { A as ArtifactRenderContext, F as FrontendPluginModule, I as InlineCodeRenderContext, M as MessagePresentation, a as MessagePresentationContext, b as PluginSettingsContext, c as PluginSettingsContribution, d as PluginSettingsSnapshot, e as ThreadPanelContribution, f as ThreadPluginDto, g as ThreadPluginSettingsInput, h as ThreadPluginSettingsSnapshot, U as UpstreamConnectionHost, i as UpstreamConnectionPickerProps, j as UpstreamConnectionPickerValue, k as UpstreamConnectionProtocol, W as WebPanelContribution } from './plugin-types-Bdu-3UkT.js';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
@@ -904,11 +904,16 @@ interface ThreadTimelineProps {
     liveOutput: string;
     scrollRequestKey?: number;
     /** `query` is marked in the message the search landed on. */
+    /**
+     * A message to open and bring into view: a search hit (its words marked) or a
+     * quote's source (`onLand` gets the message, or null when only its turn showed).
+     */
     searchTarget?: {
         turnId: string;
         itemId: string;
         key: number;
         query?: string;
+        onLand?: (message: HTMLElement | null) => void;
     };
     previousTurnScrollRequestKey?: number;
     nextTurnScrollRequestKey?: number;

@@ -1,4 +1,4 @@
-import type { QuoteScope } from './components/quotes/QuoteScope';
+import type { QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 import type {
   ShellEventEnvelope,
   ShellSessionDto,
@@ -258,6 +258,13 @@ export interface ThreadDetailUiAdapter {
   turnChanges?: (turnId: string) => TurnChangesData | null;
   openTurnInGit?: (turnId: string) => void;
   onQuoteScope?: (scope: QuoteScope | null) => void;
+  /**
+   * Puts a turn that is not loaded (older history) into the conversation, so a
+   * quote from it can be shown where it was. Without it such a quote shows its card.
+   */
+  revealTurn?: (turnId: string) => Promise<void> | void;
+  /** When given, selecting text in the conversation also offers "Ask in side chat". */
+  onAskInSideChat?: (quote: SideChatQuote) => void;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
   forkTurn?: (turnId: string) => Promise<void>;

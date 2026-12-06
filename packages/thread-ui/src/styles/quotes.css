@@ -1,5 +1,6 @@
-/* Quotes: tiles where a prompt refers to a quoted passage, the marks above the
-   composer, their card, the Quote offer on a selection and the source window. */
+/* Quotes: tiles where a prompt refers to a quoted passage, the annotations chip
+   and its list above the composer, the comment editor, their card, the offer on a
+   selection and the mark on a passage in the conversation. */
 .thread-ui-shell .quote-tile {
   display: inline-flex; align-items: center; gap: 2px; height: 20px; margin: 0 1px; padding: 0 5px 0 4px;
   border: 1px solid color-mix(in srgb, var(--theme-accent-solid, var(--theme-accent)) 35%, var(--theme-border));
@@ -12,33 +13,96 @@
 .thread-ui-shell .quote-tile:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 1px; }
 @media (hover: hover) { .thread-ui-shell .quote-tile:hover { background: color-mix(in srgb, var(--theme-accent-solid, var(--theme-accent)) 18%, transparent); } }
 
-.thread-ui-shell .composer-quote-row {
-  /* One line at the composer's top left: it scrolls sideways on its own when the
-     marks do not fit; nothing else moves with it. */
-  display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0; max-width: 100%;
-  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
-  touch-action: pan-x;
+/* The prompt's quotes: one chip at the composer's top left, "2 annotations", with ⓧ. */
+.thread-ui-shell .composer-quote-stack {
+  display: inline-flex; align-items: center; max-width: 100%; height: 24px; margin: -3px 0 4px -4px;
+  border: 1px solid var(--theme-border); border-radius: 999px; background: transparent; color: var(--theme-fg-muted);
+  font-size: 11.5px; white-space: nowrap; transition: border-color 160ms ease, background-color 160ms ease;
 }
-.thread-ui-shell .composer-quote-row::-webkit-scrollbar { display: none; }
-/* Into the composer's top left corner, past the prompt's own padding. */
-.thread-ui-shell .composer-quote-row { margin: -3px 0 2px -4px; max-width: calc(100% + 4px); }
-@media (max-width: 639px) { .thread-ui-shell .composer-quote-row { margin-left: -11px; max-width: calc(100% + 11px); } }
-.thread-ui-shell .composer-quote-mark {
-  display: inline-flex; flex: none; align-items: center; gap: 3px; height: 22px; padding: 0 7px 0 6px;
-  border: 1px solid var(--theme-border); border-radius: 999px; background: transparent;
-  color: var(--theme-fg-muted); font-size: 11px; white-space: nowrap;
-}
-.thread-ui-shell .composer-quote-mark svg { width: 11px; height: 11px; flex: none; }
-.thread-ui-shell .composer-quote-mark-number { font-weight: 700; }
-.thread-ui-shell .composer-quote-mark-text { max-width: 10em; overflow: hidden; text-overflow: ellipsis; }
-.thread-ui-shell .composer-quote-mark[data-file-quote='true'] .composer-quote-mark-text { max-width: 18em; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
-.thread-ui-shell .composer-quote-mark[data-just-added='true'] {
+@media (max-width: 639px) { .thread-ui-shell .composer-quote-stack { margin-left: -11px; } }
+.thread-ui-shell .composer-quote-stack[data-just-added='true'] {
   border-color: var(--theme-accent-solid, var(--theme-accent));
   background: color-mix(in srgb, var(--theme-accent-solid, var(--theme-accent)) 14%, transparent);
   color: var(--theme-fg);
 }
-.thread-ui-shell .composer-quote-mark[aria-expanded='true'] { color: var(--theme-fg); border-color: var(--theme-fg-muted); }
-@media (hover: hover) { .thread-ui-shell .composer-quote-mark:hover { background: var(--theme-hover); color: var(--theme-fg); } }
+.thread-ui-shell .composer-quote-stack > button { position: relative; display: inline-flex; align-items: center; height: 100%; border: 0; background: none; color: inherit; }
+.thread-ui-shell .composer-quote-stack-open { gap: 4px; min-width: 0; padding: 0 3px 0 8px; border-radius: 999px 0 0 999px; font-weight: 600; }
+.thread-ui-shell .composer-quote-stack-open > span { overflow: hidden; text-overflow: ellipsis; }
+.thread-ui-shell .composer-quote-stack-open svg { width: 12px; height: 12px; flex: none; color: var(--theme-accent-solid, var(--theme-accent)); }
+.thread-ui-shell .composer-quote-stack-open[aria-expanded='true'] { color: var(--theme-fg); }
+.thread-ui-shell .composer-quote-stack-clear { justify-content: center; width: 22px; padding: 0; border-radius: 0 999px 999px 0; }
+.thread-ui-shell .composer-quote-stack-clear svg { width: 12px; height: 12px; }
+/* Touch: each part reaches 40px without growing the chip (§10). */
+@media (pointer: coarse) {
+  .thread-ui-shell .composer-quote-stack > button::after { content: ''; position: absolute; inset: -8px 0; }
+  .thread-ui-shell .composer-quote-stack-clear::after { inset: -8px -9px -8px 0 !important; }
+}
+.thread-ui-shell .composer-quote-stack > button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: -2px; }
+@media (hover: hover) {
+  .thread-ui-shell .composer-quote-stack > button:hover { background: var(--theme-hover); color: var(--theme-fg); }
+}
+
+/* The list it opens, above the composer. */
+.thread-ui-shell.thread-ui-shell.attachment-float.quote-stack-float { width: min(360px, calc(100vw - 16px)); }
+.quote-stack { padding: 6px; }
+.quote-stack-list { display: grid; gap: 2px; max-height: min(50vh, 340px); margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.quote-stack-item { min-width: 0; border-radius: 10px; }
+.quote-stack-item[data-editing] { background: var(--theme-hover); }
+.quote-stack-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.quote-stack-go {
+  display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; min-height: 34px; padding: 4px 6px;
+  border: 0; border-radius: 8px; background: none; color: var(--theme-fg); text-align: left; font-size: 12.5px;
+}
+.quote-stack-go:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: -2px; }
+@media (hover: hover) { .quote-stack-go:hover { background: var(--theme-hover); } }
+.quote-stack-go:active { background: var(--theme-hover); }
+.quote-stack-n, .quote-mark-badge {
+  display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 999px;
+  background: var(--theme-accent-solid, var(--theme-accent)); color: var(--theme-accent-solid-fg, #fff);
+  font-size: 10.5px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.quote-stack-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quote-stack-go[data-file-quote='true'] .quote-stack-text { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px; }
+.quote-stack-comment {
+  display: -webkit-box; margin: -2px 6px 6px 32px; overflow: hidden; color: var(--theme-fg-muted); font-size: 12px; line-height: 1.4;
+  white-space: pre-wrap; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.quote-stack-item > .quote-comment-editor { padding: 2px 6px 6px 32px; }
+
+/* Small square icon buttons (✏️ 🗑) and the comment editor's text buttons. */
+.thread-ui-shell .quote-icon-button, .quote-icon-button {
+  position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px;
+  border: 0; border-radius: 7px; background: none; color: var(--theme-fg-muted);
+}
+.quote-icon-button svg { width: 14px; height: 14px; }
+.quote-icon-button[aria-pressed='true'] { background: var(--theme-hover); color: var(--theme-fg); }
+.quote-icon-button:focus-visible, .quote-text-button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 1px; }
+@media (hover: hover) {
+  .quote-icon-button:hover { background: var(--theme-hover); color: var(--theme-fg); }
+  .quote-icon-button.is-danger:hover { color: var(--theme-danger, #dc2626); }
+}
+.quote-icon-button:active { background: var(--theme-hover); }
+@media (pointer: coarse) { .quote-icon-button { width: 36px; height: 36px; } .quote-icon-button::after { content: ''; position: absolute; inset: -2px; } }
+.quote-comment-editor { display: grid; gap: 6px; min-width: 0; }
+.thread-ui-shell .quote-comment-editor textarea, .quote-comment-editor textarea {
+  box-sizing: border-box; width: 100%; min-height: 32px; max-height: 120px; margin: 0; padding: 6px 9px; resize: none;
+  border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-bg, transparent); color: var(--theme-fg);
+  font: inherit; font-size: 13px; line-height: 1.45; outline: none;
+}
+.quote-comment-editor textarea::placeholder { color: var(--theme-fg-muted); }
+/* 16px on touch: iOS zooms the page into any smaller field it focuses. */
+@media (pointer: coarse) { .thread-ui-shell .quote-comment-editor textarea, .quote-comment-editor textarea { font-size: 16px; } }
+.quote-comment-editor textarea:focus { border-color: var(--theme-accent-solid, var(--theme-accent)); }
+.quote-comment-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quote-comment-actions-end { display: inline-flex; gap: 6px; }
+.quote-text-button {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--theme-border); border-radius: 8px;
+  background: none; color: var(--theme-fg); font-size: 12.5px; font-weight: 500;
+}
+.quote-text-button.is-primary { border-color: transparent; background: var(--theme-accent-solid, var(--theme-accent)); color: var(--theme-accent-solid-fg, #fff); }
+@media (hover: hover) { .quote-text-button:not(.is-primary):hover { background: var(--theme-hover); } .quote-text-button.is-primary:hover { filter: brightness(1.08); } }
+.quote-text-button:active { filter: brightness(0.94); }
+@media (pointer: coarse) { .quote-text-button { height: 36px; padding: 0 16px; } }
 
 .quote-card { display: grid; gap: 8px; min-width: 0; padding: 10px; }
 .quote-card-head { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; }
@@ -56,42 +120,49 @@
 @media (max-width: 639px) { .quote-card-more { min-height: 36px; } }
 
 /* The shell class brings the theme only: no page background, no layout, no size. */
-.thread-ui-shell.quote-selection-layer { position: fixed; top: 0; left: 0; z-index: 120; width: 0; height: 0; overflow: visible; background: none; pointer-events: none; }
+.thread-ui-shell:is(.quote-selection-layer, .quote-mark-layer) { position: fixed; top: 0; left: 0; z-index: 120; width: 0; height: 0; overflow: visible; background: none; pointer-events: none; }
+/* The offer on a selection: a small floating two-part pill. */
 .thread-ui-shell .quote-selection-pill {
   pointer-events: auto;
-  position: fixed; z-index: 120; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
+  position: fixed; z-index: 120; display: inline-flex; align-items: center; height: 32px; padding: 3px;
   border: 1px solid var(--theme-border); border-radius: 999px; background: var(--theme-panel); color: var(--theme-fg);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 22%); font-size: 13px; font-weight: 600; transform: translate(-100%, 0);
-  animation: quote-pill-in 140ms ease-out;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 24%), 0 2px 6px rgb(0 0 0 / 12%); transform: translate(-50%, -100%);
+  animation: quote-pill-in 140ms ease-out; white-space: nowrap;
 }
-.thread-ui-shell .quote-selection-pill[data-docked] { transform: translate(-50%, -100%); }
-.thread-ui-shell .quote-selection-pill svg { width: 14px; height: 14px; color: var(--theme-accent-solid, var(--theme-accent)); }
+.thread-ui-shell .quote-selection-pill[data-place='below'] { transform: translate(-50%, 0); }
+.thread-ui-shell .quote-selection-action {
+  position: relative; display: inline-flex; align-items: center; gap: 5px; height: 100%; padding: 0 11px;
+  border: 0; border-radius: 999px; background: none; color: var(--theme-fg); font-size: 12.5px; font-weight: 500;
+}
+.thread-ui-shell .quote-selection-action + .quote-selection-action::before {
+  content: ''; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 1px; background: var(--theme-border);
+}
+.thread-ui-shell .quote-selection-action svg { width: 13px; height: 13px; flex: none; color: var(--theme-fg-muted); }
+.thread-ui-shell .quote-selection-action:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: -2px; }
+@media (hover: hover) { .thread-ui-shell .quote-selection-action:hover { background: var(--theme-hover); } }
+.thread-ui-shell .quote-selection-action:active { background: var(--theme-hover); }
+/* Docked above the composer on touch: the same pill with 40px parts. */
+.thread-ui-shell .quote-selection-pill[data-place='docked'] { height: 42px; }
+.thread-ui-shell .quote-selection-pill[data-place='docked'] .quote-selection-action { padding: 0 14px; font-size: 13.5px; }
 @keyframes quote-pill-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .thread-ui-shell .quote-selection-pill { animation: none; } }
 
-.thread-ui-shell.quote-lens-scrim {
-  flex-direction: row;
-  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px !important;
-  background: var(--overlay-scrim, rgb(0 0 0 / 45%));
+/* A quote marked where it was: the passage highlighted, its number beside it,
+   and its comment (or comment editor) in a card under it. */
+.thread-ui-shell .quote-mark-badge { position: fixed; z-index: 121; box-shadow: 0 0 0 2px var(--theme-bg, #fff), 0 2px 6px rgb(0 0 0 / 22%); pointer-events: none; }
+.thread-ui-shell .quote-mark-card {
+  pointer-events: auto;
+  position: fixed; z-index: 1200; box-sizing: border-box; display: grid; gap: 8px; width: min(320px, calc(100vw - 16px)); padding: 8px;
+  border: 1px solid var(--theme-border); border-radius: 14px; background: var(--theme-panel); color: var(--theme-fg);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 22%), 0 2px 8px rgb(0 0 0 / 10%); font-size: 12.5px;
 }
-.quote-lens {
-  display: flex; flex-direction: column; width: min(760px, 100%); max-height: min(72vh, 640px);
-  border: 1px solid var(--theme-border); border-radius: 14px; background: var(--theme-bg, var(--theme-panel));
-  color: var(--theme-fg); box-shadow: 0 18px 48px rgb(0 0 0 / 35%); overflow: hidden;
-}
-.quote-lens-head {
-  display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--theme-border);
-  color: var(--theme-fg-muted); font-size: 12px;
-}
-.quote-lens-head > span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.quote-lens-head button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: var(--theme-fg-muted); }
-.quote-lens-head button svg { width: 16px; height: 16px; }
-@media (hover: hover) { .quote-lens-head button:hover { background: var(--theme-hover); color: var(--theme-fg); } }
-.quote-lens-body { display: grid; gap: 14px; min-height: 0; padding: 14px 16px 20px; overflow: auto; }
-.quote-lens-body [data-quote-lens-source='false'] { opacity: 0.6; }
-.quote-lens-note { margin: 0; color: var(--theme-fg-muted); font-size: 12px; }
+/* Docked on the composer on touch: as wide as the composer, riding on its top edge. */
+.thread-ui-shell .quote-mark-card[data-docked] { position: absolute; top: auto; right: 8px; bottom: calc(100% + 8px); left: 8px; width: auto; }
+.quote-mark-card-head { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 2px; color: var(--theme-fg-muted); font-size: 12px; }
+.quote-mark-card-head svg { width: 12px; height: 12px; flex: none; color: var(--theme-accent-solid, var(--theme-accent)); }
+.quote-mark-card-head > strong { color: var(--theme-fg); }
+.quote-mark-card-head > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quote-mark-comment, .quote-card-comment { margin: 0; padding: 0 2px; color: var(--theme-fg); font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quote-card-note { margin: 10px 10px 0; color: var(--theme-fg-muted); font-size: 12px; }
+.quote-card-comment-editor { padding: 0 10px 10px; }
 ::highlight(pockymoe-quote) { background: color-mix(in srgb, #f5c542 45%, transparent); color: inherit; }
-@media (max-width: 639px) {
-  .thread-ui-shell.quote-lens-scrim { align-items: flex-end; padding: 0 !important; }
-  .quote-lens { width: 100%; max-height: 78vh; border-radius: 18px 18px 0 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
-}

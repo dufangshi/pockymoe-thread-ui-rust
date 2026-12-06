@@ -44,8 +44,8 @@ export const QUOTE_GLYPH_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox=
 /** Lucide's triangle-alert mark, for unsupported-image photo chips built outside React. */
 const WARNING_GLYPH_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
 
-/** A quote where the prompt refers to it: its mark and number. Tapping it opens
-    its card (ComposerPromptEditor), which reads the quote kept on the token. */
+/** A quote where the prompt refers to it: its mark and number. Tapping it goes
+    to the quote (ComposerPromptEditor finds it by the token's client id). */
 function createPromptQuoteToken(attachment: ComposerQuoteDraft) {
   const n = attachment.placeholder.match(/\d+/)?.[0] ?? '';
   const token = document.createElement('span');
@@ -53,11 +53,10 @@ function createPromptQuoteToken(attachment: ComposerQuoteDraft) {
   token.dataset.clientId = attachment.clientId;
   token.dataset.placeholder = attachment.placeholder;
   token.dataset.kind = 'quote';
-  token.dataset.quote = JSON.stringify(attachment.quote);
   token.contentEditable = 'false';
   token.className = 'quote-tile';
   token.setAttribute('role', 'button');
-  token.setAttribute('aria-label', translate('chat.quoteDetails', { n }));
+  token.setAttribute('aria-label', translate('chat.quoteGoTo', { n }));
   token.title = attachment.quote.text.slice(0, 120);
   token.tabIndex = 0;
   const icon = document.createElement('span');

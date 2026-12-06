@@ -95,8 +95,8 @@ export const tourEn = {
   "tour.threads.stop.body": "While the agent works, this button stops the current turn; output so far stays. Messages sent while it runs join the current turn.",
   "tour.threads.stop.prereq": "Send a message first: while the agent runs, this button takes Send's place.",
   "tour.threads.quote.title": "Quote a reply",
-  "tour.threads.quote.body": "Select text in a reply and a Quote button appears; it brings the passage into the prompt so the agent knows exactly what you mean.",
-  "tour.threads.quotePill.body": "Click Quote: the passage joins the end of the prompt as a quote, and you can add your question.",
+  "tour.threads.quote.body": "Select text in a reply and Add to chat appears; it brings the passage into the prompt so the agent knows exactly what you mean.",
+  "tour.threads.quotePill.body": "Click Add to chat: the passage goes into the prompt where the caret was, as a quote you can comment on, and you can add your question.",
   "tour.threads.search.title": "Find earlier messages",
   "tour.threads.search.body": "Search this conversation's history; scroll up for the full transcript.",
 

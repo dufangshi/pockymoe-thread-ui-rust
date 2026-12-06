@@ -81,7 +81,16 @@ export const ViewAction = ({ onClick }: { onClick: () => void }) => (
 /** A small card floating by an anchor (below it, or above where there is no room).
     It follows the anchor as the page scrolls or the composer grows; a press
     outside, Escape, or the anchor leaving the screen closes it. */
-export function FloatingCard({ anchor, onClose, children }: { anchor: HTMLElement; onClose: () => void; children: ReactNode }) {
+export function FloatingCard({ anchor, onClose, children, focusFirst = true, placement = 'below', className = '' }: {
+  anchor: HTMLElement;
+  onClose: () => void;
+  children: ReactNode;
+  /** The card's first button takes focus on open; off when a field inside takes it. */
+  focusFirst?: boolean;
+  /** Where it opens when both sides have room: composer panels open upwards (§12). */
+  placement?: 'below' | 'above';
+  className?: string;
+}) {
   const card = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
   const close = useRef(onClose);
@@ -96,7 +105,8 @@ export function FloatingCard({ anchor, onClose, children }: { anchor: HTMLElemen
         if (box.bottom < 0 || box.top > window.innerHeight) { close.current(); return; }
         const own = card.current?.getBoundingClientRect();
         const width = own?.width ?? 260, height = own?.height ?? 120;
-        const below = box.bottom + 6 + height <= window.innerHeight - 8;
+        const fitsBelow = box.bottom + 6 + height <= window.innerHeight - 8;
+        const below = placement === 'above' ? !(box.top - 6 - height >= 8) && fitsBelow : fitsBelow;
         setPlace({
           left: Math.max(8, Math.min(box.left, window.innerWidth - width - 8)),
           top: below ? box.bottom + 6 : Math.max(8, box.top - 6 - height),
@@ -115,14 +125,15 @@ export function FloatingCard({ anchor, onClose, children }: { anchor: HTMLElemen
       window.removeEventListener('scroll', position, true);
       window.removeEventListener('resize', position);
     };
-  }, [anchor]);
+  }, [anchor, placement]);
   // The card's first action takes focus, so Tab continues inside it.
-  useEffect(() => { card.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); }, []);
+  useEffect(() => { if (focusFirst) card.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); }, [focusFirst]);
   useEffect(() => {
     const outside = (event: PointerEvent) => {
       if (!card.current?.contains(event.target as Node) && !anchor.contains(event.target as Node)) close.current();
     };
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.stopPropagation(); close.current(); anchor.focus({ preventScroll: true }); } };
+    // A field that owns Esc (a comment being written) cancels itself first.
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !(event.target instanceof Element && event.target.closest('[data-owns-escape]'))) { event.stopPropagation(); close.current(); anchor.focus({ preventScroll: true }); } };
     document.addEventListener('pointerdown', outside, true);
     document.addEventListener('keydown', escape, true);
     return () => {
@@ -132,7 +143,7 @@ export function FloatingCard({ anchor, onClose, children }: { anchor: HTMLElemen
   }, [anchor]);
   const { themeClass, ...theme } = shellThemeProps(anchor);
   return createPortal(
-    <div ref={card} role="dialog" aria-modal="false" className={`thread-ui-shell attachment-float ${themeClass}`} {...theme}
+    <div ref={card} role="dialog" aria-modal="false" className={`thread-ui-shell attachment-float ${className} ${themeClass}`.trim()} {...theme}
       style={{ left: place?.left ?? -9999, top: place?.top ?? -9999 }}>
       {children}
     </div>,

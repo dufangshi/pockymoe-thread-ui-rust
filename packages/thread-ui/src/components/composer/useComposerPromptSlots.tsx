@@ -17,6 +17,9 @@ export interface UseComposerPromptSlotsInput {
   prompt: string;
   /** The quotes the prompt refers to, in its order. */
   quotes?: ComposerQuoteDraft[];
+  onQuoteComment?: (clientId: string, comment: string) => void;
+  onRemoveQuote?: (clientId: string) => void;
+  onClearQuotes?: () => void;
   /** True when a photo is attached while the active model does not read images. */
   hasUnsupportedImage?: boolean;
   /** Whether the active model accepts image attachments. */
@@ -68,6 +71,9 @@ export function useComposerPromptSlots({
   promptRef,
   prompt,
   quotes = [],
+  onQuoteComment,
+  onRemoveQuote,
+  onClearQuotes,
   hasUnsupportedImage = false,
   imageSupported = true,
   disabled,
@@ -114,6 +120,9 @@ export function useComposerPromptSlots({
         promptRef={promptRef}
         prompt={prompt}
         quotes={quotes}
+        {...(onQuoteComment ? { onQuoteComment } : {})}
+        {...(onRemoveQuote ? { onRemoveQuote } : {})}
+        {...(onClearQuotes ? { onClearQuotes } : {})}
         hasUnsupportedImage={hasUnsupportedImage}
         imageSupported={imageSupported}
         disabled={disabled}

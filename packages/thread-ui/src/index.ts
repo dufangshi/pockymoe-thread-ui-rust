@@ -254,4 +254,5 @@ export { useVisibleClock } from './visibleClock';
 import './styles/request-animations.css';
 
 export type { PromptQuote } from './components/composer/promptQuotes';
-export type { QuoteScope } from './components/quotes/QuoteScope';
+export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';

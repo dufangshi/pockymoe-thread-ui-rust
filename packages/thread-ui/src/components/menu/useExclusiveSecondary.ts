@@ -18,3 +18,9 @@ export function useExclusiveSecondary(root: RefObject<HTMLElement | null>, open:
     return () => window.removeEventListener(opened, replace);
   }, [root, open, kind, replaceSheets]);
 }
+
+/** Closes every open menu and sheet: a surface they led to has opened in the
+    page itself (a side chat in the split), not in a window of its own. */
+export function closeSecondaries() {
+  window.dispatchEvent(new CustomEvent(opened, { detail: { owner: document.body, replaceSheets: true } }));
+}

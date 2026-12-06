@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-OTBOJ2SY.js";
+} from "./chunk-6MKO6P4A.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-RPE6ZR5X.js";
+} from "./chunk-7SR4G6RF.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -74,7 +74,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-L7RH4D6G.js";
+} from "./chunk-ZEXFAYBY.js";
 import {
   THEME_FEATURES,
   cssHexVariable,
@@ -92,6 +92,7 @@ import {
   LanguageSwitcher,
   SUPPORTED_LOCALES,
   Select,
+  closeSecondaries,
   detectLocale,
   formatDate,
   formatNumber,
@@ -104,7 +105,7 @@ import {
   useExclusiveSecondary,
   useI18n,
   useMenuKeyboard
-} from "./chunk-FB43MZIE.js";
+} from "./chunk-MQGAV6AC.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -17353,6 +17354,9 @@ function WorkbenchPanels({
         setMobileView("reference");
     }
   }, [mode, compact, o.onFocusPane]);
+  useEffect33(() => {
+    if (o.revealReference) setMobileView("reference");
+  }, [o.revealReference]);
   const [filesVisited, setFilesVisited] = useState39(mode === "files");
   const toolsOpen = Boolean(o.toolsOpen);
   const keyboardInset = useTerminalKeyboardInset(root, compact && toolsOpen);
@@ -17783,7 +17787,7 @@ function WorkbenchPanels({
                               children: /* @__PURE__ */ jsx53(FolderOpen2, { size: 16 })
                             }
                           ),
-                          showThread && /* @__PURE__ */ jsx53("button", { onClick: o.onMakePrimary, "data-testid": "make-primary", children: translate("workbench.makePrimary") }),
+                          showThread && o.onMakePrimary && /* @__PURE__ */ jsx53("button", { onClick: o.onMakePrimary, "data-testid": "make-primary", children: translate("workbench.makePrimary") }),
                           /* @__PURE__ */ jsx53(
                             "button",
                             {
@@ -34930,6 +34934,9 @@ function GraphChatThreadChatPanel({
   ]);
   const quoteSink = useRef62(null);
   const [lensQuote, setLensQuote] = useState80(null);
+  const askInSideChat = useRef62(adapter.askInSideChat);
+  askInSideChat.current = adapter.askInSideChat;
+  const offersSideChat = Boolean(adapter.askInSideChat);
   const quoteScope = useMemo20(() => ({
     connect: (insert) => {
       quoteSink.current = insert;
@@ -34942,8 +34949,9 @@ function GraphChatThreadChatPanel({
       quoteSink.current(quote);
       return true;
     },
-    preview: (quote) => setLensQuote(quote)
-  }), []);
+    preview: (quote) => setLensQuote(quote),
+    ...offersSideChat ? { onAskInSideChat: (quote) => askInSideChat.current?.(quote) } : {}
+  }), [offersSideChat]);
   useEffect59(() => {
     adapter.onQuoteScope?.(quoteScope);
     return () => adapter.onQuoteScope?.(null);
@@ -40430,7 +40438,9 @@ export {
   agentMonogram,
   approveWorkspaceDocumentUnloadOnce,
   clearThreadReadingState,
+  clipQuote,
   closeFilesPatch,
+  closeSecondaries,
   confirmAsync,
   confirmWorkspaceDocumentLeave,
   copyText,

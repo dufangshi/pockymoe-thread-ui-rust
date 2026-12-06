@@ -33,6 +33,7 @@ export { ErrorMark } from './components/copy/ErrorMark';
 export { Select, type SelectProps, type SelectOption } from './components/Select';
 export { formatShortcut, isMacPlatform, matchesModKey, matchesSendModKey, setHostPlatform, type ShortcutModifiers } from './components/shortcuts';
 export { useMenuKeyboard } from './components/menu/useMenuKeyboard';
+export { closeSecondaries } from './components/menu/useExclusiveSecondary';
 export { useModalFocus } from './components/menu/useModalFocus';
 export { useLongPress } from './components/menu/useLongPress';
 export { confirmAsync } from './components/menu/confirmAsync';
@@ -254,4 +255,5 @@ export { useVisibleClock } from './visibleClock';
 import './styles/request-animations.css';
 
 export type { PromptQuote } from './components/composer/promptQuotes';
-export type { QuoteScope } from './components/quotes/QuoteScope';
+export { clipQuote } from './components/composer/promptQuotes';
+export type { QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';

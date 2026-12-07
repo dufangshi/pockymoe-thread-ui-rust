@@ -1766,86 +1766,33 @@ describe('an ended turn that recorded nothing', () => {
   });
 });
 
-it('unfolds checkpoint turn changes in the turn work line, loads diffs on demand, shows binary/rename/delete badges, and opens Git only from View in Git', async () => {
-  setLocale('en', false);
-  const edit = vi.fn(), openGit = vi.fn();
-  const loadFiles = vi.fn(async () => [
-    { path: 'src/new.ts', change: 'added' as const, added: 2, removed: 0, patch: '@@ -0,0 +1,2 @@\n+export const a = 1;\n+export const b = 2;' },
-    { path: 'docs/logo.png', change: 'added' as const, added: 0, removed: 0, binary: true },
-    { path: 'src/renamed.ts', oldPath: 'src/old.ts', change: 'renamed' as const, added: 0, removed: 0, patch: '' },
-    { path: 'src/removed.ts', change: 'deleted' as const, added: 0, removed: 55 },
-  ]);
-  const loadDiff = vi.fn(async () => '@@ -1,2 +0,0 @@\n-old line 1\n-old line 2');
-  // Turn has NO harness fileChange items (e.g. edits came from shell commands or sub-agents).
+it('edits from the starting prompt and lists only the harness file changes, with no way into a per-turn Git view', () => {
+  const edit = vi.fn();
   const node = render(
     <ThreadTimeline
       liveOutput=""
       turns={[completedTurn([
         { id: 'prompt', kind: 'userMessage', text: 'Fix parser' },
+        { id: 'edit', kind: 'fileChange', text: 'src/parser.ts', status: 'completed', addedLines: 2, removedLines: 1 },
         { id: 'reply', kind: 'agentMessage', text: 'Done' },
       ])]}
-      adapter={{
-        onEditTurn: edit,
-        turnChanges: (turnId) => ({
-          totals: { files: 4, additions: 2, deletions: 55 },
-          loadFiles,
-          loadDiff,
-          openInGit: () => openGit(turnId),
-        }),
-      }}
+      adapter={{ onEditTurn: edit }}
     />,
   );
-  // Edit from here still works on the starting user message.
+  for (const [locale, label] of [['en', 'Edit from here'], ['zh-CN', '从这里编辑']] as const) {
+    flushSync(() => setLocale(locale, false));
+    const editBtn = Array.from(node.querySelectorAll('button')).find(button => button.getAttribute('aria-label') === label);
+    expect(editBtn?.getAttribute('title')).toBe(label);
+  }
+  flushSync(() => setLocale('en', false));
   const editBtn = Array.from(node.querySelectorAll('button')).find(button => button.getAttribute('aria-label') === 'Edit from here');
-  expect(editBtn).toBeTruthy();
   flushSync(() => editBtn!.click());
   expect(edit).toHaveBeenCalledWith('turn-1');
-
-  // No separate grey pill after the turn; the work line holds the one toggle with coloured counts,
-  // a disclosure chevron, and a direct quiet "View in Git" affordance before expanding (G1-26).
-  expect(node.querySelector('.thread-git-turn-chip')).toBeNull();
   const toggle = node.querySelector<HTMLButtonElement>('.tlog-files-toggle')!;
-  expect(toggle).toBeTruthy();
-  expect(toggle.querySelector('.tlog-files-chev')).toBeTruthy();
-  expect(toggle.textContent).toContain('edited 4 files');
   expect(toggle.textContent).toContain('+2');
-  expect(toggle.textContent).toContain('−55');
-  expect(loadFiles).not.toHaveBeenCalled();
-
-  const collapsedGitBtn = node.querySelector<HTMLButtonElement>('.tlog-summary-git')!;
-  expect(collapsedGitBtn).toBeTruthy();
-  expect(collapsedGitBtn.textContent).toContain('View in Git');
-  flushSync(() => collapsedGitBtn.click());
-  expect(openGit).toHaveBeenCalledTimes(1);
-  expect(openGit).toHaveBeenCalledWith('turn-1');
-  openGit.mockClear();
-
-  // Clicking the summary toggle unfolds in place and does NOT jump to Git (hiding duplicate summary button).
   flushSync(() => toggle.click());
-  expect(openGit).not.toHaveBeenCalled();
-  expect(node.querySelector('.tlog-summary-git')).toBeNull();
-  await vi.waitFor(() => expect(node.querySelectorAll('.tlog-files .tlog-row')).toHaveLength(4));
-  expect(loadFiles).toHaveBeenCalledTimes(1);
-
-  // Small diff opened automatically; binary shows "Binary"; rename shows old name; delete shows D badge.
-  expect(node.querySelector('.tlog-files .thread-diff')?.textContent).toContain('export const a = 1;');
-  expect(node.querySelector('.tlog-files')?.textContent).toContain('Binary');
-  expect(node.querySelector('.tlog-files')?.textContent).toContain('← old.ts');
-  expect(node.querySelector('.tlog-change-letter[data-change="deleted"]')?.textContent).toBe('D');
-
-  // Clicking the large deleted file loads its diff on demand.
-  const removedHead = node.querySelector<HTMLButtonElement>('.tlog-files > .tlog-row:nth-child(4) .tlog-row-head')!;
-  expect(loadDiff).not.toHaveBeenCalled();
-  flushSync(() => removedHead.click());
-  await vi.waitFor(() => expect(loadDiff).toHaveBeenCalledWith('src/removed.ts'));
-  await vi.waitFor(() => expect(node.querySelector('.tlog-files > .tlog-row:nth-child(4) .thread-diff')?.textContent).toContain('old line 1'));
-
-  // Quiet "View in Git" sits at the end of the first row and opens Git on this turn.
-  const gitBtn = node.querySelector<HTMLButtonElement>('.tlog-files > .tlog-row:first-child .tlog-open-git')!;
-  expect(gitBtn).toBeTruthy();
-  expect(gitBtn.textContent).toContain('View in Git');
-  flushSync(() => gitBtn.click());
-  expect(openGit).toHaveBeenCalledWith('turn-1');
+  expect(node.querySelectorAll('.tlog-files .tlog-row')).toHaveLength(1);
+  expect(node.textContent).not.toContain('View in Git');
 });
 
 describe('standalone harness switch entries', () => {

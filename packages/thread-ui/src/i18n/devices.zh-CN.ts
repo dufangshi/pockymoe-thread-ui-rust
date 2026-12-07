@@ -500,4 +500,9 @@ export const devicesZhCN = {
   "devices.settingsGeneral": "通用",
   "devices.settingsName": "名称",
   "devices.settingsGeneralDescription": "名称、与 Relay 的连接，以及隔离。",
+  "devices.clockSkew.label": "时钟偏差 {{amount}}",
+  "devices.clockSkew.title": "这台设备的时钟偏差 {{amount}}",
+  "devices.clockSkew.ahead": "它比 Relay 快 {{amount}}。",
+  "devices.clockSkew.behind": "它比 Relay 慢 {{amount}}。",
+  "devices.clockSkew.detail": "Relay 会把它报告的时间换算到自己的时钟上，通知照常送达。在这台设备上打开自动设置日期和时间即可修正。"
 } as const;

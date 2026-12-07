@@ -9,6 +9,7 @@ export const commonZhCN = {
   "common.whyFailed": "查看失败原因",
   "common.whyUnavailable": "查看不可用原因",
   "common.retry": "重试",
+  "common.listSeparator": "、",
   "common.showFullText": "展开全文",
   "common.help": "帮助",
   "common.helpTopics": "帮助主题",

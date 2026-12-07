@@ -9,6 +9,7 @@ export const commonEn = {
   "common.whyFailed": "Why it failed",
   "common.whyUnavailable": "Why it is unavailable",
   "common.retry": "Retry",
+  "common.listSeparator": ", ",
   "common.showFullText": "Show the full text",
   "common.help": "Help",
   "common.helpTopics": "Help topics",

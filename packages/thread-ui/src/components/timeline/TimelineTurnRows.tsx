@@ -12,7 +12,7 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
-import { ChevronRight, GitBranch } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 import type { ThreadHistoryItemDto, ThreadTurnActivitySegmentDto } from '@pockymoe/shared';
 
@@ -903,22 +903,11 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   const [filesOpen, setFilesOpen] = usePersistedBoolean('turnFilesOpen', turn.id, false);
   const [earlierOpen, setEarlierOpen] = usePersistedBoolean('turnEarlierAnswersOpen', turn.id, false);
   const changedFiles = useMemo(() => turnChangedFiles(turn, mergedItems), [turn, mergedItems]);
-  const externalTurnChanges = useMemo(
-    () => (turn.status !== 'inProgress' ? adapter?.turnChanges?.(turn.id) ?? null : null),
-    [adapter, turn.id, turn.status],
-  );
   const resolvedFiles = useMemo(
-    () => resolveTurnFileSummary({
-      turnStatus: turn.status,
-      harnessFileParts,
-      harnessFiles: changedFiles,
-      checkpoint: externalTurnChanges,
-    }),
-    [turn.status, harnessFileParts, changedFiles, externalTurnChanges],
+    () => resolveTurnFileSummary({ harnessFileParts, harnessFiles: changedFiles }),
+    [harnessFileParts, changedFiles],
   );
   const fileParts = resolvedFiles.fileParts;
-  const openTurnInGit = resolvedFiles.checkpoint?.openInGit
-    ?? (adapter?.onOpenTurnInGit ? () => adapter.onOpenTurnInGit?.(turn.id) : undefined);
   const fileToggleNode = fileParts.length && resolvedFiles.canExpand ? (
     <button
       type="button"
@@ -937,27 +926,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   ) : fileParts.length ? (
     <span className="tlog-summary"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
   ) : null;
-  const summaryGitButton = fileParts.length && resolvedFiles.canExpand && openTurnInGit && !filesOpen ? (
-    <button
-      type="button"
-      className="tlog-open-git tlog-summary-git"
-      aria-label={translate('chat.logViewInGit')}
-      title={translate('chat.logViewInGit')}
-      onClick={openTurnInGit}
-    >
-      <GitBranch aria-hidden="true" />
-      <span className="tlog-summary-git-label">{translate('chat.logViewInGit')}</span>
-    </button>
-  ) : null;
   const changedFilesNode = (
     <Collapse open={filesOpen}>
-      <ChangedFiles
-        turnId={turn.id}
-        files={changedFiles}
-        total={activityCounts?.fileCount}
-        checkpoint={resolvedFiles.checkpoint}
-        openInGit={openTurnInGit}
-      />
+      <ChangedFiles files={changedFiles} total={activityCounts?.fileCount} />
     </Collapse>
   );
   // Only a finished turn is told from its summary; a working one loads as it streams.
@@ -1003,8 +974,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       </>
     ) : (
       // Nothing ran: a quiet note of the time, without the dashed rule that
-      // makes a line look like work that opens (ui-principles §5). If a turn
-      // checkpoint still recorded file changes, the toggle and list sit here.
+      // makes a line look like work that opens (ui-principles §5).
       <>
         <div className="thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm" data-plain={workParts.length || fileParts.length ? undefined : true}>
           <TranscriptAgentByline />
@@ -1015,7 +985,6 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
           {interruptedMark}
           <ActivitySummary parts={workParts} />
           {fileToggleNode}
-          {summaryGitButton}
           {(workParts.length || fileParts.length) ? (
             <span
               className="thread-graph-worked-rule h-px min-w-0 flex-1"
@@ -1112,7 +1081,6 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
           </button>
           {interruptedMark}
           {fileToggleNode}
-          {summaryGitButton}
           {/* The turn's full history did not load: the line keeps its summary and
               a mark says why; the line, or the mark's Retry, loads it again. */}
           {deferredItemsError ? (

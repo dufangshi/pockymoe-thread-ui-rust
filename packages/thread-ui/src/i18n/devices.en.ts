@@ -500,4 +500,9 @@ export const devicesEn = {
   "devices.settingsGeneral": "General",
   "devices.settingsName": "Name",
   "devices.settingsGeneralDescription": "Its name, its connection to the relay and its isolation.",
+  "devices.clockSkew.label": "Clock off by {{amount}}",
+  "devices.clockSkew.title": "This device’s clock is off by {{amount}}",
+  "devices.clockSkew.ahead": "It is {{amount}} ahead of the relay. ",
+  "devices.clockSkew.behind": "It is {{amount}} behind the relay. ",
+  "devices.clockSkew.detail": "The relay moves the times it reports onto its own clock, so its notifications still arrive. Turn on automatic date and time on the device to fix it."
 } as const;

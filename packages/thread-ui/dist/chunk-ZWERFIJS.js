@@ -2,7 +2,7 @@ import {
   ErrorMark,
   translate,
   useI18n
-} from "./chunk-Q2QYZXEC.js";
+} from "./chunk-5Y7I5ZIP.js";
 
 // src/components/menu/useModalFocus.ts
 import { useEffect, useRef } from "react";

@@ -115,7 +115,7 @@ export function PeerWorkGroup({ turn, context, expanded, loading, error, onToggl
   const first = messages[0]!;
   const source = first.name ?? first.fromThreadId?.slice(0, 8) ?? translate('chat.peerAgent');
   const wake = messages.every(message => message.kind === 'result');
-  const sources = messages.map(message => message.name ?? message.fromThreadId?.slice(0, 8) ?? source).join('、');
+  const sources = messages.map(message => message.name ?? message.fromThreadId?.slice(0, 8) ?? source).join(translate('common.listSeparator'));
   const label = translate(wake ? 'chat.peerRegisteredWake' : 'chat.peerQuestion');
   const title = `${label} · ${sources}${!wake && first.subject ? ` · ${first.subject}` : ''}`;
   return <section className="thread-peer-work" data-turn-id={turn.id}>

@@ -2,13 +2,13 @@ import {
   CopyButton,
   copyText,
   useModalFocus
-} from "./chunk-ERUELRZP.js";
+} from "./chunk-ZWERFIJS.js";
 import {
   ErrorMark,
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-Q2QYZXEC.js";
+} from "./chunk-5Y7I5ZIP.js";
 
 // src/components/copy/PathChip.tsx
 import { useState } from "react";

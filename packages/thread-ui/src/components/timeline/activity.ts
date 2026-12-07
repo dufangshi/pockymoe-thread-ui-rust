@@ -1,5 +1,4 @@
 import type { ThreadHistoryItemDto, ThreadTurnActivityDto, ThreadTurnActivitySegmentDto, ThreadTurnChangedFileDto } from '@pockymoe/shared';
-import type { TurnChangesData } from '../../adapters';
 import { formatDurationMs } from './durationFormatting';
 import { translate } from '../../i18n';
 
@@ -236,46 +235,27 @@ export function fileSummaryParts(
 }
 
 export interface ResolvedTurnFileSummary {
-  source: 'checkpoint' | 'harness' | 'none';
+  source: 'harness' | 'none';
   fileParts: ActivityPart[];
   compactCount: number;
   canExpand: boolean;
-  checkpoint: TurnChangesData | null;
 }
 
-/**
- * Pick one source for a turn's file-change display: when the turn is finished
- * and has an available checkpoint with changes, the checkpoint's totals and
- * files win (catching edits made by shell commands and sub-agents too);
- * otherwise fall back to the harness's `fileChange` items.
- */
+/** A turn's file-change line, from the harness's `fileChange` items. */
 export function resolveTurnFileSummary(input: {
-  turnStatus: string;
   harnessFileParts: ActivityPart[];
   harnessFiles: readonly ThreadTurnChangedFileDto[];
-  checkpoint: TurnChangesData | null;
 }): ResolvedTurnFileSummary {
-  const { turnStatus, harnessFileParts, harnessFiles, checkpoint } = input;
-  if (turnStatus !== 'inProgress' && checkpoint && checkpoint.totals.files > 0) {
-    const { files, additions, deletions } = checkpoint.totals;
-    return {
-      source: 'checkpoint',
-      fileParts: fileSummaryParts(files, additions, deletions),
-      compactCount: files,
-      canExpand: Boolean(checkpoint.files?.length || checkpoint.loadFiles),
-      checkpoint,
-    };
-  }
+  const { harnessFileParts, harnessFiles } = input;
   if (harnessFileParts.length > 0) {
     return {
       source: 'harness',
       fileParts: harnessFileParts,
       compactCount: harnessFiles.length,
       canExpand: harnessFiles.length > 0,
-      checkpoint: null,
     };
   }
-  return { source: 'none', fileParts: [], compactCount: 0, canExpand: false, checkpoint: null };
+  return { source: 'none', fileParts: [], compactCount: 0, canExpand: false };
 }
 
 /** Elapsed time of one stretch of work, when the Supervisor reported it. */

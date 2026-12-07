@@ -152,40 +152,17 @@ describe('folded answer stretches', () => {
 });
 
 describe('resolveTurnFileSummary', () => {
-  it('prefers checkpoint totals for finished turns, falls back to harness items when unavailable or running', () => {
+  it('uses the harness file changes, and nothing when there are none', () => {
     const harnessParts = activityParts(activityFromItems([
       { id: 'e1', kind: 'fileChange', text: 'src/a.ts', status: 'completed', addedLines: 5, removedLines: 1 },
     ])).filter(part => ['edits', 'added', 'removed'].includes(part.key));
     const harnessFiles = [{ path: 'src/a.ts', itemId: 'e1', addedLines: 5, removedLines: 1 }];
-    const checkpoint = {
-      totals: { files: 3, additions: 72, deletions: 4 },
-      loadFiles: async () => [],
-    };
-
-    // Completed turn with checkpoint: checkpoint wins.
-    const cp = resolveTurnFileSummary({ turnStatus: 'completed', harnessFileParts: harnessParts, harnessFiles, checkpoint });
-    expect(cp.source).toBe('checkpoint');
-    expect(cp.compactCount).toBe(3);
-    expect(cp.canExpand).toBe(true);
-    expect(cp.fileParts.map(p => p.text)).toEqual(['edited 3 files', '+72', '−4']);
-
-    // Completed turn with checkpoint and no harness fileChange items: still produces work-line parts.
-    const cpOnly = resolveTurnFileSummary({ turnStatus: 'completed', harnessFileParts: [], harnessFiles: [], checkpoint });
-    expect(cpOnly.source).toBe('checkpoint');
-    expect(cpOnly.fileParts.map(p => p.text)).toEqual(['edited 3 files', '+72', '−4']);
-
-    // Running turn: uses harness items while work streams.
-    const running = resolveTurnFileSummary({ turnStatus: 'inProgress', harnessFileParts: harnessParts, harnessFiles, checkpoint });
-    expect(running.source).toBe('harness');
-    expect(running.fileParts).toEqual(harnessParts);
-
-    // No checkpoint: falls back to harness items.
-    const fallback = resolveTurnFileSummary({ turnStatus: 'completed', harnessFileParts: harnessParts, harnessFiles, checkpoint: null });
-    expect(fallback.source).toBe('harness');
-    expect(fallback.compactCount).toBe(1);
-
-    // Neither checkpoint nor harness items: none.
-    const empty = resolveTurnFileSummary({ turnStatus: 'completed', harnessFileParts: [], harnessFiles: [], checkpoint: null });
+    const harness = resolveTurnFileSummary({ harnessFileParts: harnessParts, harnessFiles });
+    expect(harness.source).toBe('harness');
+    expect(harness.fileParts).toEqual(harnessParts);
+    expect(harness.compactCount).toBe(1);
+    expect(harness.canExpand).toBe(true);
+    const empty = resolveTurnFileSummary({ harnessFileParts: [], harnessFiles: [] });
     expect(empty.source).toBe('none');
     expect(empty.fileParts).toEqual([]);
   });

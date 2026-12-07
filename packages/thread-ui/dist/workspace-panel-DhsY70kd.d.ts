@@ -125,37 +125,8 @@ interface ThreadLinkInfo {
  * reader cannot open it, `undefined` while the page does not know yet.
  */
 type DescribeThread = (threadId: string) => ThreadLinkInfo | null | undefined;
-type TurnFileChangeKind = 'added' | 'modified' | 'deleted' | 'renamed' | 'copied' | 'untracked' | 'changed';
-interface TurnChangedFileEntry {
-    path: string;
-    oldPath?: string | undefined;
-    change?: TurnFileChangeKind | undefined;
-    added?: number | null | undefined;
-    removed?: number | null | undefined;
-    binary?: boolean | undefined;
-    /** Pre-extracted unified diff text for this file when already available. */
-    patch?: string | undefined;
-}
-/**
- * Checkpoint-backed file changes for a completed turn. Totals are provided up
- * front from the thread's checkpoint summary; per-file details and diffs load
- * on demand only when the reader unfolds the list or a row.
- */
-interface TurnChangesData {
-    totals: {
-        files: number;
-        additions: number;
-        deletions: number;
-    };
-    files?: TurnChangedFileEntry[] | undefined;
-    loadFiles?: (() => Promise<TurnChangedFileEntry[]>) | undefined;
-    loadDiff?: ((path: string) => Promise<string>) | undefined;
-    openInGit?: (() => void) | undefined;
-}
 interface ThreadTimelineAdapter {
     onEditTurn?: (turnId: string) => void;
-    turnChanges?: (turnId: string) => TurnChangesData | null;
-    onOpenTurnInGit?: (turnId: string) => void;
     resolveWorkspacePath?: (path: string) => Promise<boolean>;
     workspaceRootPath?: string | undefined;
     getImageAssetUrl?: (input: {
@@ -359,8 +330,6 @@ interface ThreadShellAdapter {
 }
 interface ThreadDetailUiAdapter {
     editTurn?: (turnId: string) => void;
-    turnChanges?: (turnId: string) => TurnChangesData | null;
-    openTurnInGit?: (turnId: string) => void;
     onQuoteScope?: (scope: QuoteScope | null) => void;
     /** Offered as the pane's `QuoteScope.onAskInSideChat`: opens a side chat of this thread. */
     askInSideChat?: (quote: SideChatQuote) => void;
@@ -592,4 +561,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { clipQuote as A, composeQuotedPrompt as B, createDefaultPluginContextValue as C, type DescribeThread as D, mergePluginState as E, pluginCapabilities as F, useQuoteScope as G, ThreadGraphWorkspacePanel as H, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type TurnChangedFileEntry as u, type TurnChangesData as v, type TurnFileChangeKind as w, type WorkspaceDocumentSnapshot as x, type WorkspaceSaveReceipt as y, type WorkspaceTab as z };
+export { mergePluginState as A, pluginCapabilities as B, useQuoteScope as C, type DescribeThread as D, ThreadGraphWorkspacePanel as E, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type WorkspaceDocumentSnapshot as u, type WorkspaceSaveReceipt as v, type WorkspaceTab as w, clipQuote as x, composeQuotedPrompt as y, createDefaultPluginContextValue as z };

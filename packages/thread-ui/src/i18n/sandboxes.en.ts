@@ -131,7 +131,6 @@ export const sandboxesEn = {
   "sandboxes.credSsh": "SSH key",
   "sandboxes.credHelper": "Credential helper",
   "sandboxes.credSavedToken": "Saved token",
-  "sandboxes.listSeparator": ", ",
   "sandboxes.gitName": "Name (user.name)",
   "sandboxes.gitEmail": "Email (user.email)",
   "sandboxes.gitIdentityInvalid": "One line, without < or >.",

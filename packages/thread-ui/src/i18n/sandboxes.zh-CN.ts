@@ -133,7 +133,6 @@ export const sandboxesZhCN: Record<keyof typeof sandboxesEn, string | { one: str
   "sandboxes.credSsh": "SSH 密钥",
   "sandboxes.credHelper": "凭据助手",
   "sandboxes.credSavedToken": "已保存的令牌",
-  "sandboxes.listSeparator": "、",
   "sandboxes.gitName": "名字（user.name）",
   "sandboxes.gitEmail": "邮箱（user.email）",
   "sandboxes.gitIdentityInvalid": "只能一行，不能含 < 或 >。",

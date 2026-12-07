@@ -3434,6 +3434,8 @@
 .thread-ui-shell .thread-graph-code-block:has(:focus-visible) .thread-graph-code-copy { opacity: .6; pointer-events: auto; }
 @media (hover: hover) and (pointer: fine) {
   .thread-ui-shell .thread-graph-message-bubble:hover .thread-graph-message-copy-desktop { opacity: 1; pointer-events: auto; }
+  /* A prompt's whole row (the column's width at its height) shows its actions. */
+  .thread-ui-shell .thread-graph-message[data-role='user']:hover .thread-graph-message-copy-desktop { opacity: 1; pointer-events: auto; }
   .thread-ui-shell .thread-graph-code-block:hover .thread-graph-code-copy { opacity: .6; pointer-events: auto; }
 }
 /* Without hover the copy chip stays, faint, over the corner; it is fully drawn

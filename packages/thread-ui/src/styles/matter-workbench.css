@@ -398,6 +398,18 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Reserve the drawn scrollbar's room before the list overflows: opening a
+     conversation's agent threads never narrows the rows or moves their counts. */
+  scrollbar-gutter: stable;
+}
+/* With a drawn bar (a mouse or trackpad and the Web's ::-webkit-scrollbar, whose
+   width is --scrollbar-size) the reserved room is pulled into the sidebar's own
+   padding, so the rows keep the width they had without a gutter. A theme whose
+   padding is narrower than its bar sets a smaller --sidebar-scroll-pull. */
+@supports selector(::-webkit-scrollbar) {
+  @media (any-pointer: fine) {
+    .matter-sidebar-scroll { margin-right: calc(-1 * var(--sidebar-scroll-pull, var(--scrollbar-size, 8px))); }
+  }
 }
 .matter-section-heading {
   display: flex;
@@ -954,7 +966,7 @@
 .matter-workspace-home > .matter-workspace-intro > :is(svg, p) { display: none; }
 .matter-workspace-home > .matter-workspace-intro > h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; }
 .matter-workspace-home > .matter-workspace-intro > a { flex: none; padding: 8px 12px; }
-.matter-workspace-home-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 12px; }
+.matter-workspace-home-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; padding: 0 6px 12px; }
 .matter-chat > div {
   height: 100%;
 }
@@ -1701,7 +1713,7 @@
 @media (hover: hover) {
   .workbench-thread-picker-heading button:hover { background: var(--theme-hover); }
 }
-.workbench-thread-picker-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 5px 6px 10px; }
+.workbench-thread-picker-scroll { min-height: 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; padding: 5px 6px 10px; }
 .workbench-thread-picker-section-label { padding: 13px 9px 6px; font-size: 10px; line-height: 1.4; font-weight: 600; letter-spacing: .045em; color: var(--theme-fg-muted); }
 .workbench-thread-picker-popover .workbench-thread-picker-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 49px; padding: 8px 9px; border-radius: 8px; text-align: left; }
 .workbench-thread-picker-row:active, .workbench-thread-picker-row:focus-visible { background: var(--theme-hover); }

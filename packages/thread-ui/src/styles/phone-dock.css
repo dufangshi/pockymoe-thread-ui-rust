@@ -283,7 +283,7 @@
   }
   .thread-ui-shell .matter-workbench .matter-phone-sheet-close:active { background: var(--theme-hover); }
   .matter-phone-sheet-close svg { width: 20px; height: 20px; }
-  .matter-phone-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 6px; }
+  .matter-phone-sheet-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; padding: 0 10px 6px; }
   .matter-phone-sheet-body h3 {
     margin: 10px 8px 6px;
     overflow: hidden;

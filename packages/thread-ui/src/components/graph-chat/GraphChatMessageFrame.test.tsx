@@ -44,3 +44,29 @@ it('only touch/pen taps latch actions; mouse clicks and keyboard activation neve
   pointer(bubble, 'pointerout', 'mouse');
   expect(bubble.getAttribute('data-touch-actions')).toBe('false');
 });
+
+it("a prompt's whole row is its tap target; a reply keeps its own bubble", () => {
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+  cleanup = () => { root.unmount(); container.remove(); };
+  act(() => root.render(<>
+    <GraphChatMessageFrame kind="userMessage" copyButton={<button>Copy prompt</button>}><p>Prompt</p></GraphChatMessageFrame>
+    <GraphChatMessageFrame kind="agentMessage" copyButton={<button>Copy reply</button>}><p>Reply</p></GraphChatMessageFrame>
+  </>));
+  const [promptRow, replyRow] = [...container.querySelectorAll('.thread-graph-message')];
+  const [promptBubble, replyBubble] = [...container.querySelectorAll('.thread-graph-message-bubble')];
+
+  // A tap beside the prompt's bubble, on its row, shows the prompt's actions only.
+  pointer(promptRow!, 'pointerup', 'touch');
+  expect(promptBubble!.getAttribute('data-touch-actions')).toBe('true');
+  expect(replyBubble!.getAttribute('data-touch-actions')).toBe('false');
+  pointer(container.querySelector('p')!, 'pointerup', 'touch');
+  expect(promptBubble!.getAttribute('data-touch-actions')).toBe('false');
+
+  // The reply's row outside its bubble is not its target.
+  pointer(replyRow!, 'pointerup', 'touch');
+  expect(replyBubble!.getAttribute('data-touch-actions')).toBe('false');
+  pointer(replyBubble!, 'pointerup', 'touch');
+  expect(replyBubble!.getAttribute('data-touch-actions')).toBe('true');
+});

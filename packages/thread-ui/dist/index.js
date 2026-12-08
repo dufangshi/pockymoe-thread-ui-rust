@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-YTGKUQZC.js";
+} from "./chunk-OHDVFC46.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-YEVGQS5O.js";
+} from "./chunk-YBMPACCU.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -77,7 +77,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-RPMWRUMP.js";
+} from "./chunk-DTSFLGN2.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -107,7 +107,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-XPGEK25Q.js";
+} from "./chunk-6E4VEKTI.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -3893,7 +3893,7 @@ button.error-mark.error-mark.error-mark.thread-interrupted-mark {
 `);
 
 // src/styles/composer-plan.css
-styleInject('.thread-ui-shell .timeline-soft-text,\n.thread-ui-shell .thread-message-prose :where(blockquote) {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .timeline-meta-text,\n.thread-ui-shell .thread-message-prose :where(figcaption) {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .timeline-overlay-badge,\n.thread-ui-shell .ui-status-neutral,\n.thread-ui-shell .ui-status-info,\n.thread-ui-shell .ui-status-warning,\n.thread-ui-shell .ui-status-success,\n.thread-ui-shell .ui-status-danger {\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .timeline-command-status-complete,\n.thread-ui-shell .timeline-command-status-pending,\n.thread-ui-shell .timeline-delta-badge,\n.thread-ui-shell .timeline-live-plan-step {\n  border-color: var(--theme-border);\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .ui-status-neutral {\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-neutral,\n.thread-ui-shell.dark .ui-status-neutral {\n  border-color: #303642;\n  background: #151923;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell.dark .thread-graph-room-card.is-active .ui-status-neutral {\n  border-color: #424b5e;\n  background: #1a1f2a;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .ui-status-info {\n  background: oklch(0.94 0.03 235);\n  color: oklch(0.43 0.09 242);\n}\n.thread-ui-shell .ui-status-warning {\n  background: oklch(0.94 0.048 84);\n  color: oklch(0.46 0.08 75);\n}\n.thread-ui-shell .ui-status-success {\n  background: oklch(0.94 0.052 155);\n  color: oklch(0.43 0.095 155);\n}\n.thread-ui-shell .ui-status-danger {\n  background: oklch(0.94 0.04 25);\n  color: oklch(0.48 0.125 24);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-info,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-info,\n.thread-ui-shell.dark .ui-status-info {\n  background: oklch(0.3 0.042 235);\n  color: oklch(0.77 0.1 235);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-warning,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-warning,\n.thread-ui-shell.dark .ui-status-warning {\n  background: oklch(0.31 0.045 75);\n  color: oklch(0.83 0.11 80);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-success,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-success,\n.thread-ui-shell.dark .ui-status-success {\n  background: oklch(0.31 0.05 155);\n  color: oklch(0.8 0.115 155);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-danger,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-danger,\n.thread-ui-shell.dark .ui-status-danger {\n  background: oklch(0.31 0.052 25);\n  color: oklch(0.78 0.12 25);\n}\n.thread-ui-shell .thread-message-icon-user,\n.thread-ui-shell .thread-message-icon-agent {\n  border-color: transparent;\n  background: var(--theme-muted);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-thinking-trigger {\n  display: inline-flex;\n  align-items: center;\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-thinking-trigger:active,\n.thread-ui-shell .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(125 211 252);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-thinking-trigger:hover {\n    color: rgb(125 211 252);\n  }\n}\n.thread-ui-shell .thread-graph-thinking-label {\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-thinking-body {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:active,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(3 105 161);\n}\n@media (hover: hover) {\n  .thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:hover {\n    color: rgb(3 105 161);\n  }\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-body {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(51 65 85);\n}\n.thread-ui-shell .timeline-corner-copy-visual {\n  border-color: var(--theme-border);\n  background: color-mix(in oklch, var(--theme-panel) 88%, transparent);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-composer-toolbar,\n.thread-ui-shell .thread-composer-input,\n.thread-ui-shell .thread-composer-menu {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-toolbar {\n  border-radius: 0;\n  border: 0;\n  background: transparent;\n  box-shadow: none;\n  order: 2;\n  min-height: 2.75rem;\n  padding: 0.25rem 0.75rem 0.65rem;\n  flex-wrap: wrap;\n  align-items: center;\n}\n.thread-ui-shell .thread-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-composer-input {\n  position: relative;\n  min-height: 5.25rem !important;\n  max-height: 12rem !important;\n  border: 0;\n  border-radius: 0;\n  background: transparent !important;\n  box-shadow: none;\n  overflow: visible;\n  padding-top: 0.7rem;\n  padding-bottom: 0.45rem;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell .thread-composer-input textarea {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  background: transparent !important;\n  color: var(--theme-fg);\n  font-size: 1rem;\n  line-height: 1.55;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]) {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n}\n.thread-ui-shell .thread-composer-input textarea {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n  resize: none;\n}\n.thread-ui-shell .thread-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: #fbfcfd;\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n}\n.thread-ui-shell .thread-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-goal-compose-card {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 18%, var(--theme-border));\n  background: color-mix(in oklch, var(--theme-accent-solid) 7%, var(--theme-panel));\n  color: var(--theme-fg-soft);\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.05);\n}\n.thread-ui-shell .thread-goal-compose-label {\n  color: color-mix(in oklch, var(--theme-accent-solid) 68%, var(--theme-fg));\n}\n.thread-ui-shell .thread-goal-compose-field {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-input {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 20%, var(--theme-border));\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-goal-compose-input::placeholder {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-goal-compose-input:focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 48%, var(--theme-border));\n}\n.thread-ui-shell .thread-goal-compose-cancel {\n  border-color: var(--theme-border);\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-cancel:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-goal-compose-cancel:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-goal-compose-error {\n  color: rgb(190 18 60);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-card,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-card,\n.thread-ui-shell.dark .thread-goal-compose-card {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(125 211 252 / 0.07);\n  color: rgb(226 232 240);\n  box-shadow: 0 8px 18px rgb(0 0 0 / 0.18);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-label,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-label,\n.thread-ui-shell.dark .thread-goal-compose-label {\n  color: rgb(224 242 254 / 0.9);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-field,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-field,\n.thread-ui-shell.dark .thread-goal-compose-field {\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-input,\n.thread-ui-shell.dark .thread-goal-compose-input {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(2 6 23 / 0.46);\n  color: rgb(241 245 249);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel,\n.thread-ui-shell.dark .thread-goal-compose-cancel {\n  border-color: #343b48;\n  background: #1d222c;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:active,\n.thread-ui-shell.dark .thread-goal-compose-cancel:active {\n  background: #222733;\n  color: rgb(241 245 249);\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:hover,\n  .thread-ui-shell.dark .thread-goal-compose-cancel:hover {\n    background: #222733;\n    color: rgb(241 245 249);\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-error,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-error,\n.thread-ui-shell.dark .thread-goal-compose-error {\n  color: rgb(254 205 211);\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-shell {\n    border-radius: 16px;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input {\n    min-height: 5.75rem !important;\n    max-height: 12.5rem !important;\n    padding-top: 0.9rem;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input [contenteditable]:not([contenteditable=false]),\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input textarea {\n    min-height: 4.5rem !important;\n    max-height: 10rem !important;\n    font-size: 0.875rem;\n  }\n}\n.thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-form {\n  padding: 0.5rem 1rem 0.75rem;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-shell,\n.thread-ui-shell.dark .thread-composer-shell {\n  border-color: #303642;\n  background: #181b23;\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-toolbar,\n.thread-ui-shell.dark .thread-composer-toolbar,\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input,\n.thread-ui-shell.dark .thread-composer-input {\n  border-color: #303642 !important;\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: none !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input textarea,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input textarea,\n.thread-ui-shell.dark .thread-composer-input textarea {\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-form,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-form,\n.thread-ui-shell.dark .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: var(--theme-panel);\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-shell,\n.thread-ui-shell.dark .thread-graph-composer-shell {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-panel);\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell .thread-graph-composer-input-group {\n  order: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  height: auto;\n  min-height: 0;\n  color: rgb(30 41 59);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input-group,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input-group,\n.thread-ui-shell.dark .thread-graph-composer-input-group {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-graph-composer-input {\n  position: relative;\n  border: 0;\n  background: transparent;\n  color: rgb(30 41 59);\n  box-shadow: none;\n  overflow-y: auto;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input,\n.thread-ui-shell.dark .thread-graph-composer-input {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-input [contenteditable]:not([contenteditable=false]) {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  overflow-y: auto;\n  background: transparent;\n  color: inherit;\n}\n.thread-ui-shell .thread-graph-composer-toolbar {\n  order: 2;\n  width: 100%;\n  min-height: 2.75rem;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 0.5rem;\n  border: 0;\n  background: transparent;\n  padding: 0 0.5rem 0.5rem;\n  color: rgb(100 116 139);\n  box-shadow: none;\n  overflow: visible !important;\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-composer-toolbar {\n    flex-wrap: nowrap;\n    padding: 0 0.75rem 0.75rem;\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-toolbar,\n.thread-ui-shell.dark .thread-graph-composer-toolbar {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-graph-composer-stop-button {\n  border-color: rgb(244 63 94 / 0.28) !important;\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.14);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region .thread-graph-composer-stop-button {\n  position: absolute;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-graph-composer-form {\n    padding: 0.35rem 0.55rem calc(env(safe-area-inset-bottom) + 0.35rem) !important;\n  }\n  .thread-ui-shell .thread-graph-composer-shell {\n    border-radius: 14px !important;\n  }\n  .thread-ui-shell .thread-graph-composer-input {\n    min-height: 3.65rem !important;\n    max-height: 7.5rem !important;\n    padding: 0.65rem 0.75rem 0.2rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar {\n    min-height: 2.35rem;\n    gap: 0.3rem;\n    padding: 0 0.45rem 0.45rem;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar > .flex {\n    min-width: 0;\n    gap: 0.3rem;\n  }\n  .thread-ui-shell .thread-graph-composer-icon-button,\n  .thread-ui-shell .thread-graph-composer-send-button {\n    width: 1.95rem !important;\n    height: 1.95rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-inline-toggle {\n    height: 1.95rem;\n    max-width: 6.75rem !important;\n    padding-left: 0.5rem !important;\n    padding-right: 0.5rem !important;\n    font-size: 0.6875rem;\n  }\n  .thread-ui-shell .thread-graph-composer-stop-button {\n    top: 0.45rem !important;\n    right: 0.45rem !important;\n    width: 1.8rem !important;\n    height: 1.8rem !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-composer-inline-toggle,\n.thread-ui-shell .thread-composer-chip-button,\n.thread-ui-shell .thread-composer-menu-item,\n.thread-ui-shell .thread-composer-panel-button,\n.thread-ui-shell .thread-graph-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-inline-toggle,\n.thread-ui-shell .thread-graph-composer-chip-button,\n.thread-ui-shell .thread-graph-composer-menu-item,\n.thread-ui-shell .thread-graph-composer-panel-button {\n  border-color: var(--theme-border) !important;\n  background: transparent !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell .thread-composer-icon-button:active,\n.thread-ui-shell .thread-composer-inline-toggle:active,\n.thread-ui-shell .thread-composer-chip-button:active,\n.thread-ui-shell .thread-composer-menu-item:active,\n.thread-ui-shell .thread-composer-panel-button:active,\n.thread-ui-shell .thread-graph-composer-icon-button:active,\n.thread-ui-shell .thread-graph-composer-inline-toggle:active,\n.thread-ui-shell .thread-graph-composer-chip-button:active,\n.thread-ui-shell .thread-graph-composer-menu-item:active,\n.thread-ui-shell .thread-graph-composer-panel-button:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-icon-button:hover,\n  .thread-ui-shell .thread-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-composer-chip-button:hover,\n  .thread-ui-shell .thread-composer-menu-item:hover,\n  .thread-ui-shell .thread-composer-panel-button:hover,\n  .thread-ui-shell .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell .thread-graph-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-graph-composer-chip-button:hover,\n  .thread-ui-shell .thread-graph-composer-menu-item:hover,\n  .thread-ui-shell .thread-graph-composer-panel-button:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-icon-button {\n  background: var(--theme-muted) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button,\n.thread-ui-shell.dark .thread-composer-icon-button,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button,\n.thread-ui-shell.dark .thread-graph-composer-icon-button {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(203 213 225) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:active,\n.thread-ui-shell.dark .thread-composer-icon-button:active,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:active,\n.thread-ui-shell.dark .thread-graph-composer-icon-button:active {\n  background: #2b313d !important;\n  color: rgb(241 245 249) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-composer-icon-button:hover,\n  .thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-graph-composer-icon-button:hover {\n    background: #2b313d !important;\n    color: rgb(241 245 249) !important;\n  }\n}\n.thread-ui-shell .thread-composer-menu,\n.thread-ui-shell .thread-graph-composer-menu {\n  border-radius: 12px;\n  border-color: var(--theme-border) !important;\n  background: color-mix(in srgb, var(--theme-panel) 88%, transparent) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16);\n  z-index: 80;\n}\n.thread-ui-shell [data-composer-menu-surface=true] {\n  border-color: var(--theme-border) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16) !important;\n}\n.thread-ui-shell .thread-graph-composer-menu {\n  max-height: min(27rem, calc(100svh - 8rem));\n  overflow: auto !important;\n}\n.thread-ui-shell .thread-composer-menu-surface {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  min-width: 0;\n  box-sizing: border-box;\n  overflow: auto;\n  overscroll-behavior: contain;\n  z-index: 100;\n}\n.thread-composer-menu-surface::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: var(--theme-border) !important;\n  background: var(--theme-panel) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input, textarea)::placeholder {\n  color: var(--theme-fg-muted) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select):focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 38%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.border-sky-300\\/35, .border-emerald-400\\/45) {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 24%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.bg-sky-300\\/10, .bg-sky-300\\/12, .bg-emerald-400\\/12) {\n  background: color-mix(in oklch, var(--theme-accent-solid) 8%, var(--theme-panel)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(190 18 60) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(146 64 14) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-composer-menu,\n.thread-ui-shell.dark .thread-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-graph-composer-menu,\n.thread-ui-shell.dark .thread-graph-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark [data-composer-menu-surface=true],\n.thread-ui-shell[data-theme-effective=dark] [data-composer-menu-surface=true],\n:root[data-theme-effective=dark] .thread-ui-shell [data-composer-menu-surface=true],\n.thread-ui-shell.dark [data-composer-menu-surface=true] {\n  border-color: color-mix(in srgb, var(--theme-border) 80%, transparent) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: 0 18px 48px rgb(0 0 0 / 0.28) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: #303642 !important;\n  background: #11141a !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(254 205 211) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(253 230 138) !important;\n}\n.thread-ui-shell .thread-composer-plan-toggle-active,\n.thread-ui-shell .thread-graph-composer-plan-toggle-active {\n  border-color: oklch(0.76 0.17 88 / 0.72) !important;\n  background:\n    linear-gradient(\n      135deg,\n      oklch(0.78 0.16 86 / 0.26),\n      oklch(0.64 0.12 190 / 0.2)),\n    var(--theme-accent-soft) !important;\n  color: oklch(0.92 0.09 92) !important;\n  box-shadow:\n    0 0 0 1px oklch(0.78 0.16 86 / 0.22),\n    0 0 18px oklch(0.78 0.16 86 / 0.28),\n    inset 0 0 0 1px oklch(0.95 0.04 90 / 0.16) !important;\n}\n.thread-ui-shell .thread-jump-latest-cluster {\n  position: absolute;\n  right: 4px;\n  bottom: 4px;\n  left: 4px;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n  pointer-events: none;\n}\n.thread-ui-shell .thread-jump-latest-cluster.has-pane-switch {\n  justify-content: space-between;\n}\n.thread-ui-shell .thread-jump-panes {\n  display: flex;\n  min-width: 0;\n  gap: 5px;\n}\n.thread-ui-shell .thread-jump-nav {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 1px;\n  height: 30px;\n  padding: 2px;\n  border: 1px solid color-mix(in srgb, var(--theme-border-strong) 70%, transparent);\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--theme-panel) 84%, transparent);\n  color: var(--theme-fg-soft);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  backdrop-filter: blur(14px) saturate(130%);\n  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-jump-nav > button {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 24px;\n  border: 0;\n  border-radius: 999px;\n  background: transparent;\n  color: inherit;\n  transition: background-color 150ms ease, color 150ms ease;\n}\n.thread-ui-shell .thread-jump-nav > button svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav > button:hover:not(:disabled) {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-jump-nav > button:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-ui-shell .thread-jump-nav > button:disabled {\n  opacity: 0.32;\n  cursor: default;\n}\n.thread-ui-shell .thread-jump-nav > button[hidden] {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav:not(:has(> button:not([hidden]))) {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  width: auto;\n  height: 24px;\n  margin-left: 3px;\n  padding: 0 9px 0 7px;\n  font-size: 12px;\n}\n.thread-ui-shell .thread-jump-latest-label {\n  line-height: 1;\n}\n.thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest {\n  background: color-mix(in oklch, var(--theme-accent-solid) 16%, transparent);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--theme-accent-solid) 38%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest:hover {\n    background: color-mix(in oklch, var(--theme-accent-solid) 26%, transparent);\n  }\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-jump-nav {\n    height: 36px;\n  }\n  .thread-ui-shell .thread-jump-nav > button {\n    width: 40px;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n    width: auto;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > .thread-jump-turn {\n    display: none;\n  }\n  .thread-ui-shell .thread-jump-nav > button::after {\n    content: "";\n    position: absolute;\n    inset: -6px -4px;\n  }\n}\n@media (prefers-reduced-transparency: reduce) {\n  .thread-ui-shell .thread-jump-nav {\n    background: var(--theme-panel);\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n  }\n}\n.thread-ui-shell .ui-action-primary {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.thread-ui-shell .ui-action-primary:active {\n  background: var(--theme-accent-solid-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .ui-action-primary:hover {\n    background: var(--theme-accent-solid-hover);\n  }\n}\n.thread-ui-shell .ui-action-info {\n  background: oklch(0.46 0.1 235);\n  color: oklch(0.98 0.005 235);\n}\n.thread-ui-shell .ui-action-danger {\n  background: oklch(0.56 0.16 25);\n  color: oklch(0.98 0.005 25);\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger {\n  border: 1px solid var(--theme-border) !important;\n  background: var(--theme-muted) !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-graph-composer-send-button.ui-action-danger {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger:active,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-send-button.ui-action-danger:hover,\n  .thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-empty-surface,\n.thread-ui-shell .timeline-pending-card,\n.thread-ui-shell .timeline-note-card,\n.thread-ui-shell .timeline-activity-card,\n.thread-ui-shell .timeline-live-plan-card,\n.thread-ui-shell .timeline-question-section,\n.thread-ui-shell .timeline-live-plan-step,\n.thread-ui-shell .timeline-detail-row {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .prose,\n.thread-ui-shell .prose :where(p, li, strong, code, pre, blockquote) {\n  color: inherit;\n}\n.thread-ui-shell .prose img {\n  max-width: min(28rem, 100%);\n  height: auto;\n  border-radius: 10px;\n  border: 1px solid var(--theme-border);\n  box-shadow: 0 12px 35px oklch(0.22 0.024 255 / 0.14);\n  margin-top: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.thread-ui-shell .thread-graph-plan-card {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(241 245 249);\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-step {\n  border-color: rgb(48 54 66);\n  background: #181b23;\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-plan-explanation {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-plan-badge {\n  border-color: transparent;\n  background: rgb(56 189 248 / 0.12);\n  color: rgb(186 230 253);\n  box-shadow: none;\n  text-transform: uppercase;\n  letter-spacing: 0.16em;\n}\n.thread-ui-shell .thread-graph-plan-status {\n  height: 1.75rem;\n  min-width: 1.75rem;\n  padding: 0;\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-status.is-completed {\n  background: rgb(52 211 153 / 0.14);\n  color: rgb(167 243 208);\n}\n.thread-ui-shell .thread-graph-plan-status.is-running {\n  background: rgb(56 189 248 / 0.14);\n  color: rgb(186 230 253);\n}\n.thread-ui-shell .thread-graph-plan-status.is-pending,\n.thread-ui-shell .thread-graph-plan-status.is-unknown {\n  background: #2b313d;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .thread-graph-plan-status.is-failed {\n  background: rgb(251 113 133 / 0.14);\n  color: rgb(254 205 211);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step {\n  border-color: rgb(226 232 240);\n  background: rgb(255 255 255);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-explanation {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-badge {\n  background: rgb(14 165 233 / 0.1);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-completed {\n  background: rgb(16 185 129 / 0.12);\n  color: rgb(4 120 87);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-running {\n  background: rgb(14 165 233 / 0.12);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-pending,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-unknown {\n  background: rgb(226 232 240);\n  color: rgb(71 85 105);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-failed {\n  background: rgb(244 63 94 / 0.12);\n  color: rgb(190 18 60);\n}\n.thread-ui-shell .thread-graph-event {\n  background: transparent !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-event-card {\n  background: var(--theme-surface) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-plan-card,\n.thread-ui-shell .thread-graph-plan-step,\n.thread-ui-shell .thread-graph-plan-step-text {\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step-text {\n  color: rgb(15 23 42) !important;\n}\n.thread-ui-shell :is(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) {\n  backdrop-filter: blur(18px) saturate(125%);\n  -webkit-backdrop-filter: blur(18px) saturate(125%);\n}\n.thread-ui-shell [data-slash-row][data-active] {\n  background: var(--theme-hover);\n  box-shadow: inset 0 0 0 1px var(--theme-accent-border, var(--theme-border-strong));\n}\n@media (min-width: 640px) {\n  .thread-ui-shell .thread-graph-scroll-container {\n    -webkit-mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n    mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n  }\n}\n');
+styleInject('.thread-ui-shell .timeline-soft-text,\n.thread-ui-shell .thread-message-prose :where(blockquote) {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .timeline-meta-text,\n.thread-ui-shell .thread-message-prose :where(figcaption) {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .timeline-overlay-badge,\n.thread-ui-shell .ui-status-neutral,\n.thread-ui-shell .ui-status-info,\n.thread-ui-shell .ui-status-warning,\n.thread-ui-shell .ui-status-success,\n.thread-ui-shell .ui-status-danger {\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .timeline-command-status-complete,\n.thread-ui-shell .timeline-command-status-pending,\n.thread-ui-shell .timeline-delta-badge,\n.thread-ui-shell .timeline-live-plan-step {\n  border-color: var(--theme-border);\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .ui-status-neutral {\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-neutral,\n.thread-ui-shell.dark .ui-status-neutral {\n  border-color: #303642;\n  background: #151923;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell.dark .thread-graph-room-card.is-active .ui-status-neutral {\n  border-color: #424b5e;\n  background: #1a1f2a;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .ui-status-info {\n  background: oklch(0.94 0.03 235);\n  color: oklch(0.43 0.09 242);\n}\n.thread-ui-shell .ui-status-warning {\n  background: oklch(0.94 0.048 84);\n  color: oklch(0.46 0.08 75);\n}\n.thread-ui-shell .ui-status-success {\n  background: oklch(0.94 0.052 155);\n  color: oklch(0.43 0.095 155);\n}\n.thread-ui-shell .ui-status-danger {\n  background: oklch(0.94 0.04 25);\n  color: oklch(0.48 0.125 24);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-info,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-info,\n.thread-ui-shell.dark .ui-status-info {\n  background: oklch(0.3 0.042 235);\n  color: oklch(0.77 0.1 235);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-warning,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-warning,\n.thread-ui-shell.dark .ui-status-warning {\n  background: oklch(0.31 0.045 75);\n  color: oklch(0.83 0.11 80);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-success,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-success,\n.thread-ui-shell.dark .ui-status-success {\n  background: oklch(0.31 0.05 155);\n  color: oklch(0.8 0.115 155);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-danger,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-danger,\n.thread-ui-shell.dark .ui-status-danger {\n  background: oklch(0.31 0.052 25);\n  color: oklch(0.78 0.12 25);\n}\n.thread-ui-shell .thread-message-icon-user,\n.thread-ui-shell .thread-message-icon-agent {\n  border-color: transparent;\n  background: var(--theme-muted);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-thinking-trigger {\n  display: inline-flex;\n  align-items: center;\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-thinking-trigger:active,\n.thread-ui-shell .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(125 211 252);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-thinking-trigger:hover {\n    color: rgb(125 211 252);\n  }\n}\n.thread-ui-shell .thread-graph-thinking-label {\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-thinking-body {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:active,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(3 105 161);\n}\n@media (hover: hover) {\n  .thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:hover {\n    color: rgb(3 105 161);\n  }\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-body {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(51 65 85);\n}\n.thread-ui-shell .timeline-corner-copy-visual {\n  border-color: var(--theme-border);\n  background: color-mix(in oklch, var(--theme-panel) 88%, transparent);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-composer-toolbar,\n.thread-ui-shell .thread-composer-input,\n.thread-ui-shell .thread-composer-menu {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-toolbar {\n  border-radius: 0;\n  border: 0;\n  background: transparent;\n  box-shadow: none;\n  order: 2;\n  min-height: 2.75rem;\n  padding: 0.25rem 0.75rem 0.65rem;\n  flex-wrap: wrap;\n  align-items: center;\n}\n.thread-ui-shell .thread-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-composer-input {\n  position: relative;\n  min-height: 5.25rem !important;\n  max-height: 12rem !important;\n  border: 0;\n  border-radius: 0;\n  background: transparent !important;\n  box-shadow: none;\n  overflow: visible;\n  padding-top: 0.7rem;\n  padding-bottom: 0.45rem;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell .thread-composer-input textarea {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  background: transparent !important;\n  color: var(--theme-fg);\n  font-size: 1rem;\n  line-height: 1.55;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]) {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n}\n.thread-ui-shell .thread-composer-input textarea {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n  resize: none;\n}\n.thread-ui-shell .thread-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: #fbfcfd;\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n}\n.thread-ui-shell .thread-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-goal-compose-card {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 18%, var(--theme-border));\n  background: color-mix(in oklch, var(--theme-accent-solid) 7%, var(--theme-panel));\n  color: var(--theme-fg-soft);\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.05);\n}\n.thread-ui-shell .thread-goal-compose-label {\n  color: color-mix(in oklch, var(--theme-accent-solid) 68%, var(--theme-fg));\n}\n.thread-ui-shell .thread-goal-compose-field {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-input {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 20%, var(--theme-border));\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-goal-compose-input::placeholder {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-goal-compose-input:focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 48%, var(--theme-border));\n}\n.thread-ui-shell .thread-goal-compose-cancel {\n  border-color: var(--theme-border);\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-cancel:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-goal-compose-cancel:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-goal-compose-error {\n  color: rgb(190 18 60);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-card,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-card,\n.thread-ui-shell.dark .thread-goal-compose-card {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(125 211 252 / 0.07);\n  color: rgb(226 232 240);\n  box-shadow: 0 8px 18px rgb(0 0 0 / 0.18);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-label,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-label,\n.thread-ui-shell.dark .thread-goal-compose-label {\n  color: rgb(224 242 254 / 0.9);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-field,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-field,\n.thread-ui-shell.dark .thread-goal-compose-field {\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-input,\n.thread-ui-shell.dark .thread-goal-compose-input {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(2 6 23 / 0.46);\n  color: rgb(241 245 249);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel,\n.thread-ui-shell.dark .thread-goal-compose-cancel {\n  border-color: #343b48;\n  background: #1d222c;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:active,\n.thread-ui-shell.dark .thread-goal-compose-cancel:active {\n  background: #222733;\n  color: rgb(241 245 249);\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:hover,\n  .thread-ui-shell.dark .thread-goal-compose-cancel:hover {\n    background: #222733;\n    color: rgb(241 245 249);\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-error,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-error,\n.thread-ui-shell.dark .thread-goal-compose-error {\n  color: rgb(254 205 211);\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-shell {\n    border-radius: 16px;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input {\n    min-height: 5.75rem !important;\n    max-height: 12.5rem !important;\n    padding-top: 0.9rem;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input [contenteditable]:not([contenteditable=false]),\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input textarea {\n    min-height: 4.5rem !important;\n    max-height: 10rem !important;\n    font-size: 0.875rem;\n  }\n}\n.thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-form {\n  padding: 0.5rem 1rem 0.75rem;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-shell,\n.thread-ui-shell.dark .thread-composer-shell {\n  border-color: #303642;\n  background: #181b23;\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-toolbar,\n.thread-ui-shell.dark .thread-composer-toolbar,\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input,\n.thread-ui-shell.dark .thread-composer-input {\n  border-color: #303642 !important;\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: none !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input textarea,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input textarea,\n.thread-ui-shell.dark .thread-composer-input textarea {\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-form,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-form,\n.thread-ui-shell.dark .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: var(--theme-panel);\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-shell,\n.thread-ui-shell.dark .thread-graph-composer-shell {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-panel);\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell .thread-graph-composer-input-group {\n  order: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  height: auto;\n  min-height: 0;\n  color: rgb(30 41 59);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input-group,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input-group,\n.thread-ui-shell.dark .thread-graph-composer-input-group {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-graph-composer-input {\n  position: relative;\n  border: 0;\n  background: transparent;\n  color: rgb(30 41 59);\n  box-shadow: none;\n  overflow-y: auto;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input,\n.thread-ui-shell.dark .thread-graph-composer-input {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-input [contenteditable]:not([contenteditable=false]) {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  overflow-y: auto;\n  background: transparent;\n  color: inherit;\n}\n.thread-ui-shell .thread-graph-composer-toolbar {\n  order: 2;\n  width: 100%;\n  min-height: 2.75rem;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 0.5rem;\n  border: 0;\n  background: transparent;\n  padding: 0 0.5rem 0.5rem;\n  color: rgb(100 116 139);\n  box-shadow: none;\n  overflow: visible !important;\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-composer-toolbar {\n    flex-wrap: nowrap;\n    padding: 0 0.75rem 0.75rem;\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-toolbar,\n.thread-ui-shell.dark .thread-graph-composer-toolbar {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-graph-composer-stop-button {\n  border-color: rgb(244 63 94 / 0.28) !important;\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.14);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region .thread-graph-composer-stop-button {\n  position: absolute;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-graph-composer-form {\n    padding: 0.35rem 0.55rem calc(env(safe-area-inset-bottom) + 0.35rem) !important;\n  }\n  .thread-ui-shell .thread-graph-composer-shell {\n    border-radius: 14px !important;\n  }\n  .thread-ui-shell .thread-graph-composer-input {\n    min-height: 3.65rem !important;\n    max-height: 7.5rem !important;\n    padding: 0.65rem 0.75rem 0.2rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar {\n    min-height: 2.35rem;\n    gap: 0.3rem;\n    padding: 0 0.45rem 0.45rem;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar > .flex {\n    min-width: 0;\n    gap: 0.3rem;\n  }\n  .thread-ui-shell .thread-graph-composer-icon-button,\n  .thread-ui-shell .thread-graph-composer-send-button {\n    width: 1.95rem !important;\n    height: 1.95rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-inline-toggle {\n    height: 1.95rem;\n    max-width: 6.75rem !important;\n    padding-left: 0.5rem !important;\n    padding-right: 0.5rem !important;\n    font-size: 0.6875rem;\n  }\n  .thread-ui-shell .thread-graph-composer-stop-button {\n    top: 0.45rem !important;\n    right: 0.45rem !important;\n    width: 1.8rem !important;\n    height: 1.8rem !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-composer-inline-toggle,\n.thread-ui-shell .thread-composer-chip-button,\n.thread-ui-shell .thread-composer-menu-item,\n.thread-ui-shell .thread-composer-panel-button,\n.thread-ui-shell .thread-graph-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-inline-toggle,\n.thread-ui-shell .thread-graph-composer-chip-button,\n.thread-ui-shell .thread-graph-composer-menu-item,\n.thread-ui-shell .thread-graph-composer-panel-button {\n  border-color: var(--theme-border) !important;\n  background: transparent !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell .thread-composer-icon-button:active,\n.thread-ui-shell .thread-composer-inline-toggle:active,\n.thread-ui-shell .thread-composer-chip-button:active,\n.thread-ui-shell .thread-composer-menu-item:active,\n.thread-ui-shell .thread-composer-panel-button:active,\n.thread-ui-shell .thread-graph-composer-icon-button:active,\n.thread-ui-shell .thread-graph-composer-inline-toggle:active,\n.thread-ui-shell .thread-graph-composer-chip-button:active,\n.thread-ui-shell .thread-graph-composer-menu-item:active,\n.thread-ui-shell .thread-graph-composer-panel-button:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-icon-button:hover,\n  .thread-ui-shell .thread-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-composer-chip-button:hover,\n  .thread-ui-shell .thread-composer-menu-item:hover,\n  .thread-ui-shell .thread-composer-panel-button:hover,\n  .thread-ui-shell .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell .thread-graph-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-graph-composer-chip-button:hover,\n  .thread-ui-shell .thread-graph-composer-menu-item:hover,\n  .thread-ui-shell .thread-graph-composer-panel-button:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-icon-button {\n  background: var(--theme-muted) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button,\n.thread-ui-shell.dark .thread-composer-icon-button,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button,\n.thread-ui-shell.dark .thread-graph-composer-icon-button {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(203 213 225) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:active,\n.thread-ui-shell.dark .thread-composer-icon-button:active,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:active,\n.thread-ui-shell.dark .thread-graph-composer-icon-button:active {\n  background: #2b313d !important;\n  color: rgb(241 245 249) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-composer-icon-button:hover,\n  .thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-graph-composer-icon-button:hover {\n    background: #2b313d !important;\n    color: rgb(241 245 249) !important;\n  }\n}\n.thread-ui-shell .thread-composer-menu,\n.thread-ui-shell .thread-graph-composer-menu {\n  border-radius: 12px;\n  border-color: var(--theme-border) !important;\n  background: color-mix(in srgb, var(--theme-panel) 88%, transparent) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16);\n  z-index: 80;\n}\n.thread-ui-shell [data-composer-menu-surface=true] {\n  border-color: var(--theme-border) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16) !important;\n}\n.thread-ui-shell .thread-graph-composer-menu {\n  max-height: min(27rem, calc(100svh - 8rem));\n  overflow: auto !important;\n}\n.thread-ui-shell .thread-composer-menu-surface {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  min-width: 0;\n  box-sizing: border-box;\n  overflow: auto;\n  overscroll-behavior: contain;\n  z-index: 100;\n}\n.thread-composer-menu-surface::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: var(--theme-border) !important;\n  background: var(--theme-panel) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input, textarea)::placeholder {\n  color: var(--theme-fg-muted) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select):focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 38%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.border-sky-300\\/35, .border-emerald-400\\/45) {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 24%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.bg-sky-300\\/10, .bg-sky-300\\/12, .bg-emerald-400\\/12) {\n  background: color-mix(in oklch, var(--theme-accent-solid) 8%, var(--theme-panel)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(190 18 60) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(146 64 14) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-composer-menu,\n.thread-ui-shell.dark .thread-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-graph-composer-menu,\n.thread-ui-shell.dark .thread-graph-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark [data-composer-menu-surface=true],\n.thread-ui-shell[data-theme-effective=dark] [data-composer-menu-surface=true],\n:root[data-theme-effective=dark] .thread-ui-shell [data-composer-menu-surface=true],\n.thread-ui-shell.dark [data-composer-menu-surface=true] {\n  border-color: color-mix(in srgb, var(--theme-border) 80%, transparent) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: 0 18px 48px rgb(0 0 0 / 0.28) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: #303642 !important;\n  background: #11141a !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(254 205 211) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(253 230 138) !important;\n}\n.thread-ui-shell .thread-composer-plan-toggle-active,\n.thread-ui-shell .thread-graph-composer-plan-toggle-active {\n  border-color: oklch(0.76 0.17 88 / 0.72) !important;\n  background:\n    linear-gradient(\n      135deg,\n      oklch(0.78 0.16 86 / 0.26),\n      oklch(0.64 0.12 190 / 0.2)),\n    var(--theme-accent-soft) !important;\n  color: oklch(0.92 0.09 92) !important;\n  box-shadow:\n    0 0 0 1px oklch(0.78 0.16 86 / 0.22),\n    0 0 18px oklch(0.78 0.16 86 / 0.28),\n    inset 0 0 0 1px oklch(0.95 0.04 90 / 0.16) !important;\n}\n.thread-ui-shell .thread-jump-latest-cluster {\n  position: absolute;\n  right: 4px;\n  bottom: 4px;\n  left: 4px;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n  pointer-events: none;\n}\n.thread-ui-shell .thread-jump-latest-cluster.has-pane-switch {\n  justify-content: space-between;\n}\n.thread-ui-shell .thread-jump-panes {\n  display: flex;\n  min-width: 0;\n  gap: 5px;\n}\n.thread-ui-shell .thread-jump-extra {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-jump-nav {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 1px;\n  height: 30px;\n  padding: 2px;\n  border: 1px solid color-mix(in srgb, var(--theme-border-strong) 70%, transparent);\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--theme-panel) 84%, transparent);\n  color: var(--theme-fg-soft);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  backdrop-filter: blur(14px) saturate(130%);\n  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-jump-nav > button {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 24px;\n  border: 0;\n  border-radius: 999px;\n  background: transparent;\n  color: inherit;\n  transition: background-color 150ms ease, color 150ms ease;\n}\n.thread-ui-shell .thread-jump-nav > button svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav > button:hover:not(:disabled) {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-jump-nav > button:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-ui-shell .thread-jump-nav > button:disabled {\n  opacity: 0.32;\n  cursor: default;\n}\n.thread-ui-shell .thread-jump-nav > button[hidden] {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav:not(:has(> button:not([hidden]))) {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  width: auto;\n  height: 24px;\n  margin-left: 3px;\n  padding: 0 9px 0 7px;\n  font-size: 12px;\n}\n.thread-ui-shell .thread-jump-latest-label {\n  line-height: 1;\n}\n.thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest {\n  background: color-mix(in oklch, var(--theme-accent-solid) 16%, transparent);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--theme-accent-solid) 38%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest:hover {\n    background: color-mix(in oklch, var(--theme-accent-solid) 26%, transparent);\n  }\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-jump-nav {\n    height: 36px;\n  }\n  .thread-ui-shell .thread-jump-nav > button {\n    width: 40px;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n    width: auto;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > .thread-jump-turn {\n    display: none;\n  }\n  .thread-ui-shell .thread-jump-nav > button::after {\n    content: "";\n    position: absolute;\n    inset: -6px -4px;\n  }\n}\n@media (prefers-reduced-transparency: reduce) {\n  .thread-ui-shell .thread-jump-nav {\n    background: var(--theme-panel);\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n  }\n}\n.thread-ui-shell .ui-action-primary {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.thread-ui-shell .ui-action-primary:active {\n  background: var(--theme-accent-solid-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .ui-action-primary:hover {\n    background: var(--theme-accent-solid-hover);\n  }\n}\n.thread-ui-shell .ui-action-info {\n  background: oklch(0.46 0.1 235);\n  color: oklch(0.98 0.005 235);\n}\n.thread-ui-shell .ui-action-danger {\n  background: oklch(0.56 0.16 25);\n  color: oklch(0.98 0.005 25);\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger {\n  border: 1px solid var(--theme-border) !important;\n  background: var(--theme-muted) !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-graph-composer-send-button.ui-action-danger {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger:active,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-send-button.ui-action-danger:hover,\n  .thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-empty-surface,\n.thread-ui-shell .timeline-pending-card,\n.thread-ui-shell .timeline-note-card,\n.thread-ui-shell .timeline-activity-card,\n.thread-ui-shell .timeline-live-plan-card,\n.thread-ui-shell .timeline-question-section,\n.thread-ui-shell .timeline-live-plan-step,\n.thread-ui-shell .timeline-detail-row {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .prose,\n.thread-ui-shell .prose :where(p, li, strong, code, pre, blockquote) {\n  color: inherit;\n}\n.thread-ui-shell .prose img {\n  max-width: min(28rem, 100%);\n  height: auto;\n  border-radius: 10px;\n  border: 1px solid var(--theme-border);\n  box-shadow: 0 12px 35px oklch(0.22 0.024 255 / 0.14);\n  margin-top: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.thread-ui-shell .thread-graph-plan-card {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(241 245 249);\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-step {\n  border-color: rgb(48 54 66);\n  background: #181b23;\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-plan-explanation {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-plan-badge {\n  border-color: transparent;\n  background: rgb(56 189 248 / 0.12);\n  color: rgb(186 230 253);\n  box-shadow: none;\n  text-transform: uppercase;\n  letter-spacing: 0.16em;\n}\n.thread-ui-shell .thread-graph-plan-status {\n  height: 1.75rem;\n  min-width: 1.75rem;\n  padding: 0;\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-status.is-completed {\n  background: rgb(52 211 153 / 0.14);\n  color: rgb(167 243 208);\n}\n.thread-ui-shell .thread-graph-plan-status.is-running {\n  background: rgb(56 189 248 / 0.14);\n  color: rgb(186 230 253);\n}\n.thread-ui-shell .thread-graph-plan-status.is-pending,\n.thread-ui-shell .thread-graph-plan-status.is-unknown {\n  background: #2b313d;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .thread-graph-plan-status.is-failed {\n  background: rgb(251 113 133 / 0.14);\n  color: rgb(254 205 211);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step {\n  border-color: rgb(226 232 240);\n  background: rgb(255 255 255);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-explanation {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-badge {\n  background: rgb(14 165 233 / 0.1);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-completed {\n  background: rgb(16 185 129 / 0.12);\n  color: rgb(4 120 87);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-running {\n  background: rgb(14 165 233 / 0.12);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-pending,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-unknown {\n  background: rgb(226 232 240);\n  color: rgb(71 85 105);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-failed {\n  background: rgb(244 63 94 / 0.12);\n  color: rgb(190 18 60);\n}\n.thread-ui-shell .thread-graph-event {\n  background: transparent !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-event-card {\n  background: var(--theme-surface) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-plan-card,\n.thread-ui-shell .thread-graph-plan-step,\n.thread-ui-shell .thread-graph-plan-step-text {\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step-text {\n  color: rgb(15 23 42) !important;\n}\n.thread-ui-shell :is(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) {\n  backdrop-filter: blur(18px) saturate(125%);\n  -webkit-backdrop-filter: blur(18px) saturate(125%);\n}\n.thread-ui-shell [data-slash-row][data-active] {\n  background: var(--theme-hover);\n  box-shadow: inset 0 0 0 1px var(--theme-accent-border, var(--theme-border-strong));\n}\n@media (min-width: 640px) {\n  .thread-ui-shell .thread-graph-scroll-container {\n    -webkit-mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n    mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n  }\n}\n');
 
 // src/styles/export-dialog.css
 styleInject('.thread-export-dialog-root {\n  --export-bg: rgb(248 250 252);\n  --export-panel: rgb(255 255 255);\n  --export-surface: rgb(241 245 249);\n  --export-surface-strong: rgb(226 232 240);\n  --export-border: rgb(203 213 225);\n  --export-fg: rgb(15 23 42);\n  --export-fg-soft: rgb(51 65 85);\n  --export-fg-muted: rgb(100 116 139);\n  --export-accent: rgb(217 119 6);\n  --export-accent-bg: rgb(254 243 199);\n  --export-accent-border: rgb(251 191 36);\n  --export-shadow: rgb(15 23 42 / 0.16);\n  color: var(--export-fg);\n  position: fixed;\n  inset: 0;\n  z-index: 96;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  overflow: hidden;\n  padding: 0;\n}\n.thread-export-dialog-root.thread-ui-theme-dark,\n.thread-export-dialog-root[data-theme-effective=dark] {\n  --export-bg: #12151c;\n  --export-panel: #181d25;\n  --export-surface: #1d222c;\n  --export-surface-strong: #262c38;\n  --export-border: #343b48;\n  --export-fg: rgb(241 245 249);\n  --export-fg-soft: rgb(203 213 225);\n  --export-fg-muted: rgb(148 163 184);\n  --export-accent: rgb(245 158 11);\n  --export-accent-bg: rgb(245 158 11 / 0.16);\n  --export-accent-border: rgb(245 158 11 / 0.34);\n  --export-shadow: rgb(0 0 0 / 0.36);\n}\n.thread-export-dialog-backdrop {\n  background: color-mix(in oklch, var(--export-bg) 68%, transparent);\n}\n.thread-export-dialog-root.thread-ui-theme-dark .thread-export-dialog-backdrop,\n.thread-export-dialog-root[data-theme-effective=dark] .thread-export-dialog-backdrop {\n  background: rgb(2 6 23 / 0.74);\n}\n.thread-export-dialog-panel {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  width: 100%;\n  max-width: 42rem;\n  flex-direction: column;\n  border-color: var(--export-border);\n  background: var(--export-panel);\n  box-shadow: 0 26px 80px var(--export-shadow);\n  max-height: calc(100% - max(env(safe-area-inset-top), var(--android-safe-area-top, 0px)) - max(0.75rem, env(safe-area-inset-bottom), var(--android-safe-area-bottom, 0px)));\n}\n.thread-export-dialog-header,\n.thread-export-dialog-footer,\n.thread-export-dialog-box-header {\n  border-color: var(--export-border);\n}\n.thread-export-dialog-title,\n.thread-export-dialog-strong,\n.thread-export-dialog-body-text {\n  color: var(--export-fg);\n}\n.thread-export-dialog-subtitle,\n.thread-export-dialog-status-pill {\n  color: var(--export-fg-muted);\n}\n.thread-export-dialog-icon-button,\n.thread-export-dialog-secondary-button,\n.thread-export-dialog-segment,\n.thread-export-dialog-box,\n.thread-export-dialog-status-pill {\n  border-color: var(--export-border);\n  background: var(--export-surface);\n}\n.thread-export-dialog-segment,\n.thread-export-dialog-box {\n  background: color-mix(in oklch, var(--export-surface) 72%, var(--export-panel));\n}\n.thread-export-dialog-icon-button,\n.thread-export-dialog-secondary-button {\n  color: var(--export-fg-soft);\n}\n.thread-export-dialog-icon-button:active:not(:disabled),\n.thread-export-dialog-secondary-button:active:not(:disabled),\n.thread-export-dialog-turn-row:active {\n  background: var(--export-surface-strong);\n  color: var(--export-fg);\n}\n@media (hover: hover) {\n  .thread-export-dialog-icon-button:hover:not(:disabled),\n  .thread-export-dialog-secondary-button:hover:not(:disabled),\n  .thread-export-dialog-turn-row:hover {\n    background: var(--export-surface-strong);\n    color: var(--export-fg);\n  }\n}\n.thread-export-dialog-muted-action {\n  color: var(--export-fg-muted);\n}\n.thread-export-dialog-muted-action:active {\n  color: var(--export-fg);\n}\n@media (hover: hover) {\n  .thread-export-dialog-muted-action:hover {\n    color: var(--export-fg);\n  }\n}\n.thread-export-dialog-root .ui-status-warning {\n  border: 1px solid var(--export-accent-border);\n  background: var(--export-accent-bg);\n  color: color-mix(in oklch, var(--export-accent) 72%, var(--export-fg));\n}\n.thread-export-dialog-checkbox {\n  accent-color: var(--export-accent);\n}\n.thread-export-dialog-turn-row {\n  color: var(--export-fg-soft);\n}\n@media (max-width: 639px) {\n  .thread-export-dialog-panel {\n    position: fixed;\n    right: 0;\n    bottom: 0;\n    left: 0;\n    width: 100%;\n    max-width: none;\n    border-bottom-right-radius: 0;\n    border-bottom-left-radius: 0;\n    transform: translateZ(0);\n  }\n}\n@media (min-width: 640px) {\n  .thread-export-dialog-root {\n    align-items: center;\n    padding: 1.5rem;\n  }\n}\n.thread-export-dialog-root.thread-ui-theme-dark,\n.thread-export-dialog-root[data-theme-effective=dark] {\n  --export-bg: #12110c;\n  --export-panel: #1e1d17;\n  --export-surface: #25241e;\n  --export-surface-strong: #302f27;\n  --export-border: #3c3a30;\n  --export-fg: #e9e7df;\n  --export-fg-soft: #ccc9bc;\n  --export-fg-muted: #999587;\n}\n.thread-export-dialog-segment {\n  display: flex;\n  flex-wrap: wrap;\n  border: 0;\n  gap: 4px;\n  border-radius: 8px;\n}\n.thread-export-dialog-panel {\n  border-radius: 16px;\n}\n.thread-export-dialog-box,\n.thread-export-dialog-box-header {\n  border-radius: 8px;\n}\n.public-transcript {\n  min-height: 100vh;\n  background: var(--theme-bg);\n  color: var(--theme-fg);\n  font-family: var(--font-sans,ui-sans-serif,system-ui,sans-serif);\n}\n.public-transcript-content {\n  max-width: 56rem;\n  margin: 0 auto;\n  padding: 24px 20px 48px;\n}\n.public-transcript-header {\n  padding-bottom: 20px;\n  margin-bottom: 20px;\n  border-bottom: 1px solid var(--theme-border);\n}\n.public-transcript-header h1 {\n  font-size: 20px;\n  font-weight: 600;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n.public-transcript-header p {\n  margin-top: 6px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.public-transcript-turn {\n  padding: 8px 0 20px;\n}\n.public-transcript-turn > .thread-graph-message + .thread-graph-message {\n  margin-top: 12px;\n}\n.public-transcript .thread-graph-message-stack.is-assistant {\n  width: 100%;\n}\n.public-transcript img {\n  max-width: 100%;\n  object-fit: contain;\n}\n.public-transcript .thread-graph-code-block {\n  overflow-wrap: anywhere;\n}\n.public-transcript .thread-graph-code-block pre {\n  white-space: pre-wrap;\n}\n@media (max-width: 639px) {\n  .public-transcript-content {\n    padding: 16px 12px 32px;\n  }\n}\n@media print {\n  @page {\n    size: A4;\n    margin: 12mm 10mm;\n  }\n  html,\n  body {\n    height: auto !important;\n    overflow: visible !important;\n  }\n  .public-transcript {\n    min-height: 0;\n    print-color-adjust: exact;\n    -webkit-print-color-adjust: exact;\n  }\n  .public-transcript-content {\n    max-width: none;\n    padding: 0;\n  }\n  .public-transcript-turn,\n  .public-transcript .thread-graph-message,\n  .public-transcript .thread-graph-message-bubble {\n    break-inside: auto;\n  }\n  .public-transcript .thread-graph-worked-summary,\n  .public-transcript .thread-graph-message-time-row,\n  .public-transcript h1,\n  .public-transcript h2,\n  .public-transcript h3 {\n    break-after: avoid;\n  }\n  .public-transcript p,\n  .public-transcript li {\n    orphans: 3;\n    widows: 3;\n  }\n  .public-transcript img,\n  .public-transcript tr {\n    break-inside: avoid;\n  }\n  .public-transcript .thread-graph-code-block {\n    box-decoration-break: clone;\n  }\n}\n.thread-export-dialog-root.matter-actions-dialog {\n  --export-bg: oklch(0.915 0.007 145);\n  --export-panel: oklch(0.946 0.006 145);\n  --export-surface: oklch(0.929 0.006 145);\n  --export-surface-strong: oklch(0.875 0.008 145);\n  --export-border: oklch(0.83 0.008 145);\n  --export-fg: #121416;\n  --export-fg-soft: #5b6269;\n  --export-fg-muted: #5d6972;\n  --export-accent: #007a49;\n  --export-accent-bg: #e5f8f0;\n  --export-accent-border: #bee9d8;\n  --theme-bg: var(--export-panel);\n  --theme-border: var(--export-border);\n  font-family:\n    "DM Sans",\n    ui-sans-serif,\n    system-ui,\n    "PingFang SC",\n    "Hiragino Sans GB",\n    "Microsoft YaHei",\n    "Noto Sans CJK SC",\n    "Noto Sans SC",\n    sans-serif;\n}\n.thread-export-dialog-root.matter-actions-dialog[data-theme-effective=dark] {\n  --export-bg: #0c0f11;\n  --export-panel: #0f1317;\n  --export-surface: #141a1f;\n  --export-surface-strong: #202a30;\n  --export-border: #263038;\n  --export-fg: #f4f7f6;\n  --export-fg-soft: #a7b0b7;\n  --export-fg-muted: #a7b3bc;\n  --export-accent: #00cc76;\n  --export-accent-bg: #102b23;\n  --export-accent-border: #215240;\n  color-scheme: dark;\n}\n.matter-actions-dialog .thread-export-dialog-panel {\n  max-width: 540px;\n  border-radius: 14px;\n  overflow: hidden;\n}\n.thread-export-dialog-root.matter-actions-dialog .thread-export-dialog-panel {\n  background: var(--export-panel);\n  color: var(--export-fg);\n}\n.thread-export-dialog-root.matter-actions-dialog :is(.thread-export-dialog-box, .thread-export-dialog-box-header, .thread-export-dialog-secondary-button) {\n  background: var(--export-surface);\n  border-color: var(--export-border);\n  color: var(--export-fg);\n}\n.matter-share-scope {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 12px 0;\n  border-bottom: 1px solid var(--export-border);\n  font-size: 13px;\n}\n.matter-share-scope :is(input[type=checkbox], input[type=radio]) {\n  margin-top: 3px;\n  width: 16px;\n  height: 16px;\n}\n.matter-share-scope small {\n  display: block;\n  margin-top: 4px;\n  color: var(--export-fg-soft);\n  line-height: 1.5;\n}\n.matter-share-scopes {\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.matter-share-scopes legend {\n  padding: 0;\n  font-size: 12px;\n  color: var(--export-fg-soft);\n}\n.matter-share-scopes .matter-share-scope {\n  min-height: 44px;\n  cursor: pointer;\n}\n.matter-share-scopes .matter-share-scope:has(input:disabled) {\n  cursor: default;\n}\n.matter-share-scopes .matter-share-new-threads {\n  padding-left: 26px;\n}\n.matter-actions-dialog .thread-export-dialog-backdrop {\n  background: rgb(12 18 22 / 32%);\n  backdrop-filter: blur(3px);\n}\n.matter-actions-dialog .thread-export-dialog-header {\n  padding: 20px 22px 16px;\n}\n.matter-actions-dialog .thread-export-dialog-title {\n  font-size: 16px;\n  font-weight: 600;\n  letter-spacing: -.02em;\n}\n.matter-actions-dialog .thread-export-dialog-subtitle {\n  font-size: 12px;\n  line-height: 1.6;\n}\n.matter-actions-dialog .thread-export-dialog-icon-button {\n  width: 28px;\n  height: 28px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n}\n.matter-actions-dialog .thread-export-dialog-footer {\n  padding: 14px 22px;\n  background: var(--export-surface);\n}\n.matter-actions-dialog :is(.thread-export-dialog-secondary-button, .matter-dialog-primary) {\n  border-radius: 7px;\n  font-size: 12px;\n  padding: 8px 12px;\n}\n.matter-actions-dialog .thread-export-dialog-footer :is(.thread-export-dialog-secondary-button, .matter-dialog-primary) {\n  white-space: nowrap;\n}\n.matter-actions-dialog .matter-dialog-primary {\n  border: 1px solid var(--export-accent);\n  background: var(--export-accent);\n  color: #fdfdfd;\n}\n.matter-actions-dialog[data-theme-effective=dark] .matter-dialog-primary {\n  color: #082016;\n}\n.matter-actions-dialog :is(input:not([type=checkbox]):not([type=radio]), select) {\n  background: var(--export-panel);\n  border: 1px solid var(--export-border);\n  border-radius: 7px;\n  color: var(--export-fg);\n  min-height: 36px;\n  font-size: 13px;\n}\n.matter-actions-dialog :is(input[type=radio], input[type=checkbox]) {\n  accent-color: var(--export-accent);\n}\n.matter-actions-dialog :is(button, input, select):focus-visible {\n  outline: 2px solid var(--export-accent);\n  outline-offset: 2px;\n}\n.matter-actions-dialog button:disabled {\n  opacity: .5;\n}\n.matter-export-options {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 13px;\n}\n.matter-export-options > p {\n  border: 0;\n  background: transparent;\n  padding: 0 2px;\n}\n.matter-sharing-unavailable {\n  display: flex;\n  align-items: flex-start;\n  gap: 12px;\n  padding: 18px 0;\n  font-size: 13px;\n  line-height: 1.7;\n  color: var(--export-fg-soft);\n}\n.matter-sharing-unavailable svg {\n  flex-shrink: 0;\n  margin-top: 2px;\n  color: var(--export-fg-muted);\n}\n.matter-actions-dialog .thread-public-links {\n  font-size: 13px;\n}\n.matter-actions-dialog .thread-public-link-create {\n  background: var(--export-accent);\n  border-color: var(--export-accent);\n  color: #fdfdfd;\n}\n.matter-actions-dialog[data-theme-effective=dark] .thread-public-link-create {\n  color: #082016;\n}\n.matter-actions-dialog .thread-public-link-create:active:not(:disabled) {\n  background: var(--export-accent);\n  filter: brightness(.95);\n  color: #fdfdfd;\n}\n@media (hover: hover) {\n  .matter-actions-dialog .thread-public-link-create:hover:not(:disabled) {\n    background: var(--export-accent);\n    filter: brightness(.95);\n    color: #fdfdfd;\n  }\n}\n.matter-actions-dialog[data-theme-effective=dark] .thread-public-link-create:active:not(:disabled) {\n  color: #082016;\n}\n@media (hover: hover) {\n  .matter-actions-dialog[data-theme-effective=dark] .thread-public-link-create:hover:not(:disabled) {\n    color: #082016;\n  }\n}\n.matter-actions-dialog .thread-public-link-create:disabled {\n  background: var(--export-surface-strong);\n  color: var(--export-fg-soft);\n  border-color: var(--export-border);\n  opacity: 1;\n}\n.thread-public-link-options {\n  min-width: 0;\n  border: 0;\n  padding: 0;\n  margin: 0;\n  color: var(--export-fg);\n}\n.thread-public-link-options legend {\n  font-size: 13px;\n  font-weight: 600;\n  margin-bottom: 10px;\n}\n.thread-public-link-scope {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px 20px;\n  font-size: 13px;\n}\n.thread-public-link-scope label,\n.thread-public-link-turns > label,\n.thread-public-link-live {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  cursor: pointer;\n}\n.thread-public-link-options input {\n  accent-color: var(--export-accent);\n  margin: 3px 0 0;\n  flex-shrink: 0;\n}\n.thread-public-link-turns {\n  margin-top: 12px;\n  max-height: 230px;\n  overflow: auto;\n  border-block: 1px solid var(--export-border);\n}\n.thread-public-link-selection {\n  display: flex;\n  justify-content: space-between;\n  padding: 9px 0;\n  font-size: 12px;\n  color: var(--export-fg-soft);\n}\n.thread-public-link-selection button {\n  color: var(--export-accent);\n}\n.thread-public-link-turns > label {\n  padding: 9px 4px;\n  border-radius: 6px;\n  font-size: 12px;\n}\n.thread-public-link-turns > label:active {\n  background: var(--export-surface-strong);\n}\n@media (hover: hover) {\n  .thread-public-link-turns > label:hover {\n    background: var(--export-surface-strong);\n  }\n}\n.thread-public-link-turns > label > span {\n  min-width: 0;\n}\n.thread-public-link-turns strong {\n  font-weight: 500;\n}\n.thread-public-link-turns label span span {\n  display: block;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  color: var(--export-fg-soft);\n  margin-top: 3px;\n}\n.thread-public-link-live {\n  margin-top: 18px;\n  padding-top: 14px;\n  border-top: 1px solid var(--export-border);\n  font-size: 13px;\n}\n.thread-public-link-live strong {\n  display: block;\n  font-weight: 500;\n}\n.thread-public-link-live span span {\n  display: block;\n  margin-top: 5px;\n  font-size: 12px;\n  line-height: 1.6;\n  color: var(--export-fg-soft);\n}\n@media (max-width: 639px) {\n  .matter-actions-dialog .thread-export-dialog-panel {\n    max-width: none;\n    border-radius: 14px 14px 0 0;\n  }\n  .matter-actions-dialog .thread-export-dialog-footer {\n    padding-bottom: max(16px, env(safe-area-inset-bottom));\n  }\n}\n');
@@ -4594,8 +4594,728 @@ function reasoningEffortColor(effort, index = 0, count = 1) {
   return REASONING_EFFORT_COLORS[at];
 }
 
+// src/components/timeline/TurnModels.tsx
+import { useRef as useRef3, useState as useState3 } from "react";
+import { Repeat } from "lucide-react";
+
+// src/components/timeline/TokenMetricIcon.tsx
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+function TokenMetricIcon({ speed = false }) {
+  return /* @__PURE__ */ jsx("svg", { viewBox: "0 0 20 20", width: "14", height: "14", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", className: "thread-token-metric-icon", children: speed ? /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx("path", { d: "M1.5 6h4m-4 4h3m-2 4h3" }),
+    /* @__PURE__ */ jsx("path", { d: "m12 3.5 5.5 3.25v6.5L12 16.5l-5.5-3.25v-6.5Z" }),
+    /* @__PURE__ */ jsx("path", { d: "m13 7.5-2 3h3l-2 3" })
+  ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx("path", { d: "m10 2.5 7 4-7 4-7-4Z" }),
+    /* @__PURE__ */ jsx("path", { d: "m3 10 7 4 7-4M3 13.5l7 4 7-4" })
+  ] }) });
+}
+
+// src/components/timeline/TokenUsageCost.tsx
+import { useRef as useRef2, useState as useState2 } from "react";
+import {
+  DollarSign,
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  Database,
+  Brain,
+  Save
+} from "lucide-react";
+
+// src/components/timeline/tokenFormatting.tsx
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState
+} from "react";
+import { Fragment as Fragment2, jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+function TokenInIcon() {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsxs2(
+    "svg",
+    {
+      "aria-hidden": "true",
+      viewBox: "0 0 16 16",
+      className: "h-3.5 w-3.5 fill-none stroke-current",
+      strokeWidth: "1.7",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      children: [
+        /* @__PURE__ */ jsx2("path", { d: "M8 2.75v8" }),
+        /* @__PURE__ */ jsx2("path", { d: "m4.75 7.5 3.25 3.25L11.25 7.5" })
+      ]
+    }
+  );
+}
+function TokenOutIcon() {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsxs2(
+    "svg",
+    {
+      "aria-hidden": "true",
+      viewBox: "0 0 16 16",
+      className: "h-3.5 w-3.5 fill-none stroke-current",
+      strokeWidth: "1.7",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      children: [
+        /* @__PURE__ */ jsx2("path", { d: "M8 13.25v-8" }),
+        /* @__PURE__ */ jsx2("path", { d: "m11.25 8.5-3.25-3.25L4.75 8.5" })
+      ]
+    }
+  );
+}
+function TokenCacheIcon() {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsxs2(
+    "svg",
+    {
+      "aria-hidden": "true",
+      viewBox: "0 0 16 16",
+      className: "h-3.5 w-3.5 fill-none stroke-current",
+      strokeWidth: "1.45",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      children: [
+        /* @__PURE__ */ jsx2("path", { d: "M3.25 5.25 8 2.75l4.75 2.5L8 7.75l-4.75-2.5Z" }),
+        /* @__PURE__ */ jsx2("path", { d: "M3.25 8 8 10.5 12.75 8" }),
+        /* @__PURE__ */ jsx2("path", { d: "M3.25 10.75 8 13.25l4.75-2.5" }),
+        /* @__PURE__ */ jsx2("path", { d: "M3.25 5.25v5.5" }),
+        /* @__PURE__ */ jsx2("path", { d: "M12.75 5.25v5.5" })
+      ]
+    }
+  );
+}
+function TokenReasonIcon() {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsxs2(
+    "svg",
+    {
+      "aria-hidden": "true",
+      viewBox: "0 0 16 16",
+      className: "h-3.5 w-3.5 fill-none stroke-current",
+      strokeWidth: "1.45",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      children: [
+        /* @__PURE__ */ jsx2("path", { d: "M6.2 3.2a2.3 2.3 0 0 0-2.95 3.5A2.4 2.4 0 0 0 4.5 11h.2c.25 1.1 1.1 1.8 2.3 1.8h1.8c1.2 0 2.05-.7 2.3-1.8h.2A2.4 2.4 0 0 0 12.75 6.7 2.3 2.3 0 0 0 9.8 3.2" }),
+        /* @__PURE__ */ jsx2("path", { d: "M6.3 6.15c.45-.42 1.02-.65 1.7-.65s1.25.23 1.7.65" }),
+        /* @__PURE__ */ jsx2("path", { d: "M8 5.5v4.75" }),
+        /* @__PURE__ */ jsx2("path", { d: "M6.75 9.05 8 10.25l1.25-1.2" })
+      ]
+    }
+  );
+}
+function formatCompactTokenCount(value) {
+  if (!Number.isFinite(value) || value <= 0) {
+    return "0";
+  }
+  if (value >= 1e9) {
+    const rounded = value >= 1e10 ? Math.round(value / 1e9) : value / 1e9;
+    return `${String(rounded.toFixed(1)).replace(/\.0$/, "")}B`;
+  }
+  if (value >= 1e6) {
+    const rounded = value >= 1e7 ? Math.round(value / 1e6) : value / 1e6;
+    return `${String(rounded.toFixed(1)).replace(/\.0$/, "")}M`;
+  }
+  if (value >= 1e3) {
+    const rounded = value >= 1e4 ? Math.round(value / 1e3) : value / 1e3;
+    return `${String(rounded.toFixed(1)).replace(/\.0$/, "")}K`;
+  }
+  return String(Math.round(value));
+}
+function formatCompactUsd(value) {
+  if (!Number.isFinite(value) || value <= 0) {
+    return "$0";
+  }
+  if (value >= 100) {
+    return `$${Math.round(value)}`;
+  }
+  if (value >= 10) {
+    return `$${String(value.toFixed(1)).replace(/\.0$/, "")}`;
+  }
+  if (value >= 1) {
+    return `$${String(value.toFixed(2)).replace(/0$/, "").replace(/\.$/, "")}`;
+  }
+  if (value >= 0.1) {
+    return `$${value.toFixed(2)}`;
+  }
+  if (value >= 0.01) {
+    return `$${value.toFixed(3)}`;
+  }
+  if (value >= 1e-3) {
+    return `$${value.toFixed(4)}`;
+  }
+  return "<$0.001";
+}
+function formatDetailedUsd(value) {
+  if (!Number.isFinite(value) || value <= 0) {
+    return "$0.0000";
+  }
+  return `$${value.toFixed(4)}`;
+}
+function proportionalOutputUsd(totalOutputUsd, outputTokens, sliceTokens) {
+  const outputUsdValue = totalOutputUsd ?? null;
+  if (!Number.isFinite(outputUsdValue ?? NaN) || outputUsdValue === null || outputTokens <= 0 || sliceTokens <= 0) {
+    return null;
+  }
+  return outputUsdValue * sliceTokens / outputTokens;
+}
+function buildTurnTokenDetails(turn) {
+  const usage = turn.tokenUsage?.total;
+  if (!usage) {
+    return [];
+  }
+  const nonCachedInputTokens = Math.max(
+    usage.inputTokens - usage.cachedInputTokens - (usage.cacheWriteInputTokens ?? 0),
+    0
+  );
+  const cachedInputTokens = Math.max(usage.cachedInputTokens, 0);
+  const cacheWriteInputTokens = Math.max(
+    usage.cacheWriteInputTokens ?? 0,
+    0
+  );
+  const reasoningOutputTokens = Math.max(usage.reasoningOutputTokens, 0);
+  const nonReasoningOutputTokens = Math.max(
+    usage.outputTokens - reasoningOutputTokens,
+    0
+  );
+  const details = [
+    nonCachedInputTokens > 0 ? {
+      id: "in",
+      label: translate("chat.uncachedInput"),
+      tokenCompactValue: formatCompactTokenCount(nonCachedInputTokens),
+      tokenRawValue: nonCachedInputTokens,
+      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(turn.priceEstimate.inputUsd) : "--",
+      usdRawValue: turn.priceEstimate?.inputUsd ?? null,
+      className: "token-badge-in",
+      icon: /* @__PURE__ */ jsx2(TokenInIcon, {})
+    } : null,
+    cachedInputTokens > 0 ? {
+      id: "cache",
+      label: translate("chat.cacheRead"),
+      tokenCompactValue: formatCompactTokenCount(cachedInputTokens),
+      tokenRawValue: cachedInputTokens,
+      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(turn.priceEstimate.cachedInputUsd) : "--",
+      usdRawValue: turn.priceEstimate?.cachedInputUsd ?? null,
+      className: "token-badge-cache",
+      icon: /* @__PURE__ */ jsx2(TokenCacheIcon, {})
+    } : null,
+    cacheWriteInputTokens > 0 ? {
+      id: "cache-write",
+      label: translate("chat.cacheWrite"),
+      tokenCompactValue: formatCompactTokenCount(cacheWriteInputTokens),
+      tokenRawValue: cacheWriteInputTokens,
+      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(turn.priceEstimate.cacheWriteInputUsd ?? 0) : "--",
+      usdRawValue: turn.priceEstimate?.cacheWriteInputUsd ?? null,
+      className: "token-badge-cache",
+      icon: /* @__PURE__ */ jsx2(TokenCacheIcon, {})
+    } : null,
+    nonReasoningOutputTokens > 0 ? {
+      id: "out",
+      label: translate("chat.output"),
+      tokenCompactValue: formatCompactTokenCount(nonReasoningOutputTokens),
+      tokenRawValue: nonReasoningOutputTokens,
+      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(
+        proportionalOutputUsd(
+          turn.priceEstimate.outputUsd,
+          Math.max(usage.outputTokens, 0),
+          nonReasoningOutputTokens
+        ) ?? 0
+      ) : "--",
+      usdRawValue: proportionalOutputUsd(
+        turn.priceEstimate?.outputUsd,
+        Math.max(usage.outputTokens, 0),
+        nonReasoningOutputTokens
+      ),
+      className: "token-badge-out",
+      icon: /* @__PURE__ */ jsx2(TokenOutIcon, {})
+    } : null,
+    reasoningOutputTokens > 0 ? {
+      id: "reason",
+      label: translate("chat.reasoning"),
+      tokenCompactValue: formatCompactTokenCount(reasoningOutputTokens),
+      tokenRawValue: reasoningOutputTokens,
+      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(
+        proportionalOutputUsd(
+          turn.priceEstimate.outputUsd,
+          Math.max(usage.outputTokens, 0),
+          reasoningOutputTokens
+        ) ?? 0
+      ) : "--",
+      usdRawValue: proportionalOutputUsd(
+        turn.priceEstimate?.outputUsd,
+        Math.max(usage.outputTokens, 0),
+        reasoningOutputTokens
+      ),
+      className: "token-badge-reason",
+      icon: /* @__PURE__ */ jsx2(TokenReasonIcon, {})
+    } : null
+  ];
+  return details.filter((detail) => detail !== null);
+}
+function buildTurnPriceBadge(turn) {
+  return {
+    label: turn.priceEstimate ? formatCompactUsd(turn.priceEstimate.totalUsd) : "--",
+    title: turn.priceEstimate === null || turn.priceEstimate === void 0 ? translate("chat.priceEstimateUnavailableForThisModel") : translate("chat.estimatedCost", { value1: formatDetailedUsd(turn.priceEstimate.totalUsd) }),
+    className: turn.priceEstimate ? "token-badge-total" : "token-badge-empty"
+  };
+}
+var TURN_HEADER_BADGE_CLASS_NAME = "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-normal leading-none sm:text-[11px]";
+function TurnTokenSummary({ turn }) {
+  const { locale: i18nLocale } = useI18n();
+  const details = buildTurnTokenDetails(turn);
+  const priceBadge = buildTurnPriceBadge(turn);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isDesktopOpen, setIsDesktopOpen] = useState(false);
+  const [mobilePopoverShift, setMobilePopoverShift] = useState(0);
+  const containerRef = useRef(null);
+  const desktopPriceRef = useRef(null);
+  const mobilePopoverRef = useRef(null);
+  useLayoutEffect(() => {
+    if (!isMobileOpen || details.length === 0) {
+      setMobilePopoverShift(0);
+      return;
+    }
+    const updatePopoverShift = () => {
+      const anchor = containerRef.current;
+      const popover = mobilePopoverRef.current;
+      if (!anchor || !popover) {
+        return;
+      }
+      const anchorRect = anchor.getBoundingClientRect();
+      const popoverWidth = popover.offsetWidth || popover.getBoundingClientRect().width;
+      if (popoverWidth <= 0) {
+        return;
+      }
+      const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+      const viewportPadding = 12;
+      const desiredLeft = anchorRect.left + anchorRect.width / 2 - popoverWidth / 2;
+      const minLeft = viewportPadding;
+      const maxLeft = Math.max(
+        minLeft,
+        viewportWidth - viewportPadding - popoverWidth
+      );
+      const clampedLeft = Math.min(Math.max(desiredLeft, minLeft), maxLeft);
+      setMobilePopoverShift(Math.round(clampedLeft - desiredLeft));
+    };
+    updatePopoverShift();
+    window.addEventListener("resize", updatePopoverShift);
+    return () => {
+      window.removeEventListener("resize", updatePopoverShift);
+    };
+  }, [details.length, isMobileOpen]);
+  useEffect(() => {
+    if (!isMobileOpen && !isDesktopOpen) {
+      return;
+    }
+    const handlePointerDown = (event) => {
+      if (!(event.target instanceof Node)) {
+        return;
+      }
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setIsMobileOpen(false);
+      }
+      if (desktopPriceRef.current && !desktopPriceRef.current.contains(event.target)) {
+        setIsDesktopOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isDesktopOpen, isMobileOpen]);
+  if (!priceBadge && details.length === 0) {
+    return null;
+  }
+  const renderBreakdownPopover = () => /* @__PURE__ */ jsx2("div", { className: "thread-token-popover min-w-[12rem] rounded-2xl border p-2.5 shadow-2xl shadow-black/20 backdrop-blur", children: /* @__PURE__ */ jsx2("div", { className: "space-y-1", children: details.map((detail) => /* @__PURE__ */ jsxs2(
+    "div",
+    {
+      className: "thread-token-popover-row flex items-center justify-between gap-3 rounded-xl border px-2.5 py-1.5 text-[11px]",
+      title: translate("chat.tokens", { value1: detail.label, value2: detail.tokenRawValue }),
+      children: [
+        /* @__PURE__ */ jsxs2("span", { className: "thread-token-popover-text inline-flex min-w-0 items-center gap-2", children: [
+          /* @__PURE__ */ jsx2("span", { className: "inline-flex shrink-0", children: detail.icon }),
+          /* @__PURE__ */ jsx2("span", { className: "thread-token-popover-strong font-medium", children: detail.usdCompactValue })
+        ] }),
+        /* @__PURE__ */ jsx2("span", { className: "thread-token-popover-text shrink-0 font-medium", children: detail.tokenCompactValue })
+      ]
+    },
+    detail.id
+  )) }) });
+  return /* @__PURE__ */ jsxs2(Fragment2, { children: [
+    /* @__PURE__ */ jsxs2("div", { className: "hidden shrink-0 items-center gap-1.5 md:inline-flex", children: [
+      priceBadge ? /* @__PURE__ */ jsxs2(
+        "div",
+        {
+          ref: desktopPriceRef,
+          className: "relative shrink-0",
+          onMouseEnter: () => setIsDesktopOpen(true),
+          onMouseLeave: () => setIsDesktopOpen(false),
+          children: [
+            /* @__PURE__ */ jsx2(
+              "button",
+              {
+                type: "button",
+                "aria-label": translate("chat.showTokenAndPriceDetails"),
+                "aria-expanded": isDesktopOpen,
+                onFocus: () => setIsDesktopOpen(true),
+                onBlur: () => setIsDesktopOpen(false),
+                className: `${TURN_HEADER_BADGE_CLASS_NAME} appearance-none whitespace-nowrap bg-transparent !text-[10px] !font-normal !leading-none transition hover:bg-[var(--theme-hover)] sm:!text-[11px] ${priceBadge.className}`,
+                title: priceBadge.title,
+                children: priceBadge.label
+              }
+            ),
+            isDesktopOpen && details.length > 0 ? /* @__PURE__ */ jsx2("div", { className: "absolute left-1/2 top-full z-30 mt-1.5 -translate-x-1/2", children: renderBreakdownPopover() }) : null
+          ]
+        }
+      ) : null,
+      details.map((detail) => /* @__PURE__ */ jsxs2(
+        "span",
+        {
+          className: `${TURN_HEADER_BADGE_CLASS_NAME} ${detail.className}`,
+          title: translate("chat.tokens_45d08f", { value1: detail.label, value2: detail.usdCompactValue, value3: detail.tokenRawValue }),
+          children: [
+            detail.icon,
+            /* @__PURE__ */ jsx2("span", { className: "thread-token-badge-value font-medium", children: detail.tokenCompactValue })
+          ]
+        },
+        detail.id
+      ))
+    ] }),
+    /* @__PURE__ */ jsxs2("div", { ref: containerRef, className: "relative shrink-0 md:hidden", children: [
+      priceBadge ? /* @__PURE__ */ jsx2(
+        "button",
+        {
+          type: "button",
+          "aria-label": translate("chat.showTokenAndPriceDetails"),
+          "aria-expanded": isMobileOpen,
+          onClick: () => setIsMobileOpen((current) => !current),
+          className: `${TURN_HEADER_BADGE_CLASS_NAME} appearance-none whitespace-nowrap bg-transparent !text-[10px] !font-normal !leading-none transition hover:bg-[var(--theme-hover)] sm:!text-[11px] ${priceBadge.className}`,
+          title: priceBadge.title,
+          children: priceBadge.label
+        }
+      ) : null,
+      isMobileOpen && details.length > 0 ? /* @__PURE__ */ jsx2(
+        "div",
+        {
+          ref: mobilePopoverRef,
+          className: "absolute left-1/2 top-full z-30 mt-1.5",
+          style: {
+            transform: `translateX(${mobilePopoverShift}px) translateX(-50%)`
+          },
+          children: renderBreakdownPopover()
+        }
+      ) : null
+    ] })
+  ] });
+}
+
+// src/components/timeline/TokenUsageCost.tsx
+import { Fragment as Fragment3, jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+function TokenUsageCost({
+  usage,
+  price,
+  readOnly = false,
+  costLabel = translate("chat.aPICost"),
+  detailsNote,
+  tooltipZIndex = 80
+}) {
+  useI18n();
+  const [detailsOpen, setDetailsOpen] = useState2(false);
+  const openAtPointerDown = useRef2(false);
+  const uncachedInput = usage ? Math.max(
+    0,
+    usage.inputTokens - usage.cachedInputTokens - (usage.cacheWriteInputTokens ?? 0)
+  ) : 0;
+  const reasoning = usage ? Math.min(usage.outputTokens, usage.reasoningOutputTokens ?? 0) : 0;
+  const reasoningUsd = usage?.outputTokens && price ? price.outputUsd * reasoning / usage.outputTokens : 0;
+  const hasPrice = price && Number.isFinite(price.totalUsd) && price.totalUsd >= 0;
+  const details = usage ? [
+    {
+      label: translate("chat.uncachedInput"),
+      icon: ArrowDownToLine,
+      value: uncachedInput,
+      usd: price?.inputUsd
+    },
+    {
+      label: translate("chat.cacheRead"),
+      icon: Database,
+      value: usage.cachedInputTokens,
+      usd: price?.cachedInputUsd
+    },
+    ...usage.cacheWriteInputTokens ? [{
+      label: translate("chat.cacheWrite"),
+      icon: Save,
+      value: usage.cacheWriteInputTokens,
+      usd: price?.cacheWriteInputUsd
+    }] : [],
+    {
+      label: translate("chat.output"),
+      icon: ArrowUpFromLine,
+      value: usage.outputTokens - reasoning,
+      usd: price ? price.outputUsd - reasoningUsd : void 0
+    },
+    ...usage.reasoningOutputTokens > 0 ? [
+      {
+        label: translate("chat.reasoning"),
+        icon: Brain,
+        value: reasoning,
+        usd: price ? reasoningUsd : void 0
+      }
+    ] : []
+  ] : [];
+  return /* @__PURE__ */ jsx3("span", { className: "thread-usage-cost", children: hasPrice && readOnly ? /* @__PURE__ */ jsx3("span", { className: "thread-turn-usage-price", children: formatCompactUsd(price.totalUsd) }) : hasPrice || usage && usage.totalTokens > 0 ? /* @__PURE__ */ jsxs3(Tooltip, { open: detailsOpen, onOpenChange: setDetailsOpen, children: [
+    /* @__PURE__ */ jsx3(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx3(
+      "button",
+      {
+        type: "button",
+        className: hasPrice ? "thread-turn-usage-price" : "thread-turn-usage-unavailable",
+        "aria-label": translate("chat.showTokenDetails", { value1: hasPrice ? `${costLabel} ${formatCompactUsd(price.totalUsd)}` : usage ? translate("chat.inputTokensPriceUnknown", { value: formatCompactTokenCount(usage.totalTokens) }) : translate("chat.aPIPriceUnavailable") }),
+        "aria-expanded": detailsOpen,
+        onPointerDown: () => {
+          openAtPointerDown.current = detailsOpen;
+        },
+        onClick: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const pointer = event.detail !== 0;
+          setDetailsOpen(
+            (open) => !(pointer ? openAtPointerDown.current : open)
+          );
+        },
+        children: hasPrice ? formatCompactUsd(price.totalUsd) : usage ? /* @__PURE__ */ jsxs3(Fragment3, { children: [
+          /* @__PURE__ */ jsx3(TokenMetricIcon, {}),
+          formatCompactTokenCount(usage.totalTokens)
+        ] }) : translate("chat.priceUnavailable")
+      }
+    ) }),
+    /* @__PURE__ */ jsxs3(
+      TooltipContent,
+      {
+        side: "top",
+        sideOffset: 6,
+        collisionPadding: 12,
+        className: "thread-usage-details",
+        style: {
+          zIndex: tooltipZIndex,
+          maxWidth: "calc(100vw - 24px)"
+        },
+        children: [
+          /* @__PURE__ */ jsxs3("div", { style: { display: "flex", gap: 12, alignItems: "center", marginBottom: 6 }, children: [
+            /* @__PURE__ */ jsx3(DollarSign, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx3("span", { children: costLabel }),
+            /* @__PURE__ */ jsx3("span", { style: { marginLeft: "auto", fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: hasPrice ? formatCompactUsd(price.totalUsd) : translate("chat.priceUnknownShort") })
+          ] }),
+          usage && /* @__PURE__ */ jsxs3("div", { className: "thread-usage-details-total", style: { display: "flex", justifyContent: "space-between", gap: 12, paddingBottom: 8, marginBottom: 8 }, children: [
+            /* @__PURE__ */ jsx3("span", { children: translate("chat.totalInput") }),
+            /* @__PURE__ */ jsx3("span", { "aria-label": translate("chat.tokens", { value1: translate("chat.totalInput"), value2: usage.inputTokens.toLocaleString(getLocale()) }), title: usage.inputTokens.toLocaleString(getLocale()), style: { fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: formatCompactTokenCount(usage.inputTokens) })
+          ] }),
+          /* @__PURE__ */ jsx3(
+            "div",
+            {
+              style: {
+                display: "grid",
+                // No price: no cost column, rather than a column of dashes.
+                gridTemplateColumns: hasPrice ? "16px minmax(0, 1fr) auto auto" : "16px minmax(0, 1fr) auto",
+                gap: "6px 8px",
+                alignItems: "center",
+                fontVariantNumeric: "tabular-nums"
+              },
+              children: details.map(({ label, icon: Icon, value, usd }) => /* @__PURE__ */ jsxs3("span", { style: { display: "contents" }, children: [
+                /* @__PURE__ */ jsx3(Icon, { size: 14, "aria-hidden": "true" }),
+                /* @__PURE__ */ jsxs3("span", { children: [
+                  label,
+                  Icon === Save && usage?.cacheWriteOneHourInputTokens === usage?.cacheWriteInputTokens && usage?.cacheWriteOneHourInputTokens ? /* @__PURE__ */ jsx3("small", { style: { opacity: 0.65, marginLeft: 4 }, children: "1h" }) : null
+                ] }),
+                /* @__PURE__ */ jsx3(
+                  "span",
+                  {
+                    "aria-label": translate("chat.tokens", { value1: label, value2: value.toLocaleString(getLocale()) }),
+                    title: `${label}: ${value.toLocaleString(getLocale())}`,
+                    style: { textAlign: "right", whiteSpace: "nowrap" },
+                    children: formatCompactTokenCount(value)
+                  }
+                ),
+                hasPrice ? /* @__PURE__ */ jsx3(
+                  "span",
+                  {
+                    "aria-label": translate("chat.cost", { value1: label }),
+                    title: Icon === Brain ? translate("chat.includedInOutputChargesNotAnAdditional") : void 0,
+                    style: { textAlign: "right", whiteSpace: "nowrap" },
+                    children: usd == null ? "\u2014" : formatCompactUsd(usd)
+                  }
+                ) : null
+              ] }, label))
+            }
+          ),
+          detailsNote ? /* @__PURE__ */ jsx3("p", { className: "mt-2 max-w-xs text-xs", children: detailsNote }) : null
+        ]
+      }
+    )
+  ] }) : null });
+}
+
+// src/components/timeline/TurnUsageInline.tsx
+import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+function knownTurnModel(turn) {
+  const model = turn.model?.trim();
+  return model && model !== "<synthetic>" ? model : null;
+}
+function turnModel(turn) {
+  return knownTurnModel(turn) ?? translate("chat.modelUnavailable");
+}
+function formatTurnRuntimeSummary(turn) {
+  const model = turnModel(turn);
+  const effort = turn.reasoningEffort?.trim();
+  return effort ? `${model} \xB7 ${effort}` : model;
+}
+function TurnUsageInline({
+  turn,
+  readOnly = false,
+  speedMode = "recent"
+}) {
+  useI18n();
+  const usage = turn.tokenUsage?.total;
+  const price = turn.priceEstimate;
+  const active = ["inProgress", "sending", "recovering"].includes(turn.status);
+  const speed = turn.tokenUsage?.generationSpeed;
+  const measured = speed?.latestOutputTokensPerSecond !== void 0;
+  const recent = active && speedMode === "recent";
+  const rate2 = recent ? measured ? speed?.latestOutputTokensPerSecond : speed?.recentTokensPerSecond : speed?.averageOutputTokensPerSecond ?? speed?.averageTokensPerSecond;
+  const speedTitle = measured ? recent ? translate("chat.latestConfirmedResponseSecondsActualOutputTokens", { value1: ((speed?.latestOutputTimeMs ?? 0) / 1e3).toLocaleString(getLocale(), { maximumFractionDigits: 1 }), value2: speed?.latestOutputMeasuredAt ? translate("chat.measuredAt", { time: new Date(speed.latestOutputMeasuredAt).toLocaleTimeString(getLocale()) }) : "" }) : translate("chat.responseAverage") : translate("chat.responseSpeed", { period: recent ? translate("chat.responseRecent") : translate("chat.responseWhole") });
+  return /* @__PURE__ */ jsxs4("span", { className: "thread-turn-usage", "data-testid": "turn-usage", children: [
+    /* @__PURE__ */ jsxs4(
+      "span",
+      {
+        className: "thread-turn-usage-model",
+        title: formatTurnRuntimeSummary(turn),
+        children: [
+          /* @__PURE__ */ jsx4("span", { className: "thread-turn-usage-model-name", children: turnModel(turn) }),
+          turn.reasoningEffort?.trim() ? /* @__PURE__ */ jsxs4("span", { className: "thread-turn-usage-effort", children: [
+            " ",
+            "\xB7 ",
+            turn.reasoningEffort.trim()
+          ] }) : null
+        ]
+      }
+    ),
+    usage && price ? /* @__PURE__ */ jsx4(
+      "span",
+      {
+        className: "thread-turn-usage-tokens",
+        "aria-label": translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
+        children: /* @__PURE__ */ jsxs4(
+          "span",
+          {
+            title: translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
+            children: [
+              /* @__PURE__ */ jsx4(TokenMetricIcon, {}),
+              /* @__PURE__ */ jsx4("span", { className: "thread-turn-usage-value", children: formatCompactTokenCount(usage.totalTokens) })
+            ]
+          }
+        )
+      }
+    ) : null,
+    /* @__PURE__ */ jsx4(TokenUsageCost, { usage, price, readOnly }),
+    rate2 != null && Number.isFinite(rate2) && rate2 >= 0 ? /* @__PURE__ */ jsxs4(
+      "span",
+      {
+        className: "thread-turn-token-speed",
+        "data-testid": "turn-token-speed",
+        "aria-label": recent ? measured ? translate("chat.latestConfirmedOutputTokenSpeed") : translate("chat.recentOutputTokenSpeed") : translate("chat.averageOutputTokenSpeed"),
+        title: `${translate("chat.tokenSpeedUnits")} \xB7 ${speedTitle}${rate2 == null ? translate("chat.waitingForTheFirstOutputTokenUsage") : ""}`,
+        children: [
+          /* @__PURE__ */ jsx4(TokenMetricIcon, { speed: true }),
+          rate2.toLocaleString(getLocale(), {
+            maximumFractionDigits: 1,
+            minimumFractionDigits: 1
+          })
+        ]
+      }
+    ) : null
+  ] });
+}
+
+// src/components/timeline/TurnModels.tsx
+import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+function shortModelName(model) {
+  const parts = model.split("-").filter(Boolean);
+  if (parts.length < 2) return model;
+  const words = [];
+  for (const part of parts.slice(1)) {
+    if (/^\d{8}$/.test(part)) continue;
+    const previous = words.at(-1);
+    if (previous && /^\d+(\.\d+)*$/.test(part) && /^\d+(\.\d+)*$/.test(previous)) words[words.length - 1] = `${previous}.${part}`;
+    else words.push(part);
+  }
+  return words.length ? words.join(" ") : model;
+}
+function TurnModels({ turn }) {
+  useI18n();
+  const [open, setOpen] = useState3(false);
+  const openAtPointerDown = useRef3(false);
+  const model = knownTurnModel(turn);
+  const effort = turn.reasoningEffort?.trim();
+  const suffix = effort ? ` \xB7 ${effort}` : "";
+  const runs = (turn.tokenUsage?.models ?? []).filter((run) => run.model && run.model !== "<synthetic>" && run.calls > 0);
+  if (runs.length < 2) {
+    return model ? /* @__PURE__ */ jsxs5("span", { className: "thread-turn-head-model", title: model, children: [
+      shortModelName(model),
+      suffix
+    ] }) : null;
+  }
+  const sequence = runs.map((run) => shortModelName(run.model)).join(" \u2192 ");
+  return /* @__PURE__ */ jsxs5(Tooltip, { open, onOpenChange: setOpen, children: [
+    /* @__PURE__ */ jsx5(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx5(
+      "button",
+      {
+        type: "button",
+        className: "thread-turn-head-model thread-turn-head-models",
+        "aria-expanded": open,
+        "aria-label": translate("chat.turnModelsShow", { models: sequence }),
+        onPointerDown: () => {
+          openAtPointerDown.current = open;
+        },
+        onClick: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const pointer = event.detail !== 0;
+          setOpen((current) => !(pointer ? openAtPointerDown.current : current));
+        },
+        children: /* @__PURE__ */ jsxs5("span", { children: [
+          sequence,
+          suffix
+        ] })
+      }
+    ) }),
+    /* @__PURE__ */ jsxs5(
+      TooltipContent,
+      {
+        side: "top",
+        sideOffset: 6,
+        collisionPadding: 12,
+        className: "thread-usage-details thread-turn-models-details",
+        style: { zIndex: 80, maxWidth: "min(320px, calc(100vw - 24px))" },
+        children: [
+          /* @__PURE__ */ jsxs5("div", { style: { display: "flex", gap: 8, alignItems: "center", marginBottom: 6 }, children: [
+            /* @__PURE__ */ jsx5(Repeat, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx5("span", { children: translate("chat.turnModelsTitle") })
+          ] }),
+          /* @__PURE__ */ jsx5("ol", { style: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: "4px 12px", margin: 0, padding: 0, listStyle: "none", fontVariantNumeric: "tabular-nums" }, children: runs.map((run, index) => /* @__PURE__ */ jsxs5("li", { style: { display: "contents" }, children: [
+            /* @__PURE__ */ jsx5("span", { title: run.model, style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: shortModelName(run.model) }),
+            /* @__PURE__ */ jsx5("span", { style: { textAlign: "right" }, children: translate("chat.speedRequestsValue", { count: run.calls }) })
+          ] }, `${index}-${run.model}`)) }),
+          /* @__PURE__ */ jsx5("p", { style: { margin: "8px 0 0", fontSize: 11, lineHeight: 1.45, opacity: 0.75 }, children: translate("chat.turnModelsNote") })
+        ]
+      }
+    )
+  ] });
+}
+
 // src/components/StatusMark.tsx
-import { jsx } from "react/jsx-runtime";
+import { jsx as jsx6 } from "react/jsx-runtime";
 function navigationStatusLabel(status3) {
   switch (status3) {
     case "waiting":
@@ -4618,12 +5338,12 @@ function navigationStatusLabel(status3) {
 }
 function StatusMark({ status: status3, label }) {
   useI18n();
-  return /* @__PURE__ */ jsx("span", { className: "matter-status-dot", "data-status": status3, role: "img", "aria-label": label ?? navigationStatusLabel(status3) });
+  return /* @__PURE__ */ jsx6("span", { className: "matter-status-dot", "data-status": status3, role: "img", "aria-label": label ?? navigationStatusLabel(status3) });
 }
 
 // src/components/AgentChip.tsx
-import { useLayoutEffect } from "react";
-import { jsx as jsx2 } from "react/jsx-runtime";
+import { useLayoutEffect as useLayoutEffect2 } from "react";
+import { jsx as jsx7 } from "react/jsx-runtime";
 var MONOGRAMS = {
   antigravity: "AG",
   claude: "Cl",
@@ -4639,10 +5359,10 @@ var MONOGRAMS = {
 };
 var agentMonogram = (agent) => MONOGRAMS[agent] ?? agent.replace(/[^a-z0-9]/gi, "").slice(0, 2).replace(/^./, (c) => c.toUpperCase());
 function AgentChip({ agent }) {
-  return agent ? /* @__PURE__ */ jsx2("span", { className: "thread-map-agent", "data-agent": agent, "aria-hidden": "true", children: agentMonogram(agent) }) : null;
+  return agent ? /* @__PURE__ */ jsx7("span", { className: "thread-map-agent", "data-agent": agent, "aria-hidden": "true", children: agentMonogram(agent) }) : null;
 }
 function useAgentArt(root, deps) {
-  useLayoutEffect(() => {
+  useLayoutEffect2(() => {
     const paint = () => {
       const chips = [...root.current?.querySelectorAll(".thread-map-agent") ?? []];
       const art = /* @__PURE__ */ new Map();
@@ -4668,12 +5388,12 @@ import {
   useCallback as useCallback16,
   useEffect as useEffect31,
   useMemo as useMemo7,
-  useRef as useRef26,
-  useState as useState36
+  useRef as useRef28,
+  useState as useState38
 } from "react";
 
 // src/components/composer/composerPresentation.tsx
-import { jsx as jsx3, jsxs } from "react/jsx-runtime";
+import { jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 var HOOK_EVENT_OPTIONS = [
   // Event names in the reader's language (§13); the form still shows the
   // harness's JSON key beside the choice.
@@ -4769,7 +5489,7 @@ function buildComposerClassNames({
 }
 function TerminalIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxs6(
     "svg",
     {
       "aria-hidden": "true",
@@ -4779,15 +5499,15 @@ function TerminalIcon() {
       strokeLinecap: "round",
       strokeLinejoin: "round",
       children: [
-        /* @__PURE__ */ jsx3("path", { d: "m4 5 2 2-2 2" }),
-        /* @__PURE__ */ jsx3("path", { d: "M7.75 9.5h4.25" })
+        /* @__PURE__ */ jsx8("path", { d: "m4 5 2 2-2 2" }),
+        /* @__PURE__ */ jsx8("path", { d: "M7.75 9.5h4.25" })
       ]
     }
   );
 }
 function PlusIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx3(
+  return /* @__PURE__ */ jsx8(
     "svg",
     {
       "aria-hidden": "true",
@@ -4795,13 +5515,13 @@ function PlusIcon() {
       className: "h-3.5 w-3.5 fill-none stroke-current",
       strokeWidth: "1.5",
       strokeLinecap: "round",
-      children: /* @__PURE__ */ jsx3("path", { d: "M8 3.25v9.5M3.25 8h9.5" })
+      children: /* @__PURE__ */ jsx8("path", { d: "M8 3.25v9.5M3.25 8h9.5" })
     }
   );
 }
 function SlashIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxs6(
     "svg",
     {
       "aria-hidden": "true",
@@ -4811,16 +5531,16 @@ function SlashIcon() {
       strokeLinecap: "round",
       strokeLinejoin: "round",
       children: [
-        /* @__PURE__ */ jsx3("path", { d: "M10.75 2.5 5.25 13.5" }),
-        /* @__PURE__ */ jsx3("path", { d: "M4.25 5.25h2.25" }),
-        /* @__PURE__ */ jsx3("path", { d: "M9.5 10.75h2.25" })
+        /* @__PURE__ */ jsx8("path", { d: "M10.75 2.5 5.25 13.5" }),
+        /* @__PURE__ */ jsx8("path", { d: "M4.25 5.25h2.25" }),
+        /* @__PURE__ */ jsx8("path", { d: "M9.5 10.75h2.25" })
       ]
     }
   );
 }
 function ChatIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx3(
+  return /* @__PURE__ */ jsx8(
     "svg",
     {
       "aria-hidden": "true",
@@ -4829,20 +5549,20 @@ function ChatIcon() {
       strokeWidth: "1.35",
       strokeLinecap: "round",
       strokeLinejoin: "round",
-      children: /* @__PURE__ */ jsx3("path", { d: "M3 4.5A1.75 1.75 0 0 1 4.75 2.75h6.5A1.75 1.75 0 0 1 13 4.5v4A1.75 1.75 0 0 1 11.25 10.25H8l-2.75 2v-2H4.75A1.75 1.75 0 0 1 3 8.5v-4Z" })
+      children: /* @__PURE__ */ jsx8("path", { d: "M3 4.5A1.75 1.75 0 0 1 4.75 2.75h6.5A1.75 1.75 0 0 1 13 4.5v4A1.75 1.75 0 0 1 11.25 10.25H8l-2.75 2v-2H4.75A1.75 1.75 0 0 1 3 8.5v-4Z" })
     }
   );
 }
 function WrenchScrewdriverIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxs6(
     "svg",
     {
       "aria-hidden": "true",
       viewBox: "0 0 20 20",
       className: "h-3.5 w-3.5 fill-current",
       children: [
-        /* @__PURE__ */ jsx3(
+        /* @__PURE__ */ jsx8(
           "path",
           {
             fillRule: "evenodd",
@@ -4850,15 +5570,15 @@ function WrenchScrewdriverIcon() {
             clipRule: "evenodd"
           }
         ),
-        /* @__PURE__ */ jsx3("path", { d: "M14.5 11.5C14.6731 11.5 14.8445 11.4927 15.0138 11.4783L18.7678 15.2323C19.7441 16.2086 19.7441 17.7915 18.7678 18.7678C17.7915 19.7441 16.2086 19.7441 15.2323 18.7678L10.8216 14.3571L12.9938 11.7505C13.0455 11.6885 13.1413 11.6131 13.3357 11.5552C13.5378 11.4951 13.805 11.468 14.1132 11.4877C14.2413 11.4959 14.3702 11.5 14.5 11.5Z" }),
-        /* @__PURE__ */ jsx3("path", { d: "M6.00003 4.58582L8.33056 6.91635C8.3027 6.95627 8.27496 6.98497 8.24946 7.00622L6.79994 8.21415L4.58582 6.00003H3.30905C3.11966 6.00003 2.94653 5.89303 2.86184 5.72364L1.1612 2.32237C1.06495 2.12987 1.10268 1.89739 1.25486 1.74521L1.74521 1.25486C1.89739 1.10268 2.12987 1.06495 2.32237 1.1612L5.72364 2.86184C5.89303 2.94653 6.00003 3.11966 6.00003 3.30905V4.58582Z" })
+        /* @__PURE__ */ jsx8("path", { d: "M14.5 11.5C14.6731 11.5 14.8445 11.4927 15.0138 11.4783L18.7678 15.2323C19.7441 16.2086 19.7441 17.7915 18.7678 18.7678C17.7915 19.7441 16.2086 19.7441 15.2323 18.7678L10.8216 14.3571L12.9938 11.7505C13.0455 11.6885 13.1413 11.6131 13.3357 11.5552C13.5378 11.4951 13.805 11.468 14.1132 11.4877C14.2413 11.4959 14.3702 11.5 14.5 11.5Z" }),
+        /* @__PURE__ */ jsx8("path", { d: "M6.00003 4.58582L8.33056 6.91635C8.3027 6.95627 8.27496 6.98497 8.24946 7.00622L6.79994 8.21415L4.58582 6.00003H3.30905C3.11966 6.00003 2.94653 5.89303 2.86184 5.72364L1.1612 2.32237C1.06495 2.12987 1.10268 1.89739 1.25486 1.74521L1.74521 1.25486C1.89739 1.10268 2.12987 1.06495 2.32237 1.1612L5.72364 2.86184C5.89303 2.94653 6.00003 3.11966 6.00003 3.30905V4.58582Z" })
       ]
     }
   );
 }
 function ClipboardIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxs6(
     "svg",
     {
       "aria-hidden": "true",
@@ -4868,8 +5588,8 @@ function ClipboardIcon() {
       strokeLinecap: "round",
       strokeLinejoin: "round",
       children: [
-        /* @__PURE__ */ jsx3("path", { d: "M5.5 3.25h5" }),
-        /* @__PURE__ */ jsx3("path", { d: "M6.4 2h3.2a.9.9 0 0 1 .9.9v.35h1.3a1.2 1.2 0 0 1 1.2 1.2v7.35a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 11.8V4.45a1.2 1.2 0 0 1 1.2-1.2h1.3V2.9a.9.9 0 0 1 .9-.9Z" })
+        /* @__PURE__ */ jsx8("path", { d: "M5.5 3.25h5" }),
+        /* @__PURE__ */ jsx8("path", { d: "M6.4 2h3.2a.9.9 0 0 1 .9.9v.35h1.3a1.2 1.2 0 0 1 1.2 1.2v7.35a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 11.8V4.45a1.2 1.2 0 0 1 1.2-1.2h1.3V2.9a.9.9 0 0 1 .9-.9Z" })
       ]
     }
   );
@@ -5016,7 +5736,7 @@ function ToolPill({
 }) {
   const { locale: i18nLocale } = useI18n();
   const toneClassName = tone === "rose" ? "border-rose-300/35 bg-rose-300/14 text-rose-50" : tone === "sky" ? "border-sky-300/35 bg-sky-300/14 text-sky-50" : "border-stone-700/90 bg-stone-900/80 text-stone-100";
-  return /* @__PURE__ */ jsx3(
+  return /* @__PURE__ */ jsx8(
     "span",
     {
       className: `inline-flex min-w-[3rem] items-center justify-center rounded-full border px-2 py-1.5 text-[10px] font-medium tracking-[0.12em] ${toneClassName}`,
@@ -5300,15 +6020,15 @@ function useAppShellNav() {
 }
 
 // src/components/composer/ComposerFrame.tsx
-import { useEffect as useEffect4 } from "react";
+import { useEffect as useEffect5 } from "react";
 import { Download } from "lucide-react";
 
 // src/components/composer/useCompactComposer.ts
 import {
   useId,
-  useLayoutEffect as useLayoutEffect2,
-  useRef,
-  useState
+  useLayoutEffect as useLayoutEffect3,
+  useRef as useRef4,
+  useState as useState4
 } from "react";
 function promptExceedsCompactLine(editor, group, toolbar) {
   const text = serializeEditorPrompt(editor);
@@ -5390,13 +6110,13 @@ function openPromptLines(editor, group) {
   return lines;
 }
 function useCompactComposer(formRef, enabled) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState4(false);
   const focusOwner = useId();
-  const ownedEvents = useRef(/* @__PURE__ */ new WeakSet());
+  const ownedEvents = useRef4(/* @__PURE__ */ new WeakSet());
   const captureOwnedEvent = (event) => {
     ownedEvents.current.add(event.nativeEvent);
   };
-  useLayoutEffect2(() => {
+  useLayoutEffect3(() => {
     const form = formRef.current;
     const editor = form?.querySelector(
       '[role="textbox"][contenteditable]'
@@ -5543,9 +6263,9 @@ function useCompactComposer(formRef, enabled) {
 
 // src/components/graph-ui/InputGroup.tsx
 import { cva } from "class-variance-authority";
-import { jsx as jsx4 } from "react/jsx-runtime";
+import { jsx as jsx9 } from "react/jsx-runtime";
 function InputGroup({ className, ...props }) {
-  return /* @__PURE__ */ jsx4(
+  return /* @__PURE__ */ jsx9(
     "div",
     {
       "data-slot": "input-group",
@@ -5582,7 +6302,7 @@ function InputGroupAddon({
   align = "inline-start",
   ...props
 }) {
-  return /* @__PURE__ */ jsx4(
+  return /* @__PURE__ */ jsx9(
     "div",
     {
       role: "group",
@@ -5622,7 +6342,7 @@ function InputGroupButton({
   size = "xs",
   ...props
 }) {
-  return /* @__PURE__ */ jsx4(
+  return /* @__PURE__ */ jsx9(
     Button,
     {
       type,
@@ -5634,7 +6354,7 @@ function InputGroupButton({
   );
 }
 function InputGroupText({ className, ...props }) {
-  return /* @__PURE__ */ jsx4(
+  return /* @__PURE__ */ jsx9(
     "span",
     {
       className: cn(
@@ -5647,7 +6367,7 @@ function InputGroupText({ className, ...props }) {
 }
 
 // src/components/composer/ComposerHiddenAttachmentInputs.tsx
-import { Fragment, jsx as jsx5, jsxs as jsxs2 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
 function ComposerHiddenAttachmentInputs({
   photoInputRef,
   fileInputRef,
@@ -5657,8 +6377,8 @@ function ComposerHiddenAttachmentInputs({
     onAppendAttachments(event.target.files, kind);
     event.target.value = "";
   }
-  return /* @__PURE__ */ jsxs2(Fragment, { children: [
-    /* @__PURE__ */ jsx5(
+  return /* @__PURE__ */ jsxs7(Fragment4, { children: [
+    /* @__PURE__ */ jsx10(
       "input",
       {
         ref: photoInputRef,
@@ -5670,7 +6390,7 @@ function ComposerHiddenAttachmentInputs({
         onChange: (event) => handleInputChange(event, "photo")
       }
     ),
-    /* @__PURE__ */ jsx5(
+    /* @__PURE__ */ jsx10(
       "input",
       {
         ref: fileInputRef,
@@ -5688,25 +6408,25 @@ function ComposerHiddenAttachmentInputs({
 import { ArrowDown, ChevronDown, ChevronUp } from "lucide-react";
 
 // src/components/workbench/paneSwitch.tsx
-import { createContext as createContext3, useContext as useContext3, useEffect } from "react";
-import { jsx as jsx6, jsxs as jsxs3 } from "react/jsx-runtime";
+import { createContext as createContext3, useContext as useContext3, useEffect as useEffect2 } from "react";
+import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
 var WorkbenchPaneSwitchContext = createContext3(null);
 function useWorkbenchPaneSwitch() {
   const value = useContext3(WorkbenchPaneSwitchContext);
   const claim = value?.claim;
   const pane = value?.pane;
-  useEffect(() => claim && pane ? claim(pane) : void 0, [claim, pane]);
+  useEffect2(() => claim && pane ? claim(pane) : void 0, [claim, pane]);
   return value;
 }
 function PaneGlyph({ side }) {
-  return /* @__PURE__ */ jsxs3("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "thread-pane-switch-glyph", children: [
-    /* @__PURE__ */ jsx6("rect", { x: "1.75", y: "2.75", width: "12.5", height: "10.5", rx: "2.5", fill: "none", stroke: "currentColor", strokeWidth: "1.4" }),
-    /* @__PURE__ */ jsx6("rect", { x: side === "primary" ? 3.4 : 8.35, y: "4.4", width: "4.25", height: "7.2", rx: "1.1", fill: "currentColor" })
+  return /* @__PURE__ */ jsxs8("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "thread-pane-switch-glyph", children: [
+    /* @__PURE__ */ jsx11("rect", { x: "1.75", y: "2.75", width: "12.5", height: "10.5", rx: "2.5", fill: "none", stroke: "currentColor", strokeWidth: "1.4" }),
+    /* @__PURE__ */ jsx11("rect", { x: side === "primary" ? 3.4 : 8.35, y: "4.4", width: "4.25", height: "7.2", rx: "1.1", fill: "currentColor" })
   ] });
 }
 function WorkbenchPaneSwitchButton({ target, value }) {
   const title = value.titles[target];
-  return /* @__PURE__ */ jsxs3(
+  return /* @__PURE__ */ jsxs8(
     "button",
     {
       type: "button",
@@ -5717,21 +6437,21 @@ function WorkbenchPaneSwitchButton({ target, value }) {
       title,
       onClick: () => value.select(target),
       children: [
-        target === "primary" && /* @__PURE__ */ jsx6(PaneGlyph, { side: "primary" }),
-        /* @__PURE__ */ jsx6("span", { children: title }),
-        target === "reference" && /* @__PURE__ */ jsx6(PaneGlyph, { side: "reference" })
+        target === "primary" && /* @__PURE__ */ jsx11(PaneGlyph, { side: "primary" }),
+        /* @__PURE__ */ jsx11("span", { children: title }),
+        target === "reference" && /* @__PURE__ */ jsx11(PaneGlyph, { side: "reference" })
       ]
     }
   );
 }
 
 // src/components/composer/ComposerJumpLatestButton.tsx
-import { jsx as jsx7, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
 function ComposerJumpLatestButton({
   activeView,
   ...props
 }) {
-  return activeView === "chat" ? /* @__PURE__ */ jsx7(JumpLatestStrip, { ...props }) : null;
+  return activeView === "chat" ? /* @__PURE__ */ jsx12(JumpLatestStrip, { ...props }) : null;
 }
 function JumpLatestStrip({
   followTail,
@@ -5739,18 +6459,20 @@ function JumpLatestStrip({
   canJumpToPreviousTurn,
   onJumpToPreviousTurn,
   canJumpToNextTurn,
-  onJumpToNextTurn
+  onJumpToNextTurn,
+  extra
 }) {
   useI18n();
   const split = useWorkbenchPaneSwitch();
   const paneSwitch = usePhoneDock() ? null : split;
-  return /* @__PURE__ */ jsx7("div", { className: "pointer-events-none absolute inset-x-0 top-0 z-[90] h-11 -translate-y-full bg-transparent touch-manipulation sm:h-10", children: /* @__PURE__ */ jsxs4("div", { className: `thread-jump-latest-cluster ${paneSwitch ? "has-pane-switch" : ""}`, children: [
-    paneSwitch && /* @__PURE__ */ jsxs4("div", { className: "thread-jump-panes", children: [
-      /* @__PURE__ */ jsx7(WorkbenchPaneSwitchButton, { target: "primary", value: paneSwitch }),
-      /* @__PURE__ */ jsx7(WorkbenchPaneSwitchButton, { target: "reference", value: paneSwitch })
+  return /* @__PURE__ */ jsx12("div", { className: "pointer-events-none absolute inset-x-0 top-0 z-[90] h-11 -translate-y-full bg-transparent touch-manipulation sm:h-10", children: /* @__PURE__ */ jsxs9("div", { className: `thread-jump-latest-cluster ${paneSwitch ? "has-pane-switch" : ""}`, children: [
+    paneSwitch && /* @__PURE__ */ jsxs9("div", { className: "thread-jump-panes", children: [
+      /* @__PURE__ */ jsx12(WorkbenchPaneSwitchButton, { target: "primary", value: paneSwitch }),
+      /* @__PURE__ */ jsx12(WorkbenchPaneSwitchButton, { target: "reference", value: paneSwitch })
     ] }),
-    /* @__PURE__ */ jsxs4("div", { role: "group", "aria-label": translate("chat.timelineNavigation"), className: "thread-jump-nav thread-jump-latest-badge", "data-following": followTail || void 0, children: [
-      /* @__PURE__ */ jsx7(
+    extra ? /* @__PURE__ */ jsx12("div", { className: "thread-jump-extra", children: extra }) : null,
+    /* @__PURE__ */ jsxs9("div", { role: "group", "aria-label": translate("chat.timelineNavigation"), className: "thread-jump-nav thread-jump-latest-badge", "data-following": followTail || void 0, children: [
+      /* @__PURE__ */ jsx12(
         "button",
         {
           type: "button",
@@ -5761,10 +6483,10 @@ function JumpLatestStrip({
           title: canJumpToPreviousTurn ? translate("chat.jumpToTheStartOfThePrevious") : translate("chat.noEarlierTurn"),
           disabled: !canJumpToPreviousTurn,
           onClick: () => onJumpToPreviousTurn?.(),
-          children: /* @__PURE__ */ jsx7(ChevronUp, { "data-icon": "previous-turn", "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx12(ChevronUp, { "data-icon": "previous-turn", "aria-hidden": "true" })
         }
       ),
-      /* @__PURE__ */ jsx7(
+      /* @__PURE__ */ jsx12(
         "button",
         {
           type: "button",
@@ -5775,10 +6497,10 @@ function JumpLatestStrip({
           title: canJumpToNextTurn ? translate("chat.jumpToTheStartOfTheNext") : translate("chat.noLaterTurn"),
           disabled: !canJumpToNextTurn,
           onClick: () => onJumpToNextTurn?.(),
-          children: /* @__PURE__ */ jsx7(ChevronDown, { "data-icon": "next-turn", "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx12(ChevronDown, { "data-icon": "next-turn", "aria-hidden": "true" })
         }
       ),
-      /* @__PURE__ */ jsxs4(
+      /* @__PURE__ */ jsxs9(
         "button",
         {
           type: "button",
@@ -5789,8 +6511,8 @@ function JumpLatestStrip({
           hidden: followTail,
           onClick: () => onToggleFollow?.(),
           children: [
-            /* @__PURE__ */ jsx7(ArrowDown, { "data-icon": "latest", "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx7("span", { className: "thread-jump-latest-label", "aria-hidden": "true", children: translate("chat.latestShort") })
+            /* @__PURE__ */ jsx12(ArrowDown, { "data-icon": "latest", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx12("span", { className: "thread-jump-latest-label", "aria-hidden": "true", children: translate("chat.latestShort") })
           ]
         }
       )
@@ -5799,10 +6521,10 @@ function JumpLatestStrip({
 }
 
 // src/components/composer/ComposerSubscriptionUsage.tsx
-import { useEffect as useEffect3, useId as useId2, useRef as useRef3, useState as useState3 } from "react";
+import { useEffect as useEffect4, useId as useId2, useRef as useRef6, useState as useState6 } from "react";
 
 // src/visibleClock.ts
-import { useEffect as useEffect2, useState as useState2 } from "react";
+import { useEffect as useEffect3, useState as useState5 } from "react";
 var clocks = /* @__PURE__ */ new Map();
 function subscribe(interval, listener) {
   let clock2 = clocks.get(interval);
@@ -5824,8 +6546,8 @@ function subscribe(interval, listener) {
   };
 }
 function useVisibleClock(enabled, interval = 1e3, element) {
-  const [now, setNow] = useState2(Date.now);
-  useEffect2(() => {
+  const [now, setNow] = useState5(Date.now);
+  useEffect3(() => {
     if (!enabled) return;
     let onScreen = element === void 0 || element !== null && typeof IntersectionObserver === "undefined";
     let stop;
@@ -5861,8 +6583,8 @@ function useVisibleClock(enabled, interval = 1e3, element) {
 }
 
 // src/components/composer/ComposerMenuSurface.tsx
-import { useCallback, useLayoutEffect as useLayoutEffect3, useRef as useRef2 } from "react";
-import { jsx as jsx8 } from "react/jsx-runtime";
+import { useCallback, useLayoutEffect as useLayoutEffect4, useRef as useRef5 } from "react";
+import { jsx as jsx13 } from "react/jsx-runtime";
 var MENU_ITEMS = '[role^="menuitem"]:not([disabled])';
 function ComposerMenuSurface({
   align = "start",
@@ -5872,7 +6594,7 @@ function ComposerMenuSurface({
   menu: menuBehaviour,
   ...props
 }) {
-  const menuRef = useRef2(null);
+  const menuRef = useRef5(null);
   const onMenuClose = menuBehaviour?.onClose;
   const closeMenu = useCallback((restoreFocus) => {
     if (restoreFocus) {
@@ -5881,7 +6603,7 @@ function ComposerMenuSurface({
     onMenuClose?.();
   }, [onMenuClose]);
   useMenuKeyboard(menuRef, Boolean(menuBehaviour), closeMenu, menuBehaviour?.itemSelector ?? MENU_ITEMS);
-  useLayoutEffect3(() => {
+  useLayoutEffect4(() => {
     const menu = menuRef.current;
     const trigger = menu?.parentElement?.querySelector(
       '[data-composer-menu-trigger="true"]'
@@ -5948,7 +6670,7 @@ function ComposerMenuSurface({
       menu.hidePopover?.();
     };
   }, [align, anchorSelector]);
-  return /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsx13(
     "div",
     {
       ...menuBehaviour ? { role: "menu" } : {},
@@ -5963,7 +6685,7 @@ function ComposerMenuSurface({
 }
 
 // src/components/composer/ComposerSubscriptionUsage.tsx
-import { Fragment as Fragment2, jsx as jsx9, jsxs as jsxs5 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 var EFFORT_SUFFIX = /\s*\((?:low|medium|high|xhigh|max)\)$/i;
 var SLUG_EFFORT_SUFFIX = /(?:^|\s)(?:low|medium|high|xhigh|max)$/;
 function isActiveWindow(window2, now) {
@@ -6084,15 +6806,15 @@ function ComposerSubscriptionUsage({
   model
 }) {
   useI18n();
-  const [detailsVisible, setDetailsVisible] = useState3(false);
-  const [hovered, setHovered] = useState3(false);
-  const [keyboardFocused, setKeyboardFocused] = useState3(false);
-  const [absoluteReset, setAbsoluteReset] = useState3(false);
+  const [detailsVisible, setDetailsVisible] = useState6(false);
+  const [hovered, setHovered] = useState6(false);
+  const [keyboardFocused, setKeyboardFocused] = useState6(false);
+  const [absoluteReset, setAbsoluteReset] = useState6(false);
   const open = detailsVisible || hovered || keyboardFocused;
   const now = useVisibleClock(open, 6e4);
   const detailsId = useId2();
-  const ref = useRef3(null);
-  useEffect3(() => {
+  const ref = useRef6(null);
+  useEffect4(() => {
     if (!open) return;
     const close = () => {
       setDetailsVisible(false);
@@ -6125,12 +6847,12 @@ function ComposerSubscriptionUsage({
   const observed = new Date(usage.observedAt);
   const updated = Number.isNaN(observed.getTime()) ? translate("chat.updateTimeUnavailable") : translate("chat.updated", { value1: observed.toLocaleString(getLocale()) });
   const freshness = `${usage.stale ? translate("chat.lastKnown") : ""}${updated}`;
-  const renderDetailWindow = (window2) => /* @__PURE__ */ jsxs5("div", { className: "thread-subscription-usage-detail-window", children: [
-    /* @__PURE__ */ jsxs5("div", { className: "thread-subscription-usage-detail-heading", children: [
-      /* @__PURE__ */ jsx9("span", { children: window2.label }),
-      /* @__PURE__ */ jsx9("strong", { children: translate("chat.remainingPercentage", { value1: Math.max(0, Math.round(100 - window2.usedPercent)) }) })
+  const renderDetailWindow = (window2) => /* @__PURE__ */ jsxs10("div", { className: "thread-subscription-usage-detail-window", children: [
+    /* @__PURE__ */ jsxs10("div", { className: "thread-subscription-usage-detail-heading", children: [
+      /* @__PURE__ */ jsx14("span", { children: window2.label }),
+      /* @__PURE__ */ jsx14("strong", { children: translate("chat.remainingPercentage", { value1: Math.max(0, Math.round(100 - window2.usedPercent)) }) })
     ] }),
-    window2.resetsAt ? /* @__PURE__ */ jsx9(
+    window2.resetsAt ? /* @__PURE__ */ jsx14(
       "button",
       {
         type: "button",
@@ -6140,10 +6862,10 @@ function ComposerSubscriptionUsage({
         onClick: () => setAbsoluteReset((value) => !value),
         children: resetLabel(window2.resetsAt, absoluteReset, now, window2.usedPercent)
       }
-    ) : /* @__PURE__ */ jsx9("div", { className: "thread-subscription-usage-detail-reset", "data-static": "true", children: resetLabel(window2.resetsAt, absoluteReset, now, window2.usedPercent) })
+    ) : /* @__PURE__ */ jsx14("div", { className: "thread-subscription-usage-detail-reset", "data-static": "true", children: resetLabel(window2.resetsAt, absoluteReset, now, window2.usedPercent) })
   ] }, window2.id);
-  return /* @__PURE__ */ jsxs5(Fragment2, { children: [
-    /* @__PURE__ */ jsxs5(
+  return /* @__PURE__ */ jsxs10(Fragment5, { children: [
+    /* @__PURE__ */ jsxs10(
       "button",
       {
         ref,
@@ -6169,14 +6891,14 @@ function ComposerSubscriptionUsage({
           windows.map((window2) => {
             const remaining2 = Math.max(0, Math.min(100, 100 - window2.usedPercent));
             const hue = Math.round(18 + remaining2 / 100 * 190);
-            return /* @__PURE__ */ jsxs5("span", { className: "thread-subscription-usage-window inline-flex items-center gap-0.5", children: [
-              /* @__PURE__ */ jsx9("span", { className: "font-normal tracking-[-0.01em]", children: window2.label }),
-              /* @__PURE__ */ jsx9(
+            return /* @__PURE__ */ jsxs10("span", { className: "thread-subscription-usage-window inline-flex items-center gap-0.5", children: [
+              /* @__PURE__ */ jsx14("span", { className: "font-normal tracking-[-0.01em]", children: window2.label }),
+              /* @__PURE__ */ jsx14(
                 "span",
                 {
                   "data-subscription-window-track": "true",
                   className: "h-0.5 w-6 overflow-hidden rounded-full bg-stone-600/55 sm:w-9",
-                  children: /* @__PURE__ */ jsx9(
+                  children: /* @__PURE__ */ jsx14(
                     "span",
                     {
                       className: "block h-full rounded-full transition-[width] duration-500 ease-out",
@@ -6190,30 +6912,30 @@ function ComposerSubscriptionUsage({
               )
             ] }, window2.id);
           }),
-          usage.stale ? /* @__PURE__ */ jsx9("span", { "aria-hidden": "true", children: "~" }) : null
+          usage.stale ? /* @__PURE__ */ jsx14("span", { "aria-hidden": "true", children: "~" }) : null
         ]
       }
     ),
-    open ? /* @__PURE__ */ jsxs5(ComposerMenuSurface, { id: detailsId, role: "group", "aria-label": translate("chat.subscriptionUsageDetails"), align: "end", anchorSelector: ".thread-graph-composer-shell", className: "thread-subscription-usage-details", children: [
-      groups ? groups.map((group) => /* @__PURE__ */ jsxs5(
+    open ? /* @__PURE__ */ jsxs10(ComposerMenuSurface, { id: detailsId, role: "group", "aria-label": translate("chat.subscriptionUsageDetails"), align: "end", anchorSelector: ".thread-graph-composer-shell", className: "thread-subscription-usage-details", children: [
+      groups ? groups.map((group) => /* @__PURE__ */ jsxs10(
         "section",
         {
           className: "thread-subscription-usage-detail-group",
           "data-usage-group-active": group.active ? "true" : "false",
           children: [
-            /* @__PURE__ */ jsx9("div", { className: "thread-subscription-usage-detail-group-heading", children: group.label }),
+            /* @__PURE__ */ jsx14("div", { className: "thread-subscription-usage-detail-group-heading", children: group.label }),
             group.windows.map(renderDetailWindow)
           ]
         },
         group.id
       )) : windows.map(renderDetailWindow),
-      /* @__PURE__ */ jsx9("div", { className: "thread-subscription-usage-detail-freshness", children: freshness })
+      /* @__PURE__ */ jsx14("div", { className: "thread-subscription-usage-detail-freshness", children: freshness })
     ] }) : null
   ] });
 }
 
 // src/components/composer/ComposerFrame.tsx
-import { jsx as jsx10, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 function hasFiles(event) {
   return Array.from(event.dataTransfer?.types ?? []).includes("Files");
 }
@@ -6242,13 +6964,14 @@ function ComposerFrame({
   promptSlot,
   pendingQueueSlot,
   cornerSlot,
+  navSlot,
   toolbarSlot,
   goalSlot,
   shellPromptSlot,
   drop
 }) {
   const dropEnabled = Boolean(drop);
-  useEffect4(() => {
+  useEffect5(() => {
     if (!dropEnabled) return;
     const over = (event) => {
       if (event.defaultPrevented || !hasFiles(event)) return;
@@ -6269,9 +6992,9 @@ function ComposerFrame({
   const dock = usePhoneDock();
   const phoneHand = useAppShellNav()?.phoneHand;
   const leftHanded = Boolean(dock) && phoneHand === "left";
-  const usage = !dock && activeView === "chat" && visibleSubscriptionWindows(subscriptionUsage, subscriptionUsageModel).length > 0 ? /* @__PURE__ */ jsx10(ComposerSubscriptionUsage, { usage: subscriptionUsage, model: subscriptionUsageModel }) : null;
-  return /* @__PURE__ */ jsxs6("div", { className: layerClassName, children: [
-    /* @__PURE__ */ jsx10(
+  const usage = !dock && activeView === "chat" && visibleSubscriptionWindows(subscriptionUsage, subscriptionUsageModel).length > 0 ? /* @__PURE__ */ jsx15(ComposerSubscriptionUsage, { usage: subscriptionUsage, model: subscriptionUsageModel }) : null;
+  return /* @__PURE__ */ jsxs11("div", { className: layerClassName, children: [
+    /* @__PURE__ */ jsx15(
       ComposerHiddenAttachmentInputs,
       {
         photoInputRef,
@@ -6279,7 +7002,7 @@ function ComposerFrame({
         onAppendAttachments
       }
     ),
-    /* @__PURE__ */ jsx10(
+    /* @__PURE__ */ jsx15(
       ComposerJumpLatestButton,
       {
         activeView,
@@ -6288,15 +7011,16 @@ function ComposerFrame({
         canJumpToPreviousTurn,
         onJumpToPreviousTurn,
         canJumpToNextTurn,
-        onJumpToNextTurn
+        onJumpToNextTurn,
+        extra: navSlot
       }
     ),
     pendingQueueSlot,
-    error || cornerSlot ? /* @__PURE__ */ jsxs6("div", { className: `thread-composer-error-tag pointer-events-none absolute top-0 z-[90] flex h-11 -translate-y-full items-center gap-1.5 sm:h-10 ${leftHanded ? "right-0 flex-row-reverse pr-3" : "left-0 pl-3 sm:pl-5"}`, children: [
-      error ? /* @__PURE__ */ jsx10("span", { className: "pointer-events-auto inline-flex rounded-full bg-[var(--theme-panel)]", children: /* @__PURE__ */ jsx10(ErrorMark, { message: error }) }) : null,
-      cornerSlot ? /* @__PURE__ */ jsx10("span", { className: "pointer-events-auto inline-flex", children: cornerSlot }) : null
+    error || cornerSlot ? /* @__PURE__ */ jsxs11("div", { className: `thread-composer-error-tag pointer-events-none absolute top-0 z-[90] flex h-11 -translate-y-full items-center gap-1.5 sm:h-10 ${leftHanded ? "right-0 flex-row-reverse pr-3" : "left-0 pl-3 sm:pl-5"}`, children: [
+      error ? /* @__PURE__ */ jsx15("span", { className: "pointer-events-auto inline-flex rounded-full bg-[var(--theme-panel)]", children: /* @__PURE__ */ jsx15(ErrorMark, { message: error }) }) : null,
+      cornerSlot ? /* @__PURE__ */ jsx15("span", { className: "pointer-events-auto inline-flex", children: cornerSlot }) : null
     ] }) : null,
-    /* @__PURE__ */ jsx10(
+    /* @__PURE__ */ jsx15(
       "form",
       {
         ref: formRef,
@@ -6310,22 +7034,22 @@ function ComposerFrame({
         ...drop ? { onDragEnter: drop.onDragEnter, onDragOver: drop.onDragOver, onDragLeave: drop.onDragLeave, onDrop: drop.onDrop } : {},
         onSubmit,
         className: formClassName,
-        children: /* @__PURE__ */ jsxs6(
+        children: /* @__PURE__ */ jsxs11(
           "div",
           {
             className: `${shellClassName} relative flex w-full flex-col overflow-visible rounded-[16px] sm:rounded-[18px]`,
             children: [
-              /* @__PURE__ */ jsxs6(InputGroup, { className: inputGroupClassName, children: [
+              /* @__PURE__ */ jsxs11(InputGroup, { className: inputGroupClassName, children: [
                 promptSlot,
                 toolbarSlot
               ] }),
               goalSlot,
               shellPromptSlot,
-              drop?.active ? /* @__PURE__ */ jsxs6("div", { className: "composer-drop-hint", "aria-hidden": "true", children: [
-                /* @__PURE__ */ jsx10(Download, { className: "h-4 w-4" }),
+              drop?.active ? /* @__PURE__ */ jsxs11("div", { className: "composer-drop-hint", "aria-hidden": "true", children: [
+                /* @__PURE__ */ jsx15(Download, { className: "h-4 w-4" }),
                 translate("chat.dropToAttach")
               ] }) : null,
-              usage ? /* @__PURE__ */ jsx10("div", { className: "thread-composer-usage-tag", children: usage }) : null
+              usage ? /* @__PURE__ */ jsx15("div", { className: "thread-composer-usage-tag", children: usage }) : null
             ]
           }
         )
@@ -6336,10 +7060,10 @@ function ComposerFrame({
 
 // src/components/composer/ComposerPendingQueue.tsx
 import { CornerUpRight, Loader2 as Loader22, Pencil, X } from "lucide-react";
-import { useState as useState16 } from "react";
+import { useState as useState19 } from "react";
 
 // src/components/graph-chat/PromptEnvelope.tsx
-import { createContext as createContext10, useContext as useContext10, useState as useState15 } from "react";
+import { createContext as createContext10, useContext as useContext10, useState as useState18 } from "react";
 import { BellRing, ChevronRight as ChevronRight2 } from "lucide-react";
 
 // src/components/workspacePathLinks.ts
@@ -6430,15 +7154,15 @@ import {
   createContext as createContext9,
   useCallback as useCallback5,
   useContext as useContext9,
-  useEffect as useEffect13,
-  useLayoutEffect as useLayoutEffect6,
+  useEffect as useEffect14,
+  useLayoutEffect as useLayoutEffect7,
   useMemo as useMemo3,
-  useRef as useRef10,
-  useState as useState14
+  useRef as useRef13,
+  useState as useState17
 } from "react";
 
 // src/components/graph-chat/MessageExpansionScope.tsx
-import { createContext as createContext5, useContext as useContext5, useEffect as useEffect5, useState as useState5 } from "react";
+import { createContext as createContext5, useContext as useContext5, useEffect as useEffect6, useState as useState8 } from "react";
 
 // src/components/timeline/readingState.ts
 var THREAD_READING_STATE_STORAGE_KEY = "pockymoe.threadReadingState.v1";
@@ -6862,7 +7586,7 @@ function applyScrollAnchor(container, element, anchor, exact = true) {
 }
 
 // src/components/timeline/readingStateContext.tsx
-import { createContext as createContext4, useCallback as useCallback2, useContext as useContext4, useState as useState4 } from "react";
+import { createContext as createContext4, useCallback as useCallback2, useContext as useContext4, useState as useState7 } from "react";
 var ThreadReadingStateContext = createContext4({
   stateKey: void 0
 });
@@ -6882,7 +7606,7 @@ function usePersistedChoice(bucket, itemKey) {
     const saved = peekThreadReadingState(stateKey)?.[bucket][itemKey];
     return saved === void 0 ? null : saved;
   };
-  const [local, setLocal] = useState4(() => ({
+  const [local, setLocal] = useState7(() => ({
     scope: `${stateKey ?? ""}\0${itemKey ?? ""}`,
     value: readSaved()
   }));
@@ -6908,7 +7632,7 @@ function usePersistedBoolean(bucket, itemKey, defaultOpen = false) {
     if (!stateKey || !itemKey) return defaultOpen;
     return peekThreadReadingState(stateKey)?.[bucket][itemKey] ?? defaultOpen;
   };
-  const [local, setLocal] = useState4(() => ({
+  const [local, setLocal] = useState7(() => ({
     scope: `${stateKey ?? ""}\0${itemKey ?? ""}`,
     value: readSaved()
   }));
@@ -6938,7 +7662,7 @@ function readTurnReadingState(stateKey, field) {
 }
 
 // src/components/graph-chat/MessageExpansionScope.tsx
-import { jsx as jsx11 } from "react/jsx-runtime";
+import { jsx as jsx16 } from "react/jsx-runtime";
 var ExpansionContext = createContext5(null);
 function persistedMessageKey(turnId, messageId) {
   return turnId ? `${turnId}:${messageId}` : messageId;
@@ -6947,9 +7671,9 @@ function MessageExpansionScope({
   turnId,
   children: children2
 }) {
-  const [cache] = useState5(() => ({ turnId, messages: /* @__PURE__ */ new Map(), live: null }));
+  const [cache] = useState8(() => ({ turnId, messages: /* @__PURE__ */ new Map(), live: null }));
   cache.turnId = turnId;
-  return /* @__PURE__ */ jsx11(ExpansionContext.Provider, { value: cache, children: children2 });
+  return /* @__PURE__ */ jsx16(ExpansionContext.Provider, { value: cache, children: children2 });
 }
 function useMessageExpansion(messageId, text, streaming) {
   const cache = useContext5(ExpansionContext);
@@ -6959,7 +7683,7 @@ function useMessageExpansion(messageId, text, streaming) {
   const remembered = messageId ? cache?.messages.get(messageId) ?? persisted : void 0;
   const inherited = remembered ?? (cache?.live && text.startsWith(cache.live.text) ? cache.live.expanded : false);
   const scope = `${stateKey ?? ""}\0${messageId ?? ""}`;
-  const [choice, setChoice] = useState5({ scope, expanded: inherited });
+  const [choice, setChoice] = useState8({ scope, expanded: inherited });
   const expanded = choice.scope === scope ? choice.expanded : inherited;
   const setExpanded = (next) => {
     if (messageId) cache?.messages.set(messageId, next);
@@ -6972,7 +7696,7 @@ function useMessageExpansion(messageId, text, streaming) {
     }
     setChoice({ scope, expanded: next });
   };
-  useEffect5(() => {
+  useEffect6(() => {
     if (!streaming) return;
     if (messageId) cache?.messages.set(messageId, true);
     if (cache && messageId === "live-agent-message" && text) cache.live = { text, expanded: true };
@@ -6995,58 +7719,58 @@ import { createContext as createContext6 } from "react";
 var ScrollAnchorContext = createContext6({});
 
 // src/components/attachments/AttachmentTile.tsx
-import { useEffect as useEffect6, useLayoutEffect as useLayoutEffect4, useRef as useRef4, useState as useState6 } from "react";
+import { useEffect as useEffect7, useLayoutEffect as useLayoutEffect5, useRef as useRef7, useState as useState9 } from "react";
 import { createPortal } from "react-dom";
 import { AlertTriangle, FolderOpen, Maximize2 } from "lucide-react";
-import { Fragment as Fragment3, jsx as jsx12, jsxs as jsxs7 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx17, jsxs as jsxs12 } from "react/jsx-runtime";
 function AttachmentFace({ name, family, thumbnail, image }) {
   const badge = fileBadge(name);
-  return /* @__PURE__ */ jsxs7(Fragment3, { children: [
-    /* @__PURE__ */ jsx12("span", { className: "attachment-tile-icon", children: image ?? (thumbnail ? /* @__PURE__ */ jsx12("img", { src: thumbnail, alt: "", draggable: false, loading: "lazy" }) : /* @__PURE__ */ jsxs7(Fragment3, { children: [
-      /* @__PURE__ */ jsx12("span", { className: "attachment-tile-glyph", dangerouslySetInnerHTML: { __html: FILE_GLYPH_SVG } }),
-      badge ? /* @__PURE__ */ jsx12("b", { children: badge }) : null
+  return /* @__PURE__ */ jsxs12(Fragment6, { children: [
+    /* @__PURE__ */ jsx17("span", { className: "attachment-tile-icon", children: image ?? (thumbnail ? /* @__PURE__ */ jsx17("img", { src: thumbnail, alt: "", draggable: false, loading: "lazy" }) : /* @__PURE__ */ jsxs12(Fragment6, { children: [
+      /* @__PURE__ */ jsx17("span", { className: "attachment-tile-glyph", dangerouslySetInnerHTML: { __html: FILE_GLYPH_SVG } }),
+      badge ? /* @__PURE__ */ jsx17("b", { children: badge }) : null
     ] })) }),
-    /* @__PURE__ */ jsx12("span", { className: "attachment-tile-name", children: shortFileName(name) })
+    /* @__PURE__ */ jsx17("span", { className: "attachment-tile-name", children: shortFileName(name) })
   ] });
 }
 function AttachmentCard({ name, family, size, path, thumbnail, resolveSrc, resolveFallback, onView, notice, actions }) {
   useI18n();
-  const info = /* @__PURE__ */ jsxs7("div", { className: "attachment-card-info", children: [
-    /* @__PURE__ */ jsx12("strong", { title: name, children: name }),
-    /* @__PURE__ */ jsx12("span", { children: [fileKindLabel(name, family), size !== void 0 ? formatFileSize(size) : null].filter(Boolean).join(" \xB7 ") }),
-    path && path !== name ? /* @__PURE__ */ jsx12(PathChip, { path, className: "attachment-card-path" }) : null
+  const info = /* @__PURE__ */ jsxs12("div", { className: "attachment-card-info", children: [
+    /* @__PURE__ */ jsx17("strong", { title: name, children: name }),
+    /* @__PURE__ */ jsx17("span", { children: [fileKindLabel(name, family), size !== void 0 ? formatFileSize(size) : null].filter(Boolean).join(" \xB7 ") }),
+    path && path !== name ? /* @__PURE__ */ jsx17(PathChip, { path, className: "attachment-card-path" }) : null
   ] });
-  return /* @__PURE__ */ jsxs7("div", { className: "attachment-card", "data-family": family, children: [
-    thumbnail ? /* @__PURE__ */ jsxs7(Fragment3, { children: [
-      /* @__PURE__ */ jsx12(RecoverableImage, { src: thumbnail, alt: "", draggable: false, resolveSrc, resolveFallback, renderImage: (image) => onView ? /* @__PURE__ */ jsx12("button", { type: "button", className: "attachment-card-preview", "aria-label": translate("chat.attachmentView"), onClick: onView, children: image }) : /* @__PURE__ */ jsx12("span", { className: "attachment-card-preview", children: image }) }),
+  return /* @__PURE__ */ jsxs12("div", { className: "attachment-card", "data-family": family, children: [
+    thumbnail ? /* @__PURE__ */ jsxs12(Fragment6, { children: [
+      /* @__PURE__ */ jsx17(RecoverableImage, { src: thumbnail, alt: "", draggable: false, resolveSrc, resolveFallback, renderImage: (image) => onView ? /* @__PURE__ */ jsx17("button", { type: "button", className: "attachment-card-preview", "aria-label": translate("chat.attachmentView"), onClick: onView, children: image }) : /* @__PURE__ */ jsx17("span", { className: "attachment-card-preview", children: image }) }),
       info
-    ] }) : /* @__PURE__ */ jsxs7("div", { className: "attachment-card-head", children: [
-      /* @__PURE__ */ jsxs7("span", { className: "attachment-tile-icon", children: [
-        /* @__PURE__ */ jsx12("span", { className: "attachment-tile-glyph", dangerouslySetInnerHTML: { __html: FILE_GLYPH_SVG } }),
-        fileBadge(name) ? /* @__PURE__ */ jsx12("b", { children: fileBadge(name) }) : null
+    ] }) : /* @__PURE__ */ jsxs12("div", { className: "attachment-card-head", children: [
+      /* @__PURE__ */ jsxs12("span", { className: "attachment-tile-icon", children: [
+        /* @__PURE__ */ jsx17("span", { className: "attachment-tile-glyph", dangerouslySetInnerHTML: { __html: FILE_GLYPH_SVG } }),
+        fileBadge(name) ? /* @__PURE__ */ jsx17("b", { children: fileBadge(name) }) : null
       ] }),
       info
     ] }),
-    notice ? /* @__PURE__ */ jsxs7("div", { className: "attachment-card-notice", role: "status", children: [
-      /* @__PURE__ */ jsx12(AlertTriangle, { "aria-hidden": "true" }),
-      /* @__PURE__ */ jsxs7("div", { children: [
-        /* @__PURE__ */ jsx12("strong", { children: notice.title }),
-        notice.detail ? /* @__PURE__ */ jsx12("span", { children: notice.detail }) : null
+    notice ? /* @__PURE__ */ jsxs12("div", { className: "attachment-card-notice", role: "status", children: [
+      /* @__PURE__ */ jsx17(AlertTriangle, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs12("div", { children: [
+        /* @__PURE__ */ jsx17("strong", { children: notice.title }),
+        notice.detail ? /* @__PURE__ */ jsx17("span", { children: notice.detail }) : null
       ] })
     ] }) : null,
-    actions ? /* @__PURE__ */ jsx12("div", { className: "attachment-card-actions", children: actions }) : null
+    actions ? /* @__PURE__ */ jsx17("div", { className: "attachment-card-actions", children: actions }) : null
   ] });
 }
-var ViewAction = ({ onClick }) => /* @__PURE__ */ jsxs7("button", { type: "button", className: "is-primary", onClick, children: [
-  /* @__PURE__ */ jsx12(Maximize2, { "aria-hidden": "true" }),
+var ViewAction = ({ onClick }) => /* @__PURE__ */ jsxs12("button", { type: "button", className: "is-primary", onClick, children: [
+  /* @__PURE__ */ jsx17(Maximize2, { "aria-hidden": "true" }),
   translate("chat.attachmentView")
 ] });
 function FloatingCard({ anchor, onClose, children: children2, focusFirst = true, placement = "below", className = "" }) {
-  const card = useRef4(null);
-  const [place, setPlace] = useState6(null);
-  const close = useRef4(onClose);
+  const card = useRef7(null);
+  const [place, setPlace] = useState9(null);
+  const close = useRef7(onClose);
   close.current = onClose;
-  useLayoutEffect4(() => {
+  useLayoutEffect5(() => {
     let frame = 0;
     const position = () => {
       cancelAnimationFrame(frame);
@@ -7083,10 +7807,10 @@ function FloatingCard({ anchor, onClose, children: children2, focusFirst = true,
       window.removeEventListener("resize", position);
     };
   }, [anchor, placement]);
-  useEffect6(() => {
+  useEffect7(() => {
     if (focusFirst) card.current?.querySelector("button")?.focus({ preventScroll: true });
   }, [focusFirst]);
-  useEffect6(() => {
+  useEffect7(() => {
     const outside = (event) => {
       if (!card.current?.contains(event.target) && !anchor.contains(event.target)) close.current();
     };
@@ -7106,7 +7830,7 @@ function FloatingCard({ anchor, onClose, children: children2, focusFirst = true,
   }, [anchor]);
   const { themeClass, ...theme } = shellThemeProps(anchor);
   return createPortal(
-    /* @__PURE__ */ jsx12(
+    /* @__PURE__ */ jsx17(
       "div",
       {
         ref: card,
@@ -7123,16 +7847,16 @@ function FloatingCard({ anchor, onClose, children: children2, focusFirst = true,
 }
 function MessageAttachment({ kind, path, name, thumbnailUrl, fullUrl, resolveThumbnail, resolveFull, onOpenFile }) {
   useI18n();
-  const tile = useRef4(null);
-  const [open, setOpen] = useState6(false);
-  const [viewing, setViewing] = useState6(false);
+  const tile = useRef7(null);
+  const [open, setOpen] = useState9(false);
+  const [viewing, setViewing] = useState9(false);
   const family = fileFamily(name, kind);
   const full = kind === "photo" ? fullUrl ?? thumbnailUrl : null;
   const view = full ? () => {
     setOpen(false);
     setViewing(true);
   } : void 0;
-  const face = (image) => /* @__PURE__ */ jsx12(
+  const face = (image) => /* @__PURE__ */ jsx17(
     "button",
     {
       ref: tile,
@@ -7144,12 +7868,12 @@ function MessageAttachment({ kind, path, name, thumbnailUrl, fullUrl, resolveThu
       "aria-label": translate("chat.attachmentDetails", { name }),
       title: name,
       onClick: () => setOpen((value) => !value),
-      children: /* @__PURE__ */ jsx12(AttachmentFace, { name, family, image })
+      children: /* @__PURE__ */ jsx17(AttachmentFace, { name, family, image })
     }
   );
-  return /* @__PURE__ */ jsxs7(Fragment3, { children: [
-    kind === "photo" && thumbnailUrl ? /* @__PURE__ */ jsx12(RecoverableImage, { src: thumbnailUrl, alt: "", draggable: false, loading: "lazy", resolveSrc: resolveThumbnail, resolveFallback: resolveFull, renderImage: face }) : face(),
-    open && tile.current ? /* @__PURE__ */ jsx12(FloatingCard, { anchor: tile.current, onClose: () => setOpen(false), children: /* @__PURE__ */ jsx12(
+  return /* @__PURE__ */ jsxs12(Fragment6, { children: [
+    kind === "photo" && thumbnailUrl ? /* @__PURE__ */ jsx17(RecoverableImage, { src: thumbnailUrl, alt: "", draggable: false, loading: "lazy", resolveSrc: resolveThumbnail, resolveFallback: resolveFull, renderImage: face }) : face(),
+    open && tile.current ? /* @__PURE__ */ jsx17(FloatingCard, { anchor: tile.current, onClose: () => setOpen(false), children: /* @__PURE__ */ jsx17(
       AttachmentCard,
       {
         name,
@@ -7159,19 +7883,19 @@ function MessageAttachment({ kind, path, name, thumbnailUrl, fullUrl, resolveThu
         resolveSrc: resolveThumbnail,
         resolveFallback: resolveFull,
         onView: view,
-        actions: view || onOpenFile ? /* @__PURE__ */ jsxs7(Fragment3, { children: [
-          view ? /* @__PURE__ */ jsx12(ViewAction, { onClick: view }) : null,
-          onOpenFile ? /* @__PURE__ */ jsxs7("button", { type: "button", onClick: () => {
+        actions: view || onOpenFile ? /* @__PURE__ */ jsxs12(Fragment6, { children: [
+          view ? /* @__PURE__ */ jsx17(ViewAction, { onClick: view }) : null,
+          onOpenFile ? /* @__PURE__ */ jsxs12("button", { type: "button", onClick: () => {
             setOpen(false);
             onOpenFile({ path });
           }, children: [
-            /* @__PURE__ */ jsx12(FolderOpen, { "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx17(FolderOpen, { "aria-hidden": "true" }),
             translate("chat.attachmentOpenInFiles")
           ] }) : null
         ] }) : null
       }
     ) }) : null,
-    viewing && full ? /* @__PURE__ */ jsx12(GraphWorkspaceImageLightbox, { src: full, resolveSrc: resolveFull, alt: name, onClose: () => {
+    viewing && full ? /* @__PURE__ */ jsx17(GraphWorkspaceImageLightbox, { src: full, resolveSrc: resolveFull, alt: name, onClose: () => {
       setViewing(false);
       tile.current?.focus({ preventScroll: true });
     } }) : null
@@ -7212,8 +7936,8 @@ function hasLikelyMarkdownSyntax(text) {
 }
 
 // src/components/graph-chat/MarkdownTable.tsx
-import { Children, isValidElement, useCallback as useCallback3, useEffect as useEffect7, useRef as useRef5, useState as useState7 } from "react";
-import { jsx as jsx13, jsxs as jsxs8 } from "react/jsx-runtime";
+import { Children, isValidElement, useCallback as useCallback3, useEffect as useEffect8, useRef as useRef8, useState as useState10 } from "react";
+import { jsx as jsx18, jsxs as jsxs13 } from "react/jsx-runtime";
 function cellText(children2) {
   let text = "";
   Children.forEach(children2, (child) => {
@@ -7225,12 +7949,12 @@ function cellText(children2) {
 var FIGURE = /^\s*[~≈±+\-−]?[$¥€£]?\s?\d[\d,.\s]*\s?(?:[a-zA-Zµ%/]{1,6}|[万亿千个项次秒分时天]{1,2})?\s*$/u;
 function MarkdownCell({ as: Tag, children: children2, className, ...props }) {
   const figure = FIGURE.test(cellText(children2));
-  return /* @__PURE__ */ jsx13(Tag, { ...props, className: [className, figure ? "is-figure" : ""].filter(Boolean).join(" ") || void 0, children: children2 });
+  return /* @__PURE__ */ jsx18(Tag, { ...props, className: [className, figure ? "is-figure" : ""].filter(Boolean).join(" ") || void 0, children: children2 });
 }
 function MarkdownTable({ children: children2, ...props }) {
   useI18n();
-  const boxRef = useRef5(null);
-  const [edges, setEdges] = useState7({ left: false, right: false, hidden: 0 });
+  const boxRef = useRef8(null);
+  const [edges, setEdges] = useState10({ left: false, right: false, hidden: 0 });
   const measure = useCallback3(() => {
     const box = boxRef.current;
     if (!box) return;
@@ -7245,7 +7969,7 @@ function MarkdownTable({ children: children2, ...props }) {
     }
     setEdges((current) => current.left === left && current.right === right && current.hidden === hidden ? current : { left, right, hidden });
   }, []);
-  useEffect7(() => {
+  useEffect8(() => {
     const box = boxRef.current;
     if (!box) return;
     measure();
@@ -7254,9 +7978,9 @@ function MarkdownTable({ children: children2, ...props }) {
     observer.observe(box);
     return () => observer.disconnect();
   }, [measure]);
-  return /* @__PURE__ */ jsxs8("div", { className: "thread-table-frame", "data-more-left": edges.left || void 0, "data-more-right": edges.right || void 0, children: [
-    /* @__PURE__ */ jsx13("div", { ref: boxRef, className: "thread-table-scroll", onScroll: measure, children: /* @__PURE__ */ jsx13("table", { ...props, children: children2 }) }),
-    edges.right && edges.hidden > 0 ? /* @__PURE__ */ jsxs8("span", { className: "thread-table-more", "aria-hidden": "true", children: [
+  return /* @__PURE__ */ jsxs13("div", { className: "thread-table-frame", "data-more-left": edges.left || void 0, "data-more-right": edges.right || void 0, children: [
+    /* @__PURE__ */ jsx18("div", { ref: boxRef, className: "thread-table-scroll", onScroll: measure, children: /* @__PURE__ */ jsx18("table", { ...props, children: children2 }) }),
+    edges.right && edges.hidden > 0 ? /* @__PURE__ */ jsxs13("span", { className: "thread-table-more", "aria-hidden": "true", children: [
       "\u2192 ",
       translate("chat.tableMoreColumns", { count: edges.hidden })
     ] }) : null
@@ -7268,11 +7992,11 @@ import {
   memo as memo2,
   createContext as createContext7,
   useContext as useContext7,
-  useEffect as useEffect11,
+  useEffect as useEffect12,
   isValidElement as isValidElement2,
   useMemo as useMemo2,
-  useRef as useRef7,
-  useState as useState11
+  useRef as useRef10,
+  useState as useState14
 } from "react";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import rehypeKatex from "rehype-katex";
@@ -7420,14 +8144,14 @@ function remarkLatex() {
 import "katex/dist/katex.min.css";
 
 // src/components/VerifiedWorkspacePath.tsx
-import { useEffect as useEffect8, useState as useState8 } from "react";
-import { Fragment as Fragment4, jsx as jsx14 } from "react/jsx-runtime";
+import { useEffect as useEffect9, useState as useState11 } from "react";
+import { Fragment as Fragment7, jsx as jsx19 } from "react/jsx-runtime";
 function VerifiedWorkspacePath({ target, resolve, onOpen, children: children2 }) {
-  const [verified, setVerified] = useState8(() => {
+  const [verified, setVerified] = useState11(() => {
     const known3 = resolve.peek?.(target.path);
     return known3 === void 0 ? null : { path: target.path, exists: known3 };
   });
-  useEffect8(() => {
+  useEffect9(() => {
     let current = true;
     void resolve(target.path).then((exists) => {
       if (current) setVerified((previous) => previous?.path === target.path && previous.exists === exists ? previous : { path: target.path, exists });
@@ -7438,7 +8162,7 @@ function VerifiedWorkspacePath({ target, resolve, onOpen, children: children2 })
       current = false;
     };
   }, [target.path, resolve]);
-  return verified?.path === target.path && verified.exists ? /* @__PURE__ */ jsx14(WorkspaceFileLink, { ...target, onOpen, children: children2 }) : /* @__PURE__ */ jsx14(Fragment4, { children: children2 });
+  return verified?.path === target.path && verified.exists ? /* @__PURE__ */ jsx19(WorkspaceFileLink, { ...target, onOpen, children: children2 }) : /* @__PURE__ */ jsx19(Fragment7, { children: children2 });
 }
 
 // src/plugins/usePlugins.ts
@@ -7448,26 +8172,26 @@ function usePlugins() {
 }
 
 // src/components/graph-chat/GraphChatToolCall.tsx
-import { useEffect as useEffect9, useMemo, useState as useState9 } from "react";
+import { useEffect as useEffect10, useMemo, useState as useState12 } from "react";
 import { CheckCircle2, Loader2, Wrench, XCircle } from "lucide-react";
 
 // src/components/graph-workspace/GraphAccordion.tsx
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "lucide-react";
-import { jsx as jsx15, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx20, jsxs as jsxs14 } from "react/jsx-runtime";
 function classNames(...values) {
   return values.filter(Boolean).join(" ");
 }
 function Accordion({
   ...props
 }) {
-  return /* @__PURE__ */ jsx15(AccordionPrimitive.Root, { "data-slot": "accordion", ...props });
+  return /* @__PURE__ */ jsx20(AccordionPrimitive.Root, { "data-slot": "accordion", ...props });
 }
 function AccordionItem({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx20(
     AccordionPrimitive.Item,
     {
       "data-slot": "accordion-item",
@@ -7481,7 +8205,7 @@ function AccordionTrigger({
   children: children2,
   ...props
 }) {
-  return /* @__PURE__ */ jsx15(AccordionPrimitive.Header, { className: "flex", children: /* @__PURE__ */ jsxs9(
+  return /* @__PURE__ */ jsx20(AccordionPrimitive.Header, { className: "flex", children: /* @__PURE__ */ jsxs14(
     AccordionPrimitive.Trigger,
     {
       "data-slot": "accordion-trigger",
@@ -7492,7 +8216,7 @@ function AccordionTrigger({
       ...props,
       children: [
         children2,
-        /* @__PURE__ */ jsx15(ChevronDownIcon, { className: "pointer-events-none size-4 shrink-0 translate-y-0.5 text-[var(--theme-fg-muted)] transition-transform duration-200" })
+        /* @__PURE__ */ jsx20(ChevronDownIcon, { className: "pointer-events-none size-4 shrink-0 translate-y-0.5 text-[var(--theme-fg-muted)] transition-transform duration-200" })
       ]
     }
   ) });
@@ -7502,19 +8226,19 @@ function AccordionContent({
   children: children2,
   ...props
 }) {
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx20(
     AccordionPrimitive.Content,
     {
       "data-slot": "accordion-content",
       className: "overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
       ...props,
-      children: /* @__PURE__ */ jsx15("div", { className: classNames("pb-4 pt-0", className), children: children2 })
+      children: /* @__PURE__ */ jsx20("div", { className: classNames("pb-4 pt-0", className), children: children2 })
     }
   );
 }
 
 // src/components/graph-chat/GraphChatToolCall.tsx
-import { jsx as jsx16, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs15 } from "react/jsx-runtime";
 function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -7529,32 +8253,32 @@ function normalizeObjectEntries(value) {
 }
 function formatPrimitiveValue(value) {
   if (typeof value === "string") {
-    return /* @__PURE__ */ jsxs10("span", { className: "thread-graph-tool-string", children: [
+    return /* @__PURE__ */ jsxs15("span", { className: "thread-graph-tool-string", children: [
       '"',
       value,
       '"'
     ] });
   }
   if (typeof value === "number") {
-    return /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-number", children: value });
+    return /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-number", children: value });
   }
   if (typeof value === "boolean") {
-    return /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-boolean", children: String(value) });
+    return /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-boolean", children: String(value) });
   }
   if (value === null) {
-    return /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-null", children: "null" });
+    return /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-null", children: "null" });
   }
   if (typeof value === "object") {
-    return /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-object", children: JSON.stringify(value) });
+    return /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-object", children: JSON.stringify(value) });
   }
-  return /* @__PURE__ */ jsx16("span", { children: String(value) });
+  return /* @__PURE__ */ jsx21("span", { children: String(value) });
 }
 function renderResultValue(key, value) {
   if (typeof value === "string" && (key === "stdout" || key === "stderr" || key === "result")) {
-    return /* @__PURE__ */ jsx16("pre", { className: "thread-graph-tool-output", children: value || translate("chat.empty") });
+    return /* @__PURE__ */ jsx21("pre", { className: "thread-graph-tool-output", children: value || translate("chat.empty") });
   }
   if (typeof value === "object" && value !== null) {
-    return /* @__PURE__ */ jsx16("pre", { className: "thread-graph-tool-output", children: JSON.stringify(value, null, 2) });
+    return /* @__PURE__ */ jsx21("pre", { className: "thread-graph-tool-output", children: JSON.stringify(value, null, 2) });
   }
   return formatPrimitiveValue(value);
 }
@@ -7571,19 +8295,19 @@ function GraphChatToolCall({
       case "completed":
         return {
           className: "is-completed",
-          icon: /* @__PURE__ */ jsx16(CheckCircle2, { className: "h-3.5 w-3.5" }),
+          icon: /* @__PURE__ */ jsx21(CheckCircle2, { className: "h-3.5 w-3.5" }),
           label: translate("chat.completed")
         };
       case "failed":
         return {
           className: "is-failed",
-          icon: /* @__PURE__ */ jsx16(XCircle, { className: "h-3.5 w-3.5" }),
+          icon: /* @__PURE__ */ jsx21(XCircle, { className: "h-3.5 w-3.5" }),
           label: translate("chat.failed")
         };
       default:
         return {
           className: "is-pending",
-          icon: /* @__PURE__ */ jsx16(Loader2, { className: "h-3.5 w-3.5" }),
+          icon: /* @__PURE__ */ jsx21(Loader2, { className: "h-3.5 w-3.5" }),
           label: translate("chat.running")
         };
     }
@@ -7595,15 +8319,15 @@ function GraphChatToolCall({
   );
   const shouldAutoOpen = status3 === "pending";
   const actionLabel = /(?:exec|command|shell|terminal)/i.test(toolName) ? translate("chat.ran") : translate("chat.used");
-  const [openItem, setOpenItem] = useState9(
+  const [openItem, setOpenItem] = useState12(
     shouldAutoOpen ? "item-1" : void 0
   );
-  useEffect9(() => {
+  useEffect10(() => {
     if (shouldAutoOpen) {
       setOpenItem("item-1");
     }
   }, [callId, shouldAutoOpen]);
-  return /* @__PURE__ */ jsx16("div", { className: "thread-graph-tool-call my-2 w-full font-sans not-prose", children: /* @__PURE__ */ jsx16(
+  return /* @__PURE__ */ jsx21("div", { className: "thread-graph-tool-call my-2 w-full font-sans not-prose", children: /* @__PURE__ */ jsx21(
     Accordion,
     {
       type: "single",
@@ -7611,12 +8335,12 @@ function GraphChatToolCall({
       onValueChange: (value) => setOpenItem(value || void 0),
       className: "thread-graph-tool-accordion w-full overflow-hidden rounded-lg border",
       ...openItem !== void 0 ? { value: openItem } : {},
-      children: /* @__PURE__ */ jsxs10(AccordionItem, { value: "item-1", className: "border-0", children: [
-        /* @__PURE__ */ jsx16(AccordionTrigger, { className: "thread-graph-tool-trigger px-4 py-3 hover:no-underline", children: /* @__PURE__ */ jsxs10("div", { className: "flex min-w-0 items-center gap-2", children: [
-          /* @__PURE__ */ jsx16(Wrench, { className: "h-4 w-4 shrink-0" }),
-          /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-action shrink-0 text-sm font-medium", children: actionLabel }),
-          /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-name min-w-0 truncate font-mono text-sm font-normal", children: toolName }),
-          /* @__PURE__ */ jsxs10(
+      children: /* @__PURE__ */ jsxs15(AccordionItem, { value: "item-1", className: "border-0", children: [
+        /* @__PURE__ */ jsx21(AccordionTrigger, { className: "thread-graph-tool-trigger px-4 py-3 hover:no-underline", children: /* @__PURE__ */ jsxs15("div", { className: "flex min-w-0 items-center gap-2", children: [
+          /* @__PURE__ */ jsx21(Wrench, { className: "h-4 w-4 shrink-0" }),
+          /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-action shrink-0 text-sm font-medium", children: actionLabel }),
+          /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-name min-w-0 truncate font-mono text-sm font-normal", children: toolName }),
+          /* @__PURE__ */ jsxs15(
             "span",
             {
               className: `thread-graph-tool-badge ${statusConfig.className}`,
@@ -7624,44 +8348,44 @@ function GraphChatToolCall({
               "aria-label": translate("chat.status", { value1: statusConfig.label }),
               children: [
                 statusConfig.icon,
-                /* @__PURE__ */ jsx16("span", { className: "thread-graph-status-label", children: statusConfig.label })
+                /* @__PURE__ */ jsx21("span", { className: "thread-graph-status-label", children: statusConfig.label })
               ]
             }
           )
         ] }) }),
-        /* @__PURE__ */ jsxs10(AccordionContent, { className: "thread-graph-tool-content px-4 pb-4 pt-1", children: [
-          /* @__PURE__ */ jsxs10("section", { children: [
-            /* @__PURE__ */ jsx16("h4", { children: translate("chat.parameters") }),
-            /* @__PURE__ */ jsxs10("div", { className: "thread-graph-tool-json", children: [
+        /* @__PURE__ */ jsxs15(AccordionContent, { className: "thread-graph-tool-content px-4 pb-4 pt-1", children: [
+          /* @__PURE__ */ jsxs15("section", { children: [
+            /* @__PURE__ */ jsx21("h4", { children: translate("chat.parameters") }),
+            /* @__PURE__ */ jsxs15("div", { className: "thread-graph-tool-json", children: [
               "{",
-              /* @__PURE__ */ jsx16("br", {}),
-              parameterEntries.length > 0 ? parameterEntries.map(([key, value], index) => /* @__PURE__ */ jsxs10("div", { children: [
-                /* @__PURE__ */ jsxs10("span", { className: "thread-graph-tool-key", children: [
+              /* @__PURE__ */ jsx21("br", {}),
+              parameterEntries.length > 0 ? parameterEntries.map(([key, value], index) => /* @__PURE__ */ jsxs15("div", { children: [
+                /* @__PURE__ */ jsxs15("span", { className: "thread-graph-tool-key", children: [
                   '"',
                   key,
                   '"'
                 ] }),
-                /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-punctuation", children: ": " }),
+                /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-punctuation", children: ": " }),
                 formatPrimitiveValue(value),
-                index < parameterEntries.length - 1 ? /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-punctuation", children: "," }) : null
-              ] }, key)) : /* @__PURE__ */ jsx16("div", { children: /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-null", children: translate("chat.empty_ad8710") }) }),
+                index < parameterEntries.length - 1 ? /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-punctuation", children: "," }) : null
+              ] }, key)) : /* @__PURE__ */ jsx21("div", { children: /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-null", children: translate("chat.empty_ad8710") }) }),
               "}"
             ] })
           ] }),
-          resultEntries.length > 0 ? /* @__PURE__ */ jsxs10("section", { children: [
-            /* @__PURE__ */ jsx16("h4", { children: translate("chat.result") }),
-            /* @__PURE__ */ jsxs10("div", { className: "thread-graph-tool-json", children: [
+          resultEntries.length > 0 ? /* @__PURE__ */ jsxs15("section", { children: [
+            /* @__PURE__ */ jsx21("h4", { children: translate("chat.result") }),
+            /* @__PURE__ */ jsxs15("div", { className: "thread-graph-tool-json", children: [
               "{",
-              /* @__PURE__ */ jsx16("br", {}),
-              resultEntries.map(([key, value], index) => /* @__PURE__ */ jsxs10("div", { children: [
-                /* @__PURE__ */ jsxs10("span", { className: "thread-graph-tool-key", children: [
+              /* @__PURE__ */ jsx21("br", {}),
+              resultEntries.map(([key, value], index) => /* @__PURE__ */ jsxs15("div", { children: [
+                /* @__PURE__ */ jsxs15("span", { className: "thread-graph-tool-key", children: [
                   '"',
                   key,
                   '"'
                 ] }),
-                /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-punctuation", children: ": " }),
+                /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-punctuation", children: ": " }),
                 renderResultValue(key, value),
-                index < resultEntries.length - 1 ? /* @__PURE__ */ jsx16("span", { className: "thread-graph-tool-punctuation", children: "," }) : null
+                index < resultEntries.length - 1 ? /* @__PURE__ */ jsx21("span", { className: "thread-graph-tool-punctuation", children: "," }) : null
               ] }, key)),
               "}"
             ] })
@@ -7673,7 +8397,7 @@ function GraphChatToolCall({
 }
 
 // src/components/graph-chat/GraphChatMermaidDiagram.tsx
-import { memo, useCallback as useCallback4, useEffect as useEffect10, useRef as useRef6, useState as useState10 } from "react";
+import { memo, useCallback as useCallback4, useEffect as useEffect11, useRef as useRef9, useState as useState13 } from "react";
 import { Code2, Maximize2 as Maximize22, Workflow } from "lucide-react";
 
 // src/components/graph-chat/graphChatMermaid.ts
@@ -7764,7 +8488,7 @@ function renderChatMermaid(source, dark, signal) {
 }
 
 // src/components/graph-chat/GraphChatMermaidDiagram.tsx
-import { jsx as jsx17, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs16 } from "react/jsx-runtime";
 var rendered = /* @__PURE__ */ new Map();
 var GraphChatMermaidDiagram = memo(function GraphChatMermaidDiagram2({
   source,
@@ -7772,14 +8496,14 @@ var GraphChatMermaidDiagram = memo(function GraphChatMermaidDiagram2({
   pending = false
 }) {
   useI18n();
-  const [result, setResult] = useState10();
-  const [attempt, setAttempt] = useState10(0);
-  const [showSource, setShowSource] = useState10(false);
-  const [expanded, setExpanded] = useState10(false);
-  const expandButton = useRef6(null);
+  const [result, setResult] = useState13();
+  const [attempt, setAttempt] = useState13(0);
+  const [showSource, setShowSource] = useState13(false);
+  const [expanded, setExpanded] = useState13(false);
+  const expandButton = useRef9(null);
   const svg = result?.source === source && result.dark === dark ? result.svg : void 0;
   const failed = !pending && result?.source === source && result.dark === dark && !result.svg;
-  useEffect10(() => {
+  useEffect11(() => {
     if (pending) return;
     const controller = new AbortController();
     const key = `${dark ? "d" : "l"}
@@ -7814,22 +8538,22 @@ ${source}`;
     setExpanded(false);
     expandButton.current?.focus();
   }, []);
-  return /* @__PURE__ */ jsxs11("section", { className: "thread-graph-mermaid not-prose", "data-state": pending ? "pending" : svg ? "ready" : failed ? "error" : "loading", "data-theme": dark ? "dark" : "light", "aria-label": translate("chat.diagram"), children: [
-    /* @__PURE__ */ jsxs11("div", { className: "thread-graph-mermaid-toolbar", children: [
-      /* @__PURE__ */ jsxs11("span", { className: "thread-graph-mermaid-label", children: [
-        /* @__PURE__ */ jsx17(Workflow, { size: 14, "aria-hidden": "true" }),
+  return /* @__PURE__ */ jsxs16("section", { className: "thread-graph-mermaid not-prose", "data-state": pending ? "pending" : svg ? "ready" : failed ? "error" : "loading", "data-theme": dark ? "dark" : "light", "aria-label": translate("chat.diagram"), children: [
+    /* @__PURE__ */ jsxs16("div", { className: "thread-graph-mermaid-toolbar", children: [
+      /* @__PURE__ */ jsxs16("span", { className: "thread-graph-mermaid-label", children: [
+        /* @__PURE__ */ jsx22(Workflow, { size: 14, "aria-hidden": "true" }),
         "Mermaid"
       ] }),
-      /* @__PURE__ */ jsxs11("div", { className: "thread-graph-mermaid-actions", children: [
-        svg && /* @__PURE__ */ jsx17("button", { type: "button", onClick: () => setShowSource((value) => !value), "aria-label": translate(showSource ? "chat.showDiagram" : "chat.diagramSource"), title: translate(showSource ? "chat.showDiagram" : "chat.diagramSource"), "aria-pressed": showSource, children: /* @__PURE__ */ jsx17(Code2, { size: 16 }) }),
-        /* @__PURE__ */ jsx17(CopyButton, { value: source, label: translate("chat.copyCode") }),
-        svg && /* @__PURE__ */ jsx17("button", { ref: expandButton, type: "button", onClick: () => setExpanded(true), "aria-label": translate("chat.expandDiagram"), title: translate("chat.expandDiagram"), children: /* @__PURE__ */ jsx17(Maximize22, { size: 16 }) })
+      /* @__PURE__ */ jsxs16("div", { className: "thread-graph-mermaid-actions", children: [
+        svg && /* @__PURE__ */ jsx22("button", { type: "button", onClick: () => setShowSource((value) => !value), "aria-label": translate(showSource ? "chat.showDiagram" : "chat.diagramSource"), title: translate(showSource ? "chat.showDiagram" : "chat.diagramSource"), "aria-pressed": showSource, children: /* @__PURE__ */ jsx22(Code2, { size: 16 }) }),
+        /* @__PURE__ */ jsx22(CopyButton, { value: source, label: translate("chat.copyCode") }),
+        svg && /* @__PURE__ */ jsx22("button", { ref: expandButton, type: "button", onClick: () => setExpanded(true), "aria-label": translate("chat.expandDiagram"), title: translate("chat.expandDiagram"), children: /* @__PURE__ */ jsx22(Maximize22, { size: 16 }) })
       ] })
     ] }),
-    svg && !showSource ? /* @__PURE__ */ jsx17("div", { className: "thread-graph-mermaid-canvas", role: "img", "aria-label": translate("chat.diagram"), dangerouslySetInnerHTML: { __html: svg } }) : /* @__PURE__ */ jsx17("pre", { className: "thread-graph-mermaid-source", children: /* @__PURE__ */ jsx17("code", { children: source }) }),
-    failed && /* @__PURE__ */ jsxs11("span", { className: "thread-graph-mermaid-error", children: [
+    svg && !showSource ? /* @__PURE__ */ jsx22("div", { className: "thread-graph-mermaid-canvas", role: "img", "aria-label": translate("chat.diagram"), dangerouslySetInnerHTML: { __html: svg } }) : /* @__PURE__ */ jsx22("pre", { className: "thread-graph-mermaid-source", children: /* @__PURE__ */ jsx22("code", { children: source }) }),
+    failed && /* @__PURE__ */ jsxs16("span", { className: "thread-graph-mermaid-error", children: [
       translate("chat.diagramUnavailable"),
-      result?.error ? /* @__PURE__ */ jsx17(
+      result?.error ? /* @__PURE__ */ jsx22(
         ErrorMark,
         {
           message: result.error,
@@ -7841,7 +8565,7 @@ ${source}`;
         }
       ) : null
     ] }),
-    expanded && svg && /* @__PURE__ */ jsx17(GraphWorkspaceImageLightbox, { alt: translate("chat.diagram"), backgroundColor: dark ? "#0f1419" : "#ffffff", src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, onClose: closeExpanded })
+    expanded && svg && /* @__PURE__ */ jsx22(GraphWorkspaceImageLightbox, { alt: translate("chat.diagram"), backgroundColor: dark ? "#0f1419" : "#ffffff", src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, onClose: closeExpanded })
   ] });
 });
 
@@ -7980,7 +8704,7 @@ ${mergedPayload}
 }
 
 // src/components/graph-chat/GraphChatMessageContent.tsx
-import { Fragment as Fragment5, jsx as jsx18, jsxs as jsxs12 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx23, jsxs as jsxs17 } from "react/jsx-runtime";
 var CodeRendererContext = createContext7(null);
 var MarkdownLinkContext = createContext7(false);
 function StableCodeRenderer(props) {
@@ -8037,9 +8761,9 @@ function PreRenderer({ children: children2, ...props }) {
   const code = isValidElement2(children2) ? children2.props : void 0;
   const language = /language-([\w-]+)/.exec(code?.className ?? "")?.[1] ?? "";
   if (isToolCodeElement(children2) || code && isMermaidCode(language, textFromReactNode(code.children))) {
-    return /* @__PURE__ */ jsx18(Fragment5, { children: children2 });
+    return /* @__PURE__ */ jsx23(Fragment8, { children: children2 });
   }
-  return /* @__PURE__ */ jsx18("pre", { ...props, children: children2 });
+  return /* @__PURE__ */ jsx23("pre", { ...props, children: children2 });
 }
 function isToolCodeElement(value) {
   if (!value || typeof value !== "object" || !("props" in value)) {
@@ -8052,10 +8776,10 @@ function isToolCodeElement(value) {
   return className.includes("language-tool-call") || className.includes("language-tool-merged") || className.includes("language-tool-result");
 }
 function useSteadyText(text) {
-  const [shown, setShown] = useState11(text);
-  const last = useRef7(0);
+  const [shown, setShown] = useState14(text);
+  const last = useRef10(0);
   const long = text.length > 2e3;
-  useEffect11(() => {
+  useEffect12(() => {
     if (!long || text === shown) return;
     const wait = Math.max(0, 220 - (performance.now() - last.current));
     const timer = window.setTimeout(() => {
@@ -8069,7 +8793,7 @@ function useSteadyText(text) {
 var MarkdownRenderContext = createContext7({ readOnly: false });
 function MarkdownLink({ href, children: originalChildren, node: _node, ...props }) {
   const { readOnly, resolveHref, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile } = useContext7(MarkdownRenderContext);
-  const children2 = /* @__PURE__ */ jsx18(MarkdownLinkContext.Provider, { value: true, children: /* @__PURE__ */ jsx18(MarkdownImageLinkContext.Provider, { value: true, children: originalChildren }) });
+  const children2 = /* @__PURE__ */ jsx23(MarkdownLinkContext.Provider, { value: true, children: /* @__PURE__ */ jsx23(MarkdownImageLinkContext.Provider, { value: true, children: originalChildren }) });
   if (href?.startsWith("workspace-auto:")) {
     let value = "";
     try {
@@ -8077,15 +8801,15 @@ function MarkdownLink({ href, children: originalChildren, node: _node, ...props 
     } catch {
     }
     const target = parseWorkspacePathText(value, workspaceRootPath);
-    return !readOnly && target && resolveWorkspacePath && onOpenWorkspaceFile ? /* @__PURE__ */ jsx18(VerifiedWorkspacePath, { target, resolve: resolveWorkspacePath, onOpen: onOpenWorkspaceFile, children: children2 }) : /* @__PURE__ */ jsx18(Fragment5, { children: children2 });
+    return !readOnly && target && resolveWorkspacePath && onOpenWorkspaceFile ? /* @__PURE__ */ jsx23(VerifiedWorkspacePath, { target, resolve: resolveWorkspacePath, onOpen: onOpenWorkspaceFile, children: children2 }) : /* @__PURE__ */ jsx23(Fragment8, { children: children2 });
   }
-  if (readOnly && (!href || !/^https?:\/\//i.test(href))) return /* @__PURE__ */ jsx18("span", { children: children2 });
+  if (readOnly && (!href || !/^https?:\/\//i.test(href))) return /* @__PURE__ */ jsx23("span", { children: children2 });
   const workspaceTarget = parseWorkspaceFileHref(href, workspaceRootPath);
   if (workspaceTarget && onOpenWorkspaceFile) {
-    return /* @__PURE__ */ jsx18(WorkspaceFileLink, { ...workspaceTarget, onOpen: onOpenWorkspaceFile, children: children2 });
+    return /* @__PURE__ */ jsx23(WorkspaceFileLink, { ...workspaceTarget, onOpen: onOpenWorkspaceFile, children: children2 });
   }
   const resolvedHref = href ? resolveHref?.(href) ?? href : href;
-  return /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsx23(
     "a",
     {
       ...props,
@@ -8103,23 +8827,23 @@ function MarkdownImage({ src, alt, width, height }) {
     () => src && resolveHref ? () => resolveHref(src) || resolved || "" : void 0,
     [src, resolveHref, resolved]
   );
-  if (readOnly && !resolved?.startsWith("data:image/") && !/^https?:\/\//i.test(resolved ?? "")) return /* @__PURE__ */ jsx18("span", { children: alt || translate("chat.imageUnavailable") });
+  if (readOnly && !resolved?.startsWith("data:image/") && !/^https?:\/\//i.test(resolved ?? "")) return /* @__PURE__ */ jsx23("span", { children: alt || translate("chat.imageUnavailable") });
   if (!resolved) {
     if (!readOnly && resolveHrefPending && src) {
-      return /* @__PURE__ */ jsx18("span", { className: "recoverable-image", "data-image-state": "loading", "aria-busy": "true", "aria-label": alt || void 0 });
+      return /* @__PURE__ */ jsx23("span", { className: "recoverable-image", "data-image-state": "loading", "aria-busy": "true", "aria-label": alt || void 0 });
     }
-    return /* @__PURE__ */ jsx18("span", { children: alt || translate("chat.imageUnavailable") });
+    return /* @__PURE__ */ jsx23("span", { children: alt || translate("chat.imageUnavailable") });
   }
-  return /* @__PURE__ */ jsx18(ZoomableImage, { src: resolved, resolveSrc, alt: alt ?? "", width, height });
+  return /* @__PURE__ */ jsx23(ZoomableImage, { src: resolved, resolveSrc, alt: alt ?? "", width, height });
 }
 var chatMarkdownComponents = {
   a: MarkdownLink,
   img: MarkdownImage,
   code: StableCodeRenderer,
   pre: PreRenderer,
-  table: ({ node: _node, ...props }) => /* @__PURE__ */ jsx18(MarkdownTable, { ...props }),
-  th: ({ node: _node, ...props }) => /* @__PURE__ */ jsx18(MarkdownCell, { as: "th", ...props }),
-  td: ({ node: _node, ...props }) => /* @__PURE__ */ jsx18(MarkdownCell, { as: "td", ...props })
+  table: ({ node: _node, ...props }) => /* @__PURE__ */ jsx23(MarkdownTable, { ...props }),
+  th: ({ node: _node, ...props }) => /* @__PURE__ */ jsx23(MarkdownCell, { as: "th", ...props }),
+  td: ({ node: _node, ...props }) => /* @__PURE__ */ jsx23(MarkdownCell, { as: "td", ...props })
 };
 var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
   className = "thread-graph-markdown",
@@ -8134,11 +8858,11 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
 }) {
   const { locale: i18nLocale } = useI18n();
   const content = useSteadyText(latestContent);
-  const rootRef = useRef7(null);
+  const rootRef = useRef10(null);
   const plugins = usePlugins();
-  const [highlighter, setHighlighter] = useState11(null);
-  const [touchCode, setTouchCode] = useState11(null);
-  const [dark, setDark] = useState11(false);
+  const [highlighter, setHighlighter] = useState14(null);
+  const [touchCode, setTouchCode] = useState14(null);
+  const [dark, setDark] = useState14(false);
   const cssSyntaxPalette = useThemeFeature("code.cssSyntaxPalette");
   const { processedContent, resultMap } = useMemo2(
     () => readOnly ? { processedContent: content, resultMap: /* @__PURE__ */ new Map() } : preprocessGraphChatToolBlocks(content),
@@ -8146,8 +8870,8 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
   );
   const fenced = hasFence(content);
   const grammars = useMemo2(() => fenced ? fencedLanguages(content).sort().join(" ") : "", [content, fenced]);
-  const [, setGrammarsLoaded] = useState11("");
-  useEffect11(() => {
+  const [, setGrammarsLoaded] = useState14("");
+  useEffect12(() => {
     if (!fenced) return;
     let alive = true;
     getGraphChatHighlighter(grammars ? grammars.split(" ") : []).then((loadedHighlighter) => {
@@ -8160,7 +8884,7 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
       alive = false;
     };
   }, [fenced, grammars]);
-  useEffect11(() => {
+  useEffect12(() => {
     const root = rootRef.current;
     const shell = root?.closest(".thread-ui-shell");
     const readDark = () => {
@@ -8195,7 +8919,7 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
     const { startLine, endLine } = readMarkdownNodeLineRange(node);
     const isFencedOrBlockCode = inline === false || Boolean(codeClassName) || textContent.includes("\n") || startLine !== endLine;
     if (isFencedOrBlockCode && isMermaidCode(language, textContent)) {
-      return /* @__PURE__ */ jsx18(
+      return /* @__PURE__ */ jsx23(
         GraphChatMermaidDiagram,
         {
           source: textContent,
@@ -8219,7 +8943,7 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
       }
       const toolName = typeof data.call.tool === "string" ? data.call.tool : translate("chat.unknown");
       const callId = typeof data.call.call_id === "string" ? data.call.call_id : void 0;
-      return /* @__PURE__ */ jsx18(
+      return /* @__PURE__ */ jsx23(
         GraphChatToolCall,
         {
           callId,
@@ -8245,7 +8969,7 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
       const liveResult = callId && resultMap.has(callId) ? mergeGraphChatToolResultState(
         resultMap.get(callId) ?? createEmptyGraphChatToolResultState()
       ) : void 0;
-      return /* @__PURE__ */ jsx18(
+      return /* @__PURE__ */ jsx23(
         GraphChatToolCall,
         {
           callId,
@@ -8282,7 +9006,7 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
         // A thin head row names the language and holds the copy key, so the key
         // never covers the first line of code (ui-principles §8); the code
         // scrolls under it.
-        /* @__PURE__ */ jsxs12(
+        /* @__PURE__ */ jsxs17(
           "div",
           {
             className: "thread-graph-code-block not-prose",
@@ -8297,18 +9021,18 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
               }
             },
             children: [
-              /* @__PURE__ */ jsxs12("div", { className: "thread-graph-code-head", children: [
-                /* @__PURE__ */ jsx18("span", { className: "thread-graph-code-lang", children: language && language !== "text" ? language : "" }),
-                !readOnly && /* @__PURE__ */ jsx18(CopyButton, { value: textContent, label: translate("chat.copyCode"), className: "thread-graph-code-copy" })
+              /* @__PURE__ */ jsxs17("div", { className: "thread-graph-code-head", children: [
+                /* @__PURE__ */ jsx23("span", { className: "thread-graph-code-lang", children: language && language !== "text" ? language : "" }),
+                !readOnly && /* @__PURE__ */ jsx23(CopyButton, { value: textContent, label: translate("chat.copyCode"), className: "thread-graph-code-copy" })
               ] }),
-              /* @__PURE__ */ jsx18("div", { className: "thread-graph-code-scroll", children: html ? /* @__PURE__ */ jsx18("div", { dangerouslySetInnerHTML: { __html: html } }) : /* @__PURE__ */ jsx18("pre", { children: /* @__PURE__ */ jsx18("code", { className: "whitespace-pre", children: textContent }) }) })
+              /* @__PURE__ */ jsx23("div", { className: "thread-graph-code-scroll", children: html ? /* @__PURE__ */ jsx23("div", { dangerouslySetInnerHTML: { __html: html } }) : /* @__PURE__ */ jsx23("pre", { children: /* @__PURE__ */ jsx23("code", { className: "whitespace-pre", children: textContent }) }) })
             ]
           }
         )
       );
     }
     const inlineDisplayText = textFromReactNode(children2).replace(/`+/g, "");
-    const inlineCode = /* @__PURE__ */ jsx18(
+    const inlineCode = /* @__PURE__ */ jsx23(
       "code",
       {
         className: `thread-graph-inline-code rounded px-1 py-0.5 font-mono font-normal text-[0.9em] ${codeClassName || ""}`,
@@ -8317,13 +9041,13 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
       }
     );
     const target = parseWorkspacePathText(inlineDisplayText, workspaceRootPath);
-    return !readOnly && !insideMarkdownLink && target && resolveWorkspacePath && onOpenWorkspaceFile ? /* @__PURE__ */ jsx18(VerifiedWorkspacePath, { target, resolve: resolveWorkspacePath, onOpen: onOpenWorkspaceFile, children: inlineCode }) : inlineCode;
+    return !readOnly && !insideMarkdownLink && target && resolveWorkspacePath && onOpenWorkspaceFile ? /* @__PURE__ */ jsx23(VerifiedWorkspacePath, { target, resolve: resolveWorkspacePath, onOpen: onOpenWorkspaceFile, children: inlineCode }) : inlineCode;
   };
   const markdownRender = useMemo2(
     () => ({ readOnly, resolveHref, resolveHrefPending, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile }),
     [readOnly, resolveHref, resolveHrefPending, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile]
   );
-  return /* @__PURE__ */ jsx18("div", { ref: rootRef, "data-markdown-ready": highlighter ? "true" : "false", className: `thread-graph-message-markdown ${className}`, children: /* @__PURE__ */ jsx18(CodeRendererContext.Provider, { value: CodeBlockRenderer, children: /* @__PURE__ */ jsx18(MarkdownRenderContext.Provider, { value: markdownRender, children: /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsx23("div", { ref: rootRef, "data-markdown-ready": highlighter ? "true" : "false", className: `thread-graph-message-markdown ${className}`, children: /* @__PURE__ */ jsx23(CodeRendererContext.Provider, { value: CodeBlockRenderer, children: /* @__PURE__ */ jsx23(MarkdownRenderContext.Provider, { value: markdownRender, children: /* @__PURE__ */ jsx23(
     ReactMarkdown,
     {
       urlTransform: (url) => !readOnly && url.startsWith("workspace-auto:") ? url : !readOnly && localFileHref(url, typeof window === "undefined" ? void 0 : window.location.origin) ? url : defaultUrlTransform(url),
@@ -8337,23 +9061,23 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
 
 // src/components/quotes/SentQuoteMark.tsx
 import { Quote as Quote2 } from "lucide-react";
-import { useState as useState13 } from "react";
+import { useState as useState16 } from "react";
 
 // src/components/quotes/QuoteCard.tsx
 import { Quote } from "lucide-react";
-import { useLayoutEffect as useLayoutEffect5, useRef as useRef9, useState as useState12 } from "react";
+import { useLayoutEffect as useLayoutEffect6, useRef as useRef12, useState as useState15 } from "react";
 
 // src/components/quotes/QuoteScope.tsx
-import { createContext as createContext8, useContext as useContext8, useEffect as useEffect12, useRef as useRef8 } from "react";
+import { createContext as createContext8, useContext as useContext8, useEffect as useEffect13, useRef as useRef11 } from "react";
 var QuoteScopeContext = createContext8(null);
 function useQuoteScope() {
   return useContext8(QuoteScopeContext);
 }
 function useQuoteSink(insert) {
   const scope = useQuoteScope();
-  const latest = useRef8(insert);
+  const latest = useRef11(insert);
   latest.current = insert;
-  useEffect12(() => scope?.connect((quote) => latest.current(quote)), [scope]);
+  useEffect13(() => scope?.connect((quote) => latest.current(quote)), [scope]);
 }
 function quoteSource(quote) {
   if (quote.path) {
@@ -8373,13 +9097,13 @@ function quoteHasSource(quote) {
 }
 
 // src/components/quotes/QuoteCard.tsx
-import { jsx as jsx19, jsxs as jsxs13 } from "react/jsx-runtime";
+import { jsx as jsx24, jsxs as jsxs18 } from "react/jsx-runtime";
 function QuoteCard({ quote, n }) {
   useI18n();
-  const textRef = useRef9(null);
-  const [expanded, setExpanded] = useState12(false);
-  const [hiddenLines, setHiddenLines] = useState12(0);
-  useLayoutEffect5(() => {
+  const textRef = useRef12(null);
+  const [expanded, setExpanded] = useState15(false);
+  const [hiddenLines, setHiddenLines] = useState15(0);
+  useLayoutEffect6(() => {
     const node = textRef.current;
     if (!node || expanded) {
       setHiddenLines(0);
@@ -8389,26 +9113,26 @@ function QuoteCard({ quote, n }) {
     const hidden = node.scrollHeight - node.clientHeight;
     setHiddenLines(hidden > 4 ? Math.max(1, Math.ceil(hidden / lineHeight)) : 0);
   }, [quote.text, expanded]);
-  return /* @__PURE__ */ jsxs13("div", { className: "quote-card", children: [
-    /* @__PURE__ */ jsxs13("div", { className: "quote-card-head", children: [
-      /* @__PURE__ */ jsx19(Quote, { "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx19("strong", { children: translate("chat.quoteDetails", { n }) }),
-      /* @__PURE__ */ jsx19("span", { children: quoteSource(quote) })
+  return /* @__PURE__ */ jsxs18("div", { className: "quote-card", children: [
+    /* @__PURE__ */ jsxs18("div", { className: "quote-card-head", children: [
+      /* @__PURE__ */ jsx24(Quote, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx24("strong", { children: translate("chat.quoteDetails", { n }) }),
+      /* @__PURE__ */ jsx24("span", { children: quoteSource(quote) })
     ] }),
-    /* @__PURE__ */ jsx19("blockquote", { ref: textRef, className: "quote-card-text", "data-clipped": hiddenLines > 0 || void 0, "data-expanded": expanded || void 0, children: quote.text }),
-    hiddenLines > 0 ? /* @__PURE__ */ jsx19("button", { type: "button", className: "quote-card-more", onClick: () => setExpanded(true), children: translate("chat.quoteMoreLines", { count: hiddenLines }) }) : null,
-    quote.comment && /* @__PURE__ */ jsx19("p", { className: "quote-card-comment", children: quote.comment })
+    /* @__PURE__ */ jsx24("blockquote", { ref: textRef, className: "quote-card-text", "data-clipped": hiddenLines > 0 || void 0, "data-expanded": expanded || void 0, children: quote.text }),
+    hiddenLines > 0 ? /* @__PURE__ */ jsx24("button", { type: "button", className: "quote-card-more", onClick: () => setExpanded(true), children: translate("chat.quoteMoreLines", { count: hiddenLines }) }) : null,
+    quote.comment && /* @__PURE__ */ jsx24("p", { className: "quote-card-comment", children: quote.comment })
   ] });
 }
 
 // src/components/quotes/SentQuoteMark.tsx
-import { Fragment as Fragment6, jsx as jsx20, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx25, jsxs as jsxs19 } from "react/jsx-runtime";
 function SentQuoteMark({ n, quote }) {
   useI18n();
   const scope = useQuoteScope();
-  const [anchor, setAnchor] = useState13(null);
-  return /* @__PURE__ */ jsxs14(Fragment6, { children: [
-    /* @__PURE__ */ jsxs14(
+  const [anchor, setAnchor] = useState16(null);
+  return /* @__PURE__ */ jsxs19(Fragment9, { children: [
+    /* @__PURE__ */ jsxs19(
       "button",
       {
         type: "button",
@@ -8422,17 +9146,17 @@ function SentQuoteMark({ n, quote }) {
           else setAnchor((current) => current ? null : button);
         },
         children: [
-          /* @__PURE__ */ jsx20("span", { className: "quote-tile-icon", children: /* @__PURE__ */ jsx20(Quote2, { "aria-hidden": "true" }) }),
-          /* @__PURE__ */ jsx20("span", { className: "quote-tile-number", children: n })
+          /* @__PURE__ */ jsx25("span", { className: "quote-tile-icon", children: /* @__PURE__ */ jsx25(Quote2, { "aria-hidden": "true" }) }),
+          /* @__PURE__ */ jsx25("span", { className: "quote-tile-number", children: n })
         ]
       }
     ),
-    anchor ? /* @__PURE__ */ jsx20(FloatingCard, { anchor, onClose: () => setAnchor(null), children: /* @__PURE__ */ jsx20(QuoteCard, { quote, n }) }) : null
+    anchor ? /* @__PURE__ */ jsx25(FloatingCard, { anchor, onClose: () => setAnchor(null), children: /* @__PURE__ */ jsx25(QuoteCard, { quote, n }) }) : null
   ] });
 }
 
 // src/components/graph-chat/GraphChatMessageBody.tsx
-import { Fragment as Fragment7, jsx as jsx21, jsxs as jsxs15 } from "react/jsx-runtime";
+import { Fragment as Fragment10, jsx as jsx26, jsxs as jsxs20 } from "react/jsx-runtime";
 var LARGE_MESSAGE_PREVIEW_CHARS = 1200;
 function moreLabel(hidden) {
   if (hidden < 200) return translate("chat.showMore");
@@ -8534,7 +9258,7 @@ function GraphChatLinkifiedPlainText({ text }) {
       parts.push(text.slice(cursor, index));
     }
     parts.push(
-      /* @__PURE__ */ jsx21(
+      /* @__PURE__ */ jsx26(
         "a",
         {
           href: normalizeHref(urlText),
@@ -8554,7 +9278,7 @@ function GraphChatLinkifiedPlainText({ text }) {
   if (cursor < text.length) {
     parts.push(text.slice(cursor));
   }
-  return /* @__PURE__ */ jsx21(Fragment7, { children: parts.length > 0 ? parts : text });
+  return /* @__PURE__ */ jsx26(Fragment10, { children: parts.length > 0 ? parts : text });
 }
 function captureToggleAnchor(root, expanded, message2, toggle, onBeforeResize) {
   const element = expanded ? toggle ?? message2 : message2;
@@ -8590,16 +9314,16 @@ var GraphChatMarkdownAwareBody = memo3(
     resolveHrefPending
   }) {
     const { locale: i18nLocale } = useI18n();
-    const messageRef = useRef10(null);
-    const toggleRef = useRef10(null);
-    const scrollAnchorRef = useRef10(null);
+    const messageRef = useRef13(null);
+    const toggleRef = useRef13(null);
+    const scrollAnchorRef = useRef13(null);
     const [expanded, setExpanded] = useMessageExpansion(messageId, text, streaming);
     const isAnchorMessage = useIsSavedAnchorMessage(messageId);
     const shouldRenderMarkdown = hasLikelyMarkdownSyntax(text) || Boolean(resolveWorkspacePath && hasWorkspacePathSyntax(text));
     const previewChars = useContext9(MessagePreviewContext)(messageId) ?? LARGE_MESSAGE_PREVIEW_CHARS;
     const isLargeText = !streaming && text.length > previewChars;
     const displayText = isLargeText && !expanded ? foldReply(text, previewChars) : text;
-    const [isActivated, setIsActivated] = useState14(
+    const [isActivated, setIsActivated] = useState17(
       streaming || typeof IntersectionObserver === "undefined" || expanded || isAnchorMessage
     );
     const toggleExpanded = useCallback5(() => {
@@ -8607,12 +9331,12 @@ var GraphChatMarkdownAwareBody = memo3(
       setExpanded(!expanded);
     }, [expanded, setExpanded, onBeforeResize, scrollRootRef]);
     const { hold } = useContext9(ScrollAnchorContext);
-    useLayoutEffect6(() => {
+    useLayoutEffect7(() => {
       const anchor = scrollAnchorRef.current;
       scrollAnchorRef.current = null;
       return anchor ? restoreToggleAnchor(anchor, hold) : void 0;
     }, [expanded]);
-    useLayoutEffect6(() => {
+    useLayoutEffect7(() => {
       const node = messageRef.current;
       if (isActivated || !node) return;
       const root = scrollRootRef.current;
@@ -8622,7 +9346,7 @@ var GraphChatMarkdownAwareBody = memo3(
       const end = root ? view.top - root.scrollTop + root.scrollHeight : document.documentElement.scrollHeight;
       if (box.bottom >= view.top - height && box.top <= view.bottom + height || box.bottom >= end - 2 * height) setIsActivated(true);
     }, []);
-    useEffect13(() => {
+    useEffect14(() => {
       if (streaming || typeof IntersectionObserver === "undefined") {
         setIsActivated(true);
         return;
@@ -8650,8 +9374,8 @@ var GraphChatMarkdownAwareBody = memo3(
         observer.disconnect();
       };
     }, [isActivated, scrollRootRef, streaming]);
-    return /* @__PURE__ */ jsxs15("div", { ref: messageRef, className: containerClassName, children: [
-      isActivated && shouldRenderMarkdown ? /* @__PURE__ */ jsx21(
+    return /* @__PURE__ */ jsxs20("div", { ref: messageRef, className: containerClassName, children: [
+      isActivated && shouldRenderMarkdown ? /* @__PURE__ */ jsx26(
         GraphChatMessageContent,
         {
           content: displayText,
@@ -8663,8 +9387,8 @@ var GraphChatMarkdownAwareBody = memo3(
           resolveHref,
           resolveHrefPending
         }
-      ) : /* @__PURE__ */ jsx21("p", { className: plainTextClassName, children: /* @__PURE__ */ jsx21(GraphChatLinkifiedPlainText, { text: displayText }) }),
-      isLargeText ? /* @__PURE__ */ jsxs15(
+      ) : /* @__PURE__ */ jsx26("p", { className: plainTextClassName, children: /* @__PURE__ */ jsx26(GraphChatLinkifiedPlainText, { text: displayText }) }),
+      isLargeText ? /* @__PURE__ */ jsxs20(
         "button",
         {
           ref: toggleRef,
@@ -8676,8 +9400,8 @@ var GraphChatMarkdownAwareBody = memo3(
           "aria-expanded": expanded,
           className: "thread-graph-show-more timeline-meta-text mt-1 inline-flex w-fit items-center gap-1 rounded px-1 text-xs transition",
           children: [
-            expanded ? /* @__PURE__ */ jsx21(ChevronUp2, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx21(ChevronRight, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx21("span", { children: expanded ? translate("chat.showLess") : moreLabel(text.length - displayText.length) })
+            expanded ? /* @__PURE__ */ jsx26(ChevronUp2, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx26(ChevronRight, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx26("span", { children: expanded ? translate("chat.showLess") : moreLabel(text.length - displayText.length) })
           ]
         }
       ) : null
@@ -8698,7 +9422,7 @@ var GraphChatAgentMessageBody = memo3(
     resolveHrefPending
   }) {
     const { locale: i18nLocale } = useI18n();
-    return /* @__PURE__ */ jsx21(
+    return /* @__PURE__ */ jsx26(
       GraphChatMarkdownAwareBody,
       {
         messageId,
@@ -8733,9 +9457,9 @@ var GraphChatUserMessageBody = memo3(
       return quoted ? tokenizeUserMessageText(quoted.body, quoted.quotes) : tokenizeUserMessageText(text);
     }, [text]);
     const [expanded, setExpanded] = useMessageExpansion(messageId, text, false);
-    const messageRef = useRef10(null);
-    const toggleRef = useRef10(null);
-    const scrollAnchor = useRef10(null);
+    const messageRef = useRef13(null);
+    const toggleRef = useRef13(null);
+    const scrollAnchor = useRef13(null);
     const narrative = allSegments.filter((segment) => segment.type === "text").map((segment) => segment.text).join("");
     const points = Array.from(narrative);
     const wordBoundary = [...narrative.matchAll(/\S+/gu)][160]?.index ?? narrative.length;
@@ -8747,7 +9471,7 @@ var GraphChatUserMessageBody = memo3(
       ...allSegments.filter((segment) => segment.type !== "text")
     ] : allSegments;
     const { hold } = useContext9(ScrollAnchorContext);
-    useLayoutEffect6(() => {
+    useLayoutEffect7(() => {
       const anchor = scrollAnchor.current;
       scrollAnchor.current = null;
       return anchor ? restoreToggleAnchor(anchor, hold) : void 0;
@@ -8756,13 +9480,13 @@ var GraphChatUserMessageBody = memo3(
       scrollAnchor.current = captureToggleAnchor(scrollRootRef?.current ?? null, expanded, messageRef.current, toggleRef.current, onBeforeResize);
       setExpanded(!expanded);
     };
-    return /* @__PURE__ */ jsxs15("div", { ref: messageRef, className: "thread-graph-message-prose whitespace-pre-wrap break-words text-[15px] leading-6", children: [
+    return /* @__PURE__ */ jsxs20("div", { ref: messageRef, className: "thread-graph-message-prose whitespace-pre-wrap break-words text-[15px] leading-6", children: [
       segments.map((segment) => {
         if (segment.type === "text") {
-          return /* @__PURE__ */ jsx21("span", { className: isLong && !expanded ? "thread-graph-user-preview-text" : void 0, children: segment.text }, segment.key);
+          return /* @__PURE__ */ jsx26("span", { className: isLong && !expanded ? "thread-graph-user-preview-text" : void 0, children: segment.text }, segment.key);
         }
         if (segment.type === "quote") {
-          return /* @__PURE__ */ jsx21(SentQuoteMark, { n: segment.n, quote: segment.quote }, segment.key);
+          return /* @__PURE__ */ jsx26(SentQuoteMark, { n: segment.n, quote: segment.quote }, segment.key);
         }
         if (segment.type === "photo") {
           const persisted = threadId && segment.path.replaceAll("\\", "/").includes(`.temp/threads/${threadId}/`);
@@ -8770,7 +9494,7 @@ var GraphChatUserMessageBody = memo3(
           const imageUrl = localPreviewUrl ?? (threadId ? getImageAssetUrl?.({ threadId, path: segment.path, variant: "thumbnail" }) ?? null : null);
           const fullImageUrl = localPreviewUrl ?? (threadId ? getImageAssetUrl?.({ threadId, path: segment.path }) ?? void 0 : void 0);
           const label = basenameFromAssetPath(segment.path) || translate("chat.attachedImage");
-          return /* @__PURE__ */ jsx21(
+          return /* @__PURE__ */ jsx26(
             MessageAttachment,
             {
               kind: "photo",
@@ -8785,7 +9509,7 @@ var GraphChatUserMessageBody = memo3(
           );
         }
         const fileName = basenameFromAssetPath(segment.path) || translate("chat.attachedFile");
-        return /* @__PURE__ */ jsx21(
+        return /* @__PURE__ */ jsx26(
           MessageAttachment,
           {
             kind: "file",
@@ -8796,7 +9520,7 @@ var GraphChatUserMessageBody = memo3(
           segment.key
         );
       }),
-      isLong ? /* @__PURE__ */ jsxs15(
+      isLong ? /* @__PURE__ */ jsxs20(
         "button",
         {
           ref: toggleRef,
@@ -8808,8 +9532,8 @@ var GraphChatUserMessageBody = memo3(
           "aria-expanded": expanded,
           className: "thread-graph-show-more timeline-meta-text mt-1 flex w-fit items-center gap-1 rounded px-1 text-xs transition",
           children: [
-            expanded ? /* @__PURE__ */ jsx21(ChevronUp2, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx21(ChevronRight, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx21("span", { children: expanded ? translate("chat.showLess") : moreLabel(narrative.length - previewEnd) })
+            expanded ? /* @__PURE__ */ jsx26(ChevronUp2, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx26(ChevronRight, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx26("span", { children: expanded ? translate("chat.showLess") : moreLabel(narrative.length - previewEnd) })
           ]
         }
       ) : null
@@ -8875,7 +9599,7 @@ function delegateWakeMessages(turn, context) {
 }
 
 // src/components/graph-chat/PromptEnvelope.tsx
-import { Fragment as Fragment8, jsx as jsx22, jsxs as jsxs16 } from "react/jsx-runtime";
+import { Fragment as Fragment11, jsx as jsx27, jsxs as jsxs21 } from "react/jsx-runtime";
 var RESUME_PREFIX = "The Supervisor was restarted for device maintenance, interrupting this task.";
 var UUID = /\b([0-9a-f]{8})-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 var LOCAL_SENDER = /^thread ([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
@@ -8933,14 +9657,14 @@ function parsePromptEnvelope(text) {
 function ThreadLink({ threadId, label }) {
   const links = useContext10(ThreadLinkContext);
   const href = links.href?.(threadId);
-  if (!href && !links.open) return /* @__PURE__ */ jsx22(Fragment8, { children: label });
+  if (!href && !links.open) return /* @__PURE__ */ jsx27(Fragment11, { children: label });
   const open = (event) => {
     event.stopPropagation();
     if (!links.open || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     links.open(threadId);
   };
-  return /* @__PURE__ */ jsx22("a", { className: "prompt-envelope-link", href: href ?? "#", onClick: open, title: translate("chat.envelopeOpenSender", { id: threadId }), children: label });
+  return /* @__PURE__ */ jsx27("a", { className: "prompt-envelope-link", href: href ?? "#", onClick: open, title: translate("chat.envelopeOpenSender", { id: threadId }), children: label });
 }
 var KIND_LABEL = {
   task: "chat.envelopeTask",
@@ -8953,19 +9677,19 @@ function PromptEnvelopeHeader({ envelope }) {
   const label = KIND_LABEL[envelope.kind] ? translate(KIND_LABEL[envelope.kind]) : envelope.kind;
   const { describe: describe2 } = useContext10(ThreadLinkContext);
   const senderTitle = envelope.fromThreadId ? describe2?.(envelope.fromThreadId)?.title?.trim() : void 0;
-  return /* @__PURE__ */ jsxs16(Fragment8, { children: [
-    /* @__PURE__ */ jsxs16("div", { className: "prompt-envelope-head", "data-kind": envelope.kind, children: [
-      /* @__PURE__ */ jsx22("span", { className: "prompt-envelope-glyph", "aria-hidden": "true", children: "\u2198" }),
-      /* @__PURE__ */ jsx22("span", { className: "prompt-envelope-kind", children: label }),
-      /* @__PURE__ */ jsx22("span", { className: "prompt-envelope-from", "data-titled": senderTitle ? "" : void 0, children: envelope.fromThreadId ? /* @__PURE__ */ jsxs16(Fragment8, { children: [
+  return /* @__PURE__ */ jsxs21(Fragment11, { children: [
+    /* @__PURE__ */ jsxs21("div", { className: "prompt-envelope-head", "data-kind": envelope.kind, children: [
+      /* @__PURE__ */ jsx27("span", { className: "prompt-envelope-glyph", "aria-hidden": "true", children: "\u2198" }),
+      /* @__PURE__ */ jsx27("span", { className: "prompt-envelope-kind", children: label }),
+      /* @__PURE__ */ jsx27("span", { className: "prompt-envelope-from", "data-titled": senderTitle ? "" : void 0, children: envelope.fromThreadId ? /* @__PURE__ */ jsxs21(Fragment11, { children: [
         translate("chat.envelopeFrom", { from: "" }).trim(),
         " ",
-        /* @__PURE__ */ jsx22(ThreadLink, { threadId: envelope.fromThreadId, label: senderTitle || envelope.from })
+        /* @__PURE__ */ jsx27(ThreadLink, { threadId: envelope.fromThreadId, label: senderTitle || envelope.from })
       ] }) : translate("chat.envelopeFrom", { from: envelope.from }) }),
-      envelope.subject && !envelope.body.trimStart().startsWith(envelope.subject.replace(/…$/, "").trimEnd()) ? /* @__PURE__ */ jsx22("span", { className: "prompt-envelope-subject", children: envelope.subject }) : null
+      envelope.subject && !envelope.body.trimStart().startsWith(envelope.subject.replace(/…$/, "").trimEnd()) ? /* @__PURE__ */ jsx27("span", { className: "prompt-envelope-subject", children: envelope.subject }) : null
     ] }),
-    envelope.urgent ? /* @__PURE__ */ jsxs16("p", { className: "prompt-envelope-urgent", children: [
-      /* @__PURE__ */ jsx22("b", { children: translate("chat.envelopeUrgent") }),
+    envelope.urgent ? /* @__PURE__ */ jsxs21("p", { className: "prompt-envelope-urgent", children: [
+      /* @__PURE__ */ jsx27("b", { children: translate("chat.envelopeUrgent") }),
       " ",
       envelope.urgent
     ] }) : null
@@ -8975,8 +9699,8 @@ var NOTICE = {
   inbox: { glyph: "\u2709", label: "chat.envelopeInbox" },
   turn: { glyph: "\u2691", label: "chat.envelopeTurn" },
   resume: { glyph: "\u21BB", label: "chat.envelopeResume" },
-  wake: { glyph: /* @__PURE__ */ jsx22(BellRing, { className: "prompt-envelope-icon" }), label: "chat.peerRegisteredWake" },
-  mailWake: { glyph: /* @__PURE__ */ jsx22(BellRing, { className: "prompt-envelope-icon" }), label: "chat.envelopeMailWake" }
+  wake: { glyph: /* @__PURE__ */ jsx27(BellRing, { className: "prompt-envelope-icon" }), label: "chat.peerRegisteredWake" },
+  mailWake: { glyph: /* @__PURE__ */ jsx27(BellRing, { className: "prompt-envelope-icon" }), label: "chat.envelopeMailWake" }
 };
 function promptEnvelopeSummary(envelope) {
   if (envelope.type === "notice") return { label: translate(NOTICE[envelope.notice].label), preview: envelope.preview };
@@ -8985,23 +9709,23 @@ function promptEnvelopeSummary(envelope) {
 }
 function PromptNotice({ envelope, actions }) {
   useI18n();
-  const [open, setOpen] = useState15(false);
-  return /* @__PURE__ */ jsxs16("div", { className: "prompt-notice", "data-notice": envelope.notice, "data-open": open || void 0, children: [
-    /* @__PURE__ */ jsxs16("button", { type: "button", className: "prompt-notice-head", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
-      /* @__PURE__ */ jsx22(ChevronRight2, { className: "prompt-notice-chev", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx22("span", { className: "prompt-envelope-glyph", "aria-hidden": "true", children: NOTICE[envelope.notice].glyph }),
-      /* @__PURE__ */ jsx22("span", { className: "prompt-envelope-kind", children: translate(NOTICE[envelope.notice].label) }),
-      /* @__PURE__ */ jsx22("span", { className: "prompt-notice-preview", children: envelope.preview })
+  const [open, setOpen] = useState18(false);
+  return /* @__PURE__ */ jsxs21("div", { className: "prompt-notice", "data-notice": envelope.notice, "data-open": open || void 0, children: [
+    /* @__PURE__ */ jsxs21("button", { type: "button", className: "prompt-notice-head", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
+      /* @__PURE__ */ jsx27(ChevronRight2, { className: "prompt-notice-chev", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx27("span", { className: "prompt-envelope-glyph", "aria-hidden": "true", children: NOTICE[envelope.notice].glyph }),
+      /* @__PURE__ */ jsx27("span", { className: "prompt-envelope-kind", children: translate(NOTICE[envelope.notice].label) }),
+      /* @__PURE__ */ jsx27("span", { className: "prompt-notice-preview", children: envelope.preview })
     ] }),
-    open ? /* @__PURE__ */ jsxs16("div", { className: "prompt-notice-body", children: [
-      /* @__PURE__ */ jsx22(GraphChatLinkifiedPlainText, { text: envelope.body }),
+    open ? /* @__PURE__ */ jsxs21("div", { className: "prompt-notice-body", children: [
+      /* @__PURE__ */ jsx27(GraphChatLinkifiedPlainText, { text: envelope.body }),
       actions
     ] }) : null
   ] });
 }
 
 // src/components/composer/ComposerPendingQueue.tsx
-import { Fragment as Fragment9, jsx as jsx23, jsxs as jsxs17 } from "react/jsx-runtime";
+import { Fragment as Fragment12, jsx as jsx28, jsxs as jsxs22 } from "react/jsx-runtime";
 function ComposerPendingQueue({
   prompts,
   onSteer,
@@ -9009,8 +9733,8 @@ function ComposerPendingQueue({
   onEdit
 }) {
   useI18n();
-  const [busyIds, setBusyIds] = useState16(() => /* @__PURE__ */ new Set());
-  const [openId, setOpenId] = useState16(null);
+  const [busyIds, setBusyIds] = useState19(() => /* @__PURE__ */ new Set());
+  const [openId, setOpenId] = useState19(null);
   async function runAction(id, action) {
     if (!action || busyIds.has(id)) {
       return;
@@ -9027,39 +9751,39 @@ function ComposerPendingQueue({
       });
     }
   }
-  return /* @__PURE__ */ jsxs17(
+  return /* @__PURE__ */ jsxs22(
     "section",
     {
       "aria-label": translate("chat.queuedPrompts"),
       className: "thread-composer-pending-queue mx-auto mb-2 w-full max-w-4xl overflow-hidden rounded-xl border",
       children: [
-        /* @__PURE__ */ jsx23("div", { className: "flex items-center justify-between px-3 py-1.5 text-[11px] font-medium text-[var(--theme-fg-muted)]", children: /* @__PURE__ */ jsx23("span", { children: translate("chat.queuedCount", { count: prompts.length }) }) }),
-        /* @__PURE__ */ jsx23("div", { className: "max-h-36 overflow-y-auto", children: prompts.map((prompt) => {
+        /* @__PURE__ */ jsx28("div", { className: "flex items-center justify-between px-3 py-1.5 text-[11px] font-medium text-[var(--theme-fg-muted)]", children: /* @__PURE__ */ jsx28("span", { children: translate("chat.queuedCount", { count: prompts.length }) }) }),
+        /* @__PURE__ */ jsx28("div", { className: "max-h-36 overflow-y-auto", children: prompts.map((prompt) => {
           const busy = busyIds.has(prompt.id);
           const open = openId === prompt.id;
           const envelope = parsePromptEnvelope(prompt.prompt);
           const source = envelope ? promptEnvelopeSummary(envelope) : null;
-          return /* @__PURE__ */ jsxs17(
+          return /* @__PURE__ */ jsxs22(
             "div",
             {
               "data-open": open || void 0,
               className: `thread-composer-pending-row flex min-h-10 gap-2 border-t px-3 py-2 ${open ? "items-start" : "items-center"}`,
               children: [
-                /* @__PURE__ */ jsx23(
+                /* @__PURE__ */ jsx28(
                   "button",
                   {
                     type: "button",
                     "aria-expanded": open,
                     onClick: () => setOpenId(open ? null : prompt.id),
                     className: `thread-composer-pending-text min-w-0 flex-1 text-left text-sm text-[var(--theme-fg)] ${open ? "max-h-28 overflow-y-auto whitespace-pre-wrap break-words py-1.5" : "truncate"}`,
-                    children: source && !open ? /* @__PURE__ */ jsxs17(Fragment9, { children: [
-                      /* @__PURE__ */ jsx23("span", { className: "thread-composer-pending-source", children: source.label }),
+                    children: source && !open ? /* @__PURE__ */ jsxs22(Fragment12, { children: [
+                      /* @__PURE__ */ jsx28("span", { className: "thread-composer-pending-source", children: source.label }),
                       source.preview ? ` ${source.preview}` : null
                     ] }) : quotedPromptPreview(prompt.prompt)
                   }
                 ),
-                prompt.optimistic ? /* @__PURE__ */ jsxs17("span", { className: "inline-flex h-8 items-center gap-1.5 px-1.5 text-xs text-[var(--theme-fg-muted)]", children: [
-                  /* @__PURE__ */ jsx23(
+                prompt.optimistic ? /* @__PURE__ */ jsxs22("span", { className: "inline-flex h-8 items-center gap-1.5 px-1.5 text-xs text-[var(--theme-fg-muted)]", children: [
+                  /* @__PURE__ */ jsx28(
                     Loader22,
                     {
                       className: "h-3.5 w-3.5 request-spin",
@@ -9067,8 +9791,8 @@ function ComposerPendingQueue({
                     }
                   ),
                   translate("chat.queueing")
-                ] }) : /* @__PURE__ */ jsxs17(Fragment9, { children: [
-                  onEdit ? /* @__PURE__ */ jsx23(
+                ] }) : /* @__PURE__ */ jsxs22(Fragment12, { children: [
+                  onEdit ? /* @__PURE__ */ jsx28(
                     "button",
                     {
                       type: "button",
@@ -9077,10 +9801,10 @@ function ComposerPendingQueue({
                       "aria-label": translate("chat.edit"),
                       title: translate("chat.edit"),
                       className: "thread-composer-queue-edit inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border text-xs font-medium transition disabled:cursor-wait disabled:opacity-60 sm:h-8 sm:w-8",
-                      children: /* @__PURE__ */ jsx23(Pencil, { className: "h-3.5 w-3.5", "aria-hidden": "true" })
+                      children: /* @__PURE__ */ jsx28(Pencil, { className: "h-3.5 w-3.5", "aria-hidden": "true" })
                     }
                   ) : null,
-                  onSteer ? /* @__PURE__ */ jsxs17(
+                  onSteer ? /* @__PURE__ */ jsxs22(
                     "button",
                     {
                       type: "button",
@@ -9088,13 +9812,13 @@ function ComposerPendingQueue({
                       onClick: () => void runAction(prompt.id, onSteer),
                       className: "thread-composer-steer-button inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition disabled:cursor-wait disabled:opacity-60 sm:h-8",
                       children: [
-                        busy ? /* @__PURE__ */ jsx23(
+                        busy ? /* @__PURE__ */ jsx28(
                           Loader22,
                           {
                             className: "h-3.5 w-3.5 request-spin",
                             "aria-hidden": "true"
                           }
-                        ) : /* @__PURE__ */ jsx23(
+                        ) : /* @__PURE__ */ jsx28(
                           CornerUpRight,
                           {
                             className: "h-3.5 w-3.5",
@@ -9105,7 +9829,7 @@ function ComposerPendingQueue({
                       ]
                     }
                   ) : null,
-                  onCancel ? /* @__PURE__ */ jsx23(
+                  onCancel ? /* @__PURE__ */ jsx28(
                     "button",
                     {
                       type: "button",
@@ -9114,7 +9838,7 @@ function ComposerPendingQueue({
                       title: translate("chat.removeFromQueue"),
                       onClick: () => void runAction(prompt.id, onCancel),
                       className: "thread-composer-queue-remove ml-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition disabled:cursor-wait disabled:opacity-60 sm:h-8 sm:w-8",
-                      children: /* @__PURE__ */ jsx23(X, { className: "h-4 w-4", "aria-hidden": "true" })
+                      children: /* @__PURE__ */ jsx28(X, { className: "h-4 w-4", "aria-hidden": "true" })
                     }
                   ) : null
                 ] })
@@ -9130,8 +9854,8 @@ function ComposerPendingQueue({
 
 // src/components/composer/ComposerUploadProgress.tsx
 import { X as X2 } from "lucide-react";
-import { useRef as useRef11 } from "react";
-import { jsx as jsx24, jsxs as jsxs18 } from "react/jsx-runtime";
+import { useRef as useRef14 } from "react";
+import { jsx as jsx29, jsxs as jsxs23 } from "react/jsx-runtime";
 function remaining(seconds2) {
   if (seconds2 < 60) return translate("chat.uploadAboutSeconds", { value1: Math.max(1, Math.round(seconds2)) });
   return translate("chat.uploadAboutMinutes", { value1: Math.round(seconds2 / 60) });
@@ -9140,7 +9864,7 @@ function ComposerUploadProgress({ progress, onCancel }) {
   useI18n();
   const { name, loaded, total, index, count, retrying, preview } = progress;
   const percent = total > 0 ? Math.min(100, Math.round(loaded / total * 100)) : 100;
-  const started2 = useRef11(null);
+  const started2 = useRef14(null);
   if (!started2.current || started2.current.name !== name) started2.current = { name, at: Date.now(), loaded };
   const elapsed = (Date.now() - started2.current.at) / 1e3;
   const rate2 = elapsed > 2 ? (loaded - started2.current.loaded) / elapsed : 0;
@@ -9149,15 +9873,15 @@ function ComposerUploadProgress({ progress, onCancel }) {
     retrying ? translate("chat.uploadReconnecting") : loaded === 0 ? translate("chat.uploadStarting") : `${formatFileSize(loaded)} / ${formatFileSize(total)} \xB7 ${percent}%`,
     !retrying && rate2 > 0 && loaded < total ? remaining((total - loaded) / rate2) : null
   ].filter(Boolean);
-  return /* @__PURE__ */ jsxs18("div", { className: "thread-composer-upload", "data-retrying": retrying || void 0, children: [
-    preview ? /* @__PURE__ */ jsxs18("p", { className: "thread-composer-upload-preview", children: [
-      /* @__PURE__ */ jsx24("span", { children: translate("chat.uploadWaitingToSend") }),
+  return /* @__PURE__ */ jsxs23("div", { className: "thread-composer-upload", "data-retrying": retrying || void 0, children: [
+    preview ? /* @__PURE__ */ jsxs23("p", { className: "thread-composer-upload-preview", children: [
+      /* @__PURE__ */ jsx29("span", { children: translate("chat.uploadWaitingToSend") }),
       preview
     ] }) : null,
-    /* @__PURE__ */ jsxs18("div", { className: "thread-composer-upload-line", children: [
-      /* @__PURE__ */ jsx24(MiddleName, { name, className: "thread-composer-upload-name" }),
-      /* @__PURE__ */ jsx24("small", { children: parts.join(" \xB7 ") }),
-      onCancel ? /* @__PURE__ */ jsx24(
+    /* @__PURE__ */ jsxs23("div", { className: "thread-composer-upload-line", children: [
+      /* @__PURE__ */ jsx29(MiddleName, { name, className: "thread-composer-upload-name" }),
+      /* @__PURE__ */ jsx29("small", { children: parts.join(" \xB7 ") }),
+      onCancel ? /* @__PURE__ */ jsx29(
         "button",
         {
           type: "button",
@@ -9165,11 +9889,11 @@ function ComposerUploadProgress({ progress, onCancel }) {
           onClick: onCancel,
           "aria-label": translate("chat.uploadCancel", { value1: name }),
           title: translate("chat.uploadCancel", { value1: name }),
-          children: /* @__PURE__ */ jsx24(X2, { className: "h-3.5 w-3.5", "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx29(X2, { className: "h-3.5 w-3.5", "aria-hidden": "true" })
         }
       ) : null
     ] }),
-    /* @__PURE__ */ jsx24(
+    /* @__PURE__ */ jsx29(
       "div",
       {
         role: "progressbar",
@@ -9177,7 +9901,7 @@ function ComposerUploadProgress({ progress, onCancel }) {
         "aria-valuemin": 0,
         "aria-valuemax": total,
         "aria-valuenow": Math.min(loaded, total),
-        children: /* @__PURE__ */ jsx24("span", { style: { width: `${percent}%` } })
+        children: /* @__PURE__ */ jsx29("span", { style: { width: `${percent}%` } })
       }
     )
   ] });
@@ -9185,8 +9909,8 @@ function ComposerUploadProgress({ progress, onCancel }) {
 
 // src/components/composer/ComposerPendingWakes.tsx
 import { BellRing as BellRing2, Mail } from "lucide-react";
-import { useEffect as useEffect14, useId as useId3, useRef as useRef12, useState as useState17 } from "react";
-import { jsx as jsx25, jsxs as jsxs19 } from "react/jsx-runtime";
+import { useEffect as useEffect15, useId as useId3, useRef as useRef15, useState as useState20 } from "react";
+import { jsx as jsx30, jsxs as jsxs24 } from "react/jsx-runtime";
 function markStatus(status3) {
   switch (status3) {
     case "running":
@@ -9210,10 +9934,10 @@ function mailLabel(mail) {
 }
 function ComposerPendingWakes({ wakes }) {
   useI18n();
-  const [open, setOpen] = useState17(false);
+  const [open, setOpen] = useState20(false);
   const id = useId3();
-  const root = useRef12(null);
-  const trigger = useRef12(null);
+  const root = useRef15(null);
+  const trigger = useRef15(null);
   const mailWakes = wakes.filter((wake) => wake.kind === "mail" && wake.mail).map((wake) => ({ id: wake.id, label: mailLabel(wake.mail) }));
   const groups = wakes.filter((wake) => !(wake.kind === "mail" && wake.mail)).map((wake) => ({
     id: wake.id,
@@ -9229,7 +9953,7 @@ function ComposerPendingWakes({ wakes }) {
     ...mailWakes.length ? [translate("chat.pendingMailWakeCount", { count: mailWakes.length })] : []
   ];
   const name = `${translate("chat.waitingForWake")}: ${parts.join(translate("chat.pendingWakeSeparator"))}`;
-  useEffect14(() => {
+  useEffect15(() => {
     if (!open) return;
     const outside = (event) => {
       if (!root.current?.contains(event.target)) setOpen(false);
@@ -9247,8 +9971,8 @@ function ComposerPendingWakes({ wakes }) {
       document.removeEventListener("keydown", key, true);
     };
   }, [open]);
-  return /* @__PURE__ */ jsxs19("div", { ref: root, className: "thread-composer-wakes", children: [
-    /* @__PURE__ */ jsxs19(
+  return /* @__PURE__ */ jsxs24("div", { ref: root, className: "thread-composer-wakes", children: [
+    /* @__PURE__ */ jsxs24(
       "button",
       {
         ref: trigger,
@@ -9260,31 +9984,31 @@ function ComposerPendingWakes({ wakes }) {
         "aria-controls": open ? id : void 0,
         onClick: () => setOpen((value) => !value),
         children: [
-          /* @__PURE__ */ jsx25(BellRing2, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx25("span", { className: "thread-composer-wakes-count", "aria-hidden": "true", children: count })
+          /* @__PURE__ */ jsx30(BellRing2, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx30("span", { className: "thread-composer-wakes-count", "aria-hidden": "true", children: count })
         ]
       }
     ),
-    open ? /* @__PURE__ */ jsxs19("section", { id, role: "dialog", "aria-label": translate("chat.pendingWakes"), className: "thread-composer-wakes-panel", children: [
-      /* @__PURE__ */ jsx25("p", { className: "thread-composer-wakes-title", children: translate("chat.waitingForWake") }),
-      groups.map((group) => /* @__PURE__ */ jsx25("ul", { className: "thread-composer-wakes-group", children: group.members.map((member) => /* @__PURE__ */ jsxs19("li", { children: [
-        /* @__PURE__ */ jsx25(StatusMark, { status: member.mark, label: member.state }),
-        /* @__PURE__ */ jsx25("span", { className: "thread-composer-wakes-name", children: member.label }),
-        /* @__PURE__ */ jsx25("span", { className: "thread-composer-wakes-state", children: member.state })
+    open ? /* @__PURE__ */ jsxs24("section", { id, role: "dialog", "aria-label": translate("chat.pendingWakes"), className: "thread-composer-wakes-panel", children: [
+      /* @__PURE__ */ jsx30("p", { className: "thread-composer-wakes-title", children: translate("chat.waitingForWake") }),
+      groups.map((group) => /* @__PURE__ */ jsx30("ul", { className: "thread-composer-wakes-group", children: group.members.map((member) => /* @__PURE__ */ jsxs24("li", { children: [
+        /* @__PURE__ */ jsx30(StatusMark, { status: member.mark, label: member.state }),
+        /* @__PURE__ */ jsx30("span", { className: "thread-composer-wakes-name", children: member.label }),
+        /* @__PURE__ */ jsx30("span", { className: "thread-composer-wakes-state", children: member.state })
       ] }, member.threadId)) }, group.id)),
-      mailWakes.length ? /* @__PURE__ */ jsx25("ul", { className: "thread-composer-wakes-group", "data-kind": "mail", children: mailWakes.map((wake) => /* @__PURE__ */ jsxs19("li", { children: [
-        /* @__PURE__ */ jsx25(Mail, { className: "thread-composer-wakes-mail", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx25("span", { className: "thread-composer-wakes-name", children: wake.label })
+      mailWakes.length ? /* @__PURE__ */ jsx30("ul", { className: "thread-composer-wakes-group", "data-kind": "mail", children: mailWakes.map((wake) => /* @__PURE__ */ jsxs24("li", { children: [
+        /* @__PURE__ */ jsx30(Mail, { className: "thread-composer-wakes-mail", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx30("span", { className: "thread-composer-wakes-name", children: wake.label })
       ] }, wake.id)) }) : null,
-      groups.length ? /* @__PURE__ */ jsx25("p", { className: "thread-composer-wakes-hint", children: translate("chat.pendingWakeHint") }) : null,
-      mailWakes.length ? /* @__PURE__ */ jsx25("p", { className: "thread-composer-wakes-hint", children: translate("chat.pendingMailWakeHint") }) : null
+      groups.length ? /* @__PURE__ */ jsx30("p", { className: "thread-composer-wakes-hint", children: translate("chat.pendingWakeHint") }) : null,
+      mailWakes.length ? /* @__PURE__ */ jsx30("p", { className: "thread-composer-wakes-hint", children: translate("chat.pendingMailWakeHint") }) : null
     ] }) : null
   ] });
 }
 
 // src/components/composer/ComposerAttachmentMenu.tsx
 import { FileText, ImageIcon, Paperclip } from "lucide-react";
-import { jsx as jsx26, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx31, jsxs as jsxs25 } from "react/jsx-runtime";
 function ComposerAttachmentMenu({
   open,
   iconButtonClassName,
@@ -9297,8 +10021,8 @@ function ComposerAttachmentMenu({
 }) {
   useI18n();
   const rich = useThemeFeature("composer.richMenus");
-  return /* @__PURE__ */ jsxs20("div", { className: "relative", children: [
-    /* @__PURE__ */ jsx26(
+  return /* @__PURE__ */ jsxs25("div", { className: "relative", children: [
+    /* @__PURE__ */ jsx31(
       InputGroupButton,
       {
         type: "button",
@@ -9309,18 +10033,18 @@ function ComposerAttachmentMenu({
         title: translate("chat.addAttachment"),
         onClick: onToggle,
         className: `${iconButtonClassName} h-9 w-9 rounded-full sm:h-8 sm:w-8`,
-        children: rich ? /* @__PURE__ */ jsx26(Paperclip, { "data-icon": "attach", "aria-hidden": "true", className: "h-4 w-4", strokeWidth: 2 }) : /* @__PURE__ */ jsx26(PlusIcon, {})
+        children: rich ? /* @__PURE__ */ jsx31(Paperclip, { "data-icon": "attach", "aria-hidden": "true", className: "h-4 w-4", strokeWidth: 2 }) : /* @__PURE__ */ jsx31(PlusIcon, {})
       }
     ),
-    open && /* @__PURE__ */ jsx26(
+    open && /* @__PURE__ */ jsx31(
       ComposerMenuSurface,
       {
         align: "start",
         menu: { onClose: onClose ?? onToggle },
         "aria-label": translate("chat.addAttachment"),
         className: `${menuClassName} w-32 rounded-2xl border bg-stone-900/72 shadow-2xl shadow-stone-950/20`,
-        children: /* @__PURE__ */ jsxs20("div", { className: "p-2", children: [
-          /* @__PURE__ */ jsxs20(
+        children: /* @__PURE__ */ jsxs25("div", { className: "p-2", children: [
+          /* @__PURE__ */ jsxs25(
             "button",
             {
               type: "button",
@@ -9328,12 +10052,12 @@ function ComposerAttachmentMenu({
               onClick: onPickPhoto,
               className: `${menuItemClassName2} block w-full rounded-xl px-3 py-2 text-left text-sm transition`,
               children: [
-                rich ? /* @__PURE__ */ jsx26(ImageIcon, { "data-icon": "photo", "aria-hidden": "true", className: "composer-attach-icon" }) : null,
+                rich ? /* @__PURE__ */ jsx31(ImageIcon, { "data-icon": "photo", "aria-hidden": "true", className: "composer-attach-icon" }) : null,
                 translate("chat.photo")
               ]
             }
           ),
-          /* @__PURE__ */ jsxs20(
+          /* @__PURE__ */ jsxs25(
             "button",
             {
               type: "button",
@@ -9341,7 +10065,7 @@ function ComposerAttachmentMenu({
               onClick: onPickFile,
               className: `${menuItemClassName2} mt-1 block w-full rounded-xl px-3 py-2 text-left text-sm transition`,
               children: [
-                rich ? /* @__PURE__ */ jsx26(FileText, { "data-icon": "file", "aria-hidden": "true", className: "composer-attach-icon" }) : null,
+                rich ? /* @__PURE__ */ jsx31(FileText, { "data-icon": "file", "aria-hidden": "true", className: "composer-attach-icon" }) : null,
                 translate("chat.file")
               ]
             }
@@ -9354,17 +10078,17 @@ function ComposerAttachmentMenu({
 
 // src/components/composer/ComposerContextControl.tsx
 import { ChevronRight as ChevronRight3, Loader2 as Loader23, X as X3 } from "lucide-react";
-import { useCallback as useCallback6, useEffect as useEffect17, useId as useId4, useLayoutEffect as useLayoutEffect8, useRef as useRef14, useState as useState20 } from "react";
+import { useCallback as useCallback6, useEffect as useEffect18, useId as useId4, useLayoutEffect as useLayoutEffect9, useRef as useRef17, useState as useState23 } from "react";
 
 // src/components/composer/ComposerSheet.tsx
 import { useSyncExternalStore } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 
 // src/components/useSheetViewport.ts
-import { useEffect as useEffect15, useState as useState18 } from "react";
+import { useEffect as useEffect16, useState as useState21 } from "react";
 function useSheetViewport(enabled = true) {
-  const [place, setPlace] = useState18(null);
-  useEffect15(() => {
+  const [place, setPlace] = useState21(null);
+  useEffect16(() => {
     const viewport = typeof window === "undefined" ? null : window.visualViewport;
     if (!enabled || !viewport) return;
     const update = () => {
@@ -9386,7 +10110,7 @@ function useSheetViewport(enabled = true) {
 }
 
 // src/components/composer/ComposerSheet.tsx
-import { Fragment as Fragment10, jsx as jsx27, jsxs as jsxs21 } from "react/jsx-runtime";
+import { Fragment as Fragment13, jsx as jsx32, jsxs as jsxs26 } from "react/jsx-runtime";
 var PHONE = "(max-width: 639px)";
 function subscribePhone(onChange) {
   const query = window.matchMedia?.(PHONE);
@@ -9404,10 +10128,10 @@ var useIsPhone = () => useSyncExternalStore(subscribePhone, () => Boolean(window
 function ComposerSheet({ label, closeLabel, trigger, onClose, className = "", children: children2 }) {
   const theme = shellThemeProps(trigger);
   const viewport = useSheetViewport();
-  return /* @__PURE__ */ jsxs21(Fragment10, { children: [
-    /* @__PURE__ */ jsx27("span", { hidden: true, "data-composer-menu-surface": "true" }),
+  return /* @__PURE__ */ jsxs26(Fragment13, { children: [
+    /* @__PURE__ */ jsx32("span", { hidden: true, "data-composer-menu-surface": "true" }),
     createPortal2(
-      /* @__PURE__ */ jsxs21(
+      /* @__PURE__ */ jsxs26(
         "div",
         {
           className: `thread-ui-shell thread-context-sheet-layer ${theme.themeClass}`.trim(),
@@ -9416,8 +10140,8 @@ function ComposerSheet({ label, closeLabel, trigger, onClose, className = "", ch
           "data-theme-mode": theme["data-theme-mode"],
           style: viewport,
           children: [
-            /* @__PURE__ */ jsx27("button", { type: "button", className: "thread-context-scrim", "aria-label": closeLabel, onClick: onClose }),
-            /* @__PURE__ */ jsx27("section", { className: `thread-context-surface is-sheet ${className}`.trim(), role: "dialog", "aria-modal": "true", "aria-label": label, children: children2 })
+            /* @__PURE__ */ jsx32("button", { type: "button", className: "thread-context-scrim", "aria-label": closeLabel, onClick: onClose }),
+            /* @__PURE__ */ jsx32("section", { className: `thread-context-surface is-sheet ${className}`.trim(), role: "dialog", "aria-modal": "true", "aria-label": label, children: children2 })
           ]
         }
       ),
@@ -9427,7 +10151,7 @@ function ComposerSheet({ label, closeLabel, trigger, onClose, className = "", ch
 }
 
 // src/components/composer/ContextInsights.tsx
-import { useEffect as useEffect16, useLayoutEffect as useLayoutEffect7, useMemo as useMemo4, useRef as useRef13, useState as useState19 } from "react";
+import { useEffect as useEffect17, useLayoutEffect as useLayoutEffect8, useMemo as useMemo4, useRef as useRef16, useState as useState22 } from "react";
 
 // src/components/composer/contextInspectionModel.ts
 var USED_CATEGORIES = {
@@ -9712,7 +10436,7 @@ function formatRatio(ratio) {
 }
 
 // src/components/composer/ContextInsights.tsx
-import { jsx as jsx28, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx33, jsxs as jsxs27 } from "react/jsx-runtime";
 function ContextSwitch({ label, value, options, onChange }) {
   const move = (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -9722,7 +10446,7 @@ function ContextSwitch({ label, value, options, onChange }) {
     onChange(next.value);
     event.currentTarget.querySelector(`[data-value="${next.value}"]`)?.focus();
   };
-  return /* @__PURE__ */ jsx28("div", { className: "thread-context-switch", role: "tablist", "aria-label": label, onKeyDown: move, children: options.map((option) => /* @__PURE__ */ jsx28(
+  return /* @__PURE__ */ jsx33("div", { className: "thread-context-switch", role: "tablist", "aria-label": label, onKeyDown: move, children: options.map((option) => /* @__PURE__ */ jsx33(
     "button",
     {
       type: "button",
@@ -9748,15 +10472,15 @@ function pointTitle(point, by) {
 }
 function ContextTrend({ data }) {
   useI18n();
-  const [by, setBy] = useState19("step");
-  const [mode, setMode] = useState19("full");
-  const [chosen, setChosen] = useState19(null);
-  const viewport = useRef13(null);
-  const [width, setWidth] = useState19(300);
+  const [by, setBy] = useState22("step");
+  const [mode, setMode] = useState22("full");
+  const [chosen, setChosen] = useState22(null);
+  const viewport = useRef16(null);
+  const [width, setWidth] = useState22(300);
   const points = useMemo4(() => trendPoints(data.steps, by), [data.steps, by]);
   const selected = points.find((point) => point.key === chosen) ?? points.at(-1) ?? null;
   const selectedIndex = selected ? points.indexOf(selected) : -1;
-  useLayoutEffect7(() => {
+  useLayoutEffect8(() => {
     const node = viewport.current;
     if (!node) return;
     const measure = () => setWidth(node.clientWidth);
@@ -9767,7 +10491,7 @@ function ContextTrend({ data }) {
   }, []);
   const slot = Math.max(8, Math.min(40, Math.floor(width / Math.max(1, points.length))));
   const plotWidth = Math.max(width, slot * points.length);
-  useLayoutEffect7(() => {
+  useLayoutEffect8(() => {
     const node = viewport.current;
     if (node) node.scrollLeft = node.scrollWidth;
   }, [points.length, by, plotWidth]);
@@ -9823,15 +10547,15 @@ function ContextTrend({ data }) {
     });
     return spans;
   }, [points, by]);
-  if (!points.length) return /* @__PURE__ */ jsx28("p", { className: "thread-context-note", children: translate("chat.contextTrendEmpty") });
+  if (!points.length) return /* @__PURE__ */ jsx33("p", { className: "thread-context-note", children: translate("chat.contextTrendEmpty") });
   const previous = selectedIndex > 0 ? points[selectedIndex - 1] : void 0;
   const change = selected ? trendDelta(selected, previous) : {};
   const totalChange = selected && previous ? selected.total - previous.total : null;
   const unsplit = points.some((point) => !point.split);
   const time2 = selected ? new Date(selected.at) : null;
-  return /* @__PURE__ */ jsxs22("section", { className: "thread-context-trend", "aria-label": translate("chat.contextTabTrend"), children: [
-    /* @__PURE__ */ jsxs22("div", { className: "thread-context-trend-controls", children: [
-      /* @__PURE__ */ jsx28(
+  return /* @__PURE__ */ jsxs27("section", { className: "thread-context-trend", "aria-label": translate("chat.contextTabTrend"), children: [
+    /* @__PURE__ */ jsxs27("div", { className: "thread-context-trend-controls", children: [
+      /* @__PURE__ */ jsx33(
         ContextSwitch,
         {
           label: translate("chat.contextTrendBy"),
@@ -9843,7 +10567,7 @@ function ContextTrend({ data }) {
           options: [{ value: "step", label: translate("chat.contextTrendBySteps") }, { value: "turn", label: translate("chat.contextTrendByTurns") }]
         }
       ),
-      /* @__PURE__ */ jsx28(
+      /* @__PURE__ */ jsx33(
         ContextSwitch,
         {
           label: translate("chat.contextTrendMode"),
@@ -9853,18 +10577,18 @@ function ContextTrend({ data }) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsxs22("div", { className: "thread-context-chart", children: [
-      /* @__PURE__ */ jsxs22("div", { className: "thread-context-chart-axis", "aria-hidden": "true", style: { width: AXIS_WIDTH }, children: [
-        /* @__PURE__ */ jsx28("span", { style: { top: 0 }, children: formatContextTokens(top) }),
-        top * scale >= 60 ? /* @__PURE__ */ jsx28("span", { style: { top: zero / 2 }, children: formatContextTokens(top / 2) }) : null,
-        /* @__PURE__ */ jsx28("span", { style: { top: zero }, children: "0" }),
-        bottom > 0 ? /* @__PURE__ */ jsxs22("span", { style: { top: PLOT_HEIGHT }, children: [
+    /* @__PURE__ */ jsxs27("div", { className: "thread-context-chart", children: [
+      /* @__PURE__ */ jsxs27("div", { className: "thread-context-chart-axis", "aria-hidden": "true", style: { width: AXIS_WIDTH }, children: [
+        /* @__PURE__ */ jsx33("span", { style: { top: 0 }, children: formatContextTokens(top) }),
+        top * scale >= 60 ? /* @__PURE__ */ jsx33("span", { style: { top: zero / 2 }, children: formatContextTokens(top / 2) }) : null,
+        /* @__PURE__ */ jsx33("span", { style: { top: zero }, children: "0" }),
+        bottom > 0 ? /* @__PURE__ */ jsxs27("span", { style: { top: PLOT_HEIGHT }, children: [
           "\u2212",
           formatContextTokens(bottom)
         ] }) : null,
-        /* @__PURE__ */ jsx28("span", { className: "is-time", style: { top: PLOT_HEIGHT + 6 + TIME_HEIGHT / 2 }, children: translate("chat.contextTrendTime") })
+        /* @__PURE__ */ jsx33("span", { className: "is-time", style: { top: PLOT_HEIGHT + 6 + TIME_HEIGHT / 2 }, children: translate("chat.contextTrendTime") })
       ] }),
-      /* @__PURE__ */ jsx28(
+      /* @__PURE__ */ jsx33(
         "div",
         {
           ref: viewport,
@@ -9873,11 +10597,11 @@ function ContextTrend({ data }) {
           role: "group",
           "aria-label": translate("chat.contextTrendChartLabel", { count: points.length }),
           onKeyDown,
-          children: /* @__PURE__ */ jsxs22("svg", { width: plotWidth, height: PLOT_HEIGHT + 6 + TIME_HEIGHT + LABEL_HEIGHT, role: "presentation", children: [
-            /* @__PURE__ */ jsx28("line", { className: "thread-context-grid", x1: 0, x2: plotWidth, y1: 0.5, y2: 0.5 }),
-            top * scale >= 60 ? /* @__PURE__ */ jsx28("line", { className: "thread-context-grid", x1: 0, x2: plotWidth, y1: Math.round(zero / 2) + 0.5, y2: Math.round(zero / 2) + 0.5 }) : null,
-            /* @__PURE__ */ jsx28("line", { className: "thread-context-grid is-zero", x1: 0, x2: plotWidth, y1: Math.round(zero) + 0.5, y2: Math.round(zero) + 0.5 }),
-            bottom > 0 ? /* @__PURE__ */ jsx28("line", { className: "thread-context-grid", x1: 0, x2: plotWidth, y1: PLOT_HEIGHT - 0.5, y2: PLOT_HEIGHT - 0.5 }) : null,
+          children: /* @__PURE__ */ jsxs27("svg", { width: plotWidth, height: PLOT_HEIGHT + 6 + TIME_HEIGHT + LABEL_HEIGHT, role: "presentation", children: [
+            /* @__PURE__ */ jsx33("line", { className: "thread-context-grid", x1: 0, x2: plotWidth, y1: 0.5, y2: 0.5 }),
+            top * scale >= 60 ? /* @__PURE__ */ jsx33("line", { className: "thread-context-grid", x1: 0, x2: plotWidth, y1: Math.round(zero / 2) + 0.5, y2: Math.round(zero / 2) + 0.5 }) : null,
+            /* @__PURE__ */ jsx33("line", { className: "thread-context-grid is-zero", x1: 0, x2: plotWidth, y1: Math.round(zero) + 0.5, y2: Math.round(zero) + 0.5 }),
+            bottom > 0 ? /* @__PURE__ */ jsx33("line", { className: "thread-context-grid", x1: 0, x2: plotWidth, y1: PLOT_HEIGHT - 0.5, y2: PLOT_HEIGHT - 0.5 }) : null,
             points.map((point, index) => {
               const x = index * slot + (slot - barWidth) / 2;
               const groups = stacks[index];
@@ -9893,7 +10617,7 @@ function ContextTrend({ data }) {
                 const gap = height >= 3 ? GAP : 0;
                 const y = tokens > 0 ? up -= height : down;
                 if (tokens < 0) down += height;
-                return [/* @__PURE__ */ jsx28(
+                return [/* @__PURE__ */ jsx33(
                   "rect",
                   {
                     className: "thread-context-fill",
@@ -9910,12 +10634,12 @@ function ContextTrend({ data }) {
                 fitUp < 1 ? 5 : null,
                 fitDown < 1 ? PLOT_HEIGHT - 5 : null
               ].flatMap((y) => y == null ? [] : [
-                /* @__PURE__ */ jsx28("line", { className: "thread-context-break", x1: x - 1, x2: x + barWidth + 1, y1: y + 2, y2: y - 2 }, y)
+                /* @__PURE__ */ jsx33("line", { className: "thread-context-break", x1: x - 1, x2: x + barWidth + 1, y1: y + 2, y2: y - 2 }, y)
               ]);
               const model = point.modelMs / maxTime * TIME_HEIGHT;
               const tool = point.toolMs / maxTime * TIME_HEIGHT;
               const timeBase = PLOT_HEIGHT + 6 + TIME_HEIGHT;
-              return /* @__PURE__ */ jsxs22(
+              return /* @__PURE__ */ jsxs27(
                 "g",
                 {
                   className: "thread-context-column",
@@ -9925,82 +10649,82 @@ function ContextTrend({ data }) {
                   },
                   onClick: () => setChosen(point.key),
                   children: [
-                    /* @__PURE__ */ jsx28("title", { children: `${pointTitle(point, by)} \xB7 ${formatContextTokens(point.total)}` }),
-                    /* @__PURE__ */ jsx28("rect", { className: "thread-context-column-hit", x: index * slot, y: 0, width: slot, height: timeBase }),
+                    /* @__PURE__ */ jsx33("title", { children: `${pointTitle(point, by)} \xB7 ${formatContextTokens(point.total)}` }),
+                    /* @__PURE__ */ jsx33("rect", { className: "thread-context-column-hit", x: index * slot, y: 0, width: slot, height: timeBase }),
                     rects,
                     breaks,
-                    tool >= 0.5 ? /* @__PURE__ */ jsx28("rect", { className: "thread-context-time is-tool", x, y: timeBase - model - tool, width: barWidth, height: tool }) : null,
-                    model >= 0.5 ? /* @__PURE__ */ jsx28("rect", { className: "thread-context-time is-model", x, y: timeBase - model, width: barWidth, height: model }) : null
+                    tool >= 0.5 ? /* @__PURE__ */ jsx33("rect", { className: "thread-context-time is-tool", x, y: timeBase - model - tool, width: barWidth, height: tool }) : null,
+                    model >= 0.5 ? /* @__PURE__ */ jsx33("rect", { className: "thread-context-time is-model", x, y: timeBase - model, width: barWidth, height: model }) : null
                   ]
                 },
                 point.key
               );
             }),
-            turnSpans.map((span) => /* @__PURE__ */ jsxs22("g", { className: "thread-context-turn-mark", children: [
-              span.start > 0 ? /* @__PURE__ */ jsx28("line", { x1: span.start * slot, x2: span.start * slot, y1: 0, y2: PLOT_HEIGHT + 6 + TIME_HEIGHT + 3 }) : null,
-              span.length * slot >= 12 ? /* @__PURE__ */ jsx28("text", { x: (span.start + span.length / 2) * slot, y: PLOT_HEIGHT + 6 + TIME_HEIGHT + LABEL_HEIGHT - 3, textAnchor: "middle", children: span.turn ?? "" }) : null
+            turnSpans.map((span) => /* @__PURE__ */ jsxs27("g", { className: "thread-context-turn-mark", children: [
+              span.start > 0 ? /* @__PURE__ */ jsx33("line", { x1: span.start * slot, x2: span.start * slot, y1: 0, y2: PLOT_HEIGHT + 6 + TIME_HEIGHT + 3 }) : null,
+              span.length * slot >= 12 ? /* @__PURE__ */ jsx33("text", { x: (span.start + span.length / 2) * slot, y: PLOT_HEIGHT + 6 + TIME_HEIGHT + LABEL_HEIGHT - 3, textAnchor: "middle", children: span.turn ?? "" }) : null
             ] }, `${span.turn}:${span.start}`))
           ] })
         }
       )
     ] }),
-    selected ? /* @__PURE__ */ jsxs22("div", { className: "thread-context-point", "aria-live": "polite", children: [
-      /* @__PURE__ */ jsxs22("p", { className: "thread-context-point-head", children: [
-        /* @__PURE__ */ jsx28("strong", { children: pointTitle(selected, by) }),
-        time2 && !Number.isNaN(time2.getTime()) ? /* @__PURE__ */ jsx28("span", { children: time2.toLocaleTimeString(getLocale()) }) : null
+    selected ? /* @__PURE__ */ jsxs27("div", { className: "thread-context-point", "aria-live": "polite", children: [
+      /* @__PURE__ */ jsxs27("p", { className: "thread-context-point-head", children: [
+        /* @__PURE__ */ jsx33("strong", { children: pointTitle(selected, by) }),
+        time2 && !Number.isNaN(time2.getTime()) ? /* @__PURE__ */ jsx33("span", { children: time2.toLocaleTimeString(getLocale()) }) : null
       ] }),
-      /* @__PURE__ */ jsxs22("dl", { className: "thread-context-facts", children: [
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate(selected.split ? "chat.context" : "chat.contextFactRead") }),
-          /* @__PURE__ */ jsxs22("dd", { children: [
+      /* @__PURE__ */ jsxs27("dl", { className: "thread-context-facts", children: [
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate(selected.split ? "chat.context" : "chat.contextFactRead") }),
+          /* @__PURE__ */ jsxs27("dd", { children: [
             formatContextTokens(selected.total),
-            totalChange != null && totalChange !== 0 ? /* @__PURE__ */ jsx28("span", { className: "thread-context-change", "data-sign": totalChange > 0 ? "up" : "down", children: signed(totalChange) }) : null
+            totalChange != null && totalChange !== 0 ? /* @__PURE__ */ jsx33("span", { className: "thread-context-change", "data-sign": totalChange > 0 ? "up" : "down", children: signed(totalChange) }) : null
           ] })
         ] }),
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactCacheHit") }),
-          /* @__PURE__ */ jsx28("dd", { children: selected.inputTokens > 0 ? formatRatio(Math.min(1, selected.cachedInputTokens / selected.inputTokens)) : "\u2014" })
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactCacheHit") }),
+          /* @__PURE__ */ jsx33("dd", { children: selected.inputTokens > 0 ? formatRatio(Math.min(1, selected.cachedInputTokens / selected.inputTokens)) : "\u2014" })
         ] }),
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactOutput") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatContextTokens(selected.outputTokens) })
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactOutput") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatContextTokens(selected.outputTokens) })
         ] }),
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactModelTime") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatDuration(selected.modelMs) })
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactModelTime") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatDuration(selected.modelMs) })
         ] }),
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactToolTime") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatDuration(selected.toolMs) })
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactToolTime") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatDuration(selected.toolMs) })
         ] })
       ] }),
-      selected.split ? /* @__PURE__ */ jsx28("ul", { className: "thread-context-rows is-compact", children: CONTEXT_GROUPS.filter((group) => (selected.groups[group.slot] ?? 0) > 0 || (change[group.slot] ?? 0) !== 0).map((group) => {
+      selected.split ? /* @__PURE__ */ jsx33("ul", { className: "thread-context-rows is-compact", children: CONTEXT_GROUPS.filter((group) => (selected.groups[group.slot] ?? 0) > 0 || (change[group.slot] ?? 0) !== 0).map((group) => {
         const delta = previous ? change[group.slot] ?? 0 : 0;
-        return /* @__PURE__ */ jsxs22("li", { className: "thread-context-row", children: [
-          /* @__PURE__ */ jsx28("span", { "aria-hidden": "true", className: "thread-context-chevron" }),
-          /* @__PURE__ */ jsx28("span", { "aria-hidden": "true", className: "thread-context-swatch", "data-kind": "used", "data-slot": group.slot }),
-          /* @__PURE__ */ jsx28("span", { className: "thread-context-row-label", children: /* @__PURE__ */ jsx28("span", { className: "thread-context-row-name", children: contextGroupLabel(group.slot) }) }),
-          delta !== 0 ? /* @__PURE__ */ jsx28("span", { className: "thread-context-change", "data-sign": delta > 0 ? "up" : "down", children: signed(delta) }) : null,
-          /* @__PURE__ */ jsx28("span", { className: "thread-context-tokens", children: formatContextTokens(selected.groups[group.slot] ?? 0) })
+        return /* @__PURE__ */ jsxs27("li", { className: "thread-context-row", children: [
+          /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "thread-context-chevron" }),
+          /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "thread-context-swatch", "data-kind": "used", "data-slot": group.slot }),
+          /* @__PURE__ */ jsx33("span", { className: "thread-context-row-label", children: /* @__PURE__ */ jsx33("span", { className: "thread-context-row-name", children: contextGroupLabel(group.slot) }) }),
+          delta !== 0 ? /* @__PURE__ */ jsx33("span", { className: "thread-context-change", "data-sign": delta > 0 ? "up" : "down", children: signed(delta) }) : null,
+          /* @__PURE__ */ jsx33("span", { className: "thread-context-tokens", children: formatContextTokens(selected.groups[group.slot] ?? 0) })
         ] }, group.slot);
       }) }) : null
     ] }) : null,
-    /* @__PURE__ */ jsxs22("p", { className: "thread-context-footnote", children: [
-      /* @__PURE__ */ jsxs22("span", { className: "thread-context-key", children: [
-        /* @__PURE__ */ jsx28("i", { className: "thread-context-time-key is-model" }),
+    /* @__PURE__ */ jsxs27("p", { className: "thread-context-footnote", children: [
+      /* @__PURE__ */ jsxs27("span", { className: "thread-context-key", children: [
+        /* @__PURE__ */ jsx33("i", { className: "thread-context-time-key is-model" }),
         translate("chat.contextFactModelTime")
       ] }),
-      /* @__PURE__ */ jsxs22("span", { className: "thread-context-key", children: [
-        /* @__PURE__ */ jsx28("i", { className: "thread-context-time-key is-tool" }),
+      /* @__PURE__ */ jsxs27("span", { className: "thread-context-key", children: [
+        /* @__PURE__ */ jsx33("i", { className: "thread-context-time-key is-tool" }),
         translate("chat.contextFactToolTime")
       ] }),
-      cut ? /* @__PURE__ */ jsx28("span", { children: translate("chat.contextTrendCutNote") }) : null,
-      unsplit ? /* @__PURE__ */ jsx28("span", { children: translate("chat.contextTrendUnsplitNote") }) : null
+      cut ? /* @__PURE__ */ jsx33("span", { children: translate("chat.contextTrendCutNote") }) : null,
+      unsplit ? /* @__PURE__ */ jsx33("span", { children: translate("chat.contextTrendUnsplitNote") }) : null
     ] })
   ] });
 }
 function GroupBar({ groups, total, label }) {
-  return /* @__PURE__ */ jsx28("span", { className: "thread-context-bar is-tall", role: "img", "aria-label": label, children: CONTEXT_GROUPS.filter((group) => (groups[group.slot] ?? 0) > 0).map((group) => /* @__PURE__ */ jsx28(
+  return /* @__PURE__ */ jsx33("span", { className: "thread-context-bar is-tall", role: "img", "aria-label": label, children: CONTEXT_GROUPS.filter((group) => (groups[group.slot] ?? 0) > 0).map((group) => /* @__PURE__ */ jsx33(
     "span",
     {
       className: "thread-context-segment",
@@ -10015,47 +10739,47 @@ function ContextStats({ data, inspectionOff = false, openSettings }) {
   useI18n();
   const stats = useMemo4(() => contextStatistics(data), [data]);
   const time2 = stats.modelMs + stats.otherMs;
-  return /* @__PURE__ */ jsxs22("section", { className: "thread-context-stats", "aria-label": translate("chat.contextTabStats"), children: [
-    /* @__PURE__ */ jsxs22("div", { className: "thread-context-stat", children: [
-      /* @__PURE__ */ jsxs22("div", { className: "thread-context-hero", children: [
-        /* @__PURE__ */ jsx28("strong", { className: "thread-context-percent", children: stats.cacheHit == null ? "\u2014" : formatRatio(stats.cacheHit) }),
-        /* @__PURE__ */ jsx28("span", { className: "thread-context-amount", children: translate("chat.contextFactCacheHit") })
+  return /* @__PURE__ */ jsxs27("section", { className: "thread-context-stats", "aria-label": translate("chat.contextTabStats"), children: [
+    /* @__PURE__ */ jsxs27("div", { className: "thread-context-stat", children: [
+      /* @__PURE__ */ jsxs27("div", { className: "thread-context-hero", children: [
+        /* @__PURE__ */ jsx33("strong", { className: "thread-context-percent", children: stats.cacheHit == null ? "\u2014" : formatRatio(stats.cacheHit) }),
+        /* @__PURE__ */ jsx33("span", { className: "thread-context-amount", children: translate("chat.contextFactCacheHit") })
       ] }),
-      stats.cacheHit != null ? /* @__PURE__ */ jsx28(
+      stats.cacheHit != null ? /* @__PURE__ */ jsx33(
         "span",
         {
           className: "thread-context-bar",
           role: "img",
           "aria-label": translate("chat.contextCacheBarLabel", { cached: formatContextTokens(stats.cachedInputTokens), total: formatContextTokens(stats.inputTokens) }),
-          children: /* @__PURE__ */ jsx28("span", { className: "thread-context-segment", "data-slot": "-1", style: { width: `${stats.cacheHit * 100}%` } })
+          children: /* @__PURE__ */ jsx33("span", { className: "thread-context-segment", "data-slot": "-1", style: { width: `${stats.cacheHit * 100}%` } })
         }
       ) : null,
-      /* @__PURE__ */ jsxs22("dl", { className: "thread-context-facts", children: [
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactRead") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatContextTokens(stats.inputTokens) })
+      /* @__PURE__ */ jsxs27("dl", { className: "thread-context-facts", children: [
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactRead") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatContextTokens(stats.inputTokens) })
         ] }),
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactCached") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatContextTokens(stats.cachedInputTokens) })
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactCached") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatContextTokens(stats.cachedInputTokens) })
         ] }),
-        stats.cacheWriteInputTokens > 0 ? /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactCacheWrite") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatContextTokens(stats.cacheWriteInputTokens) })
+        stats.cacheWriteInputTokens > 0 ? /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactCacheWrite") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatContextTokens(stats.cacheWriteInputTokens) })
         ] }) : null,
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactOutput") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatContextTokens(stats.outputTokens) })
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactOutput") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatContextTokens(stats.outputTokens) })
         ] }),
-        stats.reasoningOutputTokens > 0 ? /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextCategoryReasoning") }),
-          /* @__PURE__ */ jsx28("dd", { children: formatContextTokens(stats.reasoningOutputTokens) })
+        stats.reasoningOutputTokens > 0 ? /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextCategoryReasoning") }),
+          /* @__PURE__ */ jsx33("dd", { children: formatContextTokens(stats.reasoningOutputTokens) })
         ] }) : null
       ] })
     ] }),
-    stats.cumulativeTotal > 0 ? /* @__PURE__ */ jsxs22("div", { className: "thread-context-stat", children: [
-      /* @__PURE__ */ jsx28("h4", { className: "thread-context-heading", children: translate("chat.contextCumulativeTitle") }),
-      /* @__PURE__ */ jsx28(
+    stats.cumulativeTotal > 0 ? /* @__PURE__ */ jsxs27("div", { className: "thread-context-stat", children: [
+      /* @__PURE__ */ jsx33("h4", { className: "thread-context-heading", children: translate("chat.contextCumulativeTitle") }),
+      /* @__PURE__ */ jsx33(
         GroupBar,
         {
           groups: stats.cumulative,
@@ -10063,50 +10787,50 @@ function ContextStats({ data, inspectionOff = false, openSettings }) {
           label: translate("chat.contextCumulativeLabel", { total: formatContextTokens(stats.cumulativeTotal) })
         }
       ),
-      /* @__PURE__ */ jsx28("ul", { className: "thread-context-rows is-compact", children: CONTEXT_GROUPS.filter((group) => (stats.cumulative[group.slot] ?? 0) > 0).map((group) => /* @__PURE__ */ jsxs22("li", { className: "thread-context-row", children: [
-        /* @__PURE__ */ jsx28("span", { "aria-hidden": "true", className: "thread-context-chevron" }),
-        /* @__PURE__ */ jsx28("span", { "aria-hidden": "true", className: "thread-context-swatch", "data-kind": "used", "data-slot": group.slot }),
-        /* @__PURE__ */ jsx28("span", { className: "thread-context-row-label", children: /* @__PURE__ */ jsx28("span", { className: "thread-context-row-name", children: contextGroupLabel(group.slot) }) }),
-        /* @__PURE__ */ jsx28("span", { className: "thread-context-tokens", children: formatContextTokens(stats.cumulative[group.slot] ?? 0) }),
-        /* @__PURE__ */ jsx28("span", { className: "thread-context-share", children: formatRatio((stats.cumulative[group.slot] ?? 0) / stats.cumulativeTotal) })
+      /* @__PURE__ */ jsx33("ul", { className: "thread-context-rows is-compact", children: CONTEXT_GROUPS.filter((group) => (stats.cumulative[group.slot] ?? 0) > 0).map((group) => /* @__PURE__ */ jsxs27("li", { className: "thread-context-row", children: [
+        /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "thread-context-chevron" }),
+        /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "thread-context-swatch", "data-kind": "used", "data-slot": group.slot }),
+        /* @__PURE__ */ jsx33("span", { className: "thread-context-row-label", children: /* @__PURE__ */ jsx33("span", { className: "thread-context-row-name", children: contextGroupLabel(group.slot) }) }),
+        /* @__PURE__ */ jsx33("span", { className: "thread-context-tokens", children: formatContextTokens(stats.cumulative[group.slot] ?? 0) }),
+        /* @__PURE__ */ jsx33("span", { className: "thread-context-share", children: formatRatio((stats.cumulative[group.slot] ?? 0) / stats.cumulativeTotal) })
       ] }, group.slot)) }),
-      /* @__PURE__ */ jsx28("p", { className: "thread-context-footnote", children: translate("chat.contextCumulativeNote", { steps: stats.cumulativeSteps, total: formatContextTokens(stats.cumulativeTotal) }) })
-    ] }) : inspectionOff ? /* @__PURE__ */ jsxs22("div", { className: "thread-context-note", "data-context-note": "disabled", children: [
-      /* @__PURE__ */ jsx28("span", { children: translate("chat.contextCumulativeOff") }),
-      openSettings ? /* @__PURE__ */ jsx28("button", { type: "button", className: "thread-context-link", onClick: openSettings, children: translate("chat.contextOpenSettings") }) : null
-    ] }) : /* @__PURE__ */ jsx28("p", { className: "thread-context-note", children: translate("chat.contextCumulativeEmpty") }),
-    time2 > 0 ? /* @__PURE__ */ jsxs22("div", { className: "thread-context-stat", children: [
-      /* @__PURE__ */ jsx28("h4", { className: "thread-context-heading", children: translate("chat.contextTimeTitle") }),
-      /* @__PURE__ */ jsxs22(
+      /* @__PURE__ */ jsx33("p", { className: "thread-context-footnote", children: translate("chat.contextCumulativeNote", { steps: stats.cumulativeSteps, total: formatContextTokens(stats.cumulativeTotal) }) })
+    ] }) : inspectionOff ? /* @__PURE__ */ jsxs27("div", { className: "thread-context-note", "data-context-note": "disabled", children: [
+      /* @__PURE__ */ jsx33("span", { children: translate("chat.contextCumulativeOff") }),
+      openSettings ? /* @__PURE__ */ jsx33("button", { type: "button", className: "thread-context-link", onClick: openSettings, children: translate("chat.contextOpenSettings") }) : null
+    ] }) : /* @__PURE__ */ jsx33("p", { className: "thread-context-note", children: translate("chat.contextCumulativeEmpty") }),
+    time2 > 0 ? /* @__PURE__ */ jsxs27("div", { className: "thread-context-stat", children: [
+      /* @__PURE__ */ jsx33("h4", { className: "thread-context-heading", children: translate("chat.contextTimeTitle") }),
+      /* @__PURE__ */ jsxs27(
         "span",
         {
           className: "thread-context-bar is-tall is-time",
           role: "img",
           "aria-label": translate("chat.contextTimeBarLabel", { model: formatDuration(stats.modelMs), other: formatDuration(stats.otherMs) }),
           children: [
-            /* @__PURE__ */ jsx28("span", { className: "thread-context-segment thread-context-time-key is-model", style: { width: `${stats.modelMs / time2 * 100}%` } }),
-            /* @__PURE__ */ jsx28("span", { className: "thread-context-segment thread-context-time-key is-tool", style: { width: `${stats.otherMs / time2 * 100}%` } })
+            /* @__PURE__ */ jsx33("span", { className: "thread-context-segment thread-context-time-key is-model", style: { width: `${stats.modelMs / time2 * 100}%` } }),
+            /* @__PURE__ */ jsx33("span", { className: "thread-context-segment thread-context-time-key is-tool", style: { width: `${stats.otherMs / time2 * 100}%` } })
           ]
         }
       ),
-      /* @__PURE__ */ jsxs22("dl", { className: "thread-context-facts", children: [
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsxs22("dt", { children: [
-            /* @__PURE__ */ jsx28("i", { className: "thread-context-time-key is-model" }),
+      /* @__PURE__ */ jsxs27("dl", { className: "thread-context-facts", children: [
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsxs27("dt", { children: [
+            /* @__PURE__ */ jsx33("i", { className: "thread-context-time-key is-model" }),
             translate("chat.contextFactModelTime")
           ] }),
-          /* @__PURE__ */ jsx28("dd", { children: formatDuration(stats.modelMs) })
+          /* @__PURE__ */ jsx33("dd", { children: formatDuration(stats.modelMs) })
         ] }),
-        /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsxs22("dt", { children: [
-            /* @__PURE__ */ jsx28("i", { className: "thread-context-time-key is-tool" }),
+        /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsxs27("dt", { children: [
+            /* @__PURE__ */ jsx33("i", { className: "thread-context-time-key is-tool" }),
             translate("chat.contextFactToolTime")
           ] }),
-          /* @__PURE__ */ jsx28("dd", { children: formatDuration(stats.otherMs) })
+          /* @__PURE__ */ jsx33("dd", { children: formatDuration(stats.otherMs) })
         ] }),
-        stats.outputTokensPerSecond != null ? /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx28("dt", { children: translate("chat.contextFactOutputSpeed") }),
-          /* @__PURE__ */ jsxs22("dd", { children: [
+        stats.outputTokensPerSecond != null ? /* @__PURE__ */ jsxs27("div", { children: [
+          /* @__PURE__ */ jsx33("dt", { children: translate("chat.contextFactOutputSpeed") }),
+          /* @__PURE__ */ jsxs27("dd", { children: [
             Math.round(stats.outputTokensPerSecond),
             " tok/s"
           ] })
@@ -10117,13 +10841,13 @@ function ContextStats({ data, inspectionOff = false, openSettings }) {
 }
 function useContextSteps(load, active, version) {
   const idle = { data: null, error: null, loading: false, unsupported: false };
-  const [state, setState] = useState19(idle);
-  const sequence = useRef13(0);
-  useEffect16(() => {
+  const [state, setState] = useState22(idle);
+  const sequence = useRef16(0);
+  useEffect17(() => {
     sequence.current += 1;
     setState({ data: null, error: null, loading: false, unsupported: false });
   }, [load]);
-  useEffect16(() => {
+  useEffect17(() => {
     if (!active || !load) return;
     const ticket = ++sequence.current;
     setState((current) => ({ ...current, loading: true }));
@@ -10140,17 +10864,17 @@ function useContextSteps(load, active, version) {
 }
 
 // src/components/composer/ComposerContextControl.tsx
-import { Fragment as Fragment11, jsx as jsx29, jsxs as jsxs23 } from "react/jsx-runtime";
+import { Fragment as Fragment14, jsx as jsx34, jsxs as jsxs28 } from "react/jsx-runtime";
 function ContextBar({ segments, reservedEnd = [], window: window2, tick, mini = false, label }) {
   const shown = segments.filter((segment) => segment.tokens > 0);
   const reserved = reservedEnd.filter((segment) => segment.tokens > 0);
-  return /* @__PURE__ */ jsxs23(
+  return /* @__PURE__ */ jsxs28(
     "span",
     {
       className: `thread-context-bar${mini ? " is-mini" : ""}`,
       ...label ? { role: "img", "aria-label": label } : { "aria-hidden": true },
       children: [
-        shown.map((segment) => /* @__PURE__ */ jsx29(
+        shown.map((segment) => /* @__PURE__ */ jsx34(
           "span",
           {
             className: "thread-context-segment",
@@ -10160,7 +10884,7 @@ function ContextBar({ segments, reservedEnd = [], window: window2, tick, mini = 
           },
           segment.id
         )),
-        reserved.map((segment) => /* @__PURE__ */ jsx29(
+        reserved.map((segment) => /* @__PURE__ */ jsx34(
           "span",
           {
             className: "thread-context-segment is-reserved",
@@ -10169,22 +10893,22 @@ function ContextBar({ segments, reservedEnd = [], window: window2, tick, mini = 
           },
           segment.id
         )),
-        tick != null ? /* @__PURE__ */ jsx29("span", { className: "thread-context-tick", style: { left: `${contextPercent(tick, window2)}%` } }) : null
+        tick != null ? /* @__PURE__ */ jsx34("span", { className: "thread-context-tick", style: { left: `${contextPercent(tick, window2)}%` } }) : null
       ]
     }
   );
 }
-var approximate = (estimated) => estimated ? /* @__PURE__ */ jsx29("span", { className: "thread-context-approx", "aria-label": translate("chat.contextEstimatedValue"), children: "\u2248" }) : null;
+var approximate = (estimated) => estimated ? /* @__PURE__ */ jsx34("span", { className: "thread-context-approx", "aria-label": translate("chat.contextEstimatedValue"), children: "\u2248" }) : null;
 function ContextItemRow({ item, estimated }) {
   const pathIsName = item.path === item.name;
-  return /* @__PURE__ */ jsxs23("li", { className: "thread-context-item", children: [
-    /* @__PURE__ */ jsxs23("span", { className: "thread-context-item-name", children: [
-      pathIsName && item.path ? /* @__PURE__ */ jsx29(PathChip, { path: item.path }) : /* @__PURE__ */ jsx29("span", { title: item.name, children: /* @__PURE__ */ jsx29(MiddleName, { name: item.name }) }),
-      !pathIsName && item.path ? /* @__PURE__ */ jsx29(PathChip, { path: item.path }) : null,
-      item.source ? /* @__PURE__ */ jsx29("span", { className: "thread-context-item-source", children: item.source }) : null,
-      item.loaded === false ? /* @__PURE__ */ jsx29("span", { className: "thread-context-item-source", children: translate("chat.contextItemNotLoaded") }) : null
+  return /* @__PURE__ */ jsxs28("li", { className: "thread-context-item", children: [
+    /* @__PURE__ */ jsxs28("span", { className: "thread-context-item-name", children: [
+      pathIsName && item.path ? /* @__PURE__ */ jsx34(PathChip, { path: item.path }) : /* @__PURE__ */ jsx34("span", { title: item.name, children: /* @__PURE__ */ jsx34(MiddleName, { name: item.name }) }),
+      !pathIsName && item.path ? /* @__PURE__ */ jsx34(PathChip, { path: item.path }) : null,
+      item.source ? /* @__PURE__ */ jsx34("span", { className: "thread-context-item-source", children: item.source }) : null,
+      item.loaded === false ? /* @__PURE__ */ jsx34("span", { className: "thread-context-item-source", children: translate("chat.contextItemNotLoaded") }) : null
     ] }),
-    /* @__PURE__ */ jsxs23("span", { className: "thread-context-tokens", children: [
+    /* @__PURE__ */ jsxs28("span", { className: "thread-context-tokens", children: [
       approximate(estimated),
       formatContextTokens(item.tokens)
     ] })
@@ -10192,23 +10916,23 @@ function ContextItemRow({ item, estimated }) {
 }
 function ContextRow({ id, label, tokens, share, swatch, estimated, items, count }) {
   useI18n();
-  const [open, setOpen] = useState20(false);
+  const [open, setOpen] = useState23(false);
   const listId = useId4();
-  const content = /* @__PURE__ */ jsxs23(Fragment11, { children: [
-    items?.length ? /* @__PURE__ */ jsx29(ChevronRight3, { "aria-hidden": "true", className: "thread-context-chevron", "data-open": open || void 0 }) : /* @__PURE__ */ jsx29("span", { "aria-hidden": "true", className: "thread-context-chevron" }),
-    /* @__PURE__ */ jsx29("span", { "aria-hidden": "true", className: "thread-context-swatch", "data-kind": swatch.kind, "data-slot": swatch.slot }),
-    /* @__PURE__ */ jsxs23("span", { className: "thread-context-row-label", children: [
-      /* @__PURE__ */ jsx29("span", { className: "thread-context-row-name", children: label }),
-      items?.length || count ? /* @__PURE__ */ jsx29("span", { className: "thread-context-row-count", children: items?.length || count }) : null
+  const content = /* @__PURE__ */ jsxs28(Fragment14, { children: [
+    items?.length ? /* @__PURE__ */ jsx34(ChevronRight3, { "aria-hidden": "true", className: "thread-context-chevron", "data-open": open || void 0 }) : /* @__PURE__ */ jsx34("span", { "aria-hidden": "true", className: "thread-context-chevron" }),
+    /* @__PURE__ */ jsx34("span", { "aria-hidden": "true", className: "thread-context-swatch", "data-kind": swatch.kind, "data-slot": swatch.slot }),
+    /* @__PURE__ */ jsxs28("span", { className: "thread-context-row-label", children: [
+      /* @__PURE__ */ jsx34("span", { className: "thread-context-row-name", children: label }),
+      items?.length || count ? /* @__PURE__ */ jsx34("span", { className: "thread-context-row-count", children: items?.length || count }) : null
     ] }),
-    /* @__PURE__ */ jsxs23("span", { className: "thread-context-tokens", children: [
+    /* @__PURE__ */ jsxs28("span", { className: "thread-context-tokens", children: [
       approximate(estimated),
       formatContextTokens(tokens)
     ] }),
-    share !== void 0 ? /* @__PURE__ */ jsx29("span", { className: "thread-context-share", children: share }) : null
+    share !== void 0 ? /* @__PURE__ */ jsx34("span", { className: "thread-context-share", children: share }) : null
   ] });
-  return /* @__PURE__ */ jsxs23("li", { "data-context-category": id, children: [
-    items?.length ? /* @__PURE__ */ jsx29(
+  return /* @__PURE__ */ jsxs28("li", { "data-context-category": id, children: [
+    items?.length ? /* @__PURE__ */ jsx34(
       "button",
       {
         type: "button",
@@ -10218,8 +10942,8 @@ function ContextRow({ id, label, tokens, share, swatch, estimated, items, count 
         onClick: () => setOpen((value) => !value),
         children: content
       }
-    ) : /* @__PURE__ */ jsx29("div", { className: "thread-context-row", children: content }),
-    items?.length && open ? /* @__PURE__ */ jsx29("ul", { id: listId, className: "thread-context-items", children: items.map((item, index) => /* @__PURE__ */ jsx29(ContextItemRow, { item, estimated }, `${item.name}:${index}`)) }) : null
+    ) : /* @__PURE__ */ jsx34("div", { className: "thread-context-row", children: content }),
+    items?.length && open ? /* @__PURE__ */ jsx34("ul", { id: listId, className: "thread-context-items", children: items.map((item, index) => /* @__PURE__ */ jsx34(ContextItemRow, { item, estimated }, `${item.name}:${index}`)) }) : null
   ] });
 }
 function ContextBreakdown({ snapshot }) {
@@ -10229,7 +10953,7 @@ function ContextBreakdown({ snapshot }) {
   const window2 = snapshot.windowTokens;
   const row = (entry) => {
     const segment = segmentOf(entry);
-    return /* @__PURE__ */ jsx29(
+    return /* @__PURE__ */ jsx34(
       ContextRow,
       {
         id: entry.id,
@@ -10244,8 +10968,8 @@ function ContextBreakdown({ snapshot }) {
       entry.id
     );
   };
-  return /* @__PURE__ */ jsxs23(Fragment11, { children: [
-    snapshot.compositionTokens != null ? /* @__PURE__ */ jsxs23("p", { className: "thread-context-footnote", "data-context-composition": "true", children: [
+  return /* @__PURE__ */ jsxs28(Fragment14, { children: [
+    snapshot.compositionTokens != null ? /* @__PURE__ */ jsxs28("p", { className: "thread-context-footnote", "data-context-composition": "true", children: [
       translate("chat.contextCompositionNote", {
         total: formatContextTokens(snapshot.compositionTokens),
         delta: `${(snapshot.attributionDeltaTokens ?? 0) >= 0 ? "+" : "\u2212"}${formatContextTokens(Math.abs(snapshot.attributionDeltaTokens ?? 0))}`
@@ -10253,20 +10977,20 @@ function ContextBreakdown({ snapshot }) {
       " ",
       translate(snapshot.provider === "deepseek" ? "chat.contextDshHeuristicNote" : "chat.contextCodexTokenizerNote")
     ] }) : null,
-    /* @__PURE__ */ jsxs23("ul", { className: "thread-context-rows", children: [
+    /* @__PURE__ */ jsxs28("ul", { className: "thread-context-rows", children: [
       used.map(row),
       buffer.map(row),
       free.map(row)
     ] }),
-    used.some((entry) => entry.id === "provider_overhead") ? /* @__PURE__ */ jsx29("p", { className: "thread-context-footnote", children: translate("chat.contextProviderOverheadNote") }) : null,
-    used.some((entry) => entry.id === "unattributed") ? /* @__PURE__ */ jsx29("p", { className: "thread-context-footnote", children: translate("chat.contextUnattributedNote") }) : null,
-    deferred.length ? /* @__PURE__ */ jsxs23("section", { className: "thread-context-outside", children: [
-      /* @__PURE__ */ jsx29("h4", { className: "thread-context-heading", children: translate("chat.contextOutsideWindow") }),
-      /* @__PURE__ */ jsx29("ul", { className: "thread-context-rows", children: deferred.map(row) })
+    used.some((entry) => entry.id === "provider_overhead") ? /* @__PURE__ */ jsx34("p", { className: "thread-context-footnote", children: translate("chat.contextProviderOverheadNote") }) : null,
+    used.some((entry) => entry.id === "unattributed") ? /* @__PURE__ */ jsx34("p", { className: "thread-context-footnote", children: translate("chat.contextUnattributedNote") }) : null,
+    deferred.length ? /* @__PURE__ */ jsxs28("section", { className: "thread-context-outside", children: [
+      /* @__PURE__ */ jsx34("h4", { className: "thread-context-heading", children: translate("chat.contextOutsideWindow") }),
+      /* @__PURE__ */ jsx34("ul", { className: "thread-context-rows", children: deferred.map(row) })
     ] }) : null,
-    rest.length ? /* @__PURE__ */ jsxs23("section", { className: "thread-context-outside", children: [
-      /* @__PURE__ */ jsx29("h4", { className: "thread-context-heading", children: translate("chat.contextOtherDetails") }),
-      /* @__PURE__ */ jsx29("ul", { className: "thread-context-rows", children: rest.map((group) => /* @__PURE__ */ jsx29(
+    rest.length ? /* @__PURE__ */ jsxs28("section", { className: "thread-context-outside", children: [
+      /* @__PURE__ */ jsx34("h4", { className: "thread-context-heading", children: translate("chat.contextOtherDetails") }),
+      /* @__PURE__ */ jsx34("ul", { className: "thread-context-rows", children: rest.map((group) => /* @__PURE__ */ jsx34(
         ContextRow,
         {
           id: group.id,
@@ -10292,49 +11016,49 @@ function ContextNote({ state, inspector, hasSnapshot, onRetry }) {
   useI18n();
   const { response, status: status3, error } = state;
   if (status3 === "failed") {
-    return /* @__PURE__ */ jsxs23("p", { className: "thread-context-note", "data-context-note": "failed", children: [
-      /* @__PURE__ */ jsx29("span", { children: translate(hasSnapshot ? "chat.contextRefreshFailed" : "chat.contextLoadFailed") }),
-      /* @__PURE__ */ jsx29(ErrorMark, { message: error ?? translate("chat.contextLoadFailed"), onRetry })
+    return /* @__PURE__ */ jsxs28("p", { className: "thread-context-note", "data-context-note": "failed", children: [
+      /* @__PURE__ */ jsx34("span", { children: translate(hasSnapshot ? "chat.contextRefreshFailed" : "chat.contextLoadFailed") }),
+      /* @__PURE__ */ jsx34(ErrorMark, { message: error ?? translate("chat.contextLoadFailed"), onRetry })
     ] });
   }
   if (!inspector) return null;
   if (!response) {
-    return status3 === "loading" ? /* @__PURE__ */ jsxs23("p", { className: "thread-context-note", "data-context-note": "loading", role: "status", children: [
-      /* @__PURE__ */ jsx29(Loader23, { "aria-hidden": "true", className: "thread-context-spinner request-spin" }),
-      /* @__PURE__ */ jsx29("span", { children: translate("chat.contextLoading") })
+    return status3 === "loading" ? /* @__PURE__ */ jsxs28("p", { className: "thread-context-note", "data-context-note": "loading", role: "status", children: [
+      /* @__PURE__ */ jsx34(Loader23, { "aria-hidden": "true", className: "thread-context-spinner request-spin" }),
+      /* @__PURE__ */ jsx34("span", { children: translate("chat.contextLoading") })
     ] }) : null;
   }
-  const reason = response.reason ? /* @__PURE__ */ jsx29(ErrorMark, { kind: "unavailable", announce: false, message: response.reason }) : null;
+  const reason = response.reason ? /* @__PURE__ */ jsx34(ErrorMark, { kind: "unavailable", announce: false, message: response.reason }) : null;
   if (!response.enabled || response.availability === "disabled") {
-    return /* @__PURE__ */ jsxs23("div", { className: "thread-context-note", "data-context-note": "disabled", children: [
-      /* @__PURE__ */ jsx29("span", { children: translate("chat.contextDisabledNote") }),
-      inspector.openSettings ? /* @__PURE__ */ jsx29("button", { type: "button", className: "thread-context-link", onClick: inspector.openSettings, children: translate("chat.contextOpenSettings") }) : null
+    return /* @__PURE__ */ jsxs28("div", { className: "thread-context-note", "data-context-note": "disabled", children: [
+      /* @__PURE__ */ jsx34("span", { children: translate("chat.contextDisabledNote") }),
+      inspector.openSettings ? /* @__PURE__ */ jsx34("button", { type: "button", className: "thread-context-link", onClick: inspector.openSettings, children: translate("chat.contextOpenSettings") }) : null
     ] });
   }
   if (!response.supported) {
-    return /* @__PURE__ */ jsxs23("p", { className: "thread-context-note", "data-context-note": "unsupported", children: [
-      /* @__PURE__ */ jsx29("span", { children: translate("chat.contextUnsupportedNote") }),
+    return /* @__PURE__ */ jsxs28("p", { className: "thread-context-note", "data-context-note": "unsupported", children: [
+      /* @__PURE__ */ jsx34("span", { children: translate("chat.contextUnsupportedNote") }),
       reason
     ] });
   }
   if (!hasSnapshot) {
-    return /* @__PURE__ */ jsxs23("p", { className: "thread-context-note", "data-context-note": "waiting", children: [
-      /* @__PURE__ */ jsx29("span", { children: translate("chat.contextWaitingNote") }),
+    return /* @__PURE__ */ jsxs28("p", { className: "thread-context-note", "data-context-note": "waiting", children: [
+      /* @__PURE__ */ jsx34("span", { children: translate("chat.contextWaitingNote") }),
       reason
     ] });
   }
-  return response.availability === "unavailable" && reason ? /* @__PURE__ */ jsxs23("p", { className: "thread-context-note", "data-context-note": "unavailable", children: [
-    /* @__PURE__ */ jsx29("span", { children: translate("chat.contextUnavailableNote") }),
+  return response.availability === "unavailable" && reason ? /* @__PURE__ */ jsxs28("p", { className: "thread-context-note", "data-context-note": "unavailable", children: [
+    /* @__PURE__ */ jsx34("span", { children: translate("chat.contextUnavailableNote") }),
     reason
   ] }) : null;
 }
 function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, footer, expandableItems, layoutKey, children: children2 }) {
   useI18n();
-  const root = useRef14(null);
+  const root = useRef17(null);
   useModalFocus(root, true, onClose);
-  const held = useRef14(0);
+  const held = useRef17(0);
   const hasTabs = Boolean(tabs);
-  useLayoutEffect8(() => {
+  useLayoutEffect9(() => {
     const node = root.current;
     if (!node) return;
     node.style.height = "auto";
@@ -10345,22 +11069,22 @@ function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, f
     held.current = height;
     if (height > natural || expandableItems > 0) node.style.height = `${height}px`;
   }, [expandableItems, layoutKey, phone, hasTabs]);
-  const panel = /* @__PURE__ */ jsxs23("div", { ref: root, className: "thread-context-panel thread-context-palette", tabIndex: -1, children: [
-    /* @__PURE__ */ jsxs23("header", { className: "thread-context-header", children: [
-      /* @__PURE__ */ jsxs23("span", { className: "thread-context-title-block", children: [
-        /* @__PURE__ */ jsx29("h3", { className: "thread-context-title", children: label }),
-        subtitle ? /* @__PURE__ */ jsx29("span", { className: "thread-context-subtitle", children: subtitle }) : null
+  const panel = /* @__PURE__ */ jsxs28("div", { ref: root, className: "thread-context-panel thread-context-palette", tabIndex: -1, children: [
+    /* @__PURE__ */ jsxs28("header", { className: "thread-context-header", children: [
+      /* @__PURE__ */ jsxs28("span", { className: "thread-context-title-block", children: [
+        /* @__PURE__ */ jsx34("h3", { className: "thread-context-title", children: label }),
+        subtitle ? /* @__PURE__ */ jsx34("span", { className: "thread-context-subtitle", children: subtitle }) : null
       ] }),
-      phone ? /* @__PURE__ */ jsx29("button", { type: "button", className: "thread-context-close", "aria-label": translate("chat.contextClose"), onClick: onClose, children: /* @__PURE__ */ jsx29(X3, { "aria-hidden": "true" }) }) : null
+      phone ? /* @__PURE__ */ jsx34("button", { type: "button", className: "thread-context-close", "aria-label": translate("chat.contextClose"), onClick: onClose, children: /* @__PURE__ */ jsx34(X3, { "aria-hidden": "true" }) }) : null
     ] }),
-    tabs ? /* @__PURE__ */ jsx29("div", { className: "thread-context-tabs", children: tabs }) : null,
-    /* @__PURE__ */ jsx29("div", { className: "thread-context-body", children: children2 }),
-    footer ? /* @__PURE__ */ jsx29("footer", { className: "thread-context-footer", children: footer }) : null
+    tabs ? /* @__PURE__ */ jsx34("div", { className: "thread-context-tabs", children: tabs }) : null,
+    /* @__PURE__ */ jsx34("div", { className: "thread-context-body", children: children2 }),
+    footer ? /* @__PURE__ */ jsx34("footer", { className: "thread-context-footer", children: footer }) : null
   ] });
   if (!phone) {
-    return /* @__PURE__ */ jsx29(ComposerMenuSurface, { role: "dialog", "aria-label": label, align: "end", anchorSelector: ".composer-model-control", className: "thread-context-surface", children: panel });
+    return /* @__PURE__ */ jsx34(ComposerMenuSurface, { role: "dialog", "aria-label": label, align: "end", anchorSelector: ".composer-model-control", className: "thread-context-surface", children: panel });
   }
-  return /* @__PURE__ */ jsx29(ComposerSheet, { label, closeLabel: translate("chat.contextClose"), trigger, onClose, children: panel });
+  return /* @__PURE__ */ jsx34(ComposerSheet, { label, closeLabel: translate("chat.contextClose"), trigger, onClose, children: panel });
 }
 function ComposerContextControl({
   open,
@@ -10376,15 +11100,15 @@ function ComposerContextControl({
 }) {
   useI18n();
   const phone = useIsPhone();
-  const trigger = useRef14(null);
-  const [state, setState] = useState20({ status: "idle", response: null, error: null });
-  const [lastDetail, setLastDetail] = useState20({ detail: "summary", refresh: false });
+  const trigger = useRef17(null);
+  const [state, setState] = useState23({ status: "idle", response: null, error: null });
+  const [lastDetail, setLastDetail] = useState23({ detail: "summary", refresh: false });
   const now = useVisibleClock(open, 6e4);
-  const sequence = useRef14(0);
-  const [compacting, setCompacting] = useState20(false);
-  const compactInFlight = useRef14(false);
-  const [compactError, setCompactError] = useState20(null);
-  const [view, setView] = useState20("current");
+  const sequence = useRef17(0);
+  const [compacting, setCompacting] = useState23(false);
+  const compactInFlight = useRef17(false);
+  const [compactError, setCompactError] = useState23(null);
+  const [view, setView] = useState23("current");
   const steps = useContextSteps(inspector?.loadSteps, open && view !== "current", contextUsage?.updatedAt);
   const inspectionProvider = agent ?? contextUsage?.details?.provider;
   const load = useCallback6((detail, refresh) => {
@@ -10399,17 +11123,17 @@ function ComposerContextControl({
       setState((current) => ({ ...current, status: "failed", error: cause instanceof Error ? cause.message : String(cause) }));
     });
   }, [inspector]);
-  useEffect17(() => {
+  useEffect18(() => {
     sequence.current += 1;
     setState({ status: "idle", response: null, error: null });
   }, [inspector]);
-  useEffect17(() => {
+  useEffect18(() => {
     if (!open) return;
     const full = inspectionProvider === "claude";
     load(full ? "full" : "summary", full);
   }, [open, load, inspectionProvider]);
-  const wasCompacting = useRef14(compactBusy);
-  useEffect17(() => {
+  const wasCompacting = useRef17(compactBusy);
+  useEffect18(() => {
     if (open && wasCompacting.current && !compactBusy) load(inspectionProvider === "claude" ? "full" : "summary", true);
     wasCompacting.current = compactBusy;
   }, [compactBusy, open, load, inspectionProvider]);
@@ -10448,9 +11172,9 @@ function ComposerContextControl({
     }
   };
   const compactPending = compactBusy || compacting;
-  const footer = /* @__PURE__ */ jsxs23(Fragment11, { children: [
-    compactError ? /* @__PURE__ */ jsx29(ErrorMark, { message: compactError, onRetry: () => void compact() }) : null,
-    /* @__PURE__ */ jsxs23(
+  const footer = /* @__PURE__ */ jsxs28(Fragment14, { children: [
+    compactError ? /* @__PURE__ */ jsx34(ErrorMark, { message: compactError, onRetry: () => void compact() }) : null,
+    /* @__PURE__ */ jsxs28(
       "button",
       {
         type: "button",
@@ -10459,14 +11183,14 @@ function ComposerContextControl({
         "aria-busy": compactPending || void 0,
         onClick: () => void compact(),
         children: [
-          compactPending ? /* @__PURE__ */ jsx29(Loader23, { "aria-hidden": "true", className: "static-status-arc" }) : null,
+          compactPending ? /* @__PURE__ */ jsx34(Loader23, { "aria-hidden": "true", className: "static-status-arc" }) : null,
           translate(compactPending ? "chat.compactingContext" : "chat.contextCompact")
         ]
       }
     )
   ] });
-  return /* @__PURE__ */ jsxs23("div", { className: "composer-context-control thread-context-palette relative", children: [
-    /* @__PURE__ */ jsx29(
+  return /* @__PURE__ */ jsxs28("div", { className: "composer-context-control thread-context-palette relative", children: [
+    /* @__PURE__ */ jsx34(
       "button",
       {
         ref: trigger,
@@ -10480,10 +11204,10 @@ function ComposerContextControl({
         "aria-expanded": open,
         onClick: onToggle,
         className: "composer-context-meter",
-        children: /* @__PURE__ */ jsx29("span", { className: "thread-context-bar is-mini", "aria-hidden": "true", children: /* @__PURE__ */ jsx29("span", { className: "thread-context-segment", "data-slot": "-1", style: { width: `${reading ? contextPercent(reading.used, reading.window) : 0}%` } }) })
+        children: /* @__PURE__ */ jsx34("span", { className: "thread-context-bar is-mini", "aria-hidden": "true", children: /* @__PURE__ */ jsx34("span", { className: "thread-context-segment", "data-slot": "-1", style: { width: `${reading ? contextPercent(reading.used, reading.window) : 0}%` } }) })
       }
     ),
-    open ? /* @__PURE__ */ jsx29(
+    open ? /* @__PURE__ */ jsx34(
       ContextPanelSurface,
       {
         phone,
@@ -10492,44 +11216,44 @@ function ComposerContextControl({
         trigger: trigger.current,
         onClose,
         footer,
-        tabs: inspector?.loadSteps ? /* @__PURE__ */ jsx29(ContextSwitch, { label: translate("chat.contextViews"), value: view, onChange: setView, options: [
+        tabs: inspector?.loadSteps ? /* @__PURE__ */ jsx34(ContextSwitch, { label: translate("chat.contextViews"), value: view, onChange: setView, options: [
           { value: "current", label: translate("chat.contextTabCurrent") },
           { value: "trend", label: translate("chat.contextTabTrend") },
           { value: "stats", label: translate("chat.contextTabStats") }
         ] }) : null,
         expandableItems: view === "current" && snapshot ? (snapshot.groups ?? []).reduce((sum2, group) => sum2 + (group.items?.length ?? 0), 0) : 0,
         layoutKey: [view, state.status, state.response?.availability, snapshot?.source, snapshot?.categories.length, steps.data?.steps.length].join("|"),
-        children: view !== "current" ? steps.data ? view === "trend" ? /* @__PURE__ */ jsx29(ContextTrend, { data: steps.data }) : /* @__PURE__ */ jsx29(
+        children: view !== "current" ? steps.data ? view === "trend" ? /* @__PURE__ */ jsx34(ContextTrend, { data: steps.data }) : /* @__PURE__ */ jsx34(
           ContextStats,
           {
             data: steps.data,
             inspectionOff: state.response ? !state.response.enabled || state.response.availability === "disabled" : false,
             openSettings: inspector?.openSettings
           }
-        ) : steps.unsupported ? /* @__PURE__ */ jsx29("p", { className: "thread-context-note", "data-context-note": "unsupported", children: translate("chat.contextStepsNeedUpdate") }) : steps.error ? /* @__PURE__ */ jsxs23("p", { className: "thread-context-note", "data-context-note": "failed", children: [
-          /* @__PURE__ */ jsx29("span", { children: translate("chat.contextStepsFailed") }),
-          /* @__PURE__ */ jsx29(ErrorMark, { message: steps.error })
-        ] }) : /* @__PURE__ */ jsxs23("p", { className: "thread-context-note", "data-context-note": "loading", role: "status", children: [
-          /* @__PURE__ */ jsx29(Loader23, { "aria-hidden": "true", className: "thread-context-spinner request-spin" }),
-          /* @__PURE__ */ jsx29("span", { children: translate("chat.contextLoading") })
-        ] }) : /* @__PURE__ */ jsxs23(Fragment11, { children: [
-          /* @__PURE__ */ jsxs23("div", { className: "thread-context-summary", "data-tone": tone, children: [
-            /* @__PURE__ */ jsxs23("div", { className: "thread-context-hero", children: [
-              /* @__PURE__ */ jsx29("strong", { className: "thread-context-percent", children: reading ? formatContextPercent(reading.used, reading.window, true) : "\u2014" }),
-              reading ? /* @__PURE__ */ jsxs23("span", { className: "thread-context-amount", children: [
+        ) : steps.unsupported ? /* @__PURE__ */ jsx34("p", { className: "thread-context-note", "data-context-note": "unsupported", children: translate("chat.contextStepsNeedUpdate") }) : steps.error ? /* @__PURE__ */ jsxs28("p", { className: "thread-context-note", "data-context-note": "failed", children: [
+          /* @__PURE__ */ jsx34("span", { children: translate("chat.contextStepsFailed") }),
+          /* @__PURE__ */ jsx34(ErrorMark, { message: steps.error })
+        ] }) : /* @__PURE__ */ jsxs28("p", { className: "thread-context-note", "data-context-note": "loading", role: "status", children: [
+          /* @__PURE__ */ jsx34(Loader23, { "aria-hidden": "true", className: "thread-context-spinner request-spin" }),
+          /* @__PURE__ */ jsx34("span", { children: translate("chat.contextLoading") })
+        ] }) : /* @__PURE__ */ jsxs28(Fragment14, { children: [
+          /* @__PURE__ */ jsxs28("div", { className: "thread-context-summary", "data-tone": tone, children: [
+            /* @__PURE__ */ jsxs28("div", { className: "thread-context-hero", children: [
+              /* @__PURE__ */ jsx34("strong", { className: "thread-context-percent", children: reading ? formatContextPercent(reading.used, reading.window, true) : "\u2014" }),
+              reading ? /* @__PURE__ */ jsxs28("span", { className: "thread-context-amount", children: [
                 approximate(estimatedTotal),
                 formatContextTokens(reading.used),
-                /* @__PURE__ */ jsxs23("span", { className: "thread-context-amount-window", children: [
+                /* @__PURE__ */ jsxs28("span", { className: "thread-context-amount-window", children: [
                   " / ",
                   formatContextTokens(reading.window)
                 ] })
-              ] }) : /* @__PURE__ */ jsx29("span", { className: "thread-context-amount", children: translate("chat.contextNoData") }),
-              reading && !arranged ? /* @__PURE__ */ jsx29("span", { className: "thread-context-remaining", children: translate("chat.contextRemaining", { value1: formatContextTokens(Math.max(0, reading.window - reading.used)) }) }) : null
+              ] }) : /* @__PURE__ */ jsx34("span", { className: "thread-context-amount", children: translate("chat.contextNoData") }),
+              reading && !arranged ? /* @__PURE__ */ jsx34("span", { className: "thread-context-remaining", children: translate("chat.contextRemaining", { value1: formatContextTokens(Math.max(0, reading.window - reading.used)) }) }) : null
             ] }),
             reading ? (
               // Categories only at the total they were counted at: once it moved on,
               // the bar is the plain total and the rows below say how old they are.
-              /* @__PURE__ */ jsx29(
+              /* @__PURE__ */ jsx34(
                 ContextBar,
                 {
                   segments: showCategoryOccupancy ? usedSegments : [{ id: "used", label: "", slot: -1, tokens: reading.used }],
@@ -10543,23 +11267,23 @@ function ComposerContextControl({
                 }
               )
             ) : null,
-            arranged && !movedOn && usedSegments.length > 1 && analyzed && (separateComposition || contextPercent(analyzed.used, analyzed.window) < 25) ? /* @__PURE__ */ jsxs23("div", { className: "thread-context-makeup", children: [
-              /* @__PURE__ */ jsx29("span", { className: "thread-context-makeup-label", children: translate(separateComposition ? "chat.contextCompositionMakeup" : "chat.contextMakeup") }),
-              /* @__PURE__ */ jsx29(ContextBar, { segments: usedSegments, window: Math.max(1, miniTotal) })
+            arranged && !movedOn && usedSegments.length > 1 && analyzed && (separateComposition || contextPercent(analyzed.used, analyzed.window) < 25) ? /* @__PURE__ */ jsxs28("div", { className: "thread-context-makeup", children: [
+              /* @__PURE__ */ jsx34("span", { className: "thread-context-makeup-label", children: translate(separateComposition ? "chat.contextCompositionMakeup" : "chat.contextMakeup") }),
+              /* @__PURE__ */ jsx34(ContextBar, { segments: usedSegments, window: Math.max(1, miniTotal) })
             ] }) : null,
-            reading ? /* @__PURE__ */ jsxs23("p", { className: "thread-context-meta", "data-stale": stale || void 0, children: [
-              /* @__PURE__ */ jsx29("span", { title: reading.updatedAt ? new Date(reading.updatedAt).toLocaleString(getLocale()) : void 0, children: [sourceLabel(movedOn ? null : snapshot), age].filter(Boolean).join(" \xB7 ") }),
-              stale ? /* @__PURE__ */ jsx29("span", { className: "thread-context-stale", children: movedOn ? translate("chat.contextCategoriesOlder", { value1: contextAge(snapshot?.updatedAt, now) ?? "" }) : translate("chat.contextStale") }) : null
+            reading ? /* @__PURE__ */ jsxs28("p", { className: "thread-context-meta", "data-stale": stale || void 0, children: [
+              /* @__PURE__ */ jsx34("span", { title: reading.updatedAt ? new Date(reading.updatedAt).toLocaleString(getLocale()) : void 0, children: [sourceLabel(movedOn ? null : snapshot), age].filter(Boolean).join(" \xB7 ") }),
+              stale ? /* @__PURE__ */ jsx34("span", { className: "thread-context-stale", children: movedOn ? translate("chat.contextCategoriesOlder", { value1: contextAge(snapshot?.updatedAt, now) ?? "" }) : translate("chat.contextStale") }) : null
             ] }) : null,
-            snapshot?.autoCompactEnabled === false ? /* @__PURE__ */ jsx29("p", { className: "thread-context-meta", children: translate("chat.contextAutoCompactOff") }) : threshold != null ? /* @__PURE__ */ jsx29("p", { className: "thread-context-meta", children: translate("chat.contextAutoCompactAt", { value1: formatContextTokens(threshold) }) }) : null
+            snapshot?.autoCompactEnabled === false ? /* @__PURE__ */ jsx34("p", { className: "thread-context-meta", children: translate("chat.contextAutoCompactOff") }) : threshold != null ? /* @__PURE__ */ jsx34("p", { className: "thread-context-meta", children: translate("chat.contextAutoCompactAt", { value1: formatContextTokens(threshold) }) }) : null
           ] }),
-          /* @__PURE__ */ jsx29(ContextNote, { state, inspector, hasSnapshot: Boolean(arranged), onRetry: retry }),
-          arranged ? /* @__PURE__ */ jsx29(ContextBreakdown, { snapshot }) : null,
-          !arranged && loading && !state.response ? /* @__PURE__ */ jsxs23("div", { className: "thread-context-skeleton", "aria-hidden": "true", children: [
-            /* @__PURE__ */ jsx29("span", {}),
-            /* @__PURE__ */ jsx29("span", {}),
-            /* @__PURE__ */ jsx29("span", {}),
-            /* @__PURE__ */ jsx29("span", {})
+          /* @__PURE__ */ jsx34(ContextNote, { state, inspector, hasSnapshot: Boolean(arranged), onRetry: retry }),
+          arranged ? /* @__PURE__ */ jsx34(ContextBreakdown, { snapshot }) : null,
+          !arranged && loading && !state.response ? /* @__PURE__ */ jsxs28("div", { className: "thread-context-skeleton", "aria-hidden": "true", children: [
+            /* @__PURE__ */ jsx34("span", {}),
+            /* @__PURE__ */ jsx34("span", {}),
+            /* @__PURE__ */ jsx34("span", {}),
+            /* @__PURE__ */ jsx34("span", {})
           ] }) : null
         ] })
       }
@@ -10568,403 +11292,13 @@ function ComposerContextControl({
 }
 
 // src/components/composer/modelPicker/ComposerModelPicker.tsx
-import { useCallback as useCallback7, useEffect as useEffect20, useLayoutEffect as useLayoutEffect10, useMemo as useMemo5, useRef as useRef16, useState as useState23 } from "react";
+import { useCallback as useCallback7, useEffect as useEffect20, useLayoutEffect as useLayoutEffect10, useMemo as useMemo5, useRef as useRef18, useState as useState25 } from "react";
 import { ArrowLeft, Check, Loader2 as Loader24, Search, SlidersHorizontal, X as X4 } from "lucide-react";
-
-// src/components/timeline/tokenFormatting.tsx
-import {
-  useEffect as useEffect18,
-  useLayoutEffect as useLayoutEffect9,
-  useRef as useRef15,
-  useState as useState21
-} from "react";
-import { Fragment as Fragment12, jsx as jsx30, jsxs as jsxs24 } from "react/jsx-runtime";
-function TokenInIcon() {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs24(
-    "svg",
-    {
-      "aria-hidden": "true",
-      viewBox: "0 0 16 16",
-      className: "h-3.5 w-3.5 fill-none stroke-current",
-      strokeWidth: "1.7",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      children: [
-        /* @__PURE__ */ jsx30("path", { d: "M8 2.75v8" }),
-        /* @__PURE__ */ jsx30("path", { d: "m4.75 7.5 3.25 3.25L11.25 7.5" })
-      ]
-    }
-  );
-}
-function TokenOutIcon() {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs24(
-    "svg",
-    {
-      "aria-hidden": "true",
-      viewBox: "0 0 16 16",
-      className: "h-3.5 w-3.5 fill-none stroke-current",
-      strokeWidth: "1.7",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      children: [
-        /* @__PURE__ */ jsx30("path", { d: "M8 13.25v-8" }),
-        /* @__PURE__ */ jsx30("path", { d: "m11.25 8.5-3.25-3.25L4.75 8.5" })
-      ]
-    }
-  );
-}
-function TokenCacheIcon() {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs24(
-    "svg",
-    {
-      "aria-hidden": "true",
-      viewBox: "0 0 16 16",
-      className: "h-3.5 w-3.5 fill-none stroke-current",
-      strokeWidth: "1.45",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      children: [
-        /* @__PURE__ */ jsx30("path", { d: "M3.25 5.25 8 2.75l4.75 2.5L8 7.75l-4.75-2.5Z" }),
-        /* @__PURE__ */ jsx30("path", { d: "M3.25 8 8 10.5 12.75 8" }),
-        /* @__PURE__ */ jsx30("path", { d: "M3.25 10.75 8 13.25l4.75-2.5" }),
-        /* @__PURE__ */ jsx30("path", { d: "M3.25 5.25v5.5" }),
-        /* @__PURE__ */ jsx30("path", { d: "M12.75 5.25v5.5" })
-      ]
-    }
-  );
-}
-function TokenReasonIcon() {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs24(
-    "svg",
-    {
-      "aria-hidden": "true",
-      viewBox: "0 0 16 16",
-      className: "h-3.5 w-3.5 fill-none stroke-current",
-      strokeWidth: "1.45",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      children: [
-        /* @__PURE__ */ jsx30("path", { d: "M6.2 3.2a2.3 2.3 0 0 0-2.95 3.5A2.4 2.4 0 0 0 4.5 11h.2c.25 1.1 1.1 1.8 2.3 1.8h1.8c1.2 0 2.05-.7 2.3-1.8h.2A2.4 2.4 0 0 0 12.75 6.7 2.3 2.3 0 0 0 9.8 3.2" }),
-        /* @__PURE__ */ jsx30("path", { d: "M6.3 6.15c.45-.42 1.02-.65 1.7-.65s1.25.23 1.7.65" }),
-        /* @__PURE__ */ jsx30("path", { d: "M8 5.5v4.75" }),
-        /* @__PURE__ */ jsx30("path", { d: "M6.75 9.05 8 10.25l1.25-1.2" })
-      ]
-    }
-  );
-}
-function formatCompactTokenCount(value) {
-  if (!Number.isFinite(value) || value <= 0) {
-    return "0";
-  }
-  if (value >= 1e9) {
-    const rounded = value >= 1e10 ? Math.round(value / 1e9) : value / 1e9;
-    return `${String(rounded.toFixed(1)).replace(/\.0$/, "")}B`;
-  }
-  if (value >= 1e6) {
-    const rounded = value >= 1e7 ? Math.round(value / 1e6) : value / 1e6;
-    return `${String(rounded.toFixed(1)).replace(/\.0$/, "")}M`;
-  }
-  if (value >= 1e3) {
-    const rounded = value >= 1e4 ? Math.round(value / 1e3) : value / 1e3;
-    return `${String(rounded.toFixed(1)).replace(/\.0$/, "")}K`;
-  }
-  return String(Math.round(value));
-}
-function formatCompactUsd(value) {
-  if (!Number.isFinite(value) || value <= 0) {
-    return "$0";
-  }
-  if (value >= 100) {
-    return `$${Math.round(value)}`;
-  }
-  if (value >= 10) {
-    return `$${String(value.toFixed(1)).replace(/\.0$/, "")}`;
-  }
-  if (value >= 1) {
-    return `$${String(value.toFixed(2)).replace(/0$/, "").replace(/\.$/, "")}`;
-  }
-  if (value >= 0.1) {
-    return `$${value.toFixed(2)}`;
-  }
-  if (value >= 0.01) {
-    return `$${value.toFixed(3)}`;
-  }
-  if (value >= 1e-3) {
-    return `$${value.toFixed(4)}`;
-  }
-  return "<$0.001";
-}
-function formatDetailedUsd(value) {
-  if (!Number.isFinite(value) || value <= 0) {
-    return "$0.0000";
-  }
-  return `$${value.toFixed(4)}`;
-}
-function proportionalOutputUsd(totalOutputUsd, outputTokens, sliceTokens) {
-  const outputUsdValue = totalOutputUsd ?? null;
-  if (!Number.isFinite(outputUsdValue ?? NaN) || outputUsdValue === null || outputTokens <= 0 || sliceTokens <= 0) {
-    return null;
-  }
-  return outputUsdValue * sliceTokens / outputTokens;
-}
-function buildTurnTokenDetails(turn) {
-  const usage = turn.tokenUsage?.total;
-  if (!usage) {
-    return [];
-  }
-  const nonCachedInputTokens = Math.max(
-    usage.inputTokens - usage.cachedInputTokens - (usage.cacheWriteInputTokens ?? 0),
-    0
-  );
-  const cachedInputTokens = Math.max(usage.cachedInputTokens, 0);
-  const cacheWriteInputTokens = Math.max(
-    usage.cacheWriteInputTokens ?? 0,
-    0
-  );
-  const reasoningOutputTokens = Math.max(usage.reasoningOutputTokens, 0);
-  const nonReasoningOutputTokens = Math.max(
-    usage.outputTokens - reasoningOutputTokens,
-    0
-  );
-  const details = [
-    nonCachedInputTokens > 0 ? {
-      id: "in",
-      label: translate("chat.uncachedInput"),
-      tokenCompactValue: formatCompactTokenCount(nonCachedInputTokens),
-      tokenRawValue: nonCachedInputTokens,
-      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(turn.priceEstimate.inputUsd) : "--",
-      usdRawValue: turn.priceEstimate?.inputUsd ?? null,
-      className: "token-badge-in",
-      icon: /* @__PURE__ */ jsx30(TokenInIcon, {})
-    } : null,
-    cachedInputTokens > 0 ? {
-      id: "cache",
-      label: translate("chat.cacheRead"),
-      tokenCompactValue: formatCompactTokenCount(cachedInputTokens),
-      tokenRawValue: cachedInputTokens,
-      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(turn.priceEstimate.cachedInputUsd) : "--",
-      usdRawValue: turn.priceEstimate?.cachedInputUsd ?? null,
-      className: "token-badge-cache",
-      icon: /* @__PURE__ */ jsx30(TokenCacheIcon, {})
-    } : null,
-    cacheWriteInputTokens > 0 ? {
-      id: "cache-write",
-      label: translate("chat.cacheWrite"),
-      tokenCompactValue: formatCompactTokenCount(cacheWriteInputTokens),
-      tokenRawValue: cacheWriteInputTokens,
-      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(turn.priceEstimate.cacheWriteInputUsd ?? 0) : "--",
-      usdRawValue: turn.priceEstimate?.cacheWriteInputUsd ?? null,
-      className: "token-badge-cache",
-      icon: /* @__PURE__ */ jsx30(TokenCacheIcon, {})
-    } : null,
-    nonReasoningOutputTokens > 0 ? {
-      id: "out",
-      label: translate("chat.output"),
-      tokenCompactValue: formatCompactTokenCount(nonReasoningOutputTokens),
-      tokenRawValue: nonReasoningOutputTokens,
-      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(
-        proportionalOutputUsd(
-          turn.priceEstimate.outputUsd,
-          Math.max(usage.outputTokens, 0),
-          nonReasoningOutputTokens
-        ) ?? 0
-      ) : "--",
-      usdRawValue: proportionalOutputUsd(
-        turn.priceEstimate?.outputUsd,
-        Math.max(usage.outputTokens, 0),
-        nonReasoningOutputTokens
-      ),
-      className: "token-badge-out",
-      icon: /* @__PURE__ */ jsx30(TokenOutIcon, {})
-    } : null,
-    reasoningOutputTokens > 0 ? {
-      id: "reason",
-      label: translate("chat.reasoning"),
-      tokenCompactValue: formatCompactTokenCount(reasoningOutputTokens),
-      tokenRawValue: reasoningOutputTokens,
-      usdCompactValue: turn.priceEstimate ? formatDetailedUsd(
-        proportionalOutputUsd(
-          turn.priceEstimate.outputUsd,
-          Math.max(usage.outputTokens, 0),
-          reasoningOutputTokens
-        ) ?? 0
-      ) : "--",
-      usdRawValue: proportionalOutputUsd(
-        turn.priceEstimate?.outputUsd,
-        Math.max(usage.outputTokens, 0),
-        reasoningOutputTokens
-      ),
-      className: "token-badge-reason",
-      icon: /* @__PURE__ */ jsx30(TokenReasonIcon, {})
-    } : null
-  ];
-  return details.filter((detail) => detail !== null);
-}
-function buildTurnPriceBadge(turn) {
-  return {
-    label: turn.priceEstimate ? formatCompactUsd(turn.priceEstimate.totalUsd) : "--",
-    title: turn.priceEstimate === null || turn.priceEstimate === void 0 ? translate("chat.priceEstimateUnavailableForThisModel") : translate("chat.estimatedCost", { value1: formatDetailedUsd(turn.priceEstimate.totalUsd) }),
-    className: turn.priceEstimate ? "token-badge-total" : "token-badge-empty"
-  };
-}
-var TURN_HEADER_BADGE_CLASS_NAME = "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-normal leading-none sm:text-[11px]";
-function TurnTokenSummary({ turn }) {
-  const { locale: i18nLocale } = useI18n();
-  const details = buildTurnTokenDetails(turn);
-  const priceBadge = buildTurnPriceBadge(turn);
-  const [isMobileOpen, setIsMobileOpen] = useState21(false);
-  const [isDesktopOpen, setIsDesktopOpen] = useState21(false);
-  const [mobilePopoverShift, setMobilePopoverShift] = useState21(0);
-  const containerRef = useRef15(null);
-  const desktopPriceRef = useRef15(null);
-  const mobilePopoverRef = useRef15(null);
-  useLayoutEffect9(() => {
-    if (!isMobileOpen || details.length === 0) {
-      setMobilePopoverShift(0);
-      return;
-    }
-    const updatePopoverShift = () => {
-      const anchor = containerRef.current;
-      const popover = mobilePopoverRef.current;
-      if (!anchor || !popover) {
-        return;
-      }
-      const anchorRect = anchor.getBoundingClientRect();
-      const popoverWidth = popover.offsetWidth || popover.getBoundingClientRect().width;
-      if (popoverWidth <= 0) {
-        return;
-      }
-      const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
-      const viewportPadding = 12;
-      const desiredLeft = anchorRect.left + anchorRect.width / 2 - popoverWidth / 2;
-      const minLeft = viewportPadding;
-      const maxLeft = Math.max(
-        minLeft,
-        viewportWidth - viewportPadding - popoverWidth
-      );
-      const clampedLeft = Math.min(Math.max(desiredLeft, minLeft), maxLeft);
-      setMobilePopoverShift(Math.round(clampedLeft - desiredLeft));
-    };
-    updatePopoverShift();
-    window.addEventListener("resize", updatePopoverShift);
-    return () => {
-      window.removeEventListener("resize", updatePopoverShift);
-    };
-  }, [details.length, isMobileOpen]);
-  useEffect18(() => {
-    if (!isMobileOpen && !isDesktopOpen) {
-      return;
-    }
-    const handlePointerDown = (event) => {
-      if (!(event.target instanceof Node)) {
-        return;
-      }
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setIsMobileOpen(false);
-      }
-      if (desktopPriceRef.current && !desktopPriceRef.current.contains(event.target)) {
-        setIsDesktopOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-    };
-  }, [isDesktopOpen, isMobileOpen]);
-  if (!priceBadge && details.length === 0) {
-    return null;
-  }
-  const renderBreakdownPopover = () => /* @__PURE__ */ jsx30("div", { className: "thread-token-popover min-w-[12rem] rounded-2xl border p-2.5 shadow-2xl shadow-black/20 backdrop-blur", children: /* @__PURE__ */ jsx30("div", { className: "space-y-1", children: details.map((detail) => /* @__PURE__ */ jsxs24(
-    "div",
-    {
-      className: "thread-token-popover-row flex items-center justify-between gap-3 rounded-xl border px-2.5 py-1.5 text-[11px]",
-      title: translate("chat.tokens", { value1: detail.label, value2: detail.tokenRawValue }),
-      children: [
-        /* @__PURE__ */ jsxs24("span", { className: "thread-token-popover-text inline-flex min-w-0 items-center gap-2", children: [
-          /* @__PURE__ */ jsx30("span", { className: "inline-flex shrink-0", children: detail.icon }),
-          /* @__PURE__ */ jsx30("span", { className: "thread-token-popover-strong font-medium", children: detail.usdCompactValue })
-        ] }),
-        /* @__PURE__ */ jsx30("span", { className: "thread-token-popover-text shrink-0 font-medium", children: detail.tokenCompactValue })
-      ]
-    },
-    detail.id
-  )) }) });
-  return /* @__PURE__ */ jsxs24(Fragment12, { children: [
-    /* @__PURE__ */ jsxs24("div", { className: "hidden shrink-0 items-center gap-1.5 md:inline-flex", children: [
-      priceBadge ? /* @__PURE__ */ jsxs24(
-        "div",
-        {
-          ref: desktopPriceRef,
-          className: "relative shrink-0",
-          onMouseEnter: () => setIsDesktopOpen(true),
-          onMouseLeave: () => setIsDesktopOpen(false),
-          children: [
-            /* @__PURE__ */ jsx30(
-              "button",
-              {
-                type: "button",
-                "aria-label": translate("chat.showTokenAndPriceDetails"),
-                "aria-expanded": isDesktopOpen,
-                onFocus: () => setIsDesktopOpen(true),
-                onBlur: () => setIsDesktopOpen(false),
-                className: `${TURN_HEADER_BADGE_CLASS_NAME} appearance-none whitespace-nowrap bg-transparent !text-[10px] !font-normal !leading-none transition hover:bg-[var(--theme-hover)] sm:!text-[11px] ${priceBadge.className}`,
-                title: priceBadge.title,
-                children: priceBadge.label
-              }
-            ),
-            isDesktopOpen && details.length > 0 ? /* @__PURE__ */ jsx30("div", { className: "absolute left-1/2 top-full z-30 mt-1.5 -translate-x-1/2", children: renderBreakdownPopover() }) : null
-          ]
-        }
-      ) : null,
-      details.map((detail) => /* @__PURE__ */ jsxs24(
-        "span",
-        {
-          className: `${TURN_HEADER_BADGE_CLASS_NAME} ${detail.className}`,
-          title: translate("chat.tokens_45d08f", { value1: detail.label, value2: detail.usdCompactValue, value3: detail.tokenRawValue }),
-          children: [
-            detail.icon,
-            /* @__PURE__ */ jsx30("span", { className: "thread-token-badge-value font-medium", children: detail.tokenCompactValue })
-          ]
-        },
-        detail.id
-      ))
-    ] }),
-    /* @__PURE__ */ jsxs24("div", { ref: containerRef, className: "relative shrink-0 md:hidden", children: [
-      priceBadge ? /* @__PURE__ */ jsx30(
-        "button",
-        {
-          type: "button",
-          "aria-label": translate("chat.showTokenAndPriceDetails"),
-          "aria-expanded": isMobileOpen,
-          onClick: () => setIsMobileOpen((current) => !current),
-          className: `${TURN_HEADER_BADGE_CLASS_NAME} appearance-none whitespace-nowrap bg-transparent !text-[10px] !font-normal !leading-none transition hover:bg-[var(--theme-hover)] sm:!text-[11px] ${priceBadge.className}`,
-          title: priceBadge.title,
-          children: priceBadge.label
-        }
-      ) : null,
-      isMobileOpen && details.length > 0 ? /* @__PURE__ */ jsx30(
-        "div",
-        {
-          ref: mobilePopoverRef,
-          className: "absolute left-1/2 top-full z-30 mt-1.5",
-          style: {
-            transform: `translateX(${mobilePopoverShift}px) translateX(-50%)`
-          },
-          children: renderBreakdownPopover()
-        }
-      ) : null
-    ] })
-  ] });
-}
 
 // src/components/composer/modelPicker/EffortSlider.tsx
 import * as Slider from "@radix-ui/react-slider";
-import { useEffect as useEffect19, useState as useState22 } from "react";
-import { jsx as jsx31, jsxs as jsxs25 } from "react/jsx-runtime";
+import { useEffect as useEffect19, useState as useState24 } from "react";
+import { jsx as jsx35, jsxs as jsxs29 } from "react/jsx-runtime";
 function orderedEfforts(efforts) {
   const options = [...efforts];
   if (options.every((entry) => REASONING_EFFORT_ORDER.includes(entry.reasoningEffort))) {
@@ -10977,14 +11311,14 @@ function EffortSlider({ efforts, value, defaultEffort, disabled, onChange }) {
   const options = orderedEfforts(efforts);
   const chosen = value ?? defaultEffort ?? null;
   const selected = Math.max(0, options.findIndex((entry) => entry.reasoningEffort === chosen));
-  const [shown, setShown] = useState22(selected);
+  const [shown, setShown] = useState24(selected);
   useEffect19(() => setShown(selected), [selected]);
   if (!options.length) return null;
   const index = Math.min(shown, options.length - 1);
   const option = options[index];
   const label = formatReasoningEffortLabel(option.reasoningEffort);
   const last = Math.max(1, options.length - 1);
-  return /* @__PURE__ */ jsxs25(
+  return /* @__PURE__ */ jsxs29(
     "div",
     {
       className: "model-picker-effort",
@@ -10997,14 +11331,14 @@ function EffortSlider({ efforts, value, defaultEffort, disabled, onChange }) {
         "--effort-scale": `linear-gradient(90deg, ${options.slice(0, index + 1).map((entry, at) => reasoningEffortColor(entry.reasoningEffort, at, options.length)).concat(index === 0 ? [reasoningEffortColor(option.reasoningEffort, 0, options.length)] : []).join(", ")})`
       },
       children: [
-        /* @__PURE__ */ jsxs25("span", { className: "model-picker-effort-label", children: [
+        /* @__PURE__ */ jsxs29("span", { className: "model-picker-effort-label", children: [
           translate("chat.effort"),
-          /* @__PURE__ */ jsxs25("span", { className: "model-picker-effort-value", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsxs29("span", { className: "model-picker-effort-value", "aria-hidden": "true", children: [
             " \xB7 ",
             label
           ] })
         ] }),
-        /* @__PURE__ */ jsxs25(
+        /* @__PURE__ */ jsxs29(
           Slider.Root,
           {
             className: "model-picker-effort-slider",
@@ -11019,9 +11353,9 @@ function EffortSlider({ efforts, value, defaultEffort, disabled, onChange }) {
               if (level && level.reasoningEffort !== chosen) onChange(level.reasoningEffort);
             },
             children: [
-              /* @__PURE__ */ jsx31(Slider.Track, { className: "model-picker-effort-track", children: /* @__PURE__ */ jsx31(Slider.Range, { className: "model-picker-effort-range" }) }),
-              /* @__PURE__ */ jsx31("span", { className: "model-picker-effort-ticks", "aria-hidden": "true", children: options.map((entry, at) => /* @__PURE__ */ jsx31("i", { "data-on": at <= index || void 0, style: { left: `${at / last * 100}%` } }, entry.reasoningEffort)) }),
-              /* @__PURE__ */ jsx31("span", { className: "model-picker-effort-blocks", "aria-hidden": "true", children: options.slice(1).map((entry, at) => /* @__PURE__ */ jsx31(
+              /* @__PURE__ */ jsx35(Slider.Track, { className: "model-picker-effort-track", children: /* @__PURE__ */ jsx35(Slider.Range, { className: "model-picker-effort-range" }) }),
+              /* @__PURE__ */ jsx35("span", { className: "model-picker-effort-ticks", "aria-hidden": "true", children: options.map((entry, at) => /* @__PURE__ */ jsx35("i", { "data-on": at <= index || void 0, style: { left: `${at / last * 100}%` } }, entry.reasoningEffort)) }),
+              /* @__PURE__ */ jsx35("span", { className: "model-picker-effort-blocks", "aria-hidden": "true", children: options.slice(1).map((entry, at) => /* @__PURE__ */ jsx35(
                 "i",
                 {
                   "data-on": at < index || void 0,
@@ -11029,7 +11363,7 @@ function EffortSlider({ efforts, value, defaultEffort, disabled, onChange }) {
                 },
                 entry.reasoningEffort
               )) }),
-              /* @__PURE__ */ jsx31(
+              /* @__PURE__ */ jsx35(
                 Slider.Thumb,
                 {
                   className: "model-picker-effort-thumb",
@@ -11168,7 +11502,7 @@ ${lines.join("\n")}`;
 }
 
 // src/components/composer/modelPicker/ComposerModelPicker.tsx
-import { Fragment as Fragment13, jsx as jsx32, jsxs as jsxs26 } from "react/jsx-runtime";
+import { Fragment as Fragment15, jsx as jsx36, jsxs as jsxs30 } from "react/jsx-runtime";
 var message = (error) => error instanceof Error ? error.message : String(error);
 var ITEMS = ".model-picker-search, .model-picker-row:not([disabled]), .model-picker-effort-thumb:not([data-disabled]), .model-picker-action:not([disabled])";
 function ComposerModelPicker(props) {
@@ -11178,16 +11512,16 @@ function ComposerModelPicker(props) {
   const currentAgentId = switching?.currentAgentId ?? "";
   const agents = useMemo5(() => switching ? orderPickerAgents(switching.agents, currentAgentId) : [], [switching, currentAgentId]);
   const showRail = agents.length > 1;
-  const [view, setView] = useState23(currentAgentId);
-  const [query, setQuery] = useState23("");
-  const [loads, setLoads] = useState23({});
-  const [previews, setPreviews] = useState23({});
-  const [pending, setPending] = useState23(null);
-  const [busy, setBusy] = useState23(null);
-  const [switchError, setSwitchError] = useState23(null);
-  const [showPreview, setShowPreview] = useState23(false);
-  const [targetEffort, setTargetEffort] = useState23(null);
-  const live = useRef16(true);
+  const [view, setView] = useState25(currentAgentId);
+  const [query, setQuery] = useState25("");
+  const [loads, setLoads] = useState25({});
+  const [previews, setPreviews] = useState25({});
+  const [pending, setPending] = useState25(null);
+  const [busy, setBusy] = useState25(null);
+  const [switchError, setSwitchError] = useState25(null);
+  const [showPreview, setShowPreview] = useState25(false);
+  const [targetEffort, setTargetEffort] = useState25(null);
+  const live = useRef18(true);
   useEffect20(() => {
     live.current = true;
     return () => {
@@ -11201,7 +11535,7 @@ function ComposerModelPicker(props) {
     const load2 = loads[agentId];
     return load2?.status === "ready" ? { status: "ready", data: visiblePickerModels(load2.data) } : load2;
   }, [switching, currentAgentId, currentModels, loads]);
-  const asked = useRef16(/* @__PURE__ */ new Set());
+  const asked = useRef18(/* @__PURE__ */ new Set());
   const load = useCallback7((agentId, force = false) => {
     if (!switching || agentId === currentAgentId) return;
     const key = `models\0${agentId}`;
@@ -11288,9 +11622,9 @@ function ComposerModelPicker(props) {
     }
     void switchTo(agentId, option, false);
   };
-  const root = useRef16(null);
-  const searchRef = useRef16(null);
-  const queryRef = useRef16(query);
+  const root = useRef18(null);
+  const searchRef = useRef18(null);
+  const queryRef = useRef18(query);
   queryRef.current = query;
   useLayoutEffect10(() => {
     const clear = (event) => {
@@ -11352,7 +11686,7 @@ function ComposerModelPicker(props) {
     const isBusy = busy?.agentId === agentId && busy.model === option.model;
     const crossAgent = Boolean(switching) && agentId !== currentAgentId;
     const label = crossAgent ? translate("chat.modelPickerSwitchTo", { agent: agentName(agentId), model: option.displayName || option.model }) : option.displayName || option.model;
-    return /* @__PURE__ */ jsxs26(
+    return /* @__PURE__ */ jsxs30(
       "button",
       {
         type: "button",
@@ -11365,73 +11699,73 @@ function ComposerModelPicker(props) {
         className: "model-picker-row",
         onClick: () => pick(agentId, option),
         children: [
-          /* @__PURE__ */ jsx32("span", { className: "model-picker-row-name", children: option.displayName || option.model }),
-          showFacts ? /* @__PURE__ */ jsxs26(Fragment13, { children: [
-            /* @__PURE__ */ jsx32("span", { className: "model-picker-fact", children: formatContextWindow(facts?.contextWindow) ?? "" }),
-            /* @__PURE__ */ jsx32("span", { className: "model-picker-fact is-price", children: formatModelPrice(facts) ?? "" })
+          /* @__PURE__ */ jsx36("span", { className: "model-picker-row-name", children: option.displayName || option.model }),
+          showFacts ? /* @__PURE__ */ jsxs30(Fragment15, { children: [
+            /* @__PURE__ */ jsx36("span", { className: "model-picker-fact", children: formatContextWindow(facts?.contextWindow) ?? "" }),
+            /* @__PURE__ */ jsx36("span", { className: "model-picker-fact is-price", children: formatModelPrice(facts) ?? "" })
           ] }) : null,
-          /* @__PURE__ */ jsx32("span", { className: "model-picker-row-mark", "aria-hidden": "true", children: isBusy ? /* @__PURE__ */ jsx32(Loader24, { className: "request-spin" }) : current || isPending ? /* @__PURE__ */ jsx32(Check, {}) : null })
+          /* @__PURE__ */ jsx36("span", { className: "model-picker-row-mark", "aria-hidden": "true", children: isBusy ? /* @__PURE__ */ jsx36(Loader24, { className: "request-spin" }) : current || isPending ? /* @__PURE__ */ jsx36(Check, {}) : null })
         ]
       },
       `${agentId}\0${option.id}`
     );
   };
-  const listHead = (agent) => /* @__PURE__ */ jsxs26("div", { className: "model-picker-head", "aria-live": agent && !searching ? "polite" : void 0, children: [
-    /* @__PURE__ */ jsxs26("span", { className: "model-picker-head-agent", children: [
-      agent ? /* @__PURE__ */ jsx32(AgentChip, { agent: themeAgentKey(agent.id) }) : null,
-      /* @__PURE__ */ jsx32("span", { className: "model-picker-head-name", children: agent?.name ?? translate("chat.model") })
+  const listHead = (agent) => /* @__PURE__ */ jsxs30("div", { className: "model-picker-head", "aria-live": agent && !searching ? "polite" : void 0, children: [
+    /* @__PURE__ */ jsxs30("span", { className: "model-picker-head-agent", children: [
+      agent ? /* @__PURE__ */ jsx36(AgentChip, { agent: themeAgentKey(agent.id) }) : null,
+      /* @__PURE__ */ jsx36("span", { className: "model-picker-head-name", children: agent?.name ?? translate("chat.model") })
     ] }),
-    showFacts ? /* @__PURE__ */ jsxs26(Fragment13, { children: [
-      /* @__PURE__ */ jsx32("span", { className: "model-picker-fact", children: translate("chat.modelPickerContext") }),
-      /* @__PURE__ */ jsx32("span", { className: "model-picker-fact is-price", children: translate("chat.modelPickerPrice") })
+    showFacts ? /* @__PURE__ */ jsxs30(Fragment15, { children: [
+      /* @__PURE__ */ jsx36("span", { className: "model-picker-fact", children: translate("chat.modelPickerContext") }),
+      /* @__PURE__ */ jsx36("span", { className: "model-picker-fact is-price", children: translate("chat.modelPickerPrice") })
     ] }) : null,
-    /* @__PURE__ */ jsx32("span", { className: "model-picker-row-mark" })
+    /* @__PURE__ */ jsx36("span", { className: "model-picker-row-mark" })
   ] });
   const viewAgent = agents.find((agent) => agent.id === view) ?? null;
   const crossView = Boolean(switching) && view !== currentAgentId && !searching;
   const preview = previews[view];
   let list;
   if (searching) {
-    list = groups.length ? groups.map((group) => /* @__PURE__ */ jsxs26("div", { role: "group", "aria-label": group.agent.name || translate("chat.model"), className: "model-picker-group", children: [
-      showRail ? /* @__PURE__ */ jsxs26("div", { className: "model-picker-group-head", children: [
-        /* @__PURE__ */ jsx32(AgentChip, { agent: themeAgentKey(group.agent.id) }),
-        /* @__PURE__ */ jsx32("span", { children: group.agent.name })
+    list = groups.length ? groups.map((group) => /* @__PURE__ */ jsxs30("div", { role: "group", "aria-label": group.agent.name || translate("chat.model"), className: "model-picker-group", children: [
+      showRail ? /* @__PURE__ */ jsxs30("div", { className: "model-picker-group-head", children: [
+        /* @__PURE__ */ jsx36(AgentChip, { agent: themeAgentKey(group.agent.id) }),
+        /* @__PURE__ */ jsx36("span", { children: group.agent.name })
       ] }) : null,
       group.models.map((option) => row(group.agent.id, option))
-    ] }, group.agent.id)) : /* @__PURE__ */ jsx32("p", { className: "model-picker-status", children: searchLoading ? translate("chat.modelPickerLoading") : translate("chat.modelPickerEmpty") });
+    ] }, group.agent.id)) : /* @__PURE__ */ jsx36("p", { className: "model-picker-status", children: searchLoading ? translate("chat.modelPickerLoading") : translate("chat.modelPickerEmpty") });
   } else if (viewModels?.status === "error") {
-    list = /* @__PURE__ */ jsxs26("p", { className: "model-picker-status", children: [
+    list = /* @__PURE__ */ jsxs30("p", { className: "model-picker-status", children: [
       translate("chat.modelPickerLoadFailed"),
-      /* @__PURE__ */ jsx32(ErrorMark, { message: viewModels.error, onRetry: () => load(view, true) })
+      /* @__PURE__ */ jsx36(ErrorMark, { message: viewModels.error, onRetry: () => load(view, true) })
     ] });
   } else if (viewModels?.status === "ready") {
-    list = viewModels.data.length ? viewModels.data.map((option) => row(view, option)) : /* @__PURE__ */ jsx32("p", { className: "model-picker-status", children: translate("chat.modelPickerEmpty") });
+    list = viewModels.data.length ? viewModels.data.map((option) => row(view, option)) : /* @__PURE__ */ jsx36("p", { className: "model-picker-status", children: translate("chat.modelPickerEmpty") });
   } else {
-    list = /* @__PURE__ */ jsx32("p", { className: "model-picker-status request-pulse", children: translate("chat.modelPickerLoading") });
+    list = /* @__PURE__ */ jsx36("p", { className: "model-picker-status request-pulse", children: translate("chat.modelPickerLoading") });
   }
   const pendingModels = pending ? modelsOf(pending.agentId) : void 0;
   const pendingOption = pending && pendingModels?.status === "ready" ? pendingModels.data.find((option) => option.model === pending.model) : void 0;
-  const handoffNote = crossView ? /* @__PURE__ */ jsxs26("div", { className: "model-picker-note", children: [
-    /* @__PURE__ */ jsxs26("p", { className: "model-picker-note-line", children: [
-      preview?.status === "ready" ? /* @__PURE__ */ jsxs26("span", { children: [
+  const handoffNote = crossView ? /* @__PURE__ */ jsxs30("div", { className: "model-picker-note", children: [
+    /* @__PURE__ */ jsxs30("p", { className: "model-picker-note-line", children: [
+      preview?.status === "ready" ? /* @__PURE__ */ jsxs30("span", { children: [
         preview.data.resumesSession ? preview.data.turns > 0 ? translate("chat.modelPickerResume", { count: preview.data.turns }) : translate("chat.modelPickerResumeCurrent") : preview.data.turns > 0 ? translate("chat.modelPickerHandoff", { count: preview.data.turns }) : translate("chat.modelPickerNoHistory"),
         preview.data.turns > 0 && preview.data.estimatedTokens > 0 ? ` \xB7 \u2248${formatCompactTokenCount(preview.data.estimatedTokens)} tokens` : ""
-      ] }) : preview?.status === "error" ? /* @__PURE__ */ jsxs26("span", { className: "model-picker-note-muted", children: [
+      ] }) : preview?.status === "error" ? /* @__PURE__ */ jsxs30("span", { className: "model-picker-note-muted", children: [
         translate("chat.modelPickerHandoffFailed"),
-        /* @__PURE__ */ jsx32(ErrorMark, { message: preview.error, onRetry: () => countHistory(view, previewTarget, true) })
-      ] }) : /* @__PURE__ */ jsx32("span", { className: "model-picker-note-muted", children: translate("chat.modelPickerHandoffChecking") }),
-      preview?.status === "ready" && preview.data.text && preview.data.turns > 0 ? /* @__PURE__ */ jsx32("button", { type: "button", className: "model-picker-link model-picker-action", onClick: () => setShowPreview(true), children: translate("chat.modelPickerPreview") }) : null
+        /* @__PURE__ */ jsx36(ErrorMark, { message: preview.error, onRetry: () => countHistory(view, previewTarget, true) })
+      ] }) : /* @__PURE__ */ jsx36("span", { className: "model-picker-note-muted", children: translate("chat.modelPickerHandoffChecking") }),
+      preview?.status === "ready" && preview.data.text && preview.data.turns > 0 ? /* @__PURE__ */ jsx36("button", { type: "button", className: "model-picker-link model-picker-action", onClick: () => setShowPreview(true), children: translate("chat.modelPickerPreview") }) : null
     ] }),
-    /* @__PURE__ */ jsxs26("p", { className: "model-picker-note-muted", children: [
+    /* @__PURE__ */ jsxs30("p", { className: "model-picker-note-muted", children: [
       props.running ? `${translate("chat.modelPickerStopsTurn")} \xB7 ` : "",
       translate("chat.modelPickerResets")
     ] }),
-    switchError ? /* @__PURE__ */ jsxs26("p", { className: "model-picker-note-error", children: [
+    switchError ? /* @__PURE__ */ jsxs30("p", { className: "model-picker-note-error", children: [
       translate("chat.modelPickerSwitchFailed"),
-      /* @__PURE__ */ jsx32(ErrorMark, { message: switchError })
+      /* @__PURE__ */ jsx36(ErrorMark, { message: switchError })
     ] }) : null
   ] }) : null;
-  const stopButton = crossView ? pending && pendingOption && props.running ? /* @__PURE__ */ jsxs26(
+  const stopButton = crossView ? pending && pendingOption && props.running ? /* @__PURE__ */ jsxs30(
     "button",
     {
       type: "button",
@@ -11439,9 +11773,9 @@ function ComposerModelPicker(props) {
       disabled: Boolean(busy),
       onClick: () => void switchTo(pending.agentId, pendingOption, true),
       children: [
-        busy ? /* @__PURE__ */ jsx32(Loader24, { "aria-hidden": "true", className: "request-spin" }) : null,
+        busy ? /* @__PURE__ */ jsx36(Loader24, { "aria-hidden": "true", className: "request-spin" }) : null,
         translate("chat.modelPickerStopAndSwitch"),
-        /* @__PURE__ */ jsxs26("span", { className: "model-picker-stop-target", children: [
+        /* @__PURE__ */ jsxs30("span", { className: "model-picker-stop-target", children: [
           agentName(pending.agentId),
           " \xB7 ",
           pendingOption.displayName || pendingOption.model
@@ -11450,7 +11784,7 @@ function ComposerModelPicker(props) {
     }
   ) : null : null;
   const targetOption = crossView && viewModels?.status === "ready" ? pendingOption ?? defaultPickerModel(viewModels.data) : void 0;
-  const effort = searching ? null : crossView ? targetOption && targetOption.supportedReasoningEfforts.length > 0 ? /* @__PURE__ */ jsx32(
+  const effort = searching ? null : crossView ? targetOption && targetOption.supportedReasoningEfforts.length > 0 ? /* @__PURE__ */ jsx36(
     EffortSlider,
     {
       efforts: targetOption.supportedReasoningEfforts,
@@ -11460,7 +11794,7 @@ function ComposerModelPicker(props) {
       onChange: setTargetEffort
     },
     `${view}\0${targetOption.model}`
-  ) : null : props.supportedEfforts.length > 0 ? /* @__PURE__ */ jsx32(
+  ) : null : props.supportedEfforts.length > 0 ? /* @__PURE__ */ jsx36(
     EffortSlider,
     {
       efforts: props.supportedEfforts,
@@ -11471,19 +11805,19 @@ function ComposerModelPicker(props) {
     },
     props.model ?? ""
   ) : null;
-  const applies = props.running && !crossView ? /* @__PURE__ */ jsx32("p", { className: "model-picker-note-muted model-picker-applies", children: translate(props.liveModelSwitch ? "chat.modelSwitchNextCall" : "chat.modelSwitchNextTurn") }) : null;
-  const column = showPreview && preview?.status === "ready" ? /* @__PURE__ */ jsxs26("div", { className: "model-picker-column", children: [
-    /* @__PURE__ */ jsxs26("div", { className: "model-picker-preview-head", children: [
-      /* @__PURE__ */ jsx32("button", { type: "button", className: "model-picker-back model-picker-action", "aria-label": translate("chat.modelPickerBack"), onClick: () => setShowPreview(false), children: /* @__PURE__ */ jsx32(ArrowLeft, { "aria-hidden": "true" }) }),
-      /* @__PURE__ */ jsx32("span", { className: "model-picker-head-name", children: translate("chat.modelPickerPreviewTitle", { agent: agentName(view) }) }),
-      /* @__PURE__ */ jsx32(CopyButton, { value: preview.data.text, label: translate("chat.copyAll"), className: "model-picker-copy" })
+  const applies = props.running && !crossView ? /* @__PURE__ */ jsx36("p", { className: "model-picker-note-muted model-picker-applies", children: translate(props.liveModelSwitch ? "chat.modelSwitchNextCall" : "chat.modelSwitchNextTurn") }) : null;
+  const column = showPreview && preview?.status === "ready" ? /* @__PURE__ */ jsxs30("div", { className: "model-picker-column", children: [
+    /* @__PURE__ */ jsxs30("div", { className: "model-picker-preview-head", children: [
+      /* @__PURE__ */ jsx36("button", { type: "button", className: "model-picker-back model-picker-action", "aria-label": translate("chat.modelPickerBack"), onClick: () => setShowPreview(false), children: /* @__PURE__ */ jsx36(ArrowLeft, { "aria-hidden": "true" }) }),
+      /* @__PURE__ */ jsx36("span", { className: "model-picker-head-name", children: translate("chat.modelPickerPreviewTitle", { agent: agentName(view) }) }),
+      /* @__PURE__ */ jsx36(CopyButton, { value: preview.data.text, label: translate("chat.copyAll"), className: "model-picker-copy" })
     ] }),
-    /* @__PURE__ */ jsx32("pre", { className: "model-picker-preview", tabIndex: 0, children: readableHandoffText(preview.data.text) })
-  ] }) : /* @__PURE__ */ jsxs26("div", { className: "model-picker-column", "data-facts": showFacts || void 0, children: [
-    /* @__PURE__ */ jsxs26("div", { className: "model-picker-bar", children: [
-      /* @__PURE__ */ jsxs26("label", { className: "model-picker-search-box", children: [
-        /* @__PURE__ */ jsx32(Search, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx32(
+    /* @__PURE__ */ jsx36("pre", { className: "model-picker-preview", tabIndex: 0, children: readableHandoffText(preview.data.text) })
+  ] }) : /* @__PURE__ */ jsxs30("div", { className: "model-picker-column", "data-facts": showFacts || void 0, children: [
+    /* @__PURE__ */ jsxs30("div", { className: "model-picker-bar", children: [
+      /* @__PURE__ */ jsxs30("label", { className: "model-picker-search-box", children: [
+        /* @__PURE__ */ jsx36(Search, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx36(
           "input",
           {
             ref: searchRef,
@@ -11502,7 +11836,7 @@ function ComposerModelPicker(props) {
           }
         )
       ] }),
-      props.onOpenHarness ? /* @__PURE__ */ jsx32(
+      props.onOpenHarness ? /* @__PURE__ */ jsx36(
         "button",
         {
           type: "button",
@@ -11513,14 +11847,14 @@ function ComposerModelPicker(props) {
             props.onClose();
             props.onOpenHarness?.();
           },
-          children: /* @__PURE__ */ jsx32(SlidersHorizontal, { "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx36(SlidersHorizontal, { "aria-hidden": "true" })
         }
       ) : null
     ] }),
     searching ? showFacts ? listHead(null) : null : listHead(viewAgent),
-    /* @__PURE__ */ jsx32("div", { className: "model-picker-list", children: list })
+    /* @__PURE__ */ jsx36("div", { className: "model-picker-list", children: list })
   ] });
-  const rail = showRail ? /* @__PURE__ */ jsx32("div", { className: "model-picker-rail", role: "group", "aria-label": translate("chat.modelPickerAgents"), children: agents.map((agent) => /* @__PURE__ */ jsxs26(
+  const rail = showRail ? /* @__PURE__ */ jsx36("div", { className: "model-picker-rail", role: "group", "aria-label": translate("chat.modelPickerAgents"), children: agents.map((agent) => /* @__PURE__ */ jsxs30(
     "button",
     {
       type: "button",
@@ -11535,30 +11869,30 @@ function ComposerModelPicker(props) {
         changeView(agent.id);
       },
       children: [
-        /* @__PURE__ */ jsx32(AgentChip, { agent: themeAgentKey(agent.id) }),
-        isAcpAgentKey(agent.id) ? /* @__PURE__ */ jsx32("span", { className: "model-picker-agent-protocol", "aria-hidden": "true", children: "ACP" }) : null
+        /* @__PURE__ */ jsx36(AgentChip, { agent: themeAgentKey(agent.id) }),
+        isAcpAgentKey(agent.id) ? /* @__PURE__ */ jsx36("span", { className: "model-picker-agent-protocol", "aria-hidden": "true", children: "ACP" }) : null
       ]
     },
     agent.id
   )) }) : null;
-  const body = /* @__PURE__ */ jsxs26("div", { ref: root, className: "model-picker", "data-phone": phone || void 0, onKeyDown, children: [
-    phone ? /* @__PURE__ */ jsxs26("header", { className: "model-picker-sheet-head", children: [
-      /* @__PURE__ */ jsx32("h3", { className: "model-picker-sheet-title", children: translate("chat.model") }),
-      /* @__PURE__ */ jsx32("button", { type: "button", className: "model-picker-close", "aria-label": translate("chat.modelPickerClose"), onClick: props.onClose, children: /* @__PURE__ */ jsx32(X4, { "aria-hidden": "true" }) })
+  const body = /* @__PURE__ */ jsxs30("div", { ref: root, className: "model-picker", "data-phone": phone || void 0, onKeyDown, children: [
+    phone ? /* @__PURE__ */ jsxs30("header", { className: "model-picker-sheet-head", children: [
+      /* @__PURE__ */ jsx36("h3", { className: "model-picker-sheet-title", children: translate("chat.model") }),
+      /* @__PURE__ */ jsx36("button", { type: "button", className: "model-picker-close", "aria-label": translate("chat.modelPickerClose"), onClick: props.onClose, children: /* @__PURE__ */ jsx36(X4, { "aria-hidden": "true" }) })
     ] }) : null,
-    /* @__PURE__ */ jsxs26("div", { className: "model-picker-main", children: [
+    /* @__PURE__ */ jsxs30("div", { className: "model-picker-main", children: [
       rail,
       column
     ] }),
-    !showPreview && (handoffNote || effort || applies || stopButton) ? /* @__PURE__ */ jsxs26("div", { className: "model-picker-foot", children: [
+    !showPreview && (handoffNote || effort || applies || stopButton) ? /* @__PURE__ */ jsxs30("div", { className: "model-picker-foot", children: [
       handoffNote,
       effort,
       stopButton,
       applies
     ] }) : null
   ] });
-  if (phone) return /* @__PURE__ */ jsx32(PhonePicker, { onClose: props.onClose, root, children: body });
-  return /* @__PURE__ */ jsx32(
+  if (phone) return /* @__PURE__ */ jsx36(PhonePicker, { onClose: props.onClose, root, children: body });
+  return /* @__PURE__ */ jsx36(
     ComposerMenuSurface,
     {
       align: "end",
@@ -11571,9 +11905,9 @@ function ComposerModelPicker(props) {
   );
 }
 function PhonePicker({ onClose, root, children: children2 }) {
-  const trigger = useRef16(typeof document === "undefined" ? null : document.activeElement);
+  const trigger = useRef18(typeof document === "undefined" ? null : document.activeElement);
   useModalFocus(root, true, onClose, '.model-picker-row[aria-checked="true"]');
-  return /* @__PURE__ */ jsx32(ComposerSheet, { label: translate("chat.model"), closeLabel: translate("chat.modelPickerClose"), trigger: trigger.current, onClose, className: "model-picker-sheet composer-model-menu", children: children2 });
+  return /* @__PURE__ */ jsx36(ComposerSheet, { label: translate("chat.model"), closeLabel: translate("chat.modelPickerClose"), trigger: trigger.current, onClose, className: "model-picker-sheet composer-model-menu", children: children2 });
 }
 function describeFacts(facts) {
   if (!facts) return "";
@@ -11588,13 +11922,13 @@ function describeFacts(facts) {
 
 // src/components/composer/ComposerSettingsToolbar.tsx
 import { ChevronDown as ChevronDown2, Loader2 as Loader25, Send, Target } from "lucide-react";
-import { Fragment as Fragment14, jsx as jsx33, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Fragment as Fragment16, jsx as jsx37, jsxs as jsxs31 } from "react/jsx-runtime";
 function SendLaterIcon() {
-  return /* @__PURE__ */ jsxs27("svg", { "aria-hidden": "true", viewBox: "0 0 24 24", className: "composer-send-later h-[18px] w-[18px] fill-none stroke-current", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", children: [
-    /* @__PURE__ */ jsx33("path", { d: "M9 19V5" }),
-    /* @__PURE__ */ jsx33("path", { d: "m4 10 5-5 5 5" }),
-    /* @__PURE__ */ jsx33("circle", { cx: "17.5", cy: "16.5", r: "4.5" }),
-    /* @__PURE__ */ jsx33("path", { d: "M17.5 14.5v2l1.3 1" })
+  return /* @__PURE__ */ jsxs31("svg", { "aria-hidden": "true", viewBox: "0 0 24 24", className: "composer-send-later h-[18px] w-[18px] fill-none stroke-current", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", children: [
+    /* @__PURE__ */ jsx37("path", { d: "M9 19V5" }),
+    /* @__PURE__ */ jsx37("path", { d: "m4 10 5-5 5 5" }),
+    /* @__PURE__ */ jsx37("circle", { cx: "17.5", cy: "16.5", r: "4.5" }),
+    /* @__PURE__ */ jsx37("path", { d: "M17.5 14.5v2l1.3 1" })
   ] });
 }
 function ComposerSettingsToolbar({
@@ -11640,9 +11974,9 @@ function ComposerSettingsToolbar({
   const selectedModelLabel = modelOptions.find((entry) => entry.model === model)?.displayName || model || translate("chat.selectModel");
   const supportsEffort = supportedEfforts.length > 0;
   const effortLabel = formatReasoningEffortLabel(reasoningEffort);
-  return /* @__PURE__ */ jsxs27(Fragment14, { children: [
-    /* @__PURE__ */ jsxs27("div", { className: "composer-model-control relative min-w-0", "data-with-context": model ? "true" : void 0, children: [
-      /* @__PURE__ */ jsxs27(
+  return /* @__PURE__ */ jsxs31(Fragment16, { children: [
+    /* @__PURE__ */ jsxs31("div", { className: "composer-model-control relative min-w-0", "data-with-context": model ? "true" : void 0, children: [
+      /* @__PURE__ */ jsxs31(
         "button",
         {
           type: "button",
@@ -11659,9 +11993,9 @@ function ComposerSettingsToolbar({
           title: `${selectedModelLabel}${supportsEffort ? ` \xB7 ${effortLabel}` : ""}`,
           className: "composer-model-label flex flex-col items-center justify-center whitespace-nowrap px-1 text-xs text-stone-400",
           children: [
-            modelAvatar && agent ? /* @__PURE__ */ jsx33("span", { className: "matter-thread-avatar composer-model-avatar", "data-agent": agent, "aria-hidden": "true" }) : null,
-            /* @__PURE__ */ jsx33("span", { className: "composer-model-name", children: selectedModelLabel }),
-            supportsEffort && /* @__PURE__ */ jsx33(
+            modelAvatar && agent ? /* @__PURE__ */ jsx37("span", { className: "matter-thread-avatar composer-model-avatar", "data-agent": agent, "aria-hidden": "true" }) : null,
+            /* @__PURE__ */ jsx37("span", { className: "composer-model-name", children: selectedModelLabel }),
+            supportsEffort && /* @__PURE__ */ jsx37(
               "span",
               {
                 className: "composer-model-effort",
@@ -11670,11 +12004,11 @@ function ComposerSettingsToolbar({
                 children: effortLabel
               }
             ),
-            modelAvatar ? /* @__PURE__ */ jsx33(ChevronDown2, { "aria-hidden": "true", className: "composer-model-chevron" }) : null
+            modelAvatar ? /* @__PURE__ */ jsx37(ChevronDown2, { "aria-hidden": "true", className: "composer-model-chevron" }) : null
           ]
         }
       ),
-      model ? /* @__PURE__ */ jsx33(
+      model ? /* @__PURE__ */ jsx37(
         ComposerContextControl,
         {
           open: openMenu === "context",
@@ -11689,7 +12023,7 @@ function ComposerSettingsToolbar({
           onClose: () => onSetOpenMenu(() => null)
         }
       ) : null,
-      openMenu === "model" && /* @__PURE__ */ jsx33(
+      openMenu === "model" && /* @__PURE__ */ jsx37(
         ComposerModelPicker,
         {
           model,
@@ -11708,7 +12042,7 @@ function ComposerSettingsToolbar({
       )
     ] }),
     beforeSend,
-    /* @__PURE__ */ jsx33(
+    /* @__PURE__ */ jsx37(
       InputGroupButton,
       {
         type: "submit",
@@ -11724,9 +12058,9 @@ function ComposerSettingsToolbar({
         title: sendUnavailable ?? (sendEmpty ? translate("chat.typeToSend") : sendLater || goalComposeMode ? sendIntentLabel : sendButtonLabel),
         disabled: goalBusy || (activeView === "chat" ? disabled : false),
         className: `${sendButtonBaseClassName} h-9 w-9 rounded-full text-sm font-medium disabled:cursor-not-allowed sm:h-8 sm:w-8 ${sendButtonClassName}`,
-        children: sending && !goalComposeMode && sendProgress !== null ? /* @__PURE__ */ jsxs27("svg", { "aria-hidden": "true", viewBox: "0 0 20 20", className: "composer-send-progress h-[18px] w-[18px]", children: [
-          /* @__PURE__ */ jsx33("circle", { cx: "10", cy: "10", r: "8", fill: "none", stroke: "currentColor", strokeOpacity: "0.3", strokeWidth: "2.4" }),
-          /* @__PURE__ */ jsx33(
+        children: sending && !goalComposeMode && sendProgress !== null ? /* @__PURE__ */ jsxs31("svg", { "aria-hidden": "true", viewBox: "0 0 20 20", className: "composer-send-progress h-[18px] w-[18px]", children: [
+          /* @__PURE__ */ jsx37("circle", { cx: "10", cy: "10", r: "8", fill: "none", stroke: "currentColor", strokeOpacity: "0.3", strokeWidth: "2.4" }),
+          /* @__PURE__ */ jsx37(
             "circle",
             {
               cx: "10",
@@ -11741,7 +12075,7 @@ function ComposerSettingsToolbar({
               transform: "rotate(-90 10 10)"
             }
           )
-        ] }) : sending && !goalComposeMode ? /* @__PURE__ */ jsx33(Loader25, { "aria-hidden": "true", className: "composer-send-spinner h-[17px] w-[17px] request-spin", strokeWidth: 2.4 }) : goalComposeMode ? /* @__PURE__ */ jsx33(Target, { "aria-hidden": "true", className: "h-[18px] w-[18px]", strokeWidth: 2.2 }) : sendLater ? /* @__PURE__ */ jsx33(SendLaterIcon, {}) : intentIcons ? /* @__PURE__ */ jsx33(Send, { "aria-hidden": "true", className: "composer-send-plane h-[17px] w-[17px]", strokeWidth: 2.2 }) : /* @__PURE__ */ jsxs27(
+        ] }) : sending && !goalComposeMode ? /* @__PURE__ */ jsx37(Loader25, { "aria-hidden": "true", className: "composer-send-spinner h-[17px] w-[17px] request-spin", strokeWidth: 2.4 }) : goalComposeMode ? /* @__PURE__ */ jsx37(Target, { "aria-hidden": "true", className: "h-[18px] w-[18px]", strokeWidth: 2.2 }) : sendLater ? /* @__PURE__ */ jsx37(SendLaterIcon, {}) : intentIcons ? /* @__PURE__ */ jsx37(Send, { "aria-hidden": "true", className: "composer-send-plane h-[17px] w-[17px]", strokeWidth: 2.2 }) : /* @__PURE__ */ jsxs31(
           "svg",
           {
             "aria-hidden": "true",
@@ -11751,8 +12085,8 @@ function ComposerSettingsToolbar({
             strokeLinecap: "round",
             strokeLinejoin: "round",
             children: [
-              /* @__PURE__ */ jsx33("path", { d: "M8 13V3" }),
-              /* @__PURE__ */ jsx33("path", { d: "m4 7 4-4 4 4" })
+              /* @__PURE__ */ jsx37("path", { d: "M8 13V3" }),
+              /* @__PURE__ */ jsx37("path", { d: "m4 7 4-4 4 4" })
             ]
           }
         )
@@ -11762,7 +12096,7 @@ function ComposerSettingsToolbar({
 }
 
 // src/components/composer/ComposerShellToolsPanel.tsx
-import { jsx as jsx34, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx38, jsxs as jsxs32 } from "react/jsx-runtime";
 function ComposerShellToolsPanel({
   busy,
   shellControlState,
@@ -11774,7 +12108,7 @@ function ComposerShellToolsPanel({
   useI18n();
   const shellInputEnabled = Boolean(shellControlState?.shellInputEnabled);
   const commandRunning = Boolean(shellControlState?.isCommandRunning);
-  return /* @__PURE__ */ jsx34(
+  return /* @__PURE__ */ jsx38(
     ComposerMenuSurface,
     {
       align: "end",
@@ -11788,99 +12122,99 @@ function ComposerShellToolsPanel({
       onTouchStart: (event) => {
         event.stopPropagation();
       },
-      children: /* @__PURE__ */ jsxs28("div", { className: "grid grid-cols-2 gap-2", children: [
-        /* @__PURE__ */ jsx34(
+      children: /* @__PURE__ */ jsxs32("div", { className: "grid grid-cols-2 gap-2", children: [
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             onClick: onPaste,
             className: "inline-flex items-center justify-center rounded-full border border-sky-300/35 bg-sky-300/12 px-2 py-2 text-sky-50",
-            children: /* @__PURE__ */ jsxs28("span", { className: "inline-flex items-center gap-1.5", children: [
-              /* @__PURE__ */ jsx34(ClipboardIcon, {}),
-              /* @__PURE__ */ jsx34("span", { className: "text-[10px] font-medium tracking-[0.12em]", children: translate("chat.paste") })
+            children: /* @__PURE__ */ jsxs32("span", { className: "inline-flex items-center gap-1.5", children: [
+              /* @__PURE__ */ jsx38(ClipboardIcon, {}),
+              /* @__PURE__ */ jsx38("span", { className: "text-[10px] font-medium tracking-[0.12em]", children: translate("chat.paste") })
             ] })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             onClick: onCopy,
             className: "inline-flex items-center justify-center rounded-full border border-stone-700/90 bg-stone-900/80 px-2 py-2 text-stone-100",
-            children: /* @__PURE__ */ jsxs28("span", { className: "inline-flex items-center gap-1.5", children: [
-              /* @__PURE__ */ jsx34(ClipboardIcon, {}),
-              /* @__PURE__ */ jsx34("span", { className: "text-[10px] font-medium tracking-[0.12em]", children: translate("chat.copy") })
+            children: /* @__PURE__ */ jsxs32("span", { className: "inline-flex items-center gap-1.5", children: [
+              /* @__PURE__ */ jsx38(ClipboardIcon, {}),
+              /* @__PURE__ */ jsx38("span", { className: "text-[10px] font-medium tracking-[0.12em]", children: translate("chat.copy") })
             ] })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             disabled: busy,
             onClick: onClear,
             className: "disabled:cursor-not-allowed disabled:opacity-45",
-            children: /* @__PURE__ */ jsx34(ToolPill, { label: translate("chat.cLEAR"), tone: "sky" })
+            children: /* @__PURE__ */ jsx38(ToolPill, { label: translate("chat.cLEAR"), tone: "sky" })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             disabled: !shellInputEnabled || !commandRunning,
             onClick: () => onShellControl("ctrl_c"),
             className: "disabled:cursor-not-allowed disabled:opacity-45",
-            children: /* @__PURE__ */ jsx34(ToolPill, { label: "CTRL-C", tone: "rose" })
+            children: /* @__PURE__ */ jsx38(ToolPill, { label: "CTRL-C", tone: "rose" })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             disabled: !shellInputEnabled,
             onClick: () => onShellControl("ctrl_d"),
             className: "disabled:cursor-not-allowed disabled:opacity-45",
-            children: /* @__PURE__ */ jsx34(ToolPill, { label: "CTRL-D" })
+            children: /* @__PURE__ */ jsx38(ToolPill, { label: "CTRL-D" })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             disabled: !shellInputEnabled,
             onClick: () => onShellControl("esc"),
             className: "disabled:cursor-not-allowed disabled:opacity-45",
-            children: /* @__PURE__ */ jsx34(ToolPill, { label: "ESC" })
+            children: /* @__PURE__ */ jsx38(ToolPill, { label: "ESC" })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             disabled: !shellInputEnabled,
             onClick: () => onShellControl("tab"),
             className: "disabled:cursor-not-allowed disabled:opacity-45",
-            children: /* @__PURE__ */ jsx34(ToolPill, { label: "TAB" })
+            children: /* @__PURE__ */ jsx38(ToolPill, { label: "TAB" })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             disabled: !shellInputEnabled,
             onClick: () => onShellControl("up"),
             className: "disabled:cursor-not-allowed disabled:opacity-45",
-            children: /* @__PURE__ */ jsx34(ToolPill, { label: translate("chat.uP") })
+            children: /* @__PURE__ */ jsx38(ToolPill, { label: translate("chat.uP") })
           }
         ),
-        /* @__PURE__ */ jsx34(
+        /* @__PURE__ */ jsx38(
           "button",
           {
             type: "button",
             disabled: !shellInputEnabled,
             onClick: () => onShellControl("down"),
             className: "disabled:cursor-not-allowed disabled:opacity-45",
-            children: /* @__PURE__ */ jsx34(ToolPill, { label: translate("chat.dOWN") })
+            children: /* @__PURE__ */ jsx38(ToolPill, { label: translate("chat.dOWN") })
           }
         )
       ] })
@@ -11889,7 +12223,7 @@ function ComposerShellToolsPanel({
 }
 
 // src/components/composer/ComposerSlashToolboxMenu.tsx
-import { useEffect as useEffect21, useRef as useRef18 } from "react";
+import { useEffect as useEffect21, useRef as useRef20 } from "react";
 import {
   ChevronRight as ChevronRight4,
   CircleSlash,
@@ -11907,8 +12241,8 @@ import {
 } from "lucide-react";
 
 // src/components/composer/ComposerForkPanels.tsx
-import { useRef as useRef17 } from "react";
-import { jsx as jsx35, jsxs as jsxs29 } from "react/jsx-runtime";
+import { useRef as useRef19 } from "react";
+import { jsx as jsx39, jsxs as jsxs33 } from "react/jsx-runtime";
 function ComposerForkPanel({
   busy,
   forkBusy,
@@ -11919,27 +12253,27 @@ function ComposerForkPanel({
   onSelectForkTurnPanel
 }) {
   useI18n();
-  const agentRow = useRef17(null);
+  const agentRow = useRef19(null);
   useAgentArt(agentRow, [forkAgents?.agents]);
-  const forkLatest = /* @__PURE__ */ jsx35(
+  const forkLatest = /* @__PURE__ */ jsx39(
     "button",
     {
       type: "button",
       disabled: busy || forkBusy,
       onClick: () => void onForkLatest(),
       className: `${composerMenuItemClassName} block w-full rounded-xl px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-60`,
-      children: /* @__PURE__ */ jsxs29("div", { className: "flex items-center justify-between gap-3", children: [
-        /* @__PURE__ */ jsx35("span", { children: translate("chat.forkFromLatest") }),
-        /* @__PURE__ */ jsx35("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-400", children: forkBusy ? translate("chat.forking") : translate("chat.run") })
+      children: /* @__PURE__ */ jsxs33("div", { className: "flex items-center justify-between gap-3", children: [
+        /* @__PURE__ */ jsx39("span", { children: translate("chat.forkFromLatest") }),
+        /* @__PURE__ */ jsx39("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-400", children: forkBusy ? translate("chat.forking") : translate("chat.run") })
       ] })
     }
   );
-  return /* @__PURE__ */ jsxs29("div", { className: "p-2", children: [
+  return /* @__PURE__ */ jsxs33("div", { className: "p-2", children: [
     forkAgents && forkAgents.agents.length > 1 ? (
       // Another agent gets the history handed over in a new thread (docs/harness-switching.md).
-      /* @__PURE__ */ jsxs29("div", { ref: agentRow, className: "composer-fork-agents", role: "radiogroup", "aria-label": translate("chat.forkInto"), children: [
-        /* @__PURE__ */ jsx35("span", { className: "composer-fork-agents-label", children: translate("chat.forkInto") }),
-        forkAgents.agents.map((agent) => /* @__PURE__ */ jsxs29(
+      /* @__PURE__ */ jsxs33("div", { ref: agentRow, className: "composer-fork-agents", role: "radiogroup", "aria-label": translate("chat.forkInto"), children: [
+        /* @__PURE__ */ jsx39("span", { className: "composer-fork-agents-label", children: translate("chat.forkInto") }),
+        forkAgents.agents.map((agent) => /* @__PURE__ */ jsxs33(
           "button",
           {
             type: "button",
@@ -11952,19 +12286,19 @@ function ComposerForkPanel({
               forkAgents.onChange(agent.id);
             },
             children: [
-              /* @__PURE__ */ jsx35(AgentChip, { agent: themeAgentKey(agent.id) }),
-              /* @__PURE__ */ jsx35("span", { children: agent.name })
+              /* @__PURE__ */ jsx39(AgentChip, { agent: themeAgentKey(agent.id) }),
+              /* @__PURE__ */ jsx39("span", { children: agent.name })
             ]
           },
           agent.id
         ))
       ] })
     ) : null,
-    busy ? /* @__PURE__ */ jsxs29("div", { className: "flex items-center gap-1", children: [
+    busy ? /* @__PURE__ */ jsxs33("div", { className: "flex items-center gap-1", children: [
       forkLatest,
-      /* @__PURE__ */ jsx35(ErrorMark, { kind: "unavailable", message: translate("chat.forkIsOnlyAvailableWhileTheThread") })
+      /* @__PURE__ */ jsx39(ErrorMark, { kind: "unavailable", message: translate("chat.forkIsOnlyAvailableWhileTheThread") })
     ] }) : forkLatest,
-    forkFromTurnAvailable ? /* @__PURE__ */ jsx35(
+    forkFromTurnAvailable ? /* @__PURE__ */ jsx39(
       "button",
       {
         type: "button",
@@ -11974,9 +12308,9 @@ function ComposerForkPanel({
           void onSelectForkTurnPanel();
         },
         className: `${composerMenuItemClassName} mt-1 block w-full rounded-xl px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-60`,
-        children: /* @__PURE__ */ jsxs29("div", { className: "flex items-center justify-between gap-3", children: [
-          /* @__PURE__ */ jsx35("span", { children: translate("chat.forkFromSelectedTurn") }),
-          /* @__PURE__ */ jsx35("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-400", children: translate("chat.pick") })
+        children: /* @__PURE__ */ jsxs33("div", { className: "flex items-center justify-between gap-3", children: [
+          /* @__PURE__ */ jsx39("span", { children: translate("chat.forkFromSelectedTurn") }),
+          /* @__PURE__ */ jsx39("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-400", children: translate("chat.pick") })
         ] })
       }
     ) : null
@@ -11990,36 +12324,36 @@ function ComposerForkTurnsPanel({
   onRetry
 }) {
   useI18n();
-  return /* @__PURE__ */ jsxs29("div", { className: "p-2", children: [
-    forkTurnOptionsState.status === "loading" && !forkTurnOptionsState.data ? /* @__PURE__ */ jsx35("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingTurns") }) : null,
-    forkTurnOptionsState.error && !forkTurnOptionsState.data?.length ? /* @__PURE__ */ jsxs29("div", { className: "flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
-      /* @__PURE__ */ jsx35("span", { className: "min-w-0", children: translate("workbench.unableToLoadTurnsForForking") }),
-      /* @__PURE__ */ jsx35(ErrorMark, { message: forkTurnOptionsState.error, onRetry: onRetry ? () => void onRetry() : void 0 })
+  return /* @__PURE__ */ jsxs33("div", { className: "p-2", children: [
+    forkTurnOptionsState.status === "loading" && !forkTurnOptionsState.data ? /* @__PURE__ */ jsx39("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingTurns") }) : null,
+    forkTurnOptionsState.error && !forkTurnOptionsState.data?.length ? /* @__PURE__ */ jsxs33("div", { className: "flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
+      /* @__PURE__ */ jsx39("span", { className: "min-w-0", children: translate("workbench.unableToLoadTurnsForForking") }),
+      /* @__PURE__ */ jsx39(ErrorMark, { message: forkTurnOptionsState.error, onRetry: onRetry ? () => void onRetry() : void 0 })
     ] }) : null,
-    forkTurnOptionsState.data?.length ? /* @__PURE__ */ jsx35("div", { className: "space-y-2", children: forkTurnOptionsState.data.map((turn) => /* @__PURE__ */ jsx35(
+    forkTurnOptionsState.data?.length ? /* @__PURE__ */ jsx39("div", { className: "space-y-2", children: forkTurnOptionsState.data.map((turn) => /* @__PURE__ */ jsx39(
       "button",
       {
         type: "button",
         disabled: forkBusy,
         onClick: () => void onForkTurn(turn.turnId),
         className: `${composerPanelButtonClassName} block w-full rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60`,
-        children: /* @__PURE__ */ jsxs29("div", { className: "flex items-center justify-between gap-3", children: [
-          /* @__PURE__ */ jsxs29("span", { className: "text-sm text-stone-100", children: [
+        children: /* @__PURE__ */ jsxs33("div", { className: "flex items-center justify-between gap-3", children: [
+          /* @__PURE__ */ jsxs33("span", { className: "text-sm text-stone-100", children: [
             translate("chat.turn"),
             " ",
             turn.turnIndex
           ] }),
-          /* @__PURE__ */ jsx35("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-500", children: forkBusy ? translate("chat.forking") : turn.status })
+          /* @__PURE__ */ jsx39("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-500", children: forkBusy ? translate("chat.forking") : turn.status })
         ] })
       },
       turn.turnId
     )) }) : null,
-    forkTurnOptionsState.status !== "loading" && !forkTurnOptionsState.error && (forkTurnOptionsState.data?.length ?? 0) === 0 ? /* @__PURE__ */ jsx35("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noTurnsAvailableToForkYet") }) : null
+    forkTurnOptionsState.status !== "loading" && !forkTurnOptionsState.error && (forkTurnOptionsState.data?.length ?? 0) === 0 ? /* @__PURE__ */ jsx39("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noTurnsAvailableToForkYet") }) : null
   ] });
 }
 
 // src/components/composer/ComposerHooksPanel.tsx
-import { jsx as jsx36, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx40, jsxs as jsxs34 } from "react/jsx-runtime";
 function ComposerHooksPanel({
   hooksPanelMode,
   hooksState,
@@ -12057,16 +12391,16 @@ function ComposerHooksPanel({
     hooksState.data || editing ? hooksState.error : null,
     editing ? null : hookConfigError
   ].filter((message2, index, all) => Boolean(message2) && all.indexOf(message2) === index && !(editing && message2 === hookConfigError));
-  return /* @__PURE__ */ jsxs30("div", { className: "p-2", children: [
-    /* @__PURE__ */ jsxs30("div", { className: "mb-2 flex items-center justify-between gap-2", children: [
-      /* @__PURE__ */ jsxs30("div", { className: "min-w-0", children: [
-        /* @__PURE__ */ jsxs30("p", { className: "flex items-center gap-1 text-xs text-stone-400", children: [
-          /* @__PURE__ */ jsx36("span", { children: translate("chat.hookConfigSources") }),
-          headingErrors.map((message2) => /* @__PURE__ */ jsx36(ErrorMark, { message: message2 }, message2))
+  return /* @__PURE__ */ jsxs34("div", { className: "p-2", children: [
+    /* @__PURE__ */ jsxs34("div", { className: "mb-2 flex items-center justify-between gap-2", children: [
+      /* @__PURE__ */ jsxs34("div", { className: "min-w-0", children: [
+        /* @__PURE__ */ jsxs34("p", { className: "flex items-center gap-1 text-xs text-stone-400", children: [
+          /* @__PURE__ */ jsx40("span", { children: translate("chat.hookConfigSources") }),
+          headingErrors.map((message2) => /* @__PURE__ */ jsx40(ErrorMark, { message: message2 }, message2))
         ] }),
-        hooksState.data?.projectHooksPath ? /* @__PURE__ */ jsx36(PathChip, { path: hooksState.data.projectHooksPath, className: "mt-0.5 max-w-full text-[11px]" }) : /* @__PURE__ */ jsx36("p", { className: "truncate text-[11px] text-stone-500", children: translate("chat.workspaceHooksConfig") })
+        hooksState.data?.projectHooksPath ? /* @__PURE__ */ jsx40(PathChip, { path: hooksState.data.projectHooksPath, className: "mt-0.5 max-w-full text-[11px]" }) : /* @__PURE__ */ jsx40("p", { className: "truncate text-[11px] text-stone-500", children: translate("chat.workspaceHooksConfig") })
       ] }),
-      hooksPanelMode === "list" && hostConfigFilesAvailable ? /* @__PURE__ */ jsx36(
+      hooksPanelMode === "list" && hostConfigFilesAvailable ? /* @__PURE__ */ jsx40(
         "button",
         {
           type: "button",
@@ -12081,14 +12415,14 @@ function ComposerHooksPanel({
         }
       ) : null
     ] }),
-    hooksState.status === "loading" && !hooksState.data ? /* @__PURE__ */ jsx36("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingHooks") }) : null,
-    hooksState.error && !hooksState.data && !editing ? /* @__PURE__ */ jsxs30("p", { className: "mb-2 flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
-      /* @__PURE__ */ jsx36("span", { className: "min-w-0", children: translate("workbench.unableToLoadHooks") }),
-      /* @__PURE__ */ jsx36(ErrorMark, { message: hooksState.error })
+    hooksState.status === "loading" && !hooksState.data ? /* @__PURE__ */ jsx40("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingHooks") }) : null,
+    hooksState.error && !hooksState.data && !editing ? /* @__PURE__ */ jsxs34("p", { className: "mb-2 flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
+      /* @__PURE__ */ jsx40("span", { className: "min-w-0", children: translate("workbench.unableToLoadHooks") }),
+      /* @__PURE__ */ jsx40(ErrorMark, { message: hooksState.error })
     ] }) : null,
-    hookConfigSuccess ? /* @__PURE__ */ jsx36("p", { className: "mb-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-3 text-sm text-emerald-100/90", children: hookConfigSuccess }) : null,
-    hooksPanelMode === "add" || hooksPanelMode === "edit" ? /* @__PURE__ */ jsxs30("div", { className: "space-y-2 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3", children: [
-      hooksPanelMode === "edit" ? /* @__PURE__ */ jsxs30("p", { className: "rounded-lg border border-stone-800 bg-stone-950 px-3 py-2 text-[11px] text-stone-400", children: [
+    hookConfigSuccess ? /* @__PURE__ */ jsx40("p", { className: "mb-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-3 text-sm text-emerald-100/90", children: hookConfigSuccess }) : null,
+    hooksPanelMode === "add" || hooksPanelMode === "edit" ? /* @__PURE__ */ jsxs34("div", { className: "space-y-2 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3", children: [
+      hooksPanelMode === "edit" ? /* @__PURE__ */ jsxs34("p", { className: "rounded-lg border border-stone-800 bg-stone-950 px-3 py-2 text-[11px] text-stone-400", children: [
         translate("chat.editing"),
         " ",
         hookEventJsonKey(editingHookTarget?.eventName ?? hookEventName),
@@ -12099,10 +12433,10 @@ function ComposerHooksPanel({
         " ",
         "hooks.json"
       ] }) : null,
-      /* @__PURE__ */ jsxs30("div", { className: "grid grid-cols-2 gap-2", children: [
-        /* @__PURE__ */ jsxs30("label", { className: "block text-xs text-stone-400", children: [
+      /* @__PURE__ */ jsxs34("div", { className: "grid grid-cols-2 gap-2", children: [
+        /* @__PURE__ */ jsxs34("label", { className: "block text-xs text-stone-400", children: [
           translate("chat.scope"),
-          /* @__PURE__ */ jsxs30(
+          /* @__PURE__ */ jsxs34(
             Select,
             {
               "aria-label": translate("chat.hookScope"),
@@ -12111,29 +12445,29 @@ function ComposerHooksPanel({
               disabled: hooksPanelMode === "edit",
               className: "mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-2.5 py-2 text-sm text-stone-100 outline-none focus-visible:border-sky-300/50",
               children: [
-                /* @__PURE__ */ jsx36("option", { value: "project", children: translate("chat.project_f6f4da") }),
-                /* @__PURE__ */ jsx36("option", { value: "global", children: translate("chat.global_5f1184") })
+                /* @__PURE__ */ jsx40("option", { value: "project", children: translate("chat.project_f6f4da") }),
+                /* @__PURE__ */ jsx40("option", { value: "global", children: translate("chat.global_5f1184") })
               ]
             }
           )
         ] }),
-        /* @__PURE__ */ jsxs30("label", { className: "block text-xs text-stone-400", children: [
+        /* @__PURE__ */ jsxs34("label", { className: "block text-xs text-stone-400", children: [
           translate("chat.event"),
-          /* @__PURE__ */ jsx36(
+          /* @__PURE__ */ jsx40(
             Select,
             {
               "aria-label": translate("chat.hookEvent"),
               value: hookEventName,
               onValueChange: (selectedValue) => onSetHookEventName(selectedValue),
               className: "mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-2.5 py-2 text-sm text-stone-100 outline-none focus-visible:border-sky-300/50",
-              children: HOOK_EVENT_OPTIONS.map((eventOption) => /* @__PURE__ */ jsx36("option", { value: eventOption.value, children: eventOption.label }, eventOption.value))
+              children: HOOK_EVENT_OPTIONS.map((eventOption) => /* @__PURE__ */ jsx40("option", { value: eventOption.value, children: eventOption.label }, eventOption.value))
             }
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsxs30("div", { children: [
-        /* @__PURE__ */ jsx36("label", { className: "mb-1 block text-xs text-stone-400", children: translate("chat.matcher") }),
-        /* @__PURE__ */ jsx36(
+      /* @__PURE__ */ jsxs34("div", { children: [
+        /* @__PURE__ */ jsx40("label", { className: "mb-1 block text-xs text-stone-400", children: translate("chat.matcher") }),
+        /* @__PURE__ */ jsx40(
           "input",
           {
             "aria-label": translate("chat.hookMatcher"),
@@ -12144,9 +12478,9 @@ function ComposerHooksPanel({
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs30("div", { children: [
-        /* @__PURE__ */ jsx36("label", { className: "mb-1 block text-xs text-stone-400", children: translate("chat.command") }),
-        /* @__PURE__ */ jsx36(
+      /* @__PURE__ */ jsxs34("div", { children: [
+        /* @__PURE__ */ jsx40("label", { className: "mb-1 block text-xs text-stone-400", children: translate("chat.command") }),
+        /* @__PURE__ */ jsx40(
           "textarea",
           {
             "aria-label": translate("chat.hookCommand"),
@@ -12157,10 +12491,10 @@ function ComposerHooksPanel({
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs30("div", { className: "grid grid-cols-2 gap-2", children: [
-        /* @__PURE__ */ jsxs30("label", { className: "block text-xs text-stone-400", children: [
+      /* @__PURE__ */ jsxs34("div", { className: "grid grid-cols-2 gap-2", children: [
+        /* @__PURE__ */ jsxs34("label", { className: "block text-xs text-stone-400", children: [
           translate("chat.timeout"),
-          /* @__PURE__ */ jsx36(
+          /* @__PURE__ */ jsx40(
             "input",
             {
               "aria-label": translate("chat.hookTimeoutSeconds"),
@@ -12171,9 +12505,9 @@ function ComposerHooksPanel({
             }
           )
         ] }),
-        /* @__PURE__ */ jsxs30("label", { className: "block text-xs text-stone-400", children: [
+        /* @__PURE__ */ jsxs34("label", { className: "block text-xs text-stone-400", children: [
           translate("chat.statusMessage"),
-          /* @__PURE__ */ jsx36(
+          /* @__PURE__ */ jsx40(
             "input",
             {
               "aria-label": translate("chat.hookStatusMessage"),
@@ -12184,8 +12518,8 @@ function ComposerHooksPanel({
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsxs30("div", { className: "flex items-center justify-between gap-2 pt-1", children: [
-        /* @__PURE__ */ jsx36(
+      /* @__PURE__ */ jsxs34("div", { className: "flex items-center justify-between gap-2 pt-1", children: [
+        /* @__PURE__ */ jsx40(
           "button",
           {
             type: "button",
@@ -12197,8 +12531,8 @@ function ComposerHooksPanel({
             children: translate("chat.back")
           }
         ),
-        /* @__PURE__ */ jsxs30("span", { className: "flex items-center gap-1", children: [
-          /* @__PURE__ */ jsx36(
+        /* @__PURE__ */ jsxs34("span", { className: "flex items-center gap-1", children: [
+          /* @__PURE__ */ jsx40(
             "button",
             {
               type: "button",
@@ -12208,11 +12542,11 @@ function ComposerHooksPanel({
               children: hookConfigBusy ? translate("chat.saving") : hooksPanelMode === "edit" ? translate("chat.updateHook") : translate("chat.writeHook")
             }
           ),
-          hookConfigError ? /* @__PURE__ */ jsx36(ErrorMark, { message: hookConfigError }) : null
+          hookConfigError ? /* @__PURE__ */ jsx40(ErrorMark, { message: hookConfigError }) : null
         ] })
       ] })
     ] }) : null,
-    hooksPanelMode === "list" && hooksState.data?.warnings.length ? /* @__PURE__ */ jsx36("div", { className: "mb-2 space-y-2", children: hooksState.data.warnings.map((warning) => /* @__PURE__ */ jsx36(
+    hooksPanelMode === "list" && hooksState.data?.warnings.length ? /* @__PURE__ */ jsx40("div", { className: "mb-2 space-y-2", children: hooksState.data.warnings.map((warning) => /* @__PURE__ */ jsx40(
       "p",
       {
         className: "rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-100/85",
@@ -12220,32 +12554,32 @@ function ComposerHooksPanel({
       },
       warning
     )) }) : null,
-    hooksPanelMode === "list" && hooksState.data?.errors.length ? /* @__PURE__ */ jsx36("div", { className: "mb-2 space-y-2", children: hooksState.data.errors.map((entry) => /* @__PURE__ */ jsxs30(
+    hooksPanelMode === "list" && hooksState.data?.errors.length ? /* @__PURE__ */ jsx40("div", { className: "mb-2 space-y-2", children: hooksState.data.errors.map((entry) => /* @__PURE__ */ jsxs34(
       "div",
       {
         className: "flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-2 text-xs text-stone-400",
         children: [
-          /* @__PURE__ */ jsx36(PathChip, { path: entry.path, className: "min-w-0 text-[11px]" }),
-          /* @__PURE__ */ jsx36(ErrorMark, { message: entry.message })
+          /* @__PURE__ */ jsx40(PathChip, { path: entry.path, className: "min-w-0 text-[11px]" }),
+          /* @__PURE__ */ jsx40(ErrorMark, { message: entry.message })
         ]
       },
       `${entry.path}:${entry.message}`
     )) }) : null,
-    hooksPanelMode === "list" && hooksState.data?.hooks.length ? /* @__PURE__ */ jsx36("div", { className: "space-y-2", children: hooksState.data.hooks.map((hook) => /* @__PURE__ */ jsxs30(
+    hooksPanelMode === "list" && hooksState.data?.hooks.length ? /* @__PURE__ */ jsx40("div", { className: "space-y-2", children: hooksState.data.hooks.map((hook) => /* @__PURE__ */ jsxs34(
       "div",
       {
         className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-2.5",
         children: [
-          /* @__PURE__ */ jsxs30("div", { className: "min-w-0", children: [
-            /* @__PURE__ */ jsxs30("p", { className: "truncate text-sm font-medium text-stone-100", children: [
+          /* @__PURE__ */ jsxs34("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ jsxs34("p", { className: "truncate text-sm font-medium text-stone-100", children: [
               hookEventLabel(hook.eventName),
               hook.matcher ? ` \xB7 ${hook.matcher}` : ""
             ] }),
-            /* @__PURE__ */ jsx36("p", { className: "mt-0.5 whitespace-pre-wrap break-all font-mono text-[11px] text-stone-400", children: hook.command ?? hook.handlerType }),
-            hook.statusMessage ? /* @__PURE__ */ jsx36("p", { className: "mt-1 truncate text-[11px] text-stone-500", children: hook.statusMessage }) : null
+            /* @__PURE__ */ jsx40("p", { className: "mt-0.5 whitespace-pre-wrap break-all font-mono text-[11px] text-stone-400", children: hook.command ?? hook.handlerType }),
+            hook.statusMessage ? /* @__PURE__ */ jsx40("p", { className: "mt-1 truncate text-[11px] text-stone-500", children: hook.statusMessage }) : null
           ] }),
-          /* @__PURE__ */ jsxs30("div", { className: "mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-stone-500", children: [
-            editableHookTarget(hook) ? /* @__PURE__ */ jsx36(
+          /* @__PURE__ */ jsxs34("div", { className: "mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-stone-500", children: [
+            editableHookTarget(hook) ? /* @__PURE__ */ jsx40(
               "button",
               {
                 type: "button",
@@ -12257,7 +12591,7 @@ function ComposerHooksPanel({
                 children: translate("chat.edit")
               }
             ) : null,
-            hookTrustAvailable && hook.trustStatus === "trusted" && !hook.isManaged ? /* @__PURE__ */ jsx36(
+            hookTrustAvailable && hook.trustStatus === "trusted" && !hook.isManaged ? /* @__PURE__ */ jsx40(
               "button",
               {
                 type: "button",
@@ -12270,7 +12604,7 @@ function ComposerHooksPanel({
                 children: translate("chat.untrust")
               }
             ) : null,
-            (hook.trustStatus === "untrusted" || hook.trustStatus === "modified") && !hook.isManaged && hookTrustAvailable ? /* @__PURE__ */ jsx36(
+            (hook.trustStatus === "untrusted" || hook.trustStatus === "modified") && !hook.isManaged && hookTrustAvailable ? /* @__PURE__ */ jsx40(
               "button",
               {
                 type: "button",
@@ -12283,12 +12617,12 @@ function ComposerHooksPanel({
                 children: translate("chat.trust")
               }
             ) : null,
-            /* @__PURE__ */ jsx36("span", { className: "rounded-full border border-stone-700 px-2 py-0.5 text-stone-300", children: hookTrustLabel(hook.trustStatus) })
+            /* @__PURE__ */ jsx40("span", { className: "rounded-full border border-stone-700 px-2 py-0.5 text-stone-300", children: hookTrustLabel(hook.trustStatus) })
           ] }),
-          /* @__PURE__ */ jsxs30("div", { className: "mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-stone-500", children: [
-            /* @__PURE__ */ jsx36("span", { className: "rounded-full border border-stone-700 px-2 py-1", children: hookSourceLabel(hook.source) }),
-            /* @__PURE__ */ jsx36("span", { className: "rounded-full border border-stone-700 px-2 py-1", children: hook.enabled ? translate("chat.enabled") : translate("chat.disabled") }),
-            /* @__PURE__ */ jsxs30("span", { className: "rounded-full border border-stone-700 px-2 py-1", children: [
+          /* @__PURE__ */ jsxs34("div", { className: "mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-stone-500", children: [
+            /* @__PURE__ */ jsx40("span", { className: "rounded-full border border-stone-700 px-2 py-1", children: hookSourceLabel(hook.source) }),
+            /* @__PURE__ */ jsx40("span", { className: "rounded-full border border-stone-700 px-2 py-1", children: hook.enabled ? translate("chat.enabled") : translate("chat.disabled") }),
+            /* @__PURE__ */ jsxs34("span", { className: "rounded-full border border-stone-700 px-2 py-1", children: [
               hook.timeoutSec,
               translate("chat.s")
             ] })
@@ -12297,12 +12631,12 @@ function ComposerHooksPanel({
       },
       hook.key
     )) }) : null,
-    hooksPanelMode === "list" && hooksState.status !== "loading" && !hooksState.error && (hooksState.data?.hooks.length ?? 0) === 0 ? /* @__PURE__ */ jsx36("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noHooksConfiguredForThisWorkspace") }) : null
+    hooksPanelMode === "list" && hooksState.status !== "loading" && !hooksState.error && (hooksState.data?.hooks.length ?? 0) === 0 ? /* @__PURE__ */ jsx40("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noHooksConfiguredForThisWorkspace") }) : null
   ] });
 }
 
 // src/components/composer/ComposerGoalsPanel.tsx
-import { jsx as jsx37, jsxs as jsxs31 } from "react/jsx-runtime";
+import { jsx as jsx41, jsxs as jsxs35 } from "react/jsx-runtime";
 function goalKey(goal) {
   return goal.localGoalId ?? `${goal.createdAt}:${goal.objective}`;
 }
@@ -12353,9 +12687,9 @@ function ComposerGoalsPanel({
   useI18n();
   const goals = mergeGoals(goalState.data, goalHistory);
   const currentGoalKey = goalState.data ? goalKey(goalState.data) : null;
-  return /* @__PURE__ */ jsxs31("div", { className: "min-w-0", children: [
-    /* @__PURE__ */ jsxs31("div", { className: "flex min-h-11 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 py-2", children: [
-      /* @__PURE__ */ jsx37(
+  return /* @__PURE__ */ jsxs35("div", { className: "min-w-0", children: [
+    /* @__PURE__ */ jsxs35("div", { className: "flex min-h-11 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 py-2", children: [
+      /* @__PURE__ */ jsx41(
         "button",
         {
           type: "button",
@@ -12364,32 +12698,32 @@ function ComposerGoalsPanel({
           children: translate("chat.back")
         }
       ),
-      /* @__PURE__ */ jsxs31("span", { className: "flex items-center gap-1", children: [
-        /* @__PURE__ */ jsx37("span", { className: "text-xs font-semibold text-[var(--theme-fg)]", children: translate("chat.goals") }),
-        goalState.error && goals.length > 0 ? /* @__PURE__ */ jsx37(ErrorMark, { message: goalState.error }) : null
+      /* @__PURE__ */ jsxs35("span", { className: "flex items-center gap-1", children: [
+        /* @__PURE__ */ jsx41("span", { className: "text-xs font-semibold text-[var(--theme-fg)]", children: translate("chat.goals") }),
+        goalState.error && goals.length > 0 ? /* @__PURE__ */ jsx41(ErrorMark, { message: goalState.error }) : null
       ] })
     ] }),
-    goalState.status === "loading" && goals.length === 0 ? /* @__PURE__ */ jsxs31("div", { className: "space-y-2 p-3", role: "status", "aria-label": translate("chat.loadingGoals"), children: [
-      /* @__PURE__ */ jsx37("div", { className: "h-12 request-pulse rounded-lg bg-[var(--theme-muted)] motion-reduce:animate-none" }),
-      /* @__PURE__ */ jsx37("div", { className: "h-12 request-pulse rounded-lg bg-[var(--theme-muted)] motion-reduce:animate-none" })
-    ] }) : goalState.error && goals.length === 0 ? /* @__PURE__ */ jsxs31("p", { className: "flex items-center justify-center gap-1 px-4 py-5 text-center text-sm text-[var(--theme-fg-muted)]", children: [
-      /* @__PURE__ */ jsx37("span", { children: translate("workbench.unableToLoadGoal") }),
-      /* @__PURE__ */ jsx37(ErrorMark, { message: goalState.error, onRetry: onRetry ? () => void onRetry() : void 0 })
-    ] }) : goals.length === 0 ? /* @__PURE__ */ jsx37("p", { className: "px-4 py-5 text-center text-sm text-[var(--theme-fg-muted)]", children: translate("chat.noGoalsInThisThreadYet") }) : /* @__PURE__ */ jsx37("div", { className: "max-h-72 divide-y divide-[var(--theme-border)] overflow-y-auto", children: goals.map((goal) => {
+    goalState.status === "loading" && goals.length === 0 ? /* @__PURE__ */ jsxs35("div", { className: "space-y-2 p-3", role: "status", "aria-label": translate("chat.loadingGoals"), children: [
+      /* @__PURE__ */ jsx41("div", { className: "h-12 request-pulse rounded-lg bg-[var(--theme-muted)] motion-reduce:animate-none" }),
+      /* @__PURE__ */ jsx41("div", { className: "h-12 request-pulse rounded-lg bg-[var(--theme-muted)] motion-reduce:animate-none" })
+    ] }) : goalState.error && goals.length === 0 ? /* @__PURE__ */ jsxs35("p", { className: "flex items-center justify-center gap-1 px-4 py-5 text-center text-sm text-[var(--theme-fg-muted)]", children: [
+      /* @__PURE__ */ jsx41("span", { children: translate("workbench.unableToLoadGoal") }),
+      /* @__PURE__ */ jsx41(ErrorMark, { message: goalState.error, onRetry: onRetry ? () => void onRetry() : void 0 })
+    ] }) : goals.length === 0 ? /* @__PURE__ */ jsx41("p", { className: "px-4 py-5 text-center text-sm text-[var(--theme-fg-muted)]", children: translate("chat.noGoalsInThisThreadYet") }) : /* @__PURE__ */ jsx41("div", { className: "max-h-72 divide-y divide-[var(--theme-border)] overflow-y-auto", children: goals.map((goal) => {
       const actionable = goalKey(goal) === currentGoalKey && ["active", "paused", "budgetLimited"].includes(goal.status);
-      return /* @__PURE__ */ jsxs31("div", { className: "px-3 py-3", children: [
-        /* @__PURE__ */ jsxs31("div", { className: "flex items-start justify-between gap-3", children: [
-          /* @__PURE__ */ jsx37("p", { className: "min-w-0 flex-1 text-sm font-medium leading-5 text-[var(--theme-fg)]", children: goal.objective }),
-          /* @__PURE__ */ jsx37("span", { className: "shrink-0 rounded-full border border-[var(--theme-border)] px-2 py-1 text-[10px] font-medium text-[var(--theme-fg-muted)]", children: statusLabel(goal.status) })
+      return /* @__PURE__ */ jsxs35("div", { className: "px-3 py-3", children: [
+        /* @__PURE__ */ jsxs35("div", { className: "flex items-start justify-between gap-3", children: [
+          /* @__PURE__ */ jsx41("p", { className: "min-w-0 flex-1 text-sm font-medium leading-5 text-[var(--theme-fg)]", children: goal.objective }),
+          /* @__PURE__ */ jsx41("span", { className: "shrink-0 rounded-full border border-[var(--theme-border)] px-2 py-1 text-[10px] font-medium text-[var(--theme-fg-muted)]", children: statusLabel(goal.status) })
         ] }),
-        /* @__PURE__ */ jsxs31("p", { className: "mt-1.5 text-[11px] text-[var(--theme-fg-muted)]", children: [
+        /* @__PURE__ */ jsxs35("p", { className: "mt-1.5 text-[11px] text-[var(--theme-fg-muted)]", children: [
           elapsedLabel(goal.timeUsedSeconds),
           " \xB7 ",
           goal.tokensUsed.toLocaleString(getLocale()),
           " tokens"
         ] }),
-        actionable && onUpdateGoal ? /* @__PURE__ */ jsxs31("div", { className: "mt-2 flex flex-wrap gap-1.5", children: [
-          /* @__PURE__ */ jsx37(
+        actionable && onUpdateGoal ? /* @__PURE__ */ jsxs35("div", { className: "mt-2 flex flex-wrap gap-1.5", children: [
+          /* @__PURE__ */ jsx41(
             "button",
             {
               type: "button",
@@ -12399,7 +12733,7 @@ function ComposerGoalsPanel({
               children: translate("chat.continue")
             }
           ),
-          /* @__PURE__ */ jsx37(
+          /* @__PURE__ */ jsx41(
             "button",
             {
               type: "button",
@@ -12409,7 +12743,7 @@ function ComposerGoalsPanel({
               children: translate("chat.pause")
             }
           ),
-          /* @__PURE__ */ jsx37(
+          /* @__PURE__ */ jsx41(
             "button",
             {
               type: "button",
@@ -12426,7 +12760,7 @@ function ComposerGoalsPanel({
 }
 
 // src/components/composer/ComposerMcpPanel.tsx
-import { jsx as jsx38, jsxs as jsxs32 } from "react/jsx-runtime";
+import { jsx as jsx42, jsxs as jsxs36 } from "react/jsx-runtime";
 function ComposerMcpPanel({
   mcpPanelMode,
   mcpState,
@@ -12456,17 +12790,17 @@ function ComposerMcpPanel({
     mcpState.data || mcpPanelMode !== "list" ? mcpState.error : null,
     form ? null : mcpConfigError
   ].filter((message2, index, all) => Boolean(message2) && all.indexOf(message2) === index && message2 !== saveError);
-  const saveMark = saveError ? /* @__PURE__ */ jsx38(ErrorMark, { message: saveError }) : null;
-  return /* @__PURE__ */ jsxs32("div", { className: "p-2", children: [
-    /* @__PURE__ */ jsxs32("div", { className: "mb-2 flex items-center justify-between gap-2", children: [
-      /* @__PURE__ */ jsxs32("div", { className: "min-w-0", children: [
-        /* @__PURE__ */ jsxs32("p", { className: "flex items-center gap-1 text-xs text-stone-400", children: [
-          /* @__PURE__ */ jsx38("span", { children: translate("chat.mCPConfigSource") }),
-          headingErrors.map((message2) => /* @__PURE__ */ jsx38(ErrorMark, { message: message2 }, message2))
+  const saveMark = saveError ? /* @__PURE__ */ jsx42(ErrorMark, { message: saveError }) : null;
+  return /* @__PURE__ */ jsxs36("div", { className: "p-2", children: [
+    /* @__PURE__ */ jsxs36("div", { className: "mb-2 flex items-center justify-between gap-2", children: [
+      /* @__PURE__ */ jsxs36("div", { className: "min-w-0", children: [
+        /* @__PURE__ */ jsxs36("p", { className: "flex items-center gap-1 text-xs text-stone-400", children: [
+          /* @__PURE__ */ jsx42("span", { children: translate("chat.mCPConfigSource") }),
+          headingErrors.map((message2) => /* @__PURE__ */ jsx42(ErrorMark, { message: message2 }, message2))
         ] }),
-        mcpConfigPath ? /* @__PURE__ */ jsx38(PathChip, { path: mcpConfigPath, className: "mt-0.5 max-w-full text-[11px]" }) : /* @__PURE__ */ jsx38("p", { className: "truncate text-[11px] text-stone-500", children: translate("chat.providerConfig") })
+        mcpConfigPath ? /* @__PURE__ */ jsx42(PathChip, { path: mcpConfigPath, className: "mt-0.5 max-w-full text-[11px]" }) : /* @__PURE__ */ jsx42("p", { className: "truncate text-[11px] text-stone-500", children: translate("chat.providerConfig") })
       ] }),
-      mcpPanelMode === "list" && mcpConfigEditing ? /* @__PURE__ */ jsx38(
+      mcpPanelMode === "list" && mcpConfigEditing ? /* @__PURE__ */ jsx42(
         "button",
         {
           type: "button",
@@ -12480,14 +12814,14 @@ function ComposerMcpPanel({
         }
       ) : null
     ] }),
-    mcpState.status === "loading" && !mcpState.data ? /* @__PURE__ */ jsx38("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingMCPServers") }) : null,
-    mcpState.error && !mcpState.data && mcpPanelMode === "list" ? /* @__PURE__ */ jsxs32("p", { className: "mb-2 flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
-      /* @__PURE__ */ jsx38("span", { className: "min-w-0", children: translate("workbench.unableToLoadMCPServers") }),
-      /* @__PURE__ */ jsx38(ErrorMark, { message: mcpState.error })
+    mcpState.status === "loading" && !mcpState.data ? /* @__PURE__ */ jsx42("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingMCPServers") }) : null,
+    mcpState.error && !mcpState.data && mcpPanelMode === "list" ? /* @__PURE__ */ jsxs36("p", { className: "mb-2 flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
+      /* @__PURE__ */ jsx42("span", { className: "min-w-0", children: translate("workbench.unableToLoadMCPServers") }),
+      /* @__PURE__ */ jsx42(ErrorMark, { message: mcpState.error })
     ] }) : null,
-    mcpConfigSuccess ? /* @__PURE__ */ jsx38("p", { className: "mb-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-3 text-sm text-emerald-100/90", children: mcpConfigSuccess }) : null,
-    mcpPanelMode === "add" ? /* @__PURE__ */ jsxs32("div", { className: "space-y-2", children: [
-      /* @__PURE__ */ jsxs32(
+    mcpConfigSuccess ? /* @__PURE__ */ jsx42("p", { className: "mb-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-3 text-sm text-emerald-100/90", children: mcpConfigSuccess }) : null,
+    mcpPanelMode === "add" ? /* @__PURE__ */ jsxs36("div", { className: "space-y-2", children: [
+      /* @__PURE__ */ jsxs36(
         "button",
         {
           type: "button",
@@ -12498,15 +12832,15 @@ function ComposerMcpPanel({
           },
           className: `${composerPanelButtonClassName} block w-full rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-left transition`,
           children: [
-            /* @__PURE__ */ jsxs32("div", { className: "flex items-center justify-between gap-3", children: [
-              /* @__PURE__ */ jsx38("span", { className: "text-sm text-stone-100", children: "HTTP / Streamable HTTP" }),
-              /* @__PURE__ */ jsx38("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-500", children: translate("chat.form") })
+            /* @__PURE__ */ jsxs36("div", { className: "flex items-center justify-between gap-3", children: [
+              /* @__PURE__ */ jsx42("span", { className: "text-sm text-stone-100", children: "HTTP / Streamable HTTP" }),
+              /* @__PURE__ */ jsx42("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-500", children: translate("chat.form") })
             ] }),
-            /* @__PURE__ */ jsx38("p", { className: "mt-1 text-xs text-stone-400", children: translate("chat.addAnMCPServerWithAName") })
+            /* @__PURE__ */ jsx42("p", { className: "mt-1 text-xs text-stone-400", children: translate("chat.addAnMCPServerWithAName") })
           ]
         }
       ),
-      /* @__PURE__ */ jsxs32(
+      /* @__PURE__ */ jsxs36(
         "button",
         {
           type: "button",
@@ -12516,19 +12850,19 @@ function ComposerMcpPanel({
           },
           className: `${composerPanelButtonClassName} block w-full rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-left transition`,
           children: [
-            /* @__PURE__ */ jsxs32("div", { className: "flex items-center justify-between gap-3", children: [
-              /* @__PURE__ */ jsx38("span", { className: "text-sm text-stone-100", children: translate("chat.stdioRawBlock") }),
-              /* @__PURE__ */ jsx38("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-500", children: "TOML" })
+            /* @__PURE__ */ jsxs36("div", { className: "flex items-center justify-between gap-3", children: [
+              /* @__PURE__ */ jsx42("span", { className: "text-sm text-stone-100", children: translate("chat.stdioRawBlock") }),
+              /* @__PURE__ */ jsx42("span", { className: "text-[11px] uppercase tracking-[0.16em] text-stone-500", children: "TOML" })
             ] }),
-            /* @__PURE__ */ jsx38("p", { className: "mt-1 text-xs text-stone-400", children: translate("chat.writeASingleMcpServersNameBlock") })
+            /* @__PURE__ */ jsx42("p", { className: "mt-1 text-xs text-stone-400", children: translate("chat.writeASingleMcpServersNameBlock") })
           ]
         }
       )
     ] }) : null,
-    mcpPanelMode === "http" ? /* @__PURE__ */ jsxs32("div", { className: "space-y-2 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3", children: [
-      /* @__PURE__ */ jsxs32("div", { children: [
-        /* @__PURE__ */ jsx38("label", { className: "mb-1 block text-xs text-stone-400", children: translate("chat.mCPName") }),
-        /* @__PURE__ */ jsx38(
+    mcpPanelMode === "http" ? /* @__PURE__ */ jsxs36("div", { className: "space-y-2 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3", children: [
+      /* @__PURE__ */ jsxs36("div", { children: [
+        /* @__PURE__ */ jsx42("label", { className: "mb-1 block text-xs text-stone-400", children: translate("chat.mCPName") }),
+        /* @__PURE__ */ jsx42(
           "input",
           {
             "aria-label": translate("chat.mCPName"),
@@ -12539,9 +12873,9 @@ function ComposerMcpPanel({
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs32("div", { children: [
-        /* @__PURE__ */ jsx38("label", { className: "mb-1 block text-xs text-stone-400", children: "URL" }),
-        /* @__PURE__ */ jsx38(
+      /* @__PURE__ */ jsxs36("div", { children: [
+        /* @__PURE__ */ jsx42("label", { className: "mb-1 block text-xs text-stone-400", children: "URL" }),
+        /* @__PURE__ */ jsx42(
           "input",
           {
             "aria-label": "URL",
@@ -12552,8 +12886,8 @@ function ComposerMcpPanel({
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs32("div", { className: "flex items-center justify-between gap-2 pt-1", children: [
-        /* @__PURE__ */ jsx38(
+      /* @__PURE__ */ jsxs36("div", { className: "flex items-center justify-between gap-2 pt-1", children: [
+        /* @__PURE__ */ jsx42(
           "button",
           {
             type: "button",
@@ -12562,8 +12896,8 @@ function ComposerMcpPanel({
             children: translate("chat.back")
           }
         ),
-        /* @__PURE__ */ jsxs32("span", { className: "flex items-center gap-1", children: [
-          /* @__PURE__ */ jsx38(
+        /* @__PURE__ */ jsxs36("span", { className: "flex items-center gap-1", children: [
+          /* @__PURE__ */ jsx42(
             "button",
             {
               type: "button",
@@ -12577,9 +12911,9 @@ function ComposerMcpPanel({
         ] })
       ] })
     ] }) : null,
-    mcpPanelMode === "stdio" ? /* @__PURE__ */ jsxs32("div", { className: "space-y-2 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3", children: [
-      /* @__PURE__ */ jsx38("label", { className: "block text-xs text-stone-400", children: translate("chat.mCPBlockForProviderConfig") }),
-      /* @__PURE__ */ jsx38(
+    mcpPanelMode === "stdio" ? /* @__PURE__ */ jsxs36("div", { className: "space-y-2 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3", children: [
+      /* @__PURE__ */ jsx42("label", { className: "block text-xs text-stone-400", children: translate("chat.mCPBlockForProviderConfig") }),
+      /* @__PURE__ */ jsx42(
         "textarea",
         {
           "aria-label": translate("chat.mCPBlockForProviderConfig"),
@@ -12589,8 +12923,8 @@ function ComposerMcpPanel({
           className: "w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-sm text-stone-100 outline-none placeholder:text-stone-500 focus:border-sky-300/50"
         }
       ),
-      /* @__PURE__ */ jsxs32("div", { className: "flex items-center justify-between gap-2 pt-1", children: [
-        /* @__PURE__ */ jsx38(
+      /* @__PURE__ */ jsxs36("div", { className: "flex items-center justify-between gap-2 pt-1", children: [
+        /* @__PURE__ */ jsx42(
           "button",
           {
             type: "button",
@@ -12599,8 +12933,8 @@ function ComposerMcpPanel({
             children: translate("chat.back")
           }
         ),
-        /* @__PURE__ */ jsxs32("span", { className: "flex items-center gap-1", children: [
-          /* @__PURE__ */ jsx38(
+        /* @__PURE__ */ jsxs36("span", { className: "flex items-center gap-1", children: [
+          /* @__PURE__ */ jsx42(
             "button",
             {
               type: "button",
@@ -12614,23 +12948,23 @@ function ComposerMcpPanel({
         ] })
       ] })
     ] }) : null,
-    mcpPanelMode === "list" && mcpState.data?.servers.length ? /* @__PURE__ */ jsx38("div", { className: "space-y-2", children: mcpState.data.servers.map((server) => {
+    mcpPanelMode === "list" && mcpState.data?.servers.length ? /* @__PURE__ */ jsx42("div", { className: "space-y-2", children: mcpState.data.servers.map((server) => {
       const chip = mcpServerChip(server);
-      return /* @__PURE__ */ jsxs32(
+      return /* @__PURE__ */ jsxs36(
         "div",
         {
           className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-2.5",
           children: [
-            /* @__PURE__ */ jsxs32("div", { className: "flex items-start justify-between gap-3", children: [
-              /* @__PURE__ */ jsxs32("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx38("p", { className: "text-sm font-medium text-stone-100 [overflow-wrap:anywhere]", children: server.name }),
-                /* @__PURE__ */ jsx38("p", { className: "mt-0.5 text-xs text-stone-400", children: [
+            /* @__PURE__ */ jsxs36("div", { className: "flex items-start justify-between gap-3", children: [
+              /* @__PURE__ */ jsxs36("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx42("p", { className: "text-sm font-medium text-stone-100 [overflow-wrap:anywhere]", children: server.name }),
+                /* @__PURE__ */ jsx42("p", { className: "mt-0.5 text-xs text-stone-400", children: [
                   `${server.tools.length} ${translate("chat.tools")}`,
                   server.resourceCount === null ? null : `${server.resourceCount} ${translate("chat.resources")}`,
                   server.resourceTemplateCount === null ? null : `${server.resourceTemplateCount} ${translate("chat.templates")}`
                 ].filter(Boolean).join(" \xB7 ") })
               ] }),
-              /* @__PURE__ */ jsx38(
+              /* @__PURE__ */ jsx42(
                 "span",
                 {
                   className: `shrink-0 whitespace-nowrap rounded-full border px-2 py-1 text-[10px] ${chip.warning ? "ui-status-warning" : "border-stone-700 text-stone-300"}`,
@@ -12638,19 +12972,19 @@ function ComposerMcpPanel({
                 }
               )
             ] }),
-            server.status === "failed" && server.error ? /* @__PURE__ */ jsx38("p", { className: "mt-1 line-clamp-2 break-all text-xs text-stone-500", title: server.error, children: server.error }) : null,
-            server.tools.length > 0 ? /* @__PURE__ */ jsx38("p", { className: "mt-2 line-clamp-2 text-xs text-stone-500", children: server.tools.slice(0, 4).map((tool) => tool.title ?? tool.name).join(" \xB7 ") }) : null
+            server.status === "failed" && server.error ? /* @__PURE__ */ jsx42("p", { className: "mt-1 line-clamp-2 break-all text-xs text-stone-500", title: server.error, children: server.error }) : null,
+            server.tools.length > 0 ? /* @__PURE__ */ jsx42("p", { className: "mt-2 line-clamp-2 text-xs text-stone-500", children: server.tools.slice(0, 4).map((tool) => tool.title ?? tool.name).join(" \xB7 ") }) : null
           ]
         },
         server.name
       );
     }) }) : null,
-    mcpPanelMode === "list" && mcpState.status !== "loading" && !mcpState.error && (mcpState.data?.servers.length ?? 0) === 0 ? /* @__PURE__ */ jsx38("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noMCPServersAvailableRightNow") }) : null
+    mcpPanelMode === "list" && mcpState.status !== "loading" && !mcpState.error && (mcpState.data?.servers.length ?? 0) === 0 ? /* @__PURE__ */ jsx42("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noMCPServersAvailableRightNow") }) : null
   ] });
 }
 
 // src/components/composer/ComposerSkillsPanel.tsx
-import { jsx as jsx39, jsxs as jsxs33 } from "react/jsx-runtime";
+import { jsx as jsx43, jsxs as jsxs37 } from "react/jsx-runtime";
 function ComposerSkillsPanel({
   skillsState,
   copiedSkillName,
@@ -12658,21 +12992,21 @@ function ComposerSkillsPanel({
   onCopySkillInvokeName
 }) {
   useI18n();
-  return /* @__PURE__ */ jsxs33("div", { className: "p-2", children: [
-    skillsState.status === "loading" && !skillsState.data ? /* @__PURE__ */ jsx39("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingSkills") }) : null,
-    skillsState.error && !skillsState.data?.skills.length ? /* @__PURE__ */ jsxs33("p", { className: "mb-2 flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
-      /* @__PURE__ */ jsx39("span", { className: "min-w-0", children: translate("workbench.unableToLoadSkills") }),
-      /* @__PURE__ */ jsx39(ErrorMark, { message: skillsState.error })
+  return /* @__PURE__ */ jsxs37("div", { className: "p-2", children: [
+    skillsState.status === "loading" && !skillsState.data ? /* @__PURE__ */ jsx43("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.loadingSkills") }) : null,
+    skillsState.error && !skillsState.data?.skills.length ? /* @__PURE__ */ jsxs37("p", { className: "mb-2 flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: [
+      /* @__PURE__ */ jsx43("span", { className: "min-w-0", children: translate("workbench.unableToLoadSkills") }),
+      /* @__PURE__ */ jsx43(ErrorMark, { message: skillsState.error })
     ] }) : null,
-    skillsState.data?.skills.length ? /* @__PURE__ */ jsx39("div", { className: "space-y-2", children: skillsState.data.skills.map((skill) => /* @__PURE__ */ jsx39(
+    skillsState.data?.skills.length ? /* @__PURE__ */ jsx43("div", { className: "space-y-2", children: skillsState.data.skills.map((skill) => /* @__PURE__ */ jsx43(
       "div",
       {
         className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-2.5",
-        children: /* @__PURE__ */ jsxs33("div", { className: "space-y-2", children: [
-          /* @__PURE__ */ jsx39("p", { className: "truncate text-sm font-medium text-stone-100", children: skill.interface?.displayName ?? skill.name }),
-          /* @__PURE__ */ jsxs33("div", { className: "flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.14em]", children: [
-            /* @__PURE__ */ jsx39("span", { className: "rounded-full border border-stone-700 px-2 py-1 text-stone-400", children: skillScopeLabel(skill.scope) }),
-            /* @__PURE__ */ jsxs33(
+        children: /* @__PURE__ */ jsxs37("div", { className: "space-y-2", children: [
+          /* @__PURE__ */ jsx43("p", { className: "truncate text-sm font-medium text-stone-100", children: skill.interface?.displayName ?? skill.name }),
+          /* @__PURE__ */ jsxs37("div", { className: "flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.14em]", children: [
+            /* @__PURE__ */ jsx43("span", { className: "rounded-full border border-stone-700 px-2 py-1 text-stone-400", children: skillScopeLabel(skill.scope) }),
+            /* @__PURE__ */ jsxs37(
               "button",
               {
                 type: "button",
@@ -12681,35 +13015,35 @@ function ComposerSkillsPanel({
                 title: translate("chat.copy_fad8c8", { value1: skill.name }),
                 "aria-label": translate("chat.copy_fad8c8", { value1: skill.name }),
                 children: [
-                  /* @__PURE__ */ jsx39(ClipboardIcon, {}),
+                  /* @__PURE__ */ jsx43(ClipboardIcon, {}),
                   "$",
                   skill.name
                 ]
               }
             )
           ] }),
-          /* @__PURE__ */ jsx39("p", { className: "text-xs leading-5 text-stone-400", children: skill.interface?.shortDescription ?? skill.shortDescription ?? skill.description })
+          /* @__PURE__ */ jsx43("p", { className: "text-xs leading-5 text-stone-400", children: skill.interface?.shortDescription ?? skill.shortDescription ?? skill.description })
         ] })
       },
       skill.path
     )) }) : null,
-    skillsState.data?.errors.length ? /* @__PURE__ */ jsx39("div", { className: "mt-2 space-y-2", children: skillsState.data.errors.map((entry) => /* @__PURE__ */ jsxs33(
+    skillsState.data?.errors.length ? /* @__PURE__ */ jsx43("div", { className: "mt-2 space-y-2", children: skillsState.data.errors.map((entry) => /* @__PURE__ */ jsxs37(
       "div",
       {
         className: "flex items-center gap-1 rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-2 text-xs text-stone-400",
         children: [
-          /* @__PURE__ */ jsx39("p", { className: "min-w-0 break-all", children: entry.path }),
-          /* @__PURE__ */ jsx39(ErrorMark, { message: entry.message })
+          /* @__PURE__ */ jsx43("p", { className: "min-w-0 break-all", children: entry.path }),
+          /* @__PURE__ */ jsx43(ErrorMark, { message: entry.message })
         ]
       },
       `${entry.path}:${entry.message}`
     )) }) : null,
-    skillsState.status !== "loading" && !skillsState.error && (skillsState.data?.skills.length ?? 0) === 0 && (skillsState.data?.errors.length ?? 0) === 0 ? /* @__PURE__ */ jsx39("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noSkillsAvailableRightNow") }) : null
+    skillsState.status !== "loading" && !skillsState.error && (skillsState.data?.skills.length ?? 0) === 0 && (skillsState.data?.errors.length ?? 0) === 0 ? /* @__PURE__ */ jsx43("p", { className: "rounded-xl border border-stone-800 bg-stone-950/70 px-3 py-3 text-sm text-stone-400", children: translate("chat.noSkillsAvailableRightNow") }) : null
   ] });
 }
 
 // src/components/composer/ComposerSlashToolboxMenu.tsx
-import { Fragment as Fragment15, jsx as jsx40, jsxs as jsxs34 } from "react/jsx-runtime";
+import { Fragment as Fragment17, jsx as jsx44, jsxs as jsxs38 } from "react/jsx-runtime";
 var toolboxIcons = {
   plan: ListChecks,
   goal: Target2,
@@ -12733,23 +13067,23 @@ function ToolboxLabel({ rich, action, command, description: rawDescription }) {
   const Icon = toolboxIcons[action] ?? MessageSquarePlus;
   const builtin = rawDescription ? BUILTIN_DESCRIPTIONS[rawDescription] : void 0;
   const description = builtin ? translate(builtin) : rawDescription;
-  return /* @__PURE__ */ jsxs34(Fragment15, { children: [
-    rich ? /* @__PURE__ */ jsx40("span", { className: "composer-toolbox-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx40(Icon, { "data-icon": toolboxIcons[action] ? action : "prompt" }) }) : null,
-    /* @__PURE__ */ jsxs34("span", { className: "composer-toolbox-text flex min-w-0 flex-1 flex-col", children: [
-      /* @__PURE__ */ jsx40("span", { className: "composer-toolbox-command truncate", title: command, children: command }),
-      description ? /* @__PURE__ */ jsx40("span", { className: "composer-toolbox-description text-[11px] leading-[15px] text-[var(--theme-fg-muted)]", children: description }) : null
+  return /* @__PURE__ */ jsxs38(Fragment17, { children: [
+    rich ? /* @__PURE__ */ jsx44("span", { className: "composer-toolbox-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx44(Icon, { "data-icon": toolboxIcons[action] ? action : "prompt" }) }) : null,
+    /* @__PURE__ */ jsxs38("span", { className: "composer-toolbox-text flex min-w-0 flex-1 flex-col", children: [
+      /* @__PURE__ */ jsx44("span", { className: "composer-toolbox-command truncate", title: command, children: command }),
+      description ? /* @__PURE__ */ jsx44("span", { className: "composer-toolbox-description text-[11px] leading-[15px] text-[var(--theme-fg-muted)]", children: description }) : null
     ] })
   ] });
 }
 function ToolboxStatus({ status: status3 }) {
   if (!status3) return null;
   if (status3.kind === "switch") {
-    return /* @__PURE__ */ jsx40("span", { className: "composer-toolbox-status composer-toolbox-status-switch shrink-0", "aria-hidden": "true", children: /* @__PURE__ */ jsx40("span", { className: "composer-toolbox-switch", "data-on": status3.on || void 0 }) });
+    return /* @__PURE__ */ jsx44("span", { className: "composer-toolbox-status composer-toolbox-status-switch shrink-0", "aria-hidden": "true", children: /* @__PURE__ */ jsx44("span", { className: "composer-toolbox-switch", "data-on": status3.on || void 0 }) });
   }
   if (status3.kind === "more") {
-    return /* @__PURE__ */ jsx40(ChevronRight4, { "aria-hidden": "true", className: "composer-toolbox-more h-4 w-4 shrink-0 text-[var(--theme-fg-muted)]" });
+    return /* @__PURE__ */ jsx44(ChevronRight4, { "aria-hidden": "true", className: "composer-toolbox-more h-4 w-4 shrink-0 text-[var(--theme-fg-muted)]" });
   }
-  return /* @__PURE__ */ jsx40(
+  return /* @__PURE__ */ jsx44(
     "span",
     {
       className: `composer-toolbox-status shrink-0 whitespace-nowrap text-[11px] ${status3.active ? "font-semibold text-[var(--theme-accent-strong)]" : "text-[var(--theme-fg-muted)]"}`,
@@ -12857,14 +13191,14 @@ function ComposerSlashToolboxMenu({
   });
   const panelCommand = { fork: "/fork", forkTurns: "/fork", skills: "/skills", hooks: "/hooks", mcp: "/mcp" };
   const keyboardMenu = slashPanelView === "root" && slashQuery === null;
-  const surfaceRef = useRef18(null);
+  const surfaceRef = useRef20(null);
   useEffect21(() => {
     if (!open || slashPanelView === "root" || slashQuery !== null) return;
     surfaceRef.current?.querySelector("[data-slash-surface] button:not([disabled])")?.focus({ preventScroll: true });
   }, [open, slashPanelView, slashQuery]);
   const rowClass = (item) => toolboxItemClassName2(item);
-  return /* @__PURE__ */ jsxs34("div", { className: "relative", ref: surfaceRef, children: [
-    /* @__PURE__ */ jsx40(
+  return /* @__PURE__ */ jsxs38("div", { className: "relative", ref: surfaceRef, children: [
+    /* @__PURE__ */ jsx44(
       InputGroupButton,
       {
         type: "button",
@@ -12877,10 +13211,10 @@ function ComposerSlashToolboxMenu({
         title: translate("chat.openSlashToolbox"),
         onClick: onToggle,
         className: `${iconButtonClassName} h-9 w-9 rounded-full sm:h-8 sm:w-8`,
-        children: rich ? /* @__PURE__ */ jsx40("span", { "aria-hidden": "true", className: "composer-slash-glyph", children: "/" }) : /* @__PURE__ */ jsx40(SlashIcon, {})
+        children: rich ? /* @__PURE__ */ jsx44("span", { "aria-hidden": "true", className: "composer-slash-glyph", children: "/" }) : /* @__PURE__ */ jsx44(SlashIcon, {})
       }
     ),
-    open && /* @__PURE__ */ jsx40(
+    open && /* @__PURE__ */ jsx44(
       ComposerMenuSurface,
       {
         align: "start",
@@ -12900,8 +13234,8 @@ function ComposerSlashToolboxMenu({
         onTouchStart: (event) => {
           event.stopPropagation();
         },
-        children: slashPanelView === "root" ? /* @__PURE__ */ jsxs34("div", { className: "p-2", children: [
-          planShown ? /* @__PURE__ */ jsx40(
+        children: slashPanelView === "root" ? /* @__PURE__ */ jsxs38("div", { className: "p-2", children: [
+          planShown ? /* @__PURE__ */ jsx44(
             "button",
             {
               type: "button",
@@ -12915,9 +13249,9 @@ function ComposerSlashToolboxMenu({
                 collaborationMode: displayedCollaborationMode === "plan" ? "default" : "plan"
               }),
               className: `${menuItemClassName2} block w-full rounded-xl px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-60`,
-              children: /* @__PURE__ */ jsxs34("div", { className: "flex items-center justify-between gap-3", children: [
-                /* @__PURE__ */ jsx40(ToolboxLabel, { rich, action: "plan", command: "/plan", description: translate("chat.toolboxPlanDescription") }),
-                /* @__PURE__ */ jsx40(ToolboxStatus, { status: { kind: "switch", on: displayedCollaborationMode === "plan" } })
+              children: /* @__PURE__ */ jsxs38("div", { className: "flex items-center justify-between gap-3", children: [
+                /* @__PURE__ */ jsx44(ToolboxLabel, { rich, action: "plan", command: "/plan", description: translate("chat.toolboxPlanDescription") }),
+                /* @__PURE__ */ jsx44(ToolboxStatus, { status: { kind: "switch", on: displayedCollaborationMode === "plan" } })
               ] })
             }
           ) : null,
@@ -12928,7 +13262,7 @@ function ComposerSlashToolboxMenu({
             return item.action === "goal" ? (
               // The row sets a goal like the others run their tool; the history
               // of earlier goals is the button at its end.
-              /* @__PURE__ */ jsxs34(
+              /* @__PURE__ */ jsxs38(
                 "div",
                 {
                   "data-toolbox-action": item.action,
@@ -12936,7 +13270,7 @@ function ComposerSlashToolboxMenu({
                   role: "none",
                   className: `composer-toolbox-split mt-1 flex min-h-11 overflow-hidden rounded-xl ${index === 0 && !planShown ? "mt-0" : ""}`,
                   children: [
-                    /* @__PURE__ */ jsx40(
+                    /* @__PURE__ */ jsx44(
                       "button",
                       {
                         type: "button",
@@ -12946,13 +13280,13 @@ function ComposerSlashToolboxMenu({
                         onClick: (event) => onToolboxItemClick(item, event),
                         className: `${rowClass(item)} mt-0 min-w-0 flex-1`,
                         "aria-label": translate("chat.openGoalComposer"),
-                        children: /* @__PURE__ */ jsxs34("div", { className: "flex items-center justify-between gap-3", children: [
-                          /* @__PURE__ */ jsx40(ToolboxLabel, { rich, action: item.action, command: item.command, description: item.description }),
-                          /* @__PURE__ */ jsx40(ToolboxStatus, { status: status3 })
+                        children: /* @__PURE__ */ jsxs38("div", { className: "flex items-center justify-between gap-3", children: [
+                          /* @__PURE__ */ jsx44(ToolboxLabel, { rich, action: item.action, command: item.command, description: item.description }),
+                          /* @__PURE__ */ jsx44(ToolboxStatus, { status: status3 })
                         ] })
                       }
                     ),
-                    /* @__PURE__ */ jsx40(
+                    /* @__PURE__ */ jsx44(
                       "button",
                       {
                         type: "button",
@@ -12965,14 +13299,14 @@ function ComposerSlashToolboxMenu({
                         className: "grid w-11 shrink-0 place-items-center rounded-xl text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] hover:text-[var(--theme-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--theme-accent-border)] disabled:cursor-not-allowed disabled:opacity-45",
                         "aria-label": translate("chat.viewGoals"),
                         title: translate("chat.viewGoals"),
-                        children: /* @__PURE__ */ jsx40(History, { "aria-hidden": "true", className: "h-4 w-4" })
+                        children: /* @__PURE__ */ jsx44(History, { "aria-hidden": "true", className: "h-4 w-4" })
                       }
                     )
                   ]
                 },
                 `${item.action}:${item.command}`
               )
-            ) : /* @__PURE__ */ jsx40(
+            ) : /* @__PURE__ */ jsx44(
               "button",
               {
                 type: "button",
@@ -12985,19 +13319,19 @@ function ComposerSlashToolboxMenu({
                 disabled: toolboxItemDisabled2(item),
                 onClick: (event) => onToolboxItemClick(item, event),
                 className: `${rowClass(item)} ${index === 0 && !planShown ? "mt-0" : ""}`,
-                children: /* @__PURE__ */ jsxs34("div", { className: "flex items-center justify-between gap-3", children: [
-                  /* @__PURE__ */ jsx40(ToolboxLabel, { rich, action: item.action, command: item.command, description: item.description }),
-                  /* @__PURE__ */ jsx40(ToolboxStatus, { status: status3 })
+                children: /* @__PURE__ */ jsxs38("div", { className: "flex items-center justify-between gap-3", children: [
+                  /* @__PURE__ */ jsx44(ToolboxLabel, { rich, action: item.action, command: item.command, description: item.description }),
+                  /* @__PURE__ */ jsx44(ToolboxStatus, { status: status3 })
                 ] })
               },
               `${item.action}:${item.command}`
             );
           }),
-          availableToolboxItems.length === 0 && !planModeAvailable ? /* @__PURE__ */ jsx40("p", { className: "px-3 py-2 text-sm text-stone-400", children: translate("chat.noBackendToolsAreAvailableForThis") }) : null
-        ] }) : /* @__PURE__ */ jsxs34("div", { className: "flex min-h-0 max-h-80 flex-col", "data-slash-panel": slashPanelView, children: [
-          forkBusy && (slashPanelView === "fork" || slashPanelView === "forkTurns") ? /* @__PURE__ */ jsx40("p", { role: "status", className: "shrink-0 px-3 py-2 text-sm text-[var(--theme-fg-muted)]", children: translate("chat.creatingForkYouWillBeTakenTo") }) : null,
-          panelCommand[slashPanelView] ? /* @__PURE__ */ jsxs34("div", { className: "flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 py-2", children: [
-            /* @__PURE__ */ jsx40(
+          availableToolboxItems.length === 0 && !planModeAvailable ? /* @__PURE__ */ jsx44("p", { className: "px-3 py-2 text-sm text-stone-400", children: translate("chat.noBackendToolsAreAvailableForThis") }) : null
+        ] }) : /* @__PURE__ */ jsxs38("div", { className: "flex min-h-0 max-h-80 flex-col", "data-slash-panel": slashPanelView, children: [
+          forkBusy && (slashPanelView === "fork" || slashPanelView === "forkTurns") ? /* @__PURE__ */ jsx44("p", { role: "status", className: "shrink-0 px-3 py-2 text-sm text-[var(--theme-fg-muted)]", children: translate("chat.creatingForkYouWillBeTakenTo") }) : null,
+          panelCommand[slashPanelView] ? /* @__PURE__ */ jsxs38("div", { className: "flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 py-2", children: [
+            /* @__PURE__ */ jsx44(
               "button",
               {
                 type: "button",
@@ -13006,12 +13340,12 @@ function ComposerSlashToolboxMenu({
                 children: translate("chat.back")
               }
             ),
-            /* @__PURE__ */ jsxs34("span", { className: "flex items-center gap-1", children: [
-              /* @__PURE__ */ jsx40("span", { className: "text-xs font-semibold text-[var(--theme-fg)]", children: panelCommand[slashPanelView] }),
-              forkError && (slashPanelView === "fork" || slashPanelView === "forkTurns") ? /* @__PURE__ */ jsx40(ErrorMark, { message: forkError }) : null
+            /* @__PURE__ */ jsxs38("span", { className: "flex items-center gap-1", children: [
+              /* @__PURE__ */ jsx44("span", { className: "text-xs font-semibold text-[var(--theme-fg)]", children: panelCommand[slashPanelView] }),
+              forkError && (slashPanelView === "fork" || slashPanelView === "forkTurns") ? /* @__PURE__ */ jsx44(ErrorMark, { message: forkError }) : null
             ] })
           ] }) : null,
-          /* @__PURE__ */ jsx40("div", { className: "min-h-0 overflow-auto", children: slashPanelView === "goals" ? /* @__PURE__ */ jsx40(
+          /* @__PURE__ */ jsx44("div", { className: "min-h-0 overflow-auto", children: slashPanelView === "goals" ? /* @__PURE__ */ jsx44(
             ComposerGoalsPanel,
             {
               goalState,
@@ -13021,7 +13355,7 @@ function ComposerSlashToolboxMenu({
               onUpdateGoal,
               onRetry: onViewGoals
             }
-          ) : slashPanelView === "fork" ? /* @__PURE__ */ jsx40(
+          ) : slashPanelView === "fork" ? /* @__PURE__ */ jsx44(
             ComposerForkPanel,
             {
               busy,
@@ -13035,7 +13369,7 @@ function ComposerSlashToolboxMenu({
                 return onOpenForkTurns();
               }
             }
-          ) : slashPanelView === "forkTurns" ? /* @__PURE__ */ jsx40(
+          ) : slashPanelView === "forkTurns" ? /* @__PURE__ */ jsx44(
             ComposerForkTurnsPanel,
             {
               forkTurnOptionsState,
@@ -13044,7 +13378,7 @@ function ComposerSlashToolboxMenu({
               onForkTurn,
               onRetry: onOpenForkTurns
             }
-          ) : slashPanelView === "skills" ? /* @__PURE__ */ jsx40(
+          ) : slashPanelView === "skills" ? /* @__PURE__ */ jsx44(
             ComposerSkillsPanel,
             {
               skillsState,
@@ -13052,7 +13386,7 @@ function ComposerSlashToolboxMenu({
               composerChipButtonClassName: chipButtonClassName,
               onCopySkillInvokeName
             }
-          ) : slashPanelView === "hooks" ? /* @__PURE__ */ jsx40(
+          ) : slashPanelView === "hooks" ? /* @__PURE__ */ jsx44(
             ComposerHooksPanel,
             {
               hooksPanelMode,
@@ -13085,7 +13419,7 @@ function ComposerSlashToolboxMenu({
               onTrustHook,
               onUntrustHook
             }
-          ) : /* @__PURE__ */ jsx40(
+          ) : /* @__PURE__ */ jsx44(
             ComposerMcpPanel,
             {
               mcpPanelMode,
@@ -13117,7 +13451,7 @@ function ComposerSlashToolboxMenu({
 }
 
 // src/components/composer/ComposerToolbar.tsx
-import { Fragment as Fragment16, jsx as jsx41, jsxs as jsxs35 } from "react/jsx-runtime";
+import { Fragment as Fragment18, jsx as jsx45, jsxs as jsxs39 } from "react/jsx-runtime";
 function ComposerToolbar({
   canInterrupt = false,
   sendError = null,
@@ -13139,16 +13473,16 @@ function ComposerToolbar({
   onSetOpenMenu
 }) {
   useI18n();
-  return /* @__PURE__ */ jsxs35(
+  return /* @__PURE__ */ jsxs39(
     InputGroupAddon,
     {
       align: "block-end",
       className: `${toolbarClassName} relative z-[100] mb-0 flex items-center gap-2 text-xs`,
       children: [
-        /* @__PURE__ */ jsxs35("div", { className: "composer-tools flex shrink-0 items-center gap-1.5", children: [
-          !isShellView && slashToolboxProps ? /* @__PURE__ */ jsx41(ComposerSlashToolboxMenu, { ...slashToolboxProps }) : null,
-          !isShellView && attachmentMenuProps ? /* @__PURE__ */ jsx41(ComposerAttachmentMenu, { ...attachmentMenuProps }) : null,
-          canToggleShellView && /* @__PURE__ */ jsx41(
+        /* @__PURE__ */ jsxs39("div", { className: "composer-tools flex shrink-0 items-center gap-1.5", children: [
+          !isShellView && slashToolboxProps ? /* @__PURE__ */ jsx45(ComposerSlashToolboxMenu, { ...slashToolboxProps }) : null,
+          !isShellView && attachmentMenuProps ? /* @__PURE__ */ jsx45(ComposerAttachmentMenu, { ...attachmentMenuProps }) : null,
+          canToggleShellView && /* @__PURE__ */ jsx45(
             InputGroupButton,
             {
               type: "button",
@@ -13159,14 +13493,14 @@ function ComposerToolbar({
               title: isShellView ? translate("chat.switchToChat") : translate("chat.switchToShell"),
               onClick: () => onToggleView?.(),
               className: `${iconButtonClassName} h-9 w-9 rounded-full sm:h-8 sm:w-8`,
-              children: isShellView ? /* @__PURE__ */ jsx41(ChatIcon, {}) : /* @__PURE__ */ jsx41(TerminalIcon, {})
+              children: isShellView ? /* @__PURE__ */ jsx45(ChatIcon, {}) : /* @__PURE__ */ jsx45(TerminalIcon, {})
             }
           )
         ] }),
-        /* @__PURE__ */ jsxs35("div", { className: "composer-settings flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5", children: [
-          !isShellView && settingsToolbarProps ? /* @__PURE__ */ jsx41(ComposerSettingsToolbar, { ...settingsToolbarProps, queueing: canInterrupt, beforeSend: sendError || canInterrupt ? /* @__PURE__ */ jsxs35(Fragment16, { children: [
+        /* @__PURE__ */ jsxs39("div", { className: "composer-settings flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5", children: [
+          !isShellView && settingsToolbarProps ? /* @__PURE__ */ jsx45(ComposerSettingsToolbar, { ...settingsToolbarProps, queueing: canInterrupt, beforeSend: sendError || canInterrupt ? /* @__PURE__ */ jsxs39(Fragment18, { children: [
             sendError,
-            canInterrupt ? /* @__PURE__ */ jsx41(
+            canInterrupt ? /* @__PURE__ */ jsx45(
               InputGroupButton,
               {
                 type: "button",
@@ -13179,11 +13513,11 @@ function ComposerToolbar({
                   void onInterrupt?.();
                 },
                 className: "thread-graph-composer-stop-button ui-action-danger h-8 w-8 shrink-0 rounded-full",
-                children: /* @__PURE__ */ jsx41("span", { "aria-hidden": "true", className: "block h-2.5 w-2.5 rounded-[2px] bg-current" })
+                children: /* @__PURE__ */ jsx45("span", { "aria-hidden": "true", className: "block h-2.5 w-2.5 rounded-[2px] bg-current" })
               }
             ) : null
           ] }) : null }) : null,
-          isShellView && shellPromptLabel ? /* @__PURE__ */ jsx41(
+          isShellView && shellPromptLabel ? /* @__PURE__ */ jsx45(
             InputGroupText,
             {
               className: "min-w-0 max-w-[12rem] truncate rounded-full px-1.5 py-1 text-stone-400",
@@ -13191,8 +13525,8 @@ function ComposerToolbar({
               children: shellPromptLabel
             }
           ) : null,
-          isMobileShell && /* @__PURE__ */ jsxs35("div", { className: "relative", children: [
-            /* @__PURE__ */ jsx41(
+          isMobileShell && /* @__PURE__ */ jsxs39("div", { className: "relative", children: [
+            /* @__PURE__ */ jsx45(
               "button",
               {
                 type: "button",
@@ -13208,10 +13542,10 @@ function ComposerToolbar({
                   );
                 },
                 className: "inline-flex h-7 w-7 items-center justify-center rounded-full border border-stone-700 bg-stone-900/92 text-stone-200 transition hover:bg-stone-800",
-                children: /* @__PURE__ */ jsx41(WrenchScrewdriverIcon, {})
+                children: /* @__PURE__ */ jsx45(WrenchScrewdriverIcon, {})
               }
             ),
-            openMenu === "shellTools" && shellToolsPanelProps ? /* @__PURE__ */ jsx41(ComposerShellToolsPanel, { ...shellToolsPanelProps }) : null
+            openMenu === "shellTools" && shellToolsPanelProps ? /* @__PURE__ */ jsx45(ComposerShellToolsPanel, { ...shellToolsPanelProps }) : null
           ] })
         ] })
       ]
@@ -13296,7 +13630,7 @@ function useComposerAttachments({
 }
 
 // src/components/composer/useAttachmentPreviewUrls.ts
-import { useEffect as useEffect22, useRef as useRef19, useState as useState24 } from "react";
+import { useEffect as useEffect22, useRef as useRef21, useState as useState26 } from "react";
 function revokeCachedPreviewUrls(previewUrlCache) {
   for (const previewUrl of previewUrlCache.values()) {
     URL.revokeObjectURL(previewUrl);
@@ -13307,8 +13641,8 @@ function useAttachmentPreviewUrls({
   attachments,
   isShellView
 }) {
-  const previewUrlCacheRef = useRef19(/* @__PURE__ */ new Map());
-  const [attachmentPreviewUrls, setAttachmentPreviewUrls] = useState24({});
+  const previewUrlCacheRef = useRef21(/* @__PURE__ */ new Map());
+  const [attachmentPreviewUrls, setAttachmentPreviewUrls] = useState26({});
   useEffect22(() => {
     const previewUrlCache = previewUrlCacheRef.current;
     if (isShellView) {
@@ -13353,8 +13687,8 @@ import {
   useCallback as useCallback9,
   useEffect as useEffect23,
   useLayoutEffect as useLayoutEffect11,
-  useRef as useRef20,
-  useState as useState25
+  useRef as useRef22,
+  useState as useState27
 } from "react";
 var DRAFT_SYNC_DELAY_MS = 180;
 function toComposerDraft(prompt, attachments) {
@@ -13369,19 +13703,19 @@ function useComposerDraft({
   draftAttachments,
   onDraftChange
 }) {
-  const [internalDraft, setInternalDraft] = useState25({
+  const [internalDraft, setInternalDraft] = useState27({
     prompt: "",
     attachments: []
   });
-  const [localControlledDraft, setLocalControlledDraft] = useState25(() => toComposerDraft(draftPrompt, draftAttachments));
-  const submittedClearRef = useRef20(null);
-  const draftSyncTimerRef = useRef20(null);
-  const latestLocalDraftRef = useRef20(localControlledDraft);
-  const lastSentDraftSignatureRef = useRef20(draftSignature(localControlledDraft));
-  const pendingHostEchoesRef = useRef20(/* @__PURE__ */ new Set());
+  const [localControlledDraft, setLocalControlledDraft] = useState27(() => toComposerDraft(draftPrompt, draftAttachments));
+  const submittedClearRef = useRef22(null);
+  const draftSyncTimerRef = useRef22(null);
+  const latestLocalDraftRef = useRef22(localControlledDraft);
+  const lastSentDraftSignatureRef = useRef22(draftSignature(localControlledDraft));
+  const pendingHostEchoesRef = useRef22(/* @__PURE__ */ new Set());
   const isDraftControlled = !isShellView && draftPrompt !== void 0 && draftAttachments !== void 0 && typeof onDraftChange === "function";
   const controlledPropsSignature = isDraftControlled ? draftSignature(toComposerDraft(draftPrompt, draftAttachments)) : "";
-  const lastRenderedControlledPropsSignatureRef = useRef20(
+  const lastRenderedControlledPropsSignatureRef = useRef22(
     controlledPropsSignature
   );
   useLayoutEffect11(() => {
@@ -13499,7 +13833,7 @@ function useComposerDraft({
 }
 
 // src/components/composer/useComposerForkActions.ts
-import { useCallback as useCallback10, useEffect as useEffect24, useRef as useRef21, useState as useState26 } from "react";
+import { useCallback as useCallback10, useEffect as useEffect24, useRef as useRef23, useState as useState28 } from "react";
 function useComposerForkActions({
   slashPanelView,
   onForkLatest,
@@ -13509,13 +13843,13 @@ function useComposerForkActions({
   closeMenu
 }) {
   useI18n();
-  const [forkBusy, setForkBusy] = useState26(false);
-  const [forkError, setForkError] = useState26(null);
-  const inFlight = useRef21(false);
+  const [forkBusy, setForkBusy] = useState28(false);
+  const [forkError, setForkError] = useState28(null);
+  const inFlight = useRef23(false);
   const crossFork = switching?.fork && switching.agents.length > 1 ? switching : void 0;
   const currentAgentId = crossFork?.currentAgentId ?? null;
   const fallbackAgent = crossFork ? nativeFork ? crossFork.currentAgentId : crossFork.agents.find((agent) => agent.id !== crossFork.currentAgentId)?.id ?? null : null;
-  const [chosenAgent, setForkAgentId] = useState26(null);
+  const [chosenAgent, setForkAgentId] = useState28(null);
   const forkAgentId = crossFork && chosenAgent && crossFork.agents.some((agent) => agent.id === chosenAgent) && (nativeFork || chosenAgent !== currentAgentId) ? chosenAgent : fallbackAgent;
   const foreign = crossFork && forkAgentId && forkAgentId !== currentAgentId ? forkAgentId : null;
   useEffect24(() => {
@@ -13578,7 +13912,7 @@ function useComposerForkActions({
 // src/components/composer/useComposerGoal.ts
 import {
   useCallback as useCallback11,
-  useState as useState27
+  useState as useState29
 } from "react";
 function useComposerGoal({
   prompt,
@@ -13592,10 +13926,10 @@ function useComposerGoal({
   resetSlashPanel
 }) {
   useI18n();
-  const [goalComposeMode, setGoalComposeMode] = useState27(false);
-  const [goalTokenBudget, setGoalTokenBudget] = useState27("");
-  const [goalBusy, setGoalBusy] = useState27(false);
-  const [goalLocalError, setGoalLocalError] = useState27(null);
+  const [goalComposeMode, setGoalComposeMode] = useState29(false);
+  const [goalTokenBudget, setGoalTokenBudget] = useState29("");
+  const [goalBusy, setGoalBusy] = useState29(false);
+  const [goalLocalError, setGoalLocalError] = useState29(null);
   const submitGoal = useCallback11(async () => {
     const objective = prompt.trim();
     if (!objective) {
@@ -13685,7 +14019,7 @@ import {
   useCallback as useCallback12,
   useEffect as useEffect25,
   useMemo as useMemo6,
-  useState as useState28
+  useState as useState30
 } from "react";
 var FALLBACK_HOOK_COMMAND = `node -e "process.stdin.resume(); process.stdin.on('end', () => console.error('hook ran'))"`;
 function buildHookCommandTemplateMap(hookCommandTemplates) {
@@ -13704,17 +14038,17 @@ function useComposerHookConfig({
   onUntrustHook
 }) {
   useI18n();
-  const [hooksPanelMode, setHooksPanelMode] = useState28("list");
-  const [hookScope, setHookScope] = useState28("project");
-  const [hookEventName, setHookEventName] = useState28("preToolUse");
-  const [hookMatcher, setHookMatcher] = useState28("Bash");
-  const [hookCommand, setHookCommand] = useState28(FALLBACK_HOOK_COMMAND);
-  const [hookTimeoutSec, setHookTimeoutSec] = useState28("30");
-  const [hookStatusMessage, setHookStatusMessage] = useState28("Running hook");
-  const [editingHookTarget, setEditingHookTarget] = useState28(null);
-  const [hookConfigBusy, setHookConfigBusy] = useState28(false);
-  const [hookConfigError, setHookConfigError] = useState28(null);
-  const [hookConfigSuccess, setHookConfigSuccess] = useState28(
+  const [hooksPanelMode, setHooksPanelMode] = useState30("list");
+  const [hookScope, setHookScope] = useState30("project");
+  const [hookEventName, setHookEventName] = useState30("preToolUse");
+  const [hookMatcher, setHookMatcher] = useState30("Bash");
+  const [hookCommand, setHookCommand] = useState30(FALLBACK_HOOK_COMMAND);
+  const [hookTimeoutSec, setHookTimeoutSec] = useState30("30");
+  const [hookStatusMessage, setHookStatusMessage] = useState30("Running hook");
+  const [editingHookTarget, setEditingHookTarget] = useState30(null);
+  const [hookConfigBusy, setHookConfigBusy] = useState30(false);
+  const [hookConfigError, setHookConfigError] = useState30(null);
+  const [hookConfigSuccess, setHookConfigSuccess] = useState30(
     null
   );
   const hookCommandTemplateByEvent = useMemo6(
@@ -13932,7 +14266,7 @@ function useComposerHookConfig({
 }
 
 // src/components/composer/useComposerMcpConfig.ts
-import { useCallback as useCallback13, useState as useState29 } from "react";
+import { useCallback as useCallback13, useState as useState31 } from "react";
 var DEFAULT_RAW_MCP_BLOCK = '[mcp_servers.example_stdio]\ncommand = "npx"\nargs = ["-y", "your-mcp-server"]\n';
 var MCP_CONFIG_SUCCESS_MESSAGE_KEY = "chat.mCPEntryWrittenToProviderConfigRestart";
 function useComposerMcpConfig({
@@ -13943,13 +14277,13 @@ function useComposerMcpConfig({
   onOpenMcp
 }) {
   useI18n();
-  const [mcpHttpName, setMcpHttpName] = useState29("");
-  const [mcpHttpUrl, setMcpHttpUrl] = useState29("");
-  const [mcpRawBlock, setMcpRawBlock] = useState29("");
-  const [mcpConfigPath, setMcpConfigPath] = useState29(null);
-  const [mcpConfigBusy, setMcpConfigBusy] = useState29(false);
-  const [mcpConfigError, setMcpConfigError] = useState29(null);
-  const [mcpConfigSuccess, setMcpConfigSuccess] = useState29(null);
+  const [mcpHttpName, setMcpHttpName] = useState31("");
+  const [mcpHttpUrl, setMcpHttpUrl] = useState31("");
+  const [mcpRawBlock, setMcpRawBlock] = useState31("");
+  const [mcpConfigPath, setMcpConfigPath] = useState31(null);
+  const [mcpConfigBusy, setMcpConfigBusy] = useState31(false);
+  const [mcpConfigError, setMcpConfigError] = useState31(null);
+  const [mcpConfigSuccess, setMcpConfigSuccess] = useState31(null);
   const clearMcpConfigStatus = useCallback13(() => {
     setMcpConfigError(null);
     setMcpConfigSuccess(null);
@@ -14095,7 +14429,7 @@ function useComposerMcpConfig({
 import {
   useCallback as useCallback14,
   useEffect as useEffect26,
-  useState as useState30
+  useState as useState32
 } from "react";
 function useComposerMenuLifecycle({
   openMenu,
@@ -14106,7 +14440,7 @@ function useComposerMenuLifecycle({
   clearMcpConfigStatus,
   clearHookConfigStatus
 }) {
-  const [copiedSkillName, setCopiedSkillName] = useState30(null);
+  const [copiedSkillName, setCopiedSkillName] = useState32(null);
   useEffect26(() => {
     if (openMenu !== "slash") {
       setSlashPanelView("root");
@@ -14461,7 +14795,7 @@ function useComposerPromptDomSync({
 }
 
 // src/components/composer/ComposerGoalComposeCard.tsx
-import { jsx as jsx42, jsxs as jsxs36 } from "react/jsx-runtime";
+import { jsx as jsx46, jsxs as jsxs40 } from "react/jsx-runtime";
 function ComposerGoalComposeCard({
   tokenBudget,
   error,
@@ -14469,11 +14803,11 @@ function ComposerGoalComposeCard({
   onCancel
 }) {
   useI18n();
-  return /* @__PURE__ */ jsxs36("div", { className: "thread-goal-compose-card relative z-20 mb-1.5 flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-2 text-xs shadow-sm", children: [
-    /* @__PURE__ */ jsx42("span", { className: "thread-goal-compose-label font-medium uppercase tracking-[0.16em]", children: translate("chat.goal") }),
-    /* @__PURE__ */ jsxs36("label", { className: "thread-goal-compose-field flex items-center gap-2", children: [
-      /* @__PURE__ */ jsx42("span", { children: translate("chat.maxTokensK") }),
-      /* @__PURE__ */ jsx42(
+  return /* @__PURE__ */ jsxs40("div", { className: "thread-goal-compose-card relative z-20 mb-1.5 flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-2 text-xs shadow-sm", children: [
+    /* @__PURE__ */ jsx46("span", { className: "thread-goal-compose-label font-medium uppercase tracking-[0.16em]", children: translate("chat.goal") }),
+    /* @__PURE__ */ jsxs40("label", { className: "thread-goal-compose-field flex items-center gap-2", children: [
+      /* @__PURE__ */ jsx46("span", { children: translate("chat.maxTokensK") }),
+      /* @__PURE__ */ jsx46(
         "input",
         {
           "aria-label": translate("chat.goalTokenBudget"),
@@ -14485,8 +14819,8 @@ function ComposerGoalComposeCard({
         }
       )
     ] }),
-    error ? /* @__PURE__ */ jsx42("span", { className: "thread-goal-compose-error min-w-0 flex-1", children: error }) : null,
-    /* @__PURE__ */ jsx42(
+    error ? /* @__PURE__ */ jsx46("span", { className: "thread-goal-compose-error min-w-0 flex-1", children: error }) : null,
+    /* @__PURE__ */ jsx46(
       "button",
       {
         type: "button",
@@ -14500,21 +14834,21 @@ function ComposerGoalComposeCard({
 
 // src/components/composer/ComposerModeChip.tsx
 import { Pause, Target as Target3, X as X5, Zap as Zap2 } from "lucide-react";
-import { Fragment as Fragment17, jsx as jsx43, jsxs as jsxs37 } from "react/jsx-runtime";
+import { Fragment as Fragment19, jsx as jsx47, jsxs as jsxs41 } from "react/jsx-runtime";
 function ModeChip({ mode, icon, label, detail, busy, exitLabel, exitIcon, onExit, onOpen }) {
-  const body = /* @__PURE__ */ jsxs37(Fragment17, { children: [
+  const body = /* @__PURE__ */ jsxs41(Fragment19, { children: [
     icon,
-    /* @__PURE__ */ jsx43("span", { className: "thread-goal-compose-label shrink-0 font-medium", children: label }),
-    detail ? /* @__PURE__ */ jsx43("span", { className: "composer-mode-chip-detail min-w-0 truncate", children: detail }) : null
+    /* @__PURE__ */ jsx47("span", { className: "thread-goal-compose-label shrink-0 font-medium", children: label }),
+    detail ? /* @__PURE__ */ jsx47("span", { className: "composer-mode-chip-detail min-w-0 truncate", children: detail }) : null
   ] });
-  return /* @__PURE__ */ jsxs37(
+  return /* @__PURE__ */ jsxs41(
     "div",
     {
       className: "thread-goal-compose-card composer-mode-chip relative z-20 flex min-w-0 items-center gap-2 rounded-2xl border px-3 py-1.5 text-xs shadow-sm",
       "data-mode": mode,
       children: [
-        onOpen ? /* @__PURE__ */ jsx43("button", { type: "button", onClick: onOpen, title: detail, className: "composer-mode-chip-open flex min-w-0 items-center gap-2 text-left", children: body }) : /* @__PURE__ */ jsx43("span", { className: "flex min-w-0 items-center gap-2", title: detail, children: body }),
-        /* @__PURE__ */ jsx43(
+        onOpen ? /* @__PURE__ */ jsx47("button", { type: "button", onClick: onOpen, title: detail, className: "composer-mode-chip-open flex min-w-0 items-center gap-2 text-left", children: body }) : /* @__PURE__ */ jsx47("span", { className: "flex min-w-0 items-center gap-2", title: detail, children: body }),
+        /* @__PURE__ */ jsx47(
           "button",
           {
             type: "button",
@@ -14523,7 +14857,7 @@ function ModeChip({ mode, icon, label, detail, busy, exitLabel, exitIcon, onExit
             "aria-label": exitLabel,
             title: exitLabel,
             className: "thread-goal-compose-cancel composer-mode-chip-exit ml-auto inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition disabled:opacity-60",
-            children: exitIcon ?? /* @__PURE__ */ jsx43(X5, { "aria-hidden": "true", className: "h-3.5 w-3.5" })
+            children: exitIcon ?? /* @__PURE__ */ jsx47(X5, { "aria-hidden": "true", className: "h-3.5 w-3.5" })
           }
         )
       ]
@@ -14533,27 +14867,27 @@ function ModeChip({ mode, icon, label, detail, busy, exitLabel, exitIcon, onExit
 function ComposerModeChips({ busy, plan, fast, goal }) {
   useI18n();
   if (!plan && !fast && !goal) return null;
-  return /* @__PURE__ */ jsxs37("div", { className: "composer-mode-chips mb-1.5 flex min-w-0 flex-wrap items-center gap-1.5", role: "group", "aria-label": translate("chat.composerModes"), children: [
-    goal ? /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsxs41("div", { className: "composer-mode-chips mb-1.5 flex min-w-0 flex-wrap items-center gap-1.5", role: "group", "aria-label": translate("chat.composerModes"), children: [
+    goal ? /* @__PURE__ */ jsx47(
       ModeChip,
       {
         mode: "goal",
-        icon: /* @__PURE__ */ jsx43(Target3, { "aria-hidden": "true", className: "h-3.5 w-3.5 shrink-0" }),
+        icon: /* @__PURE__ */ jsx47(Target3, { "aria-hidden": "true", className: "h-3.5 w-3.5 shrink-0" }),
         label: translate("chat.goalActiveChip"),
         detail: goal.objective,
         busy,
         exitLabel: translate("chat.pauseGoal"),
-        exitIcon: /* @__PURE__ */ jsx43(Pause, { "aria-hidden": "true", className: "h-3.5 w-3.5" }),
+        exitIcon: /* @__PURE__ */ jsx47(Pause, { "aria-hidden": "true", className: "h-3.5 w-3.5" }),
         onExit: goal.onPause,
         onOpen: goal.onOpen
       }
     ) : null,
-    plan ? /* @__PURE__ */ jsx43(ModeChip, { mode: "plan", label: translate("chat.planModeOn"), busy, exitLabel: translate("chat.exitPlanMode"), onExit: plan.onExit }) : null,
-    fast ? /* @__PURE__ */ jsx43(
+    plan ? /* @__PURE__ */ jsx47(ModeChip, { mode: "plan", label: translate("chat.planModeOn"), busy, exitLabel: translate("chat.exitPlanMode"), onExit: plan.onExit }) : null,
+    fast ? /* @__PURE__ */ jsx47(
       ModeChip,
       {
         mode: "fast",
-        icon: /* @__PURE__ */ jsx43(Zap2, { "aria-hidden": "true", className: "h-3.5 w-3.5 shrink-0" }),
+        icon: /* @__PURE__ */ jsx47(Zap2, { "aria-hidden": "true", className: "h-3.5 w-3.5 shrink-0" }),
         label: translate("chat.fastModeOn"),
         busy,
         exitLabel: translate("chat.exitFastMode"),
@@ -14564,21 +14898,21 @@ function ComposerModeChips({ busy, plan, fast, goal }) {
 }
 
 // src/components/composer/ComposerPromptEditor.tsx
-import { useEffect as useEffect29, useRef as useRef25, useState as useState34, useSyncExternalStore as useSyncExternalStore2 } from "react";
+import { useEffect as useEffect29, useRef as useRef27, useState as useState36, useSyncExternalStore as useSyncExternalStore2 } from "react";
 import { AlertTriangle as AlertTriangle2, X as X7 } from "lucide-react";
 
 // src/components/quotes/ComposerQuoteStack.tsx
 import { Pencil as Pencil2, Quote as Quote3, Trash2 as Trash22, X as X6 } from "lucide-react";
-import { useEffect as useEffect27, useRef as useRef23, useState as useState32 } from "react";
+import { useEffect as useEffect27, useRef as useRef25, useState as useState34 } from "react";
 
 // src/components/quotes/QuoteCommentEditor.tsx
 import { Trash2 } from "lucide-react";
-import { useLayoutEffect as useLayoutEffect13, useRef as useRef22, useState as useState31 } from "react";
-import { jsx as jsx44, jsxs as jsxs38 } from "react/jsx-runtime";
+import { useLayoutEffect as useLayoutEffect13, useRef as useRef24, useState as useState33 } from "react";
+import { jsx as jsx48, jsxs as jsxs42 } from "react/jsx-runtime";
 function QuoteCommentEditor({ comment, autoFocus, onSave, onCancel, onRemove }) {
   useI18n();
-  const [value, setValue] = useState31(comment);
-  const input = useRef22(null);
+  const [value, setValue] = useState33(comment);
+  const input = useRef24(null);
   useLayoutEffect13(() => {
     const node = input.current;
     if (!node) return;
@@ -14592,8 +14926,8 @@ function QuoteCommentEditor({ comment, autoFocus, onSave, onCancel, onRemove }) 
     node?.setSelectionRange(node.value.length, node.value.length);
   }, [autoFocus]);
   const save = () => onSave(value);
-  return /* @__PURE__ */ jsxs38("div", { className: "quote-comment-editor", "data-owns-escape": true, children: [
-    /* @__PURE__ */ jsx44(
+  return /* @__PURE__ */ jsxs42("div", { className: "quote-comment-editor", "data-owns-escape": true, children: [
+    /* @__PURE__ */ jsx48(
       "textarea",
       {
         ref: input,
@@ -14616,26 +14950,26 @@ function QuoteCommentEditor({ comment, autoFocus, onSave, onCancel, onRemove }) 
         }
       }
     ),
-    /* @__PURE__ */ jsxs38("div", { className: "quote-comment-actions", children: [
-      onRemove ? /* @__PURE__ */ jsx44("button", { type: "button", className: "quote-icon-button is-danger", "aria-label": translate("chat.quoteRemove"), title: translate("chat.quoteRemove"), onClick: onRemove, children: /* @__PURE__ */ jsx44(Trash2, { "aria-hidden": "true" }) }) : /* @__PURE__ */ jsx44("span", {}),
-      /* @__PURE__ */ jsxs38("span", { className: "quote-comment-actions-end", children: [
-        /* @__PURE__ */ jsx44("button", { type: "button", className: "quote-text-button", onClick: onCancel, children: translate("chat.quoteCancel") }),
-        /* @__PURE__ */ jsx44("button", { type: "button", className: "quote-text-button is-primary", onClick: save, children: translate("chat.quoteSave") })
+    /* @__PURE__ */ jsxs42("div", { className: "quote-comment-actions", children: [
+      onRemove ? /* @__PURE__ */ jsx48("button", { type: "button", className: "quote-icon-button is-danger", "aria-label": translate("chat.quoteRemove"), title: translate("chat.quoteRemove"), onClick: onRemove, children: /* @__PURE__ */ jsx48(Trash2, { "aria-hidden": "true" }) }) : /* @__PURE__ */ jsx48("span", {}),
+      /* @__PURE__ */ jsxs42("span", { className: "quote-comment-actions-end", children: [
+        /* @__PURE__ */ jsx48("button", { type: "button", className: "quote-text-button", onClick: onCancel, children: translate("chat.quoteCancel") }),
+        /* @__PURE__ */ jsx48("button", { type: "button", className: "quote-text-button is-primary", onClick: save, children: translate("chat.quoteSave") })
       ] })
     ] })
   ] });
 }
 
 // src/components/quotes/ComposerQuoteStack.tsx
-import { jsx as jsx45, jsxs as jsxs39 } from "react/jsx-runtime";
+import { jsx as jsx49, jsxs as jsxs43 } from "react/jsx-runtime";
 var HOVER_OPEN_MS = 180;
 var HOVER_CLOSE_MS = 260;
 function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRemove, onClearAll }) {
   useI18n();
-  const chip = useRef23(null);
-  const [open, setOpen] = useState32(null);
-  const [editing, setEditing] = useState32(null);
-  const timer = useRef23(0);
+  const chip = useRef25(null);
+  const [open, setOpen] = useState34(null);
+  const [editing, setEditing] = useState34(null);
+  const timer = useRef25(0);
   useEffect27(() => () => window.clearTimeout(timer.current), []);
   useEffect27(() => {
     if (quotes.length === 0) {
@@ -14672,8 +15006,8 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
     onClearAll();
   };
   const label = translate("chat.quoteAnnotations", { count: quotes.length });
-  return /* @__PURE__ */ jsxs39("div", { className: "composer-quote-stack", "data-just-added": arrivedClientId ? "true" : void 0, children: [
-    /* @__PURE__ */ jsxs39(
+  return /* @__PURE__ */ jsxs43("div", { className: "composer-quote-stack", "data-just-added": arrivedClientId ? "true" : void 0, children: [
+    /* @__PURE__ */ jsxs43(
       "button",
       {
         ref: chip,
@@ -14690,12 +15024,12 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
           setEditing(null);
         },
         children: [
-          /* @__PURE__ */ jsx45(Quote3, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx45("span", { children: label })
+          /* @__PURE__ */ jsx49(Quote3, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx49("span", { children: label })
         ]
       }
     ),
-    /* @__PURE__ */ jsx45(
+    /* @__PURE__ */ jsx49(
       "button",
       {
         type: "button",
@@ -14705,10 +15039,10 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
         onClick: () => {
           void clearAll();
         },
-        children: /* @__PURE__ */ jsx45(X6, { "aria-hidden": "true" })
+        children: /* @__PURE__ */ jsx49(X6, { "aria-hidden": "true" })
       }
     ),
-    open && chip.current ? /* @__PURE__ */ jsx45(FloatingCard, { anchor: chip.current, onClose: close, placement: "above", focusFirst: open === "press", className: "quote-stack-float", children: /* @__PURE__ */ jsx45(
+    open && chip.current ? /* @__PURE__ */ jsx49(FloatingCard, { anchor: chip.current, onClose: close, placement: "above", focusFirst: open === "press", className: "quote-stack-float", children: /* @__PURE__ */ jsx49(
       "div",
       {
         className: "quote-stack",
@@ -14724,12 +15058,12 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
           window.clearTimeout(timer.current);
           setOpen("press");
         },
-        children: /* @__PURE__ */ jsx45("ol", { className: "quote-stack-list", children: quotes.map((item) => {
+        children: /* @__PURE__ */ jsx49("ol", { className: "quote-stack-list", children: quotes.map((item) => {
           const n = item.placeholder.match(/\d+/)?.[0] ?? "";
           const comment = item.quote.comment;
-          return /* @__PURE__ */ jsxs39("li", { className: "quote-stack-item", "data-editing": editing === item.clientId || void 0, children: [
-            /* @__PURE__ */ jsxs39("div", { className: "quote-stack-row", children: [
-              /* @__PURE__ */ jsxs39(
+          return /* @__PURE__ */ jsxs43("li", { className: "quote-stack-item", "data-editing": editing === item.clientId || void 0, children: [
+            /* @__PURE__ */ jsxs43("div", { className: "quote-stack-row", children: [
+              /* @__PURE__ */ jsxs43(
                 "button",
                 {
                   type: "button",
@@ -14742,12 +15076,12 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
                     if (from) onReveal(item, from);
                   },
                   children: [
-                    /* @__PURE__ */ jsx45("span", { className: "quote-stack-n", children: n }),
-                    /* @__PURE__ */ jsx45("span", { className: "quote-stack-text", children: quoteExcerpt(item.quote) })
+                    /* @__PURE__ */ jsx49("span", { className: "quote-stack-n", children: n }),
+                    /* @__PURE__ */ jsx49("span", { className: "quote-stack-text", children: quoteExcerpt(item.quote) })
                   ]
                 }
               ),
-              /* @__PURE__ */ jsx45(
+              /* @__PURE__ */ jsx49(
                 "button",
                 {
                   type: "button",
@@ -14756,10 +15090,10 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
                   title: translate("chat.quoteEditComment", { n }),
                   "aria-pressed": editing === item.clientId,
                   onClick: () => setEditing((current) => current === item.clientId ? null : item.clientId),
-                  children: /* @__PURE__ */ jsx45(Pencil2, { "aria-hidden": "true" })
+                  children: /* @__PURE__ */ jsx49(Pencil2, { "aria-hidden": "true" })
                 }
               ),
-              /* @__PURE__ */ jsx45(
+              /* @__PURE__ */ jsx49(
                 "button",
                 {
                   type: "button",
@@ -14767,11 +15101,11 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
                   "aria-label": `${translate("chat.quoteRemove")} ${n}`,
                   title: translate("chat.quoteRemove"),
                   onClick: () => onRemove(item.clientId),
-                  children: /* @__PURE__ */ jsx45(Trash22, { "aria-hidden": "true" })
+                  children: /* @__PURE__ */ jsx49(Trash22, { "aria-hidden": "true" })
                 }
               )
             ] }),
-            editing === item.clientId ? /* @__PURE__ */ jsx45(
+            editing === item.clientId ? /* @__PURE__ */ jsx49(
               QuoteCommentEditor,
               {
                 comment: comment ?? "",
@@ -14782,7 +15116,7 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
                 },
                 onCancel: () => setEditing(null)
               }
-            ) : comment ? /* @__PURE__ */ jsx45("p", { className: "quote-stack-comment", children: comment }) : null
+            ) : comment ? /* @__PURE__ */ jsx49("p", { className: "quote-stack-comment", children: comment }) : null
           ] }, item.clientId);
         }) })
       }
@@ -14792,9 +15126,9 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
 
 // src/components/quotes/QuoteReveal.tsx
 import { Quote as Quote4 } from "lucide-react";
-import { useEffect as useEffect28, useLayoutEffect as useLayoutEffect14, useRef as useRef24, useState as useState33 } from "react";
+import { useEffect as useEffect28, useLayoutEffect as useLayoutEffect14, useRef as useRef26, useState as useState35 } from "react";
 import { createPortal as createPortal3 } from "react-dom";
-import { jsx as jsx46, jsxs as jsxs40 } from "react/jsx-runtime";
+import { jsx as jsx50, jsxs as jsxs44 } from "react/jsx-runtime";
 var HIGHLIGHT = "pockymoe-quote";
 var touchPrimary = () => window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? false;
 var squash = (text) => text.replace(/\s+/g, "");
@@ -14833,9 +15167,9 @@ var dockHost = (dock) => {
 };
 function QuoteMark({ message: message2, quote, n, from, annotation, dock, onClose }) {
   useI18n();
-  const card = useRef24(null);
-  const [place, setPlace] = useState33(null);
-  const close = useRef24(onClose);
+  const card = useRef26(null);
+  const [place, setPlace] = useState35(null);
+  const close = useRef26(onClose);
   close.current = onClose;
   const hasCard = Boolean(annotation || quote.comment);
   const finish = () => {
@@ -14940,7 +15274,7 @@ function QuoteMark({ message: message2, quote, n, from, annotation, dock, onClos
   }, [hasCard]);
   const theme = shellThemeProps(message2);
   const host = place?.docked ? dockHost(dock) : null;
-  const cardElement = hasCard ? /* @__PURE__ */ jsxs40(
+  const cardElement = hasCard ? /* @__PURE__ */ jsxs44(
     "div",
     {
       ref: card,
@@ -14951,12 +15285,12 @@ function QuoteMark({ message: message2, quote, n, from, annotation, dock, onClos
       "data-docked": host ? "true" : void 0,
       style: host ? void 0 : place?.card ?? { left: -9999, top: -9999 },
       children: [
-        /* @__PURE__ */ jsxs40("div", { className: "quote-mark-card-head", children: [
-          /* @__PURE__ */ jsx46(Quote4, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx46("strong", { children: n }),
-          /* @__PURE__ */ jsx46("span", { children: quoteSource(quote) })
+        /* @__PURE__ */ jsxs44("div", { className: "quote-mark-card-head", children: [
+          /* @__PURE__ */ jsx50(Quote4, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx50("strong", { children: n }),
+          /* @__PURE__ */ jsx50("span", { children: quoteSource(quote) })
         ] }),
-        annotation ? /* @__PURE__ */ jsx46(
+        annotation ? /* @__PURE__ */ jsx50(
           QuoteCommentEditor,
           {
             comment: quote.comment ?? "",
@@ -14971,14 +15305,14 @@ function QuoteMark({ message: message2, quote, n, from, annotation, dock, onClos
               close.current();
             }
           }
-        ) : /* @__PURE__ */ jsx46("p", { className: "quote-mark-comment", children: quote.comment })
+        ) : /* @__PURE__ */ jsx50("p", { className: "quote-mark-comment", children: quote.comment })
       ]
     }
   ) : null;
   return createPortal3(
-    /* @__PURE__ */ jsxs40("div", { className: `thread-ui-shell quote-mark-layer ${theme.themeClass}`.trim(), "data-theme-effective": theme["data-theme-effective"], children: [
-      /* @__PURE__ */ jsx46("span", { className: "sr-only", role: "status", children: translate("chat.quoteMarked", { n }) }),
-      place ? /* @__PURE__ */ jsx46("span", { className: "quote-mark-badge", "aria-hidden": "true", style: place.badge, children: n }) : null,
+    /* @__PURE__ */ jsxs44("div", { className: `thread-ui-shell quote-mark-layer ${theme.themeClass}`.trim(), "data-theme-effective": theme["data-theme-effective"], children: [
+      /* @__PURE__ */ jsx50("span", { className: "sr-only", role: "status", children: translate("chat.quoteMarked", { n }) }),
+      place ? /* @__PURE__ */ jsx50("span", { className: "quote-mark-badge", "aria-hidden": "true", style: place.badge, children: n }) : null,
       host ? null : cardElement,
       host && cardElement ? createPortal3(cardElement, host) : null
     ] }),
@@ -14988,10 +15322,10 @@ function QuoteMark({ message: message2, quote, n, from, annotation, dock, onClos
 function QuoteFallbackCard({ quote, n, anchor, annotation, missing, onClose }) {
   useI18n();
   const { comment: _comment, ...plain } = quote;
-  return /* @__PURE__ */ jsxs40(FloatingCard, { anchor, onClose, focusFirst: !annotation, children: [
-    missing ? /* @__PURE__ */ jsx46("p", { className: "quote-card-note", children: translate("chat.quoteNotLoaded") }) : null,
-    /* @__PURE__ */ jsx46(QuoteCard, { quote: annotation ? plain : quote, n }),
-    annotation ? /* @__PURE__ */ jsx46("div", { className: "quote-card-comment-editor", children: /* @__PURE__ */ jsx46(
+  return /* @__PURE__ */ jsxs44(FloatingCard, { anchor, onClose, focusFirst: !annotation, children: [
+    missing ? /* @__PURE__ */ jsx50("p", { className: "quote-card-note", children: translate("chat.quoteNotLoaded") }) : null,
+    /* @__PURE__ */ jsx50(QuoteCard, { quote: annotation ? plain : quote, n }),
+    annotation ? /* @__PURE__ */ jsx50("div", { className: "quote-card-comment-editor", children: /* @__PURE__ */ jsx50(
       QuoteCommentEditor,
       {
         comment: quote.comment ?? "",
@@ -15015,7 +15349,7 @@ function QuoteFallbackCard({ quote, n, anchor, annotation, missing, onClose }) {
 }
 
 // src/components/composer/ComposerPromptEditor.tsx
-import { Fragment as Fragment18, jsx as jsx47, jsxs as jsxs41 } from "react/jsx-runtime";
+import { Fragment as Fragment20, jsx as jsx51, jsxs as jsxs45 } from "react/jsx-runtime";
 function hasIOSNativeBridge() {
   const nativeWindow = window;
   return Boolean(nativeWindow.webkit?.messageHandlers?.remoteCodex);
@@ -15057,11 +15391,11 @@ function ComposerPromptEditor({
   onDrop
 }) {
   useI18n();
-  const previewTrigger = useRef25(null);
-  const [preview, setPreview] = useState34(null);
-  const [details, setDetails] = useState34(null);
-  const seenQuoteIdsRef = useRef25(new Set(quotes.map((item) => item.clientId)));
-  const [arrivedQuote, setArrivedQuote] = useState34(null);
+  const previewTrigger = useRef27(null);
+  const [preview, setPreview] = useState36(null);
+  const [details, setDetails] = useState36(null);
+  const seenQuoteIdsRef = useRef27(new Set(quotes.map((item) => item.clientId)));
+  const [arrivedQuote, setArrivedQuote] = useState36(null);
   useEffect29(() => {
     const seen = seenQuoteIdsRef.current;
     const newest = quotes.findLast((item) => !seen.has(item.clientId));
@@ -15077,7 +15411,7 @@ function ComposerPromptEditor({
   const tracing = inputTraceEnabled();
   const traced = useSyncExternalStore2(subscribeInputTrace, inputTraceCount, () => 0);
   useEffect29(() => tracing && promptRef.current ? attachInputTrace(promptRef.current) : void 0, [promptRef, tracing]);
-  const [cardQuote, setCardQuote] = useState34(null);
+  const [cardQuote, setCardQuote] = useState36(null);
   const annotationFor = (item) => ({
     save: (comment) => onQuoteComment?.(item.clientId, comment),
     remove: () => onRemoveQuote?.(item.clientId)
@@ -15107,13 +15441,13 @@ function ComposerPromptEditor({
     setDetails(null);
     setPreview({ src: detailsImage.src, alt: details.dataset.name ?? "" });
   } : void 0;
-  return /* @__PURE__ */ jsxs41(
+  return /* @__PURE__ */ jsxs45(
     "div",
     {
       "data-slot": "input-group-control",
       className: `${composerPromptRegionClassName} relative w-full`,
       children: [
-        quotes.length > 0 && onRemoveQuote && onQuoteComment && onClearQuotes ? /* @__PURE__ */ jsx47(
+        quotes.length > 0 && onRemoveQuote && onQuoteComment && onClearQuotes ? /* @__PURE__ */ jsx51(
           ComposerQuoteStack,
           {
             quotes,
@@ -15124,39 +15458,39 @@ function ComposerPromptEditor({
             onClearAll: onClearQuotes
           }
         ) : null,
-        arrivedQuote ? /* @__PURE__ */ jsx47("span", { className: "sr-only", role: "status", children: arrivedQuote.label }) : null,
-        tracing ? /* @__PURE__ */ jsxs41("div", { className: "composer-input-trace", "data-composer-input-trace": true, children: [
-          /* @__PURE__ */ jsx47("span", { children: translate("chat.inputTraceLabel", { count: traced }) }),
-          /* @__PURE__ */ jsx47(CopyButton, { value: inputTraceReport, label: translate("chat.inputTraceCopy") }),
-          /* @__PURE__ */ jsx47("button", { type: "button", onClick: clearInputTrace, children: translate("chat.inputTraceClear") })
+        arrivedQuote ? /* @__PURE__ */ jsx51("span", { className: "sr-only", role: "status", children: arrivedQuote.label }) : null,
+        tracing ? /* @__PURE__ */ jsxs45("div", { className: "composer-input-trace", "data-composer-input-trace": true, children: [
+          /* @__PURE__ */ jsx51("span", { children: translate("chat.inputTraceLabel", { count: traced }) }),
+          /* @__PURE__ */ jsx51(CopyButton, { value: inputTraceReport, label: translate("chat.inputTraceCopy") }),
+          /* @__PURE__ */ jsx51("button", { type: "button", onClick: clearInputTrace, children: translate("chat.inputTraceClear") })
         ] }) : null,
-        hasUnsupportedImage ? /* @__PURE__ */ jsxs41(
+        hasUnsupportedImage ? /* @__PURE__ */ jsxs45(
           "div",
           {
             className: "composer-image-unsupported-notice",
             role: "status",
             "data-composer-image-unsupported": true,
             children: [
-              /* @__PURE__ */ jsx47(AlertTriangle2, { "aria-hidden": "true" }),
-              /* @__PURE__ */ jsxs41("div", { className: "composer-image-unsupported-notice-body", children: [
-                /* @__PURE__ */ jsx47("strong", { children: translate("chat.imageUnsupportedTitle") }),
-                /* @__PURE__ */ jsx47("span", { children: translate("chat.imageUnsupportedFix") })
+              /* @__PURE__ */ jsx51(AlertTriangle2, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsxs45("div", { className: "composer-image-unsupported-notice-body", children: [
+                /* @__PURE__ */ jsx51("strong", { children: translate("chat.imageUnsupportedTitle") }),
+                /* @__PURE__ */ jsx51("span", { children: translate("chat.imageUnsupportedFix") })
               ] })
             ]
           }
         ) : null,
-        /* @__PURE__ */ jsxs41("div", { className: graphChatInputClassName, children: [
-          prompt.length === 0 && promptPlaceholder && /* @__PURE__ */ jsxs41(
+        /* @__PURE__ */ jsxs45("div", { className: graphChatInputClassName, children: [
+          prompt.length === 0 && promptPlaceholder && /* @__PURE__ */ jsxs45(
             "span",
             {
               className: `thread-composer-placeholder pointer-events-none absolute left-3 top-3 truncate text-slate-500 sm:left-4 sm:top-4 dark:text-slate-400 right-3 sm:right-4`,
               children: [
                 promptPlaceholder,
-                promptPlaceholderHint ? /* @__PURE__ */ jsx47("span", { className: "thread-composer-placeholder-hint", children: promptPlaceholderHint }) : null
+                promptPlaceholderHint ? /* @__PURE__ */ jsx51("span", { className: "thread-composer-placeholder-hint", children: promptPlaceholderHint }) : null
               ]
             }
           ),
-          /* @__PURE__ */ jsx47(
+          /* @__PURE__ */ jsx51(
             "div",
             {
               ref: promptRef,
@@ -15218,7 +15552,7 @@ function ComposerPromptEditor({
             }
           )
         ] }),
-        details?.isConnected && details.dataset.kind !== "quote" ? /* @__PURE__ */ jsx47(FloatingCard, { anchor: details, onClose: () => setDetails(null), children: /* @__PURE__ */ jsx47(
+        details?.isConnected && details.dataset.kind !== "quote" ? /* @__PURE__ */ jsx51(FloatingCard, { anchor: details, onClose: () => setDetails(null), children: /* @__PURE__ */ jsx51(
           AttachmentCard,
           {
             name: details.dataset.name ?? "",
@@ -15230,21 +15564,21 @@ function ComposerPromptEditor({
               title: translate("chat.imageUnsupportedTitle"),
               detail: translate("chat.imageUnsupportedFix")
             } : null,
-            actions: /* @__PURE__ */ jsxs41(Fragment18, { children: [
-              view ? /* @__PURE__ */ jsx47(ViewAction, { onClick: view }) : null,
-              /* @__PURE__ */ jsxs41("button", { type: "button", className: "is-danger", onClick: () => {
+            actions: /* @__PURE__ */ jsxs45(Fragment20, { children: [
+              view ? /* @__PURE__ */ jsx51(ViewAction, { onClick: view }) : null,
+              /* @__PURE__ */ jsxs45("button", { type: "button", className: "is-danger", onClick: () => {
                 details.remove();
                 setDetails(null);
                 onInput();
                 promptRef.current?.focus({ preventScroll: true });
               }, children: [
-                /* @__PURE__ */ jsx47(X7, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx51(X7, { "aria-hidden": "true" }),
                 translate("chat.attachmentRemove")
               ] })
             ] })
           }
         ) }) : null,
-        cardQuote?.from.isConnected ? /* @__PURE__ */ jsx47(
+        cardQuote?.from.isConnected ? /* @__PURE__ */ jsx51(
           QuoteFallbackCard,
           {
             quote: cardQuote.item.quote,
@@ -15255,7 +15589,7 @@ function ComposerPromptEditor({
             onClose: () => setCardQuote(null)
           }
         ) : null,
-        preview ? /* @__PURE__ */ jsx47(GraphWorkspaceImageLightbox, { src: preview.src, alt: preview.alt, onClose: () => {
+        preview ? /* @__PURE__ */ jsx51(GraphWorkspaceImageLightbox, { src: preview.src, alt: preview.alt, onClose: () => {
           setPreview(null);
           previewTrigger.current?.focus({ preventScroll: true });
         } }) : null
@@ -15265,7 +15599,7 @@ function ComposerPromptEditor({
 }
 
 // src/components/composer/ComposerShellPromptInput.tsx
-import { jsx as jsx48, jsxs as jsxs42 } from "react/jsx-runtime";
+import { jsx as jsx52, jsxs as jsxs46 } from "react/jsx-runtime";
 function ComposerShellPromptInput({
   prompt,
   promptPlaceholder,
@@ -15281,8 +15615,8 @@ function ComposerShellPromptInput({
   onInterrupt
 }) {
   useI18n();
-  return /* @__PURE__ */ jsxs42("div", { className: `${promptRegionClassName} relative`, children: [
-    /* @__PURE__ */ jsx48(
+  return /* @__PURE__ */ jsxs46("div", { className: `${promptRegionClassName} relative`, children: [
+    /* @__PURE__ */ jsx52(
       "textarea",
       {
         "aria-label": translate("chat.prompt"),
@@ -15295,7 +15629,7 @@ function ComposerShellPromptInput({
         className: `${promptInputClassName} resize-y pb-10`
       }
     ),
-    /* @__PURE__ */ jsx48(
+    /* @__PURE__ */ jsx52(
       "button",
       {
         type: "button",
@@ -15304,7 +15638,7 @@ function ComposerShellPromptInput({
         onClick: () => void onInterrupt?.(),
         disabled: !canInterrupt,
         className: `absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${canInterrupt ? "border-rose-300/55 bg-rose-300/[0.14] text-rose-50 shadow-lg shadow-rose-950/20 hover:bg-rose-300/[0.22]" : "cursor-not-allowed border-stone-700/30 bg-stone-400/[0.02] text-stone-500/55 opacity-55"}`,
-        children: /* @__PURE__ */ jsx48(
+        children: /* @__PURE__ */ jsx52(
           "span",
           {
             "aria-hidden": "true",
@@ -15313,7 +15647,7 @@ function ComposerShellPromptInput({
         )
       }
     ),
-    /* @__PURE__ */ jsx48(
+    /* @__PURE__ */ jsx52(
       "button",
       {
         type: "submit",
@@ -15336,7 +15670,7 @@ function ComposerShellPromptInput({
 }
 
 // src/components/composer/useComposerPromptSlots.tsx
-import { jsx as jsx49 } from "react/jsx-runtime";
+import { jsx as jsx53 } from "react/jsx-runtime";
 function useComposerPromptSlots({
   isShellView,
   promptRef,
@@ -15386,7 +15720,7 @@ function useComposerPromptSlots({
   onShellPromptChange
 }) {
   return {
-    promptSlot: !isShellView ? /* @__PURE__ */ jsx49(
+    promptSlot: !isShellView ? /* @__PURE__ */ jsx53(
       ComposerPromptEditor,
       {
         promptRef,
@@ -15417,7 +15751,7 @@ function useComposerPromptSlots({
         onDrop: onPromptDrop
       }
     ) : null,
-    goalSlot: goalComposeMode && !isShellView ? /* @__PURE__ */ jsx49(
+    goalSlot: goalComposeMode && !isShellView ? /* @__PURE__ */ jsx53(
       ComposerGoalComposeCard,
       {
         tokenBudget: goalTokenBudget,
@@ -15425,7 +15759,7 @@ function useComposerPromptSlots({
         onTokenBudgetChange: onGoalTokenBudgetChange,
         onCancel: onCancelGoal
       }
-    ) : !isShellView ? /* @__PURE__ */ jsx49(
+    ) : !isShellView ? /* @__PURE__ */ jsx53(
       ComposerModeChips,
       {
         busy: settingsBusy || goalBusy,
@@ -15434,7 +15768,7 @@ function useComposerPromptSlots({
         goal: activeGoal && onPauseGoal ? { objective: activeGoal.objective, onPause: onPauseGoal, ...onOpenGoals ? { onOpen: onOpenGoals } : {} } : null
       }
     ) : null,
-    shellPromptSlot: isShellView ? /* @__PURE__ */ jsx49(
+    shellPromptSlot: isShellView ? /* @__PURE__ */ jsx53(
       ComposerShellPromptInput,
       {
         prompt,
@@ -15455,13 +15789,13 @@ function useComposerPromptSlots({
 }
 
 // src/components/composer/useComposerSettingsActions.ts
-import { useCallback as useCallback15, useEffect as useEffect30, useState as useState35 } from "react";
+import { useCallback as useCallback15, useEffect as useEffect30, useState as useState37 } from "react";
 function useComposerSettingsActions({
   collaborationMode,
   onUpdateSettings,
   closeMenu
 }) {
-  const [optimisticCollaborationMode, setOptimisticCollaborationMode] = useState35(null);
+  const [optimisticCollaborationMode, setOptimisticCollaborationMode] = useState37(null);
   const displayedCollaborationMode = optimisticCollaborationMode ?? collaborationMode;
   useEffect30(() => {
     setOptimisticCollaborationMode(null);
@@ -15792,7 +16126,7 @@ function useComposerToolbarProps({
 }
 
 // src/components/ThreadComposer.tsx
-import { Fragment as Fragment19, jsx as jsx50, jsxs as jsxs43 } from "react/jsx-runtime";
+import { Fragment as Fragment21, jsx as jsx54, jsxs as jsxs47 } from "react/jsx-runtime";
 function ThreadComposer({
   activeView,
   sendShortcut = "ctrlEnter",
@@ -15889,27 +16223,28 @@ function ThreadComposer({
   pendingPrompts = [],
   onSteerPendingPrompt,
   onCancelPendingPrompt,
-  pendingWakes = []
+  pendingWakes = [],
+  navSlot
 }) {
   const { locale: composerLocale } = useI18n();
-  const [openMenu, setOpenMenu] = useState36(null);
-  const [slashPanelView, setSlashPanelView] = useState36("root");
-  const [slashQuery, setSlashQuery] = useState36(null);
-  const [slashActive, setSlashActive] = useState36(0);
+  const [openMenu, setOpenMenu] = useState38(null);
+  const [slashPanelView, setSlashPanelView] = useState38("root");
+  const [slashQuery, setSlashQuery] = useState38(null);
+  const [slashActive, setSlashActive] = useState38(0);
   useEffect31(() => {
     if (openMenu !== "slash" && slashQuery !== null) setSlashQuery(null);
   }, [openMenu, slashQuery]);
-  const modelMenuOpened = useRef26(onModelMenuOpen);
+  const modelMenuOpened = useRef28(onModelMenuOpen);
   modelMenuOpened.current = onModelMenuOpen;
   useEffect31(() => {
     if (openMenu === "model") modelMenuOpened.current?.();
   }, [openMenu]);
-  const submitInFlightRef = useRef26(false);
-  const [sendFailure, setSendFailure] = useState36(null);
+  const submitInFlightRef = useRef28(false);
+  const [sendFailure, setSendFailure] = useState38(null);
   useEffect31(() => {
     if (!error) setSendFailure(null);
   }, [error]);
-  const [mcpPanelMode, setMcpPanelMode] = useState36("list");
+  const [mcpPanelMode, setMcpPanelMode] = useState38("list");
   const switching = modelPicker?.switching;
   const crossAgentFork = Boolean(switching?.fork && switching.agents.length > 1);
   const slashCapabilities = useMemo7(
@@ -15944,18 +16279,18 @@ function ThreadComposer({
     () => filterToolboxItemsForCapabilities(toolboxItems, slashCapabilities),
     [slashCapabilities, toolboxItems]
   );
-  const menuRef = useRef26(null);
-  const promptRef = useRef26(null);
-  const photoInputRef = useRef26(null);
-  const fileInputRef = useRef26(null);
-  const pendingSelectionRef = useRef26(
+  const menuRef = useRef28(null);
+  const promptRef = useRef28(null);
+  const photoInputRef = useRef28(null);
+  const fileInputRef = useRef28(null);
+  const pendingSelectionRef = useRef28(
     null
   );
-  const pendingInsertedAttachmentIdsRef = useRef26([]);
-  const selectionSnapshotRef = useRef26(
+  const pendingInsertedAttachmentIdsRef = useRef28([]);
+  const selectionSnapshotRef = useRef28(
     null
   );
-  const renderedPreviewSignatureRef = useRef26("");
+  const renderedPreviewSignatureRef = useRef28("");
   const isShellView = activeView === "shell";
   const touchKeyboard = useTouchKeyboard();
   const canToggleShellView = shellAvailable || isShellView;
@@ -15963,7 +16298,7 @@ function ThreadComposer({
     isShellView && shellControlState?.isMobileShell
   );
   const shellPromptLabel = shellControlState?.promptLabel ?? null;
-  const [isDragTargetActive, setIsDragTargetActive] = useState36(false);
+  const [isDragTargetActive, setIsDragTargetActive] = useState38(false);
   const {
     prompt,
     attachments,
@@ -16222,7 +16557,7 @@ function ThreadComposer({
     },
     [appendAttachments, dismissPromptFocus, onPickAttachment]
   );
-  const quoteCaretRef = useRef26(null);
+  const quoteCaretRef = useRef28(null);
   useEffect31(() => {
     const record = () => {
       const editor = promptRef.current;
@@ -16282,8 +16617,8 @@ ${current.prompt}` : text,
       end: nextCaret
     };
   }
-  const editorTextRef = useRef26(null);
-  const handlePromptInputRef = useRef26(() => {
+  const editorTextRef = useRef28(null);
+  const handlePromptInputRef = useRef28(() => {
   });
   const adoptEditorText = useCallback16(() => {
     requestAnimationFrame(() => handlePromptInputRef.current());
@@ -16786,7 +17121,7 @@ ${current.prompt}` : text,
     onCancelGoal: exitGoalComposeMode,
     onShellPromptChange: setPrompt
   });
-  return /* @__PURE__ */ jsx50(
+  return /* @__PURE__ */ jsx54(
     ComposerFrame,
     {
       activeView,
@@ -16811,11 +17146,12 @@ ${current.prompt}` : text,
       onSubmit: handleSubmit,
       formRef: menuRef,
       promptSlot,
-      cornerSlot: !isShellView && pendingWakes.length > 0 ? /* @__PURE__ */ jsx50(ComposerPendingWakes, { wakes: pendingWakes }) : null,
-      pendingQueueSlot: /* @__PURE__ */ jsxs43(Fragment19, { children: [
-        notice && !isShellView ? /* @__PURE__ */ jsx50("p", { className: "thread-composer-notice", role: "note", "data-testid": "composer-notice", children: notice }) : null,
-        uploadProgress ? /* @__PURE__ */ jsx50(ComposerUploadProgress, { progress: uploadProgress, onCancel: onCancelUpload }) : null,
-        !isShellView && pendingPrompts.length > 0 ? /* @__PURE__ */ jsx50(
+      cornerSlot: !isShellView && pendingWakes.length > 0 ? /* @__PURE__ */ jsx54(ComposerPendingWakes, { wakes: pendingWakes }) : null,
+      navSlot: isShellView ? null : navSlot,
+      pendingQueueSlot: /* @__PURE__ */ jsxs47(Fragment21, { children: [
+        notice && !isShellView ? /* @__PURE__ */ jsx54("p", { className: "thread-composer-notice", role: "note", "data-testid": "composer-notice", children: notice }) : null,
+        uploadProgress ? /* @__PURE__ */ jsx54(ComposerUploadProgress, { progress: uploadProgress, onCancel: onCancelUpload }) : null,
+        !isShellView && pendingPrompts.length > 0 ? /* @__PURE__ */ jsx54(
           ComposerPendingQueue,
           {
             prompts: pendingPrompts,
@@ -16825,7 +17161,7 @@ ${current.prompt}` : text,
           }
         ) : null
       ] }),
-      toolbarSlot: /* @__PURE__ */ jsx50(
+      toolbarSlot: /* @__PURE__ */ jsx54(
         ComposerToolbar,
         {
           ...toolbarProps,
@@ -16834,8 +17170,8 @@ ${current.prompt}` : text,
           onInterrupt,
           sendError: sendUnavailableReason && !isShellView ? (
             // The unavailable reason follows the greyed key (ui-principles §11).
-            /* @__PURE__ */ jsx50(ErrorMark, { kind: "unavailable", className: "composer-send-error", message: sendUnavailableReason })
-          ) : sendFailure && error ? /* @__PURE__ */ jsx50(
+            /* @__PURE__ */ jsx54(ErrorMark, { kind: "unavailable", className: "composer-send-error", message: sendUnavailableReason })
+          ) : sendFailure && error ? /* @__PURE__ */ jsx54(
             ErrorMark,
             {
               className: "composer-send-error",
@@ -16861,199 +17197,30 @@ ${current.prompt}` : text,
   );
 }
 
-// src/components/timeline/TokenUsageCost.tsx
-import { useRef as useRef27, useState as useState37 } from "react";
-import {
-  DollarSign,
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  Database,
-  Brain,
-  Save
-} from "lucide-react";
-
-// src/components/timeline/TokenMetricIcon.tsx
-import { Fragment as Fragment20, jsx as jsx51, jsxs as jsxs44 } from "react/jsx-runtime";
-function TokenMetricIcon({ speed = false }) {
-  return /* @__PURE__ */ jsx51("svg", { viewBox: "0 0 20 20", width: "14", height: "14", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", className: "thread-token-metric-icon", children: speed ? /* @__PURE__ */ jsxs44(Fragment20, { children: [
-    /* @__PURE__ */ jsx51("path", { d: "M1.5 6h4m-4 4h3m-2 4h3" }),
-    /* @__PURE__ */ jsx51("path", { d: "m12 3.5 5.5 3.25v6.5L12 16.5l-5.5-3.25v-6.5Z" }),
-    /* @__PURE__ */ jsx51("path", { d: "m13 7.5-2 3h3l-2 3" })
-  ] }) : /* @__PURE__ */ jsxs44(Fragment20, { children: [
-    /* @__PURE__ */ jsx51("path", { d: "m10 2.5 7 4-7 4-7-4Z" }),
-    /* @__PURE__ */ jsx51("path", { d: "m3 10 7 4 7-4M3 13.5l7 4 7-4" })
-  ] }) });
-}
-
-// src/components/timeline/TokenUsageCost.tsx
-import { Fragment as Fragment21, jsx as jsx52, jsxs as jsxs45 } from "react/jsx-runtime";
-function TokenUsageCost({
-  usage,
-  price,
-  readOnly = false,
-  costLabel = translate("chat.aPICost"),
-  detailsNote,
-  tooltipZIndex = 80
-}) {
-  useI18n();
-  const [detailsOpen, setDetailsOpen] = useState37(false);
-  const openAtPointerDown = useRef27(false);
-  const uncachedInput = usage ? Math.max(
-    0,
-    usage.inputTokens - usage.cachedInputTokens - (usage.cacheWriteInputTokens ?? 0)
-  ) : 0;
-  const reasoning = usage ? Math.min(usage.outputTokens, usage.reasoningOutputTokens ?? 0) : 0;
-  const reasoningUsd = usage?.outputTokens && price ? price.outputUsd * reasoning / usage.outputTokens : 0;
-  const hasPrice = price && Number.isFinite(price.totalUsd) && price.totalUsd >= 0;
-  const details = usage ? [
-    {
-      label: translate("chat.uncachedInput"),
-      icon: ArrowDownToLine,
-      value: uncachedInput,
-      usd: price?.inputUsd
-    },
-    {
-      label: translate("chat.cacheRead"),
-      icon: Database,
-      value: usage.cachedInputTokens,
-      usd: price?.cachedInputUsd
-    },
-    ...usage.cacheWriteInputTokens ? [{
-      label: translate("chat.cacheWrite"),
-      icon: Save,
-      value: usage.cacheWriteInputTokens,
-      usd: price?.cacheWriteInputUsd
-    }] : [],
-    {
-      label: translate("chat.output"),
-      icon: ArrowUpFromLine,
-      value: usage.outputTokens - reasoning,
-      usd: price ? price.outputUsd - reasoningUsd : void 0
-    },
-    ...usage.reasoningOutputTokens > 0 ? [
-      {
-        label: translate("chat.reasoning"),
-        icon: Brain,
-        value: reasoning,
-        usd: price ? reasoningUsd : void 0
-      }
-    ] : []
-  ] : [];
-  return /* @__PURE__ */ jsx52("span", { className: "thread-usage-cost", children: hasPrice && readOnly ? /* @__PURE__ */ jsx52("span", { className: "thread-turn-usage-price", children: formatCompactUsd(price.totalUsd) }) : hasPrice || usage && usage.totalTokens > 0 ? /* @__PURE__ */ jsxs45(Tooltip, { open: detailsOpen, onOpenChange: setDetailsOpen, children: [
-    /* @__PURE__ */ jsx52(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx52(
-      "button",
-      {
-        type: "button",
-        className: hasPrice ? "thread-turn-usage-price" : "thread-turn-usage-unavailable",
-        "aria-label": translate("chat.showTokenDetails", { value1: hasPrice ? `${costLabel} ${formatCompactUsd(price.totalUsd)}` : usage ? translate("chat.inputTokensPriceUnknown", { value: formatCompactTokenCount(usage.totalTokens) }) : translate("chat.aPIPriceUnavailable") }),
-        "aria-expanded": detailsOpen,
-        onPointerDown: () => {
-          openAtPointerDown.current = detailsOpen;
-        },
-        onClick: (event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          const pointer = event.detail !== 0;
-          setDetailsOpen(
-            (open) => !(pointer ? openAtPointerDown.current : open)
-          );
-        },
-        children: hasPrice ? formatCompactUsd(price.totalUsd) : usage ? /* @__PURE__ */ jsxs45(Fragment21, { children: [
-          /* @__PURE__ */ jsx52(TokenMetricIcon, {}),
-          formatCompactTokenCount(usage.totalTokens)
-        ] }) : translate("chat.priceUnavailable")
-      }
-    ) }),
-    /* @__PURE__ */ jsxs45(
-      TooltipContent,
-      {
-        side: "top",
-        sideOffset: 6,
-        collisionPadding: 12,
-        className: "thread-usage-details",
-        style: {
-          zIndex: tooltipZIndex,
-          maxWidth: "calc(100vw - 24px)"
-        },
-        children: [
-          /* @__PURE__ */ jsxs45("div", { style: { display: "flex", gap: 12, alignItems: "center", marginBottom: 6 }, children: [
-            /* @__PURE__ */ jsx52(DollarSign, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx52("span", { children: costLabel }),
-            /* @__PURE__ */ jsx52("span", { style: { marginLeft: "auto", fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: hasPrice ? formatCompactUsd(price.totalUsd) : translate("chat.priceUnknownShort") })
-          ] }),
-          usage && /* @__PURE__ */ jsxs45("div", { className: "thread-usage-details-total", style: { display: "flex", justifyContent: "space-between", gap: 12, paddingBottom: 8, marginBottom: 8 }, children: [
-            /* @__PURE__ */ jsx52("span", { children: translate("chat.totalInput") }),
-            /* @__PURE__ */ jsx52("span", { "aria-label": translate("chat.tokens", { value1: translate("chat.totalInput"), value2: usage.inputTokens.toLocaleString(getLocale()) }), title: usage.inputTokens.toLocaleString(getLocale()), style: { fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: formatCompactTokenCount(usage.inputTokens) })
-          ] }),
-          /* @__PURE__ */ jsx52(
-            "div",
-            {
-              style: {
-                display: "grid",
-                // No price: no cost column, rather than a column of dashes.
-                gridTemplateColumns: hasPrice ? "16px minmax(0, 1fr) auto auto" : "16px minmax(0, 1fr) auto",
-                gap: "6px 8px",
-                alignItems: "center",
-                fontVariantNumeric: "tabular-nums"
-              },
-              children: details.map(({ label, icon: Icon, value, usd }) => /* @__PURE__ */ jsxs45("span", { style: { display: "contents" }, children: [
-                /* @__PURE__ */ jsx52(Icon, { size: 14, "aria-hidden": "true" }),
-                /* @__PURE__ */ jsxs45("span", { children: [
-                  label,
-                  Icon === Save && usage?.cacheWriteOneHourInputTokens === usage?.cacheWriteInputTokens && usage?.cacheWriteOneHourInputTokens ? /* @__PURE__ */ jsx52("small", { style: { opacity: 0.65, marginLeft: 4 }, children: "1h" }) : null
-                ] }),
-                /* @__PURE__ */ jsx52(
-                  "span",
-                  {
-                    "aria-label": translate("chat.tokens", { value1: label, value2: value.toLocaleString(getLocale()) }),
-                    title: `${label}: ${value.toLocaleString(getLocale())}`,
-                    style: { textAlign: "right", whiteSpace: "nowrap" },
-                    children: formatCompactTokenCount(value)
-                  }
-                ),
-                hasPrice ? /* @__PURE__ */ jsx52(
-                  "span",
-                  {
-                    "aria-label": translate("chat.cost", { value1: label }),
-                    title: Icon === Brain ? translate("chat.includedInOutputChargesNotAnAdditional") : void 0,
-                    style: { textAlign: "right", whiteSpace: "nowrap" },
-                    children: usd == null ? "\u2014" : formatCompactUsd(usd)
-                  }
-                ) : null
-              ] }, label))
-            }
-          ),
-          detailsNote ? /* @__PURE__ */ jsx52("p", { className: "mt-2 max-w-xs text-xs", children: detailsNote }) : null
-        ]
-      }
-    )
-  ] }) : null });
-}
-
 // src/components/SettingsDialog.tsx
-import { useEffect as useEffect32, useRef as useRef29 } from "react";
+import { useEffect as useEffect32, useRef as useRef30 } from "react";
 
 // src/components/SettingsPanels.tsx
 import { UserRound } from "lucide-react";
-import { useId as useId5, useLayoutEffect as useLayoutEffect15, useRef as useRef28, useState as useState38 } from "react";
-import { jsx as jsx53, jsxs as jsxs46 } from "react/jsx-runtime";
+import { useId as useId5, useLayoutEffect as useLayoutEffect15, useRef as useRef29, useState as useState39 } from "react";
+import { jsx as jsx55, jsxs as jsxs48 } from "react/jsx-runtime";
 function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, scroll }) {
   useI18n();
-  const [ownSelected, setOwnSelected] = useState38(initialId ?? sections[0]?.id);
+  const [ownSelected, setOwnSelected] = useState39(initialId ?? sections[0]?.id);
   const selected = selectedId ?? ownSelected;
   const setSelected = (id) => {
     if (scroll) scroll.current = 0;
     setOwnSelected(id);
     onSelect?.(id);
   };
-  const panel = useRef28(null);
+  const panel = useRef29(null);
   useLayoutEffect15(() => {
     if (scroll?.current && panel.current) panel.current.scrollTop = scroll.current;
   }, [scroll]);
   const scope = useId5();
   const active = sections.find((section) => section.id === selected) ?? sections[0];
-  const nav = useRef28(null);
-  const [overflow, setOverflow] = useState38({ before: false, after: 0, middle: 0 });
+  const nav = useRef29(null);
+  const [overflow, setOverflow] = useState39({ before: false, after: 0, middle: 0 });
   useLayoutEffect15(() => {
     const element = nav.current;
     if (!element) return;
@@ -17087,8 +17254,8 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
     else if (own.right > box.right - 44) element.scrollLeft += own.right - box.right + 52;
   }, [active?.id]);
   if (!active) return null;
-  return /* @__PURE__ */ jsxs46("div", { className: "settings-workspace", children: [
-    /* @__PURE__ */ jsx53(
+  return /* @__PURE__ */ jsxs48("div", { className: "settings-workspace", children: [
+    /* @__PURE__ */ jsx55(
       "nav",
       {
         ref: nav,
@@ -17097,7 +17264,7 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
         "aria-label": translate("settings.settingsCategories"),
         "data-more-before": overflow.before || void 0,
         "data-more-after": overflow.after > 0 || void 0,
-        children: sections.map((section, index) => /* @__PURE__ */ jsxs46(
+        children: sections.map((section, index) => /* @__PURE__ */ jsxs48(
           "button",
           {
             type: "button",
@@ -17119,15 +17286,15 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
               document.getElementById(`${scope}-${sections[next].id}`)?.focus();
             },
             children: [
-              /* @__PURE__ */ jsx53("span", { children: section.label }),
-              section.account && /* @__PURE__ */ jsx53("span", { className: "settings-account-mark", title: translate("settings.accountScope"), "aria-label": translate("settings.accountScope"), children: /* @__PURE__ */ jsx53(UserRound, { size: 13, "aria-hidden": "true" }) })
+              /* @__PURE__ */ jsx55("span", { children: section.label }),
+              section.account && /* @__PURE__ */ jsx55("span", { className: "settings-account-mark", title: translate("settings.accountScope"), "aria-label": translate("settings.accountScope"), children: /* @__PURE__ */ jsx55(UserRound, { size: 13, "aria-hidden": "true" }) })
             ]
           },
           section.id
         ))
       }
     ),
-    overflow.after > 0 && /* @__PURE__ */ jsxs46(
+    overflow.after > 0 && /* @__PURE__ */ jsxs48(
       "button",
       {
         type: "button",
@@ -17143,7 +17310,7 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
         ]
       }
     ),
-    /* @__PURE__ */ jsxs46(
+    /* @__PURE__ */ jsxs48(
       "section",
       {
         ref: panel,
@@ -17156,9 +17323,9 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
           scroll.current = event.currentTarget.scrollTop;
         } : void 0,
         children: [
-          /* @__PURE__ */ jsxs46("header", { className: "settings-panel-heading", children: [
-            /* @__PURE__ */ jsx53("h3", { children: active.label }),
-            active.description && /* @__PURE__ */ jsx53("p", { children: active.description })
+          /* @__PURE__ */ jsxs48("header", { className: "settings-panel-heading", children: [
+            /* @__PURE__ */ jsx55("h3", { children: active.label }),
+            active.description && /* @__PURE__ */ jsx55("p", { children: active.description })
           ] }),
           active.content
         ]
@@ -17169,15 +17336,15 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
 }
 
 // src/components/SettingsDialog.tsx
-import { jsx as jsx54, jsxs as jsxs47 } from "react/jsx-runtime";
+import { jsx as jsx56, jsxs as jsxs49 } from "react/jsx-runtime";
 function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, extraContent, title, description, initialId = "preferences", section, onSectionChange, panelScroll, body, dialogClassName, overlayClassName, contentProps, ...rootProps }) {
   useI18n();
   const open = rootProps.open !== false;
   const hasTabs = body === void 0 && sections.length > 0;
   const sheet = useSheetViewport(open);
-  const dialogRef = useRef29(null);
-  const wasOpenRef = useRef29(false);
-  const needsInitialFocusRef = useRef29(false);
+  const dialogRef = useRef30(null);
+  const wasOpenRef = useRef30(false);
+  const needsInitialFocusRef = useRef30(false);
   if (open && !wasOpenRef.current) {
     needsInitialFocusRef.current = true;
   }
@@ -17199,9 +17366,9 @@ function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, extraCon
       selectedTab.focus();
     }
   }, [open, hasTabs]);
-  return /* @__PURE__ */ jsxs47(Dialog, { ...rootProps, children: [
-    trigger && /* @__PURE__ */ jsx54(DialogTrigger, { asChild: true, children: trigger }),
-    /* @__PURE__ */ jsxs47(
+  return /* @__PURE__ */ jsxs49(Dialog, { ...rootProps, children: [
+    trigger && /* @__PURE__ */ jsx56(DialogTrigger, { asChild: true, children: trigger }),
+    /* @__PURE__ */ jsxs49(
       DialogContent,
       {
         ...contentProps,
@@ -17226,12 +17393,12 @@ function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, extraCon
         className: cn("thread-graph-settings-dialog thread-graph-dialog matter-settings-dialog", dialogClassName),
         overlayClassName: cn("matter-settings-overlay", overlayClassName),
         children: [
-          /* @__PURE__ */ jsxs47(DialogHeader, { children: [
-            /* @__PURE__ */ jsx54(DialogTitle, { children: title ?? translate("files.settings") }),
-            /* @__PURE__ */ jsx54(DialogDescription, { children: description ?? translate("files.yourWorkspaceConnectedDeviceAndPersonalPreferences") })
+          /* @__PURE__ */ jsxs49(DialogHeader, { children: [
+            /* @__PURE__ */ jsx56(DialogTitle, { children: title ?? translate("files.settings") }),
+            /* @__PURE__ */ jsx56(DialogDescription, { children: description ?? translate("files.yourWorkspaceConnectedDeviceAndPersonalPreferences") })
           ] }),
           extraContent,
-          body !== void 0 ? body : /* @__PURE__ */ jsx54(SettingsPanels, { sections, initialId, selected: section, onSelect: onSectionChange, scroll: panelScroll })
+          body !== void 0 ? body : /* @__PURE__ */ jsx56(SettingsPanels, { sections, initialId, selected: section, onSelect: onSectionChange, scroll: panelScroll })
         ]
       }
     )
@@ -17239,7 +17406,7 @@ function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, extraCon
 }
 
 // src/components/ThreadWorkspaceLayout.tsx
-import { useEffect as useEffect40, useId as useId7, useMemo as useMemo10, useRef as useRef40, useState as useState50 } from "react";
+import { useEffect as useEffect40, useId as useId7, useMemo as useMemo10, useRef as useRef41, useState as useState51 } from "react";
 import {
   ArrowLeft as ArrowLeft3,
   ChevronsLeft,
@@ -17474,14 +17641,14 @@ import {
   useEffect as useEffect35,
   useId as useId6,
   useMemo as useMemo8,
-  useRef as useRef32,
-  useState as useState42
+  useRef as useRef33,
+  useState as useState43
 } from "react";
 import { ChevronLeft, FolderOpen as FolderOpen2, Maximize2 as Maximize23, Minus, X as X8 } from "lucide-react";
 
 // src/components/ThreadOpeningIndicator.tsx
-import { useRef as useRef30 } from "react";
-import { jsx as jsx55, jsxs as jsxs48 } from "react/jsx-runtime";
+import { useRef as useRef31 } from "react";
+import { jsx as jsx57, jsxs as jsxs50 } from "react/jsx-runtime";
 function ThreadOpeningBar({
   active,
   label,
@@ -17490,7 +17657,7 @@ function ThreadOpeningBar({
   useI18n();
   if (!active) return null;
   const statusLabel4 = label ?? translate("workbench.openingThread");
-  return /* @__PURE__ */ jsxs48(
+  return /* @__PURE__ */ jsxs50(
     "div",
     {
       className: `thread-opening-bar${className ? ` ${className}` : ""}`,
@@ -17499,8 +17666,8 @@ function ThreadOpeningBar({
       "aria-busy": "true",
       "data-testid": "thread-opening-bar",
       children: [
-        /* @__PURE__ */ jsx55("span", { className: "thread-opening-bar-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx55("span", { className: "thread-opening-bar-fill" }) }),
-        /* @__PURE__ */ jsx55(
+        /* @__PURE__ */ jsx57("span", { className: "thread-opening-bar-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx57("span", { className: "thread-opening-bar-fill" }) }),
+        /* @__PURE__ */ jsx57(
           "span",
           {
             className: "thread-opening-bar-static",
@@ -17521,14 +17688,14 @@ function ThreadRefreshingBanner({
   useI18n();
   if (!active) return null;
   const statusLabel4 = label ?? translate("chat.refreshingThread");
-  return /* @__PURE__ */ jsxs48(
+  return /* @__PURE__ */ jsxs50(
     "div",
     {
       className: "thread-refreshing-banner",
       "data-testid": "thread-refreshing-banner",
       children: [
-        /* @__PURE__ */ jsx55("span", { className: "thread-opening-bar-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx55("span", { className: "thread-opening-bar-fill" }) }),
-        /* @__PURE__ */ jsxs48(
+        /* @__PURE__ */ jsx57("span", { className: "thread-opening-bar-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx57("span", { className: "thread-opening-bar-fill" }) }),
+        /* @__PURE__ */ jsxs50(
           "span",
           {
             className: "thread-refreshing-pill",
@@ -17537,8 +17704,8 @@ function ThreadRefreshingBanner({
             "aria-busy": "true",
             "data-testid": "thread-refreshing-indicator",
             children: [
-              /* @__PURE__ */ jsx55("span", { className: "thread-opening-ring", "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx55("span", { children: statusLabel4 })
+              /* @__PURE__ */ jsx57("span", { className: "thread-opening-ring", "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx57("span", { children: statusLabel4 })
             ]
           }
         )
@@ -17551,7 +17718,7 @@ function ThreadOpeningSkeleton({
   label
 }) {
   useI18n();
-  const rootRef = useRef30(null);
+  const rootRef = useRef31(null);
   useAgentArt(rootRef, [meta?.agent]);
   const title = meta?.title?.trim() ? displayThreadTitle(meta.title) : null;
   const agentDisplay = meta?.agentName?.trim() || (meta?.agent ? themeAgentName(meta.agent) : null);
@@ -17564,13 +17731,13 @@ function ThreadOpeningSkeleton({
     statusText
   ].filter(Boolean).join(" \xB7 ");
   const statusLabel4 = label ?? translate("workbench.openingThread");
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx57(
     "div",
     {
       ref: rootRef,
       className: "thread-graph-scroll-container thread-opening-scroll min-h-0 flex-1 overflow-y-auto",
       "data-testid": "thread-scroll-container",
-      children: /* @__PURE__ */ jsxs48(
+      children: /* @__PURE__ */ jsxs50(
         "div",
         {
           className: "thread-loading-indicator thread-opening-skeleton",
@@ -17579,37 +17746,37 @@ function ThreadOpeningSkeleton({
           "aria-busy": "true",
           "data-testid": "thread-loading-skeleton",
           children: [
-            /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-header", children: [
-              /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-title-row", children: [
-                meta?.agent ? /* @__PURE__ */ jsx55(AgentChip, { agent: meta.agent }) : null,
-                meta?.status ? /* @__PURE__ */ jsx55(StatusMark, { status: meta.status }) : null,
-                title ? /* @__PURE__ */ jsx55("h2", { className: "thread-opening-skeleton-title", children: title }) : /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-title-bar", "aria-hidden": "true" })
+            /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-header", children: [
+              /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-title-row", children: [
+                meta?.agent ? /* @__PURE__ */ jsx57(AgentChip, { agent: meta.agent }) : null,
+                meta?.status ? /* @__PURE__ */ jsx57(StatusMark, { status: meta.status }) : null,
+                title ? /* @__PURE__ */ jsx57("h2", { className: "thread-opening-skeleton-title", children: title }) : /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-title-bar", "aria-hidden": "true" })
               ] }),
-              subtitle ? /* @__PURE__ */ jsx55("p", { className: "thread-opening-skeleton-meta", children: subtitle }) : /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-meta-bar", "aria-hidden": "true" }),
-              /* @__PURE__ */ jsxs48("span", { className: "thread-loading-caption thread-opening-skeleton-status", children: [
-                /* @__PURE__ */ jsx55("span", { className: "thread-loading-ring", "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx55("span", { children: statusLabel4 })
+              subtitle ? /* @__PURE__ */ jsx57("p", { className: "thread-opening-skeleton-meta", children: subtitle }) : /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-meta-bar", "aria-hidden": "true" }),
+              /* @__PURE__ */ jsxs50("span", { className: "thread-loading-caption thread-opening-skeleton-status", children: [
+                /* @__PURE__ */ jsx57("span", { className: "thread-loading-ring", "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx57("span", { children: statusLabel4 })
               ] })
             ] }),
-            /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-turns", "aria-hidden": "true", children: [
-              /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-turn", children: [
-                /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-prompt", children: [
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-72" }),
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-44" })
+            /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-turns", "aria-hidden": "true", children: [
+              /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-turn", children: [
+                /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-prompt", children: [
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-72" }),
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-44" })
                 ] }),
-                /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-reply", children: [
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-step thread-opening-w-36" }),
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-92" }),
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-80" }),
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-56" })
+                /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-reply", children: [
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-step thread-opening-w-36" }),
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-92" }),
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-80" }),
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-56" })
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-turn", children: [
-                /* @__PURE__ */ jsx55("div", { className: "thread-opening-skeleton-prompt is-short", children: /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-52" }) }),
-                /* @__PURE__ */ jsxs48("div", { className: "thread-opening-skeleton-reply", children: [
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-step thread-opening-w-28" }),
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-86" }),
-                  /* @__PURE__ */ jsx55("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-64" })
+              /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-turn", children: [
+                /* @__PURE__ */ jsx57("div", { className: "thread-opening-skeleton-prompt is-short", children: /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-52" }) }),
+                /* @__PURE__ */ jsxs50("div", { className: "thread-opening-skeleton-reply", children: [
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-skeleton-step thread-opening-w-28" }),
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-86" }),
+                  /* @__PURE__ */ jsx57("span", { className: "product-skeleton thread-opening-skeleton-bar thread-opening-w-64" })
                 ] })
               ] })
             ] })
@@ -17621,7 +17788,7 @@ function ThreadOpeningSkeleton({
 }
 
 // src/components/workbench/presentation.ts
-import { useCallback as useCallback17, useEffect as useEffect33, useRef as useRef31, useState as useState39 } from "react";
+import { useCallback as useCallback17, useEffect as useEffect33, useRef as useRef32, useState as useState40 } from "react";
 var defaultPresentation = {
   referenceId: null,
   mode: "focus",
@@ -17691,11 +17858,11 @@ function write(scope, value, patch) {
   }
 }
 function useWorkbenchPresentation(scope, contextKey = null) {
-  const owner = useRef31({ scope, contextKey });
+  const owner = useRef32({ scope, contextKey });
   if (owner.current.scope !== scope || owner.current.contextKey !== contextKey)
     owner.current = { scope, contextKey };
   const generation = owner.current;
-  const [stored, setStored] = useState39(() => ({
+  const [stored, setStored] = useState40(() => ({
     generation,
     value: read(scope),
     storageFailed: false,
@@ -17739,9 +17906,9 @@ function useWorkbenchPresentation(scope, contextKey = null) {
 }
 
 // src/components/workbench/useTerminalKeyboardInset.ts
-import { useEffect as useEffect34, useState as useState40 } from "react";
+import { useEffect as useEffect34, useState as useState41 } from "react";
 function useTerminalKeyboardInset(root, enabled) {
-  const [inset3, setInset] = useState40(0);
+  const [inset3, setInset] = useState41(0);
   useEffect34(() => {
     const node = root.current;
     if (!enabled || !node) {
@@ -17785,7 +17952,7 @@ function useTerminalKeyboardInset(root, enabled) {
 }
 
 // src/components/workbench/toolPanel.ts
-import { useCallback as useCallback18, useState as useState41 } from "react";
+import { useCallback as useCallback18, useState as useState42 } from "react";
 var STORAGE_KEY = "remote-codex.terminal-panel.v1";
 var DEFAULT_PREFERENCE = { height: null, maximized: false, collapsed: false };
 function readPreference() {
@@ -17813,7 +17980,7 @@ function clampToolPanelHeight(height, columnHeight, compact) {
   return Math.round(Math.max(bounds.min, Math.min(bounds.max, height ?? bounds.preferred)));
 }
 function useWorkbenchToolPanel() {
-  const [preference, setPreference] = useState41(readPreference);
+  const [preference, setPreference] = useState42(readPreference);
   const update = useCallback18((patch, persist = true) => {
     setPreference((current) => {
       const next = { ...current, ...patch };
@@ -17830,7 +17997,7 @@ function useWorkbenchToolPanel() {
 }
 
 // src/components/workbench/WorkbenchPanels.tsx
-import { jsx as jsx56, jsxs as jsxs49 } from "react/jsx-runtime";
+import { jsx as jsx58, jsxs as jsxs51 } from "react/jsx-runtime";
 function WorkbenchPanels({
   options: o,
   children: children2,
@@ -17842,12 +18009,12 @@ function WorkbenchPanels({
   const ownToolPanel = useWorkbenchToolPanel();
   const toolPanel = sharedToolPanel ?? ownToolPanel;
   const { mode, referenceId, ratio } = o.presentation;
-  const root = useRef32(null);
-  const [compact, setCompact] = useState42(() => window.innerWidth < 1e3);
-  const [mobileView, setMobileView] = useState42(
+  const root = useRef33(null);
+  const [compact, setCompact] = useState43(() => window.innerWidth < 1e3);
+  const [mobileView, setMobileView] = useState43(
     "primary"
   );
-  const previousMode = useRef32(mode);
+  const previousMode = useRef33(mode);
   useEffect35(() => {
     if (previousMode.current !== mode) {
       const before = previousMode.current;
@@ -17860,18 +18027,18 @@ function WorkbenchPanels({
   useEffect35(() => {
     if (o.revealReference) setMobileView("reference");
   }, [o.revealReference]);
-  const [filesVisited, setFilesVisited] = useState42(mode === "files");
+  const [filesVisited, setFilesVisited] = useState43(mode === "files");
   const toolsOpen = Boolean(o.toolsOpen);
   const keyboardInset = useTerminalKeyboardInset(root, compact && toolsOpen);
-  const [toolsVisited, setToolsVisited] = useState42(toolsOpen);
+  const [toolsVisited, setToolsVisited] = useState43(toolsOpen);
   useEffect35(() => {
     if (toolsOpen) setToolsVisited(true);
   }, [toolsOpen]);
-  const mainColumn = useRef32(null);
-  const [columnHeight, setColumnHeight] = useState42(0);
-  const panelDrag = useRef32(null);
-  const drag = useRef32(null);
-  const [drawerWidth, setDrawerWidth] = useState42(() => {
+  const mainColumn = useRef33(null);
+  const [columnHeight, setColumnHeight] = useState43(0);
+  const panelDrag = useRef33(null);
+  const drag = useRef33(null);
+  const [drawerWidth, setDrawerWidth] = useState43(() => {
     try {
       const saved = Number(localStorage.getItem("remote-codex.explorer-width"));
       return Number.isFinite(saved) && saved > 0 ? Math.max(360, saved) : 560;
@@ -17879,8 +18046,8 @@ function WorkbenchPanels({
       return 560;
     }
   });
-  const [rootWidth, setRootWidth] = useState42(window.innerWidth);
-  const drawerDrag = useRef32(null);
+  const [rootWidth, setRootWidth] = useState43(window.innerWidth);
+  const drawerDrag = useRef33(null);
   const conversationMin = splitShown(o.presentation) ? 725 : 280;
   const drawerMax = Math.max(360, rootWidth - conversationMin);
   const visibleDrawerWidth = Math.min(drawerWidth, drawerMax);
@@ -17892,7 +18059,7 @@ function WorkbenchPanels({
     } catch {
     }
   };
-  const drawerResizeHandle = (docked = !compact) => docked && /* @__PURE__ */ jsx56(
+  const drawerResizeHandle = (docked = !compact) => docked && /* @__PURE__ */ jsx58(
     "div",
     {
       role: "separator",
@@ -17930,7 +18097,7 @@ function WorkbenchPanels({
       }
     }
   );
-  const [lastReveal, setLastReveal] = useState42(revealExplorer);
+  const [lastReveal, setLastReveal] = useState43(revealExplorer);
   useEffect35(() => {
     if (lastReveal !== revealExplorer) {
       setLastReveal(revealExplorer);
@@ -17972,7 +18139,7 @@ function WorkbenchPanels({
     close: () => o.onCloseTools?.()
   };
   const resizePanel = (height, persist) => toolPanel.update({ height: clampToolPanelHeight(height, columnHeight, compact) }, persist);
-  const panelSash = /* @__PURE__ */ jsx56(
+  const panelSash = /* @__PURE__ */ jsx58(
     "div",
     {
       role: "separator",
@@ -18034,10 +18201,10 @@ function WorkbenchPanels({
   const inspectorShown = inspector?.id ?? null;
   const inspectorDocked = rootWidth >= 640;
   const inspectorCovers = Boolean(inspector) && !inspectorDocked;
-  const inspectorRef = useRef32(null);
-  const inspectorOpener = useRef32(null);
+  const inspectorRef = useRef33(null);
+  const inspectorOpener = useRef33(null);
   const inspectorTitleId = useId6();
-  const shownBefore = useRef32(inspectorShown);
+  const shownBefore = useRef33(inspectorShown);
   useEffect35(() => {
     const before = shownBefore.current;
     shownBefore.current = inspectorShown;
@@ -18053,12 +18220,12 @@ function WorkbenchPanels({
       if (focusLost && opener?.isConnected) opener.focus({ preventScroll: true });
     }
   }, [inspectorShown]);
-  const [filesMinimized, setFilesMinimized] = useState42(false);
+  const [filesMinimized, setFilesMinimized] = useState43(false);
   useEffect35(() => {
     if (mode !== "files" || compact) setFilesMinimized(false);
   }, [mode, compact]);
   const paneSwitchEnabled = compact && showThread;
-  const [switchClaims, setSwitchClaims] = useState42({ primary: 0, reference: 0 });
+  const [switchClaims, setSwitchClaims] = useState43({ primary: 0, reference: 0 });
   const claimSwitch = useCallback19((pane) => {
     setSwitchClaims((current) => ({ ...current, [pane]: current[pane] + 1 }));
     return () => setSwitchClaims((current) => ({ ...current, [pane]: current[pane] - 1 }));
@@ -18079,11 +18246,11 @@ function WorkbenchPanels({
     onPaneSwitchChange(paneSwitches?.primary ?? null);
     return () => onPaneSwitchChange(null);
   }, [onPaneSwitchChange, paneSwitches]);
-  const paneSwitchFallback = (pane) => paneSwitches && mobileView === pane && switchClaims[pane] === 0 && /* @__PURE__ */ jsxs49("div", { className: "workbench-pane-switch-fallback", children: [
-    /* @__PURE__ */ jsx56(WorkbenchPaneSwitchButton, { target: "primary", value: paneSwitches[pane] }),
-    /* @__PURE__ */ jsx56(WorkbenchPaneSwitchButton, { target: "reference", value: paneSwitches[pane] })
+  const paneSwitchFallback = (pane) => paneSwitches && mobileView === pane && switchClaims[pane] === 0 && /* @__PURE__ */ jsxs51("div", { className: "workbench-pane-switch-fallback", children: [
+    /* @__PURE__ */ jsx58(WorkbenchPaneSwitchButton, { target: "primary", value: paneSwitches[pane] }),
+    /* @__PURE__ */ jsx58(WorkbenchPaneSwitchButton, { target: "reference", value: paneSwitches[pane] })
   ] });
-  const historyHandlers = useRef32({
+  const historyHandlers = useRef33({
     presentation: o.presentation,
     onFocusPane: o.onFocusPane,
     onPresentationChange: o.onPresentationChange,
@@ -18131,7 +18298,7 @@ function WorkbenchPanels({
       }
     };
   }, [compact, mobileView, showReference, mode, referenceId, o.toolsOpen, inspectorCovers]);
-  return /* @__PURE__ */ jsxs49(
+  return /* @__PURE__ */ jsxs51(
     "div",
     {
       ref: root,
@@ -18141,15 +18308,15 @@ function WorkbenchPanels({
       "data-inspector-covers": inspectorCovers || void 0,
       style: { "--primary-ratio": `${ratio}%`, "--workbench-tool-width": `${visibleDrawerWidth}px`, paddingBottom: keyboardInset || void 0 },
       children: [
-        /* @__PURE__ */ jsx56(ThreadOpeningBar, { active: Boolean(o.openingActive) }),
-        o.storageFailed && /* @__PURE__ */ jsx56("p", { role: "status", className: "workbench-persistence-notice", children: translate("workbench.layoutSessionOnly") }),
-        compact && showReference && !showThread && /* @__PURE__ */ jsxs49(
+        /* @__PURE__ */ jsx58(ThreadOpeningBar, { active: Boolean(o.openingActive) }),
+        o.storageFailed && /* @__PURE__ */ jsx58("p", { role: "status", className: "workbench-persistence-notice", children: translate("workbench.layoutSessionOnly") }),
+        compact && showReference && !showThread && /* @__PURE__ */ jsxs51(
           "nav",
           {
             className: "workbench-mobile-views",
             "aria-label": translate("workbench.panelViews"),
             children: [
-              /* @__PURE__ */ jsx56(
+              /* @__PURE__ */ jsx58(
                 "button",
                 {
                   "aria-pressed": mobileView === "primary",
@@ -18160,7 +18327,7 @@ function WorkbenchPanels({
                   children: o.primaryTitle
                 }
               ),
-              /* @__PURE__ */ jsx56(
+              /* @__PURE__ */ jsx58(
                 "button",
                 {
                   "aria-pressed": mobileView === "reference",
@@ -18174,15 +18341,15 @@ function WorkbenchPanels({
             ]
           }
         ),
-        /* @__PURE__ */ jsxs49("div", { className: "workbench-content", children: [
-          /* @__PURE__ */ jsxs49("div", { ref: mainColumn, className: `workbench-main-column ${o.toolsOpen && panelFills ? "has-maximized-panel" : ""}`, children: [
-            /* @__PURE__ */ jsxs49(
+        /* @__PURE__ */ jsxs51("div", { className: "workbench-content", children: [
+          /* @__PURE__ */ jsxs51("div", { ref: mainColumn, className: `workbench-main-column ${o.toolsOpen && panelFills ? "has-maximized-panel" : ""}`, children: [
+            /* @__PURE__ */ jsxs51(
               "div",
               {
                 className: `workbench-pane-grid ${showReference ? "has-reference" : ""}`,
                 inert: o.toolsOpen && panelFills ? true : void 0,
                 children: [
-                  /* @__PURE__ */ jsxs49(
+                  /* @__PURE__ */ jsxs51(
                     "section",
                     {
                       className: "workbench-primary matter-chat",
@@ -18198,12 +18365,12 @@ function WorkbenchPanels({
                       },
                       hidden: compact && showReference && mobileView !== "primary",
                       children: [
-                        /* @__PURE__ */ jsx56(WorkbenchPaneSwitchContext.Provider, { value: paneSwitches?.primary ?? null, children: /* @__PURE__ */ jsx56("div", { className: "workbench-pane-body", children: children2 }) }),
+                        /* @__PURE__ */ jsx58(WorkbenchPaneSwitchContext.Provider, { value: paneSwitches?.primary ?? null, children: /* @__PURE__ */ jsx58("div", { className: "workbench-pane-body", children: children2 }) }),
                         paneSwitchFallback("primary")
                       ]
                     }
                   ),
-                  showReference && /* @__PURE__ */ jsx56(
+                  showReference && /* @__PURE__ */ jsx58(
                     "div",
                     {
                       role: "separator",
@@ -18255,7 +18422,7 @@ function WorkbenchPanels({
                       }
                     }
                   ),
-                  /* @__PURE__ */ jsxs49(
+                  /* @__PURE__ */ jsxs51(
                     "section",
                     {
                       className: "workbench-reference",
@@ -18279,31 +18446,31 @@ function WorkbenchPanels({
                         }
                       },
                       children: [
-                        !paneSwitchEnabled && /* @__PURE__ */ jsxs49("header", { className: "workbench-pane-heading", children: [
-                          /* @__PURE__ */ jsx56("div", { children: /* @__PURE__ */ jsx56("strong", { children: showThread ? o.referenceTitle ?? translate("workbench.loadingThreadDetail") : translate("workbench.collaboration") }) }),
-                          mode !== "files" && /* @__PURE__ */ jsx56(
+                        !paneSwitchEnabled && /* @__PURE__ */ jsxs51("header", { className: "workbench-pane-heading", children: [
+                          /* @__PURE__ */ jsx58("div", { children: /* @__PURE__ */ jsx58("strong", { children: showThread ? o.referenceTitle ?? translate("workbench.loadingThreadDetail") : translate("workbench.collaboration") }) }),
+                          mode !== "files" && /* @__PURE__ */ jsx58(
                             "button",
                             {
                               "aria-label": translate("workbench.referenceFiles"),
                               title: translate("workbench.referenceFiles"),
                               onClick: () => o.onPresentationChange(openFilesPatch(o.presentation)),
-                              children: /* @__PURE__ */ jsx56(FolderOpen2, { size: 16 })
+                              children: /* @__PURE__ */ jsx58(FolderOpen2, { size: 16 })
                             }
                           ),
-                          showThread && o.onMakePrimary && /* @__PURE__ */ jsx56("button", { onClick: o.onMakePrimary, "data-testid": "make-primary", children: translate("workbench.makePrimary") }),
-                          /* @__PURE__ */ jsx56(
+                          showThread && o.onMakePrimary && /* @__PURE__ */ jsx58("button", { onClick: o.onMakePrimary, "data-testid": "make-primary", children: translate("workbench.makePrimary") }),
+                          /* @__PURE__ */ jsx58(
                             "button",
                             {
                               onClick: close,
                               "aria-label": translate("workbench.closeSplit"),
                               title: translate("workbench.closeSplitContinues"),
-                              children: /* @__PURE__ */ jsx56(X8, { size: 17 })
+                              children: /* @__PURE__ */ jsx58(X8, { size: 17 })
                             }
                           )
                         ] }),
-                        /* @__PURE__ */ jsx56("div", { className: "workbench-pane-body", hidden: !showThread, children: /* @__PURE__ */ jsx56(WorkbenchPaneSwitchContext.Provider, { value: paneSwitches?.reference ?? null, children: o.referenceContent }) }),
+                        /* @__PURE__ */ jsx58("div", { className: "workbench-pane-body", hidden: !showThread, children: /* @__PURE__ */ jsx58(WorkbenchPaneSwitchContext.Provider, { value: paneSwitches?.reference ?? null, children: o.referenceContent }) }),
                         paneSwitchFallback("reference"),
-                        /* @__PURE__ */ jsx56(
+                        /* @__PURE__ */ jsx58(
                           "div",
                           {
                             className: "workbench-pane-body workbench-collaboration",
@@ -18317,7 +18484,7 @@ function WorkbenchPanels({
                 ]
               }
             ),
-            toolsVisited && o.toolContent && /* @__PURE__ */ jsxs49(
+            toolsVisited && o.toolContent && /* @__PURE__ */ jsxs51(
               "section",
               {
                 role: "region",
@@ -18333,7 +18500,7 @@ function WorkbenchPanels({
               }
             )
           ] }),
-          inspector && /* @__PURE__ */ jsxs49(
+          inspector && /* @__PURE__ */ jsxs51(
             "aside",
             {
               ref: inspectorRef,
@@ -18352,13 +18519,13 @@ function WorkbenchPanels({
               },
               children: [
                 drawerResizeHandle(inspectorDocked),
-                /* @__PURE__ */ jsxs49("header", { "data-compact": Boolean(inspector.compactHeader && inspector.actions) || void 0, children: [
-                  inspector.compactHeader && inspector.actions ? /* @__PURE__ */ jsx56("strong", { id: inspectorTitleId, className: "sr-only", children: inspector.title }) : /* @__PURE__ */ jsxs49("div", { children: [
-                    /* @__PURE__ */ jsx56("strong", { id: inspectorTitleId, children: inspector.title }),
-                    inspector.subtitle && /* @__PURE__ */ jsx56("small", { children: inspector.subtitle })
+                /* @__PURE__ */ jsxs51("header", { "data-compact": Boolean(inspector.compactHeader && inspector.actions) || void 0, children: [
+                  inspector.compactHeader && inspector.actions ? /* @__PURE__ */ jsx58("strong", { id: inspectorTitleId, className: "sr-only", children: inspector.title }) : /* @__PURE__ */ jsxs51("div", { children: [
+                    /* @__PURE__ */ jsx58("strong", { id: inspectorTitleId, children: inspector.title }),
+                    inspector.subtitle && /* @__PURE__ */ jsx58("small", { children: inspector.subtitle })
                   ] }),
                   inspector.actions,
-                  /* @__PURE__ */ jsx56(
+                  /* @__PURE__ */ jsx58(
                     "button",
                     {
                       type: "button",
@@ -18366,15 +18533,15 @@ function WorkbenchPanels({
                       "aria-label": translate("workbench.closeInspector", { name: inspector.title }),
                       title: translate("workbench.closeInspector", { name: inspector.title }),
                       onClick: inspector.onClose,
-                      children: /* @__PURE__ */ jsx56(X8, { size: 17 })
+                      children: /* @__PURE__ */ jsx58(X8, { size: 17 })
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsx56("div", { className: "workbench-pane-body workbench-inspector-body", children: inspector.content })
+                /* @__PURE__ */ jsx58("div", { className: "workbench-pane-body workbench-inspector-body", children: inspector.content })
               ]
             }
           ),
-          filesVisited && /* @__PURE__ */ jsxs49(
+          filesVisited && /* @__PURE__ */ jsxs51(
             "aside",
             {
               role: "region",
@@ -18391,12 +18558,12 @@ function WorkbenchPanels({
               },
               children: [
                 drawerResizeHandle(),
-                /* @__PURE__ */ jsxs49("header", { children: [
-                  /* @__PURE__ */ jsxs49("div", { children: [
-                    /* @__PURE__ */ jsx56("strong", { children: translate("workbench.referenceFiles") }),
-                    o.toolsTargetLabel && /* @__PURE__ */ jsx56("small", { children: o.toolsTargetLabel })
+                /* @__PURE__ */ jsxs51("header", { children: [
+                  /* @__PURE__ */ jsxs51("div", { children: [
+                    /* @__PURE__ */ jsx58("strong", { children: translate("workbench.referenceFiles") }),
+                    o.toolsTargetLabel && /* @__PURE__ */ jsx58("small", { children: o.toolsTargetLabel })
                   ] }),
-                  o.inlineFilesHeader && !compact && /* @__PURE__ */ jsx56(
+                  o.inlineFilesHeader && !compact && /* @__PURE__ */ jsx58(
                     "button",
                     {
                       type: "button",
@@ -18404,10 +18571,10 @@ function WorkbenchPanels({
                       "aria-label": translate(filesMinimized ? "workbench.restoreFiles" : "workbench.minimizeFiles"),
                       title: translate(filesMinimized ? "workbench.restoreFiles" : "workbench.minimizeFiles"),
                       onClick: () => setFilesMinimized(!filesMinimized),
-                      children: filesMinimized ? /* @__PURE__ */ jsx56(Maximize23, { size: 15 }) : /* @__PURE__ */ jsx56(Minus, { size: 17 })
+                      children: filesMinimized ? /* @__PURE__ */ jsx58(Maximize23, { size: 15 }) : /* @__PURE__ */ jsx58(Minus, { size: 17 })
                     }
                   ),
-                  /* @__PURE__ */ jsx56(
+                  /* @__PURE__ */ jsx58(
                     "button",
                     {
                       type: "button",
@@ -18415,16 +18582,16 @@ function WorkbenchPanels({
                       "aria-label": translate("workbench.closeFiles"),
                       title: translate("workbench.closeFiles"),
                       onClick: closeFiles,
-                      children: /* @__PURE__ */ jsx56(X8, { size: 17 })
+                      children: /* @__PURE__ */ jsx58(X8, { size: 17 })
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsx56(FilePanelContext.Provider, { value: o.inlineFilesHeader ? {
+                /* @__PURE__ */ jsx58(FilePanelContext.Provider, { value: o.inlineFilesHeader ? {
                   close: closeFiles,
                   ...o.toolsTargetLabel ? { label: o.toolsTargetLabel } : {},
                   ...compact ? {} : { minimized: filesMinimized, setMinimized: setFilesMinimized }
-                } : null, children: /* @__PURE__ */ jsx56("div", { className: "workbench-pane-body workbench-files", children: explorer }) }),
-                filesMinimized && /* @__PURE__ */ jsx56(
+                } : null, children: /* @__PURE__ */ jsx58("div", { className: "workbench-pane-body workbench-files", children: explorer }) }),
+                filesMinimized && /* @__PURE__ */ jsx58(
                   "button",
                   {
                     type: "button",
@@ -18432,7 +18599,7 @@ function WorkbenchPanels({
                     "aria-label": translate("workbench.restoreFiles"),
                     title: translate("workbench.restoreFiles"),
                     onClick: () => setFilesMinimized(false),
-                    children: /* @__PURE__ */ jsx56(ChevronLeft, { size: 15, "aria-hidden": "true" })
+                    children: /* @__PURE__ */ jsx58(ChevronLeft, { size: 15, "aria-hidden": "true" })
                   }
                 )
               ]
@@ -18445,7 +18612,7 @@ function WorkbenchPanels({
 }
 
 // src/components/MatterWorkbench.tsx
-import { Fragment as Fragment25, createContext as createContext12, useContext as useContext11, useSyncExternalStore as useSyncExternalStore3, useEffect as useEffect39, useLayoutEffect as useLayoutEffect19, useMemo as useMemo9, useState as useState49, useRef as useRef39 } from "react";
+import { Fragment as Fragment25, createContext as createContext12, useContext as useContext11, useSyncExternalStore as useSyncExternalStore3, useEffect as useEffect39, useLayoutEffect as useLayoutEffect19, useMemo as useMemo9, useState as useState50, useRef as useRef40 } from "react";
 import {
   ArrowLeft as ArrowLeft2,
   ArrowRight,
@@ -18474,27 +18641,27 @@ import { createContext as createContext11 } from "react";
 var WorkbenchContext = createContext11(false);
 
 // src/components/WorkbenchPath.tsx
-import { useLayoutEffect as useLayoutEffect16, useRef as useRef33, useState as useState43 } from "react";
-import { jsx as jsx57, jsxs as jsxs50 } from "react/jsx-runtime";
+import { useLayoutEffect as useLayoutEffect16, useRef as useRef34, useState as useState44 } from "react";
+import { jsx as jsx59, jsxs as jsxs52 } from "react/jsx-runtime";
 function homeRelativePath(path) {
   return path.replace(/\\/g, "/").replace(/^(?:\/home\/[^/]+|\/Users\/[^/]+|[A-Za-z]:\/Users\/[^/]+|\/root)(?=\/|$)/, "~");
 }
 
 // src/components/workbench/ThreadToolsMenu.tsx
-import { useLayoutEffect as useLayoutEffect17, useRef as useRef34, useState as useState44 } from "react";
+import { useLayoutEffect as useLayoutEffect17, useRef as useRef35, useState as useState45 } from "react";
 import { createPortal as createPortal4 } from "react-dom";
 import { Folder, Star } from "lucide-react";
-import { Fragment as Fragment22, jsx as jsx58, jsxs as jsxs51 } from "react/jsx-runtime";
+import { Fragment as Fragment22, jsx as jsx60, jsxs as jsxs53 } from "react/jsx-runtime";
 function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteBusy, onToggleFavorite, onClose, children: children2, panels }) {
   useI18n();
-  const menuRef = useRef34(null);
-  const scopeRef = useRef34(null);
-  const [place, setPlace] = useState44(null);
-  const [host, setHost] = useState44(null);
+  const menuRef = useRef35(null);
+  const scopeRef = useRef35(null);
+  const [place, setPlace] = useState45(null);
+  const [host, setHost] = useState45(null);
   useLayoutEffect17(() => {
     setHost(scopeRef.current?.closest(".thread-ui-shell") ?? document.body);
   }, [anchorRef]);
-  const close = useRef34(onClose);
+  const close = useRef35(onClose);
   close.current = onClose;
   useMenuKeyboard(menuRef, open && place !== null, (restore) => close.current(restore), "button:not([disabled]), a[href]");
   useLayoutEffect17(() => {
@@ -18521,10 +18688,10 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
     };
   }, [open, anchorRef]);
   const shown = open && place !== null;
-  return /* @__PURE__ */ jsxs51(Fragment22, { children: [
-    /* @__PURE__ */ jsx58("span", { ref: scopeRef, hidden: true }),
+  return /* @__PURE__ */ jsxs53(Fragment22, { children: [
+    /* @__PURE__ */ jsx60("span", { ref: scopeRef, hidden: true }),
     host ? createPortal4(
-      /* @__PURE__ */ jsxs51(
+      /* @__PURE__ */ jsxs53(
         "div",
         {
           ref: menuRef,
@@ -18541,14 +18708,14 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
             if (target?.closest(".matter-thread-tools-items, .matter-thread-tools-panels") && target.closest("button, a") && !target.closest(".error-mark")) window.setTimeout(() => close.current(false), 0);
           },
           children: [
-            /* @__PURE__ */ jsxs51("div", { className: "matter-thread-tools-head", children: [
-              /* @__PURE__ */ jsxs51("div", { className: "matter-thread-tools-path", title: path, children: [
-                /* @__PURE__ */ jsx58(Folder, { "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx58("span", { className: "matter-thread-tools-path-head", children: splitPath(homeRelativePath(path)).head }),
-                /* @__PURE__ */ jsx58("span", { className: "matter-thread-tools-path-tail", children: splitPath(homeRelativePath(path)).tail }),
-                /* @__PURE__ */ jsx58(CopyButton, { value: path, label: translate("common.copyPath"), className: "matter-thread-tools-copy" })
+            /* @__PURE__ */ jsxs53("div", { className: "matter-thread-tools-head", children: [
+              /* @__PURE__ */ jsxs53("div", { className: "matter-thread-tools-path", title: path, children: [
+                /* @__PURE__ */ jsx60(Folder, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx60("span", { className: "matter-thread-tools-path-head", children: splitPath(homeRelativePath(path)).head }),
+                /* @__PURE__ */ jsx60("span", { className: "matter-thread-tools-path-tail", children: splitPath(homeRelativePath(path)).tail }),
+                /* @__PURE__ */ jsx60(CopyButton, { value: path, label: translate("common.copyPath"), className: "matter-thread-tools-copy" })
               ] }),
-              /* @__PURE__ */ jsx58(
+              /* @__PURE__ */ jsx60(
                 "button",
                 {
                   type: "button",
@@ -18558,13 +18725,13 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
                   "aria-label": favorite ? translate("workbench.removeShortcut") : translate("workbench.addShortcut"),
                   title: favorite ? translate("workbench.removeShortcut") : translate("workbench.addShortcut"),
                   onClick: onToggleFavorite,
-                  children: /* @__PURE__ */ jsx58(Star, { "data-icon": "shortcut", fill: favorite ? "currentColor" : "none" })
+                  children: /* @__PURE__ */ jsx60(Star, { "data-icon": "shortcut", fill: favorite ? "currentColor" : "none" })
                 }
               ),
-              /* @__PURE__ */ jsx58("div", { className: "matter-thread-tools-title", title, children: title })
+              /* @__PURE__ */ jsx60("div", { className: "matter-thread-tools-title", title, children: title })
             ] }),
-            /* @__PURE__ */ jsx58("div", { className: "matter-thread-tools-items", children: children2 }),
-            panels ? /* @__PURE__ */ jsx58("div", { className: "matter-thread-tools-panels", children: panels }) : null
+            /* @__PURE__ */ jsx60("div", { className: "matter-thread-tools-items", children: children2 }),
+            panels ? /* @__PURE__ */ jsx60("div", { className: "matter-thread-tools-panels", children: panels }) : null
           ]
         }
       ),
@@ -18574,10 +18741,10 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
 }
 
 // src/components/GroupedThreadTabs.tsx
-import { useEffect as useEffect36, useLayoutEffect as useLayoutEffect18, useRef as useRef35, useState as useState45 } from "react";
+import { useEffect as useEffect36, useLayoutEffect as useLayoutEffect18, useRef as useRef36, useState as useState46 } from "react";
 import { createPortal as createPortal5 } from "react-dom";
 import { Bot, PencilLine, X as X9 } from "lucide-react";
-import { Fragment as Fragment23, jsx as jsx59, jsxs as jsxs52 } from "react/jsx-runtime";
+import { Fragment as Fragment23, jsx as jsx61, jsxs as jsxs54 } from "react/jsx-runtime";
 var statusLabels = new Proxy({}, { get: (_, status3) => navigationStatusLabel(String(status3)) });
 function threadGroupActivity(root, children2 = []) {
   const running = children2.filter((child) => !child.closedAt && child.status === "running").length;
@@ -18603,9 +18770,9 @@ function groupThreads(threads) {
 }
 function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClose, onThreadMenu, onPrefetch }) {
   useI18n();
-  const [menu, setMenu] = useState45(null);
-  const trigger = useRef35(null);
-  const popup = useRef35(null);
+  const [menu, setMenu] = useState46(null);
+  const trigger = useRef36(null);
+  const popup = useRef36(null);
   useEffect36(() => {
     setMenu(null);
   }, [currentKey]);
@@ -18633,7 +18800,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
   }, [menu]);
   const groups = groupThreads(threads);
   const activeMenu = groups.find((group) => group.root.key === menu?.key);
-  const groupNodes = useRef35(/* @__PURE__ */ new Map());
+  const groupNodes = useRef36(/* @__PURE__ */ new Map());
   useLayoutEffect18(() => {
     const measure = () => {
       for (const group of groupNodes.current.values()) {
@@ -18665,7 +18832,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
       theme?.disconnect();
     };
   });
-  return /* @__PURE__ */ jsxs52(Fragment23, { children: [
+  return /* @__PURE__ */ jsxs54(Fragment23, { children: [
     groups.map(({ root, children: children2 }) => {
       const agents = agentThreadCounts(children2);
       const agentsLabel = agentThreadsLabel(root.title, agents);
@@ -18674,7 +18841,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
       const opening = Boolean(openingKey && (root.key === openingKey || children2.some((child) => child.key === openingKey)));
       const activity = threadGroupActivity(root, children2);
       const showDraft = !!root.draft && !active;
-      return /* @__PURE__ */ jsxs52(
+      return /* @__PURE__ */ jsxs54(
         "div",
         {
           ref: (node) => {
@@ -18686,7 +18853,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
           "data-opening": opening || void 0,
           style: { display: "flex", flexShrink: 0, minWidth: 0 },
           children: [
-            /* @__PURE__ */ jsxs52(
+            /* @__PURE__ */ jsxs54(
               "a",
               {
                 className: "matter-group-tab",
@@ -18722,19 +18889,19 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                   onThreadMenu(root, box.left, box.bottom + 4, event.currentTarget);
                 } : void 0,
                 children: [
-                  root.agent && /* @__PURE__ */ jsx59("span", { className: "matter-thread-avatar", "data-agent": root.agent, "aria-hidden": "true" }),
-                  /* @__PURE__ */ jsx59("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
-                  opening && /* @__PURE__ */ jsx59("span", { className: "thread-opening-ring matter-tab-opening-ring", "aria-hidden": "true" }),
-                  children2.length > 0 && /* @__PURE__ */ jsx59("span", { className: "matter-tab-agents-slot", "aria-hidden": "true" }),
-                  /* @__PURE__ */ jsxs52("span", { className: "matter-tab-title", children: [
+                  root.agent && /* @__PURE__ */ jsx61("span", { className: "matter-thread-avatar", "data-agent": root.agent, "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsx61("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
+                  opening && /* @__PURE__ */ jsx61("span", { className: "thread-opening-ring matter-tab-opening-ring", "aria-hidden": "true" }),
+                  children2.length > 0 && /* @__PURE__ */ jsx61("span", { className: "matter-tab-agents-slot", "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsxs54("span", { className: "matter-tab-title", children: [
                     root.title,
                     selected ? ` \xB7 ${selected.title}` : ""
                   ] }),
-                  showDraft ? /* @__PURE__ */ jsx59(PencilLine, { className: "matter-tab-draft", role: "img", "aria-label": translate("workbench.hasUnsentDraft") }) : null
+                  showDraft ? /* @__PURE__ */ jsx61(PencilLine, { className: "matter-tab-draft", role: "img", "aria-label": translate("workbench.hasUnsentDraft") }) : null
                 ]
               }
             ),
-            children2.length > 0 && /* @__PURE__ */ jsxs52(
+            children2.length > 0 && /* @__PURE__ */ jsxs54(
               "button",
               {
                 type: "button",
@@ -18750,12 +18917,12 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                   setMenu(menu?.key === root.key ? null : { key: root.key, left: Math.max(8, Math.min(bounds.left, window.innerWidth - 296)), top: bounds.bottom + 4 });
                 },
                 children: [
-                  /* @__PURE__ */ jsx59(Bot, { "aria-hidden": "true" }),
-                  /* @__PURE__ */ jsx59("span", { children: agents.total })
+                  /* @__PURE__ */ jsx61(Bot, { "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsx61("span", { children: agents.total })
                 ]
               }
             ),
-            onClose && /* @__PURE__ */ jsx59(
+            onClose && /* @__PURE__ */ jsx61(
               "button",
               {
                 type: "button",
@@ -18763,7 +18930,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                 "aria-label": translate("workbench.closeTab", { title: root.title }),
                 title: translate("workbench.closeTab", { title: root.title }),
                 onClick: () => onClose(root.key),
-                children: /* @__PURE__ */ jsx59(X9, { "aria-hidden": "true" })
+                children: /* @__PURE__ */ jsx61(X9, { "aria-hidden": "true" })
               }
             )
           ]
@@ -18771,7 +18938,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
         root.key
       );
     }),
-    menu && activeMenu && createPortal5(/* @__PURE__ */ jsx59(
+    menu && activeMenu && createPortal5(/* @__PURE__ */ jsx61(
       "div",
       {
         ref: popup,
@@ -18783,7 +18950,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
         children: [activeMenu.root, ...activeMenu.children].map((thread) => {
           const activity = threadGroupActivity(thread, thread.key === activeMenu.root.key ? activeMenu.children : []);
           const itemOpening = Boolean(openingKey && thread.key === openingKey);
-          return /* @__PURE__ */ jsxs52(
+          return /* @__PURE__ */ jsxs54(
             "a",
             {
               href: thread.href,
@@ -18799,9 +18966,9 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                 onNavigate(thread.href);
               },
               children: [
-                thread.agent && /* @__PURE__ */ jsx59("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
-                itemOpening ? /* @__PURE__ */ jsx59("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : /* @__PURE__ */ jsx59("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
-                /* @__PURE__ */ jsx59("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: thread.title })
+                thread.agent && /* @__PURE__ */ jsx61("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
+                itemOpening ? /* @__PURE__ */ jsx61("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : /* @__PURE__ */ jsx61("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
+                /* @__PURE__ */ jsx61("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: thread.title })
               ]
             },
             thread.key
@@ -18813,9 +18980,9 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
 }
 
 // src/components/workbench/PhoneDock.tsx
-import { useEffect as useEffect37, useRef as useRef36 } from "react";
+import { useEffect as useEffect37, useRef as useRef37 } from "react";
 import { ChevronsUpDown, Ellipsis, FolderOpen as FolderOpen3, MessageSquare, Terminal, X as X10 } from "lucide-react";
-import { Fragment as Fragment24, jsx as jsx60, jsxs as jsxs53 } from "react/jsx-runtime";
+import { Fragment as Fragment24, jsx as jsx62, jsxs as jsxs55 } from "react/jsx-runtime";
 function PhoneDock({
   title,
   thread,
@@ -18831,8 +18998,8 @@ function PhoneDock({
 }) {
   useI18n();
   const activity = thread ? threadGroupActivity(thread) : null;
-  return /* @__PURE__ */ jsxs53("nav", { className: "matter-phone-dock", "aria-label": translate("workbench.phoneDock"), children: [
-    paneSwitch ? /* @__PURE__ */ jsx60(PinnedThreads, { value: paneSwitch, threadsOpen, onOpenThreads }) : /* @__PURE__ */ jsxs53(
+  return /* @__PURE__ */ jsxs55("nav", { className: "matter-phone-dock", "aria-label": translate("workbench.phoneDock"), children: [
+    paneSwitch ? /* @__PURE__ */ jsx62(PinnedThreads, { value: paneSwitch, threadsOpen, onOpenThreads }) : /* @__PURE__ */ jsxs55(
       "button",
       {
         type: "button",
@@ -18842,20 +19009,20 @@ function PhoneDock({
         "aria-label": translate("workbench.phoneDockThread", { title }),
         onClick: onOpenThreads,
         children: [
-          activity && /* @__PURE__ */ jsx60("span", { className: "matter-status-dot", "data-status": activity.status, role: "img", "aria-label": activity.label }),
-          /* @__PURE__ */ jsx60("span", { className: "matter-phone-thread-title", children: title }),
-          /* @__PURE__ */ jsx60(ChevronsUpDown, { "aria-hidden": "true" })
+          activity && /* @__PURE__ */ jsx62("span", { className: "matter-status-dot", "data-status": activity.status, role: "img", "aria-label": activity.label }),
+          /* @__PURE__ */ jsx62("span", { className: "matter-phone-thread-title", children: title }),
+          /* @__PURE__ */ jsx62(ChevronsUpDown, { "aria-hidden": "true" })
         ]
       }
     ),
-    /* @__PURE__ */ jsxs53("div", { className: "matter-phone-panes", role: "group", "aria-label": translate("workbench.phoneDockPanes"), children: [
-      /* @__PURE__ */ jsx60("button", { type: "button", "aria-label": translate("workbench.chat"), "aria-pressed": pane === "chat", onClick: () => onPane("chat"), children: /* @__PURE__ */ jsx60(MessageSquare, { "data-icon": "chat" }) }),
-      /* @__PURE__ */ jsx60("button", { type: "button", "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": pane === "files", onClick: () => onPane("files"), children: /* @__PURE__ */ jsx60(FolderOpen3, { "data-icon": "explorer" }) }),
-      terminalEnabled && /* @__PURE__ */ jsx60("button", { type: "button", "aria-label": translate("workbench.terminal"), "aria-pressed": pane === "shell", onClick: () => onPane("shell"), children: /* @__PURE__ */ jsx60(Terminal, { "data-icon": "terminal" }) })
+    /* @__PURE__ */ jsxs55("div", { className: "matter-phone-panes", role: "group", "aria-label": translate("workbench.phoneDockPanes"), children: [
+      /* @__PURE__ */ jsx62("button", { type: "button", "aria-label": translate("workbench.chat"), "aria-pressed": pane === "chat", onClick: () => onPane("chat"), children: /* @__PURE__ */ jsx62(MessageSquare, { "data-icon": "chat" }) }),
+      /* @__PURE__ */ jsx62("button", { type: "button", "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": pane === "files", onClick: () => onPane("files"), children: /* @__PURE__ */ jsx62(FolderOpen3, { "data-icon": "explorer" }) }),
+      terminalEnabled && /* @__PURE__ */ jsx62("button", { type: "button", "aria-label": translate("workbench.terminal"), "aria-pressed": pane === "shell", onClick: () => onPane("shell"), children: /* @__PURE__ */ jsx62(Terminal, { "data-icon": "terminal" }) })
     ] }),
-    /* @__PURE__ */ jsxs53("button", { type: "button", className: "matter-phone-more", "data-attention": moreAttention?.attention, "aria-label": moreAttention ? `${translate("workbench.moreActions")}: ${moreAttention.label}` : translate("workbench.moreActions"), "aria-haspopup": "dialog", "aria-expanded": moreOpen, onClick: onOpenMore, children: [
-      /* @__PURE__ */ jsx60(Ellipsis, { "data-icon": "more" }),
-      moreAttention?.attention ? /* @__PURE__ */ jsx60("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx60(StatusMark, { status: moreAttention.attention }) }) : null
+    /* @__PURE__ */ jsxs55("button", { type: "button", className: "matter-phone-more", "data-attention": moreAttention?.attention, "aria-label": moreAttention ? `${translate("workbench.moreActions")}: ${moreAttention.label}` : translate("workbench.moreActions"), "aria-haspopup": "dialog", "aria-expanded": moreOpen, onClick: onOpenMore, children: [
+      /* @__PURE__ */ jsx62(Ellipsis, { "data-icon": "more" }),
+      moreAttention?.attention ? /* @__PURE__ */ jsx62("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx62(StatusMark, { status: moreAttention.attention }) }) : null
     ] })
   ] });
 }
@@ -18869,9 +19036,9 @@ function PinnedThreads({ value, threadsOpen, onOpenThreads }) {
       releaseReference();
     };
   }, [claim]);
-  return /* @__PURE__ */ jsx60("div", { className: "matter-phone-pins", role: "group", "aria-label": translate("workbench.pinnedThreads"), children: ["primary", "reference"].map((side) => {
+  return /* @__PURE__ */ jsx62("div", { className: "matter-phone-pins", role: "group", "aria-label": translate("workbench.pinnedThreads"), children: ["primary", "reference"].map((side) => {
     const shown = value.active === side;
-    return /* @__PURE__ */ jsxs53(
+    return /* @__PURE__ */ jsxs55(
       "button",
       {
         type: "button",
@@ -18883,9 +19050,9 @@ function PinnedThreads({ value, threadsOpen, onOpenThreads }) {
         title: value.titles[side],
         onClick: () => shown ? onOpenThreads() : value.select(side),
         children: [
-          value.marks?.[side] ? /* @__PURE__ */ jsx60(StatusMark, { status: value.marks[side] }) : null,
-          /* @__PURE__ */ jsx60("span", { className: "matter-phone-pin-title", children: value.titles[side] }),
-          shown ? /* @__PURE__ */ jsx60(ChevronsUpDown, { "aria-hidden": "true" }) : null
+          value.marks?.[side] ? /* @__PURE__ */ jsx62(StatusMark, { status: value.marks[side] }) : null,
+          /* @__PURE__ */ jsx62("span", { className: "matter-phone-pin-title", children: value.titles[side] }),
+          shown ? /* @__PURE__ */ jsx62(ChevronsUpDown, { "aria-hidden": "true" }) : null
         ]
       },
       side
@@ -18894,8 +19061,8 @@ function PinnedThreads({ value, threadsOpen, onOpenThreads }) {
 }
 function PhoneSheet({ open, label, title, onClose, children: children2, footer }) {
   useI18n();
-  const sheet = useRef36(null);
-  const close = useRef36(onClose);
+  const sheet = useRef37(null);
+  const close = useRef37(onClose);
   close.current = onClose;
   useExclusiveSecondary(sheet, open, () => close.current(), "sheet");
   useEffect37(() => {
@@ -18964,9 +19131,9 @@ function PhoneSheet({ open, label, title, onClose, children: children2, footer }
     };
   }, [open]);
   useModalFocus(sheet, open, onClose);
-  return /* @__PURE__ */ jsxs53(Fragment24, { children: [
-    open && /* @__PURE__ */ jsx60("button", { type: "button", className: "matter-phone-sheet-scrim", "aria-label": translate("workbench.closeSheet"), onClick: onClose }),
-    /* @__PURE__ */ jsxs53(
+  return /* @__PURE__ */ jsxs55(Fragment24, { children: [
+    open && /* @__PURE__ */ jsx62("button", { type: "button", className: "matter-phone-sheet-scrim", "aria-label": translate("workbench.closeSheet"), onClick: onClose }),
+    /* @__PURE__ */ jsxs55(
       "section",
       {
         ref: sheet,
@@ -18984,13 +19151,13 @@ function PhoneSheet({ open, label, title, onClose, children: children2, footer }
           if (target?.closest('a[href], button:not([aria-expanded]), [data-slot="dialog-trigger"]')) window.setTimeout(onClose, 0);
         },
         children: [
-          /* @__PURE__ */ jsxs53("div", { className: "matter-phone-sheet-header", children: [
-            /* @__PURE__ */ jsx60("div", { className: "matter-phone-sheet-grabber", "aria-hidden": "true" }),
-            title ? /* @__PURE__ */ jsx60("h2", { className: "matter-phone-sheet-heading", children: title }) : /* @__PURE__ */ jsx60("span", {}),
-            /* @__PURE__ */ jsx60("button", { type: "button", className: "matter-phone-sheet-close", "aria-label": translate("workbench.closeSheet"), onClick: onClose, children: /* @__PURE__ */ jsx60(X10, { "aria-hidden": "true" }) })
+          /* @__PURE__ */ jsxs55("div", { className: "matter-phone-sheet-header", children: [
+            /* @__PURE__ */ jsx62("div", { className: "matter-phone-sheet-grabber", "aria-hidden": "true" }),
+            title ? /* @__PURE__ */ jsx62("h2", { className: "matter-phone-sheet-heading", children: title }) : /* @__PURE__ */ jsx62("span", {}),
+            /* @__PURE__ */ jsx62("button", { type: "button", className: "matter-phone-sheet-close", "aria-label": translate("workbench.closeSheet"), onClick: onClose, children: /* @__PURE__ */ jsx62(X10, { "aria-hidden": "true" }) })
           ] }),
-          /* @__PURE__ */ jsx60("div", { className: "matter-phone-sheet-body", children: children2 }),
-          footer && /* @__PURE__ */ jsx60("div", { className: "matter-phone-sheet-footer", children: footer })
+          /* @__PURE__ */ jsx62("div", { className: "matter-phone-sheet-body", children: children2 }),
+          footer && /* @__PURE__ */ jsx62("div", { className: "matter-phone-sheet-footer", children: footer })
         ]
       }
     )
@@ -18998,10 +19165,10 @@ function PhoneSheet({ open, label, title, onClose, children: children2, footer }
 }
 
 // src/components/workbench/ShortcutList.tsx
-import { useRef as useRef38, useState as useState48 } from "react";
+import { useRef as useRef39, useState as useState49 } from "react";
 
 // src/components/workbench/useDragReorder.ts
-import { useEffect as useEffect38, useRef as useRef37, useState as useState47 } from "react";
+import { useEffect as useEffect38, useRef as useRef38, useState as useState48 } from "react";
 var REORDER_LONG_PRESS_MS = 700;
 function inOrder(items, keyOf, order) {
   if (!order?.length) return items;
@@ -19014,7 +19181,7 @@ function inOrder(items, keyOf, order) {
   }).map(({ item }) => item);
 }
 function usePendingOrder(keys) {
-  const [pending, setPending] = useState47(null);
+  const [pending, setPending] = useState48(null);
   const joined = keys.join("\n");
   useEffect38(() => {
     if (pending && pending.join("\n") === joined) setPending(null);
@@ -19023,9 +19190,9 @@ function usePendingOrder(keys) {
   return [shown, setPending];
 }
 function useDragReorder(listRef, { axis, itemSelector, enabled, onCommit, scrollRef, outside }) {
-  const commit = useRef37(onCommit);
+  const commit = useRef38(onCommit);
   commit.current = onCommit;
-  const away = useRef37(outside);
+  const away = useRef38(outside);
   away.current = outside;
   const detachable = Boolean(outside);
   useEffect38(() => {
@@ -19230,7 +19397,7 @@ function useDragReorder(listRef, { axis, itemSelector, enabled, onCommit, scroll
 }
 
 // src/components/workbench/ShortcutList.tsx
-import { jsx as jsx61, jsxs as jsxs54 } from "react/jsx-runtime";
+import { jsx as jsx63, jsxs as jsxs56 } from "react/jsx-runtime";
 function orderShortcuts(threads) {
   return threads.map((thread, index) => ({ thread, index })).sort((a, b) => {
     const left = a.thread.shortcutOrder, right = b.thread.shortcutOrder;
@@ -19245,9 +19412,9 @@ function ShortcutList({ threads, renderRow, onReorder }) {
   const ordered = orderShortcuts(threads);
   const [shownKeys, setPending] = usePendingOrder(ordered.map((thread) => thread.key));
   const shown = shownKeys.map((key) => ordered.find((thread) => thread.key === key)).filter(Boolean);
-  const list = useRef38(null);
-  const [announcement, setAnnouncement] = useState48("");
-  const onReorderRef = useRef38(onReorder);
+  const list = useRef39(null);
+  const [announcement, setAnnouncement] = useState49("");
+  const onReorderRef = useRef39(onReorder);
   onReorderRef.current = onReorder;
   const commit = (keys, moved) => {
     if (keys.join("\n") === shown.map((thread) => thread.key).join("\n")) return;
@@ -19257,8 +19424,8 @@ function ShortcutList({ threads, renderRow, onReorder }) {
     setAnnouncement(translate("workbench.shortcutMoved", { title, position: keys.indexOf(moved) + 1, count: keys.length }));
   };
   useDragReorder(list, { axis: "y", itemSelector: ":scope > [data-shortcut]", enabled: Boolean(onReorder), onCommit: commit });
-  return /* @__PURE__ */ jsxs54("div", { ref: list, className: "matter-shortcut-list", children: [
-    shown.map((thread, index) => /* @__PURE__ */ jsx61(
+  return /* @__PURE__ */ jsxs56("div", { ref: list, className: "matter-shortcut-list", children: [
+    shown.map((thread, index) => /* @__PURE__ */ jsx63(
       "div",
       {
         "data-shortcut": thread.key,
@@ -19282,12 +19449,12 @@ function ShortcutList({ threads, renderRow, onReorder }) {
       },
       thread.key
     )),
-    /* @__PURE__ */ jsx61("span", { className: "sr-only", role: "status", "aria-live": "polite", children: announcement })
+    /* @__PURE__ */ jsx63("span", { className: "sr-only", role: "status", "aria-live": "polite", children: announcement })
   ] });
 }
 
 // src/components/MatterWorkbench.tsx
-import { Fragment as Fragment26, jsx as jsx62, jsxs as jsxs55 } from "react/jsx-runtime";
+import { Fragment as Fragment26, jsx as jsx64, jsxs as jsxs57 } from "react/jsx-runtime";
 var SIDEBAR_SECTIONS_KEY = "pockymoe.sidebar-sections.v1";
 var SIDEBAR_WIDTH_KEY = "pockymoe.sidebar-width";
 var SIDEBAR_MIN = 200;
@@ -19314,7 +19481,7 @@ function notificationGroups(notifications) {
 }
 var PersistentNavigationContext = createContext12(null);
 function PersistentWorkbenchNavigation({ children: children2 }) {
-  const [mobile, setMobile] = useState49(() => window.matchMedia("(max-width: 639px)").matches);
+  const [mobile, setMobile] = useState50(() => window.matchMedia("(max-width: 639px)").matches);
   useEffect39(() => {
     const media = window.matchMedia("(max-width: 639px)");
     const update = () => setMobile(media.matches);
@@ -19338,13 +19505,13 @@ function PersistentWorkbenchNavigation({ children: children2 }) {
       getSnapshot: () => snapshot
     };
   }, []);
-  return /* @__PURE__ */ jsx62(PersistentNavigationContext.Provider, { value: mobile ? null : store, children: mobile ? children2 : /* @__PURE__ */ jsx62(PersistentNavigationFrame, { children: children2 }) });
+  return /* @__PURE__ */ jsx64(PersistentNavigationContext.Provider, { value: mobile ? null : store, children: mobile ? children2 : /* @__PURE__ */ jsx64(PersistentNavigationFrame, { children: children2 }) });
 }
 function PersistentNavigationFrame({ children: children2 }) {
   const store = useContext11(PersistentNavigationContext);
   const props = useSyncExternalStore3(store.subscribe, store.getSnapshot, store.getSnapshot);
   const framed = props ? { ...props, options: { ...props.options, panels: void 0 } } : null;
-  return /* @__PURE__ */ jsx62(MatterWorkbench, { ...framed ?? { title: "", options: { threads: [], currentKey: "", favorite: false, workspacePath: "", activeView: "chat", terminalEnabled: false, onViewChange() {
+  return /* @__PURE__ */ jsx64(MatterWorkbench, { ...framed ?? { title: "", options: { threads: [], currentKey: "", favorite: false, workspacePath: "", activeView: "chat", terminalEnabled: false, onViewChange() {
   }, onToggleFavorite() {
   }, onNavigate() {
   }, onSearch() {
@@ -19375,13 +19542,13 @@ function MatterWorkbench({
   const [workspaceOrder, setPendingWorkspaceOrder] = usePendingOrder(groupThreads(listedTabs).map((group) => group.root.key));
   const tabs = inOrder(listedTabs, rootOfTab, workspaceOrder);
   const reorderable = Boolean(o.onReorderWorkspaceThreads && o.workspaceThreads);
-  const reorderWorkspace = useRef39(() => void 0);
+  const reorderWorkspace = useRef40(() => void 0);
   reorderWorkspace.current = (keys) => {
     setPendingWorkspaceOrder(keys);
     o.onReorderWorkspaceThreads?.(keys);
   };
   const commitWorkspaceOrder = useMemo9(() => (keys) => reorderWorkspace.current(keys), []);
-  const tabsRef = useRef39(null);
+  const tabsRef = useRef40(null);
   useEffect39(() => {
     const strip = tabsRef.current;
     if (!strip) return;
@@ -19404,19 +19571,19 @@ function MatterWorkbench({
   const rootOfOpen = (thread) => thread.rootKey && thread.rootKey !== thread.key && (o.openTabs ?? []).some((tab) => tab.key === thread.rootKey) ? thread.rootKey : thread.key;
   const [openOrder, setPendingOpenOrder] = usePendingOrder(groupThreads(o.openTabs ?? []).map((group) => group.root.key));
   const tabStrip = editorTabs ? inOrder(editorTabs, rootOfOpen, openOrder) : tabs;
-  const reorderOpen = useRef39(() => void 0);
+  const reorderOpen = useRef40(() => void 0);
   reorderOpen.current = (keys) => {
     setPendingOpenOrder(keys);
     o.onReorderOpenTabs?.(keys);
   };
   const commitTabOrder = useMemo9(() => (keys) => (editorTabsRef.current ? reorderOpen.current : reorderWorkspace.current)(keys), []);
-  const editorTabsRef = useRef39(Boolean(editorTabs));
+  const editorTabsRef = useRef40(Boolean(editorTabs));
   editorTabsRef.current = Boolean(editorTabs);
-  const [splitDrop, setSplitDrop] = useState49(null);
+  const [splitDrop, setSplitDrop] = useState50(null);
   const splitThread = o.panels?.onSplitThread;
   const currentTabKey = groupThreads(tabStrip).find((group) => group.root.key === o.currentKey || group.children.some((child) => child.key === o.currentKey))?.root.key;
   const splitDropSide = (x, y, box) => y < box.top + 8 || y > box.top + box.height || x < box.left || x > box.left + box.width ? null : x < box.left + box.width / 2 ? "left" : "right";
-  const splitOutside = useRef39(null);
+  const splitOutside = useRef40(null);
   splitOutside.current = {
     move: (key, x, y) => {
       if (key === currentTabKey) return;
@@ -19451,9 +19618,9 @@ function MatterWorkbench({
   useEffect39(() => {
     tabsRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   }, [o.currentKey, tabs.length]);
-  const [sidebarOpen, setSidebarOpen] = useState49(false);
-  const [sidebarHidden, setSidebarHidden] = useState49(false);
-  const [mobile, setMobile] = useState49(
+  const [sidebarOpen, setSidebarOpen] = useState50(false);
+  const [sidebarHidden, setSidebarHidden] = useState50(false);
+  const [mobile, setMobile] = useState50(
     () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches
   );
   useEffect39(() => {
@@ -19462,7 +19629,7 @@ function MatterWorkbench({
     query.addEventListener("change", change);
     return () => query.removeEventListener("change", change);
   }, []);
-  const [narrowPhone, setNarrowPhone] = useState49(() => typeof window !== "undefined" && window.innerWidth < 420);
+  const [narrowPhone, setNarrowPhone] = useState50(() => typeof window !== "undefined" && window.innerWidth < 420);
   useEffect39(() => {
     const update = () => setNarrowPhone(window.innerWidth < 420);
     window.addEventListener("resize", update);
@@ -19473,12 +19640,12 @@ function MatterWorkbench({
   const dock = mobile && (shellNav?.phoneDock ?? true);
   const leftHanded = dock && shellNav?.phoneHand === "left";
   const openThreadMap = shellNav?.openThreadMap;
-  const [threadsOpen, setThreadsOpen] = useState49(false);
-  const [paneSwitch, setPaneSwitch] = useState49(null);
-  const [moreOpen, setMoreOpen] = useState49(false);
-  const [runningOpen, setRunningOpen] = useState49(false);
-  const [typing, setTyping] = useState49(false);
-  const rootRef = useRef39(null);
+  const [threadsOpen, setThreadsOpen] = useState50(false);
+  const [paneSwitch, setPaneSwitch] = useState50(null);
+  const [moreOpen, setMoreOpen] = useState50(false);
+  const [runningOpen, setRunningOpen] = useState50(false);
+  const [typing, setTyping] = useState50(false);
+  const rootRef = useRef40(null);
   useEffect39(() => {
     if (!dock) {
       setTyping(false);
@@ -19517,8 +19684,8 @@ function MatterWorkbench({
       document.removeEventListener("focusout", focusOut);
     };
   }, [dock]);
-  const sidebarRef = useRef39(null);
-  const scrimRef = useRef39(null);
+  const sidebarRef = useRef40(null);
+  const scrimRef = useRef40(null);
   useEffect39(() => {
     const root = rootRef.current, drawer = sidebarRef.current;
     if (!mobile || !root || !drawer) return;
@@ -19649,7 +19816,7 @@ function MatterWorkbench({
       if (chatCovered) toolPanel.update({ maximized: false });
     } else o.onViewChange("chat");
   };
-  const viewChange = useRef39(o.onViewChange);
+  const viewChange = useRef40(o.onViewChange);
   viewChange.current = o.onViewChange;
   useEffect39(() => {
     if (navigationFrame || !o.terminalEnabled) return;
@@ -19662,7 +19829,7 @@ function MatterWorkbench({
     window.addEventListener("keydown", toggle, true);
     return () => window.removeEventListener("keydown", toggle, true);
   }, [o.terminalEnabled, navigationFrame]);
-  const searchKey = useRef39({ open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) });
+  const searchKey = useRef40({ open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) });
   searchKey.current = { open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) };
   useEffect39(() => {
     if (navigationFrame) return;
@@ -19691,8 +19858,8 @@ function MatterWorkbench({
       return sectionDefaults;
     }
   };
-  const [sections, setSections] = useState49(readSections);
-  const [sectionsFor, setSectionsFor] = useState49(sectionsKey);
+  const [sections, setSections] = useState50(readSections);
+  const [sectionsFor, setSectionsFor] = useState50(sectionsKey);
   if (sectionsFor !== sectionsKey) {
     setSectionsFor(sectionsKey);
     setSections(readSections());
@@ -19711,9 +19878,9 @@ function MatterWorkbench({
   const setRecentsOpen = (open) => fold2("recents", open);
   const openTabsOpen = sections.open;
   const toolsAttention = mobile ? o.toolPanels?.find((panel) => panel.attention) : void 0;
-  const [sheetRecentsOpen, setSheetRecentsOpen] = useState49(true);
-  const [sheetWorkspaceOpen, setSheetWorkspaceOpen] = useState49(true);
-  const [sidebarWidth, setSidebarWidth] = useState49(() => {
+  const [sheetRecentsOpen, setSheetRecentsOpen] = useState50(true);
+  const [sheetWorkspaceOpen, setSheetWorkspaceOpen] = useState50(true);
+  const [sidebarWidth, setSidebarWidth] = useState50(() => {
     try {
       const stored = Number(localStorage.getItem(SIDEBAR_WIDTH_KEY));
       return stored ? clampSidebar(stored) : null;
@@ -19721,7 +19888,7 @@ function MatterWorkbench({
       return null;
     }
   });
-  const sidebarDrag = useRef39(null);
+  const sidebarDrag = useRef40(null);
   const resizeSidebar = (width) => {
     const next = width === null ? null : clampSidebar(width);
     setSidebarWidth(next);
@@ -19731,8 +19898,8 @@ function MatterWorkbench({
     } catch {
     }
   };
-  const workspaceListRef = useRef39(null);
-  const sheetListRef = useRef39(null);
+  const workspaceListRef = useRef40(null);
+  const sheetListRef = useRef40(null);
   const workspaceScroll = useMemo9(() => ({ get current() {
     return workspaceListRef.current?.closest(".matter-sidebar-scroll") ?? null;
   } }), []);
@@ -19741,10 +19908,10 @@ function MatterWorkbench({
   } }), []);
   useDragReorder(workspaceListRef, { axis: "y", itemSelector: ".matter-thread-group-entry", enabled: reorderable && workspaceOpen && tabs.length > 1, onCommit: commitWorkspaceOrder, scrollRef: workspaceScroll });
   useDragReorder(sheetListRef, { axis: "y", itemSelector: ".matter-thread-group-entry", enabled: reorderable && sheetWorkspaceOpen && threadsOpen && tabs.length > 1, onCommit: commitWorkspaceOrder, scrollRef: sheetScroll });
-  const [bellOpen, setBellOpen] = useState49(false);
-  const [toolbarOpen, setToolbarOpen] = useState49(false);
-  const toolbarToggleRef = useRef39(null);
-  const [legacyExplorerOpen, setLegacyExplorerOpen] = useState49(false);
+  const [bellOpen, setBellOpen] = useState50(false);
+  const [toolbarOpen, setToolbarOpen] = useState50(false);
+  const toolbarToggleRef = useRef40(null);
+  const [legacyExplorerOpen, setLegacyExplorerOpen] = useState50(false);
   const workspaceControlsEnabled = o.workspaceControlsEnabled !== false;
   const explorerOpen = workspaceControlsEnabled && (o.panels ? o.panels.presentation.mode === "files" : legacyExplorerOpen);
   const openingActive = o.openingActive ?? Boolean(o.openingKey);
@@ -19762,15 +19929,15 @@ function MatterWorkbench({
     if (o.panels?.presentation.mode === "files") o.panels.onPresentationChange(closeFilesPatch(o.panels.presentation));
     if (o.panels?.toolsOpen) o.panels.onCloseTools?.();
   }, [workspaceControlsEnabled, o.panels]);
-  const [explorerWidth, setExplorerWidth] = useState49(() => {
+  const [explorerWidth, setExplorerWidth] = useState50(() => {
     try {
       return Math.max(260, Math.min(800, Number(localStorage.getItem("remote-codex.explorer-width")) || 360));
     } catch {
       return 360;
     }
   });
-  const contentRef = useRef39(null);
-  const resizeOrigin = useRef39(null);
+  const contentRef = useRef40(null);
+  const resizeOrigin = useRef40(null);
   const resizeExplorer = (width) => {
     const max = Math.max(260, (contentRef.current?.clientWidth ?? 1e3) - 320);
     const next = Math.round(Math.max(260, Math.min(max, width)));
@@ -19788,7 +19955,7 @@ function MatterWorkbench({
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
   }, [sidebarOpen]);
-  const searchWasOpen = useRef39(o.searchOpen);
+  const searchWasOpen = useRef40(o.searchOpen);
   useEffect39(() => {
     if (dock && searchWasOpen.current && !o.searchOpen) rootRef.current?.querySelector(".matter-phone-more")?.focus({ preventScroll: true });
     searchWasOpen.current = o.searchOpen;
@@ -19796,7 +19963,7 @@ function MatterWorkbench({
   useEffect39(() => {
     sidebarRef.current?.querySelector('[data-testid="workspace-threads"] [aria-current="page"]')?.scrollIntoView?.({ block: "nearest" });
   }, [o.currentKey]);
-  const [lastReveal, setLastReveal] = useState49(revealExplorer);
+  const [lastReveal, setLastReveal] = useState50(revealExplorer);
   if (lastReveal !== revealExplorer) {
     setLastReveal(revealExplorer);
     if (revealExplorer > 0 && !o.panels) setLegacyExplorerOpen(true);
@@ -19860,16 +20027,16 @@ function MatterWorkbench({
   const unreadThreads = inConversations((o.activeThreads ?? o.threads).filter((thread) => thread.status === "unread" && thread.key !== o.currentKey));
   const unreadCount = groupThreads(unreadThreads).length;
   const favorites = o.threads.filter((thread) => thread.favorite);
-  const shortcutsHeading = /* @__PURE__ */ jsxs55(
+  const shortcutsHeading = /* @__PURE__ */ jsxs57(
     "button",
     {
       className: "matter-section-heading",
       "aria-expanded": shortcutsOpen,
       onClick: () => setShortcutsOpen(!shortcutsOpen),
       children: [
-        shortcutsOpen ? /* @__PURE__ */ jsx62(ChevronDown3, {}) : /* @__PURE__ */ jsx62(ChevronRight5, {}),
-        /* @__PURE__ */ jsx62("span", { children: translate("workbench.shortcuts") }),
-        favorites.length > 0 ? /* @__PURE__ */ jsx62("span", { className: "matter-section-count", children: favorites.length }) : /* @__PURE__ */ jsx62(Star2, { "data-icon": "shortcuts" })
+        shortcutsOpen ? /* @__PURE__ */ jsx64(ChevronDown3, {}) : /* @__PURE__ */ jsx64(ChevronRight5, {}),
+        /* @__PURE__ */ jsx64("span", { children: translate("workbench.shortcuts") }),
+        favorites.length > 0 ? /* @__PURE__ */ jsx64("span", { className: "matter-section-count", children: favorites.length }) : /* @__PURE__ */ jsx64(Star2, { "data-icon": "shortcuts" })
       ]
     }
   );
@@ -19879,21 +20046,21 @@ function MatterWorkbench({
   const attention = (thread) => thread.status === "running" ? 0 : thread.status === "unread" || thread.status === "failed" ? 1 : 2;
   const currentRootKey = tabs.find((thread) => thread.key === o.currentKey)?.rootKey ?? o.currentKey;
   const inCurrentGroup = (thread) => thread.key === o.currentKey || thread.key === currentRootKey || thread.rootKey === currentRootKey;
-  const navStrip = /* @__PURE__ */ jsxs55("div", { className: "matter-nav-strip", role: "group", "aria-label": translate("workbench.pageNavigation"), children: [
-    /* @__PURE__ */ jsx62(
+  const navStrip = /* @__PURE__ */ jsxs57("div", { className: "matter-nav-strip", role: "group", "aria-label": translate("workbench.pageNavigation"), children: [
+    /* @__PURE__ */ jsx64(
       "button",
       {
         "aria-label": translate("workbench.toggleShortcutsSidebar"),
         "aria-expanded": !sidebarHidden,
         title: translate("workbench.toggleShortcutsSidebar"),
         onClick: () => setSidebarHidden(!sidebarHidden),
-        children: /* @__PURE__ */ jsx62(PanelLeft, { "data-icon": "sidebar" })
+        children: /* @__PURE__ */ jsx64(PanelLeft, { "data-icon": "sidebar" })
       }
     ),
-    /* @__PURE__ */ jsx62("button", { "aria-label": translate("workbench.goBack"), title: translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx62(ArrowLeft2, { "data-icon": "back" }) }),
-    /* @__PURE__ */ jsx62("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), title: translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx62(ArrowRight, { "data-icon": "forward" }) })
+    /* @__PURE__ */ jsx64("button", { "aria-label": translate("workbench.goBack"), title: translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx64(ArrowLeft2, { "data-icon": "back" }) }),
+    /* @__PURE__ */ jsx64("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), title: translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx64(ArrowRight, { "data-icon": "forward" }) })
   ] });
-  const [contextMenu, setContextMenu] = useState49(null);
+  const [contextMenu, setContextMenu] = useState50(null);
   const openThreadMenuAt = (thread, x, y, returnFocus, fromTab = false) => {
     setContextMenu({ thread, x, y, ...returnFocus ? { returnFocus } : {}, id: Date.now(), ...fromTab ? { fromTab } : {} });
   };
@@ -19927,7 +20094,7 @@ function MatterWorkbench({
     const box = event.currentTarget.getBoundingClientRect();
     openThreadMenuAt(thread, box.left, box.bottom + 4, event.currentTarget);
   };
-  const bell = /* @__PURE__ */ jsxs55(
+  const bell = /* @__PURE__ */ jsxs57(
     "button",
     {
       "aria-label": translate("workbench.notifications"),
@@ -19937,14 +20104,14 @@ function MatterWorkbench({
         o.onReadNotifications();
       },
       children: [
-        /* @__PURE__ */ jsx62(Bell, { "data-icon": "notifications" }),
-        o.unreadCount > 0 && /* @__PURE__ */ jsx62("span", { className: "matter-unread" })
+        /* @__PURE__ */ jsx64(Bell, { "data-icon": "notifications" }),
+        o.unreadCount > 0 && /* @__PURE__ */ jsx64("span", { className: "matter-unread" })
       ]
     }
   );
   const renderNotification = (n) => {
     const isOpening = Boolean(o.openingKey && n.threadKey === o.openingKey);
-    return /* @__PURE__ */ jsxs55(
+    return /* @__PURE__ */ jsxs57(
       "a",
       {
         href: n.href,
@@ -19956,19 +20123,19 @@ function MatterWorkbench({
           navigate(n.href);
         },
         children: [
-          isOpening ? /* @__PURE__ */ jsx62("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : n.kind === "projectMember" ? /* @__PURE__ */ jsx62(FolderKanban, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "project" }) : n.kind === "sandboxSetup" ? /* @__PURE__ */ jsx62(Box, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "sandbox" }) : /* @__PURE__ */ jsx62(StatusMark, { status: n.status ?? "unread" }),
-          /* @__PURE__ */ jsxs55("span", { children: [
+          isOpening ? /* @__PURE__ */ jsx64("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : n.kind === "projectMember" ? /* @__PURE__ */ jsx64(FolderKanban, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "project" }) : n.kind === "sandboxSetup" ? /* @__PURE__ */ jsx64(Box, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "sandbox" }) : /* @__PURE__ */ jsx64(StatusMark, { status: n.status ?? "unread" }),
+          /* @__PURE__ */ jsxs57("span", { children: [
             n.title,
-            n.summary && /* @__PURE__ */ jsx62("p", { className: "matter-notification-summary", children: n.summary }),
-            /* @__PURE__ */ jsx62("small", { children: new Date(n.occurredAt).toLocaleString(getLocale()) })
+            n.summary && /* @__PURE__ */ jsx64("p", { className: "matter-notification-summary", children: n.summary }),
+            /* @__PURE__ */ jsx64("small", { children: new Date(n.occurredAt).toLocaleString(getLocale()) })
           ] })
         ]
       },
       n.id
     );
   };
-  const [agentsOpen, setAgentsOpen] = useState49({});
-  const agentToggle = useRef39(null);
+  const [agentsOpen, setAgentsOpen] = useState50({});
+  const agentToggle = useRef40(null);
   useLayoutEffect19(() => {
     const held = agentToggle.current;
     agentToggle.current = null;
@@ -19981,8 +20148,8 @@ function MatterWorkbench({
   }, [agentsOpen]);
   const renderThread = (thread, activity = threadGroupActivity(thread), agents, onClose, place) => {
     const isOpening = Boolean(o.openingKey && thread.key === o.openingKey);
-    return /* @__PURE__ */ jsxs55("div", { className: `matter-thread-entry ${onClose ? "is-closable" : ""}`, children: [
-      /* @__PURE__ */ jsxs55(
+    return /* @__PURE__ */ jsxs57("div", { className: `matter-thread-entry ${onClose ? "is-closable" : ""}`, children: [
+      /* @__PURE__ */ jsxs57(
         "a",
         {
           href: thread.href,
@@ -20003,15 +20170,15 @@ function MatterWorkbench({
           title: `${thread.title}
 ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : activity.label}`,
           children: [
-            thread.agent && /* @__PURE__ */ jsx62("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
-            isOpening ? /* @__PURE__ */ jsx62(
+            thread.agent && /* @__PURE__ */ jsx64("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
+            isOpening ? /* @__PURE__ */ jsx64(
               "span",
               {
                 className: "thread-opening-ring",
                 role: "img",
                 "aria-label": translate("workbench.openingThread")
               }
-            ) : /* @__PURE__ */ jsx62(
+            ) : /* @__PURE__ */ jsx64(
               "span",
               {
                 className: "matter-status-dot",
@@ -20020,17 +20187,17 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 "aria-label": activity.label
               }
             ),
-            /* @__PURE__ */ jsxs55("span", { className: "matter-thread-copy", children: [
-              /* @__PURE__ */ jsx62("span", { children: thread.title }),
-              thread.draft && thread.key !== o.currentKey ? /* @__PURE__ */ jsxs55("small", { className: "matter-thread-draft", children: [
-                /* @__PURE__ */ jsx62("b", { children: translate("workbench.draftLabel") }),
+            /* @__PURE__ */ jsxs57("span", { className: "matter-thread-copy", children: [
+              /* @__PURE__ */ jsx64("span", { children: thread.title }),
+              thread.draft && thread.key !== o.currentKey ? /* @__PURE__ */ jsxs57("small", { className: "matter-thread-draft", children: [
+                /* @__PURE__ */ jsx64("b", { children: translate("workbench.draftLabel") }),
                 thread.draft
-              ] }) : thread.subtitle && thread.subtitle !== place ? /* @__PURE__ */ jsx62("small", { children: thread.subtitle }) : null
+              ] }) : thread.subtitle && thread.subtitle !== place ? /* @__PURE__ */ jsx64("small", { children: thread.subtitle }) : null
             ] })
           ]
         }
       ),
-      agents && /* @__PURE__ */ jsxs55(
+      agents && /* @__PURE__ */ jsxs57(
         "button",
         {
           type: "button",
@@ -20047,14 +20214,14 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             setAgentsOpen((open) => ({ ...open, [thread.key]: !agents.open }));
           },
           children: [
-            /* @__PURE__ */ jsx62(Bot2, { "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx62("span", { children: agents.total }),
-            /* @__PURE__ */ jsx62(ChevronRight5, { className: "matter-agent-toggle-chevron", "aria-hidden": "true" })
+            /* @__PURE__ */ jsx64(Bot2, { "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx64("span", { children: agents.total }),
+            /* @__PURE__ */ jsx64(ChevronRight5, { className: "matter-agent-toggle-chevron", "aria-hidden": "true" })
           ]
         }
       ),
       o.renderThreadMenu?.(thread),
-      onClose && /* @__PURE__ */ jsx62(
+      onClose && /* @__PURE__ */ jsx64(
         "button",
         {
           type: "button",
@@ -20062,16 +20229,16 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
           "aria-label": translate("workbench.closeTab", { title: thread.title }),
           title: translate("workbench.closeTab", { title: thread.title }),
           onClick: onClose,
-          children: /* @__PURE__ */ jsx62(X11, { "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx64(X11, { "aria-hidden": "true" })
         }
       )
     ] }, thread.key);
   };
   const renderThreadGroups = (threads, reorder = false, onClose, place) => groupThreads(threads).map(({ root, children: children3 }) => {
     const open = agentsOpen[root.key] ?? children3.some((child) => child.key === o.currentKey);
-    return /* @__PURE__ */ jsxs55("div", { className: "matter-thread-group-entry", "data-reorder-key": reorder ? root.key : void 0, children: [
+    return /* @__PURE__ */ jsxs57("div", { className: "matter-thread-group-entry", "data-reorder-key": reorder ? root.key : void 0, children: [
       renderThread(root, threadGroupActivity(root, children3), children3.length > 0 ? { ...agentThreadCounts(children3), open } : void 0, onClose ? () => onClose(root.key) : void 0, place),
-      children3.length > 0 && open && /* @__PURE__ */ jsx62("div", { className: "matter-agent-children", role: "group", "aria-label": translate("workbench.agentThreads_187f89", { value1: root.title }), children: children3.map((child) => renderThread(child, void 0, void 0, void 0, place)) })
+      children3.length > 0 && open && /* @__PURE__ */ jsx64("div", { className: "matter-agent-children", role: "group", "aria-label": translate("workbench.agentThreads_187f89", { value1: root.title }), children: children3.map((child) => renderThread(child, void 0, void 0, void 0, place)) })
     ] }, root.key);
   });
   useLayoutEffect19(() => {
@@ -20091,8 +20258,8 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
       navigationActions: { showChat, toggleExplorer: () => setExplorerOpen((open) => !open), explorerOpen, chatPressed: o.panels ? !chatCovered : o.activeView === "chat" }
     });
   });
-  const notificationList = o.notifications.length ? notificationGroups(o.notifications).map((group) => group.title ? /* @__PURE__ */ jsxs55("div", { className: "matter-notification-group", children: [
-    /* @__PURE__ */ jsxs55(
+  const notificationList = o.notifications.length ? notificationGroups(o.notifications).map((group) => group.title ? /* @__PURE__ */ jsxs57("div", { className: "matter-notification-group", children: [
+    /* @__PURE__ */ jsxs57(
       "a",
       {
         className: "matter-notification-root",
@@ -20105,14 +20272,14 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
           navigate(group.href);
         },
         children: [
-          o.openingKey === group.key ? /* @__PURE__ */ jsx62("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx62(MessagesSquare, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx62("span", { children: group.title })
+          o.openingKey === group.key ? /* @__PURE__ */ jsx64("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx64(MessagesSquare, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx64("span", { children: group.title })
         ]
       }
     ),
     group.items.map(renderNotification)
-  ] }, group.key) : group.items.map(renderNotification)) : /* @__PURE__ */ jsx62("p", { children: translate("workbench.allCaughtUpCompletedThreadsWillAppear") });
-  return /* @__PURE__ */ jsxs55(
+  ] }, group.key) : group.items.map(renderNotification)) : /* @__PURE__ */ jsx64("p", { children: translate("workbench.allCaughtUpCompletedThreadsWillAppear") });
+  return /* @__PURE__ */ jsxs57(
     "div",
     {
       ref: rootRef,
@@ -20134,8 +20301,8 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
         }
       },
       children: [
-        !hostedNavigation && !mobile && /* @__PURE__ */ jsxs55("nav", { className: "matter-rail", "aria-label": translate("workbench.workspaceTools"), children: [
-          homeHref && /* @__PURE__ */ jsxs55(
+        !hostedNavigation && !mobile && /* @__PURE__ */ jsxs57("nav", { className: "matter-rail", "aria-label": translate("workbench.workspaceTools"), children: [
+          homeHref && /* @__PURE__ */ jsxs57(
             "a",
             {
               className: "matter-brand",
@@ -20144,21 +20311,21 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               "aria-label": translate("workbench.pockymoeHome"),
               children: [
                 "p",
-                /* @__PURE__ */ jsx62("span", { children: "m" })
+                /* @__PURE__ */ jsx64("span", { children: "m" })
               ]
             }
           ),
           o.railLeading,
-          /* @__PURE__ */ jsx62(
+          /* @__PURE__ */ jsx64(
             "button",
             {
               "aria-label": translate("workbench.chat"),
               "aria-pressed": workspaceControlsEnabled && (navigationActions?.chatPressed ?? (o.panels ? !chatCovered : o.activeView === "chat")),
               onClick: navigationActions?.showChat ?? showChat,
-              children: /* @__PURE__ */ jsx62(MessageSquare2, { "data-icon": "chat" })
+              children: /* @__PURE__ */ jsx64(MessageSquare2, { "data-icon": "chat" })
             }
           ),
-          (o.terminalEnabled || o.showTerminal) && /* @__PURE__ */ jsx62(
+          (o.terminalEnabled || o.showTerminal) && /* @__PURE__ */ jsx64(
             "button",
             {
               disabled: !o.terminalEnabled,
@@ -20166,10 +20333,10 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               "aria-pressed": o.activeView === "shell",
               title: `${translate("workbench.terminal")} (${formatShortcut("Ctrl+`")})`,
               onClick: () => o.onViewChange("shell"),
-              children: /* @__PURE__ */ jsx62(Terminal2, { "data-icon": "terminal" })
+              children: /* @__PURE__ */ jsx64(Terminal2, { "data-icon": "terminal" })
             }
           ),
-          o.toolPanels?.map((panel) => /* @__PURE__ */ jsx62(
+          o.toolPanels?.map((panel) => /* @__PURE__ */ jsx64(
             "button",
             {
               "aria-label": panel.label,
@@ -20180,7 +20347,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             },
             panel.id
           )),
-          /* @__PURE__ */ jsx62(
+          /* @__PURE__ */ jsx64(
             "button",
             {
               disabled: !workspaceControlsEnabled,
@@ -20189,22 +20356,22 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               "aria-expanded": navigationActions?.explorerOpen ?? explorerOpen,
               title: translate("workbench.explorer"),
               onClick: navigationActions?.toggleExplorer ?? (() => setExplorerOpen((open) => !open)),
-              children: /* @__PURE__ */ jsx62(FolderOpen4, { "data-icon": "explorer" })
+              children: /* @__PURE__ */ jsx64(FolderOpen4, { "data-icon": "explorer" })
             }
           ),
-          openThreadMap && /* @__PURE__ */ jsx62("button", { "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: openThreadMap, children: /* @__PURE__ */ jsx62(LayoutDashboard, { "data-icon": "thread-map" }) }),
-          /* @__PURE__ */ jsxs55("div", { className: "matter-rail-bottom", children: [
+          openThreadMap && /* @__PURE__ */ jsx64("button", { "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: openThreadMap, children: /* @__PURE__ */ jsx64(LayoutDashboard, { "data-icon": "thread-map" }) }),
+          /* @__PURE__ */ jsxs57("div", { className: "matter-rail-bottom", children: [
             deviceMonitor,
             o.railBottomLeading,
             settings
           ] })
         ] }),
-        dock ? /* @__PURE__ */ jsxs55("header", { className: `matter-topbar is-status-only ${o.searchOpen ? "is-search-open" : ""}`, children: [
-          /* @__PURE__ */ jsx62("div", { className: "matter-topbar-status", children: deviceMonitor }),
-          o.searchOpen && /* @__PURE__ */ jsx62("div", { className: "matter-topbar-search", children: o.search }),
-          /* @__PURE__ */ jsx62("span", { className: "matter-topbar-spacer" }),
-          visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && /* @__PURE__ */ jsx62("div", { className: "matter-topbar-usage", children: /* @__PURE__ */ jsx62(ComposerSubscriptionUsage, { usage: o.subscriptionUsage, model: o.subscriptionUsageModel }) }),
-          runningCount > 0 && /* @__PURE__ */ jsxs55(
+        dock ? /* @__PURE__ */ jsxs57("header", { className: `matter-topbar is-status-only ${o.searchOpen ? "is-search-open" : ""}`, children: [
+          /* @__PURE__ */ jsx64("div", { className: "matter-topbar-status", children: deviceMonitor }),
+          o.searchOpen && /* @__PURE__ */ jsx64("div", { className: "matter-topbar-search", children: o.search }),
+          /* @__PURE__ */ jsx64("span", { className: "matter-topbar-spacer" }),
+          visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && /* @__PURE__ */ jsx64("div", { className: "matter-topbar-usage", children: /* @__PURE__ */ jsx64(ComposerSubscriptionUsage, { usage: o.subscriptionUsage, model: o.subscriptionUsageModel }) }),
+          runningCount > 0 && /* @__PURE__ */ jsxs57(
             "button",
             {
               className: "matter-running-chip",
@@ -20217,17 +20384,17 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 setRunningOpen(true);
               },
               children: [
-                /* @__PURE__ */ jsx62("span", { className: "matter-running-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx62(StatusMark, { status: "running" }) }),
-                /* @__PURE__ */ jsx62("span", { children: runningCount }),
-                /* @__PURE__ */ jsx62("span", { className: "matter-running-label", children: translate("workbench.running") })
+                /* @__PURE__ */ jsx64("span", { className: "matter-running-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx64(StatusMark, { status: "running" }) }),
+                /* @__PURE__ */ jsx64("span", { children: runningCount }),
+                /* @__PURE__ */ jsx64("span", { className: "matter-running-label", children: translate("workbench.running") })
               ]
             }
           ),
-          /* @__PURE__ */ jsx62("div", { className: "matter-connection", children: connection }),
-          o.inboxSlot ? /* @__PURE__ */ jsx62("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
+          /* @__PURE__ */ jsx64("div", { className: "matter-connection", children: connection }),
+          o.inboxSlot ? /* @__PURE__ */ jsx64("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
           bell
-        ] }) : mobile && /* @__PURE__ */ jsxs55("header", { className: `matter-topbar ${o.searchOpen ? "is-search-open" : ""}`, children: [
-          /* @__PURE__ */ jsx62(
+        ] }) : mobile && /* @__PURE__ */ jsxs57("header", { className: `matter-topbar ${o.searchOpen ? "is-search-open" : ""}`, children: [
+          /* @__PURE__ */ jsx64(
             "button",
             {
               "aria-label": translate("workbench.toggleShortcutsSidebar"),
@@ -20236,14 +20403,14 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 if (mobile) setSidebarOpen(!sidebarOpen);
                 else setSidebarHidden(!sidebarHidden);
               },
-              children: /* @__PURE__ */ jsx62(PanelLeft, { "data-icon": "sidebar" })
+              children: /* @__PURE__ */ jsx64(PanelLeft, { "data-icon": "sidebar" })
             }
           ),
-          /* @__PURE__ */ jsx62("span", { className: "matter-topbar-brand", children: "Pockymoe" }),
-          /* @__PURE__ */ jsx62("span", { className: "matter-topbar-separator" }),
-          /* @__PURE__ */ jsx62("button", { "aria-label": translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx62(ArrowLeft2, { "data-icon": "back" }) }),
-          /* @__PURE__ */ jsx62("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx62(ArrowRight, { "data-icon": "forward" }) }),
-          /* @__PURE__ */ jsx62("div", { className: "matter-topbar-search", children: o.search ?? /* @__PURE__ */ jsxs55(
+          /* @__PURE__ */ jsx64("span", { className: "matter-topbar-brand", children: "Pockymoe" }),
+          /* @__PURE__ */ jsx64("span", { className: "matter-topbar-separator" }),
+          /* @__PURE__ */ jsx64("button", { "aria-label": translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx64(ArrowLeft2, { "data-icon": "back" }) }),
+          /* @__PURE__ */ jsx64("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx64(ArrowRight, { "data-icon": "forward" }) }),
+          /* @__PURE__ */ jsx64("div", { className: "matter-topbar-search", children: o.search ?? /* @__PURE__ */ jsxs57(
             "button",
             {
               className: "matter-search-trigger",
@@ -20251,33 +20418,33 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               disabled: o.emptyWorkspace,
               onClick: o.onSearch,
               children: [
-                /* @__PURE__ */ jsx62(Search2, { "data-icon": "search" }),
-                /* @__PURE__ */ jsx62("span", { children: translate("workbench.searchConversation") })
+                /* @__PURE__ */ jsx64(Search2, { "data-icon": "search" }),
+                /* @__PURE__ */ jsx64("span", { children: translate("workbench.searchConversation") })
               ]
             }
           ) }),
-          /* @__PURE__ */ jsxs55("div", { className: "matter-topbar-end", children: [
+          /* @__PURE__ */ jsxs57("div", { className: "matter-topbar-end", children: [
             mobile && deviceMonitor,
-            mobile && /* @__PURE__ */ jsxs55(Fragment26, { children: [
-              !drawerTools && /* @__PURE__ */ jsx62("button", { "aria-label": translate("workbench.chat"), "aria-pressed": !explorerOpen && (o.panels ? !chatCovered : o.activeView === "chat"), onClick: showChat, children: /* @__PURE__ */ jsx62(MessageSquare2, { "data-icon": "chat" }) }),
-              o.terminalEnabled && /* @__PURE__ */ jsx62("button", { "aria-label": translate("workbench.terminal"), "aria-pressed": !explorerOpen && o.activeView === "shell", onClick: () => {
+            mobile && /* @__PURE__ */ jsxs57(Fragment26, { children: [
+              !drawerTools && /* @__PURE__ */ jsx64("button", { "aria-label": translate("workbench.chat"), "aria-pressed": !explorerOpen && (o.panels ? !chatCovered : o.activeView === "chat"), onClick: showChat, children: /* @__PURE__ */ jsx64(MessageSquare2, { "data-icon": "chat" }) }),
+              o.terminalEnabled && /* @__PURE__ */ jsx64("button", { "aria-label": translate("workbench.terminal"), "aria-pressed": !explorerOpen && o.activeView === "shell", onClick: () => {
                 if (explorerOpen) {
                   setExplorerOpen(false);
                   if (o.activeView === "shell") return;
                 }
                 o.onViewChange("shell");
-              }, children: /* @__PURE__ */ jsx62(Terminal2, { "data-icon": "terminal" }) }),
-              navigationFrame && o.toolPanels?.map((panel) => /* @__PURE__ */ jsx62("button", { "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
-              /* @__PURE__ */ jsx62("button", { disabled: !workspaceControlsEnabled, "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": explorerOpen, "aria-expanded": explorerOpen, title: translate("workbench.explorer"), onClick: () => setExplorerOpen((open) => !open), children: /* @__PURE__ */ jsx62(FolderOpen4, { "data-icon": "explorer" }) }),
+              }, children: /* @__PURE__ */ jsx64(Terminal2, { "data-icon": "terminal" }) }),
+              navigationFrame && o.toolPanels?.map((panel) => /* @__PURE__ */ jsx64("button", { "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
+              /* @__PURE__ */ jsx64("button", { disabled: !workspaceControlsEnabled, "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": explorerOpen, "aria-expanded": explorerOpen, title: translate("workbench.explorer"), onClick: () => setExplorerOpen((open) => !open), children: /* @__PURE__ */ jsx64(FolderOpen4, { "data-icon": "explorer" }) }),
               !mobile && settings
             ] }),
-            /* @__PURE__ */ jsx62("div", { className: "matter-connection", children: connection }),
-            o.inboxSlot ? /* @__PURE__ */ jsx62("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
+            /* @__PURE__ */ jsx64("div", { className: "matter-connection", children: connection }),
+            o.inboxSlot ? /* @__PURE__ */ jsx64("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
             bell,
             mobile && settings
           ] })
         ] }),
-        (sidebarOpen || mobile) && /* @__PURE__ */ jsx62(
+        (sidebarOpen || mobile) && /* @__PURE__ */ jsx64(
           "button",
           {
             ref: scrimRef,
@@ -20288,7 +20455,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             onClick: () => setSidebarOpen(false)
           }
         ),
-        !hostedNavigation && /* @__PURE__ */ jsxs55(
+        !hostedNavigation && /* @__PURE__ */ jsxs57(
           "aside",
           {
             ref: sidebarRef,
@@ -20296,41 +20463,41 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             "aria-label": translate("workbench.threadNavigation"),
             children: [
               !mobile && !sidebarHidden && navStrip,
-              /* @__PURE__ */ jsxs55("div", { className: `matter-sidebar-upper ${recentThreads.length && recentsOpen ? "" : "is-alone"}`, children: [
-                (!mobile || o.sidebarHeader) && /* @__PURE__ */ jsxs55("div", { className: "matter-sidebar-heading", children: [
-                  o.sidebarHeader ?? (dock ? /* @__PURE__ */ jsxs55("span", { className: "matter-drawer-brand", children: [
-                    /* @__PURE__ */ jsxs55("b", { "aria-hidden": "true", children: [
+              /* @__PURE__ */ jsxs57("div", { className: `matter-sidebar-upper ${recentThreads.length && recentsOpen ? "" : "is-alone"}`, children: [
+                (!mobile || o.sidebarHeader) && /* @__PURE__ */ jsxs57("div", { className: "matter-sidebar-heading", children: [
+                  o.sidebarHeader ?? (dock ? /* @__PURE__ */ jsxs57("span", { className: "matter-drawer-brand", children: [
+                    /* @__PURE__ */ jsxs57("b", { "aria-hidden": "true", children: [
                       "p",
-                      /* @__PURE__ */ jsx62("i", { children: "m" })
+                      /* @__PURE__ */ jsx64("i", { children: "m" })
                     ] }),
                     "Pockymoe"
-                  ] }) : /* @__PURE__ */ jsx62("span", { title: workspacePlace, children: workspacePlace ?? translate("workbench.workspace") })),
-                  /* @__PURE__ */ jsx62(
+                  ] }) : /* @__PURE__ */ jsx64("span", { title: workspacePlace, children: workspacePlace ?? translate("workbench.workspace") })),
+                  /* @__PURE__ */ jsx64(
                     "button",
                     {
                       className: "matter-mobile-close",
                       "aria-label": translate("workbench.closeSidebar"),
                       onClick: () => setSidebarOpen(false),
-                      children: /* @__PURE__ */ jsx62(X11, { "data-icon": "close" })
+                      children: /* @__PURE__ */ jsx64(X11, { "data-icon": "close" })
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsxs55("div", { className: "matter-sidebar-scroll", children: [
+                /* @__PURE__ */ jsxs57("div", { className: "matter-sidebar-scroll", children: [
                   o.sidebarLeading,
-                  phoneOpenTabs && /* @__PURE__ */ jsxs55(Fragment26, { children: [
-                    /* @__PURE__ */ jsxs55("button", { className: "matter-section-heading", "aria-expanded": openTabsOpen, onClick: () => fold2("open", !openTabsOpen), children: [
-                      openTabsOpen ? /* @__PURE__ */ jsx62(ChevronDown3, {}) : /* @__PURE__ */ jsx62(ChevronRight5, {}),
-                      /* @__PURE__ */ jsx62("span", { children: translate("workbench.openConversations") }),
-                      /* @__PURE__ */ jsx62("span", { className: "matter-section-count", children: groupThreads(phoneOpenTabs).length })
+                  phoneOpenTabs && /* @__PURE__ */ jsxs57(Fragment26, { children: [
+                    /* @__PURE__ */ jsxs57("button", { className: "matter-section-heading", "aria-expanded": openTabsOpen, onClick: () => fold2("open", !openTabsOpen), children: [
+                      openTabsOpen ? /* @__PURE__ */ jsx64(ChevronDown3, {}) : /* @__PURE__ */ jsx64(ChevronRight5, {}),
+                      /* @__PURE__ */ jsx64("span", { children: translate("workbench.openConversations") }),
+                      /* @__PURE__ */ jsx64("span", { className: "matter-section-count", children: groupThreads(phoneOpenTabs).length })
                     ] }),
-                    openTabsOpen && /* @__PURE__ */ jsx62("div", { className: "matter-thread-section", "data-testid": "open-conversations", children: renderThreadGroups(phoneOpenTabs, false, o.onCloseTab) })
+                    openTabsOpen && /* @__PURE__ */ jsx64("div", { className: "matter-thread-section", "data-testid": "open-conversations", children: renderThreadGroups(phoneOpenTabs, false, o.onCloseTab) })
                   ] }),
-                  o.error ? /* @__PURE__ */ jsxs55("div", { className: "matter-section-heading-row", children: [
+                  o.error ? /* @__PURE__ */ jsxs57("div", { className: "matter-section-heading-row", children: [
                     shortcutsHeading,
-                    /* @__PURE__ */ jsx62(ErrorMark, { message: o.error })
+                    /* @__PURE__ */ jsx64(ErrorMark, { message: o.error })
                   ] }) : shortcutsHeading,
-                  shortcutsOpen && /* @__PURE__ */ jsxs55("div", { className: "matter-thread-section", "data-testid": "shortcuts", children: [
-                    /* @__PURE__ */ jsx62(
+                  shortcutsOpen && /* @__PURE__ */ jsxs57("div", { className: "matter-thread-section", "data-testid": "shortcuts", children: [
+                    /* @__PURE__ */ jsx64(
                       ShortcutList,
                       {
                         threads: favorites,
@@ -20338,60 +20505,60 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                         renderRow: (thread) => renderThread(thread, threadGroupActivity(thread, o.threads.filter((child) => child.rootKey === thread.key && child.key !== thread.key)))
                       }
                     ),
-                    !o.threads.some((t2) => t2.favorite) && /* @__PURE__ */ jsxs55("p", { className: "matter-sidebar-hint is-shortcuts-empty", title: translate("workbench.acrossWorkspacesAndDevices"), children: [
-                      /* @__PURE__ */ jsx62(Star2, { "data-icon": "shortcuts", "aria-hidden": "true" }),
+                    !o.threads.some((t2) => t2.favorite) && /* @__PURE__ */ jsxs57("p", { className: "matter-sidebar-hint is-shortcuts-empty", title: translate("workbench.acrossWorkspacesAndDevices"), children: [
+                      /* @__PURE__ */ jsx64(Star2, { "data-icon": "shortcuts", "aria-hidden": "true" }),
                       translate("workbench.starAThreadToKeepItClose")
                     ] })
                   ] }),
-                  workspaceThreads.length > 0 && /* @__PURE__ */ jsxs55(Fragment26, { children: [
-                    /* @__PURE__ */ jsxs55("div", { className: "matter-section-heading-row", children: [
-                      /* @__PURE__ */ jsxs55(
+                  workspaceThreads.length > 0 && /* @__PURE__ */ jsxs57(Fragment26, { children: [
+                    /* @__PURE__ */ jsxs57("div", { className: "matter-section-heading-row", children: [
+                      /* @__PURE__ */ jsxs57(
                         "button",
                         {
                           className: "matter-section-heading",
                           "aria-expanded": workspaceOpen,
                           onClick: () => setWorkspaceOpen(!workspaceOpen),
                           children: [
-                            workspaceOpen ? /* @__PURE__ */ jsx62(ChevronDown3, {}) : /* @__PURE__ */ jsx62(ChevronRight5, {}),
-                            /* @__PURE__ */ jsx62("span", { children: translate("workbench.thisWorkspace") }),
-                            /* @__PURE__ */ jsx62("span", { className: "matter-section-count", children: groupThreads(workspaceThreads).length })
+                            workspaceOpen ? /* @__PURE__ */ jsx64(ChevronDown3, {}) : /* @__PURE__ */ jsx64(ChevronRight5, {}),
+                            /* @__PURE__ */ jsx64("span", { children: translate("workbench.thisWorkspace") }),
+                            /* @__PURE__ */ jsx64("span", { className: "matter-section-count", children: groupThreads(workspaceThreads).length })
                           ]
                         }
                       ),
-                      newThread ? /* @__PURE__ */ jsx62("div", { className: "matter-section-add", children: newThread }) : null
+                      newThread ? /* @__PURE__ */ jsx64("div", { className: "matter-section-add", children: newThread }) : null
                     ] }),
-                    workspaceOpen && /* @__PURE__ */ jsx62("div", { ref: workspaceListRef, className: "matter-thread-section", "data-testid": "workspace-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
+                    workspaceOpen && /* @__PURE__ */ jsx64("div", { ref: workspaceListRef, className: "matter-thread-section", "data-testid": "workspace-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
                   ] })
                 ] })
               ] }),
-              recentThreads.length > 0 && /* @__PURE__ */ jsxs55("div", { className: `matter-sidebar-recents ${recentsOpen ? "" : "is-folded"}`, children: [
-                /* @__PURE__ */ jsxs55(
+              recentThreads.length > 0 && /* @__PURE__ */ jsxs57("div", { className: `matter-sidebar-recents ${recentsOpen ? "" : "is-folded"}`, children: [
+                /* @__PURE__ */ jsxs57(
                   "button",
                   {
                     className: "matter-section-heading",
                     "aria-expanded": recentsOpen,
                     onClick: () => setRecentsOpen(!recentsOpen),
                     children: [
-                      recentsOpen ? /* @__PURE__ */ jsx62(ChevronDown3, {}) : /* @__PURE__ */ jsx62(ChevronRight5, {}),
-                      /* @__PURE__ */ jsx62("span", { children: translate("workbench.recentChats") }),
-                      /* @__PURE__ */ jsx62("span", { className: "matter-section-count", title: translate("workbench.conversationsGroups", { value1: recentThreads.length, value2: groupThreads(recentThreads).length }), children: groupThreads(recentThreads).length })
+                      recentsOpen ? /* @__PURE__ */ jsx64(ChevronDown3, {}) : /* @__PURE__ */ jsx64(ChevronRight5, {}),
+                      /* @__PURE__ */ jsx64("span", { children: translate("workbench.recentChats") }),
+                      /* @__PURE__ */ jsx64("span", { className: "matter-section-count", title: translate("workbench.conversationsGroups", { value1: recentThreads.length, value2: groupThreads(recentThreads).length }), children: groupThreads(recentThreads).length })
                     ]
                   }
                 ),
-                recentsOpen && /* @__PURE__ */ jsx62("div", { className: "matter-thread-section matter-sidebar-scroll", "data-testid": "recent-chats", children: renderThreadGroups(recentThreads) })
+                recentsOpen && /* @__PURE__ */ jsx64("div", { className: "matter-thread-section matter-sidebar-scroll", "data-testid": "recent-chats", children: renderThreadGroups(recentThreads) })
               ] }),
-              mobile ? (openThreadMap || o.railBottomLeading) && /* @__PURE__ */ jsxs55("div", { className: "matter-drawer-foot", children: [
-                openThreadMap && /* @__PURE__ */ jsx62("button", { type: "button", "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: () => {
+              mobile ? (openThreadMap || o.railBottomLeading) && /* @__PURE__ */ jsxs57("div", { className: "matter-drawer-foot", children: [
+                openThreadMap && /* @__PURE__ */ jsx64("button", { type: "button", "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: () => {
                   setSidebarOpen(false);
                   openThreadMap();
-                }, children: /* @__PURE__ */ jsx62(LayoutDashboard, { "data-icon": "thread-map" }) }),
-                o.railBottomLeading ? /* @__PURE__ */ jsx62("div", { className: "matter-sidebar-host-actions", children: o.railBottomLeading }) : null
-              ] }) : !dock && (o.sidebarFooter ? /* @__PURE__ */ jsx62("div", { className: "matter-sidebar-device", children: o.sidebarFooter }) : /* @__PURE__ */ jsx62("div", { className: "matter-sidebar-footer", children: translate("workbench.yourConversationsTogether") }))
+                }, children: /* @__PURE__ */ jsx64(LayoutDashboard, { "data-icon": "thread-map" }) }),
+                o.railBottomLeading ? /* @__PURE__ */ jsx64("div", { className: "matter-sidebar-host-actions", children: o.railBottomLeading }) : null
+              ] }) : !dock && (o.sidebarFooter ? /* @__PURE__ */ jsx64("div", { className: "matter-sidebar-device", children: o.sidebarFooter }) : /* @__PURE__ */ jsx64("div", { className: "matter-sidebar-footer", children: translate("workbench.yourConversationsTogether") }))
             ]
           }
         ),
-        /* @__PURE__ */ jsxs55("main", { className: "matter-main", children: [
-          !hostedNavigation && !mobile && !sidebarHidden && /* @__PURE__ */ jsx62(
+        /* @__PURE__ */ jsxs57("main", { className: "matter-main", children: [
+          !hostedNavigation && !mobile && !sidebarHidden && /* @__PURE__ */ jsx64(
             "div",
             {
               role: "separator",
@@ -20427,10 +20594,10 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               }
             }
           ),
-          !navigationFrame && !dock && /* @__PURE__ */ jsxs55("div", { className: "matter-tabs-row", children: [
+          !navigationFrame && !dock && /* @__PURE__ */ jsxs57("div", { className: "matter-tabs-row", children: [
             !mobile && sidebarHidden && navStrip,
-            /* @__PURE__ */ jsxs55("div", { className: "matter-tabs-main", children: [
-              !mobile && /* @__PURE__ */ jsx62("div", { className: `matter-tabs-search ${o.searchOpen ? "is-open" : ""}`, children: o.search ?? /* @__PURE__ */ jsxs55(
+            /* @__PURE__ */ jsxs57("div", { className: "matter-tabs-main", children: [
+              !mobile && /* @__PURE__ */ jsx64("div", { className: `matter-tabs-search ${o.searchOpen ? "is-open" : ""}`, children: o.search ?? /* @__PURE__ */ jsxs57(
                 "button",
                 {
                   className: "matter-search-trigger",
@@ -20439,13 +20606,13 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                   disabled: o.emptyWorkspace,
                   onClick: o.onSearch,
                   children: [
-                    /* @__PURE__ */ jsx62(Search2, { "data-icon": "search" }),
-                    /* @__PURE__ */ jsx62("span", { children: translate("workbench.searchConversation") })
+                    /* @__PURE__ */ jsx64(Search2, { "data-icon": "search" }),
+                    /* @__PURE__ */ jsx64("span", { children: translate("workbench.searchConversation") })
                   ]
                 }
               ) }),
-              /* @__PURE__ */ jsxs55("div", { className: "tab-scroll-surface matter-tab-scroll", ...tabScrollEdges, children: [
-                /* @__PURE__ */ jsx62("nav", { ref: tabsRef, className: "matter-thread-tabs", "aria-label": translate("workbench.workspaceThreads"), children: /* @__PURE__ */ jsx62(
+              /* @__PURE__ */ jsxs57("div", { className: "tab-scroll-surface matter-tab-scroll", ...tabScrollEdges, children: [
+                /* @__PURE__ */ jsx64("nav", { ref: tabsRef, className: "matter-thread-tabs", "aria-label": translate("workbench.workspaceThreads"), children: /* @__PURE__ */ jsx64(
                   GroupedThreadTabs,
                   {
                     threads: tabStrip,
@@ -20457,21 +20624,21 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                     onClose: editorTabs && o.onCloseTab ? closeTab : void 0
                   }
                 ) }),
-                /* @__PURE__ */ jsx62(TabScrollButtons, { targetRef: tabsRef, edges: tabScrollEdges })
+                /* @__PURE__ */ jsx64(TabScrollButtons, { targetRef: tabsRef, edges: tabScrollEdges })
               ] }),
-              /* @__PURE__ */ jsx62("div", { className: "matter-tab-add", children: newThread }),
-              !o.emptyWorkspace && /* @__PURE__ */ jsxs55("button", { ref: toolbarToggleRef, disabled: !workspaceControlsEnabled, className: "matter-toolbar-toggle", "data-attention": toolsAttention?.attention, "aria-label": toolsAttention ? `${translate("workbench.threadTools")}: ${toolsAttention.label}` : translate("workbench.threadTools"), "aria-haspopup": "menu", "aria-expanded": toolbarOpen, "aria-controls": "matter-thread-tools", onClick: () => setToolbarOpen((open) => !open), title: toolbarOpen ? translate("workbench.hideThreadTools") : translate("workbench.showThreadTools"), children: [
-                /* @__PURE__ */ jsx62(SlidersHorizontal3, { "data-icon": "thread-tools" }),
-                toolsAttention?.attention ? /* @__PURE__ */ jsx62("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx62(StatusMark, { status: toolsAttention.attention }) }) : null
+              /* @__PURE__ */ jsx64("div", { className: "matter-tab-add", children: newThread }),
+              !o.emptyWorkspace && /* @__PURE__ */ jsxs57("button", { ref: toolbarToggleRef, disabled: !workspaceControlsEnabled, className: "matter-toolbar-toggle", "data-attention": toolsAttention?.attention, "aria-label": toolsAttention ? `${translate("workbench.threadTools")}: ${toolsAttention.label}` : translate("workbench.threadTools"), "aria-haspopup": "menu", "aria-expanded": toolbarOpen, "aria-controls": "matter-thread-tools", onClick: () => setToolbarOpen((open) => !open), title: toolbarOpen ? translate("workbench.hideThreadTools") : translate("workbench.showThreadTools"), children: [
+                /* @__PURE__ */ jsx64(SlidersHorizontal3, { "data-icon": "thread-tools" }),
+                toolsAttention?.attention ? /* @__PURE__ */ jsx64("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx64(StatusMark, { status: toolsAttention.attention }) }) : null
               ] }),
-              /* @__PURE__ */ jsxs55(
+              /* @__PURE__ */ jsxs57(
                 ThreadToolsMenu,
                 {
                   id: "matter-thread-tools",
                   open: toolbarOpen && !o.emptyWorkspace && workspaceControlsEnabled,
                   anchorRef: toolbarToggleRef,
-                  panels: mobile ? /* @__PURE__ */ jsxs55(Fragment26, { children: [
-                    o.toolPanels?.map((panel) => /* @__PURE__ */ jsx62("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
+                  panels: mobile ? /* @__PURE__ */ jsxs57(Fragment26, { children: [
+                    o.toolPanels?.map((panel) => /* @__PURE__ */ jsx64("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
                     o.statusActions
                   ] }) : o.statusActions,
                   path: o.workspacePath,
@@ -20490,21 +20657,21 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 }
               )
             ] }),
-            !mobile && /* @__PURE__ */ jsxs55("div", { className: "matter-tabs-end", children: [
-              /* @__PURE__ */ jsx62("div", { className: "matter-connection", children: connection }),
-              o.inboxSlot ? /* @__PURE__ */ jsx62("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
+            !mobile && /* @__PURE__ */ jsxs57("div", { className: "matter-tabs-end", children: [
+              /* @__PURE__ */ jsx64("div", { className: "matter-connection", children: connection }),
+              o.inboxSlot ? /* @__PURE__ */ jsx64("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
               bell
             ] })
           ] }),
-          navigationFrame && sidebarHidden && /* @__PURE__ */ jsx62("div", { className: "matter-frame-nav", children: navStrip }),
-          /* @__PURE__ */ jsx62(PhoneDockContext.Provider, { value: dock, children: navigationFrame ? children2 : panelOptions ? /* @__PURE__ */ jsx62(WorkbenchContext.Provider, { value: true, children: /* @__PURE__ */ jsx62(WorkbenchPanels, { options: dock ? { ...panelOptions, onPaneSwitchChange: setPaneSwitch } : panelOptions, explorer, revealExplorer, toolPanel, children: children2 }) }) : /* @__PURE__ */ jsxs55("div", { ref: contentRef, style: { "--explorer-width": `${explorerWidth}px` }, className: `matter-content ${explorerOpen ? "has-explorer" : ""}`, children: [
-            /* @__PURE__ */ jsx62(ThreadOpeningBar, { active: openingActive }),
-            /* @__PURE__ */ jsx62("div", { className: "matter-chat", children: /* @__PURE__ */ jsx62(WorkbenchContext.Provider, { value: true, children: o.emptyWorkspace && mobile && workspaceThreads.length > 0 ? /* @__PURE__ */ jsxs55("div", { className: "matter-workspace-home", children: [
+          navigationFrame && sidebarHidden && /* @__PURE__ */ jsx64("div", { className: "matter-frame-nav", children: navStrip }),
+          /* @__PURE__ */ jsx64(PhoneDockContext.Provider, { value: dock, children: navigationFrame ? children2 : panelOptions ? /* @__PURE__ */ jsx64(WorkbenchContext.Provider, { value: true, children: /* @__PURE__ */ jsx64(WorkbenchPanels, { options: dock ? { ...panelOptions, onPaneSwitchChange: setPaneSwitch } : panelOptions, explorer, revealExplorer, toolPanel, children: children2 }) }) : /* @__PURE__ */ jsxs57("div", { ref: contentRef, style: { "--explorer-width": `${explorerWidth}px` }, className: `matter-content ${explorerOpen ? "has-explorer" : ""}`, children: [
+            /* @__PURE__ */ jsx64(ThreadOpeningBar, { active: openingActive }),
+            /* @__PURE__ */ jsx64("div", { className: "matter-chat", children: /* @__PURE__ */ jsx64(WorkbenchContext.Provider, { value: true, children: o.emptyWorkspace && mobile && workspaceThreads.length > 0 ? /* @__PURE__ */ jsxs57("div", { className: "matter-workspace-home", children: [
               children2,
-              /* @__PURE__ */ jsx62("section", { className: "matter-workspace-home-list matter-thread-section", "aria-label": translate("workbench.thisWorkspace"), "data-testid": "workspace-home-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
+              /* @__PURE__ */ jsx64("section", { className: "matter-workspace-home-list matter-thread-section", "aria-label": translate("workbench.thisWorkspace"), "data-testid": "workspace-home-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
             ] }) : children2 }) }),
-            explorerOpen && /* @__PURE__ */ jsxs55("aside", { className: "matter-explorer", "aria-label": translate("workbench.explorer"), children: [
-              !mobile && /* @__PURE__ */ jsx62(
+            explorerOpen && /* @__PURE__ */ jsxs57("aside", { className: "matter-explorer", "aria-label": translate("workbench.explorer"), children: [
+              !mobile && /* @__PURE__ */ jsx64(
                 "div",
                 {
                   role: "separator",
@@ -20538,41 +20705,41 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                   }
                 }
               ),
-              /* @__PURE__ */ jsxs55("div", { className: "matter-explorer-heading", children: [
+              /* @__PURE__ */ jsxs57("div", { className: "matter-explorer-heading", children: [
                 translate("workbench.explorer"),
-                /* @__PURE__ */ jsx62(
+                /* @__PURE__ */ jsx64(
                   "button",
                   {
                     "aria-label": translate("workbench.closeExplorer"),
                     onClick: () => setExplorerOpen(false),
-                    children: /* @__PURE__ */ jsx62(X11, { "data-icon": "close" })
+                    children: /* @__PURE__ */ jsx64(X11, { "data-icon": "close" })
                   }
                 )
               ] }),
               explorer
             ] })
           ] }) }),
-          splitDrop && /* @__PURE__ */ jsxs55(
+          splitDrop && /* @__PURE__ */ jsxs57(
             "div",
             {
               className: "matter-split-drop",
               "aria-hidden": "true",
               style: { left: splitDrop.box.left, top: splitDrop.box.top, width: splitDrop.box.width, height: splitDrop.box.height },
               children: [
-                /* @__PURE__ */ jsx62("div", { className: "matter-split-drop-zone", "data-side": "left", "data-active": splitDrop.side === "left" || void 0, children: /* @__PURE__ */ jsxs55("span", { children: [
-                  /* @__PURE__ */ jsx62(PanelLeft, {}),
+                /* @__PURE__ */ jsx64("div", { className: "matter-split-drop-zone", "data-side": "left", "data-active": splitDrop.side === "left" || void 0, children: /* @__PURE__ */ jsxs57("span", { children: [
+                  /* @__PURE__ */ jsx64(PanelLeft, {}),
                   translate("workbench.splitDropLeft")
                 ] }) }),
-                /* @__PURE__ */ jsx62("div", { className: "matter-split-drop-zone", "data-side": "right", "data-active": splitDrop.side === "right" || void 0, children: /* @__PURE__ */ jsxs55("span", { children: [
-                  /* @__PURE__ */ jsx62(PanelRight, {}),
+                /* @__PURE__ */ jsx64("div", { className: "matter-split-drop-zone", "data-side": "right", "data-active": splitDrop.side === "right" || void 0, children: /* @__PURE__ */ jsxs57("span", { children: [
+                  /* @__PURE__ */ jsx64(PanelRight, {}),
                   translate("workbench.splitDropRight")
                 ] }) })
               ]
             }
           )
         ] }),
-        dock && /* @__PURE__ */ jsxs55(Fragment26, { children: [
-          /* @__PURE__ */ jsx62(
+        dock && /* @__PURE__ */ jsxs57(Fragment26, { children: [
+          /* @__PURE__ */ jsx64(
             PhoneDock,
             {
               title,
@@ -20594,7 +20761,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               moreAttention: toolsAttention
             }
           ),
-          /* @__PURE__ */ jsxs55(
+          /* @__PURE__ */ jsxs57(
             PhoneSheet,
             {
               open: threadsOpen,
@@ -20603,106 +20770,106 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               onClose: () => setThreadsOpen(false),
               footer: newThread,
               children: [
-                /* @__PURE__ */ jsxs55("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetWorkspaceOpen, onClick: () => setSheetWorkspaceOpen(!sheetWorkspaceOpen), children: [
-                  sheetWorkspaceOpen ? /* @__PURE__ */ jsx62(ChevronDown3, {}) : /* @__PURE__ */ jsx62(ChevronRight5, {}),
-                  /* @__PURE__ */ jsx62("span", { className: "matter-sheet-workspace-label", children: workspacePlace ? `${translate("workbench.thisWorkspace")} \xB7 ${workspacePlace}` : translate("workbench.thisWorkspace") }),
-                  /* @__PURE__ */ jsx62("span", { className: "matter-section-count", children: groupThreads(tabs).length })
+                /* @__PURE__ */ jsxs57("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetWorkspaceOpen, onClick: () => setSheetWorkspaceOpen(!sheetWorkspaceOpen), children: [
+                  sheetWorkspaceOpen ? /* @__PURE__ */ jsx64(ChevronDown3, {}) : /* @__PURE__ */ jsx64(ChevronRight5, {}),
+                  /* @__PURE__ */ jsx64("span", { className: "matter-sheet-workspace-label", children: workspacePlace ? `${translate("workbench.thisWorkspace")} \xB7 ${workspacePlace}` : translate("workbench.thisWorkspace") }),
+                  /* @__PURE__ */ jsx64("span", { className: "matter-section-count", children: groupThreads(tabs).length })
                 ] }),
-                sheetWorkspaceOpen && /* @__PURE__ */ jsx62("div", { ref: sheetListRef, className: "matter-thread-section", "data-testid": "sheet-workspace-threads", children: renderThreadGroups(reorderable ? tabs : [...tabs].sort((a, b) => Number(inCurrentGroup(b)) - Number(inCurrentGroup(a)) || attention(a) - attention(b)), reorderable, void 0, workspacePlace) }),
-                o.threads.some((thread) => !tabs.some((tab) => tab.key === thread.key)) && /* @__PURE__ */ jsxs55(Fragment26, { children: [
-                  /* @__PURE__ */ jsxs55("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetRecentsOpen, onClick: () => setSheetRecentsOpen(!sheetRecentsOpen), children: [
-                    sheetRecentsOpen ? /* @__PURE__ */ jsx62(ChevronDown3, {}) : /* @__PURE__ */ jsx62(ChevronRight5, {}),
-                    /* @__PURE__ */ jsx62("span", { children: translate("workbench.recentChats") }),
-                    /* @__PURE__ */ jsx62("span", { className: "matter-section-count", children: groupThreads(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))).length })
+                sheetWorkspaceOpen && /* @__PURE__ */ jsx64("div", { ref: sheetListRef, className: "matter-thread-section", "data-testid": "sheet-workspace-threads", children: renderThreadGroups(reorderable ? tabs : [...tabs].sort((a, b) => Number(inCurrentGroup(b)) - Number(inCurrentGroup(a)) || attention(a) - attention(b)), reorderable, void 0, workspacePlace) }),
+                o.threads.some((thread) => !tabs.some((tab) => tab.key === thread.key)) && /* @__PURE__ */ jsxs57(Fragment26, { children: [
+                  /* @__PURE__ */ jsxs57("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetRecentsOpen, onClick: () => setSheetRecentsOpen(!sheetRecentsOpen), children: [
+                    sheetRecentsOpen ? /* @__PURE__ */ jsx64(ChevronDown3, {}) : /* @__PURE__ */ jsx64(ChevronRight5, {}),
+                    /* @__PURE__ */ jsx64("span", { children: translate("workbench.recentChats") }),
+                    /* @__PURE__ */ jsx64("span", { className: "matter-section-count", children: groupThreads(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))).length })
                   ] }),
-                  sheetRecentsOpen && /* @__PURE__ */ jsx62("div", { className: "matter-thread-section", children: renderThreadGroups(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))) })
+                  sheetRecentsOpen && /* @__PURE__ */ jsx64("div", { className: "matter-thread-section", children: renderThreadGroups(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))) })
                 ] })
               ]
             }
           ),
-          /* @__PURE__ */ jsxs55(
+          /* @__PURE__ */ jsxs57(
             PhoneSheet,
             {
               open: runningOpen,
               label: translate("workbench.runningSheet"),
               title: translate("workbench.runningSheet"),
               onClose: () => setRunningOpen(false),
-              footer: /* @__PURE__ */ jsxs55("button", { type: "button", className: "matter-phone-sheet-all", onClick: () => {
+              footer: /* @__PURE__ */ jsxs57("button", { type: "button", className: "matter-phone-sheet-all", onClick: () => {
                 setRunningOpen(false);
                 setThreadsOpen(true);
               }, children: [
-                /* @__PURE__ */ jsx62(MessagesSquare, { "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx62("span", { children: translate("workbench.allThreads") })
+                /* @__PURE__ */ jsx64(MessagesSquare, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx64("span", { children: translate("workbench.allThreads") })
               ] }),
               children: [
-                /* @__PURE__ */ jsxs55("h3", { children: [
+                /* @__PURE__ */ jsxs57("h3", { children: [
                   translate("workbench.runningNow"),
                   " ",
-                  /* @__PURE__ */ jsx62("span", { className: "matter-section-count", children: runningCount })
+                  /* @__PURE__ */ jsx64("span", { className: "matter-section-count", children: runningCount })
                 ] }),
-                runningCount ? /* @__PURE__ */ jsx62("div", { className: "matter-thread-section", children: renderThreadGroups(runningConversations) }) : /* @__PURE__ */ jsx62("p", { className: "matter-sidebar-hint", children: translate("workbench.noRunningThreads") }),
-                unreadCount > 0 && /* @__PURE__ */ jsxs55(Fragment26, { children: [
-                  /* @__PURE__ */ jsxs55("h3", { children: [
+                runningCount ? /* @__PURE__ */ jsx64("div", { className: "matter-thread-section", children: renderThreadGroups(runningConversations) }) : /* @__PURE__ */ jsx64("p", { className: "matter-sidebar-hint", children: translate("workbench.noRunningThreads") }),
+                unreadCount > 0 && /* @__PURE__ */ jsxs57(Fragment26, { children: [
+                  /* @__PURE__ */ jsxs57("h3", { children: [
                     translate("workbench.finishedUnread"),
                     " ",
-                    /* @__PURE__ */ jsx62("span", { className: "matter-section-count", children: unreadCount })
+                    /* @__PURE__ */ jsx64("span", { className: "matter-section-count", children: unreadCount })
                   ] }),
-                  /* @__PURE__ */ jsx62("div", { className: "matter-thread-section", children: renderThreadGroups(unreadThreads) })
+                  /* @__PURE__ */ jsx64("div", { className: "matter-thread-section", children: renderThreadGroups(unreadThreads) })
                 ] })
               ]
             }
           ),
-          /* @__PURE__ */ jsxs55(
+          /* @__PURE__ */ jsxs57(
             PhoneSheet,
             {
               open: moreOpen,
               label: translate("workbench.moreActions"),
               title,
               onClose: () => setMoreOpen(false),
-              footer: /* @__PURE__ */ jsxs55("nav", { className: "matter-phone-sheet-apps", "aria-label": translate("workbench.app"), children: [
-                openThreadMap && /* @__PURE__ */ jsxs55("button", { type: "button", onClick: () => {
+              footer: /* @__PURE__ */ jsxs57("nav", { className: "matter-phone-sheet-apps", "aria-label": translate("workbench.app"), children: [
+                openThreadMap && /* @__PURE__ */ jsxs57("button", { type: "button", onClick: () => {
                   setMoreOpen(false);
                   openThreadMap();
                 }, children: [
-                  /* @__PURE__ */ jsx62(LayoutDashboard, { "data-icon": "thread-map" }),
-                  /* @__PURE__ */ jsx62("span", { children: translate("workbench.threadMap") })
+                  /* @__PURE__ */ jsx64(LayoutDashboard, { "data-icon": "thread-map" }),
+                  /* @__PURE__ */ jsx64("span", { children: translate("workbench.threadMap") })
                 ] }),
-                /* @__PURE__ */ jsxs55("button", { type: "button", "aria-label": translate("workbench.workspaceAndShortcuts"), onClick: () => setSidebarOpen(true), children: [
-                  /* @__PURE__ */ jsx62(PanelLeft, { "data-icon": "sidebar" }),
-                  /* @__PURE__ */ jsx62("span", { children: translate("workbench.drawerShort") })
+                /* @__PURE__ */ jsxs57("button", { type: "button", "aria-label": translate("workbench.workspaceAndShortcuts"), onClick: () => setSidebarOpen(true), children: [
+                  /* @__PURE__ */ jsx64(PanelLeft, { "data-icon": "sidebar" }),
+                  /* @__PURE__ */ jsx64("span", { children: translate("workbench.drawerShort") })
                 ] }),
-                /* @__PURE__ */ jsxs55("button", { type: "button", onClick: () => history.back(), children: [
-                  /* @__PURE__ */ jsx62(ArrowLeft2, { "data-icon": "back" }),
-                  /* @__PURE__ */ jsx62("span", { children: translate("workbench.goBack") })
+                /* @__PURE__ */ jsxs57("button", { type: "button", onClick: () => history.back(), children: [
+                  /* @__PURE__ */ jsx64(ArrowLeft2, { "data-icon": "back" }),
+                  /* @__PURE__ */ jsx64("span", { children: translate("workbench.goBack") })
                 ] }),
-                /* @__PURE__ */ jsxs55("div", { className: "matter-phone-sheet-settings", children: [
+                /* @__PURE__ */ jsxs57("div", { className: "matter-phone-sheet-settings", children: [
                   settings,
-                  /* @__PURE__ */ jsx62("span", { children: translate("workbench.settings") })
+                  /* @__PURE__ */ jsx64("span", { children: translate("workbench.settings") })
                 ] })
               ] }),
               children: [
-                /* @__PURE__ */ jsx62("div", { className: "matter-phone-sheet-head", "data-sheet-keep": "", children: !o.emptyWorkspace && o.workspacePath ? /* @__PURE__ */ jsx62(PathChip, { path: o.workspacePath, display: homeRelativePath(o.workspacePath), className: "matter-phone-sheet-path" }) : null }),
-                /* @__PURE__ */ jsxs55("div", { className: "matter-phone-sheet-tools", children: [
-                  !o.emptyWorkspace && /* @__PURE__ */ jsxs55("button", { type: "button", onClick: o.onSearch, children: [
-                    /* @__PURE__ */ jsx62(Search2, { "data-icon": "search" }),
-                    /* @__PURE__ */ jsx62("span", { children: translate("workbench.searchConversation") })
+                /* @__PURE__ */ jsx64("div", { className: "matter-phone-sheet-head", "data-sheet-keep": "", children: !o.emptyWorkspace && o.workspacePath ? /* @__PURE__ */ jsx64(PathChip, { path: o.workspacePath, display: homeRelativePath(o.workspacePath), className: "matter-phone-sheet-path" }) : null }),
+                /* @__PURE__ */ jsxs57("div", { className: "matter-phone-sheet-tools", children: [
+                  !o.emptyWorkspace && /* @__PURE__ */ jsxs57("button", { type: "button", onClick: o.onSearch, children: [
+                    /* @__PURE__ */ jsx64(Search2, { "data-icon": "search" }),
+                    /* @__PURE__ */ jsx64("span", { children: translate("workbench.searchConversation") })
                   ] }),
-                  !o.emptyWorkspace && /* @__PURE__ */ jsxs55("button", { type: "button", "aria-pressed": o.favorite, disabled: o.favoriteBusy, onClick: o.onToggleFavorite, children: [
-                    /* @__PURE__ */ jsx62(Star2, { "data-icon": "shortcut", fill: o.favorite ? "currentColor" : "none" }),
-                    /* @__PURE__ */ jsx62("span", { children: o.favorite ? translate("workbench.removeShortcut") : translate("workbench.addShortcut") })
+                  !o.emptyWorkspace && /* @__PURE__ */ jsxs57("button", { type: "button", "aria-pressed": o.favorite, disabled: o.favoriteBusy, onClick: o.onToggleFavorite, children: [
+                    /* @__PURE__ */ jsx64(Star2, { "data-icon": "shortcut", fill: o.favorite ? "currentColor" : "none" }),
+                    /* @__PURE__ */ jsx64("span", { children: o.favorite ? translate("workbench.removeShortcut") : translate("workbench.addShortcut") })
                   ] }),
-                  o.toolPanels?.map((panel) => /* @__PURE__ */ jsxs55("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: () => {
+                  o.toolPanels?.map((panel) => /* @__PURE__ */ jsxs57("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: () => {
                     setMoreOpen(false);
                     panel.onToggle();
                   }, children: [
                     panel.icon,
-                    /* @__PURE__ */ jsx62("span", { children: panel.shortLabel ?? panel.label })
+                    /* @__PURE__ */ jsx64("span", { children: panel.shortLabel ?? panel.label })
                   ] }, panel.id)),
-                  shellNav?.setPhoneHand && /* @__PURE__ */ jsxs55("button", { type: "button", "aria-pressed": leftHanded, onClick: () => shellNav.setPhoneHand?.(leftHanded ? "right" : "left"), children: [
-                    /* @__PURE__ */ jsx62(Hand, { className: "matter-phone-hand-icon" }),
-                    /* @__PURE__ */ jsx62("span", { children: translate("workbench.leftHanded") })
+                  shellNav?.setPhoneHand && /* @__PURE__ */ jsxs57("button", { type: "button", "aria-pressed": leftHanded, onClick: () => shellNav.setPhoneHand?.(leftHanded ? "right" : "left"), children: [
+                    /* @__PURE__ */ jsx64(Hand, { className: "matter-phone-hand-icon" }),
+                    /* @__PURE__ */ jsx64("span", { children: translate("workbench.leftHanded") })
                   ] }),
-                  /* @__PURE__ */ jsxs55("div", { className: "matter-phone-sheet-host", children: [
+                  /* @__PURE__ */ jsxs57("div", { className: "matter-phone-sheet-host", children: [
                     actions,
                     threadMenu,
                     o.statusActions
@@ -20712,24 +20879,24 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             }
           )
         ] }),
-        contextMenu && o.renderThreadMenu && /* @__PURE__ */ jsx62(Fragment25, { children: o.renderThreadMenu(contextMenu.thread, {
+        contextMenu && o.renderThreadMenu && /* @__PURE__ */ jsx64(Fragment25, { children: o.renderThreadMenu(contextMenu.thread, {
           x: contextMenu.x,
           y: contextMenu.y,
           returnFocus: contextMenu.returnFocus,
           ...contextMenu.fromTab ? { tab: tabMenuActions(contextMenu.thread) } : {},
           onClose: () => setContextMenu((current) => current?.id === contextMenu.id ? null : current)
         }) }, contextMenu.id),
-        mobile ? /* @__PURE__ */ jsx62(
+        mobile ? /* @__PURE__ */ jsx64(
           PhoneSheet,
           {
             open: bellOpen,
             label: translate("workbench.notifications"),
             title: translate("workbench.notifications"),
             onClose: () => setBellOpen(false),
-            children: /* @__PURE__ */ jsx62("div", { className: "matter-notifications is-sheet", children: notificationList })
+            children: /* @__PURE__ */ jsx64("div", { className: "matter-notifications is-sheet", children: notificationList })
           }
-        ) : bellOpen && /* @__PURE__ */ jsxs55(Fragment26, { children: [
-          /* @__PURE__ */ jsx62(
+        ) : bellOpen && /* @__PURE__ */ jsxs57(Fragment26, { children: [
+          /* @__PURE__ */ jsx64(
             "button",
             {
               className: "matter-popover-scrim",
@@ -20737,7 +20904,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               onClick: () => setBellOpen(false)
             }
           ),
-          /* @__PURE__ */ jsxs55(
+          /* @__PURE__ */ jsxs57(
             "section",
             {
               className: "matter-notifications",
@@ -20746,14 +20913,14 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 if (e.key === "Escape") setBellOpen(false);
               },
               children: [
-                /* @__PURE__ */ jsxs55("div", { className: "matter-notifications-heading", children: [
+                /* @__PURE__ */ jsxs57("div", { className: "matter-notifications-heading", children: [
                   translate("workbench.notifications"),
-                  /* @__PURE__ */ jsx62(
+                  /* @__PURE__ */ jsx64(
                     "button",
                     {
                       "aria-label": translate("workbench.closeNotificationPanel"),
                       onClick: () => setBellOpen(false),
-                      children: /* @__PURE__ */ jsx62(X11, { "data-icon": "close" })
+                      children: /* @__PURE__ */ jsx64(X11, { "data-icon": "close" })
                     }
                   )
                 ] }),
@@ -20768,7 +20935,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
 }
 
 // src/components/graph-chat/GraphChatShellLayout.tsx
-import { jsx as jsx63 } from "react/jsx-runtime";
+import { jsx as jsx65 } from "react/jsx-runtime";
 function GraphChatShellRoot({
   children: children2,
   effectiveTheme,
@@ -20776,7 +20943,7 @@ function GraphChatShellRoot({
   themeMode,
   viewportConstrained
 }) {
-  return /* @__PURE__ */ jsx63(
+  return /* @__PURE__ */ jsx65(
     "div",
     {
       className: `thread-ui-shell ${effectiveTheme === "dark" ? "thread-ui-theme-dark dark" : ""} ${viewportConstrained ? "thread-ui-viewport-constrained" : ""} ${viewportConstrained ? "h-[100svh] max-h-[100svh] min-h-0 overflow-hidden overscroll-none" : "min-h-[100svh] overflow-hidden"} bg-[#f6f8fb] text-slate-900 transition-colors duration-200 sm:p-2`,
@@ -20792,7 +20959,7 @@ function GraphChatShellFrame({
   roomsRailCollapsed,
   hideRoomsRail = false
 }) {
-  return /* @__PURE__ */ jsx63(
+  return /* @__PURE__ */ jsx65(
     "div",
     {
       className: `thread-shell-frame relative h-full min-h-0 ${hideRoomsRail ? "is-rail-hidden sm:grid-cols-[minmax(0,1fr)]" : roomsRailCollapsed ? "is-rail-collapsed sm:grid-cols-[56px_minmax(0,1fr)]" : "sm:grid-cols-[264px_minmax(0,1fr)]"}`,
@@ -20807,7 +20974,7 @@ function GraphChatMobileScrim({
   if (!open) {
     return null;
   }
-  return /* @__PURE__ */ jsx63(
+  return /* @__PURE__ */ jsx65(
     "button",
     {
       type: "button",
@@ -20823,7 +20990,7 @@ function GraphChatRoomsRailShell({
   collapsed,
   mobileOpen
 }) {
-  return /* @__PURE__ */ jsx63(
+  return /* @__PURE__ */ jsx65(
     "aside",
     {
       className: `thread-graph-rooms-surface thread-rooms-rail fixed inset-y-0 left-0 z-50 flex min-h-0 min-w-0 w-[min(20rem,calc(100vw-2rem))] flex-col overflow-x-hidden border-r border-slate-200/80 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.18)] transition-transform duration-200 ease-out sm:static sm:z-auto sm:w-auto sm:translate-x-0 sm:rounded-[12px] sm:border sm:shadow-[0_10px_30px_rgba(15,23,42,0.04)] ${mobileOpen ? "translate-x-0" : "pointer-events-none -translate-x-full sm:pointer-events-auto"} ${collapsed ? "thread-ui-rail-collapsed sm:items-center" : ""}`,
@@ -20833,17 +21000,17 @@ function GraphChatRoomsRailShell({
   );
 }
 function GraphChatMainShell({ children: children2 }) {
-  return /* @__PURE__ */ jsx63("main", { className: "thread-shell-main h-full min-h-0 min-w-0 overflow-hidden", children: /* @__PURE__ */ jsx63("div", { className: "thread-main-panel thread-shell-card flex h-full min-h-0 flex-col overflow-hidden bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)] sm:rounded-[12px] sm:border sm:border-slate-200/80", children: children2 }) });
+  return /* @__PURE__ */ jsx65("main", { className: "thread-shell-main h-full min-h-0 min-w-0 overflow-hidden", children: /* @__PURE__ */ jsx65("div", { className: "thread-main-panel thread-shell-card flex h-full min-h-0 flex-col overflow-hidden bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)] sm:rounded-[12px] sm:border sm:border-slate-200/80", children: children2 }) });
 }
 function GraphChatTopbarShell({ children: children2 }) {
-  return /* @__PURE__ */ jsx63("div", { className: "thread-topbar-surface flex shrink-0 flex-col border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)] sm:pt-0", children: children2 });
+  return /* @__PURE__ */ jsx65("div", { className: "thread-topbar-surface flex shrink-0 flex-col border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)] sm:pt-0", children: children2 });
 }
 function GraphChatSplitRegion({ children: children2 }) {
-  return /* @__PURE__ */ jsx63("div", { className: "thread-split-region min-h-0 flex-1 overflow-hidden p-0 sm:p-2", children: children2 });
+  return /* @__PURE__ */ jsx65("div", { className: "thread-split-region min-h-0 flex-1 overflow-hidden p-0 sm:p-2", children: children2 });
 }
 
 // src/components/ThreadWorkspaceLayout.tsx
-import { Fragment as Fragment27, jsx as jsx64, jsxs as jsxs56 } from "react/jsx-runtime";
+import { Fragment as Fragment27, jsx as jsx66, jsxs as jsxs58 } from "react/jsx-runtime";
 var THEME_MODE_OPTIONS = [
   { value: "system", get label() {
     return translate("files.followSystem");
@@ -20870,10 +21037,10 @@ function ThreadCard({
   collapsed = false
 }) {
   const { locale: i18nLocale } = useI18n();
-  const [copyState, setCopyState] = useState50(
+  const [copyState, setCopyState] = useState51(
     "idle"
   );
-  const resetTimerRef = useRef40(null);
+  const resetTimerRef = useRef41(null);
   const workspaceLabel = workspaceLabels[thread.workspaceId];
   const roomMetaLabel = workspaceLabel && !currentWorkspaceId ? workspaceLabel : null;
   const isCurrentThread = currentThreadId === thread.id;
@@ -20912,22 +21079,22 @@ function ThreadCard({
   }
   const openThread = () => onOpenThread(thread.id);
   const cardClassName = `thread-graph-room-card group flex w-full items-center gap-3 rounded-xl border text-left transition ${isCurrentThread ? "is-active" : ""} ${collapsed ? "justify-center px-2 py-2" : "px-3 py-2.5"}`;
-  const cardContent = /* @__PURE__ */ jsxs56(Fragment27, { children: [
-    /* @__PURE__ */ jsx64(
+  const cardContent = /* @__PURE__ */ jsxs58(Fragment27, { children: [
+    /* @__PURE__ */ jsx66(
       "div",
       {
         "data-thread-status": thread.status,
         className: `thread-graph-room-card-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isCurrentThread ? "is-active" : ""}`,
-        children: thread.status === "running" ? /* @__PURE__ */ jsx64(LoaderCircle, { className: "thread-room-running h-4 w-4", "aria-label": translate("files.running") }) : thread.status === "failed" ? /* @__PURE__ */ jsx64(CircleAlert, { className: "h-4 w-4", "aria-label": translate("files.failed") }) : /* @__PURE__ */ jsx64(MessageSquare3, { className: "h-4 w-4" })
+        children: thread.status === "running" ? /* @__PURE__ */ jsx66(LoaderCircle, { className: "thread-room-running h-4 w-4", "aria-label": translate("files.running") }) : thread.status === "failed" ? /* @__PURE__ */ jsx66(CircleAlert, { className: "h-4 w-4", "aria-label": translate("files.failed") }) : /* @__PURE__ */ jsx66(MessageSquare3, { className: "h-4 w-4" })
       }
     ),
-    /* @__PURE__ */ jsxs56(
+    /* @__PURE__ */ jsxs58(
       "div",
       {
         className: `min-w-0 flex-1 ${collapsed ? "thread-desktop-collapsed-hidden" : ""}`,
         children: [
-          /* @__PURE__ */ jsxs56("div", { className: "flex min-w-0 items-center gap-1", children: [
-            /* @__PURE__ */ jsx64(
+          /* @__PURE__ */ jsxs58("div", { className: "flex min-w-0 items-center gap-1", children: [
+            /* @__PURE__ */ jsx66(
               "p",
               {
                 className: "thread-graph-room-card-title min-w-0 flex-1 truncate text-sm font-medium",
@@ -20935,7 +21102,7 @@ function ThreadCard({
                 children: thread.title
               }
             ),
-            onBeginRenameThread && !collapsed ? /* @__PURE__ */ jsx64(
+            onBeginRenameThread && !collapsed ? /* @__PURE__ */ jsx66(
               "button",
               {
                 type: "button",
@@ -20947,10 +21114,10 @@ function ThreadCard({
                 "aria-label": translate("files.renameThread", { value1: thread.title }),
                 title: translate("files.renameThread_1ebf84"),
                 className: "thread-card-quiet-button inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition",
-                children: /* @__PURE__ */ jsx64(Pencil3, { className: "h-3 w-3" })
+                children: /* @__PURE__ */ jsx66(Pencil3, { className: "h-3 w-3" })
               }
             ) : null,
-            showSessionCopyButton && thread.providerSessionId ? /* @__PURE__ */ jsx64(
+            showSessionCopyButton && thread.providerSessionId ? /* @__PURE__ */ jsx66(
               "button",
               {
                 type: "button",
@@ -20962,27 +21129,27 @@ function ThreadCard({
                   void handleCopySessionId();
                 },
                 className: "thread-card-quiet-button thread-card-session-copy-button inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition",
-                children: copyState === "copied" ? /* @__PURE__ */ jsx64(Check2, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx64(Copy, { className: "h-3.5 w-3.5" })
+                children: copyState === "copied" ? /* @__PURE__ */ jsx66(Check2, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx66(Copy, { className: "h-3.5 w-3.5" })
               }
             ) : null
           ] }),
-          /* @__PURE__ */ jsxs56("div", { className: "mt-1 flex min-w-0 items-center gap-2", children: [
-            roomMetaLabel ? /* @__PURE__ */ jsx64(
+          /* @__PURE__ */ jsxs58("div", { className: "mt-1 flex min-w-0 items-center gap-2", children: [
+            roomMetaLabel ? /* @__PURE__ */ jsx66(
               "p",
               {
                 className: "thread-graph-room-card-meta min-w-0 flex-1 truncate text-[11px] text-[var(--theme-fg-muted)]",
                 title: roomMetaLabel,
                 children: roomMetaLabel
               }
-            ) : /* @__PURE__ */ jsx64("span", { className: "min-w-0 flex-1", "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx64(
+            ) : /* @__PURE__ */ jsx66("span", { className: "min-w-0 flex-1", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx66(
               "span",
               {
                 className: `shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] uppercase tracking-normal ${threadStatusClassName(thread.status)}`,
                 children: threadStatusLabel(thread.status)
               }
             ),
-            /* @__PURE__ */ jsx64(
+            /* @__PURE__ */ jsx66(
               "time",
               {
                 className: "shrink-0 text-[11px] text-[var(--theme-fg-muted)]",
@@ -20994,7 +21161,7 @@ function ThreadCard({
         ]
       }
     ),
-    showDeleteButton && onDeleteThread && !collapsed ? /* @__PURE__ */ jsx64(
+    showDeleteButton && onDeleteThread && !collapsed ? /* @__PURE__ */ jsx66(
       "button",
       {
         type: "button",
@@ -21006,7 +21173,7 @@ function ThreadCard({
         "aria-label": translate("files.deleteThread", { value1: thread.title }),
         className: "thread-card-danger-button shrink-0 rounded-full p-1 transition",
         title: translate("files.deleteThread_d6d95f"),
-        children: /* @__PURE__ */ jsx64(Trash23, { className: "h-3.5 w-3.5" })
+        children: /* @__PURE__ */ jsx66(Trash23, { className: "h-3.5 w-3.5" })
       }
     ) : null
   ] });
@@ -21016,20 +21183,20 @@ function ThreadCard({
     children: cardContent,
     className: cardClassName,
     onClick: openThread
-  }) : href ? /* @__PURE__ */ jsx64("a", { href, onClick: (event) => {
+  }) : href ? /* @__PURE__ */ jsx66("a", { href, onClick: (event) => {
     event.preventDefault();
     openThread();
-  }, className: cardClassName, children: cardContent }) : /* @__PURE__ */ jsx64("div", { role: "link", tabIndex: 0, onClick: openThread, onKeyDown: (event) => {
+  }, className: cardClassName, children: cardContent }) : /* @__PURE__ */ jsx66("div", { role: "link", tabIndex: 0, onClick: openThread, onKeyDown: (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       openThread();
     }
   }, className: cardClassName, children: cardContent });
-  return collapsed ? /* @__PURE__ */ jsxs56(Tooltip, { delayDuration: 180, children: [
-    /* @__PURE__ */ jsx64(TooltipTrigger, { asChild: true, children: card }),
-    /* @__PURE__ */ jsxs56(TooltipContent, { side: "right", sideOffset: 10, collisionPadding: 12, className: "thread-room-tooltip", children: [
-      /* @__PURE__ */ jsx64("span", { className: "block font-medium", children: thread.title }),
-      /* @__PURE__ */ jsx64("span", { className: "mt-1 block text-[11px] opacity-70", children: threadStatusLabel(thread.status) })
+  return collapsed ? /* @__PURE__ */ jsxs58(Tooltip, { delayDuration: 180, children: [
+    /* @__PURE__ */ jsx66(TooltipTrigger, { asChild: true, children: card }),
+    /* @__PURE__ */ jsxs58(TooltipContent, { side: "right", sideOffset: 10, collisionPadding: 12, className: "thread-room-tooltip", children: [
+      /* @__PURE__ */ jsx66("span", { className: "block font-medium", children: thread.title }),
+      /* @__PURE__ */ jsx66("span", { className: "mt-1 block text-[11px] opacity-70", children: threadStatusLabel(thread.status) })
     ] })
   ] }) : card;
 }
@@ -21051,7 +21218,7 @@ function ThreadCards({
 }) {
   const { locale: i18nLocale } = useI18n();
   const containerClassName = scrollable ? `min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain pr-1 ${maxHeightClassName}` : "";
-  return /* @__PURE__ */ jsx64("div", { className: containerClassName, children: /* @__PURE__ */ jsx64("div", { className: "min-w-0 space-y-1", children: threads.map((thread) => /* @__PURE__ */ jsx64(
+  return /* @__PURE__ */ jsx66("div", { className: containerClassName, children: /* @__PURE__ */ jsx66("div", { className: "min-w-0 space-y-1", children: threads.map((thread) => /* @__PURE__ */ jsx66(
     ThreadCard,
     {
       thread,
@@ -21132,15 +21299,15 @@ function ThreadWorkspaceLayout({
   const shellNav = useAppShellNav();
   const initialShellMobileViewport = typeof window !== "undefined" ? window.matchMedia("(max-width: 639px)").matches : layoutMode === "mobile";
   const initialWorkspaceFocusViewport = typeof window !== "undefined" ? window.matchMedia("(max-width: 1023px)").matches : layoutMode === "mobile";
-  const [systemPrefersDark, setSystemPrefersDark] = useState50(
+  const [systemPrefersDark, setSystemPrefersDark] = useState51(
     () => typeof window !== "undefined" ? window.matchMedia("(prefers-color-scheme: dark)").matches : false
   );
   const themeMode = themeModeProp ?? shellNav?.themeMode ?? "system";
   const effectiveTheme = effectiveThemeProp ?? shellNav?.effectiveTheme ?? (themeMode === "system" ? systemPrefersDark ? "dark" : "light" : themeMode);
-  const [mobileRoomsOpen, setMobileRoomsOpen] = useState50(false);
-  const [ownSettingsOpen, setOwnSettingsOpen] = useState50(false);
-  const [settingsSection, setSettingsSection] = useState50();
-  const settingsScroll = useRef40(0);
+  const [mobileRoomsOpen, setMobileRoomsOpen] = useState51(false);
+  const [ownSettingsOpen, setOwnSettingsOpen] = useState51(false);
+  const [settingsSection, setSettingsSection] = useState51();
+  const settingsScroll = useRef41(0);
   const settingsOpen = settingsDialogOpen ?? ownSettingsOpen;
   const changeSettingsOpen = (open) => {
     if (settingsDialogOpen === void 0) setOwnSettingsOpen(open);
@@ -21150,32 +21317,32 @@ function ThreadWorkspaceLayout({
     }
     onSettingsDialogOpenChange?.(open);
   };
-  const [roomsRailCollapsed, setRoomsRailCollapsed] = useState50(false);
-  const [workspaceCollapsed, setWorkspaceCollapsed] = useState50(
+  const [roomsRailCollapsed, setRoomsRailCollapsed] = useState51(false);
+  const [workspaceCollapsed, setWorkspaceCollapsed] = useState51(
     !initialWorkspaceFocusViewport
   );
-  const [isShellMobileViewport, setIsShellMobileViewport] = useState50(
+  const [isShellMobileViewport, setIsShellMobileViewport] = useState51(
     initialShellMobileViewport
   );
-  const [isWorkspaceFocusViewport, setIsWorkspaceFocusViewport] = useState50(
+  const [isWorkspaceFocusViewport, setIsWorkspaceFocusViewport] = useState51(
     initialWorkspaceFocusViewport
   );
-  const [mobileWorkspace, setMobileWorkspace] = useState50(
+  const [mobileWorkspace, setMobileWorkspace] = useState51(
     "chat"
   );
-  const [workspaceVisited, setWorkspaceVisited] = useState50(false);
+  const [workspaceVisited, setWorkspaceVisited] = useState51(false);
   useEffect40(() => {
     if (mobileWorkspace === "workspace") setWorkspaceVisited(true);
   }, [mobileWorkspace]);
-  const [editingThreadId, setEditingThreadId] = useState50(null);
-  const [draftTitle, setDraftTitle] = useState50("");
-  const [renamingThreadId, setRenamingThreadId] = useState50(null);
-  const [createThreadDialogOpen, setCreateThreadDialogOpen] = useState50(false);
+  const [editingThreadId, setEditingThreadId] = useState51(null);
+  const [draftTitle, setDraftTitle] = useState51("");
+  const [renamingThreadId, setRenamingThreadId] = useState51(null);
+  const [createThreadDialogOpen, setCreateThreadDialogOpen] = useState51(false);
   const createThreadDialogId = useId7();
-  const createThreadTrigger = useRef40(null);
-  const [newThreadTitleDraft, setNewThreadTitleDraft] = useState50("");
-  const [creatingThread, setCreatingThread] = useState50(false);
-  const [topbarDetailsOpen, setTopbarDetailsOpen] = useState50(false);
+  const createThreadTrigger = useRef41(null);
+  const [newThreadTitleDraft, setNewThreadTitleDraft] = useState51("");
+  const [creatingThread, setCreatingThread] = useState51(false);
+  const [topbarDetailsOpen, setTopbarDetailsOpen] = useState51(false);
   useEffect40(() => {
     if (workspaceRevealRequestKey === void 0) {
       return;
@@ -21326,14 +21493,14 @@ function ThreadWorkspaceLayout({
     }
   }
   function renderNewThreadDialogButton(className, compact = false) {
-    const content = compact ? /* @__PURE__ */ jsxs56(Fragment27, { children: [
-      /* @__PURE__ */ jsx64(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
-      /* @__PURE__ */ jsx64("span", { className: "sr-only", children: newThreadLabel })
-    ] }) : /* @__PURE__ */ jsxs56(Fragment27, { children: [
-      /* @__PURE__ */ jsx64(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
-      /* @__PURE__ */ jsx64("span", { children: newThreadLabel })
+    const content = compact ? /* @__PURE__ */ jsxs58(Fragment27, { children: [
+      /* @__PURE__ */ jsx66(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
+      /* @__PURE__ */ jsx66("span", { className: "sr-only", children: newThreadLabel })
+    ] }) : /* @__PURE__ */ jsxs58(Fragment27, { children: [
+      /* @__PURE__ */ jsx66(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
+      /* @__PURE__ */ jsx66("span", { children: newThreadLabel })
     ] });
-    return /* @__PURE__ */ jsx64(
+    return /* @__PURE__ */ jsx66(
       "button",
       {
         type: "button",
@@ -21357,14 +21524,14 @@ function ThreadWorkspaceLayout({
   }
   function renderNewThreadDialog() {
     if (onOpenNewThread) return null;
-    return /* @__PURE__ */ jsx64(
+    return /* @__PURE__ */ jsx66(
       Dialog,
       {
         open: createThreadDialogOpen,
         onOpenChange: (open) => {
           if (!creatingThread) setCreateThreadDialogOpen(open);
         },
-        children: /* @__PURE__ */ jsx64(
+        children: /* @__PURE__ */ jsx66(
           DialogContent,
           {
             id: createThreadDialogId,
@@ -21378,20 +21545,20 @@ function ThreadWorkspaceLayout({
             "data-theme-effective": effectiveTheme,
             "data-theme-mode": themeMode,
             className: "thread-graph-create-thread-dialog thread-graph-dialog max-h-[min(86vh,42rem)] overflow-hidden p-4 sm:max-w-[34rem]",
-            children: renderNewThreadDialogContent ? /* @__PURE__ */ jsxs56(Fragment27, { children: [
-              /* @__PURE__ */ jsx64(DialogTitle, { className: "sr-only", children: translate("files.createNewChat") }),
+            children: renderNewThreadDialogContent ? /* @__PURE__ */ jsxs58(Fragment27, { children: [
+              /* @__PURE__ */ jsx66(DialogTitle, { className: "sr-only", children: translate("files.createNewChat") }),
               renderNewThreadDialogContent({
                 close: closeCreateThreadDialog,
                 closeNavigation: closeNavigationSurfaces,
                 currentWorkspaceId
               })
-            ] }) : /* @__PURE__ */ jsxs56(Fragment27, { children: [
-              /* @__PURE__ */ jsxs56(DialogHeader, { children: [
-                /* @__PURE__ */ jsx64(DialogTitle, { children: translate("files.createNewChat") }),
-                /* @__PURE__ */ jsx64(DialogDescription, { children: translate("files.nameTheRoomSoItIsEasy") })
+            ] }) : /* @__PURE__ */ jsxs58(Fragment27, { children: [
+              /* @__PURE__ */ jsxs58(DialogHeader, { children: [
+                /* @__PURE__ */ jsx66(DialogTitle, { children: translate("files.createNewChat") }),
+                /* @__PURE__ */ jsx66(DialogDescription, { children: translate("files.nameTheRoomSoItIsEasy") })
               ] }),
-              /* @__PURE__ */ jsxs56("div", { className: "grid gap-3", children: [
-                /* @__PURE__ */ jsx64(
+              /* @__PURE__ */ jsxs58("div", { className: "grid gap-3", children: [
+                /* @__PURE__ */ jsx66(
                   "input",
                   {
                     id: "thread-graph-create-thread-title",
@@ -21410,7 +21577,7 @@ function ThreadWorkspaceLayout({
                     className: "thread-graph-create-thread-input h-10 rounded-md border px-3 text-sm outline-none transition"
                   }
                 ),
-                /* @__PURE__ */ jsx64(
+                /* @__PURE__ */ jsx66(
                   "button",
                   {
                     type: "button",
@@ -21436,9 +21603,9 @@ function ThreadWorkspaceLayout({
       ...settingsSections ?? (globalSettingsContent ? [{ id: "preferences", label: translate("files.preferences"), content: globalSettingsContent }] : [])
     ];
     const railAccount = Boolean(renderRailSettings);
-    return /* @__PURE__ */ jsxs56(Fragment27, { children: [
+    return /* @__PURE__ */ jsxs58(Fragment27, { children: [
       railAccount ? renderRailSettings?.(() => changeSettingsOpen(true)) : null,
-      /* @__PURE__ */ jsx64(
+      /* @__PURE__ */ jsx66(
         SettingsDialog,
         {
           open: settingsOpen,
@@ -21450,28 +21617,28 @@ function ThreadWorkspaceLayout({
           effectiveTheme,
           contentProps: { "data-testid": "settings-dialog" },
           sections,
-          trigger: railAccount ? void 0 : /* @__PURE__ */ jsx64(
+          trigger: railAccount ? void 0 : /* @__PURE__ */ jsx66(
             "button",
             {
               type: "button",
               "aria-label": translate("files.openSettings"),
               title: translate("files.settings"),
               className: "thread-icon-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
-              children: /* @__PURE__ */ jsx64(Settings, { "data-icon": "settings", className: "h-4 w-4" })
+              children: /* @__PURE__ */ jsx66(Settings, { "data-icon": "settings", className: "h-4 w-4" })
             }
           ),
           title: settingsTitle,
           description: settingsDescription,
-          extraContent: settingsSections && settingsExtraContent ? settingsExtraContent(() => changeSettingsOpen(false)) : canUpdateThemeMode && !settingsSections ? /* @__PURE__ */ jsx64("div", { className: "thread-graph-settings-card rounded-lg border p-3", children: /* @__PURE__ */ jsxs56("div", { className: "flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between", children: [
-            /* @__PURE__ */ jsxs56("div", { className: "min-w-0", children: [
-              /* @__PURE__ */ jsx64("p", { className: "font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
-              /* @__PURE__ */ jsxs56("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
+          extraContent: settingsSections && settingsExtraContent ? settingsExtraContent(() => changeSettingsOpen(false)) : canUpdateThemeMode && !settingsSections ? /* @__PURE__ */ jsx66("div", { className: "thread-graph-settings-card rounded-lg border p-3", children: /* @__PURE__ */ jsxs58("div", { className: "flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between", children: [
+            /* @__PURE__ */ jsxs58("div", { className: "min-w-0", children: [
+              /* @__PURE__ */ jsx66("p", { className: "font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
+              /* @__PURE__ */ jsxs58("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
                 translate("files.currentTheme"),
                 " ",
                 effectiveTheme
               ] })
             ] }),
-            /* @__PURE__ */ jsx64(
+            /* @__PURE__ */ jsx66(
               "div",
               {
                 className: "thread-graph-theme-mode-group grid grid-cols-3 gap-1 rounded-lg border p-1",
@@ -21480,7 +21647,7 @@ function ThreadWorkspaceLayout({
                 children: THEME_MODE_OPTIONS.map((option) => {
                   const Icon = option.icon;
                   const isSelected = themeMode === option.value;
-                  return /* @__PURE__ */ jsxs56(
+                  return /* @__PURE__ */ jsxs58(
                     "button",
                     {
                       type: "button",
@@ -21490,8 +21657,8 @@ function ThreadWorkspaceLayout({
                       onClick: () => setThemeMode?.(option.value),
                       className: `thread-graph-theme-mode-button inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition ${isSelected ? "is-selected" : ""}`,
                       children: [
-                        /* @__PURE__ */ jsx64(Icon, { className: "h-3.5 w-3.5" }),
-                        /* @__PURE__ */ jsx64("span", { className: "truncate", children: option.label })
+                        /* @__PURE__ */ jsx66(Icon, { className: "h-3.5 w-3.5" }),
+                        /* @__PURE__ */ jsx66("span", { className: "truncate", children: option.label })
                       ]
                     },
                     option.value
@@ -21505,22 +21672,22 @@ function ThreadWorkspaceLayout({
     ] });
   }
   function renderRoomsRailContent(collapsed = false) {
-    return /* @__PURE__ */ jsx64("div", { className: "flex min-h-0 flex-1 flex-col", children: /* @__PURE__ */ jsxs56("section", { className: "flex min-h-0 flex-1 flex-col", children: [
-      /* @__PURE__ */ jsxs56(
+    return /* @__PURE__ */ jsx66("div", { className: "flex min-h-0 flex-1 flex-col", children: /* @__PURE__ */ jsxs58("section", { className: "flex min-h-0 flex-1 flex-col", children: [
+      /* @__PURE__ */ jsxs58(
         "div",
         {
           className: `mb-3 flex items-center gap-2 px-2 text-xs font-medium tracking-normal text-[var(--theme-fg-muted)] ${collapsed ? "justify-center" : ""}`,
           children: [
-            /* @__PURE__ */ jsx64(Rows3, { className: "h-3.5 w-3.5" }),
-            /* @__PURE__ */ jsx64("span", { className: collapsed ? "sr-only" : "", children: translate("files.rooms") }),
-            error ? /* @__PURE__ */ jsx64(ErrorMark, { message: error }) : null,
-            !collapsed && loading ? /* @__PURE__ */ jsx64("span", { className: "ml-auto text-xs text-[var(--theme-fg-muted)]", children: translate("files.refreshing") }) : null
+            /* @__PURE__ */ jsx66(Rows3, { className: "h-3.5 w-3.5" }),
+            /* @__PURE__ */ jsx66("span", { className: collapsed ? "sr-only" : "", children: translate("files.rooms") }),
+            error ? /* @__PURE__ */ jsx66(ErrorMark, { message: error }) : null,
+            !collapsed && loading ? /* @__PURE__ */ jsx66("span", { className: "ml-auto text-xs text-[var(--theme-fg-muted)]", children: translate("files.refreshing") }) : null
           ]
         }
       ),
-      /* @__PURE__ */ jsxs56("div", { className: "min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-1", children: [
-        !error && visibleThreads.length === 0 && !loading ? /* @__PURE__ */ jsx64("div", { className: "rounded-xl border border-dashed border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-6 text-sm text-[var(--theme-fg-muted)]", children: translate("files.noThreadsAvailableInThisView") }) : null,
-        visibleThreads.length > 0 ? /* @__PURE__ */ jsx64(
+      /* @__PURE__ */ jsxs58("div", { className: "min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-1", children: [
+        !error && visibleThreads.length === 0 && !loading ? /* @__PURE__ */ jsx66("div", { className: "rounded-xl border border-dashed border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-6 text-sm text-[var(--theme-fg-muted)]", children: translate("files.noThreadsAvailableInThisView") }) : null,
+        visibleThreads.length > 0 ? /* @__PURE__ */ jsx66(
           ThreadCards,
           {
             threads: visibleThreads,
@@ -21541,8 +21708,8 @@ function ThreadWorkspaceLayout({
   }
   function renderWorkspacePanel() {
     if (workspaceContent) {
-      return /* @__PURE__ */ jsxs56("div", { className: "thread-workspace-panel relative flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
-        /* @__PURE__ */ jsx64(
+      return /* @__PURE__ */ jsxs58("div", { className: "thread-workspace-panel relative flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
+        /* @__PURE__ */ jsx66(
           "button",
           {
             type: "button",
@@ -21550,22 +21717,22 @@ function ThreadWorkspaceLayout({
             className: "thread-workspace-collapse-tab thread-desktop-only-inline-flex",
             title: translate("files.collapseWorkspace"),
             "aria-label": translate("files.collapseWorkspace"),
-            children: /* @__PURE__ */ jsx64(ChevronsRight, { className: "h-4 w-4" })
+            children: /* @__PURE__ */ jsx66(ChevronsRight, { className: "h-4 w-4" })
           }
         ),
-        workspaceActions ? /* @__PURE__ */ jsx64("div", { className: "pointer-events-none absolute right-12 top-2 z-20 flex items-center gap-1", children: /* @__PURE__ */ jsx64("div", { className: "pointer-events-auto", children: workspaceActions }) }) : null,
-        /* @__PURE__ */ jsx64("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent })
+        workspaceActions ? /* @__PURE__ */ jsx66("div", { className: "pointer-events-none absolute right-12 top-2 z-20 flex items-center gap-1", children: /* @__PURE__ */ jsx66("div", { className: "pointer-events-auto", children: workspaceActions }) }) : null,
+        /* @__PURE__ */ jsx66("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent })
       ] });
     }
-    return /* @__PURE__ */ jsxs56("div", { className: "thread-workspace-panel flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
-      /* @__PURE__ */ jsxs56("div", { className: "thread-workspace-panel-header flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 sm:h-[60px] sm:px-4", children: [
-        /* @__PURE__ */ jsxs56("div", { className: "min-w-0", children: [
-          /* @__PURE__ */ jsx64("p", { className: "truncate text-base font-semibold text-[var(--theme-fg)] sm:text-[18px]", children: workspaceTitle }),
-          /* @__PURE__ */ jsx64("p", { className: "truncate text-xs text-[var(--theme-fg-muted)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.currentContext") })
+    return /* @__PURE__ */ jsxs58("div", { className: "thread-workspace-panel flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
+      /* @__PURE__ */ jsxs58("div", { className: "thread-workspace-panel-header flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 sm:h-[60px] sm:px-4", children: [
+        /* @__PURE__ */ jsxs58("div", { className: "min-w-0", children: [
+          /* @__PURE__ */ jsx66("p", { className: "truncate text-base font-semibold text-[var(--theme-fg)] sm:text-[18px]", children: workspaceTitle }),
+          /* @__PURE__ */ jsx66("p", { className: "truncate text-xs text-[var(--theme-fg-muted)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.currentContext") })
         ] }),
-        /* @__PURE__ */ jsxs56("div", { className: "flex shrink-0 items-center gap-1", children: [
+        /* @__PURE__ */ jsxs58("div", { className: "flex shrink-0 items-center gap-1", children: [
           workspaceActions,
-          /* @__PURE__ */ jsx64(
+          /* @__PURE__ */ jsx66(
             "button",
             {
               type: "button",
@@ -21573,19 +21740,19 @@ function ThreadWorkspaceLayout({
               className: "thread-workspace-small-toggle thread-desktop-only-inline-flex",
               title: translate("files.collapseWorkspace"),
               "aria-label": translate("files.collapseWorkspace"),
-              children: /* @__PURE__ */ jsx64(ChevronsRight, { className: "h-4 w-4" })
+              children: /* @__PURE__ */ jsx66(ChevronsRight, { className: "h-4 w-4" })
             }
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsx64("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent ?? /* @__PURE__ */ jsxs56("div", { className: "grid h-full min-h-0 gap-3 overflow-y-auto p-3 text-sm text-[var(--theme-fg-soft)]", children: [
-        /* @__PURE__ */ jsxs56("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
-          /* @__PURE__ */ jsx64("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.runtime") }),
-          /* @__PURE__ */ jsx64("p", { className: "mt-2 text-[var(--theme-fg)]", children: status3?.state ?? translate("files.unknown") })
+      /* @__PURE__ */ jsx66("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent ?? /* @__PURE__ */ jsxs58("div", { className: "grid h-full min-h-0 gap-3 overflow-y-auto p-3 text-sm text-[var(--theme-fg-soft)]", children: [
+        /* @__PURE__ */ jsxs58("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
+          /* @__PURE__ */ jsx66("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.runtime") }),
+          /* @__PURE__ */ jsx66("p", { className: "mt-2 text-[var(--theme-fg)]", children: status3?.state ?? translate("files.unknown") })
         ] }),
-        /* @__PURE__ */ jsxs56("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
-          /* @__PURE__ */ jsx64("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.workspace") }),
-          /* @__PURE__ */ jsx64("p", { className: "mt-2 break-words text-[var(--theme-fg)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.allThreads") })
+        /* @__PURE__ */ jsxs58("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
+          /* @__PURE__ */ jsx66("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.workspace") }),
+          /* @__PURE__ */ jsx66("p", { className: "mt-2 break-words text-[var(--theme-fg)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.allThreads") })
         ] })
       ] }) })
     ] });
@@ -21597,7 +21764,7 @@ function ThreadWorkspaceLayout({
   const canReturnToWorkspace = Boolean(
     !restrictedNavigation && (workspaceReturnHref || onWorkspaceReturn)
   );
-  const workspaceReturnControl = canReturnToWorkspace ? /* @__PURE__ */ jsx64(
+  const workspaceReturnControl = canReturnToWorkspace ? /* @__PURE__ */ jsx66(
     "a",
     {
       href: workspaceReturnHref ?? "#",
@@ -21610,12 +21777,12 @@ function ThreadWorkspaceLayout({
       className: "thread-icon-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
       title: translate("files.backToWorkspace"),
       "aria-label": translate("files.backToWorkspace"),
-      children: /* @__PURE__ */ jsx64(ArrowLeft3, { className: "h-4 w-4" })
+      children: /* @__PURE__ */ jsx66(ArrowLeft3, { className: "h-4 w-4" })
     }
   ) : null;
   if (workbench) {
-    return /* @__PURE__ */ jsxs56(GraphChatShellRoot, { effectiveTheme, layoutMode, themeMode, viewportConstrained, children: [
-      /* @__PURE__ */ jsx64(
+    return /* @__PURE__ */ jsxs58(GraphChatShellRoot, { effectiveTheme, layoutMode, themeMode, viewportConstrained, children: [
+      /* @__PURE__ */ jsx66(
         MatterWorkbench,
         {
           options: workbench,
@@ -21633,11 +21800,11 @@ function ThreadWorkspaceLayout({
         }
       ),
       renderNewThreadDialog(),
-      /* @__PURE__ */ jsx64(RenameDialog, { open: editingThreadId !== null, title: translate("files.renameThread_c51d25"), label: translate("files.threadTitle"), value: draftTitle, busy: renamingThreadId !== null, onChange: setDraftTitle, onCancel: cancelRenameThread, onSubmit: () => editingThreadId ? handleRenameThread(editingThreadId) : void 0 })
+      /* @__PURE__ */ jsx66(RenameDialog, { open: editingThreadId !== null, title: translate("files.renameThread_c51d25"), label: translate("files.threadTitle"), value: draftTitle, busy: renamingThreadId !== null, onChange: setDraftTitle, onCancel: cancelRenameThread, onSubmit: () => editingThreadId ? handleRenameThread(editingThreadId) : void 0 })
     ] });
   }
-  return /* @__PURE__ */ jsxs56(Fragment27, { children: [
-    /* @__PURE__ */ jsxs56(
+  return /* @__PURE__ */ jsxs58(Fragment27, { children: [
+    /* @__PURE__ */ jsxs58(
       GraphChatShellRoot,
       {
         effectiveTheme,
@@ -21645,9 +21812,9 @@ function ThreadWorkspaceLayout({
         themeMode,
         viewportConstrained,
         children: [
-          /* @__PURE__ */ jsx64(GraphChatTopbarShell, { children: /* @__PURE__ */ jsx64("div", { className: "thread-topbar-row flex min-h-12 items-center px-3 py-1.5 sm:min-h-12 sm:px-4", children: /* @__PURE__ */ jsxs56("div", { className: "flex w-full items-center justify-between gap-3 sm:gap-4", children: [
-            /* @__PURE__ */ jsxs56("div", { className: "flex min-w-0 flex-1 items-center gap-2", children: [
-              !hideRoomsRail ? renderMobileTopbarControls ? /* @__PURE__ */ jsx64(
+          /* @__PURE__ */ jsx66(GraphChatTopbarShell, { children: /* @__PURE__ */ jsx66("div", { className: "thread-topbar-row flex min-h-12 items-center px-3 py-1.5 sm:min-h-12 sm:px-4", children: /* @__PURE__ */ jsxs58("div", { className: "flex w-full items-center justify-between gap-3 sm:gap-4", children: [
+            /* @__PURE__ */ jsxs58("div", { className: "flex min-w-0 flex-1 items-center gap-2", children: [
+              !hideRoomsRail ? renderMobileTopbarControls ? /* @__PURE__ */ jsx66(
                 "button",
                 {
                   type: "button",
@@ -21656,12 +21823,12 @@ function ThreadWorkspaceLayout({
                   "aria-expanded": mobileRoomsOpen,
                   onClick: () => setMobileRoomsOpen(true),
                   className: "thread-icon-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
-                  children: /* @__PURE__ */ jsx64(PanelLeftOpen, { className: "h-4 w-4" })
+                  children: /* @__PURE__ */ jsx66(PanelLeftOpen, { className: "h-4 w-4" })
                 }
               ) : renderSettingsDialog() : null,
               workspaceReturnControl,
-              /* @__PURE__ */ jsxs56("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx64(
+              /* @__PURE__ */ jsxs58("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx66(
                   "h1",
                   {
                     className: "min-w-0 truncate text-sm font-semibold leading-tight text-[var(--theme-fg)] sm:text-base",
@@ -21669,8 +21836,8 @@ function ThreadWorkspaceLayout({
                     children: currentThreadLabel ?? translate("files.sharedWorkspace")
                   }
                 ),
-                /* @__PURE__ */ jsxs56("div", { className: "relative mt-0.5 flex min-w-0 items-center gap-1.5", children: [
-                  /* @__PURE__ */ jsxs56(
+                /* @__PURE__ */ jsxs58("div", { className: "relative mt-0.5 flex min-w-0 items-center gap-1.5", children: [
+                  /* @__PURE__ */ jsxs58(
                     "button",
                     {
                       type: "button",
@@ -21682,20 +21849,20 @@ function ThreadWorkspaceLayout({
                       className: "thread-topbar-meta-row flex min-w-0 max-w-full items-center gap-1 text-left text-[11px] leading-none sm:text-xs",
                       title: translate("files.sessionAndUsage"),
                       children: [
-                        /* @__PURE__ */ jsx64("span", { className: "shrink-0 font-medium text-[var(--theme-fg-soft)]", children: topbarHarnessLabel }),
-                        /* @__PURE__ */ jsx64("span", { "aria-hidden": "true", className: "shrink-0", children: "\xB7" }),
-                        /* @__PURE__ */ jsx64("span", { className: "truncate", children: topbarWorkspaceLabel })
+                        /* @__PURE__ */ jsx66("span", { className: "shrink-0 font-medium text-[var(--theme-fg-soft)]", children: topbarHarnessLabel }),
+                        /* @__PURE__ */ jsx66("span", { "aria-hidden": "true", className: "shrink-0", children: "\xB7" }),
+                        /* @__PURE__ */ jsx66("span", { className: "truncate", children: topbarWorkspaceLabel })
                       ]
                     }
                   ),
-                  topbarDetailsOpen ? /* @__PURE__ */ jsxs56(
+                  topbarDetailsOpen ? /* @__PURE__ */ jsxs58(
                     "div",
                     {
                       className: "thread-topbar-details-popover absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[min(28rem,calc(100vw-1.5rem))] rounded-lg border p-2.5 shadow-lg",
                       role: "dialog",
                       "aria-label": translate("files.sessionAndUsage"),
                       children: [
-                        /* @__PURE__ */ jsxs56(
+                        /* @__PURE__ */ jsxs58(
                           "button",
                           {
                             type: "button",
@@ -21710,19 +21877,19 @@ function ThreadWorkspaceLayout({
                             className: "thread-topbar-meta-row flex min-w-0 max-w-full items-center gap-2 text-left text-xs leading-5",
                             title: translate("files.copySessionID"),
                             children: [
-                              /* @__PURE__ */ jsx64("span", { className: "w-14 shrink-0", children: translate("files.session") }),
-                              /* @__PURE__ */ jsx64("span", { className: "min-w-0 break-all font-mono", children: topbarSessionLabel })
+                              /* @__PURE__ */ jsx66("span", { className: "w-14 shrink-0", children: translate("files.session") }),
+                              /* @__PURE__ */ jsx66("span", { className: "min-w-0 break-all font-mono", children: topbarSessionLabel })
                             ]
                           }
                         ),
-                        /* @__PURE__ */ jsxs56(
+                        /* @__PURE__ */ jsxs58(
                           "div",
                           {
                             className: "thread-topbar-meta-row mt-1 flex min-w-0 max-w-full items-start gap-2 text-xs leading-5",
                             title: translate("files.sessionTokenUsageAndEstimatedCost"),
                             children: [
-                              /* @__PURE__ */ jsx64("span", { className: "w-14 shrink-0", children: translate("files.usage") }),
-                              /* @__PURE__ */ jsx64("span", { className: "min-w-0 whitespace-normal break-words font-mono", children: topbarUsageLabel })
+                              /* @__PURE__ */ jsx66("span", { className: "w-14 shrink-0", children: translate("files.usage") }),
+                              /* @__PURE__ */ jsx66("span", { className: "min-w-0 whitespace-normal break-words font-mono", children: topbarUsageLabel })
                             ]
                           }
                         )
@@ -21732,13 +21899,13 @@ function ThreadWorkspaceLayout({
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ jsxs56("div", { className: "relative z-[1] inline-flex shrink-0 items-center gap-2", children: [
-              threadActionsButton || topbarActions ? /* @__PURE__ */ jsxs56("div", { className: "thread-graph-topbar-actions thread-desktop-only-inline-flex items-center rounded-lg border p-0.5 shadow-none", children: [
+            /* @__PURE__ */ jsxs58("div", { className: "relative z-[1] inline-flex shrink-0 items-center gap-2", children: [
+              threadActionsButton || topbarActions ? /* @__PURE__ */ jsxs58("div", { className: "thread-graph-topbar-actions thread-desktop-only-inline-flex items-center rounded-lg border p-0.5 shadow-none", children: [
                 threadActionsButton,
                 topbarActions
               ] }) : null,
-              renderMobileTopbarControls && threadActionsButton ? /* @__PURE__ */ jsx64("div", { className: "thread-mobile-only-inline-flex", children: threadActionsButton }) : null,
-              renderWorkspaceFocusSplit && hasWorkspace ? /* @__PURE__ */ jsx64(
+              renderMobileTopbarControls && threadActionsButton ? /* @__PURE__ */ jsx66("div", { className: "thread-mobile-only-inline-flex", children: threadActionsButton }) : null,
+              renderWorkspaceFocusSplit && hasWorkspace ? /* @__PURE__ */ jsx66(
                 "button",
                 {
                   type: "button",
@@ -21751,7 +21918,7 @@ function ThreadWorkspaceLayout({
                   "aria-label": mobileWorkspace === "workspace" ? translate("files.showChat") : translate("files.showWorkspace"),
                   title: mobileWorkspace === "workspace" ? translate("files.showChat") : translate("files.showWorkspace"),
                   className: "thread-icon-button inline-flex h-10 w-10 items-center justify-center rounded-full",
-                  children: mobileWorkspace === "workspace" ? /* @__PURE__ */ jsx64(MessageSquare3, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx64(Folder2, { className: "h-4 w-4" })
+                  children: mobileWorkspace === "workspace" ? /* @__PURE__ */ jsx66(MessageSquare3, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx66(Folder2, { className: "h-4 w-4" })
                 }
               ) : null,
               renderMobileTopbarControls ? mobileHeaderAction : null,
@@ -21760,37 +21927,37 @@ function ThreadWorkspaceLayout({
               ) : null
             ] })
           ] }) }) }),
-          /* @__PURE__ */ jsxs56(
+          /* @__PURE__ */ jsxs58(
             GraphChatShellFrame,
             {
               roomsRailCollapsed,
               hideRoomsRail,
               children: [
-                !hideRoomsRail ? /* @__PURE__ */ jsx64(
+                !hideRoomsRail ? /* @__PURE__ */ jsx66(
                   GraphChatMobileScrim,
                   {
                     open: mobileRoomsOpen,
                     onClose: () => setMobileRoomsOpen(false)
                   }
                 ) : null,
-                !hideRoomsRail ? /* @__PURE__ */ jsxs56(
+                !hideRoomsRail ? /* @__PURE__ */ jsxs58(
                   GraphChatRoomsRailShell,
                   {
                     collapsed: roomsRailCollapsed,
                     mobileOpen: mobileRoomsOpen,
                     children: [
-                      /* @__PURE__ */ jsx64(
+                      /* @__PURE__ */ jsx66(
                         "div",
                         {
                           className: `thread-rooms-rail-header flex h-[calc(3rem+env(safe-area-inset-top))] shrink-0 items-end border-b border-[var(--theme-border)] px-4 pb-2 sm:h-16 sm:items-center sm:pb-0 ${roomsRailCollapsed ? "sm:w-full sm:justify-center sm:px-2" : ""}`,
-                          children: /* @__PURE__ */ jsxs56(
+                          children: /* @__PURE__ */ jsxs58(
                             "div",
                             {
                               className: `flex w-full items-center gap-3 ${roomsRailCollapsed ? "sm:justify-center" : "justify-between"}`,
                               children: [
-                                /* @__PURE__ */ jsxs56("div", { className: "flex min-w-0 items-center gap-3", children: [
+                                /* @__PURE__ */ jsxs58("div", { className: "flex min-w-0 items-center gap-3", children: [
                                   renderMobileTopbarControls ? renderSettingsDialog() : null,
-                                  /* @__PURE__ */ jsx64(
+                                  /* @__PURE__ */ jsx66(
                                     "button",
                                     {
                                       type: "button",
@@ -21798,15 +21965,15 @@ function ThreadWorkspaceLayout({
                                       className: "thread-icon-button thread-desktop-only-flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
                                       title: roomsRailCollapsed ? translate("files.expandRooms") : translate("files.collapseRooms"),
                                       "aria-label": roomsRailCollapsed ? translate("files.expandRooms") : translate("files.collapseRooms"),
-                                      children: roomsRailCollapsed ? /* @__PURE__ */ jsx64(PanelLeftOpen, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx64(PanelLeftClose, { className: "h-4 w-4" })
+                                      children: roomsRailCollapsed ? /* @__PURE__ */ jsx66(PanelLeftOpen, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx66(PanelLeftClose, { className: "h-4 w-4" })
                                     }
                                   )
                                 ] }),
-                                /* @__PURE__ */ jsx64(
+                                /* @__PURE__ */ jsx66(
                                   "div",
                                   {
                                     className: `flex shrink-0 items-center gap-1 ${roomsRailCollapsed ? "thread-desktop-collapsed-hidden" : ""}`,
-                                    children: /* @__PURE__ */ jsx64(
+                                    children: /* @__PURE__ */ jsx66(
                                       "button",
                                       {
                                         type: "button",
@@ -21814,7 +21981,7 @@ function ThreadWorkspaceLayout({
                                         "aria-label": translate("files.closeRooms"),
                                         title: translate("files.closeRooms"),
                                         className: "thread-icon-button thread-mobile-only-inline-flex h-10 w-10 items-center justify-center rounded-full",
-                                        children: /* @__PURE__ */ jsx64(X12, { className: "h-4 w-4" })
+                                        children: /* @__PURE__ */ jsx66(X12, { className: "h-4 w-4" })
                                       }
                                     )
                                   }
@@ -21824,7 +21991,7 @@ function ThreadWorkspaceLayout({
                           )
                         }
                       ),
-                      /* @__PURE__ */ jsx64(
+                      /* @__PURE__ */ jsx66(
                         "div",
                         {
                           className: `thread-graph-new-room-strip flex shrink-0 items-center border-b ${roomsRailCollapsed ? "h-12 w-full justify-center px-2 sm:h-12" : "h-[68px] px-4"}`,
@@ -21834,7 +22001,7 @@ function ThreadWorkspaceLayout({
                           )
                         }
                       ),
-                      /* @__PURE__ */ jsx64(
+                      /* @__PURE__ */ jsx66(
                         "div",
                         {
                           className: `flex min-h-0 flex-1 flex-col ${roomsRailCollapsed ? "w-full px-2 py-2" : "px-3 py-3"}`,
@@ -21844,28 +22011,28 @@ function ThreadWorkspaceLayout({
                     ]
                   }
                 ) : null,
-                /* @__PURE__ */ jsx64(GraphChatMainShell, { children: /* @__PURE__ */ jsx64(GraphChatSplitRegion, { children: hasWorkspace && !workspaceCollapsed ? renderWorkspaceFocusSplit ? /* @__PURE__ */ jsxs56("div", { className: "thread-split-container h-full min-h-0 overflow-hidden", children: [
-                  /* @__PURE__ */ jsx64(
+                /* @__PURE__ */ jsx66(GraphChatMainShell, { children: /* @__PURE__ */ jsx66(GraphChatSplitRegion, { children: hasWorkspace && !workspaceCollapsed ? renderWorkspaceFocusSplit ? /* @__PURE__ */ jsxs58("div", { className: "thread-split-container h-full min-h-0 overflow-hidden", children: [
+                  /* @__PURE__ */ jsx66(
                     "div",
                     {
                       className: `h-full min-h-0 overflow-hidden ${mobileWorkspace === "chat" ? "block" : renderMobileWorkspaceSplit ? "thread-mobile-chat-hidden" : "hidden"}`,
                       children: children2
                     }
                   ),
-                  /* @__PURE__ */ jsx64(
+                  /* @__PURE__ */ jsx66(
                     "div",
                     {
                       className: `h-full min-h-0 overflow-hidden ${mobileWorkspace === "workspace" ? "block" : renderMobileWorkspaceSplit ? "thread-mobile-workspace-hidden" : "hidden"}`,
                       children: mobileWorkspace === "workspace" || workspaceVisited ? renderWorkspacePanel() : null
                     }
                   )
-                ] }) : /* @__PURE__ */ jsxs56(
+                ] }) : /* @__PURE__ */ jsxs58(
                   ResizablePanelGroup,
                   {
                     direction: "horizontal",
                     className: "thread-split-container thread-graph-shell-resizable thread-graph-shell-desktop-split h-full min-h-0 overflow-hidden",
                     children: [
-                      /* @__PURE__ */ jsx64(
+                      /* @__PURE__ */ jsx66(
                         ResizablePanel,
                         {
                           defaultSize: 47,
@@ -21875,8 +22042,8 @@ function ThreadWorkspaceLayout({
                           children: children2
                         }
                       ),
-                      /* @__PURE__ */ jsx64(ResizableHandle, { className: "thread-resize-handle w-2 bg-transparent after:w-px after:bg-slate-200/80 after:transition-colors hover:after:bg-slate-300 dark:after:bg-[#303642] dark:hover:after:bg-[#475063]" }),
-                      /* @__PURE__ */ jsx64(
+                      /* @__PURE__ */ jsx66(ResizableHandle, { className: "thread-resize-handle w-2 bg-transparent after:w-px after:bg-slate-200/80 after:transition-colors hover:after:bg-slate-300 dark:after:bg-[#303642] dark:hover:after:bg-[#475063]" }),
+                      /* @__PURE__ */ jsx66(
                         ResizablePanel,
                         {
                           defaultSize: 53,
@@ -21888,8 +22055,8 @@ function ThreadWorkspaceLayout({
                       )
                     ]
                   }
-                ) : /* @__PURE__ */ jsxs56("div", { className: "thread-split-container relative h-full min-h-0 overflow-hidden", children: [
-                  hasWorkspace && workspaceCollapsed ? /* @__PURE__ */ jsx64(
+                ) : /* @__PURE__ */ jsxs58("div", { className: "thread-split-container relative h-full min-h-0 overflow-hidden", children: [
+                  hasWorkspace && workspaceCollapsed ? /* @__PURE__ */ jsx66(
                     "button",
                     {
                       type: "button",
@@ -21897,7 +22064,7 @@ function ThreadWorkspaceLayout({
                       className: "thread-workspace-expand-fab thread-desktop-only-inline-flex",
                       title: translate("files.expandWorkspace"),
                       "aria-label": translate("files.expandWorkspace"),
-                      children: /* @__PURE__ */ jsx64(ChevronsLeft, { className: "h-4 w-4" })
+                      children: /* @__PURE__ */ jsx66(ChevronsLeft, { className: "h-4 w-4" })
                     }
                   ) : null,
                   children2
@@ -21909,7 +22076,7 @@ function ThreadWorkspaceLayout({
       }
     ),
     renderNewThreadDialog(),
-    /* @__PURE__ */ jsx64(
+    /* @__PURE__ */ jsx66(
       RenameDialog,
       {
         open: editingThreadId !== null,
@@ -21926,13 +22093,13 @@ function ThreadWorkspaceLayout({
 }
 
 // src/components/timeline/HarnessSwitchDivider.tsx
-import { useRef as useRef41, useState as useState51 } from "react";
+import { useRef as useRef42, useState as useState52 } from "react";
 import { Info } from "lucide-react";
-import { jsx as jsx65, jsxs as jsxs57 } from "react/jsx-runtime";
+import { jsx as jsx67, jsxs as jsxs59 } from "react/jsx-runtime";
 function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
   useI18n();
-  const [open, setOpen] = useState51(false);
-  const openAtPointerDown = useRef41(false);
+  const [open, setOpen] = useState52(false);
+  const openAtPointerDown = useRef42(false);
   const change = entry?.harnessSwitch ?? turn.items.find((item) => item.harnessSwitch)?.harnessSwitch;
   const fromId = change?.fromAgentId ?? previous?.agentId;
   const toId = change?.agentId ?? turn.agentId;
@@ -21944,18 +22111,18 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
   const toLabel = label(to, change?.model ?? turn.model);
   const count = change && fromId !== toId ? translate("chat.handoffTurnCount", { count: change.turns }) : null;
   const fullLabel = [translate("chat.switchedHarness", { from: fromLabel, to: toLabel }), count].filter(Boolean).join(" \xB7 ");
-  return /* @__PURE__ */ jsxs57("div", { className: "thread-harness-switch", children: [
-    /* @__PURE__ */ jsxs57("span", { className: "thread-harness-switch-label", role: "separator", "aria-label": fullLabel, children: [
-      /* @__PURE__ */ jsx65(MiddleName, { name: fromLabel }),
-      /* @__PURE__ */ jsx65("span", { "aria-hidden": "true", children: "\u2192" }),
-      /* @__PURE__ */ jsx65(MiddleName, { name: toLabel }),
-      count && /* @__PURE__ */ jsxs57("span", { className: "thread-harness-switch-count", children: [
+  return /* @__PURE__ */ jsxs59("div", { className: "thread-harness-switch", children: [
+    /* @__PURE__ */ jsxs59("span", { className: "thread-harness-switch-label", role: "separator", "aria-label": fullLabel, children: [
+      /* @__PURE__ */ jsx67(MiddleName, { name: fromLabel }),
+      /* @__PURE__ */ jsx67("span", { "aria-hidden": "true", children: "\u2192" }),
+      /* @__PURE__ */ jsx67(MiddleName, { name: toLabel }),
+      count && /* @__PURE__ */ jsxs59("span", { className: "thread-harness-switch-count", children: [
         "\xB7 ",
         count
       ] })
     ] }),
-    /* @__PURE__ */ jsxs57(Tooltip, { open, onOpenChange: setOpen, children: [
-      /* @__PURE__ */ jsx65(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx65(
+    /* @__PURE__ */ jsxs59(Tooltip, { open, onOpenChange: setOpen, children: [
+      /* @__PURE__ */ jsx67(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx67(
         "button",
         {
           type: "button",
@@ -21970,10 +22137,10 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
             event.stopPropagation();
             setOpen((current) => !(event.detail !== 0 ? openAtPointerDown.current : current));
           },
-          children: /* @__PURE__ */ jsx65(Info, { size: 14, "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx67(Info, { size: 14, "aria-hidden": "true" })
         }
       ) }),
-      /* @__PURE__ */ jsxs57(
+      /* @__PURE__ */ jsxs59(
         TooltipContent,
         {
           side: "top",
@@ -21982,8 +22149,8 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
           className: "thread-harness-switch-tip",
           style: { background: "var(--theme-panel)", color: "var(--theme-fg)", border: "1px solid var(--theme-border)", maxWidth: "min(360px, calc(100vw - 24px))", zIndex: 100 },
           children: [
-            /* @__PURE__ */ jsx65("div", { children: fullLabel }),
-            change && /* @__PURE__ */ jsx65("div", { children: translate("chat.handoffSettingsReset") })
+            /* @__PURE__ */ jsx67("div", { children: fullLabel }),
+            change && /* @__PURE__ */ jsx67("div", { children: translate("chat.handoffSettingsReset") })
           ]
         }
       )
@@ -21993,7 +22160,7 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
 
 // src/components/graph-chat/TranscriptAgent.tsx
 import { createContext as createContext13, useContext as useContext12 } from "react";
-import { jsx as jsx66, jsxs as jsxs58 } from "react/jsx-runtime";
+import { jsx as jsx68, jsxs as jsxs60 } from "react/jsx-runtime";
 var TranscriptAgentContext = createContext13(null);
 function transcriptAgentFor(thread) {
   const agent = threadThemeAgentKey(thread);
@@ -22002,7 +22169,7 @@ function transcriptAgentFor(thread) {
 }
 function TranscriptAgentProvider({ agent, children: children2 }) {
   const inherited = useContext12(TranscriptAgentContext);
-  return /* @__PURE__ */ jsx66(TranscriptAgentContext.Provider, { value: agent ?? inherited, children: children2 });
+  return /* @__PURE__ */ jsx68(TranscriptAgentContext.Provider, { value: agent ?? inherited, children: children2 });
 }
 function useTranscriptAgentIdentity() {
   return useThemeFeature("transcript.agentByline");
@@ -22011,9 +22178,9 @@ function TranscriptAgentByline({ size = "regular" }) {
   const agent = useContext12(TranscriptAgentContext);
   const show = useTranscriptAgentIdentity();
   if (!show || !agent) return null;
-  return /* @__PURE__ */ jsxs58("span", { className: `thread-transcript-agent is-${size}`, "data-agent": agent.agent, children: [
-    /* @__PURE__ */ jsx66("span", { className: "matter-thread-avatar", "data-agent": agent.agent, "aria-hidden": "true" }),
-    size === "regular" ? /* @__PURE__ */ jsx66("span", { className: "thread-transcript-agent-name", children: agent.name }) : null
+  return /* @__PURE__ */ jsxs60("span", { className: `thread-transcript-agent is-${size}`, "data-agent": agent.agent, children: [
+    /* @__PURE__ */ jsx68("span", { className: "matter-thread-avatar", "data-agent": agent.agent, "aria-hidden": "true" }),
+    size === "regular" ? /* @__PURE__ */ jsx68("span", { className: "thread-transcript-agent-name", children: agent.name }) : null
   ] });
 }
 
@@ -22026,11 +22193,11 @@ import { MessageSquare as MessageSquare4 } from "lucide-react";
 import { X as X13 } from "lucide-react";
 
 // src/components/DiffDetail.tsx
-import { useEffect as useEffect41, useMemo as useMemo11, useState as useState52 } from "react";
-import { jsx as jsx67, jsxs as jsxs59 } from "react/jsx-runtime";
+import { useEffect as useEffect41, useMemo as useMemo11, useState as useState53 } from "react";
+import { jsx as jsx69, jsxs as jsxs61 } from "react/jsx-runtime";
 function DiffDetail({ text, compact = false, formatPath }) {
   useI18n();
-  const [highlighter, setHighlighter] = useState52(null);
+  const [highlighter, setHighlighter] = useState53(null);
   const theme = useAppShellNav()?.effectiveTheme ?? (document.documentElement.dataset.themeEffective === "light" ? "light" : "dark");
   useEffect41(() => {
     let active = true;
@@ -22075,16 +22242,16 @@ function DiffDetail({ text, compact = false, formatPath }) {
     });
   }, [text, highlighter, theme, compact, formatPath]);
   const oldColumn = rows.some((row) => row.oldNumber !== null);
-  return /* @__PURE__ */ jsx67("pre", { className: "thread-diff", "aria-label": translate("files.fileChanges"), "data-highlighted": Boolean(highlighter), children: rows.map((row, index) => /* @__PURE__ */ jsxs59("div", { className: `thread-diff-line is-${row.kind}`, children: [
-    oldColumn ? /* @__PURE__ */ jsx67("span", { className: "thread-diff-number", children: row.oldNumber }) : null,
-    /* @__PURE__ */ jsx67("span", { className: "thread-diff-number", children: row.newNumber }),
-    /* @__PURE__ */ jsx67("span", { className: "thread-diff-sign", children: row.kind === "add" ? "+" : row.kind === "remove" ? "\u2212" : " " }),
-    /* @__PURE__ */ jsx67("code", { children: row.tokens?.map((token, i) => /* @__PURE__ */ jsx67("span", { style: { color: theme === "light" && token.color ? `color-mix(in oklch, ${token.color} 65%, var(--theme-fg))` : token.color }, children: token.content }, i)) ?? row.code })
+  return /* @__PURE__ */ jsx69("pre", { className: "thread-diff", "aria-label": translate("files.fileChanges"), "data-highlighted": Boolean(highlighter), children: rows.map((row, index) => /* @__PURE__ */ jsxs61("div", { className: `thread-diff-line is-${row.kind}`, children: [
+    oldColumn ? /* @__PURE__ */ jsx69("span", { className: "thread-diff-number", children: row.oldNumber }) : null,
+    /* @__PURE__ */ jsx69("span", { className: "thread-diff-number", children: row.newNumber }),
+    /* @__PURE__ */ jsx69("span", { className: "thread-diff-sign", children: row.kind === "add" ? "+" : row.kind === "remove" ? "\u2212" : " " }),
+    /* @__PURE__ */ jsx69("code", { children: row.tokens?.map((token, i) => /* @__PURE__ */ jsx69("span", { style: { color: theme === "light" && token.color ? `color-mix(in oklch, ${token.color} 65%, var(--theme-fg))` : token.color }, children: token.content }, i)) ?? row.code })
   ] }, index)) });
 }
 
 // src/components/LongTextDialog.tsx
-import { jsx as jsx68, jsxs as jsxs60 } from "react/jsx-runtime";
+import { jsx as jsx70, jsxs as jsxs62 } from "react/jsx-runtime";
 function LongTextDialog({
   open,
   title,
@@ -22093,9 +22260,9 @@ function LongTextDialog({
   onClose
 }) {
   useI18n();
-  return /* @__PURE__ */ jsx68(Dialog, { open, onOpenChange: (next) => {
+  return /* @__PURE__ */ jsx70(Dialog, { open, onOpenChange: (next) => {
     if (!next) onClose();
-  }, children: /* @__PURE__ */ jsxs60(
+  }, children: /* @__PURE__ */ jsxs62(
     DialogContent,
     {
       showCloseButton: false,
@@ -22103,37 +22270,37 @@ function LongTextDialog({
       overlayClassName: "z-[90] bg-[var(--overlay-scrim)] backdrop-blur-sm",
       className: "thread-detail-dialog long-text-dialog z-[91] flex max-h-[min(82vh,52rem)] w-[min(56rem,calc(100vw-2rem))] max-w-none flex-col gap-0 overflow-hidden rounded-xl border border-[var(--theme-border)] bg-[var(--theme-panel)] p-0 text-[var(--theme-fg)] shadow-2xl sm:max-w-none",
       children: [
-        /* @__PURE__ */ jsxs60("div", { className: "flex items-center justify-between gap-2 border-b border-[var(--theme-border)] px-4 py-3 sm:px-5", children: [
-          /* @__PURE__ */ jsx68(DialogTitle, { className: "min-w-0 flex-1 truncate text-sm font-medium", children: title }),
-          /* @__PURE__ */ jsx68(CopyButton, { value: text, label: translate("chat.copyAll"), className: "h-9 w-9" }),
-          /* @__PURE__ */ jsx68(
+        /* @__PURE__ */ jsxs62("div", { className: "flex items-center justify-between gap-2 border-b border-[var(--theme-border)] px-4 py-3 sm:px-5", children: [
+          /* @__PURE__ */ jsx70(DialogTitle, { className: "min-w-0 flex-1 truncate text-sm font-medium", children: title }),
+          /* @__PURE__ */ jsx70(CopyButton, { value: text, label: translate("chat.copyAll"), className: "h-9 w-9" }),
+          /* @__PURE__ */ jsx70(
             DialogClose,
             {
               "aria-label": translate("workbench.closeDialog"),
               className: "relative inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)]",
-              children: /* @__PURE__ */ jsx68(X13, { "aria-hidden": "true", className: "h-4 w-4" })
+              children: /* @__PURE__ */ jsx70(X13, { "aria-hidden": "true", className: "h-4 w-4" })
             }
           )
         ] }),
-        /* @__PURE__ */ jsx68("div", { className: "min-h-0 flex-1 overflow-auto px-4 py-4 sm:px-5", children: kind === "fileChange" && /^@@ /m.test(text) ? /* @__PURE__ */ jsx68(DiffDetail, { text }) : /* @__PURE__ */ jsx68("pre", { className: "whitespace-pre-wrap break-words text-sm leading-6", children: text }) })
+        /* @__PURE__ */ jsx70("div", { className: "min-h-0 flex-1 overflow-auto px-4 py-4 sm:px-5", children: kind === "fileChange" && /^@@ /m.test(text) ? /* @__PURE__ */ jsx70(DiffDetail, { text }) : /* @__PURE__ */ jsx70("pre", { className: "whitespace-pre-wrap break-words text-sm leading-6", children: text }) })
       ]
     }
   ) });
 }
 
 // src/components/timeline/PeerWorkGroup.tsx
-import { useLayoutEffect as useLayoutEffect20, useRef as useRef43, useState as useState54 } from "react";
+import { useLayoutEffect as useLayoutEffect20, useRef as useRef44, useState as useState55 } from "react";
 import { BellRing as BellRing3, ChevronRight as ChevronRight6, ChevronUp as ChevronUp3, MessageCircle, LoaderCircle as LoaderCircle2 } from "lucide-react";
 
 // src/components/ConversationSearchControls.tsx
-import { useEffect as useEffect42, useRef as useRef42, useState as useState53 } from "react";
+import { useEffect as useEffect42, useRef as useRef43, useState as useState54 } from "react";
 import { Check as Check3, ChevronDown as ChevronDown4 } from "lucide-react";
-import { jsx as jsx69, jsxs as jsxs61 } from "react/jsx-runtime";
+import { jsx as jsx71, jsxs as jsxs63 } from "react/jsx-runtime";
 function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal }) {
-  const [open, setOpen] = useState53(false);
-  const root = useRef42(null);
-  const trigger = useRef42(null);
-  const menu = useRef42(null);
+  const [open, setOpen] = useState54(false);
+  const root = useRef43(null);
+  const trigger = useRef43(null);
+  const menu = useRef43(null);
   const scopes = allowGlobal ? ["thread", "workspace", "device"] : ["thread"];
   const name = (scope) => labels[scope];
   useMenuKeyboard(menu, open, (restore) => {
@@ -22148,9 +22315,9 @@ function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal })
     document.addEventListener("pointerdown", outside, true);
     return () => document.removeEventListener("pointerdown", outside, true);
   }, [open]);
-  if (scopes.length < 2) return /* @__PURE__ */ jsx69("span", { className: "workbench-search-scope is-fixed", children: name(value) });
-  return /* @__PURE__ */ jsxs61("div", { ref: root, className: "workbench-search-scope-picker", children: [
-    /* @__PURE__ */ jsxs61(
+  if (scopes.length < 2) return /* @__PURE__ */ jsx71("span", { className: "workbench-search-scope is-fixed", children: name(value) });
+  return /* @__PURE__ */ jsxs63("div", { ref: root, className: "workbench-search-scope-picker", children: [
+    /* @__PURE__ */ jsxs63(
       "button",
       {
         ref: trigger,
@@ -22161,12 +22328,12 @@ function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal })
         "aria-expanded": open,
         onClick: () => setOpen((current) => !current),
         children: [
-          /* @__PURE__ */ jsx69("span", { children: name(value) }),
-          /* @__PURE__ */ jsx69(ChevronDown4, { "aria-hidden": "true" })
+          /* @__PURE__ */ jsx71("span", { children: name(value) }),
+          /* @__PURE__ */ jsx71(ChevronDown4, { "aria-hidden": "true" })
         ]
       }
     ),
-    open && /* @__PURE__ */ jsx69("div", { ref: menu, role: "menu", "aria-label": labels.scope, className: "workbench-search-scope-menu", children: scopes.map((scope) => /* @__PURE__ */ jsxs61(
+    open && /* @__PURE__ */ jsx71("div", { ref: menu, role: "menu", "aria-label": labels.scope, className: "workbench-search-scope-menu", children: scopes.map((scope) => /* @__PURE__ */ jsxs63(
       "button",
       {
         type: "button",
@@ -22177,8 +22344,8 @@ function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal })
           if (scope !== value) onChange(scope);
         },
         children: [
-          /* @__PURE__ */ jsx69(Check3, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx69("span", { children: name(scope) })
+          /* @__PURE__ */ jsx71(Check3, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx71("span", { children: name(scope) })
         ]
       },
       scope
@@ -22210,15 +22377,15 @@ function plainSearchText(markdown) {
 }
 function ConversationSearchExcerpt({ text, query }) {
   const parts = searchHighlightParts(plainSearchText(text), query);
-  return /* @__PURE__ */ jsxs61("p", { children: [
+  return /* @__PURE__ */ jsxs63("p", { children: [
     parts.before,
-    parts.match && /* @__PURE__ */ jsx69("mark", { children: parts.match }),
+    parts.match && /* @__PURE__ */ jsx71("mark", { children: parts.match }),
     parts.after
   ] });
 }
 
 // src/components/timeline/PeerWorkGroup.tsx
-import { jsx as jsx70, jsxs as jsxs62 } from "react/jsx-runtime";
+import { jsx as jsx72, jsxs as jsxs64 } from "react/jsx-runtime";
 function firstLine(text) {
   const line = (text ?? "").split("\n").map((part) => part.trim()).find(Boolean) ?? "";
   return plainSearchText(line);
@@ -22226,9 +22393,9 @@ function firstLine(text) {
 var noMessageFold = () => Number.POSITIVE_INFINITY;
 function WakeReply({ reply, scrollRootRef }) {
   useI18n();
-  const ref = useRef43(null);
+  const ref = useRef44(null);
   const [open, setOpen] = usePersistedBoolean("peerDisclosureOpen", `wakeReply:${reply.id}`, false);
-  const [clipped, setClipped] = useState54(false);
+  const [clipped, setClipped] = useState55(false);
   useLayoutEffect20(() => {
     const node = ref.current;
     if (!node || open) return;
@@ -22239,11 +22406,11 @@ function WakeReply({ reply, scrollRootRef }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, [open, reply.text]);
-  return /* @__PURE__ */ jsxs62("div", { className: "thread-peer-wake-reply", "data-message-id": reply.id, children: [
-    /* @__PURE__ */ jsx70("div", { ref, className: "thread-peer-wake-reply-body thread-graph-message-content is-assistant", "data-clipped": !open && clipped ? true : void 0, "data-open": open || void 0, children: /* @__PURE__ */ jsx70(MessagePreviewContext.Provider, { value: noMessageFold, children: /* @__PURE__ */ jsx70(GraphChatAgentMessageBody, { messageId: reply.id, text: reply.text, scrollRootRef }) }) }),
-    clipped || open ? /* @__PURE__ */ jsxs62("button", { type: "button", className: "thread-graph-show-more timeline-meta-text thread-peer-wake-reply-toggle", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
-      open ? /* @__PURE__ */ jsx70(ChevronUp3, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx70(ChevronRight6, { size: 14, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx70("span", { children: open ? translate("chat.showLess") : translate("chat.showMore") })
+  return /* @__PURE__ */ jsxs64("div", { className: "thread-peer-wake-reply", "data-message-id": reply.id, children: [
+    /* @__PURE__ */ jsx72("div", { ref, className: "thread-peer-wake-reply-body thread-graph-message-content is-assistant", "data-clipped": !open && clipped ? true : void 0, "data-open": open || void 0, children: /* @__PURE__ */ jsx72(MessagePreviewContext.Provider, { value: noMessageFold, children: /* @__PURE__ */ jsx72(GraphChatAgentMessageBody, { messageId: reply.id, text: reply.text, scrollRootRef }) }) }),
+    clipped || open ? /* @__PURE__ */ jsxs64("button", { type: "button", className: "thread-graph-show-more timeline-meta-text thread-peer-wake-reply-toggle", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
+      open ? /* @__PURE__ */ jsx72(ChevronUp3, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx72(ChevronRight6, { size: 14, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx72("span", { children: open ? translate("chat.showLess") : translate("chat.showMore") })
     ] }) : null
   ] });
 }
@@ -22253,20 +22420,20 @@ function PeerReport({ message: message2, source, scrollRootRef }) {
   const name = message2.name ?? message2.fromThreadId?.slice(0, 8) ?? source;
   const state = question ? translate("chat.peerQuestion") : wakeState(message2.state);
   const text = message2.text ?? (question ? message2.subject ?? "" : null);
-  return /* @__PURE__ */ jsxs62("div", { className: `thread-peer-question${question ? "" : " thread-peer-report"}`, "data-open": open || void 0, children: [
-    text ? /* @__PURE__ */ jsxs62("button", { type: "button", className: "thread-peer-report-head", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
-      /* @__PURE__ */ jsx70(ChevronRight6, { className: `thread-peer-report-chev${open ? " rotate-90" : ""}`, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx70("strong", { title: message2.fromThreadId ?? void 0, children: name }),
-      /* @__PURE__ */ jsx70("span", { className: "thread-peer-source-state", children: state }),
-      !open ? /* @__PURE__ */ jsx70("span", { className: "thread-peer-report-line", children: firstLine(text) }) : null
-    ] }) : /* @__PURE__ */ jsxs62("div", { className: "thread-peer-report-head is-static", children: [
-      /* @__PURE__ */ jsx70("strong", { title: message2.fromThreadId ?? void 0, children: name }),
-      /* @__PURE__ */ jsx70("span", { className: "thread-peer-source-state", children: state }),
-      /* @__PURE__ */ jsx70("span", { className: "thread-peer-report-line", children: translate("chat.peerNoReport") })
+  return /* @__PURE__ */ jsxs64("div", { className: `thread-peer-question${question ? "" : " thread-peer-report"}`, "data-open": open || void 0, children: [
+    text ? /* @__PURE__ */ jsxs64("button", { type: "button", className: "thread-peer-report-head", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
+      /* @__PURE__ */ jsx72(ChevronRight6, { className: `thread-peer-report-chev${open ? " rotate-90" : ""}`, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx72("strong", { title: message2.fromThreadId ?? void 0, children: name }),
+      /* @__PURE__ */ jsx72("span", { className: "thread-peer-source-state", children: state }),
+      !open ? /* @__PURE__ */ jsx72("span", { className: "thread-peer-report-line", children: firstLine(text) }) : null
+    ] }) : /* @__PURE__ */ jsxs64("div", { className: "thread-peer-report-head is-static", children: [
+      /* @__PURE__ */ jsx72("strong", { title: message2.fromThreadId ?? void 0, children: name }),
+      /* @__PURE__ */ jsx72("span", { className: "thread-peer-source-state", children: state }),
+      /* @__PURE__ */ jsx72("span", { className: "thread-peer-report-line", children: translate("chat.peerNoReport") })
     ] }),
     open && text ? (
       // The report reads at the size of a reply in every theme.
-      /* @__PURE__ */ jsx70("div", { className: "thread-peer-report-body", children: /* @__PURE__ */ jsx70("div", { className: "thread-graph-message-content is-assistant", children: /* @__PURE__ */ jsx70(GraphChatAgentMessageBody, { messageId: message2.id, text, scrollRootRef }) }) })
+      /* @__PURE__ */ jsx72("div", { className: "thread-peer-report-body", children: /* @__PURE__ */ jsx72("div", { className: "thread-graph-message-content is-assistant", children: /* @__PURE__ */ jsx72(GraphChatAgentMessageBody, { messageId: message2.id, text, scrollRootRef }) }) })
     ) : null
   ] });
 }
@@ -22284,24 +22451,24 @@ function PeerWorkGroup({ turn, context, expanded, loading, error, onToggle, chil
   const sources = messages.map((message2) => message2.name ?? message2.fromThreadId?.slice(0, 8) ?? source).join(translate("common.listSeparator"));
   const label = translate(wake ? "chat.peerRegisteredWake" : "chat.peerQuestion");
   const title = `${label} \xB7 ${sources}${!wake && first.subject ? ` \xB7 ${first.subject}` : ""}`;
-  return /* @__PURE__ */ jsxs62("section", { className: "thread-peer-work", "data-turn-id": turn.id, children: [
-    /* @__PURE__ */ jsxs62("div", { className: "thread-peer-work-heading", children: [
-      /* @__PURE__ */ jsxs62("button", { type: "button", className: "thread-peer-work-toggle", onClick: onToggle, "aria-expanded": expanded, disabled: loading, title, children: [
-        loading ? /* @__PURE__ */ jsx70(LoaderCircle2, { className: "request-spin", "aria-hidden": "true" }) : /* @__PURE__ */ jsx70(ChevronRight6, { className: expanded ? "rotate-90" : "", "aria-hidden": "true" }),
-        wake ? /* @__PURE__ */ jsx70(BellRing3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx70(MessageCircle, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx70("span", { className: "thread-peer-work-kind", children: label }),
-        /* @__PURE__ */ jsx70("span", { className: "thread-peer-work-title", children: `${sources}${!wake && first.subject ? ` \xB7 ${first.subject}` : ""}` })
+  return /* @__PURE__ */ jsxs64("section", { className: "thread-peer-work", "data-turn-id": turn.id, children: [
+    /* @__PURE__ */ jsxs64("div", { className: "thread-peer-work-heading", children: [
+      /* @__PURE__ */ jsxs64("button", { type: "button", className: "thread-peer-work-toggle", onClick: onToggle, "aria-expanded": expanded, disabled: loading, title, children: [
+        loading ? /* @__PURE__ */ jsx72(LoaderCircle2, { className: "request-spin", "aria-hidden": "true" }) : /* @__PURE__ */ jsx72(ChevronRight6, { className: expanded ? "rotate-90" : "", "aria-hidden": "true" }),
+        wake ? /* @__PURE__ */ jsx72(BellRing3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx72(MessageCircle, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx72("span", { className: "thread-peer-work-kind", children: label }),
+        /* @__PURE__ */ jsx72("span", { className: "thread-peer-work-title", children: `${sources}${!wake && first.subject ? ` \xB7 ${first.subject}` : ""}` })
       ] }),
-      error ? /* @__PURE__ */ jsx70(ErrorMark, { message: error, onRetry: onToggle }) : null,
-      /* @__PURE__ */ jsx70(TokenUsageCost, { usage: turn.tokenUsage?.total, price: turn.priceEstimate })
+      error ? /* @__PURE__ */ jsx72(ErrorMark, { message: error, onRetry: onToggle }) : null,
+      /* @__PURE__ */ jsx72(TokenUsageCost, { usage: turn.tokenUsage?.total, price: turn.priceEstimate })
     ] }),
-    expanded ? /* @__PURE__ */ jsxs62("div", { className: "thread-peer-work-content", children: [
-      wake ? /* @__PURE__ */ jsx70("p", { className: "thread-peer-wake-cause", children: translate("chat.peerRegisteredWakeHint") }) : null,
-      messages.map((message2) => /* @__PURE__ */ jsx70(PeerReport, { message: message2, source, scrollRootRef }, message2.id)),
-      /* @__PURE__ */ jsx70("div", { className: "thread-peer-processing-label", children: translate(wake ? "chat.peerAfterWake" : "chat.peerQuestionHandling") }),
-      /* @__PURE__ */ jsx70("div", { className: "thread-peer-work-operations", children: children2 })
+    expanded ? /* @__PURE__ */ jsxs64("div", { className: "thread-peer-work-content", children: [
+      wake ? /* @__PURE__ */ jsx72("p", { className: "thread-peer-wake-cause", children: translate("chat.peerRegisteredWakeHint") }) : null,
+      messages.map((message2) => /* @__PURE__ */ jsx72(PeerReport, { message: message2, source, scrollRootRef }, message2.id)),
+      /* @__PURE__ */ jsx72("div", { className: "thread-peer-processing-label", children: translate(wake ? "chat.peerAfterWake" : "chat.peerQuestionHandling") }),
+      /* @__PURE__ */ jsx72("div", { className: "thread-peer-work-operations", children: children2 })
     ] }) : null,
-    [...renderPrompt ? prompts ?? [] : [], ...reply?.text.trim() ? [reply] : []].sort(byTime).map((item) => item === reply ? /* @__PURE__ */ jsx70(WakeReply, { reply: item, scrollRootRef }, item.id) : /* @__PURE__ */ jsx70("div", { className: "thread-peer-wake-prompt", children: renderPrompt(item) }, item.id))
+    [...renderPrompt ? prompts ?? [] : [], ...reply?.text.trim() ? [reply] : []].sort(byTime).map((item) => item === reply ? /* @__PURE__ */ jsx72(WakeReply, { reply: item, scrollRootRef }, item.id) : /* @__PURE__ */ jsx72("div", { className: "thread-peer-wake-prompt", children: renderPrompt(item) }, item.id))
   ] });
 }
 
@@ -22411,16 +22578,16 @@ import {
 import { Brain as Brain2, PencilLine as PencilLine2 } from "lucide-react";
 
 // src/components/graph-chat/ForkTurnButton.tsx
-import { useState as useState55 } from "react";
+import { useState as useState56 } from "react";
 import { GitFork as GitFork2, LoaderCircle as LoaderCircle3, TriangleAlert } from "lucide-react";
-import { jsx as jsx71, jsxs as jsxs63 } from "react/jsx-runtime";
+import { jsx as jsx73, jsxs as jsxs65 } from "react/jsx-runtime";
 function ForkTurnButton({ onFork }) {
   useI18n();
-  const [state, setState] = useState55("idle");
-  const [error, setError] = useState55("");
+  const [state, setState] = useState56("idle");
+  const [error, setError] = useState56("");
   const label = translate("chat.forkFromThisTurn");
   const note = state === "failed" ? error || translate("chat.unableToForkThisTurnPleaseTry") : "";
-  return /* @__PURE__ */ jsxs63(
+  return /* @__PURE__ */ jsxs65(
     "button",
     {
       type: "button",
@@ -22449,16 +22616,16 @@ function ForkTurnButton({ onFork }) {
         }
       },
       children: [
-        state === "busy" ? /* @__PURE__ */ jsx71(LoaderCircle3, { className: "request-spin", "aria-hidden": "true" }) : state === "failed" ? /* @__PURE__ */ jsx71(TriangleAlert, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx71(GitFork2, { "aria-hidden": "true" }),
-        state === "failed" ? /* @__PURE__ */ jsx71("span", { className: "copy-button-note", "aria-hidden": "true", children: note }) : null,
-        /* @__PURE__ */ jsx71("span", { className: "copy-button-status", role: "status", children: state === "busy" ? translate("chat.forking") : note })
+        state === "busy" ? /* @__PURE__ */ jsx73(LoaderCircle3, { className: "request-spin", "aria-hidden": "true" }) : state === "failed" ? /* @__PURE__ */ jsx73(TriangleAlert, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx73(GitFork2, { "aria-hidden": "true" }),
+        state === "failed" ? /* @__PURE__ */ jsx73("span", { className: "copy-button-note", "aria-hidden": "true", children: note }) : null,
+        /* @__PURE__ */ jsx73("span", { className: "copy-button-status", role: "status", children: state === "busy" ? translate("chat.forking") : note })
       ]
     }
   );
 }
 
 // src/plugins/useMessagePresentation.ts
-import { useEffect as useEffect43, useMemo as useMemo12, useState as useState56 } from "react";
+import { useEffect as useEffect43, useMemo as useMemo12, useState as useState57 } from "react";
 function useMessagePresentation(context) {
   const { presentMessage } = usePlugins();
   const { item, streaming } = context;
@@ -22466,8 +22633,8 @@ function useMessagePresentation(context) {
     () => presentMessage({ item, streaming }),
     [presentMessage, item, streaming]
   );
-  const [validation, setValidation] = useState56(null);
-  const [original, setOriginal] = useState56(null);
+  const [validation, setValidation] = useState57(null);
+  const [original, setOriginal] = useState57(null);
   useEffect43(() => {
     if (!candidate?.validate) return;
     let active = true;
@@ -22493,7 +22660,7 @@ function useMessagePresentation(context) {
 }
 
 // src/components/graph-chat/GraphChatMessageFrame.tsx
-import { useRef as useRef45, useState as useState58 } from "react";
+import { useRef as useRef46, useState as useState59 } from "react";
 import { CheckCircle2 as CheckCircle22, Circle, Loader2 as Loader26, XCircle as XCircle2 } from "lucide-react";
 
 // src/components/graph-chat/turnPrompts.ts
@@ -22532,9 +22699,9 @@ function useEditTurn(itemId) {
 }
 
 // src/components/graph-chat/MessageSenderMark.tsx
-import { useEffect as useEffect44, useLayoutEffect as useLayoutEffect21, useRef as useRef44, useState as useState57 } from "react";
+import { useEffect as useEffect44, useLayoutEffect as useLayoutEffect21, useRef as useRef45, useState as useState58 } from "react";
 import { createPortal as createPortal6 } from "react-dom";
-import { Fragment as Fragment28, jsx as jsx72, jsxs as jsxs64 } from "react/jsx-runtime";
+import { Fragment as Fragment28, jsx as jsx74, jsxs as jsxs66 } from "react/jsx-runtime";
 function displayName(sender) {
   return sender.name?.trim() || sender.userId;
 }
@@ -22548,10 +22715,10 @@ function MessageSenderMark({ sender }) {
   useI18n();
   const name = displayName(sender);
   const initial = [...name][0]?.toUpperCase() ?? "?";
-  const [open, setOpen] = useState57(false);
-  const [position, setPosition] = useState57(null);
-  const button = useRef44(null);
-  const card = useRef44(null);
+  const [open, setOpen] = useState58(false);
+  const [position, setPosition] = useState58(null);
+  const button = useRef45(null);
+  const card = useRef45(null);
   const style = { "--sender-hue": String(senderHue(sender.userId)) };
   useLayoutEffect21(() => {
     if (!open || !button.current) return;
@@ -22586,8 +22753,8 @@ function MessageSenderMark({ sender }) {
     };
   }, [open]);
   const label = translate("chat.sentBy", { name });
-  return /* @__PURE__ */ jsxs64(Fragment28, { children: [
-    /* @__PURE__ */ jsx72(
+  return /* @__PURE__ */ jsxs66(Fragment28, { children: [
+    /* @__PURE__ */ jsx74(
       "button",
       {
         ref: button,
@@ -22601,11 +22768,11 @@ function MessageSenderMark({ sender }) {
           event.stopPropagation();
           setOpen((value) => !value);
         },
-        children: /* @__PURE__ */ jsx72("span", { "aria-hidden": "true", children: initial })
+        children: /* @__PURE__ */ jsx74("span", { "aria-hidden": "true", children: initial })
       }
     ),
     open && typeof document !== "undefined" ? createPortal6(
-      /* @__PURE__ */ jsxs64(
+      /* @__PURE__ */ jsxs66(
         "div",
         {
           ref: card,
@@ -22614,12 +22781,12 @@ function MessageSenderMark({ sender }) {
           className: "thread-message-sender-card",
           style: { ...style, left: position?.left ?? -9999, top: position?.top ?? -9999, maxWidth: CARD_WIDTH },
           children: [
-            /* @__PURE__ */ jsxs64("div", { className: "thread-message-sender-card-head", children: [
-              /* @__PURE__ */ jsx72("span", { className: "thread-message-sender-avatar", "aria-hidden": "true", children: initial }),
-              /* @__PURE__ */ jsx72("strong", { children: name })
+            /* @__PURE__ */ jsxs66("div", { className: "thread-message-sender-card-head", children: [
+              /* @__PURE__ */ jsx74("span", { className: "thread-message-sender-avatar", "aria-hidden": "true", children: initial }),
+              /* @__PURE__ */ jsx74("strong", { children: name })
             ] }),
-            /* @__PURE__ */ jsx72("p", { children: translate("chat.sentThroughSharing") }),
-            sender.name?.trim() ? /* @__PURE__ */ jsx72("code", { title: translate("chat.senderAccountId"), children: sender.userId }) : null
+            /* @__PURE__ */ jsx74("p", { children: translate("chat.sentThroughSharing") }),
+            sender.name?.trim() ? /* @__PURE__ */ jsx74("code", { title: translate("chat.senderAccountId"), children: sender.userId }) : null
           ]
         }
       ),
@@ -22629,11 +22796,11 @@ function MessageSenderMark({ sender }) {
 }
 
 // src/components/graph-chat/GraphChatMessageFrame.tsx
-import { jsx as jsx73, jsxs as jsxs65 } from "react/jsx-runtime";
+import { jsx as jsx75, jsxs as jsxs67 } from "react/jsx-runtime";
 var SIDE_ACTIONS_WIDTH = 132;
 function GraphChatRunningDots() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx73("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx73(
+  return /* @__PURE__ */ jsx75("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx75(
     "span",
     {
       className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot bg-sky-200/90"
@@ -22654,16 +22821,16 @@ function GraphChatMessageStatusBadge({
   const isFailed = normalized2.includes("failed") || normalized2.includes("error");
   const isCompleted = normalized2.includes("accepted") || normalized2.includes("complete");
   const className = isRunning ? "ui-status-warning" : isFailed ? "ui-status-danger" : isCompleted ? "ui-status-success" : "ui-status-neutral";
-  const icon = isRunning ? /* @__PURE__ */ jsx73(Loader26, { className: "h-3.5 w-3.5" }) : isFailed ? /* @__PURE__ */ jsx73(XCircle2, { className: "h-3.5 w-3.5" }) : isCompleted ? /* @__PURE__ */ jsx73(CheckCircle22, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx73(Circle, { className: "h-3.5 w-3.5" });
-  return /* @__PURE__ */ jsxs65(
+  const icon = isRunning ? /* @__PURE__ */ jsx75(Loader26, { className: "h-3.5 w-3.5" }) : isFailed ? /* @__PURE__ */ jsx75(XCircle2, { className: "h-3.5 w-3.5" }) : isCompleted ? /* @__PURE__ */ jsx75(CheckCircle22, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx75(Circle, { className: "h-3.5 w-3.5" });
+  return /* @__PURE__ */ jsxs67(
     "span",
     {
       className: `thread-graph-message-status inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-normal ${className}`,
       title: label,
       "aria-label": translate("chat.status", { value1: label }),
       children: [
-        /* @__PURE__ */ jsx73("span", { className: "thread-graph-message-status-icon inline-flex shrink-0", children: isRunning ? /* @__PURE__ */ jsx73(GraphChatRunningDots, {}) : icon }),
-        /* @__PURE__ */ jsx73("span", { className: "thread-graph-status-label", children: label })
+        /* @__PURE__ */ jsx75("span", { className: "thread-graph-message-status-icon inline-flex shrink-0", children: isRunning ? /* @__PURE__ */ jsx75(GraphChatRunningDots, {}) : icon }),
+        /* @__PURE__ */ jsx75("span", { className: "thread-graph-status-label", children: label })
       ]
     }
   );
@@ -22686,9 +22853,9 @@ function GraphChatMessageFrame({
 }) {
   const { locale: i18nLocale } = useI18n();
   const isUser = kind === "userMessage";
-  const [touchActionsVisible, setTouchActionsVisible] = useState58(false);
-  const [actionsBeside, setActionsBeside] = useState58(false);
-  const bubbleRef = useRef45(null);
+  const [touchActionsVisible, setTouchActionsVisible] = useState59(false);
+  const [actionsBeside, setActionsBeside] = useState59(false);
+  const bubbleRef = useRef46(null);
   const placeActions = () => {
     const bubble = bubbleRef.current;
     if (!isUser || !bubble) return;
@@ -22701,7 +22868,7 @@ function GraphChatMessageFrame({
   const showStatus = Boolean(
     isUser && status3 && normalizedStatus !== "complete" && normalizedStatus !== "completed"
   );
-  const timeNode = timeLabel ? /* @__PURE__ */ jsx73(
+  const timeNode = timeLabel ? /* @__PURE__ */ jsx75(
     "span",
     {
       title: timeTitle ?? void 0,
@@ -22729,7 +22896,7 @@ function GraphChatMessageFrame({
       if (event.pointerType === "mouse") setTouchActionsVisible(false);
     }
   };
-  return /* @__PURE__ */ jsx73(
+  return /* @__PURE__ */ jsx75(
     "div",
     {
       "data-testid": "chat-message",
@@ -22738,14 +22905,14 @@ function GraphChatMessageFrame({
       "data-variant": variant,
       className: `thread-graph-message flex ${isUser ? "justify-end" : "justify-start"}`,
       ...isUser ? pointerHandlers : {},
-      children: /* @__PURE__ */ jsxs65(
+      children: /* @__PURE__ */ jsxs67(
         "div",
         {
           className: `thread-graph-message-stack min-w-0 ${isUser ? "is-user" : "is-assistant"}`,
           children: [
-            kicker ? /* @__PURE__ */ jsx73("div", { className: "thread-graph-message-kicker", children: kicker }) : null,
-            timeNode ? /* @__PURE__ */ jsx73("div", { className: `thread-graph-message-time-row ${isUser ? "is-user" : ""}`, children: timeNode }) : null,
-            /* @__PURE__ */ jsxs65(
+            kicker ? /* @__PURE__ */ jsx75("div", { className: "thread-graph-message-kicker", children: kicker }) : null,
+            timeNode ? /* @__PURE__ */ jsx75("div", { className: `thread-graph-message-time-row ${isUser ? "is-user" : ""}`, children: timeNode }) : null,
+            /* @__PURE__ */ jsxs67(
               "div",
               {
                 "data-touch-actions": touchActionsVisible ? "true" : "false",
@@ -22755,17 +22922,17 @@ function GraphChatMessageFrame({
                 ...isUser ? {} : pointerHandlers,
                 onFocus: placeActions,
                 children: [
-                  isUser && sender ? /* @__PURE__ */ jsx73(MessageSenderMark, { sender }) : null,
-                  !isUser && metaControl ? /* @__PURE__ */ jsx73("div", { className: "thread-graph-message-leading-actions", children: metaControl }) : null,
+                  isUser && sender ? /* @__PURE__ */ jsx75(MessageSenderMark, { sender }) : null,
+                  !isUser && metaControl ? /* @__PURE__ */ jsx75("div", { className: "thread-graph-message-leading-actions", children: metaControl }) : null,
                   reasoning,
-                  /* @__PURE__ */ jsx73(
+                  /* @__PURE__ */ jsx75(
                     "div",
                     {
                       className: `thread-graph-message-content min-w-0 ${isUser ? "is-user" : "is-assistant"}`,
                       children: children2
                     }
                   ),
-                  isUser && failure && failureText ? /* @__PURE__ */ jsx73(
+                  isUser && failure && failureText ? /* @__PURE__ */ jsx75(
                     ErrorMark,
                     {
                       className: "thread-graph-message-failure",
@@ -22776,18 +22943,18 @@ ${failureText}`,
                       detail: failureText !== failure.trim() ? failure : void 0
                     }
                   ) : null,
-                  copyButton || !timeNode && timeTitle ? /* @__PURE__ */ jsxs65("div", { className: "thread-graph-message-copy-desktop", children: [
-                    !timeNode && timeTitle ? /* @__PURE__ */ jsx73("span", { className: "thread-graph-message-hover-time", title: timeTitle, children: actionsTime || timeTitle }) : null,
+                  copyButton || !timeNode && timeTitle ? /* @__PURE__ */ jsxs67("div", { className: "thread-graph-message-copy-desktop", children: [
+                    !timeNode && timeTitle ? /* @__PURE__ */ jsx75("span", { className: "thread-graph-message-hover-time", title: timeTitle, children: actionsTime || timeTitle }) : null,
                     copyButton
                   ] }) : null
                 ]
               }
             ),
-            isUser && showStatus ? /* @__PURE__ */ jsx73(
+            isUser && showStatus ? /* @__PURE__ */ jsx75(
               "div",
               {
                 className: `thread-graph-message-user-meta flex items-center justify-end gap-2 ${showStatus || timeNode ? "has-persistent-meta" : ""}`,
-                children: showStatus ? /* @__PURE__ */ jsx73(GraphChatMessageStatusBadge, { status: status3 }) : null
+                children: showStatus ? /* @__PURE__ */ jsx75(GraphChatMessageStatusBadge, { status: status3 }) : null
               }
             ) : null
           ]
@@ -22798,9 +22965,9 @@ ${failureText}`,
 }
 
 // src/components/timeline/AddedPromptIcon.tsx
-import { jsx as jsx74, jsxs as jsxs66 } from "react/jsx-runtime";
+import { jsx as jsx76, jsxs as jsxs68 } from "react/jsx-runtime";
 function AddedPromptIcon({ className = "" }) {
-  return /* @__PURE__ */ jsxs66(
+  return /* @__PURE__ */ jsxs68(
     "svg",
     {
       "aria-hidden": "true",
@@ -22812,16 +22979,16 @@ function AddedPromptIcon({ className = "" }) {
       strokeLinecap: "round",
       strokeLinejoin: "round",
       children: [
-        /* @__PURE__ */ jsx74("path", { d: "M3 19h18" }),
-        /* @__PURE__ */ jsx74("path", { d: "M7 4v3.5a6.5 6.5 0 0 0 6.5 6.5H19" }),
-        /* @__PURE__ */ jsx74("path", { d: "m16 11 3 3-3 3" })
+        /* @__PURE__ */ jsx76("path", { d: "M3 19h18" }),
+        /* @__PURE__ */ jsx76("path", { d: "M7 4v3.5a6.5 6.5 0 0 0 6.5 6.5H19" }),
+        /* @__PURE__ */ jsx76("path", { d: "m16 11 3 3-3 3" })
       ]
     }
   );
 }
 
 // src/components/graph-chat/GraphChatCompactMessageItem.tsx
-import { Fragment as Fragment29, jsx as jsx75, jsxs as jsxs67 } from "react/jsx-runtime";
+import { Fragment as Fragment29, jsx as jsx77, jsxs as jsxs69 } from "react/jsx-runtime";
 function isGraphChatRunningStatus(status3) {
   if (!status3) {
     return false;
@@ -22831,7 +22998,7 @@ function isGraphChatRunningStatus(status3) {
 }
 function GraphChatRunningDots2({ tone = "amber" }) {
   const dotClassName = tone === "sky" ? "bg-sky-300/90" : "bg-amber-200/90";
-  return /* @__PURE__ */ jsx75("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx75(
+  return /* @__PURE__ */ jsx77("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx77(
     "span",
     {
       className: `h-1.5 w-1.5 rounded-full thread-live-progress-dot ${dotClassName}`
@@ -22871,15 +23038,15 @@ var GraphChatCompactMessageItem = memo4(
       setReasoningOpen((value) => !value);
     }
     const copyLabel = item.kind === "agentMessage" ? translate("chat.copyAgentReply") : translate("chat.copyPrompt");
-    const copyButton = /* @__PURE__ */ jsxs67(Fragment29, { children: [
-      item.kind === "userMessage" && editTurnId && adapter?.onEditTurn && /* @__PURE__ */ jsx75("button", { type: "button", className: "thread-graph-message-copy", "aria-label": translate("chat.editFromHere"), title: translate("chat.editFromHere"), onClick: () => adapter.onEditTurn?.(editTurnId), children: /* @__PURE__ */ jsx75(PencilLine2, { "data-icon": "edit-from-here", className: "h-3.5 w-3.5", "aria-hidden": "true" }) }),
-      onForkTurn && forkTurnId ? /* @__PURE__ */ jsx75(ForkTurnButton, { onFork: () => onForkTurn(forkTurnId) }) : null,
-      /* @__PURE__ */ jsx75(CopyButton, { value: text, label: copyLabel, className: "thread-graph-message-copy" })
+    const copyButton = /* @__PURE__ */ jsxs69(Fragment29, { children: [
+      item.kind === "userMessage" && editTurnId && adapter?.onEditTurn && /* @__PURE__ */ jsx77("button", { type: "button", className: "thread-graph-message-copy", "aria-label": translate("chat.editFromHere"), title: translate("chat.editFromHere"), onClick: () => adapter.onEditTurn?.(editTurnId), children: /* @__PURE__ */ jsx77(PencilLine2, { "data-icon": "edit-from-here", className: "h-3.5 w-3.5", "aria-hidden": "true" }) }),
+      onForkTurn && forkTurnId ? /* @__PURE__ */ jsx77(ForkTurnButton, { onFork: () => onForkTurn(forkTurnId) }) : null,
+      /* @__PURE__ */ jsx77(CopyButton, { value: text, label: copyLabel, className: "thread-graph-message-copy" })
     ] });
     const hasRunningReasoning = reasoningItems.some(
       (entry) => isGraphChatRunningStatus(entry.status)
     );
-    const reasoningToggle = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsxs67(
+    const reasoningToggle = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsxs69(
       "button",
       {
         type: "button",
@@ -22889,19 +23056,19 @@ var GraphChatCompactMessageItem = memo4(
         onClick: toggleReasoning,
         className: `thread-graph-thinking-toggle inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition ${reasoningOpen ? "is-open" : ""}`,
         children: [
-          /* @__PURE__ */ jsx75(
+          /* @__PURE__ */ jsx77(
             Brain2,
             {
               "data-icon": "think",
               className: `h-3.5 w-3.5 ${hasRunningReasoning ? "is-running" : ""}`
             }
           ),
-          /* @__PURE__ */ jsx75("span", { children: translate("chat.coT") }),
-          hasRunningReasoning ? /* @__PURE__ */ jsx75(GraphChatRunningDots2, { tone: "sky" }) : null
+          /* @__PURE__ */ jsx77("span", { children: translate("chat.coT") }),
+          hasRunningReasoning ? /* @__PURE__ */ jsx77(GraphChatRunningDots2, { tone: "sky" }) : null
         ]
       }
     ) : null;
-    const reasoning = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsx75("div", { className: "thread-graph-message-thinking mb-3", children: /* @__PURE__ */ jsx75(
+    const reasoning = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsx77("div", { className: "thread-graph-message-thinking mb-3", children: /* @__PURE__ */ jsx77(
       Accordion,
       {
         type: "single",
@@ -22909,14 +23076,14 @@ var GraphChatCompactMessageItem = memo4(
         value: reasoningOpen ? "thoughts" : "",
         className: "thread-graph-thinking-accordion w-full border-none",
         onValueChange: (value) => setReasoningOpen(Boolean(value)),
-        children: /* @__PURE__ */ jsx75(AccordionItem, { value: "thoughts", className: "border-b-0", children: /* @__PURE__ */ jsx75(AccordionContent, { className: "thread-graph-thinking-content pb-0", children: /* @__PURE__ */ jsx75("pre", { className: "thread-graph-thinking-body my-1 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-xl border p-3 text-[12px] leading-5", children: /* @__PURE__ */ jsx75(GraphChatLinkifiedPlainText, { text: reasoningText }) }) }) })
+        children: /* @__PURE__ */ jsx77(AccordionItem, { value: "thoughts", className: "border-b-0", children: /* @__PURE__ */ jsx77(AccordionContent, { className: "thread-graph-thinking-content pb-0", children: /* @__PURE__ */ jsx77("pre", { className: "thread-graph-thinking-body my-1 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-xl border p-3 text-[12px] leading-5", children: /* @__PURE__ */ jsx77(GraphChatLinkifiedPlainText, { text: reasoningText }) }) }) })
       }
     ) }) : null;
     const envelope = item.kind === "userMessage" ? parsePromptEnvelope(item.text) : null;
     if (envelope?.type === "notice") {
-      return /* @__PURE__ */ jsx75(GraphChatMessageFrame, { messageId: item.id, kind: item.kind, variant: "notice", timeLabel, timeTitle, children: /* @__PURE__ */ jsx75(PromptNotice, { envelope }) });
+      return /* @__PURE__ */ jsx77(GraphChatMessageFrame, { messageId: item.id, kind: item.kind, variant: "notice", timeLabel, timeTitle, children: /* @__PURE__ */ jsx77(PromptNotice, { envelope }) });
     }
-    return /* @__PURE__ */ jsx75(
+    return /* @__PURE__ */ jsx77(
       GraphChatMessageFrame,
       {
         messageId: item.id,
@@ -22924,9 +23091,9 @@ var GraphChatCompactMessageItem = memo4(
         variant: envelope ? "envelope" : variant,
         status: queuedLikeStatus ? item.status : null,
         copyButton,
-        metaControl: reasoningToggle || presentation ? /* @__PURE__ */ jsxs67(Fragment29, { children: [
+        metaControl: reasoningToggle || presentation ? /* @__PURE__ */ jsxs69(Fragment29, { children: [
           reasoningToggle,
-          presentation && /* @__PURE__ */ jsx75("span", { className: "thread-message-presentation", role: "group", "aria-label": translate("chat.replyVersion"), children: [false, true].map((original) => /* @__PURE__ */ jsx75(
+          presentation && /* @__PURE__ */ jsx77("span", { className: "thread-message-presentation", role: "group", "aria-label": translate("chat.replyVersion"), children: [false, true].map((original) => /* @__PURE__ */ jsx77(
             "button",
             {
               type: "button",
@@ -22946,7 +23113,7 @@ var GraphChatCompactMessageItem = memo4(
         actionsTime: item.createdAt ? formatMessageTimestamp(item.createdAt) : null,
         failure: item.kind === "userMessage" ? failure : null,
         sender: item.kind === "userMessage" ? item.sender : null,
-        kicker: added && item.createdAt ? /* @__PURE__ */ jsxs67(
+        kicker: added && item.createdAt ? /* @__PURE__ */ jsxs69(
           "span",
           {
             className: "thread-added-prompt",
@@ -22954,12 +23121,12 @@ var GraphChatCompactMessageItem = memo4(
             "aria-label": translate("chat.promptAdded", { time: formatMessageTimestamp(item.createdAt) }),
             title: translate("chat.promptAdded", { time: formatMessageTimestamp(item.createdAt) }),
             children: [
-              /* @__PURE__ */ jsx75(AddedPromptIcon, {}),
+              /* @__PURE__ */ jsx77(AddedPromptIcon, {}),
               formatMessageTimestamp(item.createdAt)
             ]
           }
         ) : null,
-        children: item.kind === "agentMessage" ? /* @__PURE__ */ jsx75(
+        children: item.kind === "agentMessage" ? /* @__PURE__ */ jsx77(
           GraphChatAgentMessageBody,
           {
             workspaceRootPath: adapter?.workspaceRootPath,
@@ -22973,9 +23140,9 @@ var GraphChatCompactMessageItem = memo4(
             ...adapter?.resolveHref ? { resolveHref: adapter.resolveHref } : {},
             ...adapter?.resolveHrefPending ? { resolveHrefPending: adapter.resolveHrefPending } : {}
           }
-        ) : /* @__PURE__ */ jsxs67(Fragment29, { children: [
-          envelope?.type === "peer" ? /* @__PURE__ */ jsx75(PromptEnvelopeHeader, { envelope }) : null,
-          /* @__PURE__ */ jsx75(
+        ) : /* @__PURE__ */ jsxs69(Fragment29, { children: [
+          envelope?.type === "peer" ? /* @__PURE__ */ jsx77(PromptEnvelopeHeader, { envelope }) : null,
+          /* @__PURE__ */ jsx77(
             GraphChatUserMessageBody,
             {
               messageId: item.id,
@@ -23517,17 +23684,17 @@ function buildActivityNoteAnchors({
 }
 
 // src/components/timeline/TimelineRequestCards.tsx
-import { useState as useState59 } from "react";
-import { Fragment as Fragment30, jsx as jsx76, jsxs as jsxs68 } from "react/jsx-runtime";
+import { useState as useState60 } from "react";
+import { Fragment as Fragment30, jsx as jsx78, jsxs as jsxs70 } from "react/jsx-runtime";
 function PendingRequestCard({
   request,
   busy = false,
   onRespond
 }) {
   const { locale: i18nLocale } = useI18n();
-  const [answers, setAnswers] = useState59({});
-  const [customAnswers, setCustomAnswers] = useState59({});
-  const [selectedPlanDecision, setSelectedPlanDecision] = useState59(null);
+  const [answers, setAnswers] = useState60({});
+  const [customAnswers, setCustomAnswers] = useState60({});
+  const [selectedPlanDecision, setSelectedPlanDecision] = useState60(null);
   const primaryQuestion = request.questions[0] ?? null;
   const OTHER_SENTINEL = "__other__";
   const ALLOW_SENTINEL = "__allow__";
@@ -23602,25 +23769,25 @@ function PendingRequestCard({
       };
     });
   }
-  return /* @__PURE__ */ jsxs68("div", { className: "timeline-pending-card w-full rounded-[1rem] border px-3 py-3 sm:rounded-[1.2rem] sm:px-4", children: [
-    /* @__PURE__ */ jsx76("div", { className: "flex items-center justify-between gap-3", children: /* @__PURE__ */ jsxs68("div", { children: [
-      /* @__PURE__ */ jsx76("p", { className: "timeline-primary-text text-sm font-medium", children: cardTitle }),
-      request.kind !== "planDecision" && request.description && /* @__PURE__ */ jsx76("p", { className: "timeline-soft-text mt-1 text-[13px] leading-5", children: request.description })
+  return /* @__PURE__ */ jsxs70("div", { className: "timeline-pending-card w-full rounded-[1rem] border px-3 py-3 sm:rounded-[1.2rem] sm:px-4", children: [
+    /* @__PURE__ */ jsx78("div", { className: "flex items-center justify-between gap-3", children: /* @__PURE__ */ jsxs70("div", { children: [
+      /* @__PURE__ */ jsx78("p", { className: "timeline-primary-text text-sm font-medium", children: cardTitle }),
+      request.kind !== "planDecision" && request.description && /* @__PURE__ */ jsx78("p", { className: "timeline-soft-text mt-1 text-[13px] leading-5", children: request.description })
     ] }) }),
-    /* @__PURE__ */ jsx76("div", { className: "mt-3 space-y-3", children: request.questions.map((question) => /* @__PURE__ */ jsxs68(
+    /* @__PURE__ */ jsx78("div", { className: "mt-3 space-y-3", children: request.questions.map((question) => /* @__PURE__ */ jsxs70(
       "div",
       {
         className: "timeline-question-section rounded-xl border p-2.5 sm:p-3",
         children: [
-          /* @__PURE__ */ jsx76("p", { className: "timeline-meta-text text-xs uppercase tracking-[0.2em]", children: question.header }),
-          /* @__PURE__ */ jsx76("p", { className: "timeline-primary-text mt-1 text-[13px] leading-5 sm:text-sm", children: question.question }),
-          isDecision && question.options && question.options.length > 0 ? /* @__PURE__ */ jsx76("div", { className: "mt-3 flex flex-wrap gap-2", children: question.options.map((option, index) => {
+          /* @__PURE__ */ jsx78("p", { className: "timeline-meta-text text-xs uppercase tracking-[0.2em]", children: question.header }),
+          /* @__PURE__ */ jsx78("p", { className: "timeline-primary-text mt-1 text-[13px] leading-5 sm:text-sm", children: question.question }),
+          isDecision && question.options && question.options.length > 0 ? /* @__PURE__ */ jsx78("div", { className: "mt-3 flex flex-wrap gap-2", children: question.options.map((option, index) => {
             const presentation = getOptionPresentation(option.label);
             const isImplement = presentation.displayLabel.toLowerCase() === "implement";
             const isReject = /reject|cancel/i.test(
               `${option.label} ${option.description}`
             );
-            return /* @__PURE__ */ jsxs68(
+            return /* @__PURE__ */ jsxs70(
               "button",
               {
                 type: "button",
@@ -23629,7 +23796,7 @@ function PendingRequestCard({
                 className: `relative rounded-2xl border px-2.5 py-1.5 pr-6 text-[12px] leading-4 transition sm:text-[13px] ${isReject ? "border-stone-700 text-stone-300 hover:bg-stone-800" : index === 0 ? "ui-action-info" : "border-stone-700 text-stone-200 hover:bg-stone-800"} disabled:cursor-not-allowed disabled:opacity-60`,
                 title: option.description,
                 children: [
-                  presentation.recommended ? /* @__PURE__ */ jsx76(
+                  presentation.recommended ? /* @__PURE__ */ jsx78(
                     "span",
                     {
                       "aria-hidden": "true",
@@ -23642,12 +23809,12 @@ function PendingRequestCard({
               },
               option.label
             );
-          }) }) : question.options && question.options.length > 0 ? /* @__PURE__ */ jsxs68(Fragment30, { children: [
-            /* @__PURE__ */ jsxs68("div", { className: "mt-3 flex flex-wrap gap-2", children: [
+          }) }) : question.options && question.options.length > 0 ? /* @__PURE__ */ jsxs70(Fragment30, { children: [
+            /* @__PURE__ */ jsxs70("div", { className: "mt-3 flex flex-wrap gap-2", children: [
               question.options.map((option) => {
                 const presentation = getOptionPresentation(option.label);
                 const selectedAnswer = answers[question.id];
-                return /* @__PURE__ */ jsxs68(
+                return /* @__PURE__ */ jsxs70(
                   "button",
                   {
                     type: "button",
@@ -23659,7 +23826,7 @@ function PendingRequestCard({
                     className: `relative rounded-2xl border px-3 py-1.5 pr-6 text-[12px] leading-4 transition sm:text-[13px] ${(question.multiSelect ? Array.isArray(selectedAnswer) && selectedAnswer.includes(option.label) : selectedAnswer === option.label) ? "ui-status-warning" : "border-stone-700 text-stone-300 hover:bg-stone-800"} disabled:cursor-not-allowed disabled:opacity-60`,
                     title: option.description,
                     children: [
-                      presentation.recommended ? /* @__PURE__ */ jsx76(
+                      presentation.recommended ? /* @__PURE__ */ jsx78(
                         "span",
                         {
                           "aria-hidden": "true",
@@ -23675,7 +23842,7 @@ function PendingRequestCard({
               }),
               question.isOther && (() => {
                 const selectedAnswer = answers[question.id];
-                return /* @__PURE__ */ jsx76(
+                return /* @__PURE__ */ jsx78(
                   "button",
                   {
                     type: "button",
@@ -23696,7 +23863,7 @@ function PendingRequestCard({
             question.isOther && (() => {
               const selectedAnswer = answers[question.id];
               const showOtherInput = question.multiSelect ? Array.isArray(selectedAnswer) && selectedAnswer.includes(OTHER_SENTINEL) : selectedAnswer === OTHER_SENTINEL;
-              return showOtherInput || question.isOther ? /* @__PURE__ */ jsx76(
+              return showOtherInput || question.isOther ? /* @__PURE__ */ jsx78(
                 "input",
                 {
                   "aria-label": translate("chat.customAnswer", { value1: question.header }),
@@ -23710,7 +23877,7 @@ function PendingRequestCard({
                 }
               ) : null;
             })()
-          ] }) : isDecision ? null : /* @__PURE__ */ jsx76(
+          ] }) : isDecision ? null : /* @__PURE__ */ jsx78(
             "input",
             {
               "aria-label": question.header,
@@ -23726,8 +23893,8 @@ function PendingRequestCard({
       },
       question.id
     )) }),
-    bareDecision ? /* @__PURE__ */ jsxs68("div", { className: "timeline-request-actions mt-3 flex justify-end gap-2", children: [
-      /* @__PURE__ */ jsx76(
+    bareDecision ? /* @__PURE__ */ jsxs70("div", { className: "timeline-request-actions mt-3 flex justify-end gap-2", children: [
+      /* @__PURE__ */ jsx78(
         "button",
         {
           type: "button",
@@ -23737,7 +23904,7 @@ function PendingRequestCard({
           children: busy && selectedPlanDecision === DENY_SENTINEL ? translate("chat.submitting") : translate("chat.denyRequest")
         }
       ),
-      /* @__PURE__ */ jsx76(
+      /* @__PURE__ */ jsx78(
         "button",
         {
           type: "button",
@@ -23747,8 +23914,8 @@ function PendingRequestCard({
           children: busy && selectedPlanDecision === ALLOW_SENTINEL ? translate("chat.submitting") : translate("chat.approveRequest")
         }
       )
-    ] }) : !isDecision ? /* @__PURE__ */ jsxs68("div", { className: "timeline-request-actions mt-3 flex justify-end gap-2", children: [
-      /* @__PURE__ */ jsx76(
+    ] }) : !isDecision ? /* @__PURE__ */ jsxs70("div", { className: "timeline-request-actions mt-3 flex justify-end gap-2", children: [
+      /* @__PURE__ */ jsx78(
         "button",
         {
           type: "button",
@@ -23758,7 +23925,7 @@ function PendingRequestCard({
           children: busy && selectedPlanDecision === DENY_SENTINEL ? translate("chat.submitting") : translate("chat.declineRequest")
         }
       ),
-      /* @__PURE__ */ jsx76(
+      /* @__PURE__ */ jsx78(
         "button",
         {
           type: "button",
@@ -23789,9 +23956,9 @@ function AnsweredRequestNote({
   note
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs68("div", { className: "timeline-note-card w-full rounded-2xl border px-3 py-2.5", children: [
-    /* @__PURE__ */ jsx76("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: note.title }),
-    /* @__PURE__ */ jsx76("div", { className: "mt-1 space-y-1", children: note.summaryLines.map((line, index) => /* @__PURE__ */ jsxs68(
+  return /* @__PURE__ */ jsxs70("div", { className: "timeline-note-card w-full rounded-2xl border px-3 py-2.5", children: [
+    /* @__PURE__ */ jsx78("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: note.title }),
+    /* @__PURE__ */ jsx78("div", { className: "mt-1 space-y-1", children: note.summaryLines.map((line, index) => /* @__PURE__ */ jsxs70(
       "p",
       {
         className: "timeline-primary-text text-[13px] leading-5",
@@ -23813,10 +23980,10 @@ function ActivityNoteCard({
   const { locale: i18nLocale } = useI18n();
   const title = note.kind === "forkCreated" ? translate("chat.fork") : note.kind === "forkSource" ? translate("chat.forkSource") : note.kind === "goal" ? translate("chat.goal") : translate("chat.system");
   const body = note.kind === "forkCreated" ? `Thread forked from Turn ${note.turnIndex ?? "?"}` : note.kind === "forkSource" ? `Forked from ${note.linkedThreadTitle ?? translate("chat.sourceThread")} at Turn ${note.turnIndex ?? "?"}` : note.text ?? "";
-  return /* @__PURE__ */ jsxs68("div", { className: "timeline-activity-card w-full rounded-2xl border px-3 py-2.5", children: [
-    /* @__PURE__ */ jsxs68("div", { className: "flex items-center justify-between gap-3", children: [
-      /* @__PURE__ */ jsx76("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: title }),
-      /* @__PURE__ */ jsx76(
+  return /* @__PURE__ */ jsxs70("div", { className: "timeline-activity-card w-full rounded-2xl border px-3 py-2.5", children: [
+    /* @__PURE__ */ jsxs70("div", { className: "flex items-center justify-between gap-3", children: [
+      /* @__PURE__ */ jsx78("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: title }),
+      /* @__PURE__ */ jsx78(
         "time",
         {
           dateTime: note.createdAt,
@@ -23826,8 +23993,8 @@ function ActivityNoteCard({
         }
       )
     ] }),
-    /* @__PURE__ */ jsx76("p", { className: "timeline-primary-text mt-1 text-[13px] leading-5", children: body }),
-    note.linkedThreadId ? /* @__PURE__ */ jsx76(
+    /* @__PURE__ */ jsx78("p", { className: "timeline-primary-text mt-1 text-[13px] leading-5", children: body }),
+    note.linkedThreadId ? /* @__PURE__ */ jsx78(
       "button",
       {
         type: "button",
@@ -23854,7 +24021,7 @@ function ActivityNoteSection({
   if (notes.length === 0) {
     return null;
   }
-  return /* @__PURE__ */ jsx76("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: notes.map((note) => /* @__PURE__ */ jsx76(
+  return /* @__PURE__ */ jsx78("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: notes.map((note) => /* @__PURE__ */ jsx78(
     ActivityNoteCard,
     {
       note,
@@ -23873,8 +24040,8 @@ function RequestEntrySection({
   if (entries2.length === 0) {
     return null;
   }
-  return /* @__PURE__ */ jsx76("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: entries2.map(
-    (entry) => entry.kind === "note" ? /* @__PURE__ */ jsx76(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx76(
+  return /* @__PURE__ */ jsx78("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: entries2.map(
+    (entry) => entry.kind === "note" ? /* @__PURE__ */ jsx78(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx78(
       PendingRequestCard,
       {
         request: entry.request,
@@ -23906,7 +24073,7 @@ function RequestEntrySectionForTurn({
       request
     }))
   ].sort((left, right) => left.createdAt.localeCompare(right.createdAt));
-  return /* @__PURE__ */ jsx76(
+  return /* @__PURE__ */ jsx78(
     RequestEntrySection,
     {
       entries: entries2,
@@ -23926,8 +24093,8 @@ function ActivityRequestEntrySection({
   if (entries2.length === 0) {
     return null;
   }
-  return /* @__PURE__ */ jsx76("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: [...entries2].sort((left, right) => left.createdAt.localeCompare(right.createdAt)).map(
-    (entry) => entry.kind === "activity" ? /* @__PURE__ */ jsx76(
+  return /* @__PURE__ */ jsx78("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: [...entries2].sort((left, right) => left.createdAt.localeCompare(right.createdAt)).map(
+    (entry) => entry.kind === "activity" ? /* @__PURE__ */ jsx78(
       ActivityNoteCard,
       {
         note: entry.note,
@@ -23935,7 +24102,7 @@ function ActivityRequestEntrySection({
         onOpenLinkedThread
       },
       entry.id
-    ) : entry.kind === "note" ? /* @__PURE__ */ jsx76(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx76(
+    ) : entry.kind === "note" ? /* @__PURE__ */ jsx78(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx78(
       PendingRequestCard,
       {
         request: entry.request,
@@ -23977,7 +24144,7 @@ import { ChevronRight as ChevronRight10 } from "lucide-react";
 // src/components/graph-chat/GraphChatHistoryItems.tsx
 import {
   memo as memo5,
-  useState as useState60
+  useState as useState61
 } from "react";
 import {
   BellRing as BellRing4,
@@ -24005,7 +24172,7 @@ import {
 // src/components/graph-ui/Badge.tsx
 import { Slot } from "@radix-ui/react-slot";
 import { cva as cva2 } from "class-variance-authority";
-import { jsx as jsx77 } from "react/jsx-runtime";
+import { jsx as jsx79 } from "react/jsx-runtime";
 var badgeVariants = cva2(
   "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium outline-none transition-[color,box-shadow] focus-visible:ring-[3px] [&>svg]:pointer-events-none [&>svg]:size-3",
   {
@@ -24029,7 +24196,7 @@ function Badge({
   ...props
 }) {
   const Comp = asChild ? Slot : "span";
-  return /* @__PURE__ */ jsx77(
+  return /* @__PURE__ */ jsx79(
     Comp,
     {
       "data-slot": "badge",
@@ -24040,7 +24207,7 @@ function Badge({
 }
 
 // src/components/graph-chat/GraphChatHistoryItems.tsx
-import { Fragment as Fragment31, jsx as jsx78, jsxs as jsxs69 } from "react/jsx-runtime";
+import { Fragment as Fragment31, jsx as jsx80, jsxs as jsxs71 } from "react/jsx-runtime";
 function isRunningHistoryStatus2(status3) {
   if (!status3) return false;
   const normalized2 = status3.trim().toLowerCase();
@@ -24137,7 +24304,7 @@ function RunningDots({
 }) {
   const { locale: i18nLocale } = useI18n();
   const dotClassName = tone === "emerald" ? "bg-sky-200/90" : tone === "sky" ? "bg-sky-300/90" : "bg-amber-200/90";
-  return /* @__PURE__ */ jsx78("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx80(
     "span",
     {
       className: `h-1.5 w-1.5 rounded-full thread-live-progress-dot ${dotClassName}`
@@ -24172,21 +24339,21 @@ function graphHistoryStatusConfig(status3) {
   if (normalized2 === "completed" || normalized2 === "complete" || normalized2 === "success" || normalized2 === "succeeded") {
     return {
       className: "is-completed",
-      icon: /* @__PURE__ */ jsx78(CheckCircle23, { className: "h-3.5 w-3.5" }),
+      icon: /* @__PURE__ */ jsx80(CheckCircle23, { className: "h-3.5 w-3.5" }),
       label: translate("chat.completed")
     };
   }
   if (normalized2 === "failed" || normalized2 === "failure" || normalized2 === "error" || normalized2 === "errored") {
     return {
       className: "is-failed",
-      icon: /* @__PURE__ */ jsx78(XCircle3, { className: "h-3.5 w-3.5" }),
+      icon: /* @__PURE__ */ jsx80(XCircle3, { className: "h-3.5 w-3.5" }),
       label: translate("chat.failed")
     };
   }
   if (isRunningHistoryStatus2(status3)) {
     return {
       className: "is-pending",
-      icon: /* @__PURE__ */ jsx78(Loader27, { className: "h-3.5 w-3.5" }),
+      icon: /* @__PURE__ */ jsx80(Loader27, { className: "h-3.5 w-3.5" }),
       label: status3?.trim() || translate("chat.running")
     };
   }
@@ -24243,23 +24410,23 @@ function GraphChatHistoryEventFrame({
   expandableTitle = false
 }) {
   const { locale: i18nLocale } = useI18n();
-  const [titleOpen, setTitleOpen] = useState60(false);
+  const [titleOpen, setTitleOpen] = useState61(false);
   const statusConfig = graphHistoryStatusConfig(item.status);
   const showStatus = Boolean(
     statusConfig.className === "is-pending" || statusConfig.className === "is-failed"
   );
-  return /* @__PURE__ */ jsxs69(
+  return /* @__PURE__ */ jsxs71(
     "div",
     {
       className: `thread-graph-event thread-graph-history-event ${graphHistoryEventToneClassName(
         tone
       )} ${className ?? ""}`,
       children: [
-        /* @__PURE__ */ jsx78("div", { className: "thread-graph-history-event-icon", "aria-hidden": "true", children: icon }),
-        /* @__PURE__ */ jsxs69("div", { className: "thread-graph-history-event-card", children: [
-          /* @__PURE__ */ jsxs69("div", { className: "thread-graph-history-event-header", children: [
-            /* @__PURE__ */ jsxs69("div", { className: "thread-graph-history-event-heading flex min-w-0 items-center gap-2", children: [
-              expandableTitle ? /* @__PURE__ */ jsx78(
+        /* @__PURE__ */ jsx80("div", { className: "thread-graph-history-event-icon", "aria-hidden": "true", children: icon }),
+        /* @__PURE__ */ jsxs71("div", { className: "thread-graph-history-event-card", children: [
+          /* @__PURE__ */ jsxs71("div", { className: "thread-graph-history-event-header", children: [
+            /* @__PURE__ */ jsxs71("div", { className: "thread-graph-history-event-heading flex min-w-0 items-center gap-2", children: [
+              expandableTitle ? /* @__PURE__ */ jsx80(
                 "button",
                 {
                   type: "button",
@@ -24269,8 +24436,8 @@ function GraphChatHistoryEventFrame({
                   onClick: () => setTitleOpen((open) => !open),
                   children: title
                 }
-              ) : /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-event-title min-w-0 truncate font-mono text-sm font-semibold", children: title }),
-              item.status && showStatus ? /* @__PURE__ */ jsxs69(
+              ) : /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-event-title min-w-0 truncate font-mono text-sm font-semibold", children: title }),
+              item.status && showStatus ? /* @__PURE__ */ jsxs71(
                 Badge,
                 {
                   variant: "outline",
@@ -24279,18 +24446,18 @@ function GraphChatHistoryEventFrame({
                   "aria-label": translate("chat.status", { value1: statusConfig.label }),
                   children: [
                     statusConfig.icon,
-                    /* @__PURE__ */ jsx78("span", { className: "thread-graph-status-label", children: statusConfig.label })
+                    /* @__PURE__ */ jsx80("span", { className: "thread-graph-status-label", children: statusConfig.label })
                   ]
                 }
               ) : null,
               headerMeta
             ] }),
-            actions || timeMeta ? /* @__PURE__ */ jsxs69("div", { className: "thread-graph-history-event-actions", children: [
+            actions || timeMeta ? /* @__PURE__ */ jsxs71("div", { className: "thread-graph-history-event-actions", children: [
               actions,
               timeMeta
             ] }) : null
           ] }),
-          children2 ? /* @__PURE__ */ jsx78("div", { className: "thread-graph-history-event-body", children: children2 }) : null
+          children2 ? /* @__PURE__ */ jsx80("div", { className: "thread-graph-history-event-body", children: children2 }) : null
         ] })
       ]
     }
@@ -24309,10 +24476,10 @@ function GraphChatHistoryToolFrame({
 }) {
   const { locale: i18nLocale } = useI18n();
   const status3 = graphHistoryStatusConfig(item.status);
-  const [pathExpanded, setPathExpanded] = useState60(false);
+  const [pathExpanded, setPathExpanded] = useState61(false);
   const isRead = tone === "fileRead";
-  return /* @__PURE__ */ jsx78("div", { className: `thread-graph-event thread-graph-history-tool ${graphHistoryToneClassName(tone)} ${className ?? ""}`, children: /* @__PURE__ */ jsxs69("div", { className: "thread-history-direct-row", children: [
-    /* @__PURE__ */ jsxs69(
+  return /* @__PURE__ */ jsx80("div", { className: `thread-graph-event thread-graph-history-tool ${graphHistoryToneClassName(tone)} ${className ?? ""}`, children: /* @__PURE__ */ jsxs71("div", { className: "thread-history-direct-row", children: [
+    /* @__PURE__ */ jsxs71(
       "button",
       {
         type: "button",
@@ -24321,10 +24488,10 @@ function GraphChatHistoryToolFrame({
         onClick: isRead ? () => setPathExpanded((value) => !value) : onOpen,
         className: "thread-history-direct-action",
         children: [
-          /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-tool-icon", children: icon }),
-          /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-tool-label", children: title }),
-          /* @__PURE__ */ jsx78("span", { title: preview.firstLine, className: `thread-history-direct-preview ${isRead ? "is-path" : ""} ${pathExpanded ? "is-expanded" : ""}`, children: isRead ? /* @__PURE__ */ jsx78("bdi", { children: preview.firstLine }) : preview.firstLine }),
-          /* @__PURE__ */ jsx78("span", { className: `matter-step-status ${status3.className}`, "aria-label": status3.label, children: status3.icon })
+          /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-tool-icon", children: icon }),
+          /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-tool-label", children: title }),
+          /* @__PURE__ */ jsx80("span", { title: preview.firstLine, className: `thread-history-direct-preview ${isRead ? "is-path" : ""} ${pathExpanded ? "is-expanded" : ""}`, children: isRead ? /* @__PURE__ */ jsx80("bdi", { children: preview.firstLine }) : preview.firstLine }),
+          /* @__PURE__ */ jsx80("span", { className: `matter-step-status ${status3.className}`, "aria-label": status3.label, children: status3.icon })
         ]
       }
     ),
@@ -24338,16 +24505,16 @@ var GraphChatPlanHistoryItem = memo5(function GraphChatPlanHistoryItem2({
   timeMeta
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-plan",
-      icon: /* @__PURE__ */ jsx78(ClipboardList, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(ClipboardList, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.planned"),
       tone: "plan",
-      children: /* @__PURE__ */ jsx78("div", { className: "thread-graph-history-event-prose", children: /* @__PURE__ */ jsx78(
+      children: /* @__PURE__ */ jsx80("div", { className: "thread-graph-history-event-prose", children: /* @__PURE__ */ jsx80(
         GraphChatMarkdownAwareBody,
         {
           text: item.text,
@@ -24366,16 +24533,16 @@ var GraphChatContextCompactionItem = memo5(
     timeMeta
   }) {
     const { locale: i18nLocale } = useI18n();
-    const [detailOpen, setDetailOpen] = useState60(false);
+    const [detailOpen, setDetailOpen] = useState61(false);
     const isRunning = isRunningHistoryStatus2(item.status) || item.text === "Compacting context";
     const primaryText = isRunning ? translate("chat.compactingContext") : translate("chat.contextCompacted");
     const secondaryText = item.detailText && item.detailText !== primaryText ? item.detailText : null;
-    return /* @__PURE__ */ jsxs69("div", { className: "tlog-notice thread-graph-event-context", "data-kind": "contextCompaction", "data-status": isRunning ? "running" : "done", children: [
-      /* @__PURE__ */ jsx78("span", { className: "tlog-glyph", "aria-hidden": "true", children: "\u224B" }),
-      /* @__PURE__ */ jsx78("span", { className: "tlog-title", children: primaryText }),
+    return /* @__PURE__ */ jsxs71("div", { className: "tlog-notice thread-graph-event-context", "data-kind": "contextCompaction", "data-status": isRunning ? "running" : "done", children: [
+      /* @__PURE__ */ jsx80("span", { className: "tlog-glyph", "aria-hidden": "true", children: "\u224B" }),
+      /* @__PURE__ */ jsx80("span", { className: "tlog-title", children: primaryText }),
       secondaryText ? (
         // Shortened to one line; a tap shows it whole.
-        /* @__PURE__ */ jsx78(
+        /* @__PURE__ */ jsx80(
           "button",
           {
             type: "button",
@@ -24387,8 +24554,8 @@ var GraphChatContextCompactionItem = memo5(
           }
         )
       ) : null,
-      isRunning ? /* @__PURE__ */ jsx78(RunningDots, { tone: "emerald" }) : null,
-      graphHistoryStatusConfig(item.status).className === "is-failed" ? /* @__PURE__ */ jsx78("span", { className: "tlog-tag is-failed thread-graph-tool-badge", children: translate("chat.failed") }) : null,
+      isRunning ? /* @__PURE__ */ jsx80(RunningDots, { tone: "emerald" }) : null,
+      graphHistoryStatusConfig(item.status).className === "is-failed" ? /* @__PURE__ */ jsx80("span", { className: "tlog-tag is-failed thread-graph-tool-badge", children: translate("chat.failed") }) : null,
       timeMeta
     ] });
   }
@@ -24398,7 +24565,7 @@ function GraphChatNativeTaskNotification({
   timeMeta
 }) {
   const { locale } = useI18n();
-  const [open, setOpen] = useState60(false);
+  const [open, setOpen] = useState61(false);
   const status3 = (item.taskStatus ?? item.status ?? "").trim().toLowerCase();
   const failed = ["failed", "failure", "error", "errored"].includes(status3);
   const stopped = ["stopped", "killed", "cancelled", "canceled", "interrupted"].includes(status3);
@@ -24410,9 +24577,9 @@ function GraphChatNativeTaskNotification({
   const notificationAt = typeof item.awakenedAt === "string" ? item.awakenedAt : item.createdAt;
   const timestamp = notificationAt ? new Date(notificationAt) : null;
   const validTimestamp = timestamp && Number.isFinite(timestamp.getTime());
-  return /* @__PURE__ */ jsxs69("div", { className: `thread-graph-event thread-graph-task-notice${failed ? " is-failed" : ""}`, children: [
-    /* @__PURE__ */ jsxs69("div", { className: "thread-graph-task-notice-row", children: [
-      /* @__PURE__ */ jsxs69(
+  return /* @__PURE__ */ jsxs71("div", { className: `thread-graph-event thread-graph-task-notice${failed ? " is-failed" : ""}`, children: [
+    /* @__PURE__ */ jsxs71("div", { className: "thread-graph-task-notice-row", children: [
+      /* @__PURE__ */ jsxs71(
         "button",
         {
           type: "button",
@@ -24420,20 +24587,20 @@ function GraphChatNativeTaskNotification({
           "aria-expanded": open,
           onClick: () => setOpen((value) => !value),
           children: [
-            waiting ? /* @__PURE__ */ jsx78(Hourglass, { "data-icon": "wait", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : item.origin === "nativeTaskNotification" ? /* @__PURE__ */ jsx78(BellRing4, { "data-icon": "wake", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : null,
-            /* @__PURE__ */ jsx78("span", { className: "thread-graph-task-notice-label", children: label }),
-            item.text ? /* @__PURE__ */ jsx78("span", { className: "thread-graph-task-notice-preview", children: item.text }) : null,
-            /* @__PURE__ */ jsx78(ChevronRight7, { className: `thread-graph-task-notice-chevron${open ? " is-open" : ""}`, "aria-hidden": "true" })
+            waiting ? /* @__PURE__ */ jsx80(Hourglass, { "data-icon": "wait", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : item.origin === "nativeTaskNotification" ? /* @__PURE__ */ jsx80(BellRing4, { "data-icon": "wake", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : null,
+            /* @__PURE__ */ jsx80("span", { className: "thread-graph-task-notice-label", children: label }),
+            item.text ? /* @__PURE__ */ jsx80("span", { className: "thread-graph-task-notice-preview", children: item.text }) : null,
+            /* @__PURE__ */ jsx80(ChevronRight7, { className: `thread-graph-task-notice-chevron${open ? " is-open" : ""}`, "aria-hidden": "true" })
           ]
         }
       ),
-      timeMeta ? /* @__PURE__ */ jsx78("span", { className: "thread-graph-task-notice-time", children: timeMeta }) : null
+      timeMeta ? /* @__PURE__ */ jsx80("span", { className: "thread-graph-task-notice-time", children: timeMeta }) : null
     ] }),
-    open ? /* @__PURE__ */ jsxs69("div", { className: "thread-graph-task-notice-detail", children: [
-      item.text ? /* @__PURE__ */ jsx78("div", { children: /* @__PURE__ */ jsx78(GraphChatLinkifiedPlainText, { text: item.text }) }) : null,
-      item.detailText ? /* @__PURE__ */ jsx78("div", { children: /* @__PURE__ */ jsx78(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null,
-      waiting ? /* @__PURE__ */ jsx78("div", { children: translate("chat.backgroundWaitingHint") }) : null,
-      validTimestamp ? /* @__PURE__ */ jsx78("time", { dateTime: notificationAt, children: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "medium" }).format(timestamp) }) : null
+    open ? /* @__PURE__ */ jsxs71("div", { className: "thread-graph-task-notice-detail", children: [
+      item.text ? /* @__PURE__ */ jsx80("div", { children: /* @__PURE__ */ jsx80(GraphChatLinkifiedPlainText, { text: item.text }) }) : null,
+      item.detailText ? /* @__PURE__ */ jsx80("div", { children: /* @__PURE__ */ jsx80(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null,
+      waiting ? /* @__PURE__ */ jsx80("div", { children: translate("chat.backgroundWaitingHint") }) : null,
+      validTimestamp ? /* @__PURE__ */ jsx80("time", { dateTime: notificationAt, children: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "medium" }).format(timestamp) }) : null
     ] }) : null
   ] });
 }
@@ -24444,34 +24611,34 @@ var GraphChatGenericHistoryItem = memo5(
   }) {
     const { locale: i18nLocale } = useI18n();
     if (item.origin === "nativeTaskNotification" || item.origin === "nativeBackgroundWait") {
-      return /* @__PURE__ */ jsx78(GraphChatNativeTaskNotification, { item, timeMeta });
+      return /* @__PURE__ */ jsx80(GraphChatNativeTaskNotification, { item, timeMeta });
     }
     if (item.origin === "sessionNotice") {
       const alert = item.severity === "warning" || item.severity === "error";
-      return /* @__PURE__ */ jsx78(
+      return /* @__PURE__ */ jsx80(
         GraphChatHistoryEventFrame,
         {
           className: `thread-graph-event-generic thread-graph-session-notice${alert ? ` is-${item.severity}` : ""}`,
-          icon: alert ? /* @__PURE__ */ jsx78(TriangleAlert2, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx78(Info2, { className: "h-4 w-4" }),
+          icon: alert ? /* @__PURE__ */ jsx80(TriangleAlert2, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx80(Info2, { className: "h-4 w-4" }),
           item,
           timeMeta,
           title: item.text,
           tone: "generic",
           expandableTitle: true,
-          children: item.detailText ? /* @__PURE__ */ jsx78("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx78(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null
+          children: item.detailText ? /* @__PURE__ */ jsx80("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx80(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null
         }
       );
     }
-    return /* @__PURE__ */ jsx78(
+    return /* @__PURE__ */ jsx80(
       GraphChatHistoryEventFrame,
       {
         className: "thread-graph-event-generic",
-        icon: /* @__PURE__ */ jsx78(Info2, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx80(Info2, { className: "h-4 w-4" }),
         item,
         timeMeta,
         title: translate("chat.noted"),
         tone: "generic",
-        children: /* @__PURE__ */ jsx78("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx78(GraphChatLinkifiedPlainText, { text: item.text }) })
+        children: /* @__PURE__ */ jsx80("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx80(GraphChatLinkifiedPlainText, { text: item.text }) })
       }
     );
   }
@@ -24484,14 +24651,14 @@ var GraphChatCommandItem = memo5(function GraphChatCommandItem2({
 }) {
   const { locale: i18nLocale } = useI18n();
   const summary2 = summarizeInlinePreviewText(item.previewText ?? item.text);
-  return /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full command",
       actionTitle: translate("chat.commandOutput"),
       autoOpen,
       className: "thread-graph-event-command",
-      icon: /* @__PURE__ */ jsx78(Terminal3, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(Terminal3, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(item, translate("chat.commandOutput")),
       preview: summary2,
@@ -24509,14 +24676,14 @@ var GraphChatToolCallItem = memo5(function GraphChatToolCallItem2({
 }) {
   const { locale: i18nLocale } = useI18n();
   const summary2 = summarizeInlinePreviewText(item.text);
-  return /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full tool call",
       actionTitle: translate("chat.toolCallDetails"),
       autoOpen,
       className: "thread-graph-event-tool",
-      icon: /* @__PURE__ */ jsx78(Wrench2, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(Wrench2, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(item, translate("chat.toolCallDetails")),
       preview: summary2,
@@ -24535,14 +24702,14 @@ var GraphChatAgentToolCallItem = memo5(
   }) {
     const { locale: i18nLocale } = useI18n();
     const summary2 = summarizeInlinePreviewText(item.text);
-    return /* @__PURE__ */ jsx78(
+    return /* @__PURE__ */ jsx80(
       GraphChatHistoryToolFrame,
       {
         actionLabel: "Open agent details",
         actionTitle: translate("chat.agentDetails"),
         autoOpen,
         className: "thread-graph-event-agent-tool",
-        icon: /* @__PURE__ */ jsx78(Bot3, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx80(Bot3, { className: "h-4 w-4" }),
         item,
         onOpen: () => onOpen(item, translate("chat.agentDetails")),
         preview: summary2,
@@ -24562,14 +24729,14 @@ var GraphChatSkillToolCallItem = memo5(
   }) {
     const { locale: i18nLocale } = useI18n();
     const summary2 = summarizeInlinePreviewText(item.text);
-    return /* @__PURE__ */ jsx78(
+    return /* @__PURE__ */ jsx80(
       GraphChatHistoryToolFrame,
       {
         actionLabel: "Open skill details",
         actionTitle: translate("chat.skillDetails"),
         autoOpen,
         className: "thread-graph-event-skill-tool",
-        icon: /* @__PURE__ */ jsx78(Sparkles2, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx80(Sparkles2, { className: "h-4 w-4" }),
         item,
         onOpen: () => onOpen(item, translate("chat.skillDetails")),
         preview: summary2,
@@ -24590,14 +24757,14 @@ var GraphChatWebSearchItem = memo5(function GraphChatWebSearchItem2({
   const previewText = item.previewText?.trim() || item.text || translate("chat.webSearch");
   const detailText = item.detailText?.trim() || item.text || translate("chat.webSearch");
   const summary2 = summarizeInlinePreviewText(previewText);
-  return /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full web search",
       actionTitle: translate("chat.webSearchDetails"),
       autoOpen,
       className: "thread-graph-event-search",
-      icon: /* @__PURE__ */ jsx78(Search3, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(Search3, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(translate("chat.webSearchDetails"), detailText),
       preview: summary2,
@@ -24617,14 +24784,14 @@ var GraphChatFileReadItem = memo5(function GraphChatFileReadItem2({
   const previewText = item.previewText?.trim() || item.text || translate("chat.fileRead");
   const detailText = item.detailText?.trim() || item.text || translate("chat.fileRead");
   const summary2 = summarizeInlinePreviewText(previewText);
-  return /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full file read",
       actionTitle: translate("chat.fileReadDetails"),
       autoOpen,
       className: "thread-graph-event-file-read",
-      icon: /* @__PURE__ */ jsx78(FileText2, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(FileText2, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(translate("chat.fileReadDetails"), detailText),
       preview: summary2,
@@ -24642,21 +24809,21 @@ var GraphChatImageItem = memo5(function GraphChatImageItem2({
   timeMeta
 }) {
   const { locale: i18nLocale } = useI18n();
-  const [lightboxOpen, setLightboxOpen] = useState60(false);
+  const [lightboxOpen, setLightboxOpen] = useState61(false);
   const assetPath = item.assetPath ?? item.detailText ?? null;
   const imageUrl = threadId && assetPath ? getImageAssetUrl?.({ threadId, path: assetPath, variant: "thumbnail" }) ?? null : null;
   const fullImageUrl = lightboxOpen && threadId && assetPath ? getImageAssetUrl?.({ threadId, path: assetPath }) ?? imageUrl : null;
-  return /* @__PURE__ */ jsxs69(
+  return /* @__PURE__ */ jsxs71(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-image",
-      icon: /* @__PURE__ */ jsx78(ImageIconLucide, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(ImageIconLucide, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.generated"),
       tone: "image",
       children: [
-        imageUrl ? /* @__PURE__ */ jsx78(
+        imageUrl ? /* @__PURE__ */ jsx80(
           RecoverableImage,
           {
             src: imageUrl,
@@ -24664,10 +24831,10 @@ var GraphChatImageItem = memo5(function GraphChatImageItem2({
             className: "thread-graph-history-event-image",
             loading: "lazy",
             resolveSrc: threadId && assetPath && getImageAssetUrl ? () => getImageAssetUrl({ threadId, path: assetPath, variant: "thumbnail" }) ?? imageUrl : void 0,
-            renderImage: (image) => /* @__PURE__ */ jsx78("button", { type: "button", onClick: () => setLightboxOpen(true), className: "block w-full text-left", title: translate("files.openImagePreview"), children: image })
+            renderImage: (image) => /* @__PURE__ */ jsx80("button", { type: "button", onClick: () => setLightboxOpen(true), className: "block w-full text-left", title: translate("files.openImagePreview"), children: image })
           }
-        ) : /* @__PURE__ */ jsx78("div", { className: "thread-graph-history-event-summary", children: item.text }),
-        fullImageUrl ? /* @__PURE__ */ jsx78(
+        ) : /* @__PURE__ */ jsx80("div", { className: "thread-graph-history-event-summary", children: item.text }),
+        fullImageUrl ? /* @__PURE__ */ jsx80(
           GraphWorkspaceImageLightbox,
           {
             src: fullImageUrl,
@@ -24676,7 +24843,7 @@ var GraphChatImageItem = memo5(function GraphChatImageItem2({
             onClose: () => setLightboxOpen(false)
           }
         ) : null,
-        assetPath ? /* @__PURE__ */ jsx78(
+        assetPath ? /* @__PURE__ */ jsx80(
           "button",
           {
             type: "button",
@@ -24704,8 +24871,8 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
   );
   const summarySegments = fileChangeSummarySegments(item);
   const canOpen = Boolean(detailText || item.hasDeferredDetail);
-  const summaryContent = /* @__PURE__ */ jsxs69("div", { className: "thread-graph-event-line thread-graph-file-change-inline flex min-w-0 items-center gap-2", children: [
-    /* @__PURE__ */ jsx78(
+  const summaryContent = /* @__PURE__ */ jsxs71("div", { className: "thread-graph-event-line thread-graph-file-change-inline flex min-w-0 items-center gap-2", children: [
+    /* @__PURE__ */ jsx80(
       "span",
       {
         className: "thread-graph-history-detail-text min-w-0 flex-1 overflow-hidden whitespace-nowrap text-clip text-sm",
@@ -24713,7 +24880,7 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
         children: displayedPath
       }
     ),
-    summarySegments.length > 0 && /* @__PURE__ */ jsx78("div", { className: "inline-flex shrink-0 items-center justify-end gap-1.5 text-xs", children: summarySegments.map((segment) => /* @__PURE__ */ jsx78(
+    summarySegments.length > 0 && /* @__PURE__ */ jsx80("div", { className: "inline-flex shrink-0 items-center justify-end gap-1.5 text-xs", children: summarySegments.map((segment) => /* @__PURE__ */ jsx80(
       "span",
       {
         className: `thread-graph-history-delta-badge ${segment.startsWith("+") ? "is-add" : segment.startsWith("-") ? "is-remove" : "is-neutral"}`,
@@ -24722,7 +24889,7 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
       segment
     )) })
   ] });
-  const inlineSummary = canOpen ? /* @__PURE__ */ jsx78(
+  const inlineSummary = canOpen ? /* @__PURE__ */ jsx80(
     "button",
     {
       type: "button",
@@ -24733,12 +24900,12 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
       children: summaryContent
     }
   ) : summaryContent;
-  return /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-file-change",
       headerMeta: inlineSummary,
-      icon: /* @__PURE__ */ jsx78(FilePenLine, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(FilePenLine, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.changed"),
@@ -24754,19 +24921,19 @@ var GraphChatArtifactHistoryItem = memo5(
   }) {
     const { locale: i18nLocale } = useI18n();
     const plugins = usePlugins();
-    const [expanded, setExpanded] = useState60(false);
+    const [expanded, setExpanded] = useState61(false);
     const artifact = item.artifact;
     const rendered2 = artifact ? plugins.renderArtifact({
       artifact,
       expanded,
       onToggleExpanded: () => setExpanded((current) => !current)
     }) : null;
-    return /* @__PURE__ */ jsx78(
+    return /* @__PURE__ */ jsx80(
       GraphChatHistoryEventFrame,
       {
-        actions: /* @__PURE__ */ jsxs69("span", { className: "inline-flex items-center gap-2", children: [
-          artifact && !plugins.hasRendererForArtifact(artifact) ? /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-event-secondary", children: translate("chat.noRenderer") }) : null,
-          artifact && onSelect ? /* @__PURE__ */ jsxs69(
+        actions: /* @__PURE__ */ jsxs71("span", { className: "inline-flex items-center gap-2", children: [
+          artifact && !plugins.hasRendererForArtifact(artifact) ? /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-event-secondary", children: translate("chat.noRenderer") }) : null,
+          artifact && onSelect ? /* @__PURE__ */ jsxs71(
             "button",
             {
               type: "button",
@@ -24774,14 +24941,14 @@ var GraphChatArtifactHistoryItem = memo5(
               onClick: () => onSelect(item, artifact),
               className: "thread-graph-history-event-action",
               children: [
-                /* @__PURE__ */ jsx78(PackageOpen, { className: "h-3.5 w-3.5" }),
+                /* @__PURE__ */ jsx80(PackageOpen, { className: "h-3.5 w-3.5" }),
                 translate("chat.inspect")
               ]
             }
           ) : null
         ] }),
         className: "thread-graph-event-artifact",
-        headerMeta: /* @__PURE__ */ jsxs69(
+        headerMeta: /* @__PURE__ */ jsxs71(
           "button",
           {
             type: "button",
@@ -24790,18 +24957,18 @@ var GraphChatArtifactHistoryItem = memo5(
             onClick: () => setExpanded((current) => !current),
             className: "thread-graph-artifact-inline-toggle flex min-w-0 flex-1 items-center gap-2 text-left",
             children: [
-              /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-detail-text min-w-0 truncate text-sm", children: artifact?.title ?? item.text }),
-              /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-event-secondary min-w-0 truncate", children: artifact?.summaryText ?? item.previewText ?? artifact?.type ?? "" }),
-              /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-group-chevron inline-flex shrink-0", "aria-hidden": "true", children: expanded ? /* @__PURE__ */ jsx78(ChevronDown5, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx78(ChevronRight7, { className: "h-3.5 w-3.5" }) })
+              /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-detail-text min-w-0 truncate text-sm", children: artifact?.title ?? item.text }),
+              /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-event-secondary min-w-0 truncate", children: artifact?.summaryText ?? item.previewText ?? artifact?.type ?? "" }),
+              /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-group-chevron inline-flex shrink-0", "aria-hidden": "true", children: expanded ? /* @__PURE__ */ jsx80(ChevronDown5, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx80(ChevronRight7, { className: "h-3.5 w-3.5" }) })
             ]
           }
         ),
-        icon: /* @__PURE__ */ jsx78(PackageOpen, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx80(PackageOpen, { className: "h-4 w-4" }),
         item,
         timeMeta,
         title: translate("chat.created"),
         tone: "artifact",
-        children: expanded ? rendered2 ?? /* @__PURE__ */ jsx78("pre", { className: "thread-graph-history-event-pre max-h-80 overflow-auto", children: JSON.stringify(artifact?.payload ?? item, null, 2) }) : null
+        children: expanded ? rendered2 ?? /* @__PURE__ */ jsx80("pre", { className: "thread-graph-history-event-pre max-h-80 overflow-auto", children: JSON.stringify(artifact?.payload ?? item, null, 2) }) : null
       }
     );
   }
@@ -24817,33 +24984,33 @@ var GraphChatHookItem = memo5(function GraphChatHookItem2({
   const summaryText = outputText || (fallbackText && fallbackText !== hookLabel ? fallbackText : hookLabel);
   const summary2 = summarizeInlinePreviewText(summaryText);
   const showGap = Boolean(outputText && summary2.showGap);
-  return /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx80(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-hook",
-      icon: /* @__PURE__ */ jsx78(Webhook2, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx80(Webhook2, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.ranHook"),
       tone: "hook",
-      children: /* @__PURE__ */ jsxs69("div", { className: "thread-graph-history-event-line", children: [
-        /* @__PURE__ */ jsx78("p", { className: "thread-graph-history-detail-text min-w-0 flex-1 overflow-hidden whitespace-nowrap text-clip", children: outputText ? /* @__PURE__ */ jsxs69(Fragment31, { children: [
-          /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-event-secondary mr-2 font-sans text-[11px] uppercase", children: hookLabel }),
-          /* @__PURE__ */ jsx78(GraphChatLinkifiedPlainText, { text: summary2.firstLine })
-        ] }) : /* @__PURE__ */ jsx78(
+      children: /* @__PURE__ */ jsxs71("div", { className: "thread-graph-history-event-line", children: [
+        /* @__PURE__ */ jsx80("p", { className: "thread-graph-history-detail-text min-w-0 flex-1 overflow-hidden whitespace-nowrap text-clip", children: outputText ? /* @__PURE__ */ jsxs71(Fragment31, { children: [
+          /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-event-secondary mr-2 font-sans text-[11px] uppercase", children: hookLabel }),
+          /* @__PURE__ */ jsx80(GraphChatLinkifiedPlainText, { text: summary2.firstLine })
+        ] }) : /* @__PURE__ */ jsx80(
           GraphChatLinkifiedPlainText,
           {
             text: summary2.firstLine && summary2.firstLine !== hookLabel ? `${hookLabel} \xB7 ${summary2.firstLine}` : hookLabel
           }
         ) }),
-        showGap ? /* @__PURE__ */ jsx78("span", { className: "thread-graph-history-detail-meta shrink-0 text-[11px] font-medium tracking-[0.28em]", children: "..." }) : null
+        showGap ? /* @__PURE__ */ jsx80("span", { className: "thread-graph-history-detail-meta shrink-0 text-[11px] font-medium tracking-[0.28em]", children: "..." }) : null
       ] })
     }
   );
 });
 
 // src/components/graph-chat/GraphChatTurnBody.tsx
-import { Fragment as Fragment32, jsx as jsx79, jsxs as jsxs70 } from "react/jsx-runtime";
+import { Fragment as Fragment32, jsx as jsx81, jsxs as jsxs72 } from "react/jsx-runtime";
 function normalizeGraphChatPlanStepStatus(status3) {
   const normalized2 = status3.trim().toLowerCase();
   if (normalized2 === "completed" || normalized2 === "done" || normalized2 === "complete") {
@@ -24864,26 +25031,26 @@ function GraphChatLivePlanCard({ livePlan }) {
   useI18n();
   const steps = livePlan.plan.map((step) => ({ ...step, normalized: normalizeGraphChatPlanStepStatus(step.status) }));
   const done = steps.filter((step) => step.normalized === "completed").length;
-  return /* @__PURE__ */ jsxs70("section", { className: "thread-graph-plan-card tlog-plan", "aria-label": translate("chat.logPlan"), children: [
-    /* @__PURE__ */ jsxs70("div", { className: "tlog-plan-head", children: [
-      /* @__PURE__ */ jsx79("span", { className: "tlog-plan-title", children: translate("chat.logPlan") }),
-      /* @__PURE__ */ jsxs70("span", { className: "tlog-plan-count", children: [
+  return /* @__PURE__ */ jsxs72("section", { className: "thread-graph-plan-card tlog-plan", "aria-label": translate("chat.logPlan"), children: [
+    /* @__PURE__ */ jsxs72("div", { className: "tlog-plan-head", children: [
+      /* @__PURE__ */ jsx81("span", { className: "tlog-plan-title", children: translate("chat.logPlan") }),
+      /* @__PURE__ */ jsxs72("span", { className: "tlog-plan-count", children: [
         done,
         "/",
         steps.length
       ] })
     ] }),
-    livePlan.explanation ? /* @__PURE__ */ jsx79("p", { className: "tlog-plan-note", children: livePlan.explanation }) : null,
-    /* @__PURE__ */ jsx79("ol", { className: "tlog-plan-list", children: steps.map((step, index) => /* @__PURE__ */ jsxs70("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": step.normalized, children: [
-      /* @__PURE__ */ jsx79("span", { className: "tlog-plan-mark", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx79("span", { className: "thread-graph-plan-step-text", children: step.step }),
-      /* @__PURE__ */ jsx79("span", { className: "sr-only", children: /* @__PURE__ */ jsx79(GraphChatPlanStepStatusLabel, { status: step.status }) })
+    livePlan.explanation ? /* @__PURE__ */ jsx81("p", { className: "tlog-plan-note", children: livePlan.explanation }) : null,
+    /* @__PURE__ */ jsx81("ol", { className: "tlog-plan-list", children: steps.map((step, index) => /* @__PURE__ */ jsxs72("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": step.normalized, children: [
+      /* @__PURE__ */ jsx81("span", { className: "tlog-plan-mark", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx81("span", { className: "thread-graph-plan-step-text", children: step.step }),
+      /* @__PURE__ */ jsx81("span", { className: "sr-only", children: /* @__PURE__ */ jsx81(GraphChatPlanStepStatusLabel, { status: step.status }) })
     ] }, `${livePlan.turnId}-${index}`)) })
   ] });
 }
 function GraphChatPlanStepStatusLabel({ status: status3 }) {
   const normalized2 = normalizeGraphChatPlanStepStatus(status3);
-  return /* @__PURE__ */ jsx79(Fragment32, { children: normalized2 === "completed" ? translate("chat.planStepStatusCompleted") : normalized2 === "in_progress" ? translate("chat.planStepStatusInProgress") : normalized2 === "pending" ? translate("chat.planStepStatusPending") : normalized2 === "failed" ? translate("chat.planStepStatusFailed") : translate("chat.planStepStatus", { value1: status3 }) });
+  return /* @__PURE__ */ jsx81(Fragment32, { children: normalized2 === "completed" ? translate("chat.planStepStatusCompleted") : normalized2 === "in_progress" ? translate("chat.planStepStatusInProgress") : normalized2 === "pending" ? translate("chat.planStepStatusPending") : normalized2 === "failed" ? translate("chat.planStepStatusFailed") : translate("chat.planStepStatus", { value1: status3 }) });
 }
 function GraphChatTurnBody({
   footer,
@@ -24893,16 +25060,16 @@ function GraphChatTurnBody({
   livePlan
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs70(Fragment32, { children: [
+  return /* @__PURE__ */ jsxs72(Fragment32, { children: [
     history2,
-    livePlan ? /* @__PURE__ */ jsx79(GraphChatLivePlanCard, { livePlan }) : null,
+    livePlan ? /* @__PURE__ */ jsx81(GraphChatLivePlanCard, { livePlan }) : null,
     liveHookPrompt ?? liveOutput ?? null,
     footer
   ] });
 }
 
 // src/components/graph-chat/GraphChatTurnFrame.tsx
-import { jsx as jsx80, jsxs as jsxs71 } from "react/jsx-runtime";
+import { jsx as jsx82, jsxs as jsxs73 } from "react/jsx-runtime";
 function GraphChatTurnFrame({
   absoluteIndex,
   body,
@@ -24922,7 +25089,7 @@ function GraphChatTurnFrame({
   tokenSummary
 }) {
   useI18n();
-  return /* @__PURE__ */ jsxs71(
+  return /* @__PURE__ */ jsxs73(
     "article",
     {
       ref: refCallback,
@@ -24931,14 +25098,14 @@ function GraphChatTurnFrame({
       "data-turn-status": status3 ?? void 0,
       className: "thread-graph-turn px-3 py-2 sm:px-5 sm:py-3",
       children: [
-        /* @__PURE__ */ jsx80("div", { className: "thread-graph-turn-header flex items-start justify-between gap-2", children: /* @__PURE__ */ jsxs71("div", { className: "min-w-0 flex flex-1 items-start gap-1.5", children: [
-          /* @__PURE__ */ jsxs71("div", { className: "min-w-0 flex flex-1 items-center gap-1.5 overflow-hidden", children: [
-            /* @__PURE__ */ jsxs71("span", { className: "thread-graph-turn-index rounded-[0.6rem] border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.16em]", children: [
+        /* @__PURE__ */ jsx82("div", { className: "thread-graph-turn-header flex items-start justify-between gap-2", children: /* @__PURE__ */ jsxs73("div", { className: "min-w-0 flex flex-1 items-start gap-1.5", children: [
+          /* @__PURE__ */ jsxs73("div", { className: "min-w-0 flex flex-1 items-center gap-1.5 overflow-hidden", children: [
+            /* @__PURE__ */ jsxs73("span", { className: "thread-graph-turn-index rounded-[0.6rem] border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.16em]", children: [
               translate("chat.turn"),
               " ",
               absoluteIndex
             ] }),
-            /* @__PURE__ */ jsx80(
+            /* @__PURE__ */ jsx82(
               "time",
               {
                 dateTime: startedAt ?? void 0,
@@ -24951,10 +25118,10 @@ function GraphChatTurnFrame({
           ] }),
           tokenSummary
         ] }) }),
-        /* @__PURE__ */ jsxs71("div", { className: "thread-graph-turn-body mt-2 space-y-2", children: [
-          error ? /* @__PURE__ */ jsxs71("div", { className: "thread-graph-turn-head-row flex items-center gap-1", children: [
-            /* @__PURE__ */ jsx80("div", { className: "min-w-0 flex-1", children: head }),
-            /* @__PURE__ */ jsx80(ErrorMark, { message: error, detail: errorDetail ?? void 0, announce: false })
+        /* @__PURE__ */ jsxs73("div", { className: "thread-graph-turn-body mt-2 space-y-2", children: [
+          error ? /* @__PURE__ */ jsxs73("div", { className: "thread-graph-turn-head-row flex items-center gap-1", children: [
+            /* @__PURE__ */ jsx82("div", { className: "min-w-0 flex-1", children: head }),
+            /* @__PURE__ */ jsx82(ErrorMark, { message: error, detail: errorDetail ?? void 0, announce: false })
           ] }) : head,
           collapsed ? collapsedBody : body,
           !collapsed ? footer : null
@@ -24968,16 +25135,16 @@ function GraphChatTurnFrame({
 import { useState as useState65, useSyncExternalStore as useSyncExternalStore4 } from "react";
 
 // src/components/timeline/Collapse.tsx
-import { useEffect as useEffect45, useRef as useRef46, useState as useState61 } from "react";
-import { jsx as jsx81 } from "react/jsx-runtime";
+import { useEffect as useEffect45, useRef as useRef47, useState as useState62 } from "react";
+import { jsx as jsx83 } from "react/jsx-runtime";
 var DURATION = 260;
 function animates() {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 function Collapse({ open, children: children2 }) {
-  const [phase, setPhase] = useState61(open ? "open" : "closed");
-  const previous = useRef46(open);
-  const last = useRef46(children2);
+  const [phase, setPhase] = useState62(open ? "open" : "closed");
+  const previous = useRef47(open);
+  const last = useRef47(children2);
   if (open) last.current = children2;
   useEffect45(() => {
     if (previous.current === open) return;
@@ -25005,21 +25172,21 @@ function Collapse({ open, children: children2 }) {
   }, [open]);
   const shown = animates() ? phase : open ? "open" : "closed";
   if (shown === "closed") return null;
-  return /* @__PURE__ */ jsx81(
+  return /* @__PURE__ */ jsx83(
     "div",
     {
       className: "tlog-collapse",
       "data-state": shown === "growing" || shown === "open" ? "open" : "closed",
       "data-settled": shown === "open" || void 0,
-      children: /* @__PURE__ */ jsx81("div", { className: "tlog-collapse-inner", children: open ? children2 : last.current })
+      children: /* @__PURE__ */ jsx83("div", { className: "tlog-collapse-inner", children: open ? children2 : last.current })
     }
   );
 }
 
 // src/components/timeline/TokenSpeedDetails.tsx
-import { useRef as useRef47, useState as useState62 } from "react";
-import { ArrowDownToLine as ArrowDownToLine2, ArrowUpFromLine as ArrowUpFromLine2, Gauge, Repeat, Timer } from "lucide-react";
-import { jsx as jsx82, jsxs as jsxs72 } from "react/jsx-runtime";
+import { useRef as useRef48, useState as useState63 } from "react";
+import { ArrowDownToLine as ArrowDownToLine2, ArrowUpFromLine as ArrowUpFromLine2, Gauge, Repeat as Repeat2, Timer } from "lucide-react";
+import { jsx as jsx84, jsxs as jsxs74 } from "react/jsx-runtime";
 var rate = (value) => translate("chat.turnHeadSpeed", {
   value: value >= 1e3 ? Math.round(value).toLocaleString(getLocale()) : value.toLocaleString(getLocale(), { maximumFractionDigits: 1, minimumFractionDigits: 1 })
 });
@@ -25027,8 +25194,8 @@ var seconds = (ms) => ms < 6e4 ? `${(ms / 1e3).toLocaleString(getLocale(), { max
 var known = (value) => value != null && Number.isFinite(value) && value > 0;
 function TokenSpeedDetails({ speed, value, live = false }) {
   useI18n();
-  const [open, setOpen] = useState62(false);
-  const openAtPointerDown = useRef47(false);
+  const [open, setOpen] = useState63(false);
+  const openAtPointerDown = useRef48(false);
   const modelMs = speed.outputTimeMs || speed.llmTimeMs;
   const measured = speed.splitMethod === "parentStreamedRequests";
   const hasSplit = measured && (known(speed.firstTokenMs) || known(speed.prefillTokensPerSecond) || known(speed.decodeTokensPerSecond));
@@ -25036,7 +25203,7 @@ function TokenSpeedDetails({ speed, value, live = false }) {
   const subagentTokens = measured && known(speed.subagentOutputTokens) ? speed.subagentOutputTokens : 0;
   const rows = !measured ? [] : [
     ...known(speed.llmRequests) ? [{
-      icon: Repeat,
+      icon: Repeat2,
       label: translate("chat.speedRequests"),
       value: translate("chat.speedRequestsValue", { count: speed.llmRequests })
     }] : [],
@@ -25067,8 +25234,8 @@ function TokenSpeedDetails({ speed, value, live = false }) {
     tokens: formatCompactTokenCount(speed.outputTokens),
     time: seconds(modelMs)
   });
-  return /* @__PURE__ */ jsxs72(Tooltip, { open, onOpenChange: setOpen, children: [
-    /* @__PURE__ */ jsx82(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsxs74(Tooltip, { open, onOpenChange: setOpen, children: [
+    /* @__PURE__ */ jsx84(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx84(
       "button",
       {
         type: "button",
@@ -25087,7 +25254,7 @@ function TokenSpeedDetails({ speed, value, live = false }) {
         children: rate(value)
       }
     ) }),
-    /* @__PURE__ */ jsxs72(
+    /* @__PURE__ */ jsxs74(
       TooltipContent,
       {
         side: "top",
@@ -25096,18 +25263,18 @@ function TokenSpeedDetails({ speed, value, live = false }) {
         className: "thread-usage-details thread-speed-details",
         style: { zIndex: 80, maxWidth: "min(320px, calc(100vw - 24px))" },
         children: [
-          /* @__PURE__ */ jsxs72("div", { style: { display: "flex", gap: 12, alignItems: "center", marginBottom: 6 }, children: [
-            /* @__PURE__ */ jsx82(Gauge, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx82("span", { children: translate(live ? "chat.speedCombinedSoFar" : "chat.speedCombined") }),
-            /* @__PURE__ */ jsx82("span", { style: { marginLeft: "auto", fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: rate(value) })
+          /* @__PURE__ */ jsxs74("div", { style: { display: "flex", gap: 12, alignItems: "center", marginBottom: 6 }, children: [
+            /* @__PURE__ */ jsx84(Gauge, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx84("span", { children: translate(live ? "chat.speedCombinedSoFar" : "chat.speedCombined") }),
+            /* @__PURE__ */ jsx84("span", { style: { marginLeft: "auto", fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: rate(value) })
           ] }),
-          /* @__PURE__ */ jsx82("div", { className: "thread-usage-details-total", style: { paddingBottom: 8, marginBottom: hasRows ? 8 : 0, fontSize: 12, opacity: 0.85 }, children: basis }),
-          hasRows ? /* @__PURE__ */ jsx82("div", { style: { display: "grid", gridTemplateColumns: "16px auto minmax(0, 1fr)", gap: "6px 8px", alignItems: "center", fontVariantNumeric: "tabular-nums" }, children: rows.map(({ icon: Icon, label, value: text }) => /* @__PURE__ */ jsxs72("span", { style: { display: "contents" }, children: [
-            /* @__PURE__ */ jsx82(Icon, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx82("span", { children: label }),
-            /* @__PURE__ */ jsx82("span", { style: { textAlign: "right" }, children: text })
+          /* @__PURE__ */ jsx84("div", { className: "thread-usage-details-total", style: { paddingBottom: 8, marginBottom: hasRows ? 8 : 0, fontSize: 12, opacity: 0.85 }, children: basis }),
+          hasRows ? /* @__PURE__ */ jsx84("div", { style: { display: "grid", gridTemplateColumns: "16px auto minmax(0, 1fr)", gap: "6px 8px", alignItems: "center", fontVariantNumeric: "tabular-nums" }, children: rows.map(({ icon: Icon, label, value: text }) => /* @__PURE__ */ jsxs74("span", { style: { display: "contents" }, children: [
+            /* @__PURE__ */ jsx84(Icon, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx84("span", { children: label }),
+            /* @__PURE__ */ jsx84("span", { style: { textAlign: "right" }, children: text })
           ] }, label)) }) : null,
-          /* @__PURE__ */ jsxs72("p", { style: { margin: "8px 0 0", fontSize: 11, lineHeight: 1.45, opacity: 0.75 }, children: [
+          /* @__PURE__ */ jsxs74("p", { style: { margin: "8px 0 0", fontSize: 11, lineHeight: 1.45, opacity: 0.75 }, children: [
             live ? `${translate("chat.speedLiveNote")} ` : null,
             footnote,
             hasSplit && bursts > 0 ? ` ${translate("chat.speedSomeBursts", { count: bursts })}` : null
@@ -25120,104 +25287,21 @@ function TokenSpeedDetails({ speed, value, live = false }) {
 
 // src/components/timeline/turnStatus.tsx
 import { Bot as Bot4, Hourglass as Hourglass2 } from "lucide-react";
-import { useRef as useRef48, useState as useState63 } from "react";
-
-// src/components/timeline/TurnUsageInline.tsx
-import { jsx as jsx83, jsxs as jsxs73 } from "react/jsx-runtime";
-function knownTurnModel(turn) {
-  const model = turn.model?.trim();
-  return model && model !== "<synthetic>" ? model : null;
-}
-function turnModel(turn) {
-  return knownTurnModel(turn) ?? translate("chat.modelUnavailable");
-}
-function formatTurnRuntimeSummary(turn) {
-  const model = turnModel(turn);
-  const effort = turn.reasoningEffort?.trim();
-  return effort ? `${model} \xB7 ${effort}` : model;
-}
-function TurnUsageInline({
-  turn,
-  readOnly = false,
-  speedMode = "recent"
-}) {
-  useI18n();
-  const usage = turn.tokenUsage?.total;
-  const price = turn.priceEstimate;
-  const active = ["inProgress", "sending", "recovering"].includes(turn.status);
-  const speed = turn.tokenUsage?.generationSpeed;
-  const measured = speed?.latestOutputTokensPerSecond !== void 0;
-  const recent = active && speedMode === "recent";
-  const rate2 = recent ? measured ? speed?.latestOutputTokensPerSecond : speed?.recentTokensPerSecond : speed?.averageOutputTokensPerSecond ?? speed?.averageTokensPerSecond;
-  const speedTitle = measured ? recent ? translate("chat.latestConfirmedResponseSecondsActualOutputTokens", { value1: ((speed?.latestOutputTimeMs ?? 0) / 1e3).toLocaleString(getLocale(), { maximumFractionDigits: 1 }), value2: speed?.latestOutputMeasuredAt ? translate("chat.measuredAt", { time: new Date(speed.latestOutputMeasuredAt).toLocaleTimeString(getLocale()) }) : "" }) : translate("chat.responseAverage") : translate("chat.responseSpeed", { period: recent ? translate("chat.responseRecent") : translate("chat.responseWhole") });
-  return /* @__PURE__ */ jsxs73("span", { className: "thread-turn-usage", "data-testid": "turn-usage", children: [
-    /* @__PURE__ */ jsxs73(
-      "span",
-      {
-        className: "thread-turn-usage-model",
-        title: formatTurnRuntimeSummary(turn),
-        children: [
-          /* @__PURE__ */ jsx83("span", { className: "thread-turn-usage-model-name", children: turnModel(turn) }),
-          turn.reasoningEffort?.trim() ? /* @__PURE__ */ jsxs73("span", { className: "thread-turn-usage-effort", children: [
-            " ",
-            "\xB7 ",
-            turn.reasoningEffort.trim()
-          ] }) : null
-        ]
-      }
-    ),
-    usage && price ? /* @__PURE__ */ jsx83(
-      "span",
-      {
-        className: "thread-turn-usage-tokens",
-        "aria-label": translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
-        children: /* @__PURE__ */ jsxs73(
-          "span",
-          {
-            title: translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
-            children: [
-              /* @__PURE__ */ jsx83(TokenMetricIcon, {}),
-              /* @__PURE__ */ jsx83("span", { className: "thread-turn-usage-value", children: formatCompactTokenCount(usage.totalTokens) })
-            ]
-          }
-        )
-      }
-    ) : null,
-    /* @__PURE__ */ jsx83(TokenUsageCost, { usage, price, readOnly }),
-    rate2 != null && Number.isFinite(rate2) && rate2 >= 0 ? /* @__PURE__ */ jsxs73(
-      "span",
-      {
-        className: "thread-turn-token-speed",
-        "data-testid": "turn-token-speed",
-        "aria-label": recent ? measured ? translate("chat.latestConfirmedOutputTokenSpeed") : translate("chat.recentOutputTokenSpeed") : translate("chat.averageOutputTokenSpeed"),
-        title: `${translate("chat.tokenSpeedUnits")} \xB7 ${speedTitle}${rate2 == null ? translate("chat.waitingForTheFirstOutputTokenUsage") : ""}`,
-        children: [
-          /* @__PURE__ */ jsx83(TokenMetricIcon, { speed: true }),
-          rate2.toLocaleString(getLocale(), {
-            maximumFractionDigits: 1,
-            minimumFractionDigits: 1
-          })
-        ]
-      }
-    ) : null
-  ] });
-}
-
-// src/components/timeline/turnStatus.tsx
-import { jsx as jsx84, jsxs as jsxs74 } from "react/jsx-runtime";
+import { useRef as useRef49, useState as useState64 } from "react";
+import { jsx as jsx85, jsxs as jsxs75 } from "react/jsx-runtime";
 function RunningDots2() {
-  return /* @__PURE__ */ jsx84("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx84("span", { className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot" }, index)) });
+  return /* @__PURE__ */ jsx85("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx85("span", { className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot" }, index)) });
 }
 function ProgressIndicator({ age, at, refreshing = false }) {
-  const [open, setOpen] = useState63(false);
-  const openAtPointerDown = useRef48(false);
+  const [open, setOpen] = useState64(false);
+  const openAtPointerDown = useRef49(false);
   const validAge = !refreshing && age !== null && Number.isFinite(age);
   const freshness = !validAge ? "unknown" : age <= 5 ? "recent" : age <= 20 ? "quiet" : "stale";
   const quietFor = freshness === "stale" && validAge ? age < 60 ? translate("chat.quietSeconds", { count: age }) : translate("chat.quietMinutes", { count: Math.floor(age / 60) }) : null;
   const ageLabel = refreshing ? translate("chat.refreshingProgress") : validAge ? translate("chat.lastProgressAgo", { duration: formatDurationSeconds(age) }) : translate("chat.timeSinceTheLastTurnProgressUpdate");
   const timeLabel = !refreshing && at && Number.isFinite(Date.parse(at)) ? translate("chat.lastActivity", { value1: formatLongTimestamp(at) }) : null;
-  return /* @__PURE__ */ jsxs74(Tooltip, { open, onOpenChange: setOpen, children: [
-    /* @__PURE__ */ jsx84(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsxs74(
+  return /* @__PURE__ */ jsxs75(Tooltip, { open, onOpenChange: setOpen, children: [
+    /* @__PURE__ */ jsx85(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsxs75(
       "button",
       {
         type: "button",
@@ -25234,12 +25318,12 @@ function ProgressIndicator({ age, at, refreshing = false }) {
           setOpen((current) => !(event.detail !== 0 ? openAtPointerDown.current : current));
         },
         children: [
-          /* @__PURE__ */ jsx84(RunningDots2, {}),
-          quietFor ? /* @__PURE__ */ jsx84("span", { className: "thread-progress-quiet", children: quietFor }) : null
+          /* @__PURE__ */ jsx85(RunningDots2, {}),
+          quietFor ? /* @__PURE__ */ jsx85("span", { className: "thread-progress-quiet", children: quietFor }) : null
         ]
       }
     ) }),
-    /* @__PURE__ */ jsxs74(
+    /* @__PURE__ */ jsxs75(
       TooltipContent,
       {
         side: "top",
@@ -25247,8 +25331,8 @@ function ProgressIndicator({ age, at, refreshing = false }) {
         collisionPadding: 12,
         style: { background: "var(--theme-panel)", color: "var(--theme-fg)", border: "1px solid var(--theme-border)", zIndex: 100, maxWidth: "calc(100vw - 24px)" },
         children: [
-          /* @__PURE__ */ jsx84("div", { children: ageLabel }),
-          timeLabel && /* @__PURE__ */ jsx84("div", { children: timeLabel })
+          /* @__PURE__ */ jsx85("div", { children: ageLabel }),
+          timeLabel && /* @__PURE__ */ jsx85("div", { children: timeLabel })
         ]
       }
     )
@@ -25270,13 +25354,13 @@ function TurnStatusIndicator({
   useI18n();
   const label = turnStatusLabel(status3);
   if (status3 === "completed") {
-    return /* @__PURE__ */ jsx84(
+    return /* @__PURE__ */ jsx85(
       "span",
       {
         "aria-label": label,
         title: label,
         className: "timeline-status-icon timeline-status-icon-success inline-flex h-4 w-4 items-center justify-center",
-        children: /* @__PURE__ */ jsx84(
+        children: /* @__PURE__ */ jsx85(
           "svg",
           {
             "aria-hidden": "true",
@@ -25285,20 +25369,20 @@ function TurnStatusIndicator({
             strokeWidth: "1.8",
             strokeLinecap: "round",
             strokeLinejoin: "round",
-            children: /* @__PURE__ */ jsx84("path", { d: "m3.75 8.25 2.5 2.5 6-6" })
+            children: /* @__PURE__ */ jsx85("path", { d: "m3.75 8.25 2.5 2.5 6-6" })
           }
         )
       }
     );
   }
   if (status3 === "failed") {
-    return /* @__PURE__ */ jsx84(
+    return /* @__PURE__ */ jsx85(
       "span",
       {
         "aria-label": label,
         title: label,
         className: "timeline-status-icon timeline-status-icon-failed inline-flex h-4 w-4 items-center justify-center",
-        children: /* @__PURE__ */ jsx84(
+        children: /* @__PURE__ */ jsx85(
           "svg",
           {
             "aria-hidden": "true",
@@ -25307,20 +25391,20 @@ function TurnStatusIndicator({
             strokeWidth: "1.7",
             strokeLinecap: "round",
             strokeLinejoin: "round",
-            children: /* @__PURE__ */ jsx84("path", { d: "m5 5 6 6M11 5l-6 6" })
+            children: /* @__PURE__ */ jsx85("path", { d: "m5 5 6 6M11 5l-6 6" })
           }
         )
       }
     );
   }
   if (status3 === "interrupted") {
-    return /* @__PURE__ */ jsx84(
+    return /* @__PURE__ */ jsx85(
       "span",
       {
         "aria-label": label,
         title: label,
         className: "timeline-status-icon timeline-status-icon-warning inline-flex h-4 w-4 items-center justify-center",
-        children: /* @__PURE__ */ jsx84(
+        children: /* @__PURE__ */ jsx85(
           "svg",
           {
             "aria-hidden": "true",
@@ -25329,19 +25413,19 @@ function TurnStatusIndicator({
             strokeWidth: "1.7",
             strokeLinecap: "round",
             strokeLinejoin: "round",
-            children: /* @__PURE__ */ jsx84("path", { d: "M6 4.5v7M10 4.5v7" })
+            children: /* @__PURE__ */ jsx85("path", { d: "M6 4.5v7M10 4.5v7" })
           }
         )
       }
     );
   }
-  return /* @__PURE__ */ jsx84(
+  return /* @__PURE__ */ jsx85(
     "span",
     {
       "aria-label": label,
       title: label,
       className: "inline-flex min-w-[1.25rem] items-center justify-center text-sky-200",
-      children: /* @__PURE__ */ jsx84(RunningDots2, {})
+      children: /* @__PURE__ */ jsx85(RunningDots2, {})
     }
   );
 }
@@ -25358,17 +25442,17 @@ function TurnStatusBar({
   const label = turnStatusLabel(turn.status);
   const runtimeSummary = formatTurnRuntimeSummary(turn);
   const active = isActiveTurnStatus(turn.status);
-  const [clockElement, setClockElement] = useState63(null);
+  const [clockElement, setClockElement] = useState64(null);
   const now = useSecondClock(active && variant === "footer", clockElement);
   const elapsedLabel2 = formatElapsedDuration(turn.startedAt, active ? now : Date.parse(turn.completedAt ?? turn.startedAt ?? ""));
   const effectiveLastActivityAt = lastActivityAt ?? turn.startedAt;
   const progressAge = !refreshing && effectiveLastActivityAt ? Math.max(0, Math.floor((now - Date.parse(effectiveLastActivityAt)) / 1e3)) : null;
   const toneClassName = turn.status === "failed" ? "border-rose-300/20 bg-rose-300/[0.06] text-rose-100" : active ? "border-sky-300/22 bg-sky-300/[0.08] text-sky-100" : "border-stone-700/90 bg-stone-900/70 text-stone-200";
   if (variant === "footer") {
-    return /* @__PURE__ */ jsxs74("div", { ref: setClockElement, className: "thread-graph-turn-footer flex w-full items-center justify-between gap-3 text-xs", children: [
-      /* @__PURE__ */ jsxs74("div", { className: "thread-graph-turn-footer-runtime flex min-w-0 flex-wrap items-center gap-2", children: [
-        active && turn.status !== "recovering" ? /* @__PURE__ */ jsx84(TranscriptAgentByline, { size: "small" }) : null,
-        active && turn.status !== "recovering" && waitingForWake ? /* @__PURE__ */ jsx84("span", { className: "thread-wait-mark", role: "status", "aria-label": translate("chat.waitingForWake"), title: translate("chat.waitingForWake"), children: /* @__PURE__ */ jsx84(Hourglass2, { "aria-hidden": "true" }) }) : active && turn.status !== "recovering" && backgroundAgentCount > 0 ? /* @__PURE__ */ jsxs74(
+    return /* @__PURE__ */ jsxs75("div", { ref: setClockElement, className: "thread-graph-turn-footer flex w-full items-center justify-between gap-3 text-xs", children: [
+      /* @__PURE__ */ jsxs75("div", { className: "thread-graph-turn-footer-runtime flex min-w-0 flex-wrap items-center gap-2", children: [
+        active && turn.status !== "recovering" ? /* @__PURE__ */ jsx85(TranscriptAgentByline, { size: "small" }) : null,
+        active && turn.status !== "recovering" && waitingForWake ? /* @__PURE__ */ jsx85("span", { className: "thread-wait-mark", role: "status", "aria-label": translate("chat.waitingForWake"), title: translate("chat.waitingForWake"), children: /* @__PURE__ */ jsx85(Hourglass2, { "aria-hidden": "true" }) }) : active && turn.status !== "recovering" && backgroundAgentCount > 0 ? /* @__PURE__ */ jsxs75(
           "span",
           {
             className: "thread-background-agent-status",
@@ -25376,107 +25460,29 @@ function TurnStatusBar({
             "aria-label": translate("chat.backgroundAgentsRunning", { count: backgroundAgentCount }),
             title: translate("chat.backgroundAgentsRunning", { count: backgroundAgentCount }),
             children: [
-              /* @__PURE__ */ jsx84(Bot4, { "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx84("b", { children: backgroundAgentCount })
+              /* @__PURE__ */ jsx85(Bot4, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx85("b", { children: backgroundAgentCount })
             ]
           }
-        ) : active && turn.status !== "recovering" ? /* @__PURE__ */ jsx84(ProgressIndicator, { age: progressAge, at: effectiveLastActivityAt, refreshing }) : /* @__PURE__ */ jsx84(TurnStatusIndicator, { status: turn.status }),
+        ) : active && turn.status !== "recovering" ? /* @__PURE__ */ jsx85(ProgressIndicator, { age: progressAge, at: effectiveLastActivityAt, refreshing }) : /* @__PURE__ */ jsx85(TurnStatusIndicator, { status: turn.status }),
         active && turn.status !== "recovering" ? notificationControl : null,
-        /* @__PURE__ */ jsx84(TurnUsageInline, { turn })
+        /* @__PURE__ */ jsx85(TurnUsageInline, { turn })
       ] }),
-      /* @__PURE__ */ jsx84("div", { className: "thread-graph-turn-footer-meta timeline-meta-text flex min-w-0 shrink items-center justify-end gap-1 whitespace-nowrap", children: elapsedLabel2 ? /* @__PURE__ */ jsx84("span", { "aria-label": translate("chat.runningFor", { value1: elapsedLabel2 }), children: elapsedLabel2 }) : null })
+      /* @__PURE__ */ jsx85("div", { className: "thread-graph-turn-footer-meta timeline-meta-text flex min-w-0 shrink items-center justify-end gap-1 whitespace-nowrap", children: elapsedLabel2 ? /* @__PURE__ */ jsx85("span", { "aria-label": translate("chat.runningFor", { value1: elapsedLabel2 }), children: elapsedLabel2 }) : null })
     ] });
   }
   const title = `${label} \xB7 ${runtimeSummary}`;
-  return /* @__PURE__ */ jsxs74(
+  return /* @__PURE__ */ jsxs75(
     "span",
     {
       className: `inline-flex min-w-0 items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] sm:text-[11px] ${toneClassName}`,
       title,
       children: [
-        /* @__PURE__ */ jsx84(TurnStatusIndicator, { status: turn.status }),
-        /* @__PURE__ */ jsx84("span", { className: "timeline-meta-text min-w-0 truncate", children: runtimeSummary })
+        /* @__PURE__ */ jsx85(TurnStatusIndicator, { status: turn.status }),
+        /* @__PURE__ */ jsx85("span", { className: "timeline-meta-text min-w-0 truncate", children: runtimeSummary })
       ]
     }
   );
-}
-
-// src/components/timeline/TurnModels.tsx
-import { useRef as useRef49, useState as useState64 } from "react";
-import { Repeat as Repeat2 } from "lucide-react";
-import { jsx as jsx85, jsxs as jsxs75 } from "react/jsx-runtime";
-function shortModelName(model) {
-  const parts = model.split("-").filter(Boolean);
-  if (parts.length < 2) return model;
-  const words = [];
-  for (const part of parts.slice(1)) {
-    if (/^\d{8}$/.test(part)) continue;
-    const previous = words.at(-1);
-    if (previous && /^\d+(\.\d+)*$/.test(part) && /^\d+(\.\d+)*$/.test(previous)) words[words.length - 1] = `${previous}.${part}`;
-    else words.push(part);
-  }
-  return words.length ? words.join(" ") : model;
-}
-function TurnModels({ turn }) {
-  useI18n();
-  const [open, setOpen] = useState64(false);
-  const openAtPointerDown = useRef49(false);
-  const model = knownTurnModel(turn);
-  const effort = turn.reasoningEffort?.trim();
-  const suffix = effort ? ` \xB7 ${effort}` : "";
-  const runs = (turn.tokenUsage?.models ?? []).filter((run) => run.model && run.model !== "<synthetic>" && run.calls > 0);
-  if (runs.length < 2) {
-    return model ? /* @__PURE__ */ jsxs75("span", { className: "thread-turn-head-model", title: model, children: [
-      shortModelName(model),
-      suffix
-    ] }) : null;
-  }
-  const sequence = runs.map((run) => shortModelName(run.model)).join(" \u2192 ");
-  return /* @__PURE__ */ jsxs75(Tooltip, { open, onOpenChange: setOpen, children: [
-    /* @__PURE__ */ jsx85(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx85(
-      "button",
-      {
-        type: "button",
-        className: "thread-turn-head-model thread-turn-head-models",
-        "aria-expanded": open,
-        "aria-label": translate("chat.turnModelsShow", { models: sequence }),
-        onPointerDown: () => {
-          openAtPointerDown.current = open;
-        },
-        onClick: (event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          const pointer = event.detail !== 0;
-          setOpen((current) => !(pointer ? openAtPointerDown.current : current));
-        },
-        children: /* @__PURE__ */ jsxs75("span", { children: [
-          sequence,
-          suffix
-        ] })
-      }
-    ) }),
-    /* @__PURE__ */ jsxs75(
-      TooltipContent,
-      {
-        side: "top",
-        sideOffset: 6,
-        collisionPadding: 12,
-        className: "thread-usage-details thread-turn-models-details",
-        style: { zIndex: 80, maxWidth: "min(320px, calc(100vw - 24px))" },
-        children: [
-          /* @__PURE__ */ jsxs75("div", { style: { display: "flex", gap: 8, alignItems: "center", marginBottom: 6 }, children: [
-            /* @__PURE__ */ jsx85(Repeat2, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx85("span", { children: translate("chat.turnModelsTitle") })
-          ] }),
-          /* @__PURE__ */ jsx85("ol", { style: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: "4px 12px", margin: 0, padding: 0, listStyle: "none", fontVariantNumeric: "tabular-nums" }, children: runs.map((run, index) => /* @__PURE__ */ jsxs75("li", { style: { display: "contents" }, children: [
-            /* @__PURE__ */ jsx85("span", { title: run.model, style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: shortModelName(run.model) }),
-            /* @__PURE__ */ jsx85("span", { style: { textAlign: "right" }, children: translate("chat.speedRequestsValue", { count: run.calls }) })
-          ] }, `${index}-${run.model}`)) }),
-          /* @__PURE__ */ jsx85("p", { style: { margin: "8px 0 0", fontSize: 11, lineHeight: 1.45, opacity: 0.75 }, children: translate("chat.turnModelsNote") })
-        ]
-      }
-    )
-  ] });
 }
 
 // src/components/timeline/TurnHead.tsx
@@ -40738,6 +40744,7 @@ export {
   setHostPlatform,
   setLocale,
   setPinnedThreadReadingKeys,
+  shortModelName,
   splitShown,
   squarify,
   syntaxThemeFor,

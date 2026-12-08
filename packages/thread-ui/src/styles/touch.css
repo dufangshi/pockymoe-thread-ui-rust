@@ -36,31 +36,25 @@
   [data-slot='dialog-close'] { min-width: 40px; min-height: 40px; display: grid; place-items: center; }
   /* Composer keys stay 34px and widen their touch area (composer-compact.css). */
 
-  /* Thread rows in the phone's sheets and drawer: 52px rows whose menu, ✕ and
-     agent-thread toggle are each 44×44 and side by side without overlap. */
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry { min-height: 52px; }
+  /* Thread rows in the phone's sheets and drawer: 52px rows with one 44×44 ⋯ at
+     the end (Remove from open threads is in it). The agent-thread toggle sits at
+     the end of the second line; its hit area is 44 wide and 40 tall, reaching up
+     into the title line's lower edge only at the row's end. */
+  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry { --row-controls: 44px; min-height: 52px; }
   .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .recent-thread-actions,
   .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-close { right: 0; width: 44px; height: 44px; }
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .matter-agent-toggle {
-    right: 44px; height: 44px; min-width: 40px; justify-content: center; padding: 0 4px;
+  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) :is(.matter-thread-entry > .matter-agent-toggle, .matter-agent-ghost) {
+    min-width: 40px; justify-content: center; padding: 0 4px;
   }
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .matter-thread-row { padding-right: 48px; }
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry:has(> .matter-agent-toggle) > .matter-thread-row { padding-right: 92px; }
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable > .recent-thread-actions { right: 44px; }
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable > .matter-agent-toggle { right: 88px; }
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable > .matter-thread-row { padding-right: 92px; }
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable:has(> .matter-agent-toggle) > .matter-thread-row { padding-right: 132px; }
-  /* Left-handed: the row's controls move to the left edge, under the left
-     thumb; the title still reads left to right. */
+  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .matter-agent-toggle::after {
+    content: ''; position: absolute; inset: -12px -2px -8px;
+  }
+  /* Left-handed: the ⋯ moves to the left edge, under the left thumb; the title
+     still reads left to right and the count stays at its line's end. */
+  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry { --row-controls: 0px; }
   .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .recent-thread-actions,
   .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-close { right: auto; left: 0; }
-  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .matter-agent-toggle { right: auto; left: 44px; }
-  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable > .recent-thread-actions { right: auto; left: 44px; }
-  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable > .matter-agent-toggle { right: auto; left: 88px; }
-  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .matter-thread-row { padding-right: 10px; padding-left: 52px; }
-  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry:has(> .matter-agent-toggle) > .matter-thread-row,
-  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable > .matter-thread-row { padding-right: 10px; padding-left: 96px; }
-  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry.is-closable:has(> .matter-agent-toggle) > .matter-thread-row { padding-right: 10px; padding-left: 136px; }
+  .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .matter-thread-row:not(#_) { padding-left: 52px; }
   /* Section headings and their + are finger-sized too. */
   .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-section-heading { height: 44px; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-section-add :is(button, a) { width: 40px; height: 40px; border-radius: 10px; }

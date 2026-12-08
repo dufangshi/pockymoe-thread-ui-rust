@@ -72,6 +72,12 @@ export interface ThreadMenuContext {
   tab?: { close: () => void; closeOthers?: (() => void) | undefined; closeRight?: (() => void) | undefined } | undefined;
 }
 
+/** What a row's ⋯ menu adds for that row: an open conversation in a phone's
+    drawer is taken off the list from its menu (the row has no ✕ of its own). */
+export interface ThreadRowActions {
+  close?: (() => void) | undefined;
+}
+
 export interface WorkbenchThread {
   key: string;
   title: string;
@@ -203,8 +209,9 @@ export interface MatterWorkbenchOptions {
   /** Optional site-wide inbox trigger rendered next to the notification bell. */
   inboxSlot?: ReactNode;
   /** A thread's menu: its ⋯ button in a row, or, with `context`, the same menu
-      opened where the thread was right-clicked (a tab or a row). */
-  renderThreadMenu?: (thread: WorkbenchThread, context?: ThreadMenuContext) => ReactNode;
+      opened where the thread was right-clicked (a tab or a row). `row` adds the
+      row's own items (Remove from open threads). */
+  renderThreadMenu?: (thread: WorkbenchThread, context?: ThreadMenuContext, row?: ThreadRowActions) => ReactNode;
 }
 
 export interface MatterWorkbenchProps {
@@ -896,8 +903,13 @@ export function MatterWorkbench({
   }, [agentsOpen]);
   const renderThread = (thread: WorkbenchThread, activity = threadGroupActivity(thread), agents?: { total: number; running: number; open: boolean }, onClose?: () => void, place?: string) => {
     const isOpening = Boolean(o.openingKey && thread.key === o.openingKey);
+    const meta = thread.draft && thread.key !== o.currentKey ? { draft: true, text: thread.draft }
+      : thread.subtitle && thread.subtitle !== place ? { draft: false, text: thread.subtitle } : null;
+    // Closing an open conversation lives in its ⋯ menu; only a host without
+    // thread menus keeps a ✕ on the row.
+    const closeButton = onClose && !o.renderThreadMenu;
     return (
-    <div key={thread.key} className={`matter-thread-entry ${onClose ? 'is-closable' : ''}`}>
+    <div key={thread.key} className={`matter-thread-entry ${closeButton ? 'is-closable' : ''}`}>
     <a
       href={thread.href}
       onClick={(e) => {
@@ -933,10 +945,14 @@ export function MatterWorkbench({
       <span className="matter-thread-copy">
         <span>{thread.title}</span>
         {/* An unsent prompt takes the subtitle's place, so it is not forgotten.
-            Under "This workspace" the workspace's name would repeat on every row. */}
-        {thread.draft && thread.key !== o.currentKey
-          ? <small className="matter-thread-draft"><b>{translate('workbench.draftLabel')}</b>{thread.draft}</small>
-          : thread.subtitle && thread.subtitle !== place ? <small>{thread.subtitle}</small> : null}
+            Under "This workspace" the workspace's name would repeat on every row.
+            The agent-thread count sits at the end of this second line, never on
+            the title's: an invisible copy of it holds its room here, and the
+            real button (a sibling, since a link cannot hold one) lies over it. */}
+        {meta || agents ? <small className={meta?.draft ? 'matter-thread-draft' : undefined}>
+          {meta?.draft && <b>{translate('workbench.draftLabel')}</b>}{meta && <span className="matter-thread-meta">{meta.text}</span>}
+          {agents && <span className="matter-agent-ghost" aria-hidden="true"><Bot /><span>{agents.total}</span><ChevronRight /></span>}
+        </small> : null}
       </span>
     </a>
     {agents && <button type="button" className="matter-agent-toggle" aria-expanded={agents.open} data-running={agents.running > 0 || undefined}
@@ -950,8 +966,8 @@ export function MatterWorkbench({
       }}>
       <Bot aria-hidden="true" /><span>{agents.total}</span><ChevronRight className="matter-agent-toggle-chevron" aria-hidden="true" />
     </button>}
-    {o.renderThreadMenu?.(thread)}
-    {onClose && <button type="button" className="matter-thread-close" aria-label={translate('workbench.closeTab', { title: thread.title })}
+    {o.renderThreadMenu?.(thread, undefined, onClose ? { close: onClose } : undefined)}
+    {closeButton && <button type="button" className="matter-thread-close" aria-label={translate('workbench.closeTab', { title: thread.title })}
       title={translate('workbench.closeTab', { title: thread.title })} onClick={onClose}><X aria-hidden="true" /></button>}
     </div>
     );

@@ -192,7 +192,7 @@ export {
   type AppShellNavigationMenuProps,
   type AppShellSettingsDialogProps,
 } from './app-shell/AppShellNavigation';
-export type { MatterWorkbenchOptions, ThreadMenuContext, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
+export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
 export { MatterWorkbench } from './components/MatterWorkbench';
 export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } from './components/threadMap/types';
 export { ThreadMap } from './components/threadMap/ThreadMap';

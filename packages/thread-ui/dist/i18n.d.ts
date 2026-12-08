@@ -2479,6 +2479,7 @@ declare const en: {
     readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
     readonly "workbench.closeTab": "Close {{title}}";
     readonly "workbench.closeThisTab": "Close tab";
+    readonly "workbench.removeFromOpenThreads": "Remove from open threads";
     readonly "workbench.closeOtherTabs": "Close other tabs";
     readonly "workbench.closeTabsToTheRight": "Close tabs to the right";
     readonly "workbench.agentThreadsRunningShort": "Agent threads running";
@@ -13434,6 +13435,7 @@ declare const zhCN: {
     "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
     "workbench.closeTab": "关闭 {{title}}";
     "workbench.closeThisTab": "关闭标签";
+    "workbench.removeFromOpenThreads": "移出打开的线程";
     "workbench.closeOtherTabs": "关闭其他标签";
     "workbench.closeTabsToTheRight": "关闭右侧标签";
     "workbench.agentThreadsRunningShort": "智能体线程运行中";
@@ -21498,6 +21500,7 @@ declare const resources: {
         readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
         readonly "workbench.closeTab": "Close {{title}}";
         readonly "workbench.closeThisTab": "Close tab";
+        readonly "workbench.removeFromOpenThreads": "Remove from open threads";
         readonly "workbench.closeOtherTabs": "Close other tabs";
         readonly "workbench.closeTabsToTheRight": "Close tabs to the right";
         readonly "workbench.agentThreadsRunningShort": "Agent threads running";
@@ -32452,6 +32455,7 @@ declare const resources: {
         "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
         "workbench.closeTab": "关闭 {{title}}";
         "workbench.closeThisTab": "关闭标签";
+        "workbench.removeFromOpenThreads": "移出打开的线程";
         "workbench.closeOtherTabs": "关闭其他标签";
         "workbench.closeTabsToTheRight": "关闭右侧标签";
         "workbench.agentThreadsRunningShort": "智能体线程运行中";

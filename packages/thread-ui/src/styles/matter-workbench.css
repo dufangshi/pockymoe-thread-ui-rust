@@ -383,17 +383,33 @@
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-row { gap: 8px; margin: 1px 0; padding: 4px 8px; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-copy { gap: 0; line-height: 16px; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-copy small { line-height: 14px; }
-  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry > .matter-thread-row { padding-right: 24px; }
-  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:has(> .matter-agent-toggle) > .matter-thread-row { padding-right: 58px; }
-  .thread-ui-shell .matter-workbench .matter-sidebar .matter-agent-toggle { right: 24px; height: 22px; }
+  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry { --row-inset: 8px; --row-controls: 24px; --row-line2: 8px; --row-overlay: 24px; }
+  .thread-ui-shell .matter-workbench .matter-sidebar .matter-agent-toggle { height: 16px; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry > .recent-thread-actions { right: 2px; width: 22px; height: 26px; }
+  /* A two-line row keeps its ⋯ on the title's line, clear of the agent count. */
+  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:has(> .matter-thread-row small) > .recent-thread-actions {
+    top: calc(50% - var(--row-line2)); height: 20px; transform: translateY(-50%);
+  }
 }
+/* With a mouse the ⋯ takes no room at rest: it shows over the row's end on
+   hover, keyboard focus, an open menu or the current row, and the title fades
+   out under it rather than shortening. */
 @media (min-width: 640px) and (hover: hover) {
+  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry { --row-controls: 0px; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry > .recent-thread-actions { opacity: 0; transition: opacity 120ms; }
-  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:is(:hover, :has(:focus-visible)) > .recent-thread-actions,
-  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry > .recent-thread-actions[aria-expanded='true'] { opacity: 1; }
+  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:is(:hover, :has(:focus-visible), :has(> [aria-expanded='true']), :has(> .matter-thread-row[aria-current='page'])) > .recent-thread-actions { opacity: 1; }
+  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:is(:hover, :has(:focus-visible), :has(> [aria-expanded='true']), :has(> .matter-thread-row[aria-current='page'])):has(> .recent-thread-actions) .matter-thread-copy > span:first-child {
+    --row-fade-end: calc(var(--row-overlay) - var(--row-inset) + 1px);
+    -webkit-mask-image: linear-gradient(to left, transparent var(--row-fade-end), #000 calc(var(--row-fade-end) + 14px));
+    mask-image: linear-gradient(to left, transparent var(--row-fade-end), #000 calc(var(--row-fade-end) + 14px));
+  }
 }
 .matter-sidebar-scroll {
+  /* Positioned, so it clips everything inside it: an absolutely placed child
+     (a visually hidden label, a hit area) would otherwise be placed against the
+     sidebar and, further down the list than the sidebar is tall, let the whole
+     sidebar scroll as well (the phone drawer's second scroll). */
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -1181,15 +1197,35 @@
 @media (prefers-reduced-transparency: reduce) {
   .thread-pane-switch { background: var(--theme-panel); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
-.matter-thread-entry { display: flex; align-items: center; min-width: 0; position: relative; }
-.matter-thread-entry > .matter-thread-row { flex: 1; min-width: 0; padding-right: 32px; }
+/* A thread row. The link fills the entry and the title gets the whole first
+   line: the agent-thread count sits at the end of the second line, and the ⋯
+   menu lies over the row's end (always on touch, which keeps room for it; on
+   hover, focus or selection with a mouse, over a fading title end).
+   --row-inset     the link's own end padding (a pack may change it);
+   --row-controls  room kept at the end for always-shown controls (layout's);
+   --row-line2     how far the second line's middle sits below the row's
+                   (half the title's line height plus the lines' gap);
+   --row-overlay   from the row's end to the far edge of the hover ⋯. */
+.matter-thread-entry {
+  --row-inset: 10px; --row-controls: 32px; --row-line2: 9.5px; --row-overlay: 31px;
+  display: flex; align-items: center; min-width: 0; position: relative;
+}
+.matter-thread-entry > .matter-thread-row { flex: 1; min-width: 0; }
+.matter-thread-entry > .matter-thread-row:not(#_) { padding-right: calc(var(--row-inset) + var(--row-controls)); }
+.matter-thread-entry .matter-thread-copy { flex: 1; }
 .matter-thread-entry > .recent-thread-actions { position: absolute; right: 3px; }
-/* An open conversation in a phone's drawer: ✕ at the end takes it off the list;
-   its menu and agent count move left to make room. */
-.thread-ui-shell .matter-workbench .matter-thread-entry.is-closable > .matter-thread-row { padding-right: 72px; }
-.thread-ui-shell .matter-workbench .matter-thread-entry.is-closable:has(> .matter-agent-toggle) > .matter-thread-row { padding-right: 108px; }
-.thread-ui-shell .matter-workbench .matter-thread-entry.is-closable > .recent-thread-actions { right: 37px; }
-.thread-ui-shell .matter-workbench .matter-thread-entry.is-closable > .matter-agent-toggle { right: 72px; }
+/* The second line: the subtitle (or a draft) shortens before the count's room. */
+.matter-thread-copy small:has(> .matter-agent-ghost) { display: flex; align-items: center; gap: 6px; }
+.matter-thread-copy small > :is(b, .matter-agent-ghost) { flex: none; }
+.matter-thread-copy small > .matter-thread-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.matter-agent-ghost {
+  display: inline-flex; align-items: center; gap: 1px; margin-left: auto; padding: 0 2px; visibility: hidden;
+  font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.matter-agent-ghost > svg { width: 13px; height: 13px; }
+.matter-agent-ghost > span { margin-left: 1px; }
+.matter-agent-ghost > svg:last-child { width: 10px; height: 10px; }
+/* A host without thread menus: ✕ takes the ⋯'s place to close an open conversation. */
 .thread-ui-shell .matter-workbench .matter-thread-close {
   position: absolute; right: 3px; display: grid; place-items: center; width: 32px; height: 36px;
   border: 0; border-radius: 7px; background: transparent; color: var(--theme-fg-muted);
@@ -1209,11 +1245,12 @@
 .matter-drawer-foot > :is(a, button) > svg { width: 20px; height: 20px; }
 .thread-ui-shell .matter-workbench .matter-drawer-foot > .matter-sidebar-host-actions { margin-left: auto; padding: 0; }
 /* A conversation's agent threads: a small robot and the count of all of them
-   (closed ones too) inside its row, left of its menu; they open under the row,
-   on a guide line. It reads like the row's other metadata, in the soft text colour. */
-.matter-thread-entry:has(> .matter-agent-toggle) > .matter-thread-row { padding-right: 70px; }
+   (closed ones too) at the end of its row's second line, over the room the
+   invisible copy in that line keeps; they open under the row, on a guide line.
+   It reads like the row's other metadata, in the soft text colour. */
 .thread-ui-shell .matter-workbench .matter-agent-toggle {
-  position: absolute; right: 34px; display: inline-flex; align-items: center; gap: 1px; height: 22px; padding: 0 2px;
+  position: absolute; right: calc(1px + var(--row-inset) + var(--row-controls)); top: calc(50% + var(--row-line2)); transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: 1px; height: 20px; padding: 0 2px;
   border: 0; border-radius: 4px; background: transparent; color: var(--theme-fg-soft, var(--theme-fg));
   font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1;
 }

@@ -76,6 +76,7 @@ export const workbenchZhCN = {
   "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认",
   "workbench.closeTab": "关闭 {{title}}",
   "workbench.closeThisTab": "关闭标签",
+  "workbench.removeFromOpenThreads": "移出打开的线程",
   "workbench.closeOtherTabs": "关闭其他标签",
   "workbench.closeTabsToTheRight": "关闭右侧标签",
   "workbench.agentThreadsRunningShort": "智能体线程运行中",

@@ -99,10 +99,48 @@ describe('phone top bar without the dock', () => {
     expect(drawer().querySelector('[data-testid="workspace-threads"]')).not.toBeNull();
     expect(drawer().querySelector('[data-testid="recent-chats"]')).toBeNull();
     expect(drawer().querySelector('.matter-sidebar-recents.is-folded')).not.toBeNull();
-    // ✕ takes a conversation off the list without leaving the current one.
+    // Without a host menu, ✕ takes a conversation off the list without leaving the current one.
     act(() => list.querySelector<HTMLButtonElement>('button.matter-thread-close[aria-label="Close B"]')!.click());
     expect(onCloseTab).toHaveBeenCalledWith('local:b');
     expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('puts closing an open conversation in its row menu, with no ✕ beside it', () => {
+    localStorage.clear();
+    const onCloseTab = vi.fn();
+    const rows: Array<{ key: string; close?: () => void }> = [];
+    const open = [thread('a'), { ...thread('b'), key: 'local:b' }];
+    options = { ...baseOptions, onCloseTab, openTabs: open, threads: [thread('x')], workspaceThreads: [thread('a'), thread('c')],
+      renderThreadMenu: (item, context, row) => { if (!context) rows.push({ key: item.key, ...(row?.close ? { close: row.close } : {}) }); return <button type="button" className="recent-thread-actions">⋯</button>; } };
+    render();
+    const list = drawer().querySelector('[data-testid="open-conversations"]')!;
+    expect(list.querySelector('.matter-thread-close')).toBeNull();
+    expect(list.querySelectorAll('.matter-thread-entry.is-closable')).toHaveLength(0);
+    // Only the open conversations' menus can close; the other lists' rows cannot.
+    const closable = rows.filter(row => row.close).map(row => row.key);
+    expect(closable).toContain('local:b');
+    expect(closable).not.toContain('c');
+    act(() => rows.find(row => row.key === 'local:b')!.close!());
+    expect(onCloseTab).toHaveBeenCalledWith('local:b');
+  });
+
+  it('keeps the agent-thread count off the title line, at the end of the second', () => {
+    localStorage.clear();
+    const agent = (key: string) => ({ ...thread(key), rootKey: 'local:root', parentKey: 'local:root' });
+    const root = { ...thread('root'), key: 'local:root' };
+    options = { ...baseOptions, threads: [], workspaceThreads: [root, agent('w1'), agent('w2')] };
+    render();
+    const entry = drawer().querySelector('[data-testid="workspace-threads"] .matter-thread-entry')!;
+    const copy = entry.querySelector('.matter-thread-copy')!;
+    // The title is alone on its line; the second line holds the place of the count.
+    expect(copy.children[0]!.tagName).toBe('SPAN');
+    const second = copy.querySelector(':scope > small')!;
+    expect(second.querySelector('.matter-agent-ghost')?.getAttribute('aria-hidden')).toBe('true');
+    expect(second.querySelector('.matter-agent-ghost')?.textContent).toBe('2');
+    // The real toggle stays a labelled button outside the link.
+    const toggle = entry.querySelector<HTMLButtonElement>(':scope > .matter-agent-toggle')!;
+    expect(toggle.getAttribute('aria-label')).toContain('2');
+    expect(entry.querySelector('a .matter-agent-toggle')).toBeNull();
   });
 
   it('follows a live theme feature switch', async () => {

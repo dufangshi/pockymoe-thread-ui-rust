@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalFocus } from './menu/useModalFocus';
 import { ErrorMark } from './copy/ErrorMark';
+import { promptLayerRoot, usePromptGeneration } from './layers/promptLayer';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -22,6 +23,8 @@ interface ConfirmDialogProps {
   cancelLabel?: string;
   /** `primary` for a confirmation that destroys nothing (docs/ui-principles.md §11). */
   tone?: 'danger' | 'primary';
+  /** An action already running waits for the answer: draw it in the prompt layer (§4). */
+  prompt?: boolean;
 }
 
 export function ConfirmDialog({
@@ -38,8 +41,10 @@ export function ConfirmDialog({
   onSecondary,
   cancelLabel,
   tone = 'danger',
+  prompt = false,
 }: ConfirmDialogProps) {
   useI18n();
+  const generation = usePromptGeneration(prompt);
   const windowRef = useRef<HTMLDivElement>(null);
   // Focus starts on Cancel; Esc cancels unless the action is running.
   useModalFocus(windowRef, open, busy ? undefined : onCancel, '[data-initial-focus]');
@@ -65,6 +70,8 @@ export function ConfirmDialog({
         />
         <DialogPrimitive.Content
           asChild
+          // A prompt is mounted again when a window opened after it, to stay on top.
+          key={generation}
           onOpenAutoFocus={event => {
             event.preventDefault();
             const target = windowRef.current?.querySelector<HTMLElement>('[data-initial-focus]:not(:disabled)');
@@ -138,6 +145,6 @@ export function ConfirmDialog({
         </DialogPrimitive.Content>
       </div>
     </DialogPrimitive.Root>,
-    document.body,
+    prompt ? promptLayerRoot() : document.body,
   );
 }

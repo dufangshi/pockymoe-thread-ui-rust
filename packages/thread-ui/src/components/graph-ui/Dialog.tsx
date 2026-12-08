@@ -1,8 +1,9 @@
 import { translate, useI18n } from '../../i18n';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { XIcon } from 'lucide-react';
-import type { ComponentProps } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { cn } from './utils';
+import { inPromptLayer, promptGeneration, promptLayerRoot, usePromptGeneration } from '../layers/promptLayer';
 
 function Dialog({ ...props }: ComponentProps<typeof DialogPrimitive.Root>) {
   const { locale: i18nLocale } = useI18n();
@@ -50,7 +51,9 @@ function DialogOverlay({
 function hasOpenConfirmDialog(target?: EventTarget | null) {
   return typeof document !== 'undefined' && Boolean(
     document.querySelector('[data-confirm-dialog]')
-    || (target instanceof Element && target.closest('[data-confirm-dialog]')),
+    || (target instanceof Element && target.closest('[data-confirm-dialog]'))
+    // Using a prompt (docs/ui-principles.md §4) never closes a window under it.
+    || inPromptLayer(target),
   );
 }
 
@@ -63,48 +66,67 @@ function DialogContent({
   onFocusOutside,
   onInteractOutside,
   onEscapeKeyDown,
+  onCloseAutoFocus,
+  prompt = false,
   ...props
 }: ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
   overlayClassName?: string;
+  /**
+   * A window an action already running waits for (unlock, re-verification,
+   * grant review): drawn in the prompt layer above every other window, and
+   * kept the newest focus trap and Esc target (docs/ui-principles.md §4).
+   */
+  prompt?: boolean;
 }) {
   const { locale: i18nLocale } = useI18n();
+  const generation = usePromptGeneration(prompt);
+  const [container] = useState(() => (prompt && typeof document !== 'undefined' ? promptLayerRoot() : undefined));
+  // A prompt is the top window: a confirmation under it is not a reason to keep it open.
+  const guarded = (target?: EventTarget | null) => !prompt && hasOpenConfirmDialog(target);
   return (
-    <DialogPortal data-slot="dialog-portal">
+    <DialogPortal data-slot="dialog-portal" {...(container ? { container } : {})}>
       <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Content
+        // Mounted again when a window opened after it, so it is on top again.
+        key={generation}
         data-slot="dialog-content"
         className={cn(
           'fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg',
           className,
         )}
         onPointerDownOutside={(event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onPointerDownOutside?.(event);
         }}
         onFocusOutside={(event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onFocusOutside?.(event);
         }}
         onInteractOutside={(event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onInteractOutside?.(event);
         }}
         onEscapeKeyDown={(event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onEscapeKeyDown?.(event);
+        }}
+        onCloseAutoFocus={(event) => {
+          // Mounted again above a newer window, not closed: focus stays in it.
+          if (prompt && promptGeneration() !== generation) { event.preventDefault(); return; }
+          onCloseAutoFocus?.(event);
         }}
         {...props}
       >

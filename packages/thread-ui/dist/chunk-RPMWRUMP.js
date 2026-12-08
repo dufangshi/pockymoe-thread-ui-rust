@@ -2,7 +2,121 @@ import {
   ErrorMark,
   translate,
   useI18n
-} from "./chunk-5Y7I5ZIP.js";
+} from "./chunk-XPGEK25Q.js";
+
+// src/components/layers/promptLayer.ts
+import { useSyncExternalStore } from "react";
+var PROMPT_LAYER_ATTR = "data-prompt-layer";
+var ID = "pockymoe-prompt-layer";
+var WINDOW = '[role="dialog"], [role="alertdialog"], [data-confirm-dialog]';
+var FALLBACK_Z = "2147483000";
+var generation = 0;
+var listeners = /* @__PURE__ */ new Set();
+var bump = () => {
+  generation += 1;
+  for (const listener of listeners) listener();
+};
+var hasPopover = (root) => typeof root.showPopover === "function";
+var holdsWindow = (root) => Boolean(root.querySelector(WINDOW));
+var isOpen = (root) => {
+  try {
+    return root.matches(":popover-open");
+  } catch {
+    return false;
+  }
+};
+function show(root, again = false) {
+  if (!hasPopover(root)) return;
+  try {
+    if (again && isOpen(root)) root.hidePopover();
+    if (!isOpen(root)) root.showPopover();
+  } catch {
+  }
+}
+function hide(root) {
+  if (!hasPopover(root)) return;
+  try {
+    if (isOpen(root)) root.hidePopover();
+  } catch {
+  }
+}
+function raise(root) {
+  if (document.body.lastElementChild !== root) document.body.append(root);
+  show(root, true);
+  bump();
+}
+function promptLayerRoot() {
+  const existing = document.getElementById(ID);
+  if (existing) return existing;
+  const root = document.createElement("div");
+  root.id = ID;
+  root.setAttribute(PROMPT_LAYER_ATTR, "");
+  if (hasPopover(root)) root.setAttribute("popover", "manual");
+  root.setAttribute("style", [
+    "display:block",
+    "position:fixed",
+    "inset:0 auto auto 0",
+    "width:0",
+    "height:0",
+    "margin:0",
+    "padding:0",
+    "border:0",
+    "overflow:visible",
+    "background:transparent",
+    "color:inherit",
+    "pointer-events:auto",
+    `z-index:${FALLBACK_Z}`,
+    "max-width:none",
+    "max-height:none"
+  ].join(";"));
+  document.body.append(root);
+  const sync = () => {
+    for (const child of root.children) {
+      if (child instanceof HTMLElement && child.style.getPropertyPriority("z-index") !== "important") child.style.setProperty("z-index", "auto", "important");
+    }
+    if (holdsWindow(root)) {
+      reveal();
+      show(root);
+    } else hide(root);
+  };
+  const reveal = () => {
+    if (!holdsWindow(root)) return;
+    if (root.hasAttribute("aria-hidden")) root.removeAttribute("aria-hidden");
+    if (root.hasAttribute("inert")) root.removeAttribute("inert");
+  };
+  new MutationObserver(sync).observe(root, { childList: true, subtree: true });
+  new MutationObserver(reveal).observe(root, { attributes: true, attributeFilter: ["aria-hidden", "inert"] });
+  new MutationObserver((records) => {
+    if (!holdsWindow(root)) return;
+    const opened = records.some((record) => [...record.addedNodes].some((node) => node !== root && node instanceof Element && !node.matches(".error-mark-bubble") && (node.matches(WINDOW) || Boolean(node.querySelector(WINDOW)))));
+    if (opened) window.setTimeout(() => {
+      if (holdsWindow(root) && !inPromptLayer(document.activeElement)) raise(root);
+    }, 0);
+  }).observe(document.body, { childList: true });
+  return root;
+}
+function isPromptOpen() {
+  if (typeof document === "undefined") return false;
+  const root = document.getElementById(ID);
+  return Boolean(root && holdsWindow(root));
+}
+function inPromptLayer(node) {
+  return node instanceof Element && Boolean(node.closest(`[${PROMPT_LAYER_ATTR}]`));
+}
+var subscribe = (listener) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+var snapshot = () => generation;
+function usePromptGeneration(enabled) {
+  const value = useSyncExternalStore(subscribe, snapshot, () => 0);
+  return enabled ? value : 0;
+}
+function promptGeneration() {
+  return generation;
+}
 
 // src/components/menu/useModalFocus.ts
 import { useEffect, useRef } from "react";
@@ -17,20 +131,24 @@ function useModalFocus(windowRef, open, onClose, initial) {
     const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const visible = (element) => element.offsetParent !== null || element.getClientRects().length > 0;
     const focusables = () => [...root.querySelectorAll(FOCUSABLE)].filter(visible);
+    const underPrompt = () => !inPromptLayer(root) && isPromptOpen();
     const moveInitialFocus = () => {
-      if (root.contains(document.activeElement)) return;
+      if (root.contains(document.activeElement) || underPrompt()) return;
       const target = (initial ? root.querySelector(initial) : null) ?? focusables()[0] ?? root;
       target.focus();
     };
     moveInitialFocus();
     const frame = requestAnimationFrame(moveInitialFocus);
     const key = (event) => {
+      if (underPrompt()) return;
       const active = document.activeElement;
       const activeLayer = active && !root.contains(active) ? active.closest('[role="dialog"], [role="alertdialog"], [role="menu"]') : null;
       if (activeLayer) {
         const rootIsConfirm = Boolean(root.closest("[data-confirm-dialog]"));
         const activeIsConfirm = Boolean(activeLayer.closest("[data-confirm-dialog]"));
-        const activeIsAbove = activeIsConfirm && !rootIsConfirm || rootIsConfirm === activeIsConfirm && Boolean(root.compareDocumentPosition(activeLayer) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const rootIsPrompt = inPromptLayer(root), activeIsPrompt = inPromptLayer(activeLayer);
+        const later = Boolean(root.compareDocumentPosition(activeLayer) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const activeIsAbove = rootIsPrompt !== activeIsPrompt ? activeIsPrompt : rootIsPrompt ? later : activeIsConfirm && !rootIsConfirm || rootIsConfirm === activeIsConfirm && later;
         if (activeIsAbove) return;
       }
       if (event.key === "Escape" && document.querySelector(".error-mark-bubble")) return;
@@ -61,7 +179,7 @@ function useModalFocus(windowRef, open, onClose, initial) {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("keydown", key, true);
-      if (before?.isConnected) before.focus({ preventScroll: true });
+      if (before?.isConnected && (!underPrompt() || inPromptLayer(before))) before.focus({ preventScroll: true });
     };
   }, [windowRef, open, initial]);
 }
@@ -84,9 +202,11 @@ function ConfirmDialog({
   secondaryLabel,
   onSecondary,
   cancelLabel,
-  tone = "danger"
+  tone = "danger",
+  prompt = false
 }) {
   useI18n();
+  const generation2 = usePromptGeneration(prompt);
   const windowRef = useRef2(null);
   useModalFocus(windowRef, open, busy ? void 0 : onCancel, "[data-initial-focus]");
   if (!open) {
@@ -188,12 +308,13 @@ function ConfirmDialog({
                   ]
                 }
               )
-            }
+            },
+            generation2
           )
         ]
       }
     ) }),
-    document.body
+    prompt ? promptLayerRoot() : document.body
   );
 }
 
@@ -225,6 +346,7 @@ function confirmAsync({ title, description, confirmLabel, cancelLabel, tone, sig
         ConfirmDialog,
         {
           open: true,
+          prompt: true,
           title,
           description,
           confirmLabel,
@@ -354,6 +476,12 @@ function formatShortcut(shortcut) {
 }
 
 export {
+  PROMPT_LAYER_ATTR,
+  promptLayerRoot,
+  isPromptOpen,
+  inPromptLayer,
+  usePromptGeneration,
+  promptGeneration,
   useModalFocus,
   ConfirmDialog,
   confirmAsync,

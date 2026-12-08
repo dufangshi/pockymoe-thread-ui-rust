@@ -37,6 +37,7 @@ export { closeSecondaries } from './components/menu/useExclusiveSecondary';
 export { useModalFocus } from './components/menu/useModalFocus';
 export { useLongPress } from './components/menu/useLongPress';
 export { confirmAsync } from './components/menu/confirmAsync';
+export { PROMPT_LAYER_ATTR, inPromptLayer, isPromptOpen, promptLayerRoot } from './components/layers/promptLayer';
 export { StatusMark, navigationStatusLabel } from './components/StatusMark';
 export { AgentChip, useAgentArt, agentMonogram } from './components/AgentChip';
 export { displayThreadTitle, DEFAULT_THREAD_TITLE } from './components/threadTitle';

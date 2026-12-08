@@ -188,7 +188,8 @@ declare function closeSecondaries(): void;
 /**
  * A modal window's focus (see docs/ui-principles.md §4): it moves in when the
  * window opens (to `initial`, else the first control), Tab and Shift+Tab stay
- * inside, Esc closes it, and focus returns to what had it before.
+ * inside, Esc closes it, and focus returns to what had it before. While a prompt
+ * window is open above it (the prompt layer), it leaves focus and keys to it.
  */
 declare function useModalFocus(windowRef: RefObject<HTMLElement | null>, open: boolean, onClose?: () => void, initial?: string): void;
 
@@ -206,7 +207,8 @@ declare function useLongPress(onLongPress: (point: {
 };
 
 /** The app's own confirmation in place of `window.confirm` (see
-    docs/ui-principles.md §11): resolves true when confirmed. */
+    docs/ui-principles.md §11): resolves true when confirmed. The caller waits
+    for it, so it is drawn in the prompt layer, above the window that asked (§4). */
 declare function confirmAsync({ title, description, confirmLabel, cancelLabel, tone, signal }: {
     title: string;
     description: string;
@@ -216,6 +218,30 @@ declare function confirmAsync({ title, description, confirmLabel, cancelLabel, t
     /** Cancel a native preflight that was aborted in another window. */
     signal?: AbortSignal;
 }): Promise<boolean>;
+
+/**
+ * The prompt layer (docs/ui-principles.md §4 "层级"): a window that an action
+ * already running waits for (unlock, re-verification, grant review,
+ * `confirmAsync`) renders here, above every window, sheet, menu, popover and the
+ * tour, so the window that started the action can never cover it.
+ *
+ * One element at the end of <body>, on the browser's top layer as a manual
+ * popover (above any z-index, including top-layer menus), with a z-index
+ * fallback where popovers are missing. While it holds a window:
+ * - a window or menu that opens later is drawn under it; if it took focus,
+ *   the prompt's window is mounted again so Radix's focus trap and Esc stack
+ *   put it back on top;
+ * - other windows' focus traps and Esc handlers yield to it (`isPromptOpen`);
+ * - `aria-hidden`/`inert` that another modal sets on the layer is taken off;
+ * - among prompts, the newest is on top (document order, not z-index).
+ */
+declare const PROMPT_LAYER_ATTR = "data-prompt-layer";
+/** The layer's element, created on first use. Portal prompt windows into it. */
+declare function promptLayerRoot(): HTMLElement;
+/** True while a prompt window is open: windows under it leave keys and focus alone. */
+declare function isPromptOpen(): boolean;
+/** Whether a node is in the prompt layer. */
+declare function inPromptLayer(node: EventTarget | null | undefined): boolean;
 
 /** What each navigation status is called (see docs/ui-principles.md §6). */
 declare function navigationStatusLabel(status: string): string;
@@ -1160,8 +1186,10 @@ interface ConfirmDialogProps {
     cancelLabel?: string;
     /** `primary` for a confirmation that destroys nothing (docs/ui-principles.md §11). */
     tone?: 'danger' | 'primary';
+    /** An action already running waits for the answer: draw it in the prompt layer (§4). */
+    prompt?: boolean;
 }
-declare function ConfirmDialog({ open, title, description, confirmLabel, busyLabel, busy, error, onCancel, onConfirm, secondaryLabel, onSecondary, cancelLabel, tone, }: ConfirmDialogProps): react.ReactPortal | null;
+declare function ConfirmDialog({ open, title, description, confirmLabel, busyLabel, busy, error, onCancel, onConfirm, secondaryLabel, onSecondary, cancelLabel, tone, prompt, }: ConfirmDialogProps): react.ReactPortal | null;
 
 /** A page opened before a deployment asks for a build chunk that no longer exists. */
 declare function isStaleBuildError(error: unknown): boolean;
@@ -1683,9 +1711,15 @@ declare function PublicTranscript({ snapshot }: {
 }): react.JSX.Element;
 
 declare function Dialog({ ...props }: ComponentProps<typeof DialogPrimitive.Root>): react.JSX.Element;
-declare function DialogContent({ children, className, showCloseButton, overlayClassName, onPointerDownOutside, onFocusOutside, onInteractOutside, onEscapeKeyDown, ...props }: ComponentProps<typeof DialogPrimitive.Content> & {
+declare function DialogContent({ children, className, showCloseButton, overlayClassName, onPointerDownOutside, onFocusOutside, onInteractOutside, onEscapeKeyDown, onCloseAutoFocus, prompt, ...props }: ComponentProps<typeof DialogPrimitive.Content> & {
     showCloseButton?: boolean;
     overlayClassName?: string;
+    /**
+     * A window an action already running waits for (unlock, re-verification,
+     * grant review): drawn in the prompt layer above every other window, and
+     * kept the newest focus trap and Esc target (docs/ui-principles.md §4).
+     */
+    prompt?: boolean;
 }): react.JSX.Element;
 declare function DialogHeader({ className, ...props }: ComponentProps<'div'>): react.JSX.Element;
 declare function DialogTitle({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>): react.JSX.Element;
@@ -1873,4 +1907,4 @@ declare const ImageDiagnosisProvider: react.Provider<ImageFailureDiagnoser | und
  * Electron's rendering gate is separate from visibility so activity stays live. */
 declare function useVisibleClock(enabled: boolean, interval?: number, element?: Element | null): number;
 
-export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, ErrorMark, ExportTranscriptDialog, GraphChatThreadChatPanel, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PathChip, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TurnNotificationButton, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, createWorkspacePathResolver, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, isAcpAgentKey, isMacPlatform, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, matchesModKey, matchesSendModKey, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, peekThreadReadingState, prepareWorkspaceDocumentUnloadApproval, relativeWorkspacePath, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, setPinnedThreadReadingKeys, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppShellNav, useCopy, useDevicePlugins, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useVisibleClock, useWorkbenchPresentation };
+export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, ErrorMark, ExportTranscriptDialog, GraphChatThreadChatPanel, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PROMPT_LAYER_ATTR, PathChip, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TurnNotificationButton, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, createWorkspacePathResolver, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, inPromptLayer, isAcpAgentKey, isMacPlatform, isPromptOpen, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, matchesModKey, matchesSendModKey, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, peekThreadReadingState, prepareWorkspaceDocumentUnloadApproval, promptLayerRoot, relativeWorkspacePath, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, setPinnedThreadReadingKeys, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppShellNav, useCopy, useDevicePlugins, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useVisibleClock, useWorkbenchPresentation };

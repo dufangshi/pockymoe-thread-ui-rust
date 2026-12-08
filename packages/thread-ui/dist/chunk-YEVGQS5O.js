@@ -1,14 +1,18 @@
 import {
   CopyButton,
   copyText,
-  useModalFocus
-} from "./chunk-ZWERFIJS.js";
+  inPromptLayer,
+  promptGeneration,
+  promptLayerRoot,
+  useModalFocus,
+  usePromptGeneration
+} from "./chunk-RPMWRUMP.js";
 import {
   ErrorMark,
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-5Y7I5ZIP.js";
+} from "./chunk-XPGEK25Q.js";
 
 // src/components/copy/PathChip.tsx
 import { useState } from "react";
@@ -522,6 +526,7 @@ ${code}`;
 // src/components/graph-ui/Dialog.tsx
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { XIcon } from "lucide-react";
+import { useState as useState3 } from "react";
 
 // src/components/graph-ui/utils.ts
 import { clsx } from "clsx";
@@ -573,7 +578,7 @@ function DialogOverlay({
 }
 function hasOpenConfirmDialog(target) {
   return typeof document !== "undefined" && Boolean(
-    document.querySelector("[data-confirm-dialog]") || target instanceof Element && target.closest("[data-confirm-dialog]")
+    document.querySelector("[data-confirm-dialog]") || target instanceof Element && target.closest("[data-confirm-dialog]") || inPromptLayer(target)
   );
 }
 function DialogContent({
@@ -585,10 +590,15 @@ function DialogContent({
   onFocusOutside,
   onInteractOutside,
   onEscapeKeyDown,
+  onCloseAutoFocus,
+  prompt = false,
   ...props
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs4(DialogPortal, { "data-slot": "dialog-portal", children: [
+  const generation = usePromptGeneration(prompt);
+  const [container] = useState3(() => prompt && typeof document !== "undefined" ? promptLayerRoot() : void 0);
+  const guarded = (target) => !prompt && hasOpenConfirmDialog(target);
+  return /* @__PURE__ */ jsxs4(DialogPortal, { "data-slot": "dialog-portal", ...container ? { container } : {}, children: [
     /* @__PURE__ */ jsx4(DialogOverlay, { className: overlayClassName }),
     /* @__PURE__ */ jsxs4(
       DialogPrimitive.Content,
@@ -599,32 +609,39 @@ function DialogContent({
           className
         ),
         onPointerDownOutside: (event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onPointerDownOutside?.(event);
         },
         onFocusOutside: (event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onFocusOutside?.(event);
         },
         onInteractOutside: (event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onInteractOutside?.(event);
         },
         onEscapeKeyDown: (event) => {
-          if (hasOpenConfirmDialog(event.target)) {
+          if (guarded(event.target)) {
             event.preventDefault();
             return;
           }
           onEscapeKeyDown?.(event);
+        },
+        onCloseAutoFocus: (event) => {
+          if (prompt && promptGeneration() !== generation) {
+            event.preventDefault();
+            return;
+          }
+          onCloseAutoFocus?.(event);
         },
         ...props,
         children: [
@@ -641,7 +658,8 @@ function DialogContent({
             }
           ) : null
         ]
-      }
+      },
+      generation
     )
   ] });
 }
@@ -1292,9 +1310,9 @@ function RenameDialog({
 }
 
 // src/components/useTabScrollEdges.ts
-import { useLayoutEffect as useLayoutEffect2, useState as useState3 } from "react";
+import { useLayoutEffect as useLayoutEffect2, useState as useState4 } from "react";
 function useTabScrollEdges(ref) {
-  const [edges, setEdges] = useState3({ start: false, end: false });
+  const [edges, setEdges] = useState4({ start: false, end: false });
   useLayoutEffect2(() => {
     const element = ref.current;
     if (!element) return;
@@ -1409,22 +1427,22 @@ function ResizableHandle({
 }
 
 // src/components/ZoomableImage.tsx
-import { createContext as createContext2, useContext as useContext2, useEffect as useEffect2, useRef as useRef5, useState as useState5 } from "react";
+import { createContext as createContext2, useContext as useContext2, useEffect as useEffect2, useRef as useRef5, useState as useState6 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 
 // src/components/useImageViewport.ts
-import { useRef as useRef4, useState as useState4 } from "react";
+import { useRef as useRef4, useState as useState5 } from "react";
 var MIN_SCALE = 0.5;
 var MAX_SCALE = 5;
 var clamp = (scale) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 function useImageViewport() {
   const viewportRef = useRef4(null);
-  const [view, setView] = useState4({ x: 0, y: 0, scale: 1 });
+  const [view, setView] = useState5({ x: 0, y: 0, scale: 1 });
   const current = useRef4(view);
   const pointers = useRef4(/* @__PURE__ */ new Map());
   const baseline = useRef4(null);
   const moved = useRef4(false);
-  const [dragging, setDragging] = useState4(false);
+  const [dragging, setDragging] = useState5(false);
   const commit = (next) => {
     current.current = next;
     setView(next);
@@ -1529,7 +1547,7 @@ var IMAGE_LIGHTBOX_MIN_SCALE = 0.5;
 var IMAGE_LIGHTBOX_MAX_SCALE = 5;
 var IMAGE_LIGHTBOX_SCALE_STEP = 0.25;
 function useFitRatio(viewportRef) {
-  const [fit, setFit] = useState5(1);
+  const [fit, setFit] = useState6(1);
   useEffect2(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
@@ -1560,7 +1578,7 @@ function GraphWorkspaceImageLightbox({
   resolveSrc,
   gallery
 }) {
-  const [position, setPosition] = useState5(gallery?.index ?? 0);
+  const [position, setPosition] = useState6(gallery?.index ?? 0);
   const shown = gallery?.images[position];
   const src = shown?.src ?? firstSrc;
   const alt = shown?.alt ?? firstAlt;
@@ -1759,8 +1777,8 @@ function ZoomableImage({
 }) {
   const { locale: i18nLocale } = useI18n();
   const triggerRef = useRef5(null);
-  const [open, setOpen] = useState5(false);
-  const [gallery, setGallery] = useState5();
+  const [open, setOpen] = useState6(false);
+  const [gallery, setGallery] = useState6();
   const insideLink = useContext2(MarkdownImageLinkContext);
   const dimension = (value) => typeof value === "number" ? value : value && /^\d+(?:\.\d+)?%?$/.test(value) ? value.endsWith("%") ? value : Number(value) : void 0;
   const imageStyle = { width: dimension(width), height: dimension(height) };
@@ -1803,7 +1821,7 @@ function WorkspaceImagePreview({ src, alt }) {
   useI18n();
   const { viewportRef, scale, dragging, transform, reset, updateScale, handlers } = useImageViewport();
   const fit = useFitRatio(viewportRef);
-  const [open, setOpen] = useState5(false);
+  const [open, setOpen] = useState6(false);
   return /* @__PURE__ */ jsxs8("div", { className: "workspace-image-preview", children: [
     /* @__PURE__ */ jsxs8("div", { className: "workspace-image-controls", role: "toolbar", "aria-label": translate("files.imageZoomControls"), children: [
       /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => updateScale(scale - 0.25), disabled: scale <= IMAGE_LIGHTBOX_MIN_SCALE, "aria-label": translate("files.zoomOut"), children: /* @__PURE__ */ jsx9(Minus, { size: 14 }) }),
@@ -1852,14 +1870,14 @@ var schema = {
 var markdownHtmlPlugins = [rehypeRaw, [rehypeSanitize, schema]];
 
 // src/components/WorkspaceFileLink.tsx
-import { useEffect as useEffect3, useRef as useRef6, useState as useState6 } from "react";
+import { useEffect as useEffect3, useRef as useRef6, useState as useState7 } from "react";
 import { createPortal as createPortal3 } from "react-dom";
 import { Check, TriangleAlert } from "lucide-react";
 import { Fragment as Fragment3, jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
 function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-inline-link" }) {
   useI18n();
-  const [menu, setMenu] = useState6(null);
-  const [copy, setCopy] = useState6(null);
+  const [menu, setMenu] = useState7(null);
+  const [copy, setCopy] = useState7(null);
   const menuRef = useRef6(null);
   const linkRef = useRef6(null);
   const displayPath = path.startsWith("/") || /^[a-z]:/i.test(path) ? path : `./${path.replace(/^\.\//, "")}`;

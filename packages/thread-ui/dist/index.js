@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-AAMCBMEU.js";
+} from "./chunk-YTGKUQZC.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,23 +57,27 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-N2IXBATQ.js";
+} from "./chunk-YEVGQS5O.js";
 import {
   ConfirmDialog,
   CopyButton,
+  PROMPT_LAYER_ATTR,
   confirmAsync,
   copyText,
   formatShortcut,
+  inPromptLayer,
   isMacPlatform,
+  isPromptOpen,
   isRiskyPaste,
   matchesModKey,
   matchesSendModKey,
   pastedLineCount,
+  promptLayerRoot,
   readClipboardText,
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-ZWERFIJS.js";
+} from "./chunk-RPMWRUMP.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -103,7 +107,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-5Y7I5ZIP.js";
+} from "./chunk-XPGEK25Q.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -40633,6 +40637,7 @@ export {
   MatterWorkbench,
   MemoizedThreadGraphWorkspacePanel,
   MiddleName,
+  PROMPT_LAYER_ATTR,
   PathChip,
   PersistentWorkbenchNavigation,
   PhoneHandChoice,
@@ -40708,9 +40713,11 @@ export {
   hasLikelyMarkdownSyntax,
   historyItemAccentClassName,
   historyItemLabel,
+  inPromptLayer,
   initializeI18n,
   isAcpAgentKey,
   isMacPlatform,
+  isPromptOpen,
   isStaleBuildError,
   isThemeFeature,
   languageForPath,
@@ -40725,6 +40732,7 @@ export {
   peekThreadReadingState,
   pluginCapabilities,
   prepareWorkspaceDocumentUnloadApproval,
+  promptLayerRoot,
   relativeWorkspacePath,
   revokeWorkspaceDocumentUnloadApproval,
   setHostPlatform,

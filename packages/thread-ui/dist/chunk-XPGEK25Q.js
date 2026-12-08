@@ -278,8 +278,9 @@ function ErrorMark({
           ]
         }
       ),
-      // Inside a menu on the browser's top layer, the page's body would paint under it.
-      trigger.current?.closest("[popover]") ?? document.body
+      // Inside a menu on the browser's top layer, or the prompt layer, the
+      // page's body would paint under it.
+      trigger.current?.closest("[popover], [data-prompt-layer]") ?? document.body
     ) : null
   ] });
 }

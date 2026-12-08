@@ -848,6 +848,8 @@
 }
 .thread-ui-shell .thread-jump-latest-cluster.has-pane-switch { justify-content: space-between; }
 .thread-ui-shell .thread-jump-panes { display: flex; min-width: 0; gap: 5px; }
+/* A host control beside the turn navigation (the Web's Ask aside chip). */
+.thread-ui-shell .thread-jump-extra { display: inline-flex; flex: none; align-items: center; pointer-events: auto; }
 .thread-ui-shell .thread-jump-nav {
   display: inline-flex;
   flex: none;

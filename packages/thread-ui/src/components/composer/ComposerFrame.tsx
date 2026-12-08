@@ -46,6 +46,8 @@ export interface ComposerFrameProps {
   pendingQueueSlot?: ReactNode;
   /** Small marks above the composer's corner, beside its failure mark. */
   cornerSlot?: ReactNode;
+  /** A small control beside the turn navigation, above the composer's other corner. */
+  navSlot?: ReactNode;
   toolbarSlot: ReactNode;
   goalSlot: ReactNode;
   shellPromptSlot: ReactNode;
@@ -88,6 +90,7 @@ export function ComposerFrame({
   promptSlot,
   pendingQueueSlot,
   cornerSlot,
+  navSlot,
   toolbarSlot,
   goalSlot,
   shellPromptSlot,
@@ -137,6 +140,7 @@ export function ComposerFrame({
         onJumpToPreviousTurn={onJumpToPreviousTurn}
         canJumpToNextTurn={canJumpToNextTurn}
         onJumpToNextTurn={onJumpToNextTurn}
+        extra={navSlot}
       />
 
       {pendingQueueSlot}

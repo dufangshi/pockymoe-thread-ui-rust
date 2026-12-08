@@ -236,6 +236,9 @@ export interface ThreadComposerProps {
   onSteerPendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
   onCancelPendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
   pendingWakes?: ThreadPendingWakeDto[];
+  /** A small control beside the turn navigation above the composer (the
+      Web's Ask aside chip); chat view only. */
+  navSlot?: ReactNode;
 }
 
 export function ThreadComposer({
@@ -335,6 +338,7 @@ export function ThreadComposer({
   onSteerPendingPrompt,
   onCancelPendingPrompt,
   pendingWakes = [],
+  navSlot,
 }: ThreadComposerProps) {
   const { locale: composerLocale } = useI18n();
   const [openMenu, setOpenMenu] = useState<SettingsMenu>(null);
@@ -1351,6 +1355,7 @@ export function ThreadComposer({
       formRef={menuRef}
       promptSlot={promptSlot}
       cornerSlot={!isShellView && pendingWakes.length > 0 ? <ComposerPendingWakes wakes={pendingWakes} /> : null}
+      navSlot={isShellView ? null : navSlot}
       pendingQueueSlot={
         <>
           {notice && !isShellView ? <p className="thread-composer-notice" role="note" data-testid="composer-notice">{notice}</p> : null}

@@ -57,6 +57,7 @@ export const sharingEn = {
   "sharing.theTranscriptIsTooLargeToShare": "The transcript is too large to share. Export selected turns instead.",
   "sharing.oneOrMoreSelectedTurnsAreNo": "One or more selected turns are no longer available.",
   "sharing.attachmentsExceedThe10MBPublicSnapshot": "Attachments exceed the 10 MB public snapshot limit.",
+  "sharing.imagesLeftOut": { one: "{{count}} image could not be read, so the link shows its file name instead.", other: "{{count}} images could not be read, so the link shows their file names instead." },
   "sharing.anExportFontOrStyleResourceCould": "An export font or style resource could not be loaded.",
   "sharing.thisShareLinkIsUnavailableOrHas": "This share link is unavailable or has been revoked.",
   "sharing.unableToLoadThisSharedThread": "Unable to load this shared thread.",

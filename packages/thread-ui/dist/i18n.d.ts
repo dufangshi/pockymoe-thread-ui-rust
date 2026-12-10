@@ -3297,6 +3297,10 @@ declare const en: {
     readonly "sharing.theTranscriptIsTooLargeToShare": "The transcript is too large to share. Export selected turns instead.";
     readonly "sharing.oneOrMoreSelectedTurnsAreNo": "One or more selected turns are no longer available.";
     readonly "sharing.attachmentsExceedThe10MBPublicSnapshot": "Attachments exceed the 10 MB public snapshot limit.";
+    readonly "sharing.imagesLeftOut": {
+        readonly one: "{{count}} image could not be read, so the link shows its file name instead.";
+        readonly other: "{{count}} images could not be read, so the link shows their file names instead.";
+    };
     readonly "sharing.anExportFontOrStyleResourceCould": "An export font or style resource could not be loaded.";
     readonly "sharing.thisShareLinkIsUnavailableOrHas": "This share link is unavailable or has been revoked.";
     readonly "sharing.unableToLoadThisSharedThread": "Unable to load this shared thread.";
@@ -14261,6 +14265,10 @@ declare const zhCN: {
     "sharing.theTranscriptIsTooLargeToShare": "对话记录过大，无法共享。请导出所选轮次。";
     "sharing.oneOrMoreSelectedTurnsAreNo": "一个或多个所选轮次已不可用。";
     "sharing.attachmentsExceedThe10MBPublicSnapshot": "附件超过公开快照 10 MB 的限制。";
+    "sharing.imagesLeftOut": {
+        readonly one: "{{count}} 张图片无法读取，链接里只显示它的文件名。";
+        readonly other: "{{count}} 张图片无法读取，链接里只显示它们的文件名。";
+    };
     "sharing.anExportFontOrStyleResourceCould": "无法加载导出字体或样式资源。";
     "sharing.thisShareLinkIsUnavailableOrHas": "此共享链接不可用或已被撤销。";
     "sharing.unableToLoadThisSharedThread": "无法加载此共享线程。";
@@ -22334,6 +22342,10 @@ declare const resources: {
         readonly "sharing.theTranscriptIsTooLargeToShare": "The transcript is too large to share. Export selected turns instead.";
         readonly "sharing.oneOrMoreSelectedTurnsAreNo": "One or more selected turns are no longer available.";
         readonly "sharing.attachmentsExceedThe10MBPublicSnapshot": "Attachments exceed the 10 MB public snapshot limit.";
+        readonly "sharing.imagesLeftOut": {
+            readonly one: "{{count}} image could not be read, so the link shows its file name instead.";
+            readonly other: "{{count}} images could not be read, so the link shows their file names instead.";
+        };
         readonly "sharing.anExportFontOrStyleResourceCould": "An export font or style resource could not be loaded.";
         readonly "sharing.thisShareLinkIsUnavailableOrHas": "This share link is unavailable or has been revoked.";
         readonly "sharing.unableToLoadThisSharedThread": "Unable to load this shared thread.";
@@ -33297,6 +33309,10 @@ declare const resources: {
         "sharing.theTranscriptIsTooLargeToShare": "对话记录过大，无法共享。请导出所选轮次。";
         "sharing.oneOrMoreSelectedTurnsAreNo": "一个或多个所选轮次已不可用。";
         "sharing.attachmentsExceedThe10MBPublicSnapshot": "附件超过公开快照 10 MB 的限制。";
+        "sharing.imagesLeftOut": {
+            readonly one: "{{count}} 张图片无法读取，链接里只显示它的文件名。";
+            readonly other: "{{count}} 张图片无法读取，链接里只显示它们的文件名。";
+        };
         "sharing.anExportFontOrStyleResourceCould": "无法加载导出字体或样式资源。";
         "sharing.thisShareLinkIsUnavailableOrHas": "此共享链接不可用或已被撤销。";
         "sharing.unableToLoadThisSharedThread": "无法加载此共享线程。";

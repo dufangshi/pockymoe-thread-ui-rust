@@ -3,7 +3,7 @@ import {
   translate,
   useDocumentThemeRevision,
   useI18n
-} from "./chunk-BDH6BA2L.js";
+} from "./chunk-2CW72ERS.js";
 import {
   KeyCode,
   KeyMod,

@@ -6,6 +6,7 @@ import {
   EVENTS,
   FREE_TEXT_FIELDS,
   KINDS,
+  LEGACY_TRIGGERS,
   ORIGINS,
   PRIORITIES,
   SLACK_BODY_FIELDS,
@@ -145,7 +146,9 @@ export function PlaneRuleForm({ initial, others, onDone, onCancel }: {
           <h5>{t('plane.rule.conditions')}</h5>
           <p className="plugin-settings-hint">{t('plane.rule.conditionsHint')}</p>
           {list('slackChannels', 'plane.rule.slackChannels', 'bugs, C0123ABCD', t('plane.rule.slackChannelsHint'))}
-          {checks('plane.rule.triggers', TRIGGERS, rule.triggers, triggers => update({ triggers }), v => t(`plane.trigger.${v}` as TranslationKey), 'triggers')}
+          {/* A saved rule may name revision 4 triggers or ones this form does not know (an open set, like origins); they stay visible so they can be unticked. */}
+          {checks('plane.rule.triggers', [...TRIGGERS, ...rule.triggers.filter(v => !(TRIGGERS as readonly string[]).includes(v))], rule.triggers, triggers => update({ triggers }),
+            v => ([...TRIGGERS, ...LEGACY_TRIGGERS] as readonly string[]).includes(v) ? t(`plane.trigger.${v}` as TranslationKey) : v, 'triggers')}
           <p className="plugin-settings-hint">{t('plane.rule.triggersHint')}</p>
           <div className="plugin-settings-field">
             <span id={`${scope}-private`}>{t('plane.rule.slackPrivate')}</span>

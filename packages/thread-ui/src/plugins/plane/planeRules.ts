@@ -7,9 +7,12 @@
 import type { TranslationKey } from '../../i18n';
 
 export const EVENTS = ['created', 'updated', 'commented', 'commentEdited'] as const;
-/** A Slack bug report from the Plane-Slack bridge (FEED.md revision 4); a rule takes it alone. */
+/** A Slack report or follow-up from the Plane-Slack bridge (FEED.md revisions 4 and 5); a rule takes it alone. */
 export const SLACK_REPORT = 'slack.report';
-export const TRIGGERS = ['bug_tag', 'mention'] as const;
+/** The triggers of FEED.md revision 5. Like origins they are an open set: a saved rule may also name revision 4's `bug_tag`/`mention` or a later one. */
+export const TRIGGERS = ['bug', 'feature', 'followup'] as const;
+/** Revision 4 triggers the form still names when a saved rule has them. */
+export const LEGACY_TRIGGERS = ['bug_tag', 'mention'] as const;
 const CHANNEL = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
 export const PRIORITIES = ['urgent', 'high', 'medium', 'low', 'none'] as const;
 export const STATE_GROUPS = ['backlog', 'unstarted', 'started', 'completed', 'cancelled', 'triage'] as const;
@@ -224,7 +227,7 @@ export function ruleProblems(rule: PlaneRule, others: string[]): RuleProblem[] {
   if (!slack && !rule.events.includes('updated') && (rule.fields.length || rule.labelsAdded.length || rule.assigneesAdded.length))
     problems.push({ field: 'updated', key: 'plane.error.updatedNeedsEvent' });
   if (slack && rule.slackChannels.some(c => !CHANNEL.test(c.trim().replace(/^#/, '')))) problems.push({ field: 'slackChannels', key: 'plane.error.channel' });
-  if (slack && rule.triggers.some(t => !(TRIGGERS as readonly string[]).includes(t))) problems.push({ field: 'triggers', key: 'plane.error.trigger' });
+  if (slack && rule.triggers.some(t => !ORIGIN.test(t))) problems.push({ field: 'triggers', key: 'plane.error.trigger' });
   for (const field of slack ? [] : (['title', 'description', 'comment'] as const)) {
     const problem = patternProblem(rule[field], field);
     if (problem) problems.push(problem);

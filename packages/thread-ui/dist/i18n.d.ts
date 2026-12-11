@@ -2345,6 +2345,9 @@ declare const en: {
     readonly "plane.rule.slackChannelsHint": string;
     readonly "plane.rule.triggers": string;
     readonly "plane.rule.triggersHint": string;
+    readonly "plane.trigger.bug": string;
+    readonly "plane.trigger.feature": string;
+    readonly "plane.trigger.followup": string;
     readonly "plane.trigger.bug_tag": string;
     readonly "plane.trigger.mention": string;
     readonly "plane.rule.slackBodyHint": string;
@@ -13313,6 +13316,9 @@ declare const zhCN: {
     "plane.rule.slackChannelsHint": string;
     "plane.rule.triggers": string;
     "plane.rule.triggersHint": string;
+    "plane.trigger.bug": string;
+    "plane.trigger.feature": string;
+    "plane.trigger.followup": string;
     "plane.trigger.bug_tag": string;
     "plane.trigger.mention": string;
     "plane.rule.slackBodyHint": string;
@@ -21390,6 +21396,9 @@ declare const resources: {
         readonly "plane.rule.slackChannelsHint": string;
         readonly "plane.rule.triggers": string;
         readonly "plane.rule.triggersHint": string;
+        readonly "plane.trigger.bug": string;
+        readonly "plane.trigger.feature": string;
+        readonly "plane.trigger.followup": string;
         readonly "plane.trigger.bug_tag": string;
         readonly "plane.trigger.mention": string;
         readonly "plane.rule.slackBodyHint": string;
@@ -32357,6 +32366,9 @@ declare const resources: {
         "plane.rule.slackChannelsHint": string;
         "plane.rule.triggers": string;
         "plane.rule.triggersHint": string;
+        "plane.trigger.bug": string;
+        "plane.trigger.feature": string;
+        "plane.trigger.followup": string;
         "plane.trigger.bug_tag": string;
         "plane.trigger.mention": string;
         "plane.rule.slackBodyHint": string;

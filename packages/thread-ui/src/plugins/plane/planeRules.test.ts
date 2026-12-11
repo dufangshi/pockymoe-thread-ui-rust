@@ -104,6 +104,10 @@ describe('Slack report rules', () => {
     expect(keys(slack({ body: '{identifier}' }))).toEqual(['body:plane.error.unknownPlaceholder']);
     expect(keys(slack({ body: '{reporter}' }))).toEqual(['body:plane.error.freeTextInBody']);
     expect(keys(slack({ subject: '{reporter} in {channelName}', body: '{ref} {permalink}' }))).toEqual([]);
+    // Triggers are an open set (FEED.md revision 5): revision 4 and later tokens pass, only the shape is checked.
+    expect(keys(slack({ triggers: ['bug', 'feature', 'followup', 'bug_tag', 'mention', 'later-kind'] }))).toEqual([]);
+    expect(keys(slack({ triggers: ['bug report!'] }))).toEqual(['triggers:plane.error.trigger']);
+    expect(fromJson({ events: ['slack.report'], match: { triggers: [' Followup '] } }).triggers).toEqual(['followup']);
   });
   it('dry run takes a Slack ref', () => {
     expect(dryRunInput('identifier', 'slack:T012:C034:1764800000.123456', '')).toEqual({ input: { identifier: 'slack:T012:C034:1764800000.123456' } });

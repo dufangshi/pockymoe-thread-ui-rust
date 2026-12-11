@@ -110,6 +110,27 @@ it('offers GitHub as an origin and keeps an origin it does not know', async () =
   }
 });
 
+it('keeps the revision 4 triggers of a saved Slack rule visible so they can be unticked', async () => {
+  const saved = settings.rules[0]!;
+  settings.rules[0] = { ...saved, events: ['slack.report'], match: { triggers: ['bug_tag', 'mention', 'later'] } } as typeof saved;
+  try {
+    const { save } = await show(runner({ status: statusOutput() }));
+    await act(async () => button('Edit')!.click());
+    const boxes = [...container.querySelectorAll('fieldset')].find(f => f.querySelector('legend')?.textContent === 'Report type')!;
+    const labels = [...boxes.querySelectorAll('label')];
+    expect(labels.map(l => l.textContent)).toEqual(['Bug', 'Feature', 'Follow-up', '[bug] in the message (older bridge)', 'a mention of the bot (older bridge)', 'later']);
+    expect(labels.map(l => l.querySelector('input')!.checked)).toEqual([false, false, false, true, true, true]);
+    await act(async () => labels[3]!.querySelector('input')!.click());
+    await act(async () => labels[0]!.querySelector('input')!.click());
+    await act(async () => button('Done')!.click());
+    await act(async () => button('Save')!.click());
+    const body = save.mock.calls[0]![0] as { values: { rules: Array<{ match: unknown }> } };
+    expect(body.values.rules[0]!.match).toEqual({ triggers: ['mention', 'later', 'bug'] });
+  } finally {
+    settings.rules[0] = saved;
+  }
+});
+
 it('tries the unsaved rules on the device and shows the exact message', async () => {
   const run = runner({
     status: statusOutput(),
@@ -196,8 +217,12 @@ it('makes a Slack report rule with only the Slack conditions', async () => {
   expect(container.textContent).not.toContain('Projects (identifiers)');
   expect(container.textContent).toContain('{ref}');
   await type(labelled('Channels'), 'bugs, C0123ABCD');
-  const trigger = [...container.querySelectorAll('label')].find(l => l.textContent === '[bug] in the message')!.querySelector('input')!;
-  await act(async () => trigger.click());
+  const boxes = [...container.querySelectorAll('fieldset')].find(f => f.querySelector('legend')?.textContent === 'Report type')!;
+  expect([...boxes.querySelectorAll('label')].map(l => l.textContent)).toEqual(['Bug', 'Feature', 'Follow-up']);
+  for (const name of ['Bug', 'Follow-up']) {
+    const trigger = [...boxes.querySelectorAll('label')].find(l => l.textContent === name)!.querySelector('input')!;
+    await act(async () => trigger.click());
+  }
   await type(labelled('Thread'), THREAD);
   await act(async () => button('Done')!.click());
   expect(container.textContent).toContain('Slack report → Inbox');
@@ -205,7 +230,7 @@ it('makes a Slack report rule with only the Slack conditions', async () => {
   const body = save.mock.calls[0]![0] as { values: { rules: Array<Record<string, unknown>> } };
   expect(body.values.rules[1]).toEqual({
     name: 'slack bugs', enabled: true, events: ['slack.report'],
-    match: { slackChannels: ['bugs', 'C0123ABCD'], triggers: ['bug_tag'] },
+    match: { slackChannels: ['bugs', 'C0123ABCD'], triggers: ['bug', 'followup'] },
     deliver: { thread: THREAD, mode: 'inbox', kind: 'status' },
   });
 });

@@ -2,19 +2,19 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-5DV77TOK.js";
+} from "./chunk-R4JOFHY6.js";
 import {
   CopyButton,
   confirmAsync,
   isMacPlatform
-} from "./chunk-AVHKIPNO.js";
+} from "./chunk-KGMIS7XN.js";
 import {
   ErrorMark,
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-2CW72ERS.js";
+} from "./chunk-KTGB7ETQ.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx
@@ -888,7 +888,8 @@ import { useId as useId2, useState as useState3 } from "react";
 // src/plugins/plane/planeRules.ts
 var EVENTS = ["created", "updated", "commented", "commentEdited"];
 var SLACK_REPORT = "slack.report";
-var TRIGGERS = ["bug_tag", "mention"];
+var TRIGGERS = ["bug", "feature", "followup"];
+var LEGACY_TRIGGERS = ["bug_tag", "mention"];
 var CHANNEL = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
 var PRIORITIES = ["urgent", "high", "medium", "low", "none"];
 var STATE_GROUPS = ["backlog", "unstarted", "started", "completed", "cancelled", "triage"];
@@ -1068,7 +1069,7 @@ function ruleProblems(rule, others) {
   if (!slack && !rule.events.includes("updated") && (rule.fields.length || rule.labelsAdded.length || rule.assigneesAdded.length))
     problems.push({ field: "updated", key: "plane.error.updatedNeedsEvent" });
   if (slack && rule.slackChannels.some((c) => !CHANNEL.test(c.trim().replace(/^#/, "")))) problems.push({ field: "slackChannels", key: "plane.error.channel" });
-  if (slack && rule.triggers.some((t) => !TRIGGERS.includes(t))) problems.push({ field: "triggers", key: "plane.error.trigger" });
+  if (slack && rule.triggers.some((t) => !ORIGIN.test(t))) problems.push({ field: "triggers", key: "plane.error.trigger" });
   for (const field of slack ? [] : ["title", "description", "comment"]) {
     const problem = patternProblem(rule[field], field);
     if (problem) problems.push(problem);
@@ -1190,7 +1191,14 @@ function PlaneRuleForm({ initial, others, onDone, onCancel }) {
       /* @__PURE__ */ jsx6("h5", { children: t("plane.rule.conditions") }),
       /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.conditionsHint") }),
       list("slackChannels", "plane.rule.slackChannels", "bugs, C0123ABCD", t("plane.rule.slackChannelsHint")),
-      checks("plane.rule.triggers", TRIGGERS, rule.triggers, (triggers) => update({ triggers }), (v) => t(`plane.trigger.${v}`), "triggers"),
+      checks(
+        "plane.rule.triggers",
+        [...TRIGGERS, ...rule.triggers.filter((v) => !TRIGGERS.includes(v))],
+        rule.triggers,
+        (triggers) => update({ triggers }),
+        (v) => [...TRIGGERS, ...LEGACY_TRIGGERS].includes(v) ? t(`plane.trigger.${v}`) : v,
+        "triggers"
+      ),
       /* @__PURE__ */ jsx6("p", { className: "plugin-settings-hint", children: t("plane.rule.triggersHint") }),
       /* @__PURE__ */ jsxs4("div", { className: "plugin-settings-field", children: [
         /* @__PURE__ */ jsx6("span", { id: `${scope}-private`, children: t("plane.rule.slackPrivate") }),

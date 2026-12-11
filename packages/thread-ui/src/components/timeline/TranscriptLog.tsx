@@ -615,29 +615,38 @@ export function ChangedFiles({
 }
 
 /** A run of a folded turn whose operations are not loaded yet: its summary line
-    only. Opening it loads the turn and opens the matching run in place. */
-export function RunPlaceholder({ segment, loading, onOpen, open = false }: {
+    only. Opening it loads the turn and opens the matching run in place. Without
+    `onOpen` it is a plain summary line (a read-only share has nothing behind it). */
+export function RunPlaceholder({ segment, loading = false, onOpen, open = false, note, countsShown = false }: {
   segment: ThreadTurnActivitySegmentDto;
-  loading: boolean;
-  onOpen: () => void;
+  loading?: boolean;
+  onOpen?: () => void;
   /** Its work is shown under it (a folded turn's stretch opened in place). */
   open?: boolean;
+  /** One more part before the time, such as "6 notes" in a read-only share. */
+  note?: ReactNode;
+  /** The turn's line above gives the same counts: show only the note and time. */
+  countsShown?: boolean;
 }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
-  const parts = activityParts(segmentCounts(segment));
+  const parts = countsShown ? [] : activityParts(segmentCounts(segment));
   const duration = segmentDuration(segment);
+  const summary = <>
+    {onOpen ? <ChevronRight className="tlog-chev" aria-hidden="true" /> : null}
+    <span className="tlog-summary">
+      {parts.length ? <Parts parts={parts} /> : note ? null : translate('chat.logActivity')}
+      {note ? <span className="tlog-part is-note">{parts.length ? <span className="tlog-sep" aria-hidden="true">·</span> : null}{note}</span> : null}
+      {duration ? <span className="tlog-part is-time"><span className="tlog-sep" aria-hidden="true">·</span>{compactDuration(duration)}</span> : null}
+    </span>
+    {loading ? <span className="tlog-spinner" role="img" aria-label={translate('chat.logLoading')} /> : null}
+    <span className="tlog-rule" aria-hidden="true" />
+  </>;
   return (
     <section className="tlog-run" data-placeholder="true" data-open={open || undefined}>
-      <button type="button" className="tlog-run-head" aria-expanded={open} aria-busy={loading} disabled={loading} onClick={(event) => { actions?.anchor?.(event.currentTarget); onOpen(); }}>
-        <ChevronRight className="tlog-chev" aria-hidden="true" />
-        <span className="tlog-summary">
-          {parts.length ? <Parts parts={parts} /> : translate('chat.logActivity')}
-          {duration ? <span className="tlog-part is-time"><span className="tlog-sep" aria-hidden="true">·</span>{compactDuration(duration)}</span> : null}
-        </span>
-        {loading ? <span className="tlog-spinner" role="img" aria-label={translate('chat.logLoading')} /> : null}
-        <span className="tlog-rule" aria-hidden="true" />
-      </button>
+      {onOpen
+        ? <button type="button" className="tlog-run-head" aria-expanded={open} aria-busy={loading} disabled={loading} onClick={(event) => { actions?.anchor?.(event.currentTarget); onOpen(); }}>{summary}</button>
+        : <div className="tlog-run-head">{summary}</div>}
     </section>
   );
 }

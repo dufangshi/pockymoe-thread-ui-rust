@@ -66,7 +66,7 @@ import { ErrorMark } from '../copy/ErrorMark';
 import { isWakeEnvelope } from './peerWork';
 import { describeTurnError } from './turnErrors';
 import { TurnFailureNote } from './TurnFailureNote';
-import { activityParts, hasActivity, logStatus, resolveTurnFileSummary, storySegments, stretchBetween, stretchFromItems, turnActivity, turnChangedFiles } from './activity';
+import { activityParts, hasActivity, logStatus, resolveTurnFileSummary, sameCounts, segmentCounts, storySegments, stretchBetween, stretchFromItems, turnActivity, turnChangedFiles } from './activity';
 import { MessagePreviewContext } from '../graph-chat/GraphChatMessageBody';
 import { ActivitySummary, ChangedFiles, isLogItem, LogRow, LogRun, opensDiff, Parts, RunPlaceholder } from './TranscriptLog';
 import { useAppShellNav } from '../../app-shell/AppShellNavContext';
@@ -897,6 +897,8 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     hasCollapsedHiddenItems;
   const activityCounts = useMemo(() => turnActivity(turn, mergedItems), [turn, mergedItems]);
   const summaryParts = hasActivity(activityCounts) ? activityParts(activityCounts) : [];
+  // A stretch that holds all of the turn's work does not repeat the line's counts.
+  const repeatsTurn = (segment: ThreadTurnActivitySegmentDto) => hasActivity(activityCounts) && sameCounts(segmentCounts(segment), activityCounts);
   // The edit counts open the changed files on their own, without opening the work.
   const harnessFileParts = summaryParts.filter(part => FILE_PARTS.has(part.key));
   const workParts = summaryParts.filter(part => !FILE_PARTS.has(part.key));
@@ -1098,7 +1100,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
           {story ? (
             <div className="thread-execution-timeline is-story">
               {storyBlocks(processEntries, story, answerInLog ? finalAnswer!.id : null).map((block) => block.kind === 'run'
-                ? <RunPlaceholder key={`run:${block.segment.before ?? 'end'}`} segment={block.segment} loading={deferredItemsLoading}
+                ? <RunPlaceholder key={`run:${block.segment.before ?? 'end'}`} segment={block.segment} loading={deferredItemsLoading} countsShown={repeatsTurn(block.segment)}
                     onOpen={() => { setOpenRunBefore(block.segment.before); onToggleCollapse(turn, true, true); }} />
                 : <Fragment key={block.entry.key}>{renderHistoryEntries([block.entry])}</Fragment>)}
               {peerWorkChildren}
@@ -1162,7 +1164,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             const open = openStretches.has(key);
             return (
               <div className="thread-execution-timeline" key={`gap:${key}`}>
-                <RunPlaceholder segment={block.stretch} loading={open && deferredItemsLoading} open={open && block.work.length > 0}
+                <RunPlaceholder segment={block.stretch} loading={open && deferredItemsLoading} open={open && block.work.length > 0} countsShown={repeatsTurn(block.stretch)}
                   onOpen={() => {
                     setOpenStretches(current => { const next = new Set(current); if (!next.delete(key)) next.add(key); return next; });
                     if (!open && turn.hasDeferredItems) onLoadTurnItems?.(turn);

@@ -164,6 +164,14 @@ export function segmentCounts(segment: ThreadTurnActivitySegmentDto): ActivityCo
   return counts;
 }
 
+/** A stretch holds all of its turn's work: the turn's line already gives these
+    counts, so the stretch's line does not repeat them. File totals differ in
+    how they count paths, so the edit count compares by edits and lines. */
+export function sameCounts(stretch: ActivityCounts, turn: ActivityCounts): boolean {
+  return (Object.keys(EMPTY) as Array<keyof ActivityCounts>)
+    .every((key) => key === 'fileCount' || key === 'changedFiles' || stretch[key] === turn[key]);
+}
+
 /** A folded turn can be told as narration between runs without loading its
     operations when its summary carries the narration every stretch precedes. */
 export function storySegments(turn: {

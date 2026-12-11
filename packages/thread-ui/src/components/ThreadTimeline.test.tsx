@@ -125,6 +125,15 @@ describe('collapsed answer sections', () => {
     expect(answer()).toBe(before);
   });
 
+  it('does not repeat the turn line\'s counts on a gap that holds all of the turn\'s work', () => {
+    const turn = { ...detail, items: [prompt, first, command('gap-1'), command('gap-2'), command('gap-3'), final] };
+    const el = render(<ThreadTimeline turns={[turn]} liveOutput="" autoCollapseCompletedTurns onLoadTurnDetail={vi.fn()} />);
+    expect(el.querySelector('.thread-worked-toggle [data-kind=commands]')?.getAttribute('aria-label')).toBe('3 commands');
+    const gap = el.querySelector('.thread-answer-sequence .tlog-run[data-placeholder] .tlog-run-head');
+    expect(gap, 'the gap still opens its work in place').not.toBeNull();
+    expect(gap!.querySelector('[data-kind]')).toBeNull();
+  });
+
   it.each(['deferred', 'loaded'])('keeps a gap made only of operations between answers in a %s turn', (mode) => {
     const turn = mode === 'deferred' ? { ...summary, items: [prompt, first, final], activity: {
       commands: 5, segments: [{ before: first.id, commands: 2 }, { before: final.id, commands: 3 }],

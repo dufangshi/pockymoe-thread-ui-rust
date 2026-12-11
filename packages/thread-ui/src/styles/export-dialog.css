@@ -174,7 +174,15 @@
 .thread-export-dialog-box, .thread-export-dialog-box-header { border-radius: 8px; }
 
 .public-transcript { min-height:100vh; background:var(--theme-bg); color:var(--theme-fg); font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif); }
-.public-transcript-content { max-width: 56rem; margin:0 auto; padding:24px 20px 48px; }
+.public-transcript-content { width:100%; max-width: 56rem; margin:0 auto; padding:24px 20px 48px; }
+/* A prose share's run lines and worked row wrap on a phone instead of widening the page. */
+.public-transcript .thread-graph-worked-summary, .public-transcript .thread-worked-toggle { flex-wrap:wrap; row-gap:4px; }
+.public-transcript .tlog-run-head { min-width:0; max-width:100%; }
+.public-transcript .tlog-summary { min-width:0; flex-wrap:wrap; white-space:normal; }
+/* The thread's turn navigation, at the bottom right of the reading column. */
+.public-transcript-navigation { position:fixed; inset-inline:0; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:20; height:0; pointer-events:none; }
+.public-transcript-navigation-anchor { position:relative; height:0; max-width:56rem; margin:0 auto; padding:0 16px; }
+.public-transcript:has(> .public-transcript-navigation) .public-transcript-content { padding-bottom:88px; }
 .public-transcript-header { padding-bottom:20px; margin-bottom:20px; border-bottom:1px solid var(--theme-border); }
 .public-transcript-header h1 { font-size:20px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
 .public-transcript-header p { margin-top:6px; color:var(--theme-fg-muted); font-size:11px; }
@@ -190,6 +198,7 @@
   html, body { height:auto!important; overflow:visible!important; }
   .public-transcript { min-height:0; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   .public-transcript-content { max-width:none; padding:0; }
+  .public-transcript-navigation { display:none; }
   .public-transcript-turn, .public-transcript .thread-graph-message, .public-transcript .thread-graph-message-bubble { break-inside:auto; }
   .public-transcript .thread-graph-worked-summary, .public-transcript .thread-graph-message-time-row, .public-transcript h1, .public-transcript h2, .public-transcript h3 { break-after:avoid; }
   .public-transcript p, .public-transcript li { orphans:3; widows:3; }

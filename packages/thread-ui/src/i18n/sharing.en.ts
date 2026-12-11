@@ -113,6 +113,7 @@ export const sharingEn = {
   "sharing.updated": " · Updated {{value1}}",
   "sharing.theDeviceIsUnavailableShowingTheLast": "The device is unavailable. Showing the last published version.",
   "sharing.turnSummary": "Turn summary",
+  "sharing.notes": { one: "{{count}} note", other: "{{count}} notes" },
   "sharing.thread": "Thread",
   "sharing.noTime": "No time",
   "sharing.latest3": "Latest 3",

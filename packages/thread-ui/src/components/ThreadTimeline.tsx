@@ -46,6 +46,7 @@ import {
 } from './timeline/TimelineTurnRows';
 import {
   buildSyntheticLiveTurn,
+  findTurnTarget,
 } from './timeline/timelineScroll';
 import { useDeferredHistoryDetail } from './timeline/useDeferredHistoryDetail';
 import { useTimelineScroll } from './timeline/useTimelineScroll';
@@ -951,12 +952,7 @@ function ThreadTimelineComponent({
     const container = scrollContainerRef.current;
     if (!container) return null;
     const elements = Array.from(container.querySelectorAll<HTMLElement>('[data-timeline-turn]'));
-    const selected = elements.findIndex(element => element.dataset.turnId === navigationTargetRef.current);
-    if (selected >= 0) return elements[selected + direction] ?? null;
-    const anchor = container.getBoundingClientRect().top + 8;
-    return direction < 0
-      ? elements.findLast(element => element.getBoundingClientRect().top < anchor - 10) ?? null
-      : elements.find(element => element.getBoundingClientRect().top > anchor + 2) ?? null;
+    return findTurnTarget(elements, navigationTargetRef.current, container.getBoundingClientRect().top + 8, direction);
   }, [scrollContainerRef]);
   const updateNavigationAvailability = useCallback(() => {
     onPreviousTurnAvailabilityChange?.(!loadingEarlier && (Boolean(findTurn(-1)) || hiddenCount > 0));

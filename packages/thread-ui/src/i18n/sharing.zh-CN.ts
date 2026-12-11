@@ -113,6 +113,7 @@ export const sharingZhCN = {
   "sharing.updated": " · 更新于 {{value1}}",
   "sharing.theDeviceIsUnavailableShowingTheLast": "设备不可用，显示上次发布的版本。",
   "sharing.turnSummary": "轮次摘要",
+  "sharing.notes": { one: "{{count}} 条说明", other: "{{count}} 条说明" },
   "sharing.thread": "线程",
   "sharing.noTime": "无时间",
   "sharing.latest3": "最近 3 个",

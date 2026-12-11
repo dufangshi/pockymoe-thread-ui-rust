@@ -1691,14 +1691,36 @@ declare function squarify<T>(items: readonly T[], weight: (item: T) => number, b
     rect: MapRect;
 }[];
 
+/** Counts and times of the operations before a message: never a command, input,
+ *  output, path or query (docs/account-key-trust.md#public-links). */
+interface PublicTranscriptWork {
+    commands?: number;
+    fileChanges?: number;
+    changedFiles?: number;
+    addedLines?: number;
+    removedLines?: number;
+    reads?: number;
+    searches?: number;
+    tools?: number;
+    agents?: number;
+    failed?: number;
+    startedAt?: string;
+    endedAt?: string;
+}
 interface PublicTranscriptMessage {
     role: 'user' | 'assistant';
     text: string;
     createdAt?: string | null;
+    /** `prose` snapshots: a reply the app keeps in view (substantive, or the turn's last). */
+    answer?: boolean;
+    /** `prose` snapshots: what ran between the previous message and this one. */
+    work?: PublicTranscriptWork;
 }
 interface PublicTranscriptTurn {
     id?: string;
     messages: PublicTranscriptMessage[];
+    /** `prose` snapshots: what ran after the last message. */
+    workAfter?: PublicTranscriptWork;
     startedAt?: string | null;
     completedAt?: string | null;
     model?: ThreadTurnDto['model'];
@@ -1717,10 +1739,18 @@ interface PublicTranscriptSnapshot {
     live?: boolean;
     stale?: boolean;
     updatedAt?: string;
+    /** `prose`: every agent message with work as counts. Absent: prompts and each
+     *  turn's last reply only (links and exports from before, HTML exports). */
+    projection?: 'prose';
 }
-declare function transcriptSnapshot(title: string, turns: ThreadTurnDto[], theme: 'light' | 'dark'): PublicTranscriptSnapshot;
-declare function PublicTranscript({ snapshot }: {
+/** What a share publishes. `prose` is for public links; without it (HTML exports)
+ *  each turn keeps its prompts and last reply only. */
+declare function transcriptSnapshot(title: string, turns: ThreadTurnDto[], theme: 'light' | 'dark', { prose }?: {
+    prose?: boolean;
+}): PublicTranscriptSnapshot;
+declare function PublicTranscript({ snapshot, navigation }: {
     snapshot: PublicTranscriptSnapshot;
+    navigation?: boolean;
 }): react.JSX.Element;
 
 declare function Dialog({ ...props }: ComponentProps<typeof DialogPrimitive.Root>): react.JSX.Element;

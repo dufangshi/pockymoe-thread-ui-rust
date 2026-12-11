@@ -18,6 +18,25 @@ export function isNearBottom(
   return distanceFromBottom <= threshold;
 }
 
+/**
+ * The turn a "previous/next turn" jump goes to: the neighbour of the turn the
+ * last jump selected, or else the nearest turn start above/below `anchorTop`
+ * (the top of the reading area plus a small inset). Shared by the thread and
+ * the read-only share page.
+ */
+export function findTurnTarget<T extends { dataset: DOMStringMap; getBoundingClientRect(): { top: number } }>(
+  elements: readonly T[],
+  selectedId: string | null,
+  anchorTop: number,
+  direction: -1 | 1,
+): T | null {
+  const selected = elements.findIndex(element => element.dataset.turnId === selectedId);
+  if (selected >= 0) return elements[selected + direction] ?? null;
+  return direction < 0
+    ? elements.findLast(element => element.getBoundingClientRect().top < anchorTop - 10) ?? null
+    : elements.find(element => element.getBoundingClientRect().top > anchorTop + 2) ?? null;
+}
+
 export function isElementVisible(
   container: Pick<HTMLDivElement, 'getBoundingClientRect'>,
   element: Pick<HTMLElement, 'getBoundingClientRect'>,

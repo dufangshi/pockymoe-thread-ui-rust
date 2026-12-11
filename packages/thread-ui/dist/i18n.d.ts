@@ -3359,6 +3359,10 @@ declare const en: {
     readonly "sharing.updated": " · Updated {{value1}}";
     readonly "sharing.theDeviceIsUnavailableShowingTheLast": "The device is unavailable. Showing the last published version.";
     readonly "sharing.turnSummary": "Turn summary";
+    readonly "sharing.notes": {
+        readonly one: "{{count}} note";
+        readonly other: "{{count}} notes";
+    };
     readonly "sharing.thread": "Thread";
     readonly "sharing.noTime": "No time";
     readonly "sharing.latest3": "Latest 3";
@@ -14330,6 +14334,10 @@ declare const zhCN: {
     "sharing.updated": " · 更新于 {{value1}}";
     "sharing.theDeviceIsUnavailableShowingTheLast": "设备不可用，显示上次发布的版本。";
     "sharing.turnSummary": "轮次摘要";
+    "sharing.notes": {
+        readonly one: "{{count}} 条说明";
+        readonly other: "{{count}} 条说明";
+    };
     "sharing.thread": "线程";
     "sharing.noTime": "无时间";
     "sharing.latest3": "最近 3 个";
@@ -22410,6 +22418,10 @@ declare const resources: {
         readonly "sharing.updated": " · Updated {{value1}}";
         readonly "sharing.theDeviceIsUnavailableShowingTheLast": "The device is unavailable. Showing the last published version.";
         readonly "sharing.turnSummary": "Turn summary";
+        readonly "sharing.notes": {
+            readonly one: "{{count}} note";
+            readonly other: "{{count}} notes";
+        };
         readonly "sharing.thread": "Thread";
         readonly "sharing.noTime": "No time";
         readonly "sharing.latest3": "Latest 3";
@@ -33380,6 +33392,10 @@ declare const resources: {
         "sharing.updated": " · 更新于 {{value1}}";
         "sharing.theDeviceIsUnavailableShowingTheLast": "设备不可用，显示上次发布的版本。";
         "sharing.turnSummary": "轮次摘要";
+        "sharing.notes": {
+            readonly one: "{{count}} 条说明";
+            readonly other: "{{count}} 条说明";
+        };
         "sharing.thread": "线程";
         "sharing.noTime": "无时间";
         "sharing.latest3": "最近 3 个";

@@ -961,7 +961,7 @@ export function ThreadComposer({
 
   function handlePromptDragEnter(event: DragEvent<HTMLElement>) {
     const dragAction = derivePromptFileDragAction(
-      hasTransferFiles(event.dataTransfer?.items, event.dataTransfer?.files),
+      hasTransferFiles(event.dataTransfer),
     );
 
     if (dragAction.preventDefault) {
@@ -974,7 +974,7 @@ export function ThreadComposer({
 
   function handlePromptDragOver(event: DragEvent<HTMLElement>) {
     const dragAction = derivePromptFileDragAction(
-      hasTransferFiles(event.dataTransfer?.items, event.dataTransfer?.files),
+      hasTransferFiles(event.dataTransfer),
     );
 
     if (dragAction.preventDefault) {
@@ -1001,12 +1001,12 @@ export function ThreadComposer({
       event.dataTransfer?.files,
     );
     const dropAction = derivePromptDropAction(files);
+    setIsDragTargetActive(false);
 
     if (dropAction.preventDefault) {
       event.preventDefault();
     }
     if (dropAction.type === 'accept-files') {
-      setIsDragTargetActive(false);
       appendDroppedAttachments(dropAction.files ?? []);
     }
   }

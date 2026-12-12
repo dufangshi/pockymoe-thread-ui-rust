@@ -17,6 +17,7 @@ import {
   derivePromptPasteAction,
   draftSignature,
   formatGoalTokenBudgetThousands,
+  hasTransferFiles,
   normalizeAttachmentLabel,
   normalizePromptText,
   parseGoalTokenBudgetThousands,
@@ -201,6 +202,15 @@ describe('composer utilities', () => {
         htmlToText: () => '',
       }),
     ).toEqual({ type: 'ignore', preventDefault: false });
+  });
+
+  it('accepts protected drags before file contents are available', () => {
+    const transfer = (types: string[], kind?: string) => ({ types, files: [],
+      items: kind ? [{ kind, getAsFile() { throw new Error('protected'); } }] : [],
+    }) as unknown as DataTransfer;
+    expect(hasTransferFiles(transfer(['Files']))).toBe(true);
+    expect(hasTransferFiles(transfer([], 'file'))).toBe(true);
+    expect(hasTransferFiles(transfer(['text/plain'], 'string'))).toBe(false);
   });
 
   it('derives drag/drop file transfer actions', () => {

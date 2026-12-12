@@ -681,10 +681,11 @@ export function extractFilesFromTransfer(
 }
 
 export function hasTransferFiles(
-  items: DataTransferItemList | null | undefined,
-  files: FileList | null | undefined,
+  transfer: DataTransfer | null,
 ) {
-  return extractFilesFromTransfer(items, files).length > 0;
+  return Boolean(transfer && (Array.from(transfer.types ?? []).includes('Files')
+    || Array.from(transfer.items ?? []).some(item => item.kind === 'file')
+    || transfer.files?.length));
 }
 
 export function segmentNodeText(child: ChildNode) {

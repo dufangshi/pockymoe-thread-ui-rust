@@ -4555,8 +4555,8 @@ function extractFilesFromTransfer(items, files) {
   }
   return [];
 }
-function hasTransferFiles(items, files) {
-  return extractFilesFromTransfer(items, files).length > 0;
+function hasTransferFiles(transfer) {
+  return Boolean(transfer && (Array.from(transfer.types ?? []).includes("Files") || Array.from(transfer.items ?? []).some((item) => item.kind === "file") || transfer.files?.length));
 }
 function basenameFromAttachmentPath(value) {
   const normalized2 = value.replace(/[\\/]+$/, "").trim();
@@ -16765,7 +16765,7 @@ ${current.prompt}` : text,
   }
   function handlePromptDragEnter(event) {
     const dragAction = derivePromptFileDragAction(
-      hasTransferFiles(event.dataTransfer?.items, event.dataTransfer?.files)
+      hasTransferFiles(event.dataTransfer)
     );
     if (dragAction.preventDefault) {
       event.preventDefault();
@@ -16776,7 +16776,7 @@ ${current.prompt}` : text,
   }
   function handlePromptDragOver(event) {
     const dragAction = derivePromptFileDragAction(
-      hasTransferFiles(event.dataTransfer?.items, event.dataTransfer?.files)
+      hasTransferFiles(event.dataTransfer)
     );
     if (dragAction.preventDefault) {
       event.preventDefault();
@@ -16800,11 +16800,11 @@ ${current.prompt}` : text,
       event.dataTransfer?.files
     );
     const dropAction = derivePromptDropAction(files);
+    setIsDragTargetActive(false);
     if (dropAction.preventDefault) {
       event.preventDefault();
     }
     if (dropAction.type === "accept-files") {
-      setIsDragTargetActive(false);
       appendDroppedAttachments(dropAction.files ?? []);
     }
   }

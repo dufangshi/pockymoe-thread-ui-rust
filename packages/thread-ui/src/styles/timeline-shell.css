@@ -42,6 +42,12 @@
   zoom: var(--chat-zoom, 1);
 }
 
+@media screen {
+  .thread-ui-shell [data-settled-turn][data-measured-turn] {
+    content-visibility: auto;
+  }
+}
+
 .thread-ui-shell .thread-graph-message-list {
   display: flex;
   flex-direction: column;

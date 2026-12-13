@@ -10,6 +10,7 @@ import type {
   WheelEvent,
 } from 'react';
 
+import { observeTurnRendering } from './turnRendering';
 import {
   FOLLOW_TAIL_THRESHOLD_PX,
   INITIAL_VISIBLE_TURNS,
@@ -971,6 +972,15 @@ export function useTimelineScroll({
   }, [isTailVisible, onTailVisibilityChange]);
 
   useEffect(() => stopAnchor, [stopAnchor]);
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    const content = scrollContentRef.current;
+    if (!container || !content) return;
+    return observeTurnRendering(container, content, () =>
+      userScrolledAwayFromTailRef.current && !anchorRef.current && !pendingRestoreRef.current &&
+      !pendingPrependScrollRef.current);
+  }, [effectiveStateKey]);
 
   return {
     scrollContainerRef,

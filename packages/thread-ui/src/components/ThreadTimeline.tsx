@@ -1231,7 +1231,8 @@ function ThreadTimelineComponent({
               ) : null}
               {harnessSwitches.filter(entry => !entry.afterTurnId && startIndex === 0 && effectiveTotalTurnCount <= turns.length).map(entry => <HarnessSwitchDivider key={entry.id} entry={entry} turn={{id:entry.id,items:[],status:'completed',startedAt:null,error:null}} describeModel={describeHandoffModel} />)}
               {peerGroups.map(({ turn, index: visibleIndex, continuations }) => (
-                <div key={`${effectiveStateKey ?? ''}:${turn.id}`} data-timeline-turn data-turn-id={turn.id}>
+                <div key={`${effectiveStateKey ?? ''}:${turn.id}`} data-timeline-turn data-turn-id={turn.id}
+                  data-settled-turn={isTerminalTurnStatus(turn.status) || undefined}>
                   {(activityNoteAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? (
                     <ActivityNoteSection
                       notes={activityNoteAnchors.beforeTurnId.get(turn.id) ?? []}

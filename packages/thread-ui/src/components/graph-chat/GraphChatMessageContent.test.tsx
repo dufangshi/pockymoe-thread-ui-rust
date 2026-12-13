@@ -32,6 +32,12 @@ afterEach(() => {
 });
 
 describe('GraphChatMessageContent', () => {
+  it('marks prose ready for offline export without loading a syntax highlighter', () => {
+    const element = render(<GraphChatMessageContent content="A plain reply with $x^2$." />);
+    expect(element.querySelector('.katex')).not.toBeNull();
+    expect(element.querySelector('[data-markdown-ready]')?.getAttribute('data-markdown-ready')).toBe('true');
+  });
+
   it('keeps an image mounted while the message re-renders, so it does not blink', () => {
     const first = '![chart](https://example.com/chart.png)\n\nStill';
     const element = render(<GraphChatMessageContent content={first} resolveHref={href => href} />);

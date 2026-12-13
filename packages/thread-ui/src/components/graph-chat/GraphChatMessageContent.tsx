@@ -246,6 +246,27 @@ const chatMarkdownComponents: Components = {
   td: ({ node: _node, ...props }) => <MarkdownCell as="td" {...props} />,
 };
 
+const MessageMarkdown = memo(function MessageMarkdown({ content, readOnly, workspaceLinks }: {
+  content: string;
+  readOnly: boolean;
+  workspaceLinks: boolean;
+}) {
+  return (
+    <ReactMarkdown
+      urlTransform={url => !readOnly && url.startsWith('workspace-auto:') ? url : !readOnly && localFileHref(url, typeof window === 'undefined' ? undefined : window.location.origin) ? url : defaultUrlTransform(url)}
+      remarkPlugins={[remarkGfm, remarkMath, remarkLatex, remarkCjkFriendly, ...(workspaceLinks ? [remarkWorkspacePaths] : [])]}
+      rehypePlugins={[...markdownHtmlPlugins, rehypeKatex]}
+      components={chatMarkdownComponents}
+    >
+      {content}
+    </ReactMarkdown>
+  );
+});
+
+const HighlightedCode = memo(function HighlightedCode({ html }: { html: string }) {
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+});
+
 export const GraphChatMessageContent = memo(function GraphChatMessageContent({
   className = 'thread-graph-markdown',
   content: latestContent,
@@ -465,7 +486,7 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
           </div>
           <div className="thread-graph-code-scroll">
             {html ? (
-              <div dangerouslySetInnerHTML={{ __html: html }} />
+              <HighlightedCode html={html} />
             ) : (
               <pre>
                 <code className="whitespace-pre">{textContent}</code>
@@ -499,18 +520,11 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
   );
 
   return (
-    <div ref={rootRef} data-markdown-ready={highlighter ? 'true' : 'false'} className={`thread-graph-message-markdown ${className}`}>
+    <div ref={rootRef} data-markdown-ready={!fenced || highlighter ? 'true' : 'false'} className={`thread-graph-message-markdown ${className}`}>
       <CodeRendererContext.Provider value={CodeBlockRenderer}>
-      <MarkdownRenderContext.Provider value={markdownRender}>
-      <ReactMarkdown
-        urlTransform={url => !readOnly && url.startsWith('workspace-auto:') ? url : !readOnly && localFileHref(url, typeof window === 'undefined' ? undefined : window.location.origin) ? url : defaultUrlTransform(url)}
-        remarkPlugins={[remarkGfm, remarkMath, remarkLatex, remarkCjkFriendly, ...(!readOnly && resolveWorkspacePath ? [remarkWorkspacePaths] : [])]}
-        rehypePlugins={[...markdownHtmlPlugins, rehypeKatex]}
-        components={chatMarkdownComponents}
-      >
-        {processedContent}
-      </ReactMarkdown>
-      </MarkdownRenderContext.Provider>
+        <MarkdownRenderContext.Provider value={markdownRender}>
+          <MessageMarkdown content={processedContent} readOnly={readOnly} workspaceLinks={!readOnly && Boolean(resolveWorkspacePath)} />
+        </MarkdownRenderContext.Provider>
       </CodeRendererContext.Provider>
     </div>
   );

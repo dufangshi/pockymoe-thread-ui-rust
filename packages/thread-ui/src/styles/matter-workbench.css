@@ -398,7 +398,7 @@
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry { --row-controls: 0px; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry > .recent-thread-actions { opacity: 0; transition: opacity 120ms; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:is(:hover, :has(:focus-visible), :has(> [aria-expanded='true']), :has(> .matter-thread-row[aria-current='page'])) > .recent-thread-actions { opacity: 1; }
-  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:is(:hover, :has(:focus-visible), :has(> [aria-expanded='true']), :has(> .matter-thread-row[aria-current='page'])):has(> .recent-thread-actions) .matter-thread-copy > span:first-child {
+  .thread-ui-shell .matter-workbench .matter-sidebar .matter-thread-entry:is(:hover, :has(:focus-visible), :has(> [aria-expanded='true']), :has(> .matter-thread-row[aria-current='page'])):has(> .recent-thread-actions) .matter-thread-copy > .matter-thread-title {
     --row-fade-end: calc(var(--row-overlay) - var(--row-inset) + 1px);
     -webkit-mask-image: linear-gradient(to left, transparent var(--row-fade-end), #000 calc(var(--row-fade-end) + 14px));
     mask-image: linear-gradient(to left, transparent var(--row-fade-end), #000 calc(var(--row-fade-end) + 14px));

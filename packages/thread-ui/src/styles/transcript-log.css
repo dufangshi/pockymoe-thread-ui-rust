@@ -701,7 +701,7 @@
 .thread-ui-shell .thread-graph-show-more[aria-expanded='true'] {
   position: sticky;
   /* Just above the composer, or above what stands over it at this spot. */
-  bottom: calc(var(--sticky-inset, var(--timeline-bottom-inset, 0px)) + 6px);
+  bottom: calc(var(--sticky-inset, 0px) + 10px);
   z-index: 6;
   /* A small translucent chip where "Show more" was, at the left of the column:
      the control does not jump sides, and the message's time and copy keep the

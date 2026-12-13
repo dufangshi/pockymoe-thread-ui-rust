@@ -943,7 +943,7 @@ export function MatterWorkbench({
         />
       )}
       <span className="matter-thread-copy">
-        <span>{thread.title}</span>
+        <span className="matter-thread-title">{thread.title}</span>
         {/* An unsent prompt takes the subtitle's place, so it is not forgotten.
             Under "This workspace" the workspace's name would repeat on every row.
             The agent-thread count sits at the end of this second line, never on

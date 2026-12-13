@@ -31,8 +31,7 @@
 
 .thread-ui-shell .thread-graph-scroll-content {
   min-height: 100%;
-  /* The spacer is measured on the page; inside the zoomed content it is divided back. */
-  padding: 1rem 0 max(0rem, calc(var(--thread-graph-chat-scroll-bottom-spacer, 0px) / var(--chat-zoom, 1)));
+  padding: 1rem 0 0;
 }
 
 /* Text size (Settings, set by the host as --chat-zoom) scales the conversation and

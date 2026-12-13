@@ -365,13 +365,6 @@ export function GraphChatThreadChatPanel({
   const chatScrollBottomSpacer = isMobileViewport
     ? effectiveMobileComposerOverlap + 12
     : floatingDesktopComposer ? mobileComposerOverlap + 12 : 0;
-  const panelStyle: CSSProperties | undefined =
-    chatScrollBottomSpacer > 0
-      ? ({
-          '--thread-graph-chat-scroll-bottom-spacer': `${chatScrollBottomSpacer}px`,
-          '--thread-composer-keyboard-inset': `${mobileComposerBottomOffset}px`,
-        } as CSSProperties)
-      : undefined;
   const floatingComposerStyle: CSSProperties | undefined =
     useFloatingMobileComposer && isMobileViewport
       ? {
@@ -462,6 +455,7 @@ export function GraphChatThreadChatPanel({
         liveOutput={liveOutput}
         className="thread-timeline-surface min-h-0 flex-1"
         {...timelineProps}
+        contentBottomSpacer={chatScrollBottomSpacer}
         pendingSteers={steeredPrompts}
         optimisticSteers={[]}
         adapter={timelineAdapter}
@@ -473,6 +467,7 @@ export function GraphChatThreadChatPanel({
   }, [
     searchTarget,
     TimelineComponent,
+    chatScrollBottomSpacer,
     adapter.openThread,
     detail,
     handleTailVisibilityChange,
@@ -498,7 +493,6 @@ export function GraphChatThreadChatPanel({
       ref={panelRootRef}
       data-testid="chat-panel"
       className="thread-graph-chat-panel relative flex h-full min-h-0 flex-col"
-      style={panelStyle}
     >
       {/* A sub-thread names the thread that started it, pinned above its conversation. */}
       {!timelinePending && detail && parentThreadId && adapter.describeThread ? (
@@ -549,6 +543,7 @@ export function GraphChatThreadChatPanel({
           <div
             ref={setComposerHostRefs}
             className="thread-graph-composer-host shrink-0"
+            style={{ '--thread-composer-keyboard-inset': `${mobileComposerBottomOffset}px` } as CSSProperties}
           >
             <ThreadComposer
               {...resolvedComposerProps}

@@ -106,6 +106,7 @@ export interface ThreadTimelineProps {
   previousTurnScrollRequestKey?: number;
   nextTurnScrollRequestKey?: number;
   bottomSpacer?: number;
+  contentBottomSpacer?: number;
   className?: string;
   onTailVisibilityChange?: (isVisible: boolean) => void;
   onPreviousTurnAvailabilityChange?: (available: boolean) => void;
@@ -339,6 +340,7 @@ function ThreadTimelineComponent({
   previousTurnScrollRequestKey = 0,
   nextTurnScrollRequestKey = 0,
   bottomSpacer = 0,
+  contentBottomSpacer = 0,
   className = '',
   onTailVisibilityChange,
   onPreviousTurnAvailabilityChange,
@@ -535,25 +537,25 @@ function ThreadTimelineComponent({
     // What may stand above the composer where a toggle is: it stops above those.
     const OBSTACLES = '.thread-jump-nav, .thread-composer-error-tag > *, .thread-composer-pending-queue, .thread-pane-switch';
     const placeToggles = () => {
+      const expanded = container.querySelectorAll<HTMLElement>('.thread-graph-show-more[aria-expanded="true"]');
+      if (!expanded.length) return;
       const bottom = container.getBoundingClientRect().bottom;
       const top = promptBox()?.getBoundingClientRect().top ?? bottom;
       const obstacles = [...(composer?.querySelectorAll<HTMLElement>(OBSTACLES) ?? [])]
         .map((element) => element.getBoundingClientRect()).filter((box) => box.width > 0 && box.height > 0 && box.top < top);
-      for (const toggle of container.querySelectorAll<HTMLElement>('.thread-graph-show-more[aria-expanded="true"]')) {
+      const positions = Array.from(expanded, toggle => {
         const box = toggle.getBoundingClientRect();
         const above = obstacles.filter((other) => box.left < other.right && box.right > other.left).reduce((highest, other) => Math.min(highest, other.top), top);
-        toggle.style.setProperty('--sticky-inset', `${Math.max(0, Math.round(bottom - above))}px`);
-      }
+        return { toggle, inset: Math.max(0, Math.round(bottom - above)) };
+      });
+      for (const { toggle, inset } of positions) toggle.style.setProperty('--sticky-inset', `${inset}px`);
     };
-    const measure = () => {
-      const overlap = composer ? container.getBoundingClientRect().bottom - (promptBox()?.getBoundingClientRect().top ?? 0) : 0;
-      container.style.setProperty('--timeline-bottom-inset', `${Math.max(0, Math.round(overlap))}px`);
-      placeToggles();
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
+    placeToggles();
+    const observer = new ResizeObserver(placeToggles);
     observer.observe(container);
     if (composer) observer.observe(composer);
+    const navigation = composer?.querySelector('.thread-jump-nav');
+    if (navigation) observer.observe(navigation);
     // Opening a message, or switching hands (the strip changes sides).
     const toggles = new MutationObserver(placeToggles);
     toggles.observe(container, { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
@@ -1176,7 +1178,8 @@ function ThreadTimelineComponent({
           className="thread-graph-scroll-container min-h-0 flex-1 overflow-y-auto overscroll-contain"
           style={bottomSpacer > 0 ? { paddingBottom: bottomSpacer } : undefined}
         >
-          <div ref={scrollContentRef} className="thread-graph-scroll-content">
+          <div ref={scrollContentRef} className="thread-graph-scroll-content"
+            style={contentBottomSpacer > 0 ? { paddingBottom: `calc(${contentBottomSpacer}px / var(--chat-zoom, 1))` } : undefined}>
           <div ref={topSentinelRef} aria-hidden="true" className="h-px" />
           {/* One row in the reading column, only while there is more above: the
               button names how many turns are left; the loaded/total count

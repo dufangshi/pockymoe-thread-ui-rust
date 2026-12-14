@@ -7155,7 +7155,7 @@ import {
   useCallback as useCallback5,
   useContext as useContext9,
   useEffect as useEffect14,
-  useLayoutEffect as useLayoutEffect7,
+  useLayoutEffect as useLayoutEffect8,
   useMemo as useMemo3,
   useRef as useRef13,
   useState as useState17
@@ -7993,6 +7993,7 @@ import {
   createContext as createContext7,
   useContext as useContext7,
   useEffect as useEffect12,
+  useLayoutEffect as useLayoutEffect6,
   isValidElement as isValidElement2,
   useMemo as useMemo2,
   useRef as useRef10,
@@ -8775,20 +8776,23 @@ function isToolCodeElement(value) {
   }
   return className.includes("language-tool-call") || className.includes("language-tool-merged") || className.includes("language-tool-result");
 }
-function useSteadyText(text) {
-  const [shown, setShown] = useState14(text);
-  const last = useRef10(0);
-  const long = text.length > 2e3;
+function useSteadyText(text, streaming) {
+  const long = streaming && text.length > 2e3;
+  const [sample, setSample] = useState14(null);
+  const latest = useRef10(text);
+  const shown = long && sample && text.startsWith(sample) ? sample : text;
+  const pending = shown !== text;
+  useLayoutEffect6(() => {
+    latest.current = text;
+    if (!long && sample !== null) setSample(null);
+    if (long && shown !== sample) setSample(shown);
+  }, [long, sample, shown, text]);
   useEffect12(() => {
-    if (!long || text === shown) return;
-    const wait = Math.max(0, 220 - (performance.now() - last.current));
-    const timer = window.setTimeout(() => {
-      last.current = performance.now();
-      setShown(text);
-    }, wait);
+    if (!pending) return;
+    const timer = window.setTimeout(() => setSample(latest.current), 220);
     return () => window.clearTimeout(timer);
-  }, [long, shown, text]);
-  return long ? shown : text;
+  }, [pending, shown]);
+  return shown;
 }
 var MarkdownRenderContext = createContext7({ readOnly: false });
 function MarkdownLink({ href, children: originalChildren, node: _node, ...props }) {
@@ -8872,7 +8876,7 @@ var GraphChatMessageContent = memo2(function GraphChatMessageContent2({
   resolveHrefPending
 }) {
   const { locale: i18nLocale } = useI18n();
-  const content = useSteadyText(latestContent);
+  const content = useSteadyText(latestContent, streaming);
   const rootRef = useRef10(null);
   const plugins = usePlugins();
   const [highlighter, setHighlighter] = useState14(null);
@@ -9071,7 +9075,7 @@ import { useState as useState16 } from "react";
 
 // src/components/quotes/QuoteCard.tsx
 import { Quote } from "lucide-react";
-import { useLayoutEffect as useLayoutEffect6, useRef as useRef12, useState as useState15 } from "react";
+import { useLayoutEffect as useLayoutEffect7, useRef as useRef12, useState as useState15 } from "react";
 
 // src/components/quotes/QuoteScope.tsx
 import { createContext as createContext8, useContext as useContext8, useEffect as useEffect13, useRef as useRef11 } from "react";
@@ -9109,7 +9113,7 @@ function QuoteCard({ quote, n }) {
   const textRef = useRef12(null);
   const [expanded, setExpanded] = useState15(false);
   const [hiddenLines, setHiddenLines] = useState15(0);
-  useLayoutEffect6(() => {
+  useLayoutEffect7(() => {
     const node = textRef.current;
     if (!node || expanded) {
       setHiddenLines(0);
@@ -9327,8 +9331,8 @@ var GraphChatMarkdownAwareBody = memo3(
     const isAnchorMessage = useIsSavedAnchorMessage(messageId);
     const shouldRenderMarkdown = hasLikelyMarkdownSyntax(text) || Boolean(resolveWorkspacePath && hasWorkspacePathSyntax(text));
     const previewChars = useContext9(MessagePreviewContext)(messageId) ?? LARGE_MESSAGE_PREVIEW_CHARS;
-    const isLargeText = !streaming && text.length > previewChars;
-    const displayText = isLargeText && !expanded ? foldReply(text, previewChars) : text;
+    const isLargeText = text.length > previewChars;
+    const displayText = isLargeText && !streaming && !expanded ? foldReply(text, previewChars) : text;
     const [isActivated, setIsActivated] = useState17(
       streaming || typeof IntersectionObserver === "undefined" || expanded || isAnchorMessage
     );
@@ -9337,12 +9341,12 @@ var GraphChatMarkdownAwareBody = memo3(
       setExpanded(!expanded);
     }, [expanded, setExpanded, onBeforeResize, scrollRootRef]);
     const { hold } = useContext9(ScrollAnchorContext);
-    useLayoutEffect7(() => {
+    useLayoutEffect8(() => {
       const anchor = scrollAnchorRef.current;
       scrollAnchorRef.current = null;
       return anchor ? restoreToggleAnchor(anchor, hold) : void 0;
     }, [expanded]);
-    useLayoutEffect7(() => {
+    useLayoutEffect8(() => {
       const node = messageRef.current;
       if (isActivated || !node) return;
       const root = scrollRootRef.current;
@@ -9399,11 +9403,13 @@ var GraphChatMarkdownAwareBody = memo3(
         {
           ref: toggleRef,
           type: "button",
+          disabled: streaming,
+          style: streaming ? { visibility: "hidden" } : void 0,
           onClick: (event) => {
             event.stopPropagation();
             toggleExpanded();
           },
-          "aria-expanded": expanded,
+          "aria-expanded": streaming || expanded,
           className: "thread-graph-show-more timeline-meta-text mt-1 inline-flex w-fit items-center gap-1 rounded px-1 text-xs transition",
           children: [
             expanded ? /* @__PURE__ */ jsx26(ChevronUp2, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx26(ChevronRight, { size: 14, "aria-hidden": "true" }),
@@ -9477,7 +9483,7 @@ var GraphChatUserMessageBody = memo3(
       ...allSegments.filter((segment) => segment.type !== "text")
     ] : allSegments;
     const { hold } = useContext9(ScrollAnchorContext);
-    useLayoutEffect7(() => {
+    useLayoutEffect8(() => {
       const anchor = scrollAnchor.current;
       scrollAnchor.current = null;
       return anchor ? restoreToggleAnchor(anchor, hold) : void 0;
@@ -10084,7 +10090,7 @@ function ComposerAttachmentMenu({
 
 // src/components/composer/ComposerContextControl.tsx
 import { ChevronRight as ChevronRight3, Loader2 as Loader23, X as X3 } from "lucide-react";
-import { useCallback as useCallback6, useEffect as useEffect18, useId as useId4, useLayoutEffect as useLayoutEffect9, useRef as useRef17, useState as useState23 } from "react";
+import { useCallback as useCallback6, useEffect as useEffect18, useId as useId4, useLayoutEffect as useLayoutEffect10, useRef as useRef17, useState as useState23 } from "react";
 
 // src/components/composer/ComposerSheet.tsx
 import { useSyncExternalStore } from "react";
@@ -10157,7 +10163,7 @@ function ComposerSheet({ label, closeLabel, trigger, onClose, className = "", ch
 }
 
 // src/components/composer/ContextInsights.tsx
-import { useEffect as useEffect17, useLayoutEffect as useLayoutEffect8, useMemo as useMemo4, useRef as useRef16, useState as useState22 } from "react";
+import { useEffect as useEffect17, useLayoutEffect as useLayoutEffect9, useMemo as useMemo4, useRef as useRef16, useState as useState22 } from "react";
 
 // src/components/composer/contextInspectionModel.ts
 var USED_CATEGORIES = {
@@ -10486,7 +10492,7 @@ function ContextTrend({ data }) {
   const points = useMemo4(() => trendPoints(data.steps, by), [data.steps, by]);
   const selected = points.find((point) => point.key === chosen) ?? points.at(-1) ?? null;
   const selectedIndex = selected ? points.indexOf(selected) : -1;
-  useLayoutEffect8(() => {
+  useLayoutEffect9(() => {
     const node = viewport.current;
     if (!node) return;
     const measure = () => setWidth(node.clientWidth);
@@ -10497,7 +10503,7 @@ function ContextTrend({ data }) {
   }, []);
   const slot = Math.max(8, Math.min(40, Math.floor(width / Math.max(1, points.length))));
   const plotWidth = Math.max(width, slot * points.length);
-  useLayoutEffect8(() => {
+  useLayoutEffect9(() => {
     const node = viewport.current;
     if (node) node.scrollLeft = node.scrollWidth;
   }, [points.length, by, plotWidth]);
@@ -11064,7 +11070,7 @@ function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, f
   useModalFocus(root, true, onClose);
   const held = useRef17(0);
   const hasTabs = Boolean(tabs);
-  useLayoutEffect9(() => {
+  useLayoutEffect10(() => {
     const node = root.current;
     if (!node) return;
     node.style.height = "auto";
@@ -11298,7 +11304,7 @@ function ComposerContextControl({
 }
 
 // src/components/composer/modelPicker/ComposerModelPicker.tsx
-import { useCallback as useCallback7, useEffect as useEffect20, useLayoutEffect as useLayoutEffect10, useMemo as useMemo5, useRef as useRef18, useState as useState25 } from "react";
+import { useCallback as useCallback7, useEffect as useEffect20, useLayoutEffect as useLayoutEffect11, useMemo as useMemo5, useRef as useRef18, useState as useState25 } from "react";
 import { ArrowLeft, Check, Loader2 as Loader24, Search, SlidersHorizontal, X as X4 } from "lucide-react";
 
 // src/components/composer/modelPicker/EffortSlider.tsx
@@ -11632,7 +11638,7 @@ function ComposerModelPicker(props) {
   const searchRef = useRef18(null);
   const queryRef = useRef18(query);
   queryRef.current = query;
-  useLayoutEffect10(() => {
+  useLayoutEffect11(() => {
     const clear = (event) => {
       if (event.key !== "Escape" || !queryRef.current || document.activeElement !== searchRef.current) return;
       event.preventDefault();
@@ -11643,7 +11649,7 @@ function ComposerModelPicker(props) {
     return () => window.removeEventListener("keydown", clear, true);
   }, []);
   const viewReady = viewModels?.status === "ready";
-  useLayoutEffect10(() => {
+  useLayoutEffect11(() => {
     const reveal = () => {
       const list2 = root.current?.querySelector(".model-picker-list");
       const row2 = list2?.querySelector('.model-picker-row[aria-checked="true"]');
@@ -13692,7 +13698,7 @@ function useAttachmentPreviewUrls({
 import {
   useCallback as useCallback9,
   useEffect as useEffect23,
-  useLayoutEffect as useLayoutEffect11,
+  useLayoutEffect as useLayoutEffect12,
   useRef as useRef22,
   useState as useState27
 } from "react";
@@ -13724,7 +13730,7 @@ function useComposerDraft({
   const lastRenderedControlledPropsSignatureRef = useRef22(
     controlledPropsSignature
   );
-  useLayoutEffect11(() => {
+  useLayoutEffect12(() => {
     if (!isDraftControlled) {
       lastRenderedControlledPropsSignatureRef.current = "";
       pendingHostEchoesRef.current.clear();
@@ -14526,7 +14532,7 @@ function useComposerMenuLifecycle({
 
 // src/components/composer/useComposerPromptDomSync.ts
 import {
-  useLayoutEffect as useLayoutEffect12
+  useLayoutEffect as useLayoutEffect13
 } from "react";
 
 // src/components/composer/inputTrace.ts
@@ -14739,7 +14745,7 @@ function useComposerPromptDomSync({
   adoptEditorText
 }) {
   useI18n();
-  useLayoutEffect12(() => {
+  useLayoutEffect13(() => {
     const editor = promptRef.current;
     if (!editor || isShellView || editor.dataset.imeComposing === "true") {
       return;
@@ -14913,19 +14919,19 @@ import { useEffect as useEffect27, useRef as useRef25, useState as useState34 } 
 
 // src/components/quotes/QuoteCommentEditor.tsx
 import { Trash2 } from "lucide-react";
-import { useLayoutEffect as useLayoutEffect13, useRef as useRef24, useState as useState33 } from "react";
+import { useLayoutEffect as useLayoutEffect14, useRef as useRef24, useState as useState33 } from "react";
 import { jsx as jsx48, jsxs as jsxs42 } from "react/jsx-runtime";
 function QuoteCommentEditor({ comment, autoFocus, onSave, onCancel, onRemove }) {
   useI18n();
   const [value, setValue] = useState33(comment);
   const input = useRef24(null);
-  useLayoutEffect13(() => {
+  useLayoutEffect14(() => {
     const node = input.current;
     if (!node) return;
     node.style.height = "auto";
     node.style.height = `${Math.min(node.scrollHeight, 120)}px`;
   }, [value]);
-  useLayoutEffect13(() => {
+  useLayoutEffect14(() => {
     if (!autoFocus) return;
     const node = input.current;
     node?.focus({ preventScroll: true });
@@ -15132,7 +15138,7 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
 
 // src/components/quotes/QuoteReveal.tsx
 import { Quote as Quote4 } from "lucide-react";
-import { useEffect as useEffect28, useLayoutEffect as useLayoutEffect14, useRef as useRef26, useState as useState35 } from "react";
+import { useEffect as useEffect28, useLayoutEffect as useLayoutEffect15, useRef as useRef26, useState as useState35 } from "react";
 import { createPortal as createPortal3 } from "react-dom";
 import { jsx as jsx50, jsxs as jsxs44 } from "react/jsx-runtime";
 var HIGHLIGHT = "pockymoe-quote";
@@ -15182,7 +15188,7 @@ function QuoteMark({ message: message2, quote, n, from, annotation, dock, onClos
     close.current();
     if (from?.isConnected) from.focus({ preventScroll: true });
   };
-  useLayoutEffect14(() => {
+  useLayoutEffect15(() => {
     const range = passageRange(message2, quote.text);
     const registry = typeof CSS !== "undefined" ? CSS.highlights : void 0;
     if (range && registry && typeof Highlight !== "undefined") registry.set(HIGHLIGHT, new Highlight(range));
@@ -17208,7 +17214,7 @@ import { useEffect as useEffect32, useRef as useRef30 } from "react";
 
 // src/components/SettingsPanels.tsx
 import { UserRound } from "lucide-react";
-import { useId as useId5, useLayoutEffect as useLayoutEffect15, useRef as useRef29, useState as useState39 } from "react";
+import { useId as useId5, useLayoutEffect as useLayoutEffect16, useRef as useRef29, useState as useState39 } from "react";
 import { jsx as jsx55, jsxs as jsxs48 } from "react/jsx-runtime";
 function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, scroll }) {
   useI18n();
@@ -17220,14 +17226,14 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
     onSelect?.(id);
   };
   const panel = useRef29(null);
-  useLayoutEffect15(() => {
+  useLayoutEffect16(() => {
     if (scroll?.current && panel.current) panel.current.scrollTop = scroll.current;
   }, [scroll]);
   const scope = useId5();
   const active = sections.find((section) => section.id === selected) ?? sections[0];
   const nav = useRef29(null);
   const [overflow, setOverflow] = useState39({ before: false, after: 0, middle: 0 });
-  useLayoutEffect15(() => {
+  useLayoutEffect16(() => {
     const element = nav.current;
     if (!element) return;
     const measure = () => {
@@ -17250,7 +17256,7 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
       observer?.disconnect();
     };
   }, [sections.length]);
-  useLayoutEffect15(() => {
+  useLayoutEffect16(() => {
     const element = nav.current;
     if (!element || element.scrollWidth <= element.clientWidth + 1) return;
     const tab = element.querySelector('[aria-selected="true"]');
@@ -18618,7 +18624,7 @@ function WorkbenchPanels({
 }
 
 // src/components/MatterWorkbench.tsx
-import { Fragment as Fragment25, createContext as createContext12, useContext as useContext11, useSyncExternalStore as useSyncExternalStore3, useEffect as useEffect39, useLayoutEffect as useLayoutEffect19, useMemo as useMemo9, useState as useState50, useRef as useRef40 } from "react";
+import { Fragment as Fragment25, createContext as createContext12, useContext as useContext11, useSyncExternalStore as useSyncExternalStore3, useEffect as useEffect39, useLayoutEffect as useLayoutEffect20, useMemo as useMemo9, useState as useState50, useRef as useRef40 } from "react";
 import {
   ArrowLeft as ArrowLeft2,
   ArrowRight,
@@ -18647,14 +18653,14 @@ import { createContext as createContext11 } from "react";
 var WorkbenchContext = createContext11(false);
 
 // src/components/WorkbenchPath.tsx
-import { useLayoutEffect as useLayoutEffect16, useRef as useRef34, useState as useState44 } from "react";
+import { useLayoutEffect as useLayoutEffect17, useRef as useRef34, useState as useState44 } from "react";
 import { jsx as jsx59, jsxs as jsxs52 } from "react/jsx-runtime";
 function homeRelativePath(path) {
   return path.replace(/\\/g, "/").replace(/^(?:\/home\/[^/]+|\/Users\/[^/]+|[A-Za-z]:\/Users\/[^/]+|\/root)(?=\/|$)/, "~");
 }
 
 // src/components/workbench/ThreadToolsMenu.tsx
-import { useLayoutEffect as useLayoutEffect17, useRef as useRef35, useState as useState45 } from "react";
+import { useLayoutEffect as useLayoutEffect18, useRef as useRef35, useState as useState45 } from "react";
 import { createPortal as createPortal4 } from "react-dom";
 import { Folder, Star } from "lucide-react";
 import { Fragment as Fragment22, jsx as jsx60, jsxs as jsxs53 } from "react/jsx-runtime";
@@ -18664,13 +18670,13 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
   const scopeRef = useRef35(null);
   const [place, setPlace] = useState45(null);
   const [host, setHost] = useState45(null);
-  useLayoutEffect17(() => {
+  useLayoutEffect18(() => {
     setHost(scopeRef.current?.closest(".thread-ui-shell") ?? document.body);
   }, [anchorRef]);
   const close = useRef35(onClose);
   close.current = onClose;
   useMenuKeyboard(menuRef, open && place !== null, (restore) => close.current(restore), "button:not([disabled]), a[href]");
-  useLayoutEffect17(() => {
+  useLayoutEffect18(() => {
     if (!open) return;
     const update = () => {
       const anchor = anchorRef.current?.getBoundingClientRect();
@@ -18747,7 +18753,7 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
 }
 
 // src/components/GroupedThreadTabs.tsx
-import { useEffect as useEffect36, useLayoutEffect as useLayoutEffect18, useRef as useRef36, useState as useState46 } from "react";
+import { useEffect as useEffect36, useLayoutEffect as useLayoutEffect19, useRef as useRef36, useState as useState46 } from "react";
 import { createPortal as createPortal5 } from "react-dom";
 import { Bot, PencilLine, X as X9 } from "lucide-react";
 import { Fragment as Fragment23, jsx as jsx61, jsxs as jsxs54 } from "react/jsx-runtime";
@@ -18807,7 +18813,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
   const groups = groupThreads(threads);
   const activeMenu = groups.find((group) => group.root.key === menu?.key);
   const groupNodes = useRef36(/* @__PURE__ */ new Map());
-  useLayoutEffect18(() => {
+  useLayoutEffect19(() => {
     const measure = () => {
       for (const group of groupNodes.current.values()) {
         const tab = group.querySelector(":scope > .matter-group-tab");
@@ -20142,7 +20148,7 @@ function MatterWorkbench({
   };
   const [agentsOpen, setAgentsOpen] = useState50({});
   const agentToggle = useRef40(null);
-  useLayoutEffect19(() => {
+  useLayoutEffect20(() => {
     const held = agentToggle.current;
     agentToggle.current = null;
     if (!held?.row.isConnected) return;
@@ -20254,7 +20260,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
       children3.length > 0 && open && /* @__PURE__ */ jsx64("div", { className: "matter-agent-children", role: "group", "aria-label": translate("workbench.agentThreads_187f89", { value1: root.title }), children: children3.map((child) => renderThread(child, void 0, void 0, void 0, place)) })
     ] }, root.key);
   });
-  useLayoutEffect19(() => {
+  useLayoutEffect20(() => {
     if (!hostedNavigation) return;
     navigationHost.publish({
       options: o,
@@ -22302,7 +22308,7 @@ function LongTextDialog({
 }
 
 // src/components/timeline/PeerWorkGroup.tsx
-import { useLayoutEffect as useLayoutEffect20, useRef as useRef44, useState as useState55 } from "react";
+import { useLayoutEffect as useLayoutEffect21, useRef as useRef44, useState as useState55 } from "react";
 import { BellRing as BellRing3, ChevronRight as ChevronRight6, ChevronUp as ChevronUp3, MessageCircle, LoaderCircle as LoaderCircle2 } from "lucide-react";
 
 // src/components/ConversationSearchControls.tsx
@@ -22409,7 +22415,7 @@ function WakeReply({ reply, scrollRootRef }) {
   const ref = useRef44(null);
   const [open, setOpen] = usePersistedBoolean("peerDisclosureOpen", `wakeReply:${reply.id}`, false);
   const [clipped, setClipped] = useState55(false);
-  useLayoutEffect20(() => {
+  useLayoutEffect21(() => {
     const node = ref.current;
     if (!node || open) return;
     const measure = () => setClipped(node.scrollHeight > node.clientHeight + 2);
@@ -22712,7 +22718,7 @@ function useEditTurn(itemId) {
 }
 
 // src/components/graph-chat/MessageSenderMark.tsx
-import { useEffect as useEffect44, useLayoutEffect as useLayoutEffect21, useRef as useRef45, useState as useState58 } from "react";
+import { useEffect as useEffect44, useLayoutEffect as useLayoutEffect22, useRef as useRef45, useState as useState58 } from "react";
 import { createPortal as createPortal6 } from "react-dom";
 import { Fragment as Fragment28, jsx as jsx74, jsxs as jsxs66 } from "react/jsx-runtime";
 function displayName(sender) {
@@ -22733,7 +22739,7 @@ function MessageSenderMark({ sender }) {
   const button = useRef45(null);
   const card = useRef45(null);
   const style = { "--sender-hue": String(senderHue(sender.userId)) };
-  useLayoutEffect21(() => {
+  useLayoutEffect22(() => {
     if (!open || !button.current) return;
     const rect = button.current.getBoundingClientRect();
     const height = card.current?.offsetHeight ?? 72;
@@ -24144,6 +24150,8 @@ function formatDurationMs(ms, options) {
 
 // src/components/timeline/TimelineTurnRows.tsx
 import {
+  Component,
+  createRef,
   Fragment as Fragment35,
   memo as memo7,
   useCallback as useCallback21,
@@ -26815,6 +26823,24 @@ function formatWorkedDuration(startedAt, completedAt, items) {
   );
   return translate("chat.workedFor", { duration: formatDurationSeconds(totalSeconds, { pad: false }) });
 }
+var TurnBody = class extends Component {
+  static contextType = ScrollAnchorContext;
+  body = createRef();
+  getSnapshotBeforeUpdate(previous) {
+    if (!(this.props.settled && !previous.settled) && !(this.props.collapsed && !previous.collapsed)) return null;
+    const viewport = this.props.scrollRootRef.current?.getBoundingClientRect();
+    const reply = this.body.current?.querySelector(':scope > [data-role="assistant"]');
+    if (!viewport || !reply) return null;
+    const { top, bottom } = reply.getBoundingClientRect();
+    return top <= viewport.top && bottom > viewport.top ? { reply, top } : null;
+  }
+  componentDidUpdate(_previous, _state, snapshot) {
+    if (snapshot) this.context.holdReply?.(snapshot.reply, snapshot.top);
+  }
+  render() {
+    return /* @__PURE__ */ jsx91("div", { ref: this.body, className: "thread-graph-turn-collapsed-summary space-y-2", children: this.props.children });
+  }
+};
 function collapsedSummaryMessages(entries2, active) {
   const itemEntries = entries2.filter(
     (entry) => entry.kind === "item"
@@ -27117,7 +27143,6 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     () => groupedItems.some((entry) => entry.kind === "item" && isSubstantiveAnswer(entry.item) && (entry.item.id !== visibleSummaryAgent?.id || Array.from(entry.item.text.trim()).length >= 300)) ? groupAnswerSections(groupedItems.filter((entry) => entry.kind !== "item" || entry.item.kind !== "userMessage"), visibleSummaryAgent?.id) : null,
     [groupedItems, visibleSummaryAgent?.id]
   );
-  const canToggleWorkedSummary = hasCollapsedHiddenItems;
   const activityCounts = useMemo14(() => turnActivity(turn, mergedItems), [turn, mergedItems]);
   const summaryParts = hasActivity(activityCounts) ? activityParts(activityCounts) : [];
   const repeatsTurn = (segment) => hasActivity(activityCounts) && sameCounts(segmentCounts(segment), activityCounts);
@@ -27229,12 +27254,13 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     {
       threadId,
       item,
-      streaming: activeForRendering && isRunningHistoryStatus(item.status),
+      streaming: activeForRendering && !isTerminalTurnStatus(turn.status) && (isRunningHistoryStatus(item.status) || !item.status && liveItems?.some((live) => live.id === item.id) === true),
       scrollRootRef,
       timeTitle: item.createdAt ? formatLongTimestamp(item.createdAt) : turnTimeTitle,
       ...onBeforeMessageResize ? { onBeforeMessageResize } : {},
       ...adapter ? { adapter } : {}
-    }
+    },
+    item.id
   );
   const currentOperation = useMemo14(() => {
     if (!activeForRendering) return null;
@@ -27247,10 +27273,11 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     return mergedItems.findLast((item) => item.kind === "reasoning" && item.text.trim()) ?? null;
   }, [activeForRendering, showReasoningSummaries, mergedItems]);
   const logEntries = leadingUserCount < 0 ? [] : groupedItems.slice(leadingUserCount);
-  const finalAnswer = isTerminalTurnStatus(turn.status) && visibleSummaryAgent ? visibleSummaryAgent : null;
   const lastLogEntry = logEntries.at(-1);
-  const answerInLog = Boolean(finalAnswer && lastLogEntry?.kind === "item" && lastLogEntry.item.id === finalAnswer.id);
+  const answerInLog = lastLogEntry?.kind === "item" && lastLogEntry.item.id === visibleSummaryAgent?.id;
+  const finalAnswer = answerInLog || isTerminalTurnStatus(turn.status) ? visibleSummaryAgent : void 0;
   const processEntries = answerInLog ? logEntries.slice(0, -1) : logEntries;
+  const showOutside = finalAnswer ? effectiveCollapsed || answerInLog || !mergedItems.some((item) => item.id === finalAnswer.id) : effectiveCollapsed && !answerSections?.some((entry) => entry.kind === "item" && entry.item.id === visibleSummaryAgent?.id);
   const leadingPrompts = leadingUserCount < 0 ? collapsedSummary.users.length : leadingUserCount;
   const renderPrompt = (item) => /* @__PURE__ */ jsx91(
     GraphChatCompactMessageItem,
@@ -27264,7 +27291,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     },
     item.id
   );
-  const collapsedSummaryNode = hasCollapsedHiddenItems ? /* @__PURE__ */ jsxs80("div", { className: "thread-graph-turn-collapsed-summary space-y-2", children: [
+  const workNode = hasCollapsedHiddenItems ? /* @__PURE__ */ jsxs80(Fragment36, { children: [
     collapsedSummary.users.slice(0, leadingPrompts).map(renderPrompt),
     /* @__PURE__ */ jsxs80("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", children: [
       /* @__PURE__ */ jsx91(TranscriptAgentByline, {}),
@@ -27407,9 +27434,15 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
           ] }, `gap:${key}`);
         })
       ] });
-    })() }) : null,
-    finalAnswer && (effectiveCollapsed || answerInLog || !mergedItems.some((item) => item.id === finalAnswer.id)) ? renderSummaryAgent(finalAnswer) : null,
-    effectiveCollapsed && !finalAnswer && visibleSummaryAgent && !answerSections?.some((entry) => entry.kind === "item" && entry.item.id === visibleSummaryAgent.id) ? renderSummaryAgent(visibleSummaryAgent) : null,
+    })() }) : null
+  ] }) : /* @__PURE__ */ jsxs80(Fragment36, { children: [
+    renderHistoryEntries(groupedItems.slice(0, leadingPrompts)),
+    terminalWorkedNode,
+    renderHistoryEntries(processEntries)
+  ] });
+  const turnBody = /* @__PURE__ */ jsxs80(TurnBody, { settled: isTerminalTurnStatus(turn.status), collapsed: effectiveCollapsed, scrollRootRef, children: [
+    workNode,
+    showOutside && visibleSummaryAgent ? renderSummaryAgent(visibleSummaryAgent) : null,
     effectiveCollapsed && latestThought ? /* @__PURE__ */ jsx91("div", { className: "tlog-current is-thought", children: /* @__PURE__ */ jsx91(LogRow, { item: latestThought }, latestThought.id) }) : effectiveCollapsed && currentOperation ? /* @__PURE__ */ jsx91("div", { className: "tlog-current", children: /* @__PURE__ */ jsx91(LogRow, { item: currentOperation }, currentOperation.id) }) : null,
     /* @__PURE__ */ jsx91(Collapse, { open: activeForRendering, children: /* @__PURE__ */ jsx91(
       GraphChatTurnBody,
@@ -27421,25 +27454,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
         livePlan: displayedLivePlan
       }
     ) })
-  ] }) : null;
-  const terminalHistoryNode = terminalWorkedNode && leadingUserCount > 0 ? /* @__PURE__ */ jsxs80(Fragment36, { children: [
-    renderHistoryEntries(groupedItems.slice(0, leadingUserCount)),
-    terminalWorkedNode,
-    renderHistoryEntries(groupedItems.slice(leadingUserCount))
-  ] }) : /* @__PURE__ */ jsxs80(Fragment36, { children: [
-    historyNode,
-    terminalWorkedNode
   ] });
-  const turnBody = /* @__PURE__ */ jsx91(
-    GraphChatTurnBody,
-    {
-      footer: footerNode,
-      history: terminalHistoryNode,
-      liveHookPrompt: liveHookPromptNode,
-      liveOutput: liveOutputNode,
-      livePlan: displayedLivePlan
-    }
-  );
   if (nestedPeerWork) return /* @__PURE__ */ jsx91(MessageExpansionScope, { turnId: turn.id, children: /* @__PURE__ */ jsxs80("div", { className: "thread-peer-execution", children: [
     historyNode,
     liveHookPromptNode,
@@ -27450,9 +27465,9 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     GraphChatTurnFrame,
     {
       absoluteIndex,
-      body: canToggleWorkedSummary ? collapsedSummaryNode : turnBody,
+      body: turnBody,
       collapsed: effectiveCollapsed,
-      collapsedBody: collapsedSummaryNode,
+      collapsedBody: turnBody,
       error: failedWith && firstPromptId && !nestedPeerWork || recordedNothing || interruptedMark || !turn.error ? null : describeTurnError(turn.error).message,
       errorDetail: turn.error ? describeTurnError(turn.error).detail : null,
       head: headNode,
@@ -27831,7 +27846,7 @@ function useDeferredHistoryDetail({
 import {
   useCallback as useCallback23,
   useEffect as useEffect50,
-  useLayoutEffect as useLayoutEffect22,
+  useLayoutEffect as useLayoutEffect23,
   useRef as useRef54,
   useState as useState72
 } from "react";
@@ -28229,11 +28244,16 @@ function useTimelineScroll({
   const holdAnchorNow = useCallback23(() => {
     correctAnchor();
   }, [correctAnchor]);
-  const anchorScroll = useCallback23((element) => {
+  const anchorScroll = useCallback23((element, top = element.getBoundingClientRect().top) => {
     stopAnchor();
-    anchorRef.current = { element, top: element.getBoundingClientRect().top, until: performance.now() + ANCHOR_HOLD_MS, frame: 0 };
+    anchorRef.current = { element, top, until: performance.now() + ANCHOR_HOLD_MS, frame: 0 };
     anchorRef.current.frame = window.requestAnimationFrame(holdAnchor);
   }, [holdAnchor, stopAnchor]);
+  const holdReply = useCallback23((element, top) => {
+    if (!userScrolledAwayFromTailRef.current || pendingRestoreRef.current || pendingPrependScrollRef.current || !element.isConnected) return;
+    if (!anchorRef.current) anchorScroll(element, top);
+    if (anchorRef.current?.element === element) correctAnchor();
+  }, [anchorScroll, correctAnchor]);
   const handleScroll = useCallback23(() => {
     const container = scrollContainerRef.current;
     if (container && pendingRestoreRef.current) {
@@ -28389,7 +28409,7 @@ function useTimelineScroll({
   }, [turnsLength]);
   const applyPendingRestoreRef = useRef54(applyPendingRestore);
   applyPendingRestoreRef.current = applyPendingRestore;
-  useLayoutEffect22(() => {
+  useLayoutEffect23(() => {
     const containerAtMount = scrollContainerRef.current;
     cancelPendingRestore();
     stopAnchor();
@@ -28449,7 +28469,7 @@ function useTimelineScroll({
       cancelPendingRestore();
     };
   }, [effectiveStateKey, cancelPendingRestore, saveCurrentReadingPosition, scrollToBottom, stopAnchor]);
-  useLayoutEffect22(() => {
+  useLayoutEffect23(() => {
     if (!pendingRestoreRef.current) return;
     applyPendingRestore({ allowAutoLoad: true });
   }, [applyPendingRestore, contentRevision, loadingEarlier, loadingTurnDetailIds, turnsLength, visibleCount]);
@@ -28474,7 +28494,7 @@ function useTimelineScroll({
       autoLoadedEarlierRef.current = false;
     }
   }, [loadingEarlier, turnsLength]);
-  useLayoutEffect22(() => {
+  useLayoutEffect23(() => {
     const anchor = pendingPrependScrollRef.current;
     const container = scrollContainerRef.current;
     if (!anchor || !container || loadingEarlier) {
@@ -28529,7 +28549,7 @@ function useTimelineScroll({
     }
     recomputeTailVisibility();
   }, [contentRevision, recomputeTailVisibility, visibleCount]);
-  useLayoutEffect22(() => {
+  useLayoutEffect23(() => {
     const shouldForceScroll = scrollRequestKey !== lastHandledScrollRequestKeyRef.current;
     const contentChanged = previousContentRevisionRef.current !== contentRevision;
     previousContentRevisionRef.current = contentRevision;
@@ -28658,6 +28678,7 @@ function useTimelineScroll({
     handleTouchEnd,
     preserveScrollPositionForResize,
     holdAnchorNow,
+    holdReply,
     releaseAnchor,
     serverManagedHistory,
     effectiveTotalTurnCount,
@@ -28934,6 +28955,7 @@ function ThreadTimelineComponent({
     handleTouchEnd,
     preserveScrollPositionForResize,
     holdAnchorNow,
+    holdReply,
     releaseAnchor,
     serverManagedHistory,
     effectiveTotalTurnCount,
@@ -28978,7 +29000,7 @@ function ThreadTimelineComponent({
     anchor: preserveScrollPositionForResize,
     retryPrompt: adapter?.onRetryPrompt
   }), [loadHistoryItemDetail, adapter?.workspaceRootPath, adapter?.onRetryPrompt, handleOpenExpandedText, preserveScrollPositionForResize]);
-  const scrollAnchor = useMemo15(() => ({ hold: holdAnchorNow }), [holdAnchorNow]);
+  const scrollAnchor = useMemo15(() => ({ hold: holdAnchorNow, holdReply }), [holdAnchorNow, holdReply]);
   const openThreadLink = onOpenThread ?? adapter?.onOpenLinkedThread;
   const threadLinks = useMemo15(() => ({
     ...adapter?.getThreadHref ? { href: adapter.getThreadHref } : {},
@@ -31395,7 +31417,7 @@ function useShellSocketLifecycle({
 }
 
 // src/components/shell/TerminalMenu.tsx
-import { useEffect as useEffect53, useLayoutEffect as useLayoutEffect23, useRef as useRef56, useState as useState74 } from "react";
+import { useEffect as useEffect53, useLayoutEffect as useLayoutEffect24, useRef as useRef56, useState as useState74 } from "react";
 import { jsx as jsx93 } from "react/jsx-runtime";
 function TerminalMenu({
   anchor,
@@ -31407,7 +31429,7 @@ function TerminalMenu({
   const [position, setPosition] = useState74(null);
   const close = useRef56(onClose);
   close.current = onClose;
-  useLayoutEffect23(() => {
+  useLayoutEffect24(() => {
     const menu = ref.current;
     if (!menu) return;
     const { width, height } = menu.getBoundingClientRect();
@@ -31460,7 +31482,7 @@ function TerminalMenu({
 }
 
 // src/components/shell/TerminalSelection.tsx
-import { useEffect as useEffect54, useLayoutEffect as useLayoutEffect24, useMemo as useMemo16, useRef as useRef57, useState as useState75 } from "react";
+import { useEffect as useEffect54, useLayoutEffect as useLayoutEffect25, useMemo as useMemo16, useRef as useRef57, useState as useState75 } from "react";
 import { jsx as jsx94, jsxs as jsxs82 } from "react/jsx-runtime";
 function bufferText(terminal) {
   const buffer = terminal.buffer.active;
@@ -31488,7 +31510,7 @@ function TerminalSelection({ terminal, host, point, onCopy, onClose }) {
   }, [host]);
   const body = useRef57(null);
   const [selected, setSelected] = useState75("");
-  useLayoutEffect24(() => {
+  useLayoutEffect25(() => {
     const node = body.current;
     const top = node?.children[topLine];
     if (node && top) node.scrollTop = top.offsetTop - (metrics?.top ?? 0);
@@ -34097,7 +34119,7 @@ import {
 } from "react";
 
 // src/components/RenderErrorBoundary.tsx
-import { Component } from "react";
+import { Component as Component2 } from "react";
 import { jsx as jsx101, jsxs as jsxs89 } from "react/jsx-runtime";
 function isStaleBuildError(error) {
   const message2 = error instanceof Error ? error.message : String(error ?? "");
@@ -34120,7 +34142,7 @@ function RenderErrorFallback({ error, className = "" }) {
     )
   ] });
 }
-var RenderErrorBoundary = class extends Component {
+var RenderErrorBoundary = class extends Component2 {
   state = { failed: false, error: void 0 };
   static getDerivedStateFromError(error) {
     return { failed: true, error };
@@ -34764,7 +34786,7 @@ import {
 import {
   useCallback as useCallback28,
   useEffect as useEffect61,
-  useLayoutEffect as useLayoutEffect25,
+  useLayoutEffect as useLayoutEffect26,
   useMemo as useMemo20,
   useRef as useRef65,
   useState as useState82
@@ -35104,7 +35126,7 @@ function GraphChatThreadChatPanel({
       window.removeEventListener("resize", updateKeyboardInset);
     };
   }, []);
-  useLayoutEffect25(() => {
+  useLayoutEffect26(() => {
     const node = internalComposerHostRef.current;
     if (!node || !isMobileViewport && !floatingDesktopComposer) {
       setMobileComposerHeight(0);
@@ -35123,7 +35145,7 @@ function GraphChatThreadChatPanel({
       observer.disconnect();
     };
   }, [isMobileViewport, floatingDesktopComposer, composerProps, hasPendingRequests]);
-  useLayoutEffect25(() => {
+  useLayoutEffect26(() => {
     const node = internalComposerHostRef.current;
     if (!node || !isMobileViewport && !floatingDesktopComposer) {
       setMobileComposerOverlap(0);
@@ -37097,7 +37119,7 @@ function AppShellSettingsDialog({
 }
 
 // src/components/threadMap/ThreadMap.tsx
-import { useCallback as useCallback31, useEffect as useEffect70, useLayoutEffect as useLayoutEffect28, useMemo as useMemo24, useRef as useRef78, useState as useState94 } from "react";
+import { useCallback as useCallback31, useEffect as useEffect70, useLayoutEffect as useLayoutEffect29, useMemo as useMemo24, useRef as useRef78, useState as useState94 } from "react";
 import { ArrowLeft as ArrowLeft5, ArrowUpRight as ArrowUpRight2, ChevronRight as ChevronRight12, ChevronUp as ChevronUp5, Folder as Folder6, List, Monitor as Monitor4, Network as Network2, RotateCw as RotateCw4, Layers as Layers4, Activity as Activity2, DollarSign as DollarSign4, X as X17 } from "lucide-react";
 
 // src/components/threadMap/model.ts
@@ -37699,7 +37721,7 @@ function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinat
 import {
   useEffect as useEffect68,
   useId as useId9,
-  useLayoutEffect as useLayoutEffect26,
+  useLayoutEffect as useLayoutEffect27,
   useRef as useRef74,
   useState as useState91
 } from "react";
@@ -38281,7 +38303,7 @@ function MapTooltip({
     () => window.visualViewport?.width ?? innerWidth
   );
   const data = node ? mapTipData(node, hours, extra) : null;
-  useLayoutEffect26(() => {
+  useLayoutEffect27(() => {
     const described = trigger.getAttribute("aria-describedby")?.split(/\s+/).filter(Boolean) ?? [];
     trigger.setAttribute(
       "aria-describedby",
@@ -38294,7 +38316,7 @@ function MapTooltip({
       else trigger.removeAttribute("aria-describedby");
     };
   }, [trigger, id]);
-  useLayoutEffect26(() => {
+  useLayoutEffect27(() => {
     const update = () => {
       if (!anchor.isConnected || !anchor.getClientRects().length || !element.current) {
         close.current();
@@ -39437,12 +39459,12 @@ function DenseMap(props) {
 }
 
 // src/components/threadMap/useMapMotion.ts
-import { useLayoutEffect as useLayoutEffect27, useRef as useRef77 } from "react";
+import { useLayoutEffect as useLayoutEffect28, useRef as useRef77 } from "react";
 var reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function useMapMotion(stage, enabled, revision, tree, size, groups) {
   const previous = useRef77(/* @__PURE__ */ new Map());
   const level = useRef77(revision);
-  useLayoutEffect27(() => {
+  useLayoutEffect28(() => {
     if (!enabled || !stage.current) return;
     const next = /* @__PURE__ */ new Map();
     for (const element of stage.current.querySelectorAll("[data-map-id]")) {
@@ -39918,7 +39940,7 @@ function ThreadMap({
     setTip(null);
     crumbs.current?.focus({ preventScroll: true });
   };
-  useLayoutEffect28(() => {
+  useLayoutEffect29(() => {
     const plan = zoomPlan.current;
     zoomPlan.current = null;
     const element = stage.current, box = canvas.current;
@@ -40635,7 +40657,7 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
 
 // src/components/PublicTranscript.tsx
 import { ChevronRight as ChevronRight13 } from "lucide-react";
-import { Fragment as Fragment53, useCallback as useCallback32, useEffect as useEffect71, useLayoutEffect as useLayoutEffect29, useMemo as useMemo25, useRef as useRef79, useState as useState95 } from "react";
+import { Fragment as Fragment53, useCallback as useCallback32, useEffect as useEffect71, useLayoutEffect as useLayoutEffect30, useMemo as useMemo25, useRef as useRef79, useState as useState95 } from "react";
 import { Fragment as Fragment54, jsx as jsx124, jsxs as jsxs111 } from "react/jsx-runtime";
 var WORK_KEYS = ["commands", "fileChanges", "changedFiles", "addedLines", "removedLines", "reads", "searches", "tools", "agents", "failed"];
 function publicWork(items) {
@@ -40848,7 +40870,7 @@ function PublicTranscriptNavigation({ contentKey }) {
       for (const type of ["wheel", "touchstart", "keydown"]) window.removeEventListener(type, takeOver);
     };
   }, [update]);
-  useLayoutEffect29(() => {
+  useLayoutEffect30(() => {
     if (following.current) toEnd("auto");
     update();
   }, [contentKey, update]);

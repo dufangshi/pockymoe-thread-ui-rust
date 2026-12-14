@@ -6,6 +6,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   isValidElement,
   useMemo,
   useRef,
@@ -161,17 +162,23 @@ function isToolCodeElement(value: ReactNode) {
  *  few times a second, not on every piece: each render parses all of its
  *  Markdown again, so the cost grew with the square of the answer's length.
  *  The last value always renders. */
-function useSteadyText(text: string) {
-  const [shown, setShown] = useState(text);
-  const last = useRef(0);
-  const long = text.length > 2000;
+function useSteadyText(text: string, streaming: boolean) {
+  const long = streaming && text.length > 2000;
+  const [sample, setSample] = useState<string | null>(null);
+  const latest = useRef(text);
+  const shown = long && sample && text.startsWith(sample) ? sample : text;
+  const pending = shown !== text;
+  useLayoutEffect(() => {
+    latest.current = text;
+    if (!long && sample !== null) setSample(null);
+    if (long && shown !== sample) setSample(shown);
+  }, [long, sample, shown, text]);
   useEffect(() => {
-    if (!long || text === shown) return;
-    const wait = Math.max(0, 220 - (performance.now() - last.current));
-    const timer = window.setTimeout(() => { last.current = performance.now(); setShown(text); }, wait);
+    if (!pending) return;
+    const timer = window.setTimeout(() => setSample(latest.current), 220);
     return () => window.clearTimeout(timer);
-  }, [long, shown, text]);
-  return long ? shown : text;
+  }, [pending, shown]);
+  return shown;
 }
 
 type MarkdownRenderOptions = {
@@ -289,7 +296,7 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
   resolveHrefPending?: boolean | undefined;
 }) {
   const { locale: i18nLocale } = useI18n();
-  const content = useSteadyText(latestContent);
+  const content = useSteadyText(latestContent, streaming);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const plugins = usePlugins();
   const [highlighter, setHighlighter] = useState<Awaited<

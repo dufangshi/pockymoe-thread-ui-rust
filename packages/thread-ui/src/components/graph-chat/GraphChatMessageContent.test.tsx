@@ -32,6 +32,32 @@ afterEach(() => {
 });
 
 describe('GraphChatMessageContent', () => {
+  it('never rolls back at the streaming threshold and flushes the final text immediately', () => {
+    vi.useFakeTimers();
+    try {
+      const short = 'a'.repeat(1999);
+      const element = render(<GraphChatMessageContent content="a" streaming />);
+      const update = (content: string, streaming = true) => act(() => {
+        root!.render(<GraphChatMessageContent content={content} streaming={streaming} />);
+      });
+      update(short);
+      update(`${short}bc`);
+      expect(element.textContent).toContain(short);
+      update(`${short}bcd`);
+      update(`${short}bcde`);
+      act(() => vi.advanceTimersByTime(220));
+      expect(element.textContent).toContain('bcde');
+      update(`${short}bcdef`);
+      update(`${short}bcdefg`, false);
+      expect(element.textContent).toContain('bcdefg');
+      update('new'.repeat(800), false);
+      act(() => vi.advanceTimersByTime(220));
+      expect(element.textContent).toContain('new'.repeat(800));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('marks prose ready for offline export without loading a syntax highlighter', () => {
     const element = render(<GraphChatMessageContent content="A plain reply with $x^2$." />);
     expect(element.querySelector('.katex')).not.toBeNull();

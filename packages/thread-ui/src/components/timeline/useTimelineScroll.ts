@@ -449,11 +449,18 @@ export function useTimelineScroll({
       corrected before the frame is painted rather than one frame later. */
   const holdAnchorNow = useCallback(() => { correctAnchor(); }, [correctAnchor]);
 
-  const anchorScroll = useCallback((element: Element) => {
+  const anchorScroll = useCallback((element: Element, top = element.getBoundingClientRect().top) => {
     stopAnchor();
-    anchorRef.current = { element, top: element.getBoundingClientRect().top, until: performance.now() + ANCHOR_HOLD_MS, frame: 0 };
+    anchorRef.current = { element, top, until: performance.now() + ANCHOR_HOLD_MS, frame: 0 };
     anchorRef.current.frame = window.requestAnimationFrame(holdAnchor);
   }, [holdAnchor, stopAnchor]);
+
+  const holdReply = useCallback((element: Element, top: number) => {
+    if (!userScrolledAwayFromTailRef.current || pendingRestoreRef.current ||
+        pendingPrependScrollRef.current || !element.isConnected) return;
+    if (!anchorRef.current) anchorScroll(element, top);
+    if (anchorRef.current?.element === element) correctAnchor();
+  }, [anchorScroll, correctAnchor]);
 
   const handleScroll = useCallback(() => {
     const container = scrollContainerRef.current;
@@ -995,6 +1002,7 @@ export function useTimelineScroll({
     handleTouchEnd,
     preserveScrollPositionForResize,
     holdAnchorNow,
+    holdReply,
     releaseAnchor,
     serverManagedHistory,
     effectiveTotalTurnCount,

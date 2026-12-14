@@ -59,6 +59,33 @@ function completedTurn(items: ThreadTurnDto['items']): ThreadTurnDto {
   };
 }
 
+describe('streaming report', () => {
+  it.each(['simple', 'open', 'folded', 'no status'])('keeps the full reply mounted through completion and history refresh (%s)', mode => {
+    const items: ThreadTurnDto['items'] = [{ id: 'prompt', kind: 'userMessage', text: 'Explain' }];
+    if (mode !== 'simple') items.push({ id: 'check', kind: 'commandExecution', text: 'check', status: 'completed' });
+    const turn = completedTurn(items);
+    const text = '## Report\n\n' + 'Findings. '.repeat(240) + 'Last paragraph';
+    const reply = { id: 'report', kind: 'agentMessage' as const, text, status: mode === 'no status' ? null : 'running' };
+    const done = { ...reply, status: 'completed', text: `${text} complete` };
+    const props = { liveOutput: '', autoCollapseCompletedTurns: mode === 'folded' };
+    const running = { ...turn, status: 'inProgress' as const };
+    const element = render(<ThreadTimeline {...props} turns={[running]} liveItems={{ turnId: turn.id, items: [reply] }} />);
+    const heading = element.querySelector('h2');
+    expect(heading).not.toBeNull();
+    expect(element.textContent).toContain('Last paragraph');
+    for (const next of [
+      <ThreadTimeline {...props} turns={[running]} liveItems={{ turnId: turn.id, items: [done] }} />,
+      <ThreadTimeline {...props} turns={[turn]} />,
+      <ThreadTimeline {...props} turns={[{ ...turn, items: [...items, done] }]} />,
+    ]) {
+      flushSync(() => root!.render(next));
+      expect(element.querySelector('h2')).toBe(heading);
+      expect(element.querySelectorAll('[data-message-id="report"]')).toHaveLength(1);
+      expect(element.textContent).toContain('Last paragraph complete');
+    }
+  });
+});
+
 describe('collapsed answer sections', () => {
   const prompt = { id: 'prompt', kind: 'userMessage' as const, text: 'Explain and implement' };
   const first = { id: 'answer-1', kind: 'agentMessage' as const, text: '## First answer\n\n' + 'Explanation of the implementation. '.repeat(30) };

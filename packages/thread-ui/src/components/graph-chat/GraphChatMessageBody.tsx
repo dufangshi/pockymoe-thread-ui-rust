@@ -249,9 +249,9 @@ export const GraphChatMarkdownAwareBody = memo(
     const isAnchorMessage = useIsSavedAnchorMessage(messageId);
     const shouldRenderMarkdown = hasLikelyMarkdownSyntax(text) || Boolean(resolveWorkspacePath && hasWorkspacePathSyntax(text));
     const previewChars = useContext(MessagePreviewContext)(messageId) ?? LARGE_MESSAGE_PREVIEW_CHARS;
-    const isLargeText = !streaming && text.length > previewChars;
+    const isLargeText = text.length > previewChars;
     const displayText =
-      isLargeText && !expanded
+      isLargeText && !streaming && !expanded
         ? foldReply(text, previewChars)
         : text;
     // Activate Markdown immediately on frame 1 for expanded or restored anchor
@@ -342,8 +342,10 @@ export const GraphChatMarkdownAwareBody = memo(
           <button
             ref={toggleRef}
             type="button"
+            disabled={streaming}
+            style={streaming ? { visibility: 'hidden' } : undefined}
             onClick={event => { event.stopPropagation(); toggleExpanded(); }}
-            aria-expanded={expanded}
+            aria-expanded={streaming || expanded}
             className="thread-graph-show-more timeline-meta-text mt-1 inline-flex w-fit items-center gap-1 rounded px-1 text-xs transition"
           >
             {expanded ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}

@@ -473,6 +473,7 @@ function ThreadTimelineComponent({
     handleTouchEnd,
     preserveScrollPositionForResize,
     holdAnchorNow,
+    holdReply,
     releaseAnchor,
     serverManagedHistory,
     effectiveTotalTurnCount,
@@ -517,7 +518,7 @@ function ThreadTimelineComponent({
     anchor: preserveScrollPositionForResize,
     retryPrompt: adapter?.onRetryPrompt,
   }), [loadHistoryItemDetail, adapter?.workspaceRootPath, adapter?.onRetryPrompt, handleOpenExpandedText, preserveScrollPositionForResize]);
-  const scrollAnchor = useMemo(() => ({ hold: holdAnchorNow }), [holdAnchorNow]);
+  const scrollAnchor = useMemo(() => ({ hold: holdAnchorNow, holdReply }), [holdAnchorNow, holdReply]);
   const openThreadLink = onOpenThread ?? adapter?.onOpenLinkedThread;
   const threadLinks = useMemo(() => ({
     ...(adapter?.getThreadHref ? { href: adapter.getThreadHref } : {}),

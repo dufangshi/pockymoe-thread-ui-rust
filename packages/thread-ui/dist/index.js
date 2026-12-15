@@ -6136,8 +6136,34 @@ function useCompactComposer(formRef, enabled) {
     let focusWithin = ownsTarget(document.activeElement);
     let opened = false;
     let pendingPointerEvent = null;
+    let editPosition = null;
+    const releaseEditPosition = () => {
+      editPosition = null;
+    };
+    const rememberEditPosition = () => {
+      if (!opened || editPosition || document.activeElement !== editor) return;
+      const top = editor.scrollTop;
+      if (top <= 0) return;
+      const height = editor.scrollHeight;
+      const viewport = editor.clientHeight;
+      const line = Number.parseFloat(getComputedStyle(editor).lineHeight);
+      if (height - viewport - top > line / 2) return;
+      editPosition = { top, height, viewport };
+      schedule();
+    };
+    const restoreEditPosition = () => {
+      const position = editPosition;
+      editPosition = null;
+      if (!position || document.activeElement !== editor || editor.scrollTop >= position.top || editor.scrollHeight !== position.height || editor.clientHeight !== position.viewport) return;
+      const selection = window.getSelection();
+      if (!selection?.isCollapsed || !selection.rangeCount || !editor.contains(selection.focusNode)) return;
+      const tail = selection.getRangeAt(0).cloneRange();
+      tail.setEnd(editor, editor.childNodes.length);
+      if (!tail.toString()) editor.scrollTop = position.top;
+    };
     const measure = () => {
       if (!alive) return;
+      restoreEditPosition();
       if (pendingPointerEvent) {
         if (ownsEvent(pendingPointerEvent)) focusWithin = true;
         pendingPointerEvent = null;
@@ -6185,6 +6211,7 @@ function useCompactComposer(formRef, enabled) {
       if (!(tap.target instanceof Element && tap.target.closest("button, [role='button'], a, input, select"))) editor.focus();
     };
     const onPointerDown = (event) => {
+      releaseEditPosition();
       openingTap = !opened && event.target instanceof Node && form.contains(event.target) ? { target: event.target, until: performance.now() + 1e3 } : null;
       pendingPointerEvent = event;
       schedule();
@@ -6204,6 +6231,7 @@ function useCompactComposer(formRef, enabled) {
     };
     const onFocusOut = (event) => {
       if (!ownsEvent(event)) return;
+      releaseEditPosition();
       focusWithin = ownsTarget(event.relatedTarget);
       schedule();
     };
@@ -6212,6 +6240,10 @@ function useCompactComposer(formRef, enabled) {
     document.addEventListener("click", onClick, true);
     document.addEventListener("focusin", onFocusIn);
     document.addEventListener("focusout", onFocusOut);
+    editor.addEventListener("beforeinput", rememberEditPosition);
+    editor.addEventListener("compositionupdate", rememberEditPosition);
+    editor.addEventListener("touchstart", releaseEditPosition);
+    editor.addEventListener("wheel", releaseEditPosition);
     editor.addEventListener("input", schedule);
     editor.addEventListener("compositionupdate", schedule);
     editor.addEventListener("compositionend", schedule);
@@ -6243,6 +6275,10 @@ function useCompactComposer(formRef, enabled) {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
+      editor.removeEventListener("beforeinput", rememberEditPosition);
+      editor.removeEventListener("compositionupdate", rememberEditPosition);
+      editor.removeEventListener("touchstart", releaseEditPosition);
+      editor.removeEventListener("wheel", releaseEditPosition);
       editor.removeEventListener("input", schedule);
       editor.removeEventListener("compositionupdate", schedule);
       editor.removeEventListener("compositionend", schedule);

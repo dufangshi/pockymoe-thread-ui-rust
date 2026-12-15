@@ -77,6 +77,39 @@ const tap = (target: Element) => {
 };
 
 describe("composer interaction scope", () => {
+  it("keeps the last line steady across keyboard replacements and releases it on real height changes and touches", async () => {
+    const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
+    let height = 408;
+    Object.defineProperties(editor, {
+      clientHeight: { value: 101 },
+      scrollHeight: { get: () => height },
+    });
+    editor.style.lineHeight = "24px";
+    await settle(() => editor.focus());
+    const selection = window.getSelection()!;
+    selection.collapse(editor.firstChild, editor.firstChild!.textContent!.length);
+    const replace = (event: string, nextHeight: number, touch = false) => settle(() => {
+      editor.scrollTop = 307;
+      editor.dispatchEvent(new Event(event, { bubbles: true }));
+      editor.scrollTop = 283;
+      height = nextHeight;
+      editor.dispatchEvent(new Event("input", { bubbles: true }));
+      if (touch) editor.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    });
+    await replace("beforeinput", 408);
+    expect(editor.scrollTop).toBe(307);
+    await replace("compositionupdate", 408);
+    expect(editor.scrollTop).toBe(307);
+    await replace("beforeinput", 408, true);
+    expect(editor.scrollTop).toBe(283);
+    selection.collapse(editor.firstChild, 2);
+    await replace("beforeinput", 408);
+    expect(editor.scrollTop).toBe(283);
+    selection.collapse(editor.firstChild, editor.firstChild!.textContent!.length);
+    await replace("beforeinput", 384);
+    expect(editor.scrollTop).toBe(283);
+  });
+
   it("opens with focus on overflowing text and stays open through other controls, outside focus and outside presses", async () => {
     const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
     const form = host.querySelector("form")!;

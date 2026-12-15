@@ -3284,8 +3284,8 @@ declare const en: {
     readonly "sharing.turn": "Turn";
     readonly "sharing.noPromptText": "No prompt text";
     readonly "sharing.keepUpdatedWithNewTurns": "Keep updated with new turns";
-    readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Also publishes future turns automatically, even after you close this page. Unselected earlier turns stay private.";
-    readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a fixed snapshot. Later messages will not appear in this link.";
+    readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Publishes future turns even after you close this page. Unselected earlier turns stay private. Choose a fixed snapshot to include workspace images from replies.";
+    readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a snapshot including workspace images shown or linked in replies. Later messages will not appear in this link.";
     readonly "sharing.creatingLink": "Creating link…";
     readonly "sharing.createCopyLink": "Create & copy link";
     readonly "sharing.readOnlyLinkCopied": "Read-only link copied";
@@ -3301,8 +3301,8 @@ declare const en: {
     readonly "sharing.oneOrMoreSelectedTurnsAreNo": "One or more selected turns are no longer available.";
     readonly "sharing.attachmentsExceedThe10MBPublicSnapshot": "Attachments exceed the 10 MB public snapshot limit.";
     readonly "sharing.imagesLeftOut": {
-        readonly one: "{{count}} image could not be read, so the link shows its file name instead.";
-        readonly other: "{{count}} images could not be read, so the link shows their file names instead.";
+        readonly one: "{{count}} image was left out. Its description or file name is still shown.";
+        readonly other: "{{count}} images were left out. Their descriptions or file names are still shown.";
     };
     readonly "sharing.anExportFontOrStyleResourceCould": "An export font or style resource could not be loaded.";
     readonly "sharing.thisShareLinkIsUnavailableOrHas": "This share link is unavailable or has been revoked.";
@@ -14259,8 +14259,8 @@ declare const zhCN: {
     "sharing.turn": "轮次";
     "sharing.noPromptText": "无提示词文字";
     "sharing.keepUpdatedWithNewTurns": "随新轮次更新";
-    "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "未来轮次也会自动发布，即使关闭此页面。未选择的早期轮次仍保持私密。";
-    "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，后续消息不会出现在此链接中。";
+    "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "关闭页面后仍会自动发布未来轮次，未选的早期轮次保持私密。要包含回答里的工作区图片，请改用固定快照。";
+    "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，包含回答里展示和链接的工作区图片。后续消息不会出现在此链接中。";
     "sharing.creatingLink": "正在创建链接…";
     "sharing.createCopyLink": "创建并复制链接";
     "sharing.readOnlyLinkCopied": "已复制只读链接";
@@ -14276,8 +14276,8 @@ declare const zhCN: {
     "sharing.oneOrMoreSelectedTurnsAreNo": "一个或多个所选轮次已不可用。";
     "sharing.attachmentsExceedThe10MBPublicSnapshot": "附件超过公开快照 10 MB 的限制。";
     "sharing.imagesLeftOut": {
-        readonly one: "{{count}} 张图片无法读取，链接里只显示它的文件名。";
-        readonly other: "{{count}} 张图片无法读取，链接里只显示它们的文件名。";
+        readonly one: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
+        readonly other: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
     };
     "sharing.anExportFontOrStyleResourceCould": "无法加载导出字体或样式资源。";
     "sharing.thisShareLinkIsUnavailableOrHas": "此共享链接不可用或已被撤销。";
@@ -22343,8 +22343,8 @@ declare const resources: {
         readonly "sharing.turn": "Turn";
         readonly "sharing.noPromptText": "No prompt text";
         readonly "sharing.keepUpdatedWithNewTurns": "Keep updated with new turns";
-        readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Also publishes future turns automatically, even after you close this page. Unselected earlier turns stay private.";
-        readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a fixed snapshot. Later messages will not appear in this link.";
+        readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Publishes future turns even after you close this page. Unselected earlier turns stay private. Choose a fixed snapshot to include workspace images from replies.";
+        readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a snapshot including workspace images shown or linked in replies. Later messages will not appear in this link.";
         readonly "sharing.creatingLink": "Creating link…";
         readonly "sharing.createCopyLink": "Create & copy link";
         readonly "sharing.readOnlyLinkCopied": "Read-only link copied";
@@ -22360,8 +22360,8 @@ declare const resources: {
         readonly "sharing.oneOrMoreSelectedTurnsAreNo": "One or more selected turns are no longer available.";
         readonly "sharing.attachmentsExceedThe10MBPublicSnapshot": "Attachments exceed the 10 MB public snapshot limit.";
         readonly "sharing.imagesLeftOut": {
-            readonly one: "{{count}} image could not be read, so the link shows its file name instead.";
-            readonly other: "{{count}} images could not be read, so the link shows their file names instead.";
+            readonly one: "{{count}} image was left out. Its description or file name is still shown.";
+            readonly other: "{{count}} images were left out. Their descriptions or file names are still shown.";
         };
         readonly "sharing.anExportFontOrStyleResourceCould": "An export font or style resource could not be loaded.";
         readonly "sharing.thisShareLinkIsUnavailableOrHas": "This share link is unavailable or has been revoked.";
@@ -33317,8 +33317,8 @@ declare const resources: {
         "sharing.turn": "轮次";
         "sharing.noPromptText": "无提示词文字";
         "sharing.keepUpdatedWithNewTurns": "随新轮次更新";
-        "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "未来轮次也会自动发布，即使关闭此页面。未选择的早期轮次仍保持私密。";
-        "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，后续消息不会出现在此链接中。";
+        "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "关闭页面后仍会自动发布未来轮次，未选的早期轮次保持私密。要包含回答里的工作区图片，请改用固定快照。";
+        "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，包含回答里展示和链接的工作区图片。后续消息不会出现在此链接中。";
         "sharing.creatingLink": "正在创建链接…";
         "sharing.createCopyLink": "创建并复制链接";
         "sharing.readOnlyLinkCopied": "已复制只读链接";
@@ -33334,8 +33334,8 @@ declare const resources: {
         "sharing.oneOrMoreSelectedTurnsAreNo": "一个或多个所选轮次已不可用。";
         "sharing.attachmentsExceedThe10MBPublicSnapshot": "附件超过公开快照 10 MB 的限制。";
         "sharing.imagesLeftOut": {
-            readonly one: "{{count}} 张图片无法读取，链接里只显示它的文件名。";
-            readonly other: "{{count}} 张图片无法读取，链接里只显示它们的文件名。";
+            readonly one: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
+            readonly other: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
         };
         "sharing.anExportFontOrStyleResourceCould": "无法加载导出字体或样式资源。";
         "sharing.thisShareLinkIsUnavailableOrHas": "此共享链接不可用或已被撤销。";

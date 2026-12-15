@@ -5,7 +5,7 @@ import { ChevronRight } from 'lucide-react';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ThreadHistoryItemDto, ThreadTurnActivitySegmentDto, ThreadTurnDto } from '@pockymoe/shared';
 import { GraphChatMessageFrame } from './graph-chat/GraphChatMessageFrame';
-import { GraphChatMessageContent } from './graph-chat/GraphChatMessageContent';
+import { GraphChatMessageContent, TranscriptImages } from './graph-chat/GraphChatMessageContent';
 import { GraphChatAgentMessageBody, GraphChatUserMessageBody, MessagePreviewContext } from './graph-chat/GraphChatMessageBody';
 import { MessageExpansionScope } from './graph-chat/MessageExpansionScope';
 import { TurnUsageInline } from './timeline/TurnUsageInline';
@@ -62,6 +62,7 @@ export interface PublicTranscriptSnapshot {
   turns: PublicTranscriptTurn[];
   theme?: 'light' | 'dark';
   images?: Record<string, string>;
+  imageAliases?: Record<string, string>;
   live?: boolean;
   stale?: boolean;
   updatedAt?: string;
@@ -344,10 +345,10 @@ export function PublicTranscript({snapshot, navigation = false}: {snapshot: Publ
     timeLabel={item.createdAt ? formatMessageTimestamp(item.createdAt) : undefined}
   >
     {item.role === 'user' ? <GraphChatUserMessageBody text={item.text} attachmentPreviewUrls={snapshot.images} />
-      : prose ? <div className="thread-graph-message-prose"><GraphChatAgentMessageBody messageId={id} text={item.text} scrollRootRef={scrollRoot} resolveHref={href => snapshot.images?.[href] ?? href} /></div>
-      : <div className="thread-graph-message-prose"><GraphChatMessageContent readOnly content={item.text} resolveHref={href => snapshot.images?.[href] ?? href} /></div>}
+      : prose ? <div className="thread-graph-message-prose"><GraphChatAgentMessageBody messageId={id} text={item.text} scrollRootRef={scrollRoot} /></div>
+      : <div className="thread-graph-message-prose"><GraphChatMessageContent readOnly content={item.text} /></div>}
   </GraphChatMessageFrame>;
-  return <main className="public-transcript thread-ui-shell" data-theme-effective={snapshot.theme ?? 'dark'}>
+  return <TranscriptImages.Provider value={snapshot}><main className="public-transcript thread-ui-shell" data-theme-effective={snapshot.theme ?? 'dark'}>
     <div className="public-transcript-content">
       <header className="public-transcript-header"><h1>{snapshot.title}</h1><p>{snapshot.live ? translate("sharing.liveReadOnlyThread") : translate("sharing.readOnlySnapshot")} · {snapshot.turnCount} {translate("sharing.turns_7cb1b2")}{snapshot.live && snapshot.updatedAt ? translate("sharing.updated", { value1: new Date(snapshot.updatedAt).toLocaleString(getLocale()) }) : ''}</p>{snapshot.stale && <p role="status">{translate("sharing.theDeviceIsUnavailableShowingTheLast")}</p>}</header>
       {snapshot.harnessSwitches?.filter(entry => !entry.afterTurnId).map(entry => <HarnessSwitchDivider key={entry.id} entry={entry} turn={{id:entry.id,items:[],status:'completed',startedAt:null,error:null}} />)}
@@ -380,5 +381,5 @@ export function PublicTranscript({snapshot, navigation = false}: {snapshot: Publ
       })}
     </div>
     {navigation ? <PublicTranscriptNavigation contentKey={snapshot.updatedAt ?? snapshot.turns} /> : null}
-  </main>;
+  </main></TranscriptImages.Provider>;
 }

@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-BUV5HVPH.js";
+} from "./chunk-6MRM4SEY.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -57,7 +57,7 @@ import {
   syntaxThemeFor,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-TTXHYC6G.js";
+} from "./chunk-EIHRAAPV.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -77,7 +77,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-PX4DYN7A.js";
+} from "./chunk-IPOG64LO.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -107,7 +107,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-G4IXZR7G.js";
+} from "./chunk-BGWI3DDR.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -8831,7 +8831,28 @@ function useSteadyText(text, streaming) {
   return shown;
 }
 var MarkdownRenderContext = createContext7({ readOnly: false });
+var TranscriptImages = createContext7(null);
+function transcriptImage(snapshot, href) {
+  if (!snapshot?.images || !href) return;
+  const path = localFileHref(href.split("#")[0]);
+  if (!path) return;
+  const key = snapshot.imageAliases?.[path] ?? path;
+  const src = snapshot.images[key];
+  if (typeof src === "string" && /^data:image\/(?:png|jpeg|gif|webp|avif|bmp);base64,/i.test(src)) return { key, src };
+}
+function TranscriptImageLink({ image, children: children2 }) {
+  const trigger = useRef10(null);
+  const [open, setOpen] = useState14(false);
+  return /* @__PURE__ */ jsxs17(Fragment8, { children: [
+    /* @__PURE__ */ jsx23("button", { type: "button", ref: trigger, "data-transcript-image": image.key, className: "thread-inline-link", onClick: () => setOpen(true), children: children2 }),
+    open && /* @__PURE__ */ jsx23(GraphWorkspaceImageLightbox, { src: image.src, alt: trigger.current?.textContent ?? "", onClose: () => {
+      setOpen(false);
+      requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+    } })
+  ] });
+}
 function MarkdownLink({ href, children: originalChildren, node: _node, ...props }) {
+  const transcript = useContext7(TranscriptImages);
   const { readOnly, resolveHref, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile } = useContext7(MarkdownRenderContext);
   const children2 = /* @__PURE__ */ jsx23(MarkdownLinkContext.Provider, { value: true, children: /* @__PURE__ */ jsx23(MarkdownImageLinkContext.Provider, { value: true, children: originalChildren }) });
   if (href?.startsWith("workspace-auto:")) {
@@ -8843,7 +8864,9 @@ function MarkdownLink({ href, children: originalChildren, node: _node, ...props 
     const target = parseWorkspacePathText(value, workspaceRootPath);
     return !readOnly && target && resolveWorkspacePath && onOpenWorkspaceFile ? /* @__PURE__ */ jsx23(VerifiedWorkspacePath, { target, resolve: resolveWorkspacePath, onOpen: onOpenWorkspaceFile, children: children2 }) : /* @__PURE__ */ jsx23(Fragment8, { children: children2 });
   }
-  if (readOnly && (!href || !/^https?:\/\//i.test(href))) return /* @__PURE__ */ jsx23("span", { children: children2 });
+  const image = transcriptImage(transcript, href);
+  if (image) return /* @__PURE__ */ jsx23(TranscriptImageLink, { image, children: children2 });
+  if ((readOnly || transcript) && (!href || !/^https?:\/\//i.test(href))) return /* @__PURE__ */ jsx23("span", { children: originalChildren });
   const workspaceTarget = parseWorkspaceFileHref(href, workspaceRootPath);
   if (workspaceTarget && onOpenWorkspaceFile) {
     return /* @__PURE__ */ jsx23(WorkspaceFileLink, { ...workspaceTarget, onOpen: onOpenWorkspaceFile, children: children2 });
@@ -8861,13 +8884,14 @@ function MarkdownLink({ href, children: originalChildren, node: _node, ...props 
   );
 }
 function MarkdownImage({ src, alt, width, height }) {
+  const transcript = useContext7(TranscriptImages);
   const { readOnly, resolveHref, resolveHrefPending } = useContext7(MarkdownRenderContext);
-  const resolved = src ? resolveHref?.(src) ?? src : void 0;
+  const resolved = transcriptImage(transcript, src)?.src ?? (src ? resolveHref?.(src) ?? src : void 0);
   const resolveSrc = useMemo2(
     () => src && resolveHref ? () => resolveHref(src) || resolved || "" : void 0,
     [src, resolveHref, resolved]
   );
-  if (readOnly && !resolved?.startsWith("data:image/") && !/^https?:\/\//i.test(resolved ?? "")) return /* @__PURE__ */ jsx23("span", { children: alt || translate("chat.imageUnavailable") });
+  if ((readOnly || transcript) && !resolved?.startsWith("data:image/") && !/^https?:\/\//i.test(resolved ?? "")) return /* @__PURE__ */ jsx23("span", { children: alt || translate("chat.imageUnavailable") });
   if (!resolved) {
     if (!readOnly && resolveHrefPending && src) {
       return /* @__PURE__ */ jsx23("span", { className: "recoverable-image", "data-image-state": "loading", "aria-busy": "true", "aria-label": alt || void 0 });
@@ -8886,10 +8910,11 @@ var chatMarkdownComponents = {
   td: ({ node: _node, ...props }) => /* @__PURE__ */ jsx23(MarkdownCell, { as: "td", ...props })
 };
 var MessageMarkdown = memo2(function MessageMarkdown2({ content, readOnly, workspaceLinks }) {
+  const transcript = useContext7(TranscriptImages);
   return /* @__PURE__ */ jsx23(
     ReactMarkdown,
     {
-      urlTransform: (url) => !readOnly && url.startsWith("workspace-auto:") ? url : !readOnly && localFileHref(url, typeof window === "undefined" ? void 0 : window.location.origin) ? url : defaultUrlTransform(url),
+      urlTransform: (url) => transcriptImage(transcript, url) || !readOnly && (url.startsWith("workspace-auto:") || localFileHref(url, typeof window === "undefined" ? void 0 : window.location.origin)) ? url : defaultUrlTransform(url),
       remarkPlugins: [remarkGfm, remarkMath, remarkLatex, remarkCjkFriendly, ...workspaceLinks ? [remarkWorkspacePaths] : []],
       rehypePlugins: [...markdownHtmlPlugins, rehypeKatex],
       components: chatMarkdownComponents,
@@ -40969,11 +40994,11 @@ function PublicTranscript({ snapshot, navigation = false }) {
     {
       kind: item.role === "user" ? "userMessage" : "agentMessage",
       timeLabel: item.createdAt ? formatMessageTimestamp(item.createdAt) : void 0,
-      children: item.role === "user" ? /* @__PURE__ */ jsx124(GraphChatUserMessageBody, { text: item.text, attachmentPreviewUrls: snapshot.images }) : prose ? /* @__PURE__ */ jsx124("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx124(GraphChatAgentMessageBody, { messageId: id, text: item.text, scrollRootRef: scrollRoot, resolveHref: (href) => snapshot.images?.[href] ?? href }) }) : /* @__PURE__ */ jsx124("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx124(GraphChatMessageContent, { readOnly: true, content: item.text, resolveHref: (href) => snapshot.images?.[href] ?? href }) })
+      children: item.role === "user" ? /* @__PURE__ */ jsx124(GraphChatUserMessageBody, { text: item.text, attachmentPreviewUrls: snapshot.images }) : prose ? /* @__PURE__ */ jsx124("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx124(GraphChatAgentMessageBody, { messageId: id, text: item.text, scrollRootRef: scrollRoot }) }) : /* @__PURE__ */ jsx124("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx124(GraphChatMessageContent, { readOnly: true, content: item.text }) })
     },
     index
   );
-  return /* @__PURE__ */ jsxs111("main", { className: "public-transcript thread-ui-shell", "data-theme-effective": snapshot.theme ?? "dark", children: [
+  return /* @__PURE__ */ jsx124(TranscriptImages.Provider, { value: snapshot, children: /* @__PURE__ */ jsxs111("main", { className: "public-transcript thread-ui-shell", "data-theme-effective": snapshot.theme ?? "dark", children: [
     /* @__PURE__ */ jsxs111("div", { className: "public-transcript-content", children: [
       /* @__PURE__ */ jsxs111("header", { className: "public-transcript-header", children: [
         /* @__PURE__ */ jsx124("h1", { children: snapshot.title }),
@@ -41016,7 +41041,7 @@ function PublicTranscript({ snapshot, navigation = false }) {
       })
     ] }),
     navigation ? /* @__PURE__ */ jsx124(PublicTranscriptNavigation, { contentKey: snapshot.updatedAt ?? snapshot.turns }) : null
-  ] });
+  ] }) });
 }
 
 // src/components/ThreadLoadingIndicator.tsx

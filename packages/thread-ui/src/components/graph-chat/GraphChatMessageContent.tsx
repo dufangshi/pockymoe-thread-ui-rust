@@ -25,7 +25,8 @@ import { remarkLatex } from './remarkLatex';
 import 'katex/dist/katex.min.css';
 
 import { localFileHref, relativeWorkspacePath } from '../workspacePaths';
-import { ZoomableImage, MarkdownImageLinkContext } from '../ZoomableImage';
+import { GraphWorkspaceImageLightbox, ZoomableImage, MarkdownImageLinkContext } from '../ZoomableImage';
+import type { PublicTranscriptSnapshot } from '../PublicTranscript';
 import type { ImageResolver } from '../RecoverableImage';
 import { markdownHtmlPlugins } from '../markdownHtml';
 import { WorkspaceFileLink } from '../WorkspaceFileLink';
@@ -190,12 +191,35 @@ type MarkdownRenderOptions = {
   onOpenWorkspaceFile?: OpenWorkspaceFileHandler | undefined;
 };
 const MarkdownRenderContext = createContext<MarkdownRenderOptions>({ readOnly: false });
+export const TranscriptImages = createContext<PublicTranscriptSnapshot | null>(null);
+
+function transcriptImage(snapshot: PublicTranscriptSnapshot | null, href?: string) {
+  if (!snapshot?.images || !href) return;
+  const path = localFileHref(href.split('#')[0]!);
+  if (!path) return;
+  const key = snapshot.imageAliases?.[path] ?? path;
+  const src = snapshot.images[key];
+  if (typeof src === 'string' && /^data:image\/(?:png|jpeg|gif|webp|avif|bmp);base64,/i.test(src)) return { key, src };
+}
+
+function TranscriptImageLink({ image, children }: { image: { key: string; src: string }; children: ReactNode }) {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  return <>
+    <button type="button" ref={trigger} data-transcript-image={image.key} className="thread-inline-link" onClick={() => setOpen(true)}>{children}</button>
+    {open && <GraphWorkspaceImageLightbox src={image.src} alt={trigger.current?.textContent ?? ''} onClose={() => {
+      setOpen(false);
+      requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+    }} />}
+  </>;
+}
 
 // Defined once, not per render: an inline `components` object gives every
 // link and image a new component type on each render (streaming text, theme,
 // code-copy taps), so React remounted each image and it blinked while it
 // reloaded. The message's options arrive through MarkdownRenderContext.
 function MarkdownLink({ href, children: originalChildren, node: _node, ...props }: ComponentProps<'a'> & ExtraProps) {
+  const transcript = useContext(TranscriptImages);
   const { readOnly, resolveHref, workspaceRootPath, resolveWorkspacePath, onOpenWorkspaceFile } = useContext(MarkdownRenderContext);
   const children = <MarkdownLinkContext.Provider value={true}><MarkdownImageLinkContext.Provider value={true}>{originalChildren}</MarkdownImageLinkContext.Provider></MarkdownLinkContext.Provider>;
   if (href?.startsWith('workspace-auto:')) {
@@ -206,7 +230,9 @@ function MarkdownLink({ href, children: originalChildren, node: _node, ...props 
       ? <VerifiedWorkspacePath target={target} resolve={resolveWorkspacePath} onOpen={onOpenWorkspaceFile}>{children}</VerifiedWorkspacePath>
       : <>{children}</>;
   }
-  if (readOnly && (!href || !/^https?:\/\//i.test(href))) return <span>{children}</span>;
+  const image = transcriptImage(transcript, href);
+  if (image) return <TranscriptImageLink image={image}>{children}</TranscriptImageLink>;
+  if ((readOnly || transcript) && (!href || !/^https?:\/\//i.test(href))) return <span>{originalChildren}</span>;
   const workspaceTarget = parseWorkspaceFileHref(href, workspaceRootPath);
   if (workspaceTarget && onOpenWorkspaceFile) {
     return (
@@ -227,13 +253,14 @@ function MarkdownLink({ href, children: originalChildren, node: _node, ...props 
 }
 
 function MarkdownImage({ src, alt, width, height }: ComponentProps<'img'> & ExtraProps) {
+  const transcript = useContext(TranscriptImages);
   const { readOnly, resolveHref, resolveHrefPending } = useContext(MarkdownRenderContext);
-  const resolved = src ? (resolveHref?.(src) ?? src) : undefined;
+  const resolved = transcriptImage(transcript, src)?.src ?? (src ? (resolveHref?.(src) ?? src) : undefined);
   const resolveSrc = useMemo<ImageResolver | undefined>(
     () => (src && resolveHref ? () => resolveHref(src) || resolved || '' : undefined),
     [src, resolveHref, resolved],
   );
-  if (readOnly && !resolved?.startsWith('data:image/') && !/^https?:\/\//i.test(resolved ?? '')) return <span>{alt || translate("chat.imageUnavailable")}</span>;
+  if ((readOnly || transcript) && !resolved?.startsWith('data:image/') && !/^https?:\/\//i.test(resolved ?? '')) return <span>{alt || translate("chat.imageUnavailable")}</span>;
   if (!resolved) {
     if (!readOnly && resolveHrefPending && src) {
       return <span className="recoverable-image" data-image-state="loading" aria-busy="true" aria-label={alt || undefined} />;
@@ -258,9 +285,10 @@ const MessageMarkdown = memo(function MessageMarkdown({ content, readOnly, works
   readOnly: boolean;
   workspaceLinks: boolean;
 }) {
+  const transcript = useContext(TranscriptImages);
   return (
     <ReactMarkdown
-      urlTransform={url => !readOnly && url.startsWith('workspace-auto:') ? url : !readOnly && localFileHref(url, typeof window === 'undefined' ? undefined : window.location.origin) ? url : defaultUrlTransform(url)}
+      urlTransform={url => transcriptImage(transcript, url) || (!readOnly && (url.startsWith('workspace-auto:') || localFileHref(url, typeof window === 'undefined' ? undefined : window.location.origin))) ? url : defaultUrlTransform(url)}
       remarkPlugins={[remarkGfm, remarkMath, remarkLatex, remarkCjkFriendly, ...(workspaceLinks ? [remarkWorkspacePaths] : [])]}
       rehypePlugins={[...markdownHtmlPlugins, rehypeKatex]}
       components={chatMarkdownComponents}

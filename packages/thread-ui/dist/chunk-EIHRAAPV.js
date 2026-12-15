@@ -6,13 +6,13 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-PX4DYN7A.js";
+} from "./chunk-IPOG64LO.js";
 import {
   ErrorMark,
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-G4IXZR7G.js";
+} from "./chunk-BGWI3DDR.js";
 
 // src/components/copy/PathChip.tsx
 import { useState } from "react";

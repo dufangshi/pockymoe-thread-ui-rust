@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppShellNavContext, type AppShellNavContextValue } from '../app-shell/AppShellNavContext';
 import { setLocale } from '../i18n';
 import { setHostPlatform } from './shortcuts';
+import { ThreadMapDialog } from './threadMap/ThreadMapDialog';
 import { canStartPhoneSidebarSwipe, MatterWorkbench, PersistentWorkbenchNavigation, PHONE_SYSTEM_EDGE_GUARD, type MatterWorkbenchOptions, type WorkbenchThread } from './MatterWorkbench';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -620,6 +621,25 @@ describe('search key', () => {
     field = host.querySelector('textarea')!;
   });
   afterEach(() => setHostPlatform(null));
+
+  it.each(['win32', 'darwin'])('find targets the open thread map before the conversation on %s', platform => {
+    setHostPlatform(platform);
+    const modifier = platform === 'darwin' ? { metaKey: true } : { ctrlKey: true };
+    render(null, <ThreadMapDialog open onOpenChange={vi.fn()} devices={[]} onOpen={vi.fn()} filterText="report" />);
+    const dialog = document.querySelector<HTMLElement>('.thread-map-dialog')!;
+    const filter = dialog.querySelector<HTMLInputElement>('input[type="search"]')!;
+    expect(press(dialog, { ...modifier, shiftKey: true })).toBe(false);
+    expect(press(dialog, { ...modifier, isComposing: true })).toBe(false);
+    expect(press(dialog, modifier)).toBe(true);
+    expect(document.activeElement).toBe(filter);
+    filter.setSelectionRange(3, 3);
+    expect(press(filter, modifier)).toBe(true);
+    expect([filter.selectionStart, filter.selectionEnd]).toEqual([0, 6]);
+    expect(onSearch).not.toHaveBeenCalled();
+    render(null, <textarea />);
+    expect(press(host.querySelector('textarea')!, modifier)).toBe(true);
+    expect(onSearch).toHaveBeenCalledOnce();
+  });
 
   it('opens the search with Ctrl+F on Windows and Linux, and names that key on the button', () => {
     setHostPlatform('win32');

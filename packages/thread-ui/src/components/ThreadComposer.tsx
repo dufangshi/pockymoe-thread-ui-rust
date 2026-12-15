@@ -769,11 +769,12 @@ export function ThreadComposer({
       return;
     }
 
+    const livePrompt = serializeEditorPrompt();
     const selection = snapshotSelection() ?? selectionSnapshotRef.current;
-    const start = selection?.start ?? prompt.length;
+    const start = selection?.start ?? livePrompt.length;
     const end = selection?.end ?? start;
     const normalizedText = normalizePromptText(text);
-    const nextPrompt = `${prompt.slice(0, start)}${normalizedText}${prompt.slice(end)}`;
+    const nextPrompt = `${livePrompt.slice(0, start)}${normalizedText}${livePrompt.slice(end)}`;
 
     updateDraft((current) => ({
       prompt: nextPrompt,
@@ -796,8 +797,12 @@ export function ThreadComposer({
   const editorTextRef = useRef<string | null>(null);
   const handlePromptInputRef = useRef<() => void>(() => {});
   const adoptEditorText = useCallback(() => {
-    requestAnimationFrame(() => handlePromptInputRef.current());
-  }, []);
+    const editor = promptRef.current;
+    const frame = requestAnimationFrame(() => {
+      if (editor && promptRef.current === editor && serializePromptEditor(editor) !== prompt) handlePromptInputRef.current();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [prompt]);
   useComposerPromptDomSync({
     promptRef,
     isShellView,

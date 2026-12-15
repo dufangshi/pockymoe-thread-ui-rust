@@ -1,6 +1,7 @@
 import { translate, useI18n } from '../../i18n';
 import {
   useLayoutEffect,
+  useRef,
   type MutableRefObject,
   type RefObject,
 } from 'react';
@@ -35,7 +36,7 @@ interface UseComposerPromptDomSyncInput {
   /** The text the editor last reported as its own (an input event). */
   editorTextRef: MutableRefObject<string | null>;
   /** The editor holds newer text than the state: take it in. */
-  adoptEditorText: () => void;
+  adoptEditorText: () => void | (() => void);
 }
 
 /** Lucide's quote mark, for tiles built outside React. */
@@ -180,25 +181,28 @@ export function useComposerPromptDomSync({
   adoptEditorText,
 }: UseComposerPromptDomSyncInput) {
   useI18n();
+  const lastSync = useRef<{ editor: HTMLDivElement; prompt: string } | null>(null);
   useLayoutEffect(() => {
     const editor = promptRef.current;
-    if (!editor || isShellView || editor.dataset.imeComposing === 'true') {
+    if (!editor || isShellView) {
+      lastSync.current = null;
       return;
     }
+    if (editor.dataset.imeComposing === 'true') return;
 
     const pendingSelection = pendingSelectionRef.current;
-    let shouldSyncDom = serializeEditorPrompt() !== prompt;
+    const differs = serializeEditorPrompt() !== prompt;
     // The state is what the editor itself reported, and the editor has moved on
     // since: a keyboard is in the middle of a sequence (a voice keyboard deleting
     // what it wrote to insert the tidied text, a composition that just ended).
     // Rebuilding the prompt from the older state here would put back text the
     // keyboard has already replaced and move the caret under it, so its next
     // step lands in the wrong place. The editor is right; the state follows.
-    if (shouldSyncDom && pendingSelection === null && editorTextRef.current === prompt && document.activeElement === editor) {
-      shouldSyncDom = false;
-      traceInput(editor, 'sync-skipped', `state=${prompt.length}`);
-      adoptEditorText();
-    }
+    const unchangedDraft = lastSync.current?.editor === editor && lastSync.current.prompt === prompt;
+    const fromInput = editorTextRef.current === prompt && document.activeElement === editor;
+    const shouldAdopt = differs && pendingSelection === null && (unchangedDraft || fromInput);
+    const shouldSyncDom = differs && !shouldAdopt;
+    lastSync.current = { editor, prompt };
 
     if (shouldSyncDom) {
       traceInput(editor, 'sync-replace', `state=${prompt.length}:focused=${document.activeElement === editor}`);
@@ -239,6 +243,10 @@ export function useComposerPromptDomSync({
 
     pendingSelectionRef.current = null;
     pendingInsertedAttachmentIdsRef.current = [];
+    if (shouldAdopt) {
+      traceInput(editor, 'sync-skipped', `state=${prompt.length}`);
+      return adoptEditorText();
+    }
   }, [
     attachmentPreviewUrls,
     imageSupported,

@@ -89,6 +89,31 @@ it('leaves the editor alone when a keyboard has moved past the text the state ca
   sync.unmount();
 });
 
+it.each([true, false])('keeps a mid-sentence dictation edit in a restored draft (focused=%s)', focused => {
+  const editor = document.createElement('div');
+  editor.tabIndex = 0;
+  document.body.append(editor);
+  const restore = vi.fn();
+  const adopt = vi.fn();
+  const sync = mountSync(editor, { editorText: null, adopt, restore });
+  const draft = '开头🙂\n请帮我看看后面的报告。';
+  sync.render(draft);
+  editor.focus();
+  const text = editor.firstChild as Text;
+  const start = draft.indexOf('看看');
+  text.deleteData(start, 2);
+  window.getSelection()!.collapse(text, start);
+  if (!focused) editor.blur();
+  sync.render(draft);
+  expect(editor.firstChild).toBe(text);
+  expect(restore).not.toHaveBeenCalled();
+  expect(adopt).toHaveBeenCalledOnce();
+  if (focused) expect(window.getSelection()!.anchorOffset).toBe(start);
+  text.insertData(start, '仔细检查');
+  expect(serializeEditorPrompt(editor)).toBe('开头🙂\n请帮我仔细检查后面的报告。');
+  sync.unmount();
+});
+
 it('still applies a change that did not come from the editor, and never leaves the caret at the start', () => {
   const editor = document.createElement('div');
   editor.tabIndex = 0;

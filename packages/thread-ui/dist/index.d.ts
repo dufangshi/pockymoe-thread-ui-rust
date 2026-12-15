@@ -772,6 +772,7 @@ type ThemeMode = 'system' | 'light' | 'dark';
 type PhoneHand = 'right' | 'left';
 type AgentBackendId = AgentBackendIdDto;
 interface AppShellNavContextValue {
+    homeIsDevices?: boolean;
     navOpen: boolean;
     openNav: () => void;
     toggleNav: () => void;

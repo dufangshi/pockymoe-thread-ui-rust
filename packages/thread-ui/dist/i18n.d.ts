@@ -3079,6 +3079,7 @@ declare const en: {
     readonly "workbench.pinnedThreads": "Pinned conversations";
     readonly "workbench.shortcutMoved": "{{title}} moved to {{position}} of {{count}}";
     readonly "workbench.allWorkspaces": "All workspaces";
+    readonly "workbench.manageDevices": "Manage devices";
     readonly "workbench.threadMap": "Thread map";
     readonly "workbench.threadMapThisDevice": "This device";
     readonly "workbench.threadMapAll": "All devices";
@@ -14054,6 +14055,7 @@ declare const zhCN: {
     "workbench.pinnedThreads": "固定的对话";
     "workbench.shortcutMoved": "{{title}} 已移到第 {{position}} 位，共 {{count}} 个";
     "workbench.allWorkspaces": "所有工作区";
+    "workbench.manageDevices": "设备管理";
     "workbench.threadMap": "线程地图";
     "workbench.threadMapThisDevice": "本机";
     "workbench.threadMapAll": "所有设备";
@@ -22138,6 +22140,7 @@ declare const resources: {
         readonly "workbench.pinnedThreads": "Pinned conversations";
         readonly "workbench.shortcutMoved": "{{title}} moved to {{position}} of {{count}}";
         readonly "workbench.allWorkspaces": "All workspaces";
+        readonly "workbench.manageDevices": "Manage devices";
         readonly "workbench.threadMap": "Thread map";
         readonly "workbench.threadMapThisDevice": "This device";
         readonly "workbench.threadMapAll": "All devices";
@@ -33112,6 +33115,7 @@ declare const resources: {
         "workbench.pinnedThreads": "固定的对话";
         "workbench.shortcutMoved": "{{title}} 已移到第 {{position}} 位，共 {{count}} 个";
         "workbench.allWorkspaces": "所有工作区";
+        "workbench.manageDevices": "设备管理";
         "workbench.threadMap": "线程地图";
         "workbench.threadMapThisDevice": "本机";
         "workbench.threadMapAll": "所有设备";

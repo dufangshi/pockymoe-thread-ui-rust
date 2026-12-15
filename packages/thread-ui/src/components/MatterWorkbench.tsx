@@ -18,6 +18,7 @@ import {
   LayoutDashboard,
   MessageSquare,
   MessagesSquare,
+  MonitorSmartphone,
   PanelLeft,
   PanelRight,
   Search,
@@ -1239,9 +1240,11 @@ export function MatterWorkbench({
             </div>
           )}
         </div>}
-        {/* On a phone the drawer's destinations sit in one row at its foot,
-            under the thumb: the thread map and the host's own actions. */}
-        {mobile ? (openThreadMap || o.railBottomLeading) && <div className="matter-drawer-foot">
+        {mobile ? (homeHref || openThreadMap || o.railBottomLeading) && <div className="matter-drawer-foot">
+          {homeHref && <a href={homeHref} onClick={goHome}>
+            {shellNav?.homeIsDevices ? <MonitorSmartphone aria-hidden /> : <FolderOpen aria-hidden />}
+            <span>{shellNav?.homeIsDevices ? translate('workbench.manageDevices') : translate('workbench.allWorkspaces')}</span>
+          </a>}
           {openThreadMap && <button type="button" aria-label={translate('workbench.threadMap')} title={translate('workbench.threadMap')} onClick={() => { setSidebarOpen(false); openThreadMap(); }}>
             <LayoutDashboard data-icon="thread-map" /></button>}
           {o.railBottomLeading ? <div className="matter-sidebar-host-actions">{o.railBottomLeading}</div> : null}

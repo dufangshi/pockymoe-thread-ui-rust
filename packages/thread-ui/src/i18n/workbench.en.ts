@@ -662,6 +662,7 @@ export const workbenchEn = {
   "workbench.pinnedThreads": "Pinned conversations",
   "workbench.shortcutMoved": "{{title}} moved to {{position}} of {{count}}",
   "workbench.allWorkspaces": "All workspaces",
+  "workbench.manageDevices": "Manage devices",
   "workbench.threadMap": "Thread map",
   "workbench.threadMapThisDevice": "This device",
   "workbench.threadMapAll": "All devices",

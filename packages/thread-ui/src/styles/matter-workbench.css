@@ -1241,6 +1241,11 @@
   display: grid; place-items: center; width: 44px; height: 44px;
   border: 1px solid var(--theme-border); border-radius: 12px; background: var(--theme-surface); color: var(--theme-fg-muted);
 }
+.thread-ui-shell .matter-workbench .matter-drawer-foot > a {
+  display: flex; flex: 1; min-width: 0; justify-content: center; gap: 8px;
+  color: var(--theme-fg); font-weight: 500; text-decoration: none;
+}
+.matter-drawer-foot > a > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-ui-shell .matter-workbench .matter-drawer-foot > :is(a, button):active { background: var(--theme-hover); color: var(--theme-fg); }
 .matter-drawer-foot > :is(a, button) > svg { width: 20px; height: 20px; }
 .thread-ui-shell .matter-workbench .matter-drawer-foot > .matter-sidebar-host-actions { margin-left: auto; padding: 0; }

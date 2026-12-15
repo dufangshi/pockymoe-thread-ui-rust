@@ -18,10 +18,10 @@ const baseOptions: MatterWorkbenchOptions = {
 let options = baseOptions;
 let phoneDock = true;
 let nav: Partial<AppShellNavContextValue> = {};
-function render(statusActions: React.ReactNode = null, children: React.ReactNode = <p>Conversation</p>) {
+function render(statusActions: React.ReactNode = null, children: React.ReactNode = <p>Conversation</p>, homeHref = '/workspaces') {
   act(() => root.render(
     <AppShellNavContext.Provider value={{ phoneDock, ...nav } as AppShellNavContextValue}>
-      <MatterWorkbench options={{ ...options, statusActions }} title="A" homeHref="/workspaces" settings={<button aria-label="Open settings" />}
+      <MatterWorkbench options={{ ...options, statusActions }} title="A" homeHref={homeHref} settings={<button aria-label="Open settings" />}
         newThread={null} actions={null} threadMenu={null} connection={null}
         deviceMonitor={<button aria-label="Device monitor" />} explorer={null} revealExplorer={0}>
         {children}
@@ -50,6 +50,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it.each([true, false])('keeps device management beside the map with phone dock %s', dock => {
+  phoneDock = dock;
+  nav = { homeIsDevices: true, openThreadMap: vi.fn() };
+  options = { ...baseOptions, onNavigate: vi.fn() };
+  render(null, null, '/desktop/devices');
+  const link = drawer().querySelector<HTMLAnchorElement>('.matter-drawer-foot a')!;
+  expect(link.textContent).toBe('Manage devices');
+  expect(link.nextElementSibling?.getAttribute('aria-label')).toBe('Thread map');
+  act(() => link.click());
+  expect(options.onNavigate).toHaveBeenCalledWith('/desktop/devices');
+});
+
 describe('phone top bar without the dock', () => {
   beforeEach(() => { phoneDock = false; });
 
@@ -69,7 +81,7 @@ describe('phone top bar without the dock', () => {
     expect(host.querySelector('[data-icon="home"]')).toBeNull();
     expect(topbar().querySelector('button[aria-label="Device monitor"]')).not.toBeNull();
     expect(host.querySelectorAll('button[aria-label="Device monitor"]')).toHaveLength(1);
-    expect(drawer().querySelector('.matter-drawer-foot a[href="/workspaces"]')).toBeNull();
+    expect(drawer().querySelector('.matter-drawer-foot a[href="/workspaces"]')?.textContent).toBe('All workspaces');
     // No Chat button anywhere: Terminal and Files toggle back to the conversation.
     expect(host.querySelector('button[aria-label="Chat"]')).toBeNull();
     expect([...drawer().querySelectorAll('button')].some(button => button.textContent === 'Chat')).toBe(false);
@@ -306,7 +318,7 @@ describe('one-handed phone dock', () => {
     const drawer = host.querySelector('aside.matter-sidebar')!;
     expect(drawer.querySelector('.matter-sidebar-heading')).toBeNull();
     expect(drawer.querySelector('button[aria-label="Open Explorer"]')).toBeNull();
-    expect(drawer.querySelector('.matter-drawer-foot')).toBeNull();
+    expect(drawer.querySelector('.matter-drawer-foot a')?.textContent).toBe('All workspaces');
     expect(host.querySelector('[data-icon="home"]')).toBeNull();
     // Shortcuts start folded and need no reorder hint.
     const shortcuts = drawer.querySelector<HTMLButtonElement>('button.matter-section-heading')!;

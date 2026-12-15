@@ -8,6 +8,7 @@ export type PhoneHand = 'right' | 'left';
 export type AgentBackendId = AgentBackendIdDto;
 
 export interface AppShellNavContextValue {
+  homeIsDevices?: boolean;
   navOpen: boolean;
   openNav: () => void;
   toggleNav: () => void;

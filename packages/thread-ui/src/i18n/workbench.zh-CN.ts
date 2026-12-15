@@ -662,6 +662,7 @@ export const workbenchZhCN = {
   "workbench.pinnedThreads": "固定的对话",
   "workbench.shortcutMoved": "{{title}} 已移到第 {{position}} 位，共 {{count}} 个",
   "workbench.allWorkspaces": "所有工作区",
+  "workbench.manageDevices": "设备管理",
   "workbench.threadMap": "线程地图",
   "workbench.threadMapThisDevice": "本机",
   "workbench.threadMapAll": "所有设备",

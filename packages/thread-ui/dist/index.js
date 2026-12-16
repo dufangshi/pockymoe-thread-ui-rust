@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-Y3RX7L44.js";
+} from "./chunk-4JXUSM7X.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -55,9 +55,10 @@ import {
   revokeWorkspaceDocumentUnloadApproval,
   splitPath,
   syntaxThemeFor,
+  transcriptHtmlPlugins,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-4O2T2IK3.js";
+} from "./chunk-KQ45EWJQ.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -77,7 +78,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-WTX6VLNS.js";
+} from "./chunk-4NK4HJXB.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -107,7 +108,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-QAJCFGYO.js";
+} from "./chunk-P2ZWFZIX.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -8914,9 +8915,14 @@ var MessageMarkdown = memo2(function MessageMarkdown2({ content, readOnly, works
   return /* @__PURE__ */ jsx23(
     ReactMarkdown,
     {
-      urlTransform: (url) => transcriptImage(transcript, url) || !readOnly && (url.startsWith("workspace-auto:") || localFileHref(url, typeof window === "undefined" ? void 0 : window.location.origin)) ? url : defaultUrlTransform(url),
+      urlTransform: (url, key, node) => {
+        if (transcript && key === "src" && /^file:/i.test(url)) {
+          return node.tagName === "img" && transcriptImage(transcript, url) ? url : "";
+        }
+        return transcriptImage(transcript, url) || !readOnly && (url.startsWith("workspace-auto:") || localFileHref(url, typeof window === "undefined" ? void 0 : window.location.origin)) ? url : defaultUrlTransform(url);
+      },
       remarkPlugins: [remarkGfm, remarkMath, remarkLatex, remarkCjkFriendly, ...workspaceLinks ? [remarkWorkspacePaths] : []],
-      rehypePlugins: [...markdownHtmlPlugins, rehypeKatex],
+      rehypePlugins: [...transcript ? transcriptHtmlPlugins : markdownHtmlPlugins, rehypeKatex],
       components: chatMarkdownComponents,
       children: content
     }

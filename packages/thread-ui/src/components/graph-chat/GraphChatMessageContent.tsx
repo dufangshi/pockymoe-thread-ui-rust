@@ -28,7 +28,7 @@ import { localFileHref, relativeWorkspacePath } from '../workspacePaths';
 import { GraphWorkspaceImageLightbox, ZoomableImage, MarkdownImageLinkContext } from '../ZoomableImage';
 import type { PublicTranscriptSnapshot } from '../PublicTranscript';
 import type { ImageResolver } from '../RecoverableImage';
-import { markdownHtmlPlugins } from '../markdownHtml';
+import { markdownHtmlPlugins, transcriptHtmlPlugins } from '../markdownHtml';
 import { WorkspaceFileLink } from '../WorkspaceFileLink';
 import { VerifiedWorkspacePath } from '../VerifiedWorkspacePath';
 import { parseWorkspacePathText, remarkWorkspacePaths, type WorkspacePathResolver } from '../workspacePathLinks';
@@ -288,9 +288,14 @@ const MessageMarkdown = memo(function MessageMarkdown({ content, readOnly, works
   const transcript = useContext(TranscriptImages);
   return (
     <ReactMarkdown
-      urlTransform={url => transcriptImage(transcript, url) || (!readOnly && (url.startsWith('workspace-auto:') || localFileHref(url, typeof window === 'undefined' ? undefined : window.location.origin))) ? url : defaultUrlTransform(url)}
+      urlTransform={(url, key, node) => {
+        if (transcript && key === 'src' && /^file:/i.test(url)) {
+          return node.tagName === 'img' && transcriptImage(transcript, url) ? url : '';
+        }
+        return transcriptImage(transcript, url) || (!readOnly && (url.startsWith('workspace-auto:') || localFileHref(url, typeof window === 'undefined' ? undefined : window.location.origin))) ? url : defaultUrlTransform(url);
+      }}
       remarkPlugins={[remarkGfm, remarkMath, remarkLatex, remarkCjkFriendly, ...(workspaceLinks ? [remarkWorkspacePaths] : [])]}
-      rehypePlugins={[...markdownHtmlPlugins, rehypeKatex]}
+      rehypePlugins={[...(transcript ? transcriptHtmlPlugins : markdownHtmlPlugins), rehypeKatex]}
       components={chatMarkdownComponents}
     >
       {content}

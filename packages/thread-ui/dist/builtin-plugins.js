@@ -2,19 +2,19 @@ import {
   setTerminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-Y3RX7L44.js";
+} from "./chunk-4JXUSM7X.js";
 import {
   CopyButton,
   confirmAsync,
   isMacPlatform
-} from "./chunk-WTX6VLNS.js";
+} from "./chunk-4NK4HJXB.js";
 import {
   ErrorMark,
   Select,
   formatNumber,
   translate,
   useI18n
-} from "./chunk-QAJCFGYO.js";
+} from "./chunk-P2ZWFZIX.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/plugins/builtin-plugin-modules.tsx

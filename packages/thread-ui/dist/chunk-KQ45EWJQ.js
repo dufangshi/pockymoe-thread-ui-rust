@@ -6,13 +6,13 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-WTX6VLNS.js";
+} from "./chunk-4NK4HJXB.js";
 import {
   ErrorMark,
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-QAJCFGYO.js";
+} from "./chunk-P2ZWFZIX.js";
 
 // src/components/copy/PathChip.tsx
 import { useState } from "react";
@@ -1868,6 +1868,10 @@ var schema = {
   }
 };
 var markdownHtmlPlugins = [rehypeRaw, [rehypeSanitize, schema]];
+var transcriptHtmlPlugins = [rehypeRaw, [rehypeSanitize, {
+  ...schema,
+  protocols: { ...schema.protocols, src: [...schema.protocols?.src ?? [], "file"] }
+}]];
 
 // src/components/WorkspaceFileLink.tsx
 import { useEffect as useEffect3, useRef as useRef6, useState as useState7 } from "react";
@@ -2020,6 +2024,7 @@ export {
   WorkspaceImagePreview,
   externalLinkProps,
   markdownHtmlPlugins,
+  transcriptHtmlPlugins,
   WorkspaceFileLink,
   CSS_VARIABLES_SYNTAX_THEME,
   syntaxThemeFor,

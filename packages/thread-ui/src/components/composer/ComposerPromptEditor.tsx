@@ -5,6 +5,7 @@ import { attachInputTrace, clearInputTrace, inputTraceCount, inputTraceEnabled, 
 import { GraphWorkspaceImageLightbox } from '../ZoomableImage';
 import { AlertTriangle, X } from 'lucide-react';
 import type { ComposerQuoteDraft } from './composerUtils';
+import { removeEditorAttachment } from './contentEditablePrompt';
 import type { PromptQuote } from './promptQuotes';
 import { ComposerQuoteStack } from '../quotes/ComposerQuoteStack';
 import { QuoteFallbackCard } from '../quotes/QuoteReveal';
@@ -265,10 +266,10 @@ export function ComposerPromptEditor({
             actions={<>
               {view ? <ViewAction onClick={view} /> : null}
               <button type="button" className="is-danger" onClick={() => {
-                details.remove();
                 setDetails(null);
+                if (!promptRef.current) return;
+                removeEditorAttachment(promptRef.current, details);
                 onInput();
-                promptRef.current?.focus({ preventScroll: true });
               }}><X aria-hidden="true" />{translate('chat.attachmentRemove')}</button>
             </>} />
         </FloatingCard>

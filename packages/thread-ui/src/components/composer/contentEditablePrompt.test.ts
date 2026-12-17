@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   editorContainsStyledRichText,
   measureSelectionOffset,
+  removeEditorAttachment,
   resolveOffsetToDomPosition,
   restoreEditorSelection,
   restoreSelectionAfterInsertedAttachments,
@@ -16,6 +17,22 @@ import {
 } from './contentEditablePrompt';
 
 describe('contenteditable prompt helpers', () => {
+  it('leaves the caret where a removed attachment sat between two passages', () => {
+    const editor = document.createElement('div');
+    editor.tabIndex = 0;
+    document.body.append(editor);
+    try {
+      editor.innerHTML = '<span data-segment-type="attachment" data-placeholder="[FILE a]"></span><br>前文 <span><span data-segment-type="attachment" data-placeholder="[PHOTO b]"></span> 后文</span>';
+      const prefix = '[FILE a]\n前文 ';
+      removeEditorAttachment(editor, editor.querySelectorAll<HTMLElement>('[data-segment-type]')[1]!);
+      expect(document.activeElement).toBe(editor);
+      expect(serializeEditorPrompt(editor)).toBe(`${prefix} 后文`);
+      expect(snapshotEditorSelection(editor)).toEqual({ start: prefix.length, end: prefix.length });
+    } finally {
+      editor.remove();
+    }
+  });
+
   it('extracts plain text from clipboard HTML', () => {
     expect(
       textFromClipboardHtml('<div>Hello&nbsp;<strong>world</strong></div>'),

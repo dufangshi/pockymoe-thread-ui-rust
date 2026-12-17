@@ -5976,6 +5976,15 @@ function restoreEditorSelection(editor, selection) {
   currentSelection?.removeAllRanges();
   currentSelection?.addRange(range);
 }
+function removeEditorAttachment(editor, tile) {
+  if (!editor.contains(tile)) return;
+  const caret = document.createRange();
+  caret.setStartBefore(tile);
+  caret.collapse(true);
+  tile.remove();
+  editor.focus({ preventScroll: true });
+  window.getSelection()?.collapse(caret.startContainer, caret.startOffset);
+}
 function restoreSelectionAfterInsertedAttachments(editor, insertedClientIds) {
   if (insertedClientIds.length === 0) {
     return false;
@@ -15671,10 +15680,10 @@ function ComposerPromptEditor({
             actions: /* @__PURE__ */ jsxs45(Fragment20, { children: [
               view ? /* @__PURE__ */ jsx51(ViewAction, { onClick: view }) : null,
               /* @__PURE__ */ jsxs45("button", { type: "button", className: "is-danger", onClick: () => {
-                details.remove();
                 setDetails(null);
+                if (!promptRef.current) return;
+                removeEditorAttachment(promptRef.current, details);
                 onInput();
-                promptRef.current?.focus({ preventScroll: true });
               }, children: [
                 /* @__PURE__ */ jsx51(X7, { "aria-hidden": "true" }),
                 translate("chat.attachmentRemove")

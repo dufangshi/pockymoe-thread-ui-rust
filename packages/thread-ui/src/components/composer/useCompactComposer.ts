@@ -148,23 +148,39 @@ export function useCompactComposer(
     // one of its menus or panels is open it stays open; they are part of it.
     let opened = false;
     let pendingPointerEvent: PointerEvent | null = null;
-    let editPosition: { top: number; height: number; viewport: number } | null = null;
-    const releaseEditPosition = () => { editPosition = null; };
+    let editPosition: { top: number; height: number; viewport: number; pending: boolean } | null = null;
+    const releaseEditPosition = () => {
+      editPosition = null;
+      editor.style.removeProperty("--prompt-edit-height");
+    };
     const rememberEditPosition = () => {
-      if (!opened || editPosition || document.activeElement !== editor) return;
+      if (!opened || document.activeElement !== editor) return;
+      if (editPosition) {
+        editPosition.pending = true;
+        return;
+      }
       const top = editor.scrollTop;
       if (top <= 0) return;
       const height = editor.scrollHeight;
       const viewport = editor.clientHeight;
       const line = Number.parseFloat(getComputedStyle(editor).lineHeight);
       if (height - viewport - top > line / 2) return;
-      editPosition = { top, height, viewport };
+      editor.style.setProperty("--prompt-edit-height", `${height}px`);
+      editPosition = { top, height, viewport: editor.clientHeight, pending: true };
+      schedule();
+    };
+    const onEditInput = (event: Event) => {
+      if (editPosition) {
+        editPosition.pending = event instanceof InputEvent && event.isComposing && !event.data;
+      }
       schedule();
     };
     const restoreEditPosition = () => {
       const position = editPosition;
-      editPosition = null;
-      if (!position || document.activeElement !== editor || editor.scrollTop >= position.top ||
+      if (!position) return;
+      if (position.pending && editor.dataset.imeComposing === "true" && editor.clientHeight === position.viewport) return;
+      releaseEditPosition();
+      if (document.activeElement !== editor || editor.scrollTop >= position.top ||
           editor.scrollHeight !== position.height || editor.clientHeight !== position.viewport) return;
       const selection = window.getSelection();
       if (!selection?.isCollapsed || !selection.rangeCount || !editor.contains(selection.focusNode)) return;
@@ -276,12 +292,13 @@ export function useCompactComposer(
     document.addEventListener("focusin", onFocusIn);
     document.addEventListener("focusout", onFocusOut);
     editor.addEventListener("beforeinput", rememberEditPosition);
+    editor.addEventListener("compositionstart", rememberEditPosition);
     editor.addEventListener("compositionupdate", rememberEditPosition);
     editor.addEventListener("touchstart", releaseEditPosition);
     editor.addEventListener("wheel", releaseEditPosition);
-    editor.addEventListener("input", schedule);
+    editor.addEventListener("input", onEditInput);
     editor.addEventListener("compositionupdate", schedule);
-    editor.addEventListener("compositionend", schedule);
+    editor.addEventListener("compositionend", onEditInput);
     editor.addEventListener("load", schedule, true);
     const mutation = new MutationObserver(schedule);
     mutation.observe(editor, {
@@ -303,6 +320,7 @@ export function useCompactComposer(
     measure();
     return () => {
       alive = false;
+      releaseEditPosition();
       cancelAnimationFrame(frame);
       form.removeAttribute("data-composer-overflow");
       if (editor.parentElement) delete editor.parentElement.dataset.moreLines;
@@ -314,12 +332,13 @@ export function useCompactComposer(
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
       editor.removeEventListener("beforeinput", rememberEditPosition);
+      editor.removeEventListener("compositionstart", rememberEditPosition);
       editor.removeEventListener("compositionupdate", rememberEditPosition);
       editor.removeEventListener("touchstart", releaseEditPosition);
       editor.removeEventListener("wheel", releaseEditPosition);
-      editor.removeEventListener("input", schedule);
+      editor.removeEventListener("input", onEditInput);
       editor.removeEventListener("compositionupdate", schedule);
-      editor.removeEventListener("compositionend", schedule);
+      editor.removeEventListener("compositionend", onEditInput);
       editor.removeEventListener("load", schedule, true);
       window.removeEventListener("resize", schedule);
       window.visualViewport?.removeEventListener("resize", schedule);

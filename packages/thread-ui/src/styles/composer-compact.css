@@ -35,7 +35,11 @@
 /* Open, a long prompt scrolls with the shared scrollbar (§17) and its top edge
    fades once scrolled, so the lines above read as hidden, not missing. */
 [data-composer-layout='expanded'] .thread-graph-composer-input > [role='textbox'] {
-  max-height: min(240px, 30dvh); overflow-y: auto;
+  position: relative; max-height: min(240px, 30dvh); overflow-y: auto;
+}
+[data-composer-layout='expanded'] .thread-graph-composer-input > [role='textbox']::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 1px;
+  height: var(--prompt-edit-height, 0px); pointer-events: none;
 }
 [data-composer-layout='expanded'] .thread-graph-composer-input > [role='textbox'][data-scrolled] {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px);

@@ -77,6 +77,32 @@ const tap = (target: Element) => {
 };
 
 describe("composer interaction scope", () => {
+  it("reserves scroll space until composition input arrives and releases it on user navigation", async () => {
+    const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
+    Object.defineProperties(editor, {
+      clientHeight: { value: 101 },
+      scrollHeight: { value: 408 },
+    });
+    editor.style.lineHeight = "24px";
+    await settle(() => editor.focus());
+    editor.dataset.imeComposing = "true";
+    const reserved = () => editor.style.getPropertyValue("--prompt-edit-height");
+    for (const event of ["input", "compositionend", "touchstart", "wheel"]) {
+      editor.scrollTop = 307;
+      await settle(() => editor.dispatchEvent(new Event("compositionupdate")));
+      expect(reserved()).toBe("408px");
+      await settle(() => editor.dispatchEvent(new Event(event)));
+      expect(reserved()).toBe("");
+    }
+    editor.scrollTop = 120;
+    await settle(() => editor.dispatchEvent(new Event("beforeinput")));
+    expect(reserved()).toBe("");
+    editor.scrollTop = 307;
+    await settle(() => editor.dispatchEvent(new Event("compositionstart")));
+    await settle(() => editor.blur());
+    expect(reserved()).toBe("");
+  });
+
   it("keeps the last line steady across keyboard replacements and releases it on real height changes and touches", async () => {
     const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
     let height = 408;

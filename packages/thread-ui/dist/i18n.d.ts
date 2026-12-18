@@ -4605,6 +4605,9 @@ declare const en: {
     readonly "files.openImagePreview_bdac35": "Open image preview: {{value1}}";
     readonly "files.diagramPreviewRequiresTheCompleteFileLoad": "Diagram preview requires the complete file. Load the remaining content or download this file.";
     readonly "files.drawIoPreview": "Draw.io preview: {{value1}}";
+    readonly "files.htmlPreview": "Static HTML preview: {{value1}}";
+    readonly "files.htmlNeedsCompleteFile": "Load the full file to preview HTML, or switch to source.";
+    readonly "files.htmlUnavailable": "Could not preview this HTML. Switch to source to read the file.";
     readonly "files.emptyGarbage": "Empty garbage?";
     readonly "files.permanentlyDeleteAllFilesInThe": "Permanently delete all files in the";
     readonly "files.folder": "folder.";
@@ -15594,6 +15597,9 @@ declare const zhCN: {
     "files.openImagePreview_bdac35": "打开图片预览：{{value1}}";
     "files.diagramPreviewRequiresTheCompleteFileLoad": "图表预览需要完整文件。请加载剩余内容或下载文件。";
     "files.drawIoPreview": "Draw.io 预览：{{value1}}";
+    "files.htmlPreview": "HTML 静态预览：{{value1}}";
+    "files.htmlNeedsCompleteFile": "请加载完整文件后预览 HTML，或切换到源码。";
+    "files.htmlUnavailable": "无法预览此 HTML 文件，请切换到源码查看。";
     "files.emptyGarbage": "清空垃圾文件夹？";
     "files.permanentlyDeleteAllFilesInThe": "永久删除以下文件夹中的所有文件：";
     "files.folder": "文件夹。";
@@ -23695,6 +23701,9 @@ declare const resources: {
         readonly "files.openImagePreview_bdac35": "Open image preview: {{value1}}";
         readonly "files.diagramPreviewRequiresTheCompleteFileLoad": "Diagram preview requires the complete file. Load the remaining content or download this file.";
         readonly "files.drawIoPreview": "Draw.io preview: {{value1}}";
+        readonly "files.htmlPreview": "Static HTML preview: {{value1}}";
+        readonly "files.htmlNeedsCompleteFile": "Load the full file to preview HTML, or switch to source.";
+        readonly "files.htmlUnavailable": "Could not preview this HTML. Switch to source to read the file.";
         readonly "files.emptyGarbage": "Empty garbage?";
         readonly "files.permanentlyDeleteAllFilesInThe": "Permanently delete all files in the";
         readonly "files.folder": "folder.";
@@ -34683,6 +34692,9 @@ declare const resources: {
         "files.openImagePreview_bdac35": "打开图片预览：{{value1}}";
         "files.diagramPreviewRequiresTheCompleteFileLoad": "图表预览需要完整文件。请加载剩余内容或下载文件。";
         "files.drawIoPreview": "Draw.io 预览：{{value1}}";
+        "files.htmlPreview": "HTML 静态预览：{{value1}}";
+        "files.htmlNeedsCompleteFile": "请加载完整文件后预览 HTML，或切换到源码。";
+        "files.htmlUnavailable": "无法预览此 HTML 文件，请切换到源码查看。";
         "files.emptyGarbage": "清空垃圾文件夹？";
         "files.permanentlyDeleteAllFilesInThe": "永久删除以下文件夹中的所有文件：";
         "files.folder": "文件夹。";

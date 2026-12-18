@@ -33,7 +33,8 @@ vi.mock('./GraphWorkspacePreviewPane', () => ({
     onExpandExplorer?: () => void;
     previewFile?: ThreadWorkspaceFilePreview | null;
   }) => (
-    <div data-testid="preview-file" data-focus-line={focusLine ?? undefined} data-pdf-url={pdfUrl ?? undefined}>
+    <div data-testid="preview-file" data-focus-line={focusLine ?? undefined} data-pdf-url={pdfUrl ?? undefined}
+      data-truncated={previewFile?.truncated} data-content={previewFile?.content}>
       {previewFile?.path ?? 'none'}
       {onCollapse ? (
         <button type="button" aria-label="Hide Editor" onClick={onCollapse} />
@@ -228,6 +229,23 @@ describe('GraphWorkspaceExplorer', () => {
     expect(listTree).toHaveBeenCalledTimes(calls);
     expect(listTree.mock.calls.some(([input]) => String(input.path).startsWith('/outside'))).toBe(false);
     expect(statLinkedFile).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['complete', 'unavailable', 'oversized'])('handles truncated HTML when the full file is %s', async state => {
+    const { adapter } = createAdapter();
+    const path = 'report.HTML';
+    const content = '<h1>Full report</h1>';
+    const readRawFile = vi.fn(async () => {
+      if (state === 'unavailable') throw new Error('Offline');
+      return Object.assign(new Blob([content]), { text: async () => content });
+    });
+    await renderExplorer({ ...adapter, readRawFile, listTree: async () => directory('', [file(path)]),
+      readFile: async () => ({ ...filePreview(path), truncated: true, size: state === 'oversized' ? 9_000_000 : 90_000 }),
+    }, { path, requestId: 1 });
+    const preview = () => host?.querySelector('[data-testid="preview-file"]');
+    await vi.waitFor(() => expect(preview()?.getAttribute('data-content')).toBe(state === 'complete' ? content : `content:${path}`));
+    expect(preview()?.getAttribute('data-truncated')).toBe(String(state !== 'complete'));
+    expect(readRawFile).toHaveBeenCalledTimes(state === 'oversized' ? 0 : 1);
   });
 
   it('previews a PDF from bytes read through the adapter, not from a navigable URL', async () => {

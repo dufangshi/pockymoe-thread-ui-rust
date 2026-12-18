@@ -99,6 +99,10 @@ export function GraphWorkspaceExplorer({
   const [focusedLine, setFocusedLine] = useState<number | null>(null);
   const [fileTabs, setFileTabs] = useState<WorkspaceFileTab[]>([]);
   const documents = useWorkspaceDocuments(workspaceAdapter, workspaceIdentity);
+  const readHtmlAsset = useMemo(() => {
+    if (!workspaceAdapter?.readRawFile) return undefined;
+    return (path: string, signal: AbortSignal) => workspaceAdapter.readRawFile!({ ...workspaceIdentity, path, signal });
+  }, [workspaceAdapter, workspaceIdentity]);
   const readingPositions = useMemo(() => new Map<string, number>(), [documents.source]);
   const [navigation, setNavigation] = useState<{ scope: string; paths: string[]; index: number }>({ scope: documents.source, paths: [], index: -1 });
   const selectedFilePath = activeNode?.kind === 'file' ? activeNode.path : null;
@@ -560,6 +564,7 @@ export function GraphWorkspaceExplorer({
           })}
       pdfUrl={pdfUrl}
       previewFile={currentPreviewFile}
+      readHtmlAsset={readHtmlAsset}
       previewLoading={previewLoading}
       plugins={plugins}
       {...(workspaceAdapter?.getRawFileUrl

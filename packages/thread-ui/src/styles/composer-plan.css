@@ -836,6 +836,8 @@
 
 /* Turn navigation above the composer, at its right edge. */
 .thread-ui-shell .thread-jump-latest-cluster {
+  --jump-nav-height: 30px;
+  min-height: var(--jump-nav-height);
   position: absolute;
   right: 4px;
   bottom: 4px;
@@ -855,7 +857,7 @@
   flex: none;
   align-items: center;
   gap: 1px;
-  height: 30px;
+  height: var(--jump-nav-height);
   padding: 2px;
   border: 1px solid color-mix(in srgb, var(--theme-border-strong) 70%, transparent);
   border-radius: 999px;
@@ -902,7 +904,7 @@
 }
 @media (max-width: 639px) {
   /* Touch: 36px row, 44px-wide targets through their hit areas. */
-  .thread-ui-shell .thread-jump-nav { height: 36px; }
+  .thread-ui-shell .thread-jump-latest-cluster { --jump-nav-height: 36px; }
   .thread-ui-shell .thread-jump-nav > button { width: 40px; height: 30px; }
   .thread-ui-shell .thread-jump-nav > .thread-jump-latest { width: auto; height: 30px; }
   /* A phone keeps the reading area clear: no turn arrows, only "Latest" when away. */

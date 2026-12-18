@@ -238,7 +238,7 @@ export function TurnStatusBar({
 
   if (variant === 'footer') {
     return (
-      <div ref={setClockElement} className="thread-graph-turn-footer flex w-full items-center justify-between gap-3 text-xs">
+      <div ref={setClockElement} className="thread-graph-turn-footer flex items-center justify-between gap-3 text-xs">
         <div className="thread-graph-turn-footer-runtime flex min-w-0 flex-wrap items-center gap-2">
           {active && turn.status !== 'recovering' ? <TranscriptAgentByline size="small" /> : null}
           {/* Waiting and background agents read as small static marks, not phrases. */}

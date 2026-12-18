@@ -58,7 +58,7 @@ import {
   transcriptHtmlPlugins,
   useLongPress,
   useTabScrollEdges
-} from "./chunk-WKY4UNY2.js";
+} from "./chunk-73SS3ZNJ.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -3428,21 +3428,33 @@ html[data-theme-effective=light] .thread-workspace-link-menu button:focus-visibl
 .thread-ui-shell .thread-graph-turn-footer-runtime > :first-child {
   flex-shrink: 0;
 }
+.thread-turn-usage-metrics {
+  display: contents;
+}
+.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+}
+.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-metrics:has(> .thread-usage-cost:only-child:empty) {
+  display: none;
+}
 .thread-ui-shell .thread-graph-turn-footer .thread-turn-usage {
   flex: 1;
-  flex-wrap: nowrap;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 2px 6px;
 }
 .thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-model {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 17ch;
   white-space: nowrap;
   overflow: hidden;
 }
 .thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-model-name {
   min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-effort {
   white-space: pre;
@@ -5160,8 +5172,22 @@ function TokenUsageCost({
 
 // src/components/timeline/TurnUsageInline.tsx
 import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+function displayModelName(raw) {
+  let model = raw.trim();
+  if (model.startsWith("[") && model.endsWith("]")) {
+    try {
+      const pair = JSON.parse(model);
+      if (Array.isArray(pair) && pair.length === 2 && pair.every((part) => typeof part === "string" && part.trim())) {
+        model = pair[1].trim();
+      }
+    } catch {
+      return model;
+    }
+  }
+  return model.replace(/^pmroute-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}-(?=.)/i, "");
+}
 function knownTurnModel(turn) {
-  const model = turn.model?.trim();
+  const model = turn.model && displayModelName(turn.model);
   return model && model !== "<synthetic>" ? model : null;
 }
 function turnModel(turn) {
@@ -5193,7 +5219,7 @@ function TurnUsageInline({
         className: "thread-turn-usage-model",
         title: formatTurnRuntimeSummary(turn),
         children: [
-          /* @__PURE__ */ jsx4("span", { className: "thread-turn-usage-model-name", children: turnModel(turn) }),
+          /* @__PURE__ */ jsx4(MiddleName, { className: "thread-turn-usage-model-name", name: turnModel(turn) }),
           turn.reasoningEffort?.trim() ? /* @__PURE__ */ jsxs4("span", { className: "thread-turn-usage-effort", children: [
             " ",
             "\xB7 ",
@@ -5202,46 +5228,49 @@ function TurnUsageInline({
         ]
       }
     ),
-    usage && price ? /* @__PURE__ */ jsx4(
-      "span",
-      {
-        className: "thread-turn-usage-tokens",
-        "aria-label": translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
-        children: /* @__PURE__ */ jsxs4(
-          "span",
-          {
-            title: translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
-            children: [
-              /* @__PURE__ */ jsx4(TokenMetricIcon, {}),
-              /* @__PURE__ */ jsx4("span", { className: "thread-turn-usage-value", children: formatCompactTokenCount(usage.totalTokens) })
-            ]
-          }
-        )
-      }
-    ) : null,
-    /* @__PURE__ */ jsx4(TokenUsageCost, { usage, price, readOnly }),
-    rate2 != null && Number.isFinite(rate2) && rate2 >= 0 ? /* @__PURE__ */ jsxs4(
-      "span",
-      {
-        className: "thread-turn-token-speed",
-        "data-testid": "turn-token-speed",
-        "aria-label": recent ? measured ? translate("chat.latestConfirmedOutputTokenSpeed") : translate("chat.recentOutputTokenSpeed") : translate("chat.averageOutputTokenSpeed"),
-        title: `${translate("chat.tokenSpeedUnits")} \xB7 ${speedTitle}${rate2 == null ? translate("chat.waitingForTheFirstOutputTokenUsage") : ""}`,
-        children: [
-          /* @__PURE__ */ jsx4(TokenMetricIcon, { speed: true }),
-          rate2.toLocaleString(getLocale(), {
-            maximumFractionDigits: 1,
-            minimumFractionDigits: 1
-          })
-        ]
-      }
-    ) : null
+    /* @__PURE__ */ jsxs4("span", { className: "thread-turn-usage-metrics", children: [
+      usage && price ? /* @__PURE__ */ jsx4(
+        "span",
+        {
+          className: "thread-turn-usage-tokens",
+          "aria-label": translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
+          children: /* @__PURE__ */ jsxs4(
+            "span",
+            {
+              title: translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) }),
+              children: [
+                /* @__PURE__ */ jsx4(TokenMetricIcon, {}),
+                /* @__PURE__ */ jsx4("span", { className: "thread-turn-usage-value", children: formatCompactTokenCount(usage.totalTokens) })
+              ]
+            }
+          )
+        }
+      ) : null,
+      /* @__PURE__ */ jsx4(TokenUsageCost, { usage, price, readOnly }),
+      rate2 != null && Number.isFinite(rate2) && rate2 >= 0 ? /* @__PURE__ */ jsxs4(
+        "span",
+        {
+          className: "thread-turn-token-speed",
+          "data-testid": "turn-token-speed",
+          "aria-label": recent ? measured ? translate("chat.latestConfirmedOutputTokenSpeed") : translate("chat.recentOutputTokenSpeed") : translate("chat.averageOutputTokenSpeed"),
+          title: `${translate("chat.tokenSpeedUnits")} \xB7 ${speedTitle}${rate2 == null ? translate("chat.waitingForTheFirstOutputTokenUsage") : ""}`,
+          children: [
+            /* @__PURE__ */ jsx4(TokenMetricIcon, { speed: true }),
+            rate2.toLocaleString(getLocale(), {
+              maximumFractionDigits: 1,
+              minimumFractionDigits: 1
+            })
+          ]
+        }
+      ) : null
+    ] })
   ] });
 }
 
 // src/components/timeline/TurnModels.tsx
 import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
-function shortModelName(model) {
+function shortModelName(raw) {
+  const model = displayModelName(raw);
   const parts = model.split("-").filter(Boolean);
   if (parts.length < 2) return model;
   const words = [];
@@ -5305,7 +5334,7 @@ function TurnModels({ turn }) {
             /* @__PURE__ */ jsx5("span", { children: translate("chat.turnModelsTitle") })
           ] }),
           /* @__PURE__ */ jsx5("ol", { style: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: "4px 12px", margin: 0, padding: 0, listStyle: "none", fontVariantNumeric: "tabular-nums" }, children: runs.map((run, index) => /* @__PURE__ */ jsxs5("li", { style: { display: "contents" }, children: [
-            /* @__PURE__ */ jsx5("span", { title: run.model, style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: shortModelName(run.model) }),
+            /* @__PURE__ */ jsx5("span", { title: displayModelName(run.model), style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: shortModelName(run.model) }),
             /* @__PURE__ */ jsx5("span", { style: { textAlign: "right" }, children: translate("chat.speedRequestsValue", { count: run.calls }) })
           ] }, `${index}-${run.model}`)) }),
           /* @__PURE__ */ jsx5("p", { style: { margin: "8px 0 0", fontSize: 11, lineHeight: 1.45, opacity: 0.75 }, children: translate("chat.turnModelsNote") })
@@ -25615,7 +25644,7 @@ function TurnStatusBar({
   const progressAge = !refreshing && effectiveLastActivityAt ? Math.max(0, Math.floor((now - Date.parse(effectiveLastActivityAt)) / 1e3)) : null;
   const toneClassName = turn.status === "failed" ? "border-rose-300/20 bg-rose-300/[0.06] text-rose-100" : active ? "border-sky-300/22 bg-sky-300/[0.08] text-sky-100" : "border-stone-700/90 bg-stone-900/70 text-stone-200";
   if (variant === "footer") {
-    return /* @__PURE__ */ jsxs75("div", { ref: setClockElement, className: "thread-graph-turn-footer flex w-full items-center justify-between gap-3 text-xs", children: [
+    return /* @__PURE__ */ jsxs75("div", { ref: setClockElement, className: "thread-graph-turn-footer flex items-center justify-between gap-3 text-xs", children: [
       /* @__PURE__ */ jsxs75("div", { className: "thread-graph-turn-footer-runtime flex min-w-0 flex-wrap items-center gap-2", children: [
         active && turn.status !== "recovering" ? /* @__PURE__ */ jsx85(TranscriptAgentByline, { size: "small" }) : null,
         active && turn.status !== "recovering" && waitingForWake ? /* @__PURE__ */ jsx85("span", { className: "thread-wait-mark", role: "status", "aria-label": translate("chat.waitingForWake"), title: translate("chat.waitingForWake"), children: /* @__PURE__ */ jsx85(Hourglass2, { "aria-hidden": "true" }) }) : active && turn.status !== "recovering" && backgroundAgentCount > 0 ? /* @__PURE__ */ jsxs75(

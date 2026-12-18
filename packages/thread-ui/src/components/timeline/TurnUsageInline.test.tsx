@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { ThreadTurnDto } from '@pockymoe/shared';
 import { ThreadTimeline } from '../ThreadTimeline';
 import { TurnStatusBar } from './turnStatus';
-import { TurnUsageInline } from './TurnUsageInline';
+import { formatTurnRuntimeSummary, TurnUsageInline } from './TurnUsageInline';
 import { shortModelName } from './TurnHead';
 import { TurnModels } from './TurnModels';
 
@@ -51,6 +51,21 @@ const turn: ThreadTurnDto = {
   ],
 };
 
+const provider = 'remote-codex-332d488f-e81e-4dff-a521-128965010789';
+
+describe('turn model labels', () => {
+  it.each([
+    [JSON.stringify([provider, 'deepseek-v4.1-flash-1214']), 'deepseek-v4.1-flash-1214'],
+    ['pmroute-332d488f-e81e-4dff-a521-128965010789-MiniMax-M4', 'MiniMax-M4'],
+    ['pmroute-custom-model', 'pmroute-custom-model'],
+    ['[preview]custom', '[preview]custom'],
+    ['["a","b","c"]', '["a","b","c"]'],
+    ['["", "b"]', '["", "b"]'],
+  ])('displays only the model in a recognized route: %s', (model, expected) => {
+    expect(formatTurnRuntimeSummary({ ...turn, model })).toBe(`${expected} · high`);
+  });
+});
+
 describe('TurnModels', () => {
   const render = (models?: { model: string; calls: number }[]) => {
     const host = document.createElement('div');
@@ -68,7 +83,7 @@ describe('TurnModels', () => {
   });
 
   it('shows a switch mid-turn as the models in the order they ran', () => {
-    const view = render([{ model: 'claude-opus-4-7', calls: 12 }, { model: 'claude-sonnet-4-6', calls: 5 }]);
+    const view = render([{ model: JSON.stringify([provider, 'claude-opus-4-7']), calls: 12 }, { model: 'claude-sonnet-4-6', calls: 5 }]);
     const button = view.host.querySelector('button.thread-turn-head-models')!;
     expect(button.textContent).toBe('opus 4.7 → sonnet 4.6 · max');
     expect(button.getAttribute('aria-label')).toBe('Models this turn called: opus 4.7 → sonnet 4.6');

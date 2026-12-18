@@ -50,7 +50,7 @@ import {
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-WKY4UNY2.js";
+} from "./chunk-73SS3ZNJ.js";
 import {
   ConfirmDialog,
   CopyButton,

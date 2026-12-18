@@ -3628,9 +3628,12 @@ html[data-theme-effective="light"] .thread-workspace-link-menu button:active,htm
 .thread-ui-shell .thread-graph-turn-footer { flex-wrap: nowrap; gap: 8px; }
 .thread-ui-shell .thread-graph-turn-footer-runtime { flex: 1 1 0; flex-wrap: nowrap; align-items: center; gap: 6px; }
 .thread-ui-shell .thread-graph-turn-footer-runtime > :first-child { flex-shrink: 0; }
-.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage { flex: 1; flex-wrap: nowrap; gap: 6px; }
-.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-model { display: flex; flex: 1 1 auto; white-space: nowrap; overflow: hidden; }
-.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-model-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.thread-turn-usage-metrics { display: contents; }
+.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: inherit; min-width: 0; }
+.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-metrics:has(> .thread-usage-cost:only-child:empty) { display: none; }
+.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage { flex: 1; flex-wrap: wrap; gap: 2px 6px; }
+.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-model { display: flex; flex: 1 1 17ch; white-space: nowrap; overflow: hidden; }
+.thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-model-name { min-width: 0; overflow: hidden; }
 .thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-effort { white-space: pre; } /* the flex row would drop its leading space ("opus· high") */
 .thread-ui-shell .thread-graph-turn-footer .thread-turn-usage-effort { flex-shrink: 0; }
 .thread-ui-shell .thread-graph-turn-footer-meta { flex: none; }

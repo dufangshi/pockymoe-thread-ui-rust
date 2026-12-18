@@ -14,39 +14,8 @@ import {
   useMenuKeyboard
 } from "./chunk-LW2QJQY6.js";
 
-// src/components/copy/PathChip.tsx
-import { useState } from "react";
-import { jsx, jsxs } from "react/jsx-runtime";
-function splitPath(path) {
-  const trimmed = path.replace(/[\\/]+$/, "");
-  const cut = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
-  return cut < 0 ? { head: "", tail: path } : { head: path.slice(0, cut + 1), tail: path.slice(cut + 1) };
-}
-function PathChip({ path, display, copyValue, label, className }) {
-  useI18n();
-  const [whole, setWhole] = useState(false);
-  const { head, tail } = splitPath(display ?? path);
-  return /* @__PURE__ */ jsxs("span", { className: `path-chip${whole ? " is-whole" : ""}${className ? ` ${className}` : ""}`, title: path, children: [
-    /* @__PURE__ */ jsxs(
-      "button",
-      {
-        type: "button",
-        className: "path-chip-text",
-        "aria-expanded": whole,
-        "aria-label": translate("common.pathShowWhole", { path }),
-        onClick: () => setWhole((value) => !value),
-        children: [
-          head ? /* @__PURE__ */ jsx("span", { className: "path-chip-head", children: head }) : null,
-          /* @__PURE__ */ jsx("span", { className: "path-chip-tail", children: tail })
-        ]
-      }
-    ),
-    /* @__PURE__ */ jsx(CopyButton, { value: copyValue ?? path, label: label ?? translate("common.copyPath") })
-  ] });
-}
-
 // src/components/copy/MiddleName.tsx
-import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+import { jsx, jsxs } from "react/jsx-runtime";
 function MiddleName({ name, className, ranges }) {
   const part = (start, end) => {
     if (!ranges?.length) return name.slice(start, end);
@@ -56,7 +25,7 @@ function MiddleName({ name, className, ranges }) {
       const from = Math.max(range.start, start), to = Math.min(range.end, end);
       if (to <= from) continue;
       if (from > at) out.push(name.slice(at, from));
-      out.push(/* @__PURE__ */ jsx2("mark", { className: "middle-name-match", children: name.slice(from, to) }, from));
+      out.push(/* @__PURE__ */ jsx("mark", { className: "middle-name-match", children: name.slice(from, to) }, from));
       at = to;
     }
     if (at < end) out.push(name.slice(at, end));
@@ -65,9 +34,9 @@ function MiddleName({ name, className, ranges }) {
   const trimmed = name.replace(/[\\/]+$/, "");
   const sep = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
   if (name.length > 8 && sep > 0 && name.length - sep <= 24) {
-    return /* @__PURE__ */ jsxs2("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
-      /* @__PURE__ */ jsx2("span", { className: "middle-name-head", children: part(0, sep) }),
-      /* @__PURE__ */ jsx2("span", { className: "middle-name-tail", children: part(sep, name.length) })
+    return /* @__PURE__ */ jsxs("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
+      /* @__PURE__ */ jsx("span", { className: "middle-name-head", children: part(0, sep) }),
+      /* @__PURE__ */ jsx("span", { className: "middle-name-tail", children: part(sep, name.length) })
     ] });
   }
   const rawDot = name.lastIndexOf(".");
@@ -75,14 +44,45 @@ function MiddleName({ name, className, ranges }) {
   const keep = Math.min(name.length, dot > 0 && name.length - dot <= 12 ? Math.max(8, name.length - dot + 5) : 8);
   if (name.length <= keep + 2) {
     const split = dot > 0 && name.length > 8 && name.length - dot <= 12 ? dot : name.length;
-    return /* @__PURE__ */ jsxs2("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
-      /* @__PURE__ */ jsx2("span", { className: "middle-name-head", children: part(0, split) }),
-      split < name.length ? /* @__PURE__ */ jsx2("span", { className: "middle-name-tail", children: part(split, name.length) }) : null
+    return /* @__PURE__ */ jsxs("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
+      /* @__PURE__ */ jsx("span", { className: "middle-name-head", children: part(0, split) }),
+      split < name.length ? /* @__PURE__ */ jsx("span", { className: "middle-name-tail", children: part(split, name.length) }) : null
     ] });
   }
-  return /* @__PURE__ */ jsxs2("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
-    /* @__PURE__ */ jsx2("span", { className: "middle-name-head", children: part(0, name.length - keep) }),
-    /* @__PURE__ */ jsx2("span", { className: "middle-name-tail", children: part(name.length - keep, name.length) })
+  return /* @__PURE__ */ jsxs("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
+    /* @__PURE__ */ jsx("span", { className: "middle-name-head", children: part(0, name.length - keep) }),
+    /* @__PURE__ */ jsx("span", { className: "middle-name-tail", children: part(name.length - keep, name.length) })
+  ] });
+}
+
+// src/components/copy/PathChip.tsx
+import { useState } from "react";
+import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+function splitPath(path) {
+  const trimmed = path.replace(/[\\/]+$/, "");
+  const cut = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
+  return cut < 0 ? { head: "", tail: path } : { head: path.slice(0, cut + 1), tail: path.slice(cut + 1) };
+}
+function PathChip({ path, display, copyValue, label, className }) {
+  useI18n();
+  const [whole, setWhole] = useState(false);
+  const { head, tail } = splitPath(display ?? path);
+  return /* @__PURE__ */ jsxs2("span", { className: `path-chip${whole ? " is-whole" : ""}${className ? ` ${className}` : ""}`, title: path, children: [
+    /* @__PURE__ */ jsxs2(
+      "button",
+      {
+        type: "button",
+        className: "path-chip-text",
+        "aria-expanded": whole,
+        "aria-label": translate("common.pathShowWhole", { path }),
+        onClick: () => setWhole((value) => !value),
+        children: [
+          head ? /* @__PURE__ */ jsx2("span", { className: "path-chip-head", children: head }) : null,
+          /* @__PURE__ */ jsx2("span", { className: "path-chip-tail", children: tail })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsx2(CopyButton, { value: copyValue ?? path, label: label ?? translate("common.copyPath") })
   ] });
 }
 
@@ -2006,9 +2006,9 @@ export {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
+  MiddleName,
   splitPath,
   PathChip,
-  MiddleName,
   useLongPress,
   Button,
   normalizeFileSystemPath,

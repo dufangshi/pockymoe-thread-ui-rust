@@ -42,7 +42,7 @@ type TimelineTurn = Omit<ThreadTurnDto, "status"> & {
 
 /** "claude-opus-5-5" reads "opus 5.5" and "gpt-6-astra" "6 astra": the vendor
     part goes, a date stamp goes, and numbered parts join into a version. */
-declare function shortModelName(model: string): string;
+declare function shortModelName(raw: string): string;
 
 /** A large attachment on its way to the device, before its prompt is sent. */
 interface ComposerUploadProgressState {

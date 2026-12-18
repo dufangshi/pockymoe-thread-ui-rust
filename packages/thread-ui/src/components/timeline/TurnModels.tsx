@@ -3,11 +3,12 @@ import { Repeat } from 'lucide-react';
 import { translate, useI18n } from '../../i18n';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../graph-ui/Tooltip';
 import type { TimelineTurn } from './timelineItems';
-import { knownTurnModel } from './TurnUsageInline';
+import { displayModelName, knownTurnModel } from './TurnUsageInline';
 
 /** "claude-opus-5-5" reads "opus 5.5" and "gpt-6-astra" "6 astra": the vendor
     part goes, a date stamp goes, and numbered parts join into a version. */
-export function shortModelName(model: string) {
+export function shortModelName(raw: string) {
+  const model = displayModelName(raw);
   const parts = model.split('-').filter(Boolean);
   if (parts.length < 2) return model;
   const words: string[] = [];
@@ -60,7 +61,7 @@ export function TurnModels({ turn }: { turn: TimelineTurn }) {
         <ol style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '4px 12px', margin: 0, padding: 0, listStyle: 'none', fontVariantNumeric: 'tabular-nums' }}>
           {runs.map((run, index) => (
             <li key={`${index}-${run.model}`} style={{ display: 'contents' }}>
-              <span title={run.model} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{shortModelName(run.model)}</span>
+              <span title={displayModelName(run.model)} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{shortModelName(run.model)}</span>
               <span style={{ textAlign: 'right' }}>{translate('chat.speedRequestsValue', { count: run.calls })}</span>
             </li>
           ))}

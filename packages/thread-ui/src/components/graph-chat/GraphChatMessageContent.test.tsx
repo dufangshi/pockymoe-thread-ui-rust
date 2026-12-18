@@ -74,6 +74,30 @@ describe('GraphChatMessageContent', () => {
     expect(element.querySelector('img')).toBe(image);
   });
 
+  it('marks a code block whose lines run past its right edge, and clears it at the end', () => {
+    const element = render(<GraphChatMessageContent content={'```\nmatched 18,204 / 18,260 (99.69%) unmatched local: 41 unmatched remote: 15\n```'} />);
+    const scroller = element.querySelector<HTMLElement>('.thread-graph-code-scroll')!;
+    expect(scroller.getAttribute('data-overflow-end')).toBe('false');
+    Object.defineProperty(scroller, 'clientWidth', { configurable: true, value: 300 });
+    Object.defineProperty(scroller, 'scrollWidth', { configurable: true, value: 720 });
+    act(() => { window.dispatchEvent(new Event('resize')); });
+    expect(scroller.getAttribute('data-overflow-end')).toBe('true');
+    expect(scroller.getAttribute('data-overflow-start')).toBe('false');
+    act(() => { scroller.scrollLeft = 420; scroller.dispatchEvent(new Event('scroll')); });
+    expect(scroller.getAttribute('data-overflow-end')).toBe('false');
+    expect(scroller.getAttribute('data-overflow-start')).toBe('true');
+  });
+
+  it('shows a named placeholder, not bare alt text, for a picture with no address', () => {
+    const element = render(<GraphChatMessageContent readOnly content={'Before\n\n![Receipt scan](/home/dev/missing.png)\n\nAfter'} />);
+    const placeholder = element.querySelector('.image-unavailable');
+    expect(placeholder?.getAttribute('role')).toBe('img');
+    // A screen reader hears that it failed, not just the picture's name.
+    expect(placeholder?.getAttribute('aria-label')).toBe('Receipt scan · could not load');
+    expect(placeholder?.textContent).toContain('Receipt scan');
+    expect(element.querySelector('img')).toBeNull();
+  });
+
   it('reveals code actions only for touch/pen taps and clears them when switching to a mouse', () => {
     const element = render(<GraphChatMessageContent content={'```js\nconst value = 1;\n```'} />);
     const block = element.querySelector('.thread-graph-code-block')!;

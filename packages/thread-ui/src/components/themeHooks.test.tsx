@@ -2,9 +2,9 @@
 
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { THEME_FEATURES, documentThemeFeatures, hasThemeFeature, isThemeFeature, useDocumentThemeRevision, useThemeFeature, type ThemeFeature } from './themeHooks';
+import { THEME_FEATURES, documentThemeFeatures, hasThemeFeature, isThemeFeature, surfaceBehind, useDocumentThemeRevision, useThemeFeature, type ThemeFeature } from './themeHooks';
 
 let root: Root | null = null;
 let host: HTMLDivElement | null = null;
@@ -56,5 +56,23 @@ describe('theme features', () => {
     await act(async () => { document.documentElement.dataset.themeFeatures = ''; await Promise.resolve(); });
     expect(output().dataset.enabled).toBe('false');
     expect(output().dataset.revision).toBe('plum-pocket|');
+  });
+});
+
+describe('the surface behind a popup', () => {
+  it('passes over see-through tints to the first solid paint', () => {
+    const panel = document.createElement('div'), row = document.createElement('div'), name = document.createElement('span');
+    panel.append(row); row.append(name);
+    const paint = new Map<Element, string>([[name, 'rgba(0, 0, 0, 0)'], [row, 'oklab(0 0 0 / 0)'], [panel, 'oklch(0.865 0.009 145)']]);
+    const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation(node => ({ backgroundColor: paint.get(node as Element) ?? '' }) as CSSStyleDeclaration);
+    try {
+      expect(surfaceBehind(name)).toBe('oklch(0.865 0.009 145)');
+      paint.set(row, 'rgba(246, 234, 216, 0.02)');
+      expect(surfaceBehind(name)).toBe('oklch(0.865 0.009 145)');
+      paint.set(row, 'color(srgb 0.1 0.2 0.3 / 50%)');
+      expect(surfaceBehind(name)).toBe('oklch(0.865 0.009 145)');
+      paint.set(row, 'rgb(32, 42, 48)');
+      expect(surfaceBehind(name)).toBe('rgb(32, 42, 48)');
+    } finally { spy.mockRestore(); }
   });
 });

@@ -6368,7 +6368,10 @@ declare const en: {
     readonly "chat.rawError": "Original error";
     readonly "chat.earlierTurns": "{{count}} earlier turns";
     readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
-    readonly "chat.tableMoreColumns": "{{count}} more columns";
+    readonly 'chat.tableMoreColumns': {
+        readonly one: "{{count}} more column";
+        readonly other: "{{count}} more columns";
+    };
     readonly "chat.imageAltUnavailable": "{{alt}} · could not load";
     readonly "chat.quoteMoreLines": "{{count}} more lines · Show all";
     readonly "chat.latestShort": "Latest";
@@ -14287,7 +14290,10 @@ declare const zhCN: {
     "sharing.publishImages": "分享图片";
     "sharing.noWorkspaceImages": "当前分享的回答中没有可同步的工作区图片。";
     "sharing.noImagesRead": "未能读取图片。请检查设备连接、文件位置和 10 MiB 大小限制。原链接未变。";
-    "sharing.imagesSynced": "已同步 {{count}} 张图片，原链接可直接查看。";
+    "sharing.imagesSynced": {
+        readonly one: "已同步 {{count}} 张图片，原链接可直接查看。";
+        readonly other: "已同步 {{count}} 张图片，原链接可直接查看。";
+    };
     "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，包含回答里展示和链接的工作区图片。后续消息不会出现在此链接中。";
     "sharing.creatingLink": "正在创建链接…";
     "sharing.createCopyLink": "创建并复制链接";
@@ -17360,7 +17366,10 @@ declare const zhCN: {
     "chat.rawError": "原始错误";
     "chat.earlierTurns": "更早的 {{count}} 轮";
     "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
-    "chat.tableMoreColumns": "还有 {{count}} 列";
+    'chat.tableMoreColumns': {
+        readonly one: "还有 {{count}} 列";
+        readonly other: "还有 {{count}} 列";
+    };
     "chat.imageAltUnavailable": "{{alt}} · 无法加载";
     "chat.quoteMoreLines": "还有 {{count}} 行 · 展开全文";
     "chat.latestShort": "最新";
@@ -25464,7 +25473,10 @@ declare const resources: {
         readonly "chat.rawError": "Original error";
         readonly "chat.earlierTurns": "{{count}} earlier turns";
         readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
-        readonly "chat.tableMoreColumns": "{{count}} more columns";
+        readonly 'chat.tableMoreColumns': {
+            readonly one: "{{count}} more column";
+            readonly other: "{{count}} more columns";
+        };
         readonly "chat.imageAltUnavailable": "{{alt}} · could not load";
         readonly "chat.quoteMoreLines": "{{count}} more lines · Show all";
         readonly "chat.latestShort": "Latest";
@@ -33382,7 +33394,10 @@ declare const resources: {
         "sharing.publishImages": "分享图片";
         "sharing.noWorkspaceImages": "当前分享的回答中没有可同步的工作区图片。";
         "sharing.noImagesRead": "未能读取图片。请检查设备连接、文件位置和 10 MiB 大小限制。原链接未变。";
-        "sharing.imagesSynced": "已同步 {{count}} 张图片，原链接可直接查看。";
+        "sharing.imagesSynced": {
+            readonly one: "已同步 {{count}} 张图片，原链接可直接查看。";
+            readonly other: "已同步 {{count}} 张图片，原链接可直接查看。";
+        };
         "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，包含回答里展示和链接的工作区图片。后续消息不会出现在此链接中。";
         "sharing.creatingLink": "正在创建链接…";
         "sharing.createCopyLink": "创建并复制链接";
@@ -36455,7 +36470,10 @@ declare const resources: {
         "chat.rawError": "原始错误";
         "chat.earlierTurns": "更早的 {{count}} 轮";
         "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
-        "chat.tableMoreColumns": "还有 {{count}} 列";
+        'chat.tableMoreColumns': {
+            readonly one: "还有 {{count}} 列";
+            readonly other: "还有 {{count}} 列";
+        };
         "chat.imageAltUnavailable": "{{alt}} · 无法加载";
         "chat.quoteMoreLines": "还有 {{count}} 行 · 展开全文";
         "chat.latestShort": "最新";

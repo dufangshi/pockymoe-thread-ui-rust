@@ -32,7 +32,7 @@ it('resolves afresh with progressive backoff, stops, and exposes themed retry ou
   error(); await tick(8_000); expect(refresh).toHaveBeenCalledTimes(5);
   error(); await tick(10_000);
   expect(host.querySelector('img')).toBeNull();
-  expect(host.querySelector('.image-unavailable')).not.toBeNull();
+  expect(host.querySelector('.image-unavailable')?.getAttribute('aria-label')).toBe('Photo · could not load');
   expect(refresh).toHaveBeenCalledTimes(5);
   const mark = host.querySelector<HTMLButtonElement>('.error-mark')!;
   const pan = vi.fn(); document.body.addEventListener('pointerdown', pan);

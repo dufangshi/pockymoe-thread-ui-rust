@@ -128,6 +128,11 @@
   outline: 2px solid var(--theme-accent-solid);
   outline-offset: 2px;
 }
+/* Tabs fill a strip that clips what lies outside it (it scrolls sideways):
+   their keyboard ring is drawn inside the tab, so all four sides show. */
+.thread-ui-shell .matter-workbench .matter-thread-tabs :where(button, a):focus-visible {
+  outline-offset: -2px;
+}
 .thread-ui-shell .matter-workbench :where(button, a) {
   -webkit-tap-highlight-color: transparent;
 }
@@ -1590,6 +1595,7 @@
     scrollbar-width: none;
     height: 36px;
   }
+  .matter-thread-group { max-width: 140px; }
   .matter-thread-tabs > a,
   .matter-group-tab {
     min-width: 64px;
@@ -1599,6 +1605,15 @@
   .matter-thread-tabs::-webkit-scrollbar {
     display: none;
   }
+  .thread-ui-shell .matter-workbench .matter-open-tabs-count {
+    display: grid; place-items: center; flex: none; min-width: 38px; padding: 0 6px;
+    color: var(--theme-fg); border-inline-start: 1px solid var(--theme-border);
+  }
+  .matter-open-tabs-count span {
+    min-width: 20px; padding: 0 3px; border: 1.5px solid currentColor; border-radius: 5px;
+    font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 17px;
+  }
+  .thread-ui-shell .matter-workbench .matter-open-tabs-count:active { background: var(--theme-hover); }
   .matter-breadcrumb {
     height: 42px;
     padding: 0 5px;

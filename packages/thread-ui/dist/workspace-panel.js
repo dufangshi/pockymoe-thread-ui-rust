@@ -47,17 +47,19 @@ import {
   settleSave,
   syntaxThemeFor,
   useFilePanel,
+  useRevealSelectedTab,
+  useTabCloseFocus,
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-EX3NLOYJ.js";
+} from "./chunk-ECJNVKGJ.js";
 import {
   ConfirmDialog,
   CopyButton,
   confirmAsync,
   copyText,
   matchesModKey
-} from "./chunk-VTF7ZKP3.js";
+} from "./chunk-FT6B65LQ.js";
 import {
   ErrorMark,
   Select,
@@ -69,11 +71,11 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-KYVVXVZV.js";
+} from "./chunk-2KGIGFLU.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
-import { lazy as lazy2, memo as memo2, Suspense as Suspense2, useEffect as useEffect13, useMemo as useMemo10, useState as useState14 } from "react";
+import { lazy as lazy2, memo as memo2, Suspense as Suspense2, useEffect as useEffect12, useMemo as useMemo10, useState as useState14 } from "react";
 import {
   GitBranch,
   Paperclip,
@@ -329,7 +331,7 @@ function useWorkspaceDocuments(adapter, identity) {
 }
 
 // src/components/graph-workspace/GraphWorkspaceExplorer.tsx
-import { useEffect as useEffect12, useLayoutEffect as useLayoutEffect3, useMemo as useMemo9, useRef as useRef11, useState as useState13 } from "react";
+import { useEffect as useEffect11, useLayoutEffect as useLayoutEffect3, useMemo as useMemo9, useRef as useRef11, useState as useState13 } from "react";
 
 // src/components/graph-workspace/explorer/useWorkspaceExplorerController.ts
 import { useCallback as useCallback2, useEffect as useEffect2, useMemo as useMemo2, useRef, useState } from "react";
@@ -2100,6 +2102,8 @@ import { jsx as jsx3 } from "react/jsx-runtime";
 var HOVER_DELAY_MS = 400;
 var PRESS_DELAY_MS = 400;
 var MOVE_SLOP_PX = 10;
+var hideShown = null;
+var cancelWaiting = null;
 function useExplorerNameBubble(name) {
   const label = useRef4(null);
   const timer = useRef4(void 0);
@@ -2112,6 +2116,8 @@ function useExplorerNameBubble(name) {
     press.current = null;
     shown.current = false;
     setPlace(null);
+    if (hideShown === hide) hideShown = null;
+    if (cancelWaiting === hide) cancelWaiting = null;
   }, []);
   const held = useRef4(void 0);
   const release = useCallback3(() => {
@@ -2127,15 +2133,21 @@ function useExplorerNameBubble(name) {
   useEffect4(() => hide, [hide]);
   const show = () => {
     const element = label.current;
-    if (!element || !truncated(element)) return;
+    if (!element) return;
     const row = element.closest('[role="treeitem"]');
+    const menu = row?.querySelector(".thread-graph-tree-actions") ?? null;
+    if (!truncated(element) && !underMenu(element, menu)) return;
     const rowBox = (row ?? element).getBoundingClientRect();
     const start = element.getBoundingClientRect().left;
-    const actions = row?.querySelector(".thread-graph-tree-actions")?.getBoundingClientRect();
+    const actions = menu?.getBoundingClientRect();
     const end = Math.min(actions && actions.width > 0 ? actions.left : rowBox.right, window.innerWidth) - 6;
     const left = Math.max(6, Math.min(start - 6, end - 160));
     const above = rowBox.top > 64;
     const ink = getComputedStyle(element).color;
+    if (hideShown && hideShown !== hide) hideShown();
+    if (cancelWaiting && cancelWaiting !== hide) cancelWaiting();
+    hideShown = hide;
+    cancelWaiting = null;
     shown.current = true;
     setPlace({
       theme: shellThemeProps(element),
@@ -2155,6 +2167,7 @@ function useExplorerNameBubble(name) {
     onMouseEnter: () => {
       clear();
       timer.current = window.setTimeout(show, HOVER_DELAY_MS);
+      cancelWaiting = hide;
     },
     onMouseLeave: hide,
     onTouchStart: (event) => {
@@ -2165,6 +2178,7 @@ function useExplorerNameBubble(name) {
       timer.current = window.setTimeout(() => {
         if (press.current) show();
       }, PRESS_DELAY_MS);
+      cancelWaiting = hide;
     },
     onTouchMove: (event) => {
       const touch = event.touches[0];
@@ -2184,6 +2198,17 @@ function useExplorerNameBubble(name) {
       if (press.current) event.preventDefault();
     }
   };
+  const rowFocus = {
+    onFocus: (event) => {
+      if (event.target === event.currentTarget && focusVisible(event.currentTarget)) {
+        clear();
+        show();
+      }
+    },
+    onBlur: (event) => {
+      if (event.target === event.currentTarget) hide();
+    }
+  };
   const bubble = place ? createPortal2(
     /* @__PURE__ */ jsx3(
       "div",
@@ -2197,10 +2222,39 @@ function useExplorerNameBubble(name) {
     ),
     document.body
   ) : null;
-  return { label, handlers, bubble };
+  return { label, handlers, rowFocus, bubble };
+}
+function focusVisible(element) {
+  try {
+    return element.matches(":focus-visible");
+  } catch {
+    return false;
+  }
+}
+function underMenu(label, menu) {
+  if (!menu) return false;
+  const box = menu.getBoundingClientRect();
+  if (box.width <= 0) return false;
+  let last = null;
+  const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.length) last = node;
+  if (!last) return false;
+  const range = document.createRange();
+  if (typeof range.getBoundingClientRect !== "function") return false;
+  range.setStart(last, Math.max(0, last.length - (/[\udc00-\udfff]/.test(last.data[last.length - 1] ?? "") ? 2 : 1)));
+  range.setEnd(last, last.length);
+  const solid = box.left + (parseFloat(getComputedStyle(menu).paddingLeft) || 0);
+  return range.getBoundingClientRect().right > solid + 0.5;
 }
 function truncated(element) {
-  return [element, ...element.querySelectorAll("*")].some((node) => node.scrollWidth > node.clientWidth + 1);
+  return [element, ...element.querySelectorAll("*")].some((node) => {
+    if (node.scrollWidth > node.clientWidth) return true;
+    if (!/^(?:hidden|clip|auto|scroll)$/.test(getComputedStyle(node).overflowX)) return false;
+    const range = document.createRange();
+    if (typeof range.getBoundingClientRect !== "function") return false;
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect().width > node.getBoundingClientRect().width + 0.01;
+  });
 }
 
 // src/components/graph-workspace/explorer/WorkspaceExplorerRow.tsx
@@ -2288,7 +2342,11 @@ function WorkspaceExplorerRow({
       "data-explorer-path": node.path,
       className: `thread-graph-tree-row group relative flex min-w-0 items-center text-sm transition ${selected ? "is-selected" : ""} ${focused ? "is-focused" : ""}`,
       style: { paddingLeft },
-      onFocus,
+      onFocus: (event) => {
+        onFocus();
+        nameBubble.rowFocus.onFocus(event);
+      },
+      onBlur: nameBubble.rowFocus.onBlur,
       onKeyDown: (event) => {
         if ((event.key === "ContextMenu" || event.key === "F10" && event.shiftKey) && openRowMenu(event.currentTarget)) {
           event.preventDefault();
@@ -2754,8 +2812,8 @@ function WorkspaceExplorerPanel({
   }
   return /* @__PURE__ */ jsxs4("aside", { className: "thread-graph-explorer flex h-full min-h-0 flex-col overflow-hidden rounded-md", children: [
     /* @__PURE__ */ jsxs4("div", { title: filePanel?.label, className: "thread-graph-explorer-header flex h-9 shrink-0 items-center justify-between border-b px-2", children: [
-      /* @__PURE__ */ jsx6("h2", { className: "text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300", children: translate("files.explorer") }),
-      /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-toolbar flex items-center gap-1", children: [
+      /* @__PURE__ */ jsx6("h2", { className: "min-w-0 truncate text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300", title: translate("files.explorer"), children: translate("files.explorer") }),
+      /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-toolbar flex shrink-0 items-center gap-1", children: [
         onCreateFile && /* @__PURE__ */ jsx6(
           "button",
           {
@@ -3061,7 +3119,7 @@ import {
   memo,
   Suspense,
   useCallback as useCallback7,
-  useEffect as useEffect11,
+  useEffect as useEffect10,
   useLayoutEffect as useLayoutEffect2,
   useMemo as useMemo8,
   useRef as useRef10,
@@ -4347,7 +4405,7 @@ function GraphHtmlPreview({ content, name, path, truncated: truncated2, readAsse
 
 // src/components/graph-workspace/WorkspaceFileTabs.tsx
 import { Circle, FileCode2 as FileCode23, X as X3 } from "lucide-react";
-import { useEffect as useEffect10, useRef as useRef9, useState as useState11 } from "react";
+import { useRef as useRef9, useState as useState11 } from "react";
 import { jsx as jsx18, jsxs as jsxs12 } from "react/jsx-runtime";
 function WorkspaceFileTabs({
   activePath,
@@ -4363,18 +4421,8 @@ function WorkspaceFileTabs({
   useI18n();
   const tabsRef = useRef9(null);
   const scrollEdges = useTabScrollEdges(tabsRef);
-  useEffect10(() => {
-    const strip = tabsRef.current;
-    const tab = strip?.querySelector(".thread-graph-editor-tab.is-active");
-    if (!strip || !tab) return;
-    const left = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
-    const right = left + tab.offsetWidth;
-    if (left < strip.scrollLeft) strip.scrollLeft = left;
-    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
-  }, [activePath, tabs.length, scrollEdges["data-overflow-start"], scrollEdges["data-overflow-end"]]);
-  useEffect10(() => {
-    tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
-  }, [activePath, tabs.length]);
+  useRevealSelectedTab(tabsRef, scrollEdges, ".thread-graph-editor-tab", ".thread-graph-editor-tab.is-active", `${activePath}:${tabs.length}`);
+  const closeFocus = useTabCloseFocus(tabsRef, ".thread-graph-editor-tab", '[role="tab"]', tabs.length);
   const [pendingClosePath, setPendingClosePath] = useState11(null);
   const [savingClose, setSavingClose] = useState11(false);
   const pendingTab = tabs.find((tab) => tab.path === pendingClosePath) ?? null;
@@ -4382,6 +4430,7 @@ function WorkspaceFileTabs({
     return null;
   }
   function requestClose(path) {
+    closeFocus.remember();
     if (dirtyPaths.has(path)) {
       setPendingClosePath(path);
       return;
@@ -4466,7 +4515,10 @@ function WorkspaceFileTabs({
             }
           }
         } : {},
-        onCancel: () => setPendingClosePath(null),
+        onCancel: () => {
+          closeFocus.forget();
+          setPendingClosePath(null);
+        },
         onConfirm: () => {
           if (!pendingTab || blockedClosePaths.has(pendingTab.path)) return;
           setPendingClosePath(null);
@@ -4480,7 +4532,7 @@ function WorkspaceFileTabs({
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
 import { Fragment as Fragment5, jsx as jsx19, jsxs as jsxs13 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-6S6SW7SO.js")
+  () => import("./GraphWorkspaceMonacoEditor-373MSAUK.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -4609,7 +4661,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-ROP5Y4S5.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-43BZVNOA.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -4692,7 +4744,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
   const rootRef = useRef10(null);
   const [highlighter, setHighlighter] = useState12(null);
   const [dark, setDark] = useState12(false);
-  useEffect11(() => {
+  useEffect10(() => {
     let alive = true;
     getGraphChatHighlighter().then((loadedHighlighter) => {
       if (alive) {
@@ -4703,7 +4755,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
       alive = false;
     };
   }, []);
-  useEffect11(() => {
+  useEffect10(() => {
     const shell = rootRef.current?.closest(".thread-ui-shell");
     const readDark = () => shell ? shell.getAttribute("data-theme-effective") === "dark" || shell.classList.contains("dark") || shell.classList.contains("thread-ui-theme-dark") : document.documentElement.classList.contains("dark");
     setDark(readDark());
@@ -4741,7 +4793,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
       );
     }
   }, [content, highlighter, language, syntaxTheme]);
-  useEffect11(() => {
+  useEffect10(() => {
     const root = rootRef.current;
     root?.querySelectorAll(".is-focused-line").forEach((element) => element.classList.remove("is-focused-line"));
     if (!root || !focusLine || focusLine < 1) {
@@ -4974,7 +5026,7 @@ function GraphWorkspacePreviewPane({
   const isLiveArtifactPreview = selectedTarget?.kind === "live-molecule";
   const isArtifactPreview = Boolean(activeNode?.artifact && renderedArtifact);
   const isMoleculePreview = Boolean(moleculeSnapshot) || isArtifactPreview;
-  useEffect11(() => {
+  useEffect10(() => {
     if (typeof window.matchMedia !== "function") {
       return;
     }
@@ -4984,7 +5036,7 @@ function GraphWorkspacePreviewPane({
     mediaQuery.addEventListener?.("change", update);
     return () => mediaQuery.removeEventListener?.("change", update);
   }, []);
-  useEffect11(() => {
+  useEffect10(() => {
     const shell = surfaceRef.current?.closest(".thread-ui-shell");
     const update = () => setDark(
       shell?.getAttribute("data-theme-effective") === "dark" || shell?.classList.contains("dark") || shell?.classList.contains("thread-ui-theme-dark") || false
@@ -5000,13 +5052,13 @@ function GraphWorkspacePreviewPane({
     });
     return () => observer.disconnect();
   }, []);
-  useEffect11(() => {
+  useEffect10(() => {
     setFileView("preview");
     setShowConflict(true);
     setDiffMode("draftDisk");
     setActionsOpen(false);
   }, [activeNode?.path]);
-  useEffect11(() => {
+  useEffect10(() => {
     if (!actionsOpen) return;
     const escape = (event) => {
       if (event.key !== "Escape" || event.target instanceof HTMLElement && event.target.closest(".monaco-editor")) return;
@@ -5021,7 +5073,7 @@ function GraphWorkspacePreviewPane({
   const [savedFlash, setSavedFlash] = useState12(false);
   const [readOnlyHint, setReadOnlyHint] = useState12(false);
   const previousPhase = useRef10(document2?.phase);
-  useEffect11(() => {
+  useEffect10(() => {
     const before = previousPhase.current;
     previousPhase.current = document2?.phase;
     if (before !== "saving" || document2?.phase !== "clean") return;
@@ -5035,8 +5087,8 @@ function GraphWorkspacePreviewPane({
     window.clearTimeout(hintTimer.current);
     hintTimer.current = window.setTimeout(() => setReadOnlyHint(false), 2500);
   }, []);
-  useEffect11(() => () => window.clearTimeout(hintTimer.current), []);
-  useEffect11(() => {
+  useEffect10(() => () => window.clearTimeout(hintTimer.current), []);
+  useEffect10(() => {
     if (editing) setReadOnlyHint(false);
   }, [editing]);
   async function handleSaveFile() {
@@ -5482,10 +5534,10 @@ function GraphWorkspaceExplorer({
   }, []);
   const activeFileChange = useRef11(onActiveFileChange);
   activeFileChange.current = onActiveFileChange;
-  useEffect12(() => {
+  useEffect11(() => {
     activeFileChange.current?.(selectedFilePath ? relativeWorkspacePath(selectedFilePath, detail.workspace.absPath) : null);
   }, [selectedFilePath, detail.workspace.absPath]);
-  useEffect12(() => () => activeFileChange.current?.(null), []);
+  useEffect11(() => () => activeFileChange.current?.(null), []);
   useLayoutEffect3(() => {
     setNavigation((current) => {
       if (current.scope !== documents.source) return { scope: documents.source, paths: selectedFilePath ? [selectedFilePath] : [], index: selectedFilePath ? 0 : -1 };
@@ -5509,7 +5561,7 @@ function GraphWorkspaceExplorer({
   const createSource = JSON.stringify([workspaceAdapter?.resourceScopeKey, workspaceIdentity.workspaceId, workspaceIdentity.threadId]);
   const createOwnerRef = useRef11({ source: createSource, busy: false });
   if (createOwnerRef.current.source !== createSource) createOwnerRef.current = { source: createSource, busy: false };
-  useEffect12(() => {
+  useEffect11(() => {
     setNewFilePath(null);
     setCreateError(null);
     setCreatingFile(false);
@@ -5586,7 +5638,7 @@ function GraphWorkspaceExplorer({
   );
   const dirtyFilePaths = new Set([...documents.documents].filter(([, doc]) => isProtected(doc)).map(([path]) => path));
   const dirtyKey = [...dirtyFilePaths].join("\0");
-  useEffect12(() => {
+  useEffect11(() => {
     setFileTabs((tabs) => tabs.map((tab) => dirtyFilePaths.has(tab.path) ? { ...tab, pinned: true } : tab));
   }, [dirtyKey]);
   const [isMobileViewport, setIsMobileViewport] = useState13(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 639px)").matches);
@@ -5639,12 +5691,12 @@ function GraphWorkspaceExplorer({
     refreshTree: refreshWorkspaceTree,
     workspaceRootPath: detail.workspace.absPath
   });
-  useEffect12(() => {
+  useEffect11(() => {
     explorerScrollTopRef.current = 0;
     pendingExplorerScrollRestoreRef.current = null;
     setFileTabs([]);
   }, [workspaceIdentity.threadId, workspaceIdentity.workspaceId]);
-  useEffect12(() => {
+  useEffect11(() => {
     if (activeNode?.kind !== "file" || !activeNode.path) {
       return;
     }
@@ -5658,13 +5710,13 @@ function GraphWorkspaceExplorer({
   const filePanel = useFilePanel();
   const minimized = Boolean(filePanel?.minimized);
   const pathWhenMinimized = useRef11(null);
-  useEffect12(() => {
+  useEffect11(() => {
     if (minimized) pathWhenMinimized.current = activeNode?.path ?? null;
   }, [minimized]);
-  useEffect12(() => {
+  useEffect11(() => {
     if (minimized && activeNode?.kind === "file" && activeNode.path !== pathWhenMinimized.current) filePanel?.setMinimized?.(false);
   }, [activeNode?.path]);
-  useEffect12(() => {
+  useEffect11(() => {
     if (focusPathRequest) {
       setFocusedLine(focusPathRequest.line ?? null);
       setCollapsedPanel(isMobileViewport && activeNode?.kind !== "directory" ? "explorer" : null);
@@ -5733,7 +5785,7 @@ function GraphWorkspaceExplorer({
       restoredRevealRef.current = focusPathRequest.requestId;
     }
   }, [focusPathRequest, loadingTree, activeNode]);
-  useEffect12(() => {
+  useEffect11(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return;
     }
@@ -6002,7 +6054,7 @@ function GraphWorkspaceExplorer({
 
 // src/components/ThreadGraphWorkspacePanel.tsx
 import { jsx as jsx22, jsxs as jsxs16 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-Q65CXEG5.js").then((module) => ({ default: module.GraphVisualization })));
+var GraphVisualization = lazy2(() => import("./GraphVisualization-L4HEW3DO.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,
@@ -6245,12 +6297,12 @@ function ThreadGraphWorkspacePanel({
     }
     return tabs;
   }, [features.extensions, features.threadGraph, i18nLocale]);
-  useEffect13(() => {
+  useEffect12(() => {
     if (!activeTab || !isWorkspaceTabEnabled(features, activeTab)) {
       setActiveTab(firstEnabledWorkspaceTab(features, featureConfig?.defaultTab));
     }
   }, [activeTab, featureConfig?.defaultTab, features]);
-  useEffect13(() => {
+  useEffect12(() => {
     if (focusPathRequest && features.workspace) {
       setActiveTab("workspace");
     }

@@ -28,6 +28,20 @@ export function RecoverableImage(props: Omit<ImgHTMLAttributes<HTMLImageElement>
 }) {
   return <ImageAttempt key={props.src} {...props} />;
 }
+/** The placeholder for a picture that cannot be shown. It names the picture it
+ * stands for, so a reader knows what is missing; a picture without a name says
+ * so in words only where it is the whole view (`labelled`). */
+export function ImageUnavailable({ alt, labelled }: { alt?: string | undefined; labelled?: boolean | undefined }) {
+  useI18n();
+  // Read aloud as what it shows: "receipt scan · could not load", not just the
+  // alt text, which a screen reader would announce like a picture that loaded.
+  const name = alt ? translate('chat.imageAltUnavailable', { alt }) : translate('chat.imageUnavailable');
+  return <span className={`image-unavailable${labelled ? ' is-labelled' : ''}`} role="img" aria-label={name}>
+    <ImageOff aria-hidden="true" />
+    {alt ? <span className="image-unavailable-caption" aria-hidden="true">{translate('chat.imageAltUnavailable', { alt })}</span>
+      : labelled ? <span className="image-unavailable-caption" aria-hidden="true">{translate('chat.imageUnavailable')}</span> : null}
+  </span>;
+}
 const RETRY_DELAYS_MS = [300, 900, 2_000, 4_000, 8_000] as const;
 const DEFINITIVE_FAILURE_ATTEMPTS = 2;
 
@@ -194,12 +208,7 @@ function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = image =>
   const unavailable = state.phase === 'failed';
   return <span className="recoverable-image" data-image-state={state.phase}>
     {renderImage(unavailable || !state.url
-      // The placeholder names the picture it stands for, so a reader knows what is missing.
-      ? <span className={`image-unavailable${labelledPlaceholder ? ' is-labelled' : ''}`} role="img" aria-label={props.alt || translate('chat.imageUnavailable')}>
-          <ImageOff aria-hidden="true" />
-          {props.alt ? <span className="image-unavailable-caption" aria-hidden="true">{translate('chat.imageAltUnavailable', { alt: props.alt })}</span>
-            : labelledPlaceholder ? <span className="image-unavailable-caption" aria-hidden="true">{translate('chat.imageUnavailable')}</span> : null}
-        </span>
+      ? <ImageUnavailable alt={props.alt} labelled={labelledPlaceholder} />
       : <img {...props} key={state.generation} ref={imageRef} src={state.url}
           style={{ ...props.style, visibility: state.phase === 'ready' ? props.style?.visibility : 'hidden' }}
           onLoad={() => setState(current => ({ ...current, phase: 'ready' }))}

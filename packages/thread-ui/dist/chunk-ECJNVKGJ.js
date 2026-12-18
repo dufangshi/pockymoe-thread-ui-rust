@@ -6,13 +6,13 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-VTF7ZKP3.js";
+} from "./chunk-FT6B65LQ.js";
 import {
   ErrorMark,
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-KYVVXVZV.js";
+} from "./chunk-2KGIGFLU.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -78,7 +78,7 @@ function PathChip({ path, display, copyValue, label, className }) {
         onClick: () => setWhole((value) => !value),
         children: [
           head ? /* @__PURE__ */ jsx2("span", { className: "path-chip-head", children: head }) : null,
-          /* @__PURE__ */ jsx2("span", { className: "path-chip-tail", children: tail })
+          /* @__PURE__ */ jsx2("span", { className: "path-chip-tail", children: whole ? tail : /* @__PURE__ */ jsx2(MiddleName, { name: tail }) })
         ]
       }
     ),
@@ -200,6 +200,14 @@ var ImageDiagnosisContext = createContext(void 0);
 var ImageDiagnosisProvider = ImageDiagnosisContext.Provider;
 function RecoverableImage(props) {
   return /* @__PURE__ */ jsx3(ImageAttempt, { ...props }, props.src);
+}
+function ImageUnavailable({ alt, labelled }) {
+  useI18n();
+  const name = alt ? translate("chat.imageAltUnavailable", { alt }) : translate("chat.imageUnavailable");
+  return /* @__PURE__ */ jsxs3("span", { className: `image-unavailable${labelled ? " is-labelled" : ""}`, role: "img", "aria-label": name, children: [
+    /* @__PURE__ */ jsx3(ImageOff, { "aria-hidden": "true" }),
+    alt ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageAltUnavailable", { alt }) }) : labelled ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageUnavailable") }) : null
+  ] });
 }
 var RETRY_DELAYS_MS = [300, 900, 2e3, 4e3, 8e3];
 var DEFINITIVE_FAILURE_ATTEMPTS = 2;
@@ -371,10 +379,7 @@ function ImageAttempt({ src, resolveSrc, resolveFallback, renderImage = (image) 
   }, [state.phase, state.url, state.generation]);
   const unavailable = state.phase === "failed";
   return /* @__PURE__ */ jsxs3("span", { className: "recoverable-image", "data-image-state": state.phase, children: [
-    renderImage(unavailable || !state.url ? /* @__PURE__ */ jsxs3("span", { className: `image-unavailable${labelledPlaceholder ? " is-labelled" : ""}`, role: "img", "aria-label": props.alt || translate("chat.imageUnavailable"), children: [
-      /* @__PURE__ */ jsx3(ImageOff, { "aria-hidden": "true" }),
-      props.alt ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageAltUnavailable", { alt: props.alt }) }) : labelledPlaceholder ? /* @__PURE__ */ jsx3("span", { className: "image-unavailable-caption", "aria-hidden": "true", children: translate("chat.imageUnavailable") }) : null
-    ] }) : /* @__PURE__ */ createElement(
+    renderImage(unavailable || !state.url ? /* @__PURE__ */ jsx3(ImageUnavailable, { alt: props.alt, labelled: labelledPlaceholder }) : /* @__PURE__ */ createElement(
       "img",
       {
         ...props,
@@ -1193,8 +1198,103 @@ function TooltipContent({
   ) });
 }
 
+// src/components/useTabScrollEdges.ts
+import { useEffect as useEffect2, useLayoutEffect as useLayoutEffect2, useRef as useRef3, useState as useState4 } from "react";
+function useTabScrollEdges(ref) {
+  const [edges, setEdges] = useState4({ start: false, end: false });
+  useLayoutEffect2(() => {
+    const element = ref.current;
+    if (!element) return;
+    const update = () => {
+      const start = element.scrollLeft > 2;
+      const end = element.scrollWidth - element.clientWidth - element.scrollLeft > 2;
+      setEdges((current) => current.start === start && current.end === end ? current : { start, end });
+    };
+    update();
+    element.addEventListener("scroll", update, { passive: true });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    resize?.observe(element);
+    const mutation = new MutationObserver(update);
+    mutation.observe(element, { childList: true, subtree: true, characterData: true });
+    window.addEventListener("resize", update);
+    return () => {
+      element.removeEventListener("scroll", update);
+      resize?.disconnect();
+      mutation.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [ref]);
+  return { "data-overflow-start": edges.start, "data-overflow-end": edges.end };
+}
+function scrollIntoStrip(strip, item) {
+  const box = strip.getBoundingClientRect(), at = item.getBoundingClientRect();
+  const left = at.left - box.left - strip.clientLeft + strip.scrollLeft;
+  const view = strip.clientWidth;
+  let next = strip.scrollLeft;
+  if (at.width >= view || left < next) next = left;
+  else if (left + at.width > next + view) next = left + at.width - view;
+  if (Math.abs(next - strip.scrollLeft) >= 1) strip.scrollLeft = next;
+}
+function useRevealSelectedTab(ref, edges, itemSelector, selectedSelector, selection) {
+  const pending = useRef3(null);
+  const selectors = useRef3({ itemSelector, selectedSelector });
+  selectors.current = { itemSelector, selectedSelector };
+  const reveal = useRef3(() => {
+  });
+  reveal.current = () => {
+    const strip2 = ref.current, state = pending.current;
+    if (!strip2 || !state) return;
+    const item = state.item?.isConnected ? state.item : strip2.querySelector(selectors.current.selectedSelector)?.closest(selectors.current.itemSelector) ?? null;
+    if (!item) {
+      pending.current = null;
+      return;
+    }
+    scrollIntoStrip(strip2, item);
+    if (++state.passes >= 3) pending.current = null;
+  };
+  const [strip, setStrip] = useState4(null);
+  useLayoutEffect2(() => {
+    setStrip(ref.current);
+    pending.current = { item: null, passes: 0 };
+    reveal.current();
+  }, [ref, selection]);
+  const overflowStart = edges["data-overflow-start"], overflowEnd = edges["data-overflow-end"];
+  useLayoutEffect2(() => {
+    reveal.current();
+  }, [overflowStart, overflowEnd]);
+  useEffect2(() => {
+    const surface = strip?.parentElement;
+    if (!strip || !surface) return;
+    let timer = 0;
+    const stop = () => {
+      pending.current = null;
+    };
+    const focus = (event) => {
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (!target?.matches(":focus-visible")) return;
+      const item = target.closest(selectors.current.itemSelector);
+      if (!item || !strip.contains(item)) return;
+      pending.current = { item, passes: 0 };
+      reveal.current();
+      window.clearTimeout(timer);
+      timer = window.setTimeout(stop, 600);
+    };
+    surface.addEventListener("pointerdown", stop, true);
+    surface.addEventListener("wheel", stop, { capture: true, passive: true });
+    surface.addEventListener("touchstart", stop, { capture: true, passive: true });
+    strip.addEventListener("focusin", focus);
+    return () => {
+      window.clearTimeout(timer);
+      surface.removeEventListener("pointerdown", stop, true);
+      surface.removeEventListener("wheel", stop, true);
+      surface.removeEventListener("touchstart", stop, true);
+      strip.removeEventListener("focusin", focus);
+    };
+  }, [strip]);
+}
+
 // src/components/RenameDialog.tsx
-import { useRef as useRef3 } from "react";
+import { useRef as useRef4 } from "react";
 import { createPortal } from "react-dom";
 import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
 function RenameDialog({
@@ -1211,7 +1311,7 @@ function RenameDialog({
   onSubmit
 }) {
   useI18n();
-  const windowRef = useRef3(null);
+  const windowRef = useRef4(null);
   useModalFocus(windowRef, open, busy ? void 0 : onCancel, "input");
   if (!open) {
     return null;
@@ -1309,33 +1409,32 @@ function RenameDialog({
   );
 }
 
-// src/components/useTabScrollEdges.ts
-import { useLayoutEffect as useLayoutEffect2, useState as useState4 } from "react";
-function useTabScrollEdges(ref) {
-  const [edges, setEdges] = useState4({ start: false, end: false });
-  useLayoutEffect2(() => {
-    const element = ref.current;
-    if (!element) return;
-    const update = () => {
-      const start = element.scrollLeft > 2;
-      const end = element.scrollWidth - element.clientWidth - element.scrollLeft > 2;
-      setEdges((current) => current.start === start && current.end === end ? current : { start, end });
-    };
-    update();
-    element.addEventListener("scroll", update, { passive: true });
-    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
-    resize?.observe(element);
-    const mutation = new MutationObserver(update);
-    mutation.observe(element, { childList: true, subtree: true, characterData: true });
-    window.addEventListener("resize", update);
-    return () => {
-      element.removeEventListener("scroll", update);
-      resize?.disconnect();
-      mutation.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, [ref]);
-  return { "data-overflow-start": edges.start, "data-overflow-end": edges.end };
+// src/components/useTabCloseFocus.ts
+import { useCallback, useLayoutEffect as useLayoutEffect3, useMemo, useRef as useRef5 } from "react";
+function useTabCloseFocus(ref, itemSelector, focusSelector, count) {
+  const pending = useRef5(null);
+  const remember = useCallback(() => {
+    const strip = ref.current, focused = document.activeElement;
+    if (!strip || !focused || !strip.contains(focused)) return;
+    const item = focused.closest(itemSelector);
+    const at = item && strip.contains(item) ? [...strip.querySelectorAll(itemSelector)].indexOf(item) : -1;
+    pending.current = item && at >= 0 ? { item, at } : null;
+  }, [ref, itemSelector]);
+  const forget = useCallback(() => {
+    pending.current = null;
+  }, []);
+  useLayoutEffect3(() => {
+    const close = pending.current;
+    if (!close || close.item.isConnected) return;
+    pending.current = null;
+    const strip = ref.current;
+    const focused = document.activeElement;
+    if (!strip || focused && focused !== document.body && focused.isConnected) return;
+    const items = strip.querySelectorAll(itemSelector);
+    const item = items[Math.min(close.at, items.length - 1)];
+    (item?.querySelector(focusSelector) ?? item)?.focus();
+  }, [ref, itemSelector, focusSelector, count]);
+  return useMemo(() => ({ remember, forget }), [remember, forget]);
 }
 
 // src/components/TabScrollButtons.tsx
@@ -1427,21 +1526,21 @@ function ResizableHandle({
 }
 
 // src/components/ZoomableImage.tsx
-import { createContext as createContext2, useContext as useContext2, useEffect as useEffect2, useRef as useRef5, useState as useState6 } from "react";
+import { createContext as createContext2, useContext as useContext2, useEffect as useEffect3, useRef as useRef7, useState as useState6 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 
 // src/components/useImageViewport.ts
-import { useRef as useRef4, useState as useState5 } from "react";
+import { useRef as useRef6, useState as useState5 } from "react";
 var MIN_SCALE = 0.5;
 var MAX_SCALE = 5;
 var clamp = (scale) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 function useImageViewport() {
-  const viewportRef = useRef4(null);
+  const viewportRef = useRef6(null);
   const [view, setView] = useState5({ x: 0, y: 0, scale: 1 });
-  const current = useRef4(view);
-  const pointers = useRef4(/* @__PURE__ */ new Map());
-  const baseline = useRef4(null);
-  const moved = useRef4(false);
+  const current = useRef6(view);
+  const pointers = useRef6(/* @__PURE__ */ new Map());
+  const baseline = useRef6(null);
+  const moved = useRef6(false);
   const [dragging, setDragging] = useState5(false);
   const commit = (next) => {
     current.current = next;
@@ -1548,7 +1647,7 @@ var IMAGE_LIGHTBOX_MAX_SCALE = 5;
 var IMAGE_LIGHTBOX_SCALE_STEP = 0.25;
 function useFitRatio(viewportRef) {
   const [fit, setFit] = useState6(1);
-  useEffect2(() => {
+  useEffect3(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const measure = () => {
@@ -1585,9 +1684,9 @@ function GraphWorkspaceImageLightbox({
   const { locale: i18nLocale } = useI18n();
   const { viewportRef, scale, dragging, transform, reset: resetView, updateScale, handlers, moved } = useImageViewport();
   const fit = useFitRatio(viewportRef);
-  const closeButtonRef = useRef5(null);
-  const backdropPointer = useRef5(true);
-  const windowRef = useRef5(null);
+  const closeButtonRef = useRef7(null);
+  const backdropPointer = useRef7(true);
+  const windowRef = useRef7(null);
   useModalFocus(windowRef, true, onClose, ".thread-graph-image-lightbox-close");
   const count = gallery?.images.length ?? 0;
   const step = (direction) => {
@@ -1597,9 +1696,9 @@ function GraphWorkspaceImageLightbox({
     setPosition(next);
     resetView();
   };
-  const stepRef = useRef5(step);
+  const stepRef = useRef7(step);
   stepRef.current = step;
-  useEffect2(() => {
+  useEffect3(() => {
     if (!gallery) return;
     const onKey = (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -1615,7 +1714,7 @@ function GraphWorkspaceImageLightbox({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [gallery]);
-  useEffect2(() => {
+  useEffect3(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -1776,7 +1875,7 @@ function ZoomableImage({
   height
 }) {
   const { locale: i18nLocale } = useI18n();
-  const triggerRef = useRef5(null);
+  const triggerRef = useRef7(null);
   const [open, setOpen] = useState6(false);
   const [gallery, setGallery] = useState6();
   const insideLink = useContext2(MarkdownImageLinkContext);
@@ -1874,7 +1973,7 @@ var transcriptHtmlPlugins = [rehypeRaw, [rehypeSanitize, {
 }]];
 
 // src/components/WorkspaceFileLink.tsx
-import { useEffect as useEffect3, useRef as useRef6, useState as useState7 } from "react";
+import { useEffect as useEffect4, useRef as useRef8, useState as useState7 } from "react";
 import { createPortal as createPortal3 } from "react-dom";
 import { Check, TriangleAlert } from "lucide-react";
 import { Fragment as Fragment3, jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
@@ -1882,8 +1981,8 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
   useI18n();
   const [menu, setMenu] = useState7(null);
   const [copy, setCopy] = useState7(null);
-  const menuRef = useRef6(null);
-  const linkRef = useRef6(null);
+  const menuRef = useRef8(null);
+  const linkRef = useRef8(null);
   const displayPath = path.startsWith("/") || /^[a-z]:/i.test(path) ? path : `./${path.replace(/^\.\//, "")}`;
   const copyValue = path.replace(/^\.\//, "") + (line ? `:${line}` : "");
   const close = (restoreFocus) => {
@@ -1892,7 +1991,7 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
     if (restoreFocus) linkRef.current?.focus();
   };
   useMenuKeyboard(menuRef, Boolean(menu), close);
-  useEffect3(() => {
+  useEffect4(() => {
     if (!menu) return;
     const dismiss = (event) => {
       if (!menuRef.current?.contains(event.target)) close(false);
@@ -2018,6 +2117,7 @@ export {
   ImageFallbackProvider,
   ImageDiagnosisProvider,
   RecoverableImage,
+  ImageUnavailable,
   MarkdownImageLinkContext,
   GraphWorkspaceImageLightbox,
   ZoomableImage,
@@ -2033,6 +2133,8 @@ export {
   fencedLanguages,
   hasFence,
   highlightCode,
+  useTabScrollEdges,
+  useRevealSelectedTab,
   Dialog,
   DialogTrigger,
   DialogClose,
@@ -2043,7 +2145,7 @@ export {
   RenameDialog,
   FilePanelContext,
   useFilePanel,
-  useTabScrollEdges,
+  useTabCloseFocus,
   TabScrollButtons,
   ResizablePanelGroup,
   ResizablePanel,

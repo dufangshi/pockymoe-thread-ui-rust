@@ -179,6 +179,14 @@
 .thread-usage-cost .thread-turn-usage-unavailable {
   color: var(--theme-fg-muted);
 }
+/* The context figure keeps its icon and number on one line wherever it sits:
+   in a share's wrapping work row "48K" fell under its icon. */
+.thread-ui-shell .thread-turn-usage-unavailable {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
 
 /* Token and price breakdown (a tooltip portal, outside the shell). Themes restyle
    the surface, its arrow and the rule under the total. */

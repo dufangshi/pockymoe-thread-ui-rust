@@ -791,7 +791,7 @@ export const chatZhCN = {
   "chat.rawError": "原始错误",
   "chat.earlierTurns": "更早的 {{count}} 轮",
   "chat.showMoreChars": "展开全文（还有约 {{count}} 字）",
-  "chat.tableMoreColumns": "还有 {{count}} 列",
+  'chat.tableMoreColumns': { one: '还有 {{count}} 列', other: '还有 {{count}} 列' },
   "chat.imageAltUnavailable": "{{alt}} · 无法加载",
   "chat.quoteMoreLines": "还有 {{count}} 行 · 展开全文",
   "chat.latestShort": "最新",

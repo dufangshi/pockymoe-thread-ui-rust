@@ -876,6 +876,12 @@
 /* The whole-text key sits in a right gutter of its box: the text wraps before
    it and never runs under it (ui-principles §8). */
 .tlog-viewable > :is(pre, div):not(.tlog-more-lines) { padding-right: 36px; }
+/* A diff scrolls sideways, so a right gutter sits past its longest line and the
+   key would cover the first code lines; instead its first line (the hunk or
+   file label) is as tall as the key and leaves room for it, and the coloured
+   lines run to the box's edge. */
+.tlog-viewable > pre.thread-diff { padding-right: 0; }
+.tlog-viewable > pre.thread-diff > .thread-diff-line:first-child { min-height: 30px; align-items: center; padding-right: 36px; }
 
 /* Details that failed to load: the reason, in the failure color, and a way to try again. */
 .tlog-detail-error {

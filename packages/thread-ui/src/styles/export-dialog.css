@@ -193,6 +193,14 @@
 .public-transcript .thread-graph-code-block { overflow-wrap:anywhere; }
 .public-transcript .thread-graph-code-block pre { white-space:pre-wrap; }
 @media(max-width:639px) { .public-transcript-content { padding:16px 12px 32px; } }
+/* On a phone the work counts take their own row under "Worked for …", lined up
+   with it, instead of wrapping there whenever they did not fit and opening the
+   new row with the separator ("· Edited 3 files"). */
+@media(max-width:639px) {
+  .public-transcript .thread-graph-worked-summary .tlog-summary { flex-basis:100%; }
+  .public-transcript .thread-graph-worked-summary .tlog-sep.is-lead { display:none; }
+  .public-transcript .thread-worked-toggle > .tlog-summary { padding-left:24px; }
+}
 @media print {
   @page { size:A4; margin:12mm 10mm; }
   html, body { height:auto!important; overflow:visible!important; }

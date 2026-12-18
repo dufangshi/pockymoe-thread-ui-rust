@@ -129,9 +129,14 @@ function cssHexVariable(element, name) {
 function surfaceBehind(element) {
   for (let node = element; node instanceof Element; node = node.parentElement) {
     const color = getComputedStyle(node).backgroundColor;
-    if (color && color !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(color)) return color;
+    if (solid(color)) return color;
   }
   return void 0;
+}
+function solid(color) {
+  if (!color || color === "transparent") return false;
+  const alpha = /\/\s*([\d.]+)(%?)\s*\)$/.exec(color) ?? /^rgba\([^)]*,\s*([\d.]+)(%?)\s*\)$/.exec(color);
+  return !alpha || Number(alpha[1]) / (alpha[2] ? 100 : 1) >= 1;
 }
 
 // src/components/copy/ErrorMark.tsx
@@ -3344,7 +3349,7 @@ var chatEn = {
   "chat.rawError": "Original error",
   "chat.earlierTurns": "{{count}} earlier turns",
   "chat.showMoreChars": "Show all (about {{count}} more characters)",
-  "chat.tableMoreColumns": "{{count}} more columns",
+  "chat.tableMoreColumns": { one: "{{count}} more column", other: "{{count}} more columns" },
   "chat.imageAltUnavailable": "{{alt}} \xB7 could not load",
   "chat.quoteMoreLines": "{{count}} more lines \xB7 Show all",
   "chat.latestShort": "Latest",
@@ -11207,7 +11212,7 @@ var chatZhCN = {
   "chat.rawError": "\u539F\u59CB\u9519\u8BEF",
   "chat.earlierTurns": "\u66F4\u65E9\u7684 {{count}} \u8F6E",
   "chat.showMoreChars": "\u5C55\u5F00\u5168\u6587\uFF08\u8FD8\u6709\u7EA6 {{count}} \u5B57\uFF09",
-  "chat.tableMoreColumns": "\u8FD8\u6709 {{count}} \u5217",
+  "chat.tableMoreColumns": { one: "\u8FD8\u6709 {{count}} \u5217", other: "\u8FD8\u6709 {{count}} \u5217" },
   "chat.imageAltUnavailable": "{{alt}} \xB7 \u65E0\u6CD5\u52A0\u8F7D",
   "chat.quoteMoreLines": "\u8FD8\u6709 {{count}} \u884C \xB7 \u5C55\u5F00\u5168\u6587",
   "chat.latestShort": "\u6700\u65B0",
@@ -13243,7 +13248,7 @@ var sharingZhCN = {
   "sharing.publishImages": "\u5206\u4EAB\u56FE\u7247",
   "sharing.noWorkspaceImages": "\u5F53\u524D\u5206\u4EAB\u7684\u56DE\u7B54\u4E2D\u6CA1\u6709\u53EF\u540C\u6B65\u7684\u5DE5\u4F5C\u533A\u56FE\u7247\u3002",
   "sharing.noImagesRead": "\u672A\u80FD\u8BFB\u53D6\u56FE\u7247\u3002\u8BF7\u68C0\u67E5\u8BBE\u5907\u8FDE\u63A5\u3001\u6587\u4EF6\u4F4D\u7F6E\u548C 10 MiB \u5927\u5C0F\u9650\u5236\u3002\u539F\u94FE\u63A5\u672A\u53D8\u3002",
-  "sharing.imagesSynced": "\u5DF2\u540C\u6B65 {{count}} \u5F20\u56FE\u7247\uFF0C\u539F\u94FE\u63A5\u53EF\u76F4\u63A5\u67E5\u770B\u3002",
+  "sharing.imagesSynced": { one: "\u5DF2\u540C\u6B65 {{count}} \u5F20\u56FE\u7247\uFF0C\u539F\u94FE\u63A5\u53EF\u76F4\u63A5\u67E5\u770B\u3002", other: "\u5DF2\u540C\u6B65 {{count}} \u5F20\u56FE\u7247\uFF0C\u539F\u94FE\u63A5\u53EF\u76F4\u63A5\u67E5\u770B\u3002" },
   "sharing.saveAFixedSnapshotLaterMessagesWill": "\u4FDD\u5B58\u56FA\u5B9A\u5FEB\u7167\uFF0C\u5305\u542B\u56DE\u7B54\u91CC\u5C55\u793A\u548C\u94FE\u63A5\u7684\u5DE5\u4F5C\u533A\u56FE\u7247\u3002\u540E\u7EED\u6D88\u606F\u4E0D\u4F1A\u51FA\u73B0\u5728\u6B64\u94FE\u63A5\u4E2D\u3002",
   "sharing.creatingLink": "\u6B63\u5728\u521B\u5EFA\u94FE\u63A5\u2026",
   "sharing.createCopyLink": "\u521B\u5EFA\u5E76\u590D\u5236\u94FE\u63A5",

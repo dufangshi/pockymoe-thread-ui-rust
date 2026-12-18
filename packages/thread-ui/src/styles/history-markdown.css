@@ -304,8 +304,9 @@
 }
 /* With a pointer the ⋯ shows only on hover or focus, so it takes no width from
    the name: it floats over the row's end on the row's own colour (§8). Touch
-   keeps it as a column of its own, always shown. */
-@media (hover: hover) {
+   and a phone-width window, where it is always shown, keep it as a column of
+   its own: floating there it hid every name's extension (`…evie`). */
+@media (hover: hover) and (min-width: 640px) {
   .thread-ui-shell .thread-graph-tree-row .thread-graph-tree-actions {
     position: absolute;
     inset-block: 0;
@@ -927,6 +928,16 @@
   outline: 2px solid var(--theme-accent-ring);
   outline-offset: 3px;
 }
+
+/* An answer's picture starts at the text's left edge, as its words do, and a
+   small one (an icon, a badge) stays in its sentence. Centred in a column wider
+   than the 28rem cap, pictures landed at different offsets, and an icon split
+   its sentence into three lines. */
+.thread-ui-shell .thread-graph-message-markdown .recoverable-image:has(> .thread-graph-zoomable-image-trigger) { vertical-align: middle; }
+/* The trigger is a grid item of RecoverableImage's wrapper: it shrinks to its
+   picture at the start of the row (as wide as the wrapper, the empty side of a
+   narrower picture also opened the viewer), capped like the picture. */
+.thread-ui-shell .thread-graph-message-markdown .thread-graph-zoomable-image-trigger { display: inline-flex; justify-self: start; max-width: min(100%, 28rem); vertical-align: middle; margin: 0; }
 
 /* Inline previews stay compact; the lightbox retains full-size zoom. */
 .thread-ui-shell .thread-graph-zoomable-image-trigger > img {
@@ -1581,8 +1592,13 @@
   gap: 0.5rem;
 }
 
+/* One column exactly as wide as the card. With the default `auto` column, WebKit
+   sized it to a picture's natural width (its `max-width: 100%` does not shrink
+   the column there), so a generated picture and its path ran past the card's
+   edge and the path's copy button was cut off. */
 .thread-ui-shell .thread-graph-history-event-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
   border-top: 1px solid var(--theme-border);
   padding: 0.75rem 1rem 1rem;
@@ -1690,29 +1706,28 @@
 }
 
 .thread-ui-shell .thread-graph-history-event-path {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: flex;
+  width: fit-content;
+  margin-top: 4px;
   color: var(--theme-fg-muted);
   font-size: 0.75rem;
   line-height: 1.4;
+}
+
+/* The generated picture's button is the picture's size, at the start of the
+   line, like a picture in an answer: no letterbox band, no wide click area. */
+.thread-ui-shell .thread-graph-history-event-image-button {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   text-align: left;
 }
 
-.thread-ui-shell .thread-graph-history-event-path:active {
-  color: var(--theme-fg);
-}
-@media (hover: hover) {
-  .thread-ui-shell .thread-graph-history-event-path:hover {
-    color: var(--theme-fg);
-  }
-}
-
 .thread-ui-shell .thread-graph-history-event-image {
+  display: block;
   max-height: 24rem;
-  width: 100%;
+  max-width: 100%;
+  width: auto;
   object-fit: contain;
   border: 1px solid var(--theme-border);
   border-radius: 0.5rem;
@@ -2483,8 +2498,15 @@
 .thread-ui-shell .thread-graph-markdown .thread-table-frame[data-more-right] .thread-table-scroll { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
 .thread-ui-shell .thread-graph-markdown .thread-table-frame[data-more-left][data-more-right] .thread-table-scroll { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 40px), transparent); }
 .thread-ui-shell .thread-graph-markdown .thread-table-frame[data-more-left]:not([data-more-right]) .thread-table-scroll { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px); mask-image: linear-gradient(to right, transparent, #000 32px); }
+/* A line of its own above the table's right edge. Not over the header: there it
+   hid the name of the column it points at (ui-principles §8). Not under the
+   table: there a phone's floating "Latest" button, also at the right, covered it
+   whenever the table's foot reached the bottom of the view. The row is as tall
+   as the hint (18px line, 1px padding and 1px border each way) and stays while
+   the table scrolls sideways, empty at the last column, so the table never moves. */
+.thread-ui-shell .thread-graph-markdown .thread-table-hint-row { display: flex; justify-content: flex-end; height: 22px; margin-bottom: 4px; pointer-events: none; }
 .thread-ui-shell .thread-graph-markdown .thread-table-more {
-  position: absolute; top: 6px; right: 4px; z-index: 3; pointer-events: none;
+  display: block; flex: none; width: fit-content; margin: 0;
   padding: 1px 8px; border: 1px solid var(--theme-border); border-radius: 999px;
   background: var(--theme-panel); color: var(--theme-fg-muted); font-size: 11px; line-height: 18px; white-space: nowrap;
 }
@@ -2498,6 +2520,14 @@
 }
 .thread-ui-shell .thread-graph-markdown thead :where(th) { position: sticky; top: 0; z-index: 2; }
 .thread-ui-shell .thread-graph-markdown :where(td.is-figure, th.is-figure) { white-space: nowrap; }
+/* A cell keeps words and code whole (the answer's own word-break would split
+   "reconcile" or `settled_at` mid-word); a short cell stays on one line and a
+   longer one wraps no narrower than a readable measure. Past that the table
+   scrolls sideways (MarkdownCell, MarkdownTable). */
+.thread-ui-shell .thread-graph-markdown :where(th, td) { word-break: normal; overflow-wrap: normal; }
+.thread-ui-shell .thread-graph-markdown :where(th, td) :where(a) { overflow-wrap: anywhere; }
+.thread-ui-shell .thread-graph-markdown :where(td.is-short) { white-space: nowrap; }
+.thread-ui-shell .thread-graph-markdown :where(td.is-prose) { min-width: 10em; }
 
 /* Separate borders (a sticky header keeps its edges): each cell draws its right
    and bottom edge, the first row and column add the outer ones. */
@@ -2557,6 +2587,11 @@
   padding: calc(var(--code-head-height, 27px) + 10px) 12px 10px;
 }
 .thread-ui-shell .thread-graph-code-scroll pre { white-space: pre; }
+/* Lines past an edge fade there (data-overflow-* from useTabScrollEdges); the
+   head row is a sibling, so the language and copy key never fade. */
+.thread-ui-shell .thread-graph-code-scroll[data-overflow-end="true"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.thread-ui-shell .thread-graph-code-scroll[data-overflow-start="true"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px); mask-image: linear-gradient(to right, transparent, #000 28px); }
+.thread-ui-shell .thread-graph-code-scroll[data-overflow-start="true"][data-overflow-end="true"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 36px), transparent); }
 /* Copy floats over the code's top-right corner on a translucent chip; it takes
    no room of its own. */
 .thread-ui-shell .thread-graph-code-copy {

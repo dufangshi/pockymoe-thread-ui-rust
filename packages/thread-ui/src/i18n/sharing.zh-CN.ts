@@ -48,7 +48,7 @@ export const sharingZhCN = {
   "sharing.publishImages": "分享图片",
   "sharing.noWorkspaceImages": "当前分享的回答中没有可同步的工作区图片。",
   "sharing.noImagesRead": "未能读取图片。请检查设备连接、文件位置和 10 MiB 大小限制。原链接未变。",
-  "sharing.imagesSynced": "已同步 {{count}} 张图片，原链接可直接查看。",
+  "sharing.imagesSynced": { one: "已同步 {{count}} 张图片，原链接可直接查看。", other: "已同步 {{count}} 张图片，原链接可直接查看。" },
   "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，包含回答里展示和链接的工作区图片。后续消息不会出现在此链接中。",
   "sharing.creatingLink": "正在创建链接…",
   "sharing.createCopyLink": "创建并复制链接",

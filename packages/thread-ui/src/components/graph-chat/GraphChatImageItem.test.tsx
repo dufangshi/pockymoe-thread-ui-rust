@@ -27,8 +27,15 @@ it('previews generated images as thumbnails and opens the original on demand', (
     expect(document.querySelector('[role="dialog"] img')!.getAttribute('src')).toBe('/image?path=.temp/threads/t1/cat.png');
     act(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
     expect(document.querySelector('[role="dialog"]')).toBeNull();
-    act(() => container.querySelector<HTMLButtonElement>('.thread-graph-history-event-path')!.click());
-    expect(onOpen).toHaveBeenCalledWith(expect.any(String), '.temp/threads/t1/cat.png');
+    // The picture's path is a PathChip (ui-principles §2): a tap shows all of it, and it copies.
+    const chip = container.querySelector('.thread-graph-history-event-path')!;
+    expect(chip.classList.contains('path-chip')).toBe(true);
+    expect(chip.querySelector('.middle-name-tail, .path-chip-tail')!.textContent).toContain('.png');
+    expect(chip.querySelector('.copy-button')).not.toBeNull();
+    const text = chip.querySelector<HTMLButtonElement>('.path-chip-text')!;
+    act(() => text.click());
+    expect(text.getAttribute('aria-expanded')).toBe('true');
+    expect(onOpen).not.toHaveBeenCalled();
   } finally {
     act(() => root.unmount());
     container.remove();

@@ -791,7 +791,7 @@ export const chatEn = {
   "chat.rawError": "Original error",
   "chat.earlierTurns": "{{count}} earlier turns",
   "chat.showMoreChars": "Show all (about {{count}} more characters)",
-  "chat.tableMoreColumns": "{{count}} more columns",
+  'chat.tableMoreColumns': { one: '{{count}} more column', other: '{{count}} more columns' },
   "chat.imageAltUnavailable": "{{alt}} · could not load",
   "chat.quoteMoreLines": "{{count}} more lines · Show all",
   "chat.latestShort": "Latest",

@@ -27,7 +27,7 @@ import 'katex/dist/katex.min.css';
 import { localFileHref, relativeWorkspacePath } from '../workspacePaths';
 import { GraphWorkspaceImageLightbox, ZoomableImage, MarkdownImageLinkContext } from '../ZoomableImage';
 import type { PublicTranscriptSnapshot } from '../PublicTranscript';
-import type { ImageResolver } from '../RecoverableImage';
+import { ImageUnavailable, type ImageResolver } from '../RecoverableImage';
 import { markdownHtmlPlugins, transcriptHtmlPlugins } from '../markdownHtml';
 import { WorkspaceFileLink } from '../WorkspaceFileLink';
 import { VerifiedWorkspacePath } from '../VerifiedWorkspacePath';
@@ -36,6 +36,7 @@ import { usePlugins } from '../../plugins/usePlugins';
 import { GraphChatToolCall } from './GraphChatToolCall';
 import { fencedLanguages, getGraphChatHighlighter, hasFence, highlightCode, syntaxThemeFor } from './graphChatShiki';
 import { useThemeFeature } from '../themeHooks';
+import { useTabScrollEdges } from '../useTabScrollEdges';
 import { GraphChatMermaidDiagram } from './GraphChatMermaidDiagram';
 import { hasClosedMarkdownFence, isMermaidCode } from './graphChatMermaid';
 import {
@@ -260,12 +261,14 @@ function MarkdownImage({ src, alt, width, height }: ComponentProps<'img'> & Extr
     () => (src && resolveHref ? () => resolveHref(src) || resolved || '' : undefined),
     [src, resolveHref, resolved],
   );
-  if ((readOnly || transcript) && !resolved?.startsWith('data:image/') && !/^https?:\/\//i.test(resolved ?? '')) return <span>{alt || translate("chat.imageUnavailable")}</span>;
+  // A picture a share could not include, or one with no address, shows the same
+  // placeholder as a picture that failed to load; bare alt text read as prose.
+  if ((readOnly || transcript) && !resolved?.startsWith('data:image/') && !/^https?:\/\//i.test(resolved ?? '')) return <ImageUnavailable alt={alt} />;
   if (!resolved) {
     if (!readOnly && resolveHrefPending && src) {
       return <span className="recoverable-image" data-image-state="loading" aria-busy="true" aria-label={alt || undefined} />;
     }
-    return <span>{alt || translate("chat.imageUnavailable")}</span>;
+    return <ImageUnavailable alt={alt} />;
   }
   return <ZoomableImage src={resolved} resolveSrc={resolveSrc} alt={alt ?? ''} width={width} height={height} />;
 }
@@ -302,6 +305,14 @@ const MessageMarkdown = memo(function MessageMarkdown({ content, readOnly, works
     </ReactMarkdown>
   );
 });
+
+/** The code's sideways scroller. Lines that run past an edge fade there, as a
+ * wide table does, so a cut-off line reads as "scroll for more". */
+function CodeScroll({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const edges = useTabScrollEdges(ref);
+  return <div ref={ref} className="thread-graph-code-scroll" {...edges}>{children}</div>;
+}
 
 const HighlightedCode = memo(function HighlightedCode({ html }: { html: string }) {
   return <div dangerouslySetInnerHTML={{ __html: html }} />;
@@ -524,7 +535,7 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
             <span className="thread-graph-code-lang">{language && language !== 'text' ? language : ''}</span>
             {!readOnly && <CopyButton value={textContent} label={translate("chat.copyCode")} className="thread-graph-code-copy" />}
           </div>
-          <div className="thread-graph-code-scroll">
+          <CodeScroll>
             {html ? (
               <HighlightedCode html={html} />
             ) : (
@@ -532,7 +543,7 @@ export const GraphChatMessageContent = memo(function GraphChatMessageContent({
                 <code className="whitespace-pre">{textContent}</code>
               </pre>
             )}
-          </div>
+          </CodeScroll>
         </div>
       );
     }

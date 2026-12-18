@@ -64,7 +64,7 @@
   cursor: pointer;
 }
 .path-chip-head { min-width: 1.5em; overflow: hidden; text-overflow: ellipsis; }
-.path-chip-tail { flex: none; max-width: 75%; overflow: hidden; text-overflow: ellipsis; }
+.path-chip-tail { display: inline-flex; flex: none; min-width: 0; max-width: 75%; overflow: hidden; text-overflow: ellipsis; }
 /* A path of one segment (a file at the root) has no head to give way: the name
    takes the whole chip, or it would stop at three quarters of its own width. */
 .path-chip-text > .path-chip-tail:only-child { max-width: 100%; }

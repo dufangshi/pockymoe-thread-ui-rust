@@ -85,7 +85,8 @@ export function attachInputTrace(editor: HTMLDivElement) {
   const selection = () => { if (document.activeElement === editor) traceInput(editor, 'selectionchange'); };
   const handlers: [string, (event: Event) => void][] = [
     ['beforeinput', input], ['input', input], ['compositionstart', composition], ['compositionupdate', composition],
-    ['compositionend', composition], ['focus', plain], ['blur', plain], ['keydown', key],
+    ['compositionend', composition], ['focus', plain], ['blur', plain], ['keydown', key], ['paste', plain],
+    ['scroll', () => traceInput(editor, 'scroll', `${editor.scrollTop}/${editor.scrollHeight - editor.clientHeight}`)],
   ];
   for (const [type, handler] of handlers) editor.addEventListener(type, handler, true);
   document.addEventListener('selectionchange', selection);

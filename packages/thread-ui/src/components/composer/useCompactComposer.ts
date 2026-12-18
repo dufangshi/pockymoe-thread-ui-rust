@@ -148,10 +148,36 @@ export function useCompactComposer(
     // one of its menus or panels is open it stays open; they are part of it.
     let opened = false;
     let pendingPointerEvent: PointerEvent | null = null;
-    let editPosition: { top: number; height: number; viewport: number; pending: boolean } | null = null;
+    let followLastLine = false;
+    let editPosition: { viewport: number; pending: boolean } | null = null;
     const releaseEditPosition = () => {
       editPosition = null;
       editor.style.removeProperty("--prompt-edit-height");
+    };
+    const stopFollowing = () => {
+      followLastLine = false;
+      releaseEditPosition();
+    };
+    const onNavigation = (event: KeyboardEvent) => {
+      if (!event.isComposing && /^(Arrow|Home|End|Page)/.test(event.key)) stopFollowing();
+    };
+    const revealLastLine = () => {
+      if (!followLastLine || !opened || document.activeElement !== editor) return;
+      const bottom = editor.scrollHeight - editor.clientHeight;
+      if (bottom <= 0 || bottom - editor.scrollTop <= 1) return;
+      const selection = window.getSelection();
+      if (!selection?.isCollapsed || !selection.rangeCount || !editor.contains(selection.focusNode)) return;
+      const caret = selection.getRangeAt(0);
+      const tail = caret.cloneRange();
+      tail.setEnd(editor, editor.childNodes.length);
+      if (tail.toString()) {
+        const rect = caret.getBoundingClientRect?.();
+        if (!rect?.height) return;
+        const line = Number.parseFloat(getComputedStyle(editor).lineHeight);
+        const offset = (rect.bottom - editor.getBoundingClientRect().top) / editorScale(editor);
+        if (editor.scrollHeight - editor.scrollTop - offset > line / 2) return;
+      }
+      editor.scrollTop = bottom;
     };
     const rememberEditPosition = () => {
       if (!opened || document.activeElement !== editor) return;
@@ -165,11 +191,13 @@ export function useCompactComposer(
       const viewport = editor.clientHeight;
       const line = Number.parseFloat(getComputedStyle(editor).lineHeight);
       if (height - viewport - top > line / 2) return;
+      followLastLine = true;
       editor.style.setProperty("--prompt-edit-height", `${height}px`);
-      editPosition = { top, height, viewport: editor.clientHeight, pending: true };
+      editPosition = { viewport: editor.clientHeight, pending: true };
       schedule();
     };
     const onEditInput = (event: Event) => {
+      followLastLine = true;
       if (editPosition) {
         editPosition.pending = event instanceof InputEvent && event.isComposing && !event.data;
       }
@@ -177,16 +205,10 @@ export function useCompactComposer(
     };
     const restoreEditPosition = () => {
       const position = editPosition;
-      if (!position) return;
-      if (position.pending && editor.dataset.imeComposing === "true" && editor.clientHeight === position.viewport) return;
-      releaseEditPosition();
-      if (document.activeElement !== editor || editor.scrollTop >= position.top ||
-          editor.scrollHeight !== position.height || editor.clientHeight !== position.viewport) return;
-      const selection = window.getSelection();
-      if (!selection?.isCollapsed || !selection.rangeCount || !editor.contains(selection.focusNode)) return;
-      const tail = selection.getRangeAt(0).cloneRange();
-      tail.setEnd(editor, editor.childNodes.length);
-      if (!tail.toString()) editor.scrollTop = position.top;
+      if (position && !(position.pending && editor.dataset.imeComposing === "true" && editor.clientHeight === position.viewport)) {
+        releaseEditPosition();
+      }
+      revealLastLine();
     };
     const measure = () => {
       if (!alive) return;
@@ -256,7 +278,7 @@ export function useCompactComposer(
     };
     // A press inside the composer (its buttons, owned portals) counts as being in it.
     const onPointerDown = (event: PointerEvent) => {
-      releaseEditPosition();
+      stopFollowing();
       openingTap = !opened && event.target instanceof Node && form.contains(event.target)
         ? { target: event.target, until: performance.now() + 1000 }
         : null;
@@ -282,7 +304,7 @@ export function useCompactComposer(
     };
     const onFocusOut = (event: globalThis.FocusEvent) => {
       if (!ownsEvent(event)) return;
-      releaseEditPosition();
+      stopFollowing();
       focusWithin = ownsTarget(event.relatedTarget);
       schedule();
     };
@@ -294,8 +316,11 @@ export function useCompactComposer(
     editor.addEventListener("beforeinput", rememberEditPosition);
     editor.addEventListener("compositionstart", rememberEditPosition);
     editor.addEventListener("compositionupdate", rememberEditPosition);
-    editor.addEventListener("touchstart", releaseEditPosition);
-    editor.addEventListener("wheel", releaseEditPosition);
+    editor.addEventListener("touchstart", stopFollowing);
+    editor.addEventListener("wheel", stopFollowing);
+    editor.addEventListener("keydown", onNavigation);
+    editor.addEventListener("scroll", revealLastLine);
+    editor.addEventListener("paste", onEditInput);
     editor.addEventListener("input", onEditInput);
     editor.addEventListener("compositionupdate", schedule);
     editor.addEventListener("compositionend", onEditInput);
@@ -334,8 +359,11 @@ export function useCompactComposer(
       editor.removeEventListener("beforeinput", rememberEditPosition);
       editor.removeEventListener("compositionstart", rememberEditPosition);
       editor.removeEventListener("compositionupdate", rememberEditPosition);
-      editor.removeEventListener("touchstart", releaseEditPosition);
-      editor.removeEventListener("wheel", releaseEditPosition);
+      editor.removeEventListener("touchstart", stopFollowing);
+      editor.removeEventListener("wheel", stopFollowing);
+      editor.removeEventListener("keydown", onNavigation);
+      editor.removeEventListener("scroll", revealLastLine);
+      editor.removeEventListener("paste", onEditInput);
       editor.removeEventListener("input", onEditInput);
       editor.removeEventListener("compositionupdate", schedule);
       editor.removeEventListener("compositionend", onEditInput);

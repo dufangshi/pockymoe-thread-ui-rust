@@ -136,6 +136,34 @@ describe("composer interaction scope", () => {
     expect(editor.scrollTop).toBe(283);
   });
 
+  it("follows the last line across delayed dictation scrolls until navigation or a move to earlier text", async () => {
+    const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
+    Object.defineProperties(editor, {
+      clientHeight: { value: 101 },
+      scrollHeight: { value: 408 },
+    });
+    await settle(() => editor.focus());
+    const selection = window.getSelection()!;
+    const lateScroll = () => {
+      editor.scrollTop = 259;
+      editor.dispatchEvent(new Event("scroll"));
+    };
+    for (const event of [new Event("touchstart"), new Event("wheel"), new KeyboardEvent("keydown", { key: "ArrowUp" })]) {
+      editor.scrollTop = 307;
+      selection.collapse(editor.firstChild, 7);
+      await settle(() => editor.dispatchEvent(new InputEvent("input", { inputType: "insertReplacementText" })));
+      lateScroll();
+      expect(editor.scrollTop).toBe(307);
+      selection.collapse(editor.firstChild, 1);
+      lateScroll();
+      expect(editor.scrollTop).toBe(259);
+      selection.collapse(editor.firstChild, 7);
+      editor.dispatchEvent(event);
+      lateScroll();
+      expect(editor.scrollTop).toBe(259);
+    }
+  });
+
   it("opens with focus on overflowing text and stays open through other controls, outside focus and outside presses", async () => {
     const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
     const form = host.querySelector("form")!;

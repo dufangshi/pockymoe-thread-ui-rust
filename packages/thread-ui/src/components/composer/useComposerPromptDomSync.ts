@@ -225,7 +225,7 @@ export function useComposerPromptDomSync({
     renderedPreviewSignatureRef.current = previewSignature;
 
     if (pendingSelection !== null) {
-      editor.focus();
+      editor.focus({ preventScroll: true });
       if (
         !restoreSelectionAfterInsertedAttachments(
           editor,
@@ -235,6 +235,9 @@ export function useComposerPromptDomSync({
         restoreSelection(pendingSelection);
       }
       selectionSnapshotRef.current = pendingSelection;
+      if (pendingSelection.start === prompt.length && pendingSelection.end === prompt.length) {
+        editor.scrollTop = editor.scrollHeight - editor.clientHeight;
+      }
     } else if (document.activeElement === editor && shouldSyncDom) {
       // Replacing the content drops the caret to the start. Without a known
       // position, the end is where typing continues, never the start.

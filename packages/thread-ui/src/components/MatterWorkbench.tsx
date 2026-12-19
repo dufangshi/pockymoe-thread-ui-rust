@@ -921,9 +921,10 @@ export function MatterWorkbench({
     const isOpening = Boolean(o.openingKey && thread.key === o.openingKey);
     const meta = thread.draft && thread.key !== o.currentKey ? { draft: true, text: thread.draft }
       : thread.subtitle && thread.subtitle !== place ? { draft: false, text: thread.subtitle } : null;
-    // Closing an open conversation lives in its ⋯ menu; only a host without
-    // thread menus keeps a ✕ on the row.
-    const closeButton = onClose && !o.renderThreadMenu;
+    // The phone's open-thread sheet keeps the quick close beside the ⋯ menu;
+    // desktop tabs already have their own close affordance, and a host without
+    // thread menus keeps the row-level close for every surface.
+    const closeButton = onClose && (mobile || !o.renderThreadMenu);
     return (
     <div key={thread.key} className={`matter-thread-entry ${closeButton ? 'is-closable' : ''}`}>
     <a

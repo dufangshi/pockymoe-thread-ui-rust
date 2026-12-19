@@ -123,7 +123,7 @@ describe('phone top bar without the dock', () => {
     expect(onNavigate).toHaveBeenCalledWith('/threads/b');
   });
 
-  it('puts closing an open conversation in its row menu, with no ✕ beside it', () => {
+  it('keeps the row menu and adds a direct close button on the phone sheet', () => {
     localStorage.clear();
     const onCloseTab = vi.fn();
     const rows: Array<{ key: string; close?: () => void }> = [];
@@ -133,14 +133,16 @@ describe('phone top bar without the dock', () => {
     render();
     act(() => host.querySelector<HTMLButtonElement>('.matter-open-tabs-count')!.click());
     const list = host.querySelector('[data-testid="open-conversations"]')!;
-    expect(list.querySelector('.matter-thread-close')).toBeNull();
-    expect(list.querySelectorAll('.matter-thread-entry.is-closable')).toHaveLength(0);
-    // Only the open conversations' menus can close; the other lists' rows cannot.
+    expect(list.querySelectorAll('.matter-thread-close')).toHaveLength(2);
+    expect(list.querySelectorAll('.matter-thread-entry.is-closable')).toHaveLength(2);
+    // The open conversations can close from either the row button or menu; the other lists cannot.
     const closable = rows.filter(row => row.close).map(row => row.key);
     expect(closable).toContain('local:b');
     expect(closable).not.toContain('c');
-    act(() => rows.find(row => row.key === 'local:b')!.close!());
+    act(() => list.querySelector<HTMLButtonElement>('button.matter-thread-close[aria-label="Close B"]')!.click());
     expect(onCloseTab).toHaveBeenCalledWith('local:b');
+    act(() => rows.find(row => row.key === 'local:b')!.close!());
+    expect(onCloseTab).toHaveBeenCalledTimes(2);
   });
 
   it('keeps the agent-thread count off the title line, at the end of the second', () => {

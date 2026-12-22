@@ -1230,7 +1230,6 @@
 .matter-agent-ghost > svg { width: 13px; height: 13px; }
 .matter-agent-ghost > span { margin-left: 1px; }
 .matter-agent-ghost > svg:last-child { width: 10px; height: 10px; }
-/* A host without thread menus: ✕ takes the ⋯'s place to close an open conversation. */
 .thread-ui-shell .matter-workbench .matter-thread-close {
   position: absolute; right: 3px; display: grid; place-items: center; width: 32px; height: 36px;
   border: 0; border-radius: 7px; background: transparent; color: var(--theme-fg-muted);

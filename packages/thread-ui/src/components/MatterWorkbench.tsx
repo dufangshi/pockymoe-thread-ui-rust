@@ -984,7 +984,7 @@ export function MatterWorkbench({
       <Bot aria-hidden="true" /><span>{agents.total}</span><ChevronRight className="matter-agent-toggle-chevron" aria-hidden="true" />
     </button>}
     {o.renderThreadMenu?.(thread, undefined, onClose ? { close: onClose } : undefined)}
-    {closeButton && <button type="button" className="matter-thread-close" aria-label={translate('workbench.closeTab', { title: thread.title })}
+    {closeButton && <button type="button" className="matter-thread-close" data-sheet-keep="" aria-label={translate('workbench.closeTab', { title: thread.title })}
       title={translate('workbench.closeTab', { title: thread.title })} onClick={onClose}><X aria-hidden="true" /></button>}
     </div>
     );

@@ -418,6 +418,18 @@ describe('HTML file preview', () => {
       previewFile={{ path: node.path, name: node.name, content, language: 'text', size: 100, truncated, nextOffset: 80 }} />;
   }
 
+  it('uses the same sandbox in the host preview and never presents a different file under the selected name', async () => {
+    const props = preview('<p>Report</p><script>unsafe()</script>').props;
+    const renderPreview = (content: React.ReactNode, path: string | null) => <section data-path={path}>{content}</section>;
+    const element = render(<GraphWorkspacePreviewPane {...props} renderPreview={renderPreview} />);
+    await vi.waitFor(() => expect(element.querySelector('section iframe')?.getAttribute('sandbox')).toBe(''));
+    expect(element.querySelector('section')?.dataset.path).toBe(node.path);
+    expect(element.querySelector('iframe')!.srcdoc).not.toContain('unsafe()');
+    const changed = render(<GraphWorkspacePreviewPane {...props} renderPreview={renderPreview}
+      selectedTarget={{ kind: 'workspace-file', node: { ...node, path: 'next.html' } }} />);
+    expect(changed.querySelector('iframe')).toBeNull();
+  });
+
   it('isolates static HTML, keeps styles, and switches back to the untouched source', async () => {
     const content = `<!doctype html><html lang="zh"><head><style>body{color:green}</style>
       <meta http-equiv="refresh" content="0;url=/outside"><base href="https://example.org/"></head>

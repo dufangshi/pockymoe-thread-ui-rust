@@ -1,4 +1,5 @@
 import { Select } from '../Select';
+import type { ThreadGraphWorkspacePanelProps } from '../ThreadGraphWorkspacePanel';
 import type { WorkspaceDocuments } from "./explorer/useWorkspaceDocuments";
 import { isProtected, downloadDraft } from "./explorer/workspaceDocuments";
 import { getLocale, en, type TranslationKey } from '../../i18n';
@@ -556,6 +557,7 @@ function MissingLinkedFile({ path }: { path: string }) {
 }
 
 export function GraphWorkspacePreviewPane({
+  renderPreview,
   activeFilePath,
   dirtyFilePaths = new Set(),
   error,
@@ -594,6 +596,7 @@ export function GraphWorkspacePreviewPane({
   workspaceRootPath,
 }: {
   activeFilePath?: string | null;
+  renderPreview?: ThreadGraphWorkspacePanelProps['renderPreview'];
   dirtyFilePaths?: ReadonlySet<string>;
   error?: string | null;
   /** A linked file or folder that is not on this device. */
@@ -856,6 +859,27 @@ export function GraphWorkspacePreviewPane({
     {error && onDownloadFile && selectedTarget?.kind === 'workspace-file'
       ? <AlertDownloadButton name={selectedTarget.node.name} onDownload={onDownloadFile} /> : null}
   </> : null;
+  const content = renderPreview ? draftContent : previewFile?.content ?? '';
+  const renderedDocument = !previewFile ? null : isHtmlFile ? (
+    <GraphHtmlPreview key={previewFile.path} content={content} name={previewFile.name}
+      path={htmlPath} truncated={previewFile.truncated} readAsset={readHtmlAsset} />
+  ) : isDrawioFile ? (
+    <GraphDrawioPreview content={content} name={previewFile.name} truncated={previewFile.truncated} />
+  ) : isMarkdownFile ? (
+    <GraphWorkspaceMarkdownPreview key={previewFile.path} content={content} markdownPath={previewFile.path}
+      {...(readingPositions ? { readingPositions } : {})}
+      {...(onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {})}
+      {...(resolveWorkspaceFileUrl ? { resolveWorkspaceFileUrl } : {})}
+      {...(workspaceRootPath ? { workspaceRootPath } : {})} />
+  ) : null;
+  if (renderPreview) {
+    const node = selectedTarget?.kind === 'workspace-file' ? selectedTarget.node : null;
+    const visual = !node || missingPath ? null : previewLoading ? <p role="status">{translate('files.loadingFilePreview')}</p>
+      : imageUrl ? <WorkspaceImagePreview key={imageUrl} src={imageUrl} alt={node.path || node.name} />
+      : pdfUrl ? <WorkspacePdfPreview key={pdfUrl} src={pdfUrl} node={node} />
+      : previewFile?.path === node.path ? renderedDocument : null;
+    return <>{failureMarks}{renderPreview(visual, node?.path ?? null)}</>;
+  }
   const fileHeaderShown = fileTabs.length === 0 || Boolean(onCloseFileTab && onSelectFileTab);
   // Editing is one labelled tap away, not only inside the ⋯ actions.
   const editEntry = previewFile && canEditFile ? (editing
@@ -975,24 +999,8 @@ export function GraphWorkspacePreviewPane({
                 aria-label={translate("files.workspaceFileEditor")}
                 className="thread-graph-file-editor min-h-0 flex-1 resize-none border-0 bg-transparent p-4 font-mono text-[12px] leading-5 text-slate-900 outline-none dark:text-slate-100"
               />
-            ) : isHtmlFile && showPreview ? (
-              <GraphHtmlPreview key={previewFile.path} content={previewFile.content} name={previewFile.name}
-                path={htmlPath}
-                truncated={previewFile.truncated} readAsset={readHtmlAsset} />
-            ) : isDrawioFile && showPreview ? (
-              <GraphDrawioPreview content={previewFile.content} name={previewFile.name} truncated={previewFile.truncated} />
-            ) : isMarkdownFile && showPreview ? (
-              <GraphWorkspaceMarkdownPreview
-                key={previewFile.path}
-                content={previewFile.content}
-                markdownPath={previewFile.path}
-                {...(readingPositions ? { readingPositions } : {})}
-                {...(onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {})}
-                {...(resolveWorkspaceFileUrl
-                  ? { resolveWorkspaceFileUrl }
-                  : {})}
-                {...(workspaceRootPath ? { workspaceRootPath } : {})}
-              />
+            ) : renderedDocument && showPreview ? (
+              renderedDocument
             ) : compactViewer ? (
               <GraphWorkspaceCodePreview
                 content={previewFile.content}

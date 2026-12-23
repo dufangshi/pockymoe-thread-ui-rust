@@ -4945,6 +4945,7 @@ function MissingLinkedFile({ path }) {
   ] });
 }
 function GraphWorkspacePreviewPane({
+  renderPreview,
   activeFilePath,
   dirtyFilePaths = /* @__PURE__ */ new Set(),
   error,
@@ -4990,8 +4991,8 @@ function GraphWorkspacePreviewPane({
   const draftContent = document2?.content ?? previewFile?.content ?? "";
   const saving = document2?.phase === "saving";
   const saveError = document2?.error;
-  const setDraftContent = (content) => {
-    if (previewFile) documents?.change(previewFile.path, content);
+  const setDraftContent = (content2) => {
+    if (previewFile) documents?.change(previewFile.path, content2);
   };
   const setEditing = (value) => {
     if (previewFile) documents?.setEditing(previewFile.path, value);
@@ -5199,6 +5200,37 @@ function GraphWorkspacePreviewPane({
     saveError && saveError !== error ? /* @__PURE__ */ jsx19(ErrorMark, { message: saveError }) : null,
     error && onDownloadFile && selectedTarget?.kind === "workspace-file" ? /* @__PURE__ */ jsx19(AlertDownloadButton, { name: selectedTarget.node.name, onDownload: onDownloadFile }) : null
   ] }) : null;
+  const content = renderPreview ? draftContent : previewFile?.content ?? "";
+  const renderedDocument = !previewFile ? null : isHtmlFile ? /* @__PURE__ */ jsx19(
+    GraphHtmlPreview,
+    {
+      content,
+      name: previewFile.name,
+      path: htmlPath,
+      truncated: previewFile.truncated,
+      readAsset: readHtmlAsset
+    },
+    previewFile.path
+  ) : isDrawioFile ? /* @__PURE__ */ jsx19(GraphDrawioPreview, { content, name: previewFile.name, truncated: previewFile.truncated }) : isMarkdownFile ? /* @__PURE__ */ jsx19(
+    GraphWorkspaceMarkdownPreview,
+    {
+      content,
+      markdownPath: previewFile.path,
+      ...readingPositions ? { readingPositions } : {},
+      ...onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {},
+      ...resolveWorkspaceFileUrl ? { resolveWorkspaceFileUrl } : {},
+      ...workspaceRootPath ? { workspaceRootPath } : {}
+    },
+    previewFile.path
+  ) : null;
+  if (renderPreview) {
+    const node = selectedTarget?.kind === "workspace-file" ? selectedTarget.node : null;
+    const visual = !node || missingPath ? null : previewLoading ? /* @__PURE__ */ jsx19("p", { role: "status", children: translate("files.loadingFilePreview") }) : imageUrl ? /* @__PURE__ */ jsx19(WorkspaceImagePreview, { src: imageUrl, alt: node.path || node.name }, imageUrl) : pdfUrl ? /* @__PURE__ */ jsx19(WorkspacePdfPreview, { src: pdfUrl, node }, pdfUrl) : previewFile?.path === node.path ? renderedDocument : null;
+    return /* @__PURE__ */ jsxs13(Fragment5, { children: [
+      failureMarks,
+      renderPreview(visual, node?.path ?? null)
+    ] });
+  }
   const fileHeaderShown = fileTabs.length === 0 || Boolean(onCloseFileTab && onSelectFileTab);
   const editEntry = previewFile && canEditFile ? editing ? /* @__PURE__ */ jsxs13(
     "button",
@@ -5326,28 +5358,7 @@ function GraphWorkspacePreviewPane({
                 "aria-label": translate("files.workspaceFileEditor"),
                 className: "thread-graph-file-editor min-h-0 flex-1 resize-none border-0 bg-transparent p-4 font-mono text-[12px] leading-5 text-slate-900 outline-none dark:text-slate-100"
               }
-            ) : isHtmlFile && showPreview ? /* @__PURE__ */ jsx19(
-              GraphHtmlPreview,
-              {
-                content: previewFile.content,
-                name: previewFile.name,
-                path: htmlPath,
-                truncated: previewFile.truncated,
-                readAsset: readHtmlAsset
-              },
-              previewFile.path
-            ) : isDrawioFile && showPreview ? /* @__PURE__ */ jsx19(GraphDrawioPreview, { content: previewFile.content, name: previewFile.name, truncated: previewFile.truncated }) : isMarkdownFile && showPreview ? /* @__PURE__ */ jsx19(
-              GraphWorkspaceMarkdownPreview,
-              {
-                content: previewFile.content,
-                markdownPath: previewFile.path,
-                ...readingPositions ? { readingPositions } : {},
-                ...onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {},
-                ...resolveWorkspaceFileUrl ? { resolveWorkspaceFileUrl } : {},
-                ...workspaceRootPath ? { workspaceRootPath } : {}
-              },
-              previewFile.path
-            ) : compactViewer ? /* @__PURE__ */ jsx19(
+            ) : renderedDocument && showPreview ? renderedDocument : compactViewer ? /* @__PURE__ */ jsx19(
               GraphWorkspaceCodePreview,
               {
                 content: previewFile.content,
@@ -5474,7 +5485,8 @@ function GraphWorkspaceExplorer({
   status,
   focusPathRequest,
   workspaceAdapter,
-  onActiveFileChange
+  onActiveFileChange,
+  renderPreview
 }) {
   useI18n();
   const {
@@ -5929,6 +5941,7 @@ function GraphWorkspaceExplorer({
   const viewerPanel = /* @__PURE__ */ jsx21(
     GraphWorkspacePreviewPane,
     {
+      renderPreview,
       mobileNavigation: isMobileViewport,
       readingPositions,
       ...navigation.index > 0 ? { onNavigateBack: () => navigatePreview(-1), previousFilePath: navigation.paths[navigation.index - 1] } : {},
@@ -6001,7 +6014,7 @@ function GraphWorkspaceExplorer({
       overlays
     ] });
   }
-  if (collapsedPanel === "explorer" || isMobileViewport && collapsedPanel === null && activeNode?.kind === "file") {
+  if (renderPreview || collapsedPanel === "explorer" || isMobileViewport && collapsedPanel === null && activeNode?.kind === "file") {
     return /* @__PURE__ */ jsxs15(
       "div",
       {
@@ -6264,7 +6277,8 @@ function ThreadGraphWorkspacePanel({
   activeView = "chat",
   features: featureConfig,
   focusPathRequest = null,
-  onActiveFileChange
+  onActiveFileChange,
+  renderPreview
 }) {
   const { locale: i18nLocale } = useI18n();
   const features = useMemo10(
@@ -6362,6 +6376,7 @@ function ThreadGraphWorkspacePanel({
           status,
           focusPathRequest,
           workspaceAdapter: workspaceAdapter ?? null,
+          renderPreview,
           ...onActiveFileChange ? { onActiveFileChange } : {}
         }
       ) : null,

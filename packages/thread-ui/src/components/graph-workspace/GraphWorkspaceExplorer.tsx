@@ -12,6 +12,7 @@ import type {
   ThreadDetailDto,
 } from '@pockymoe/shared';
 import type { ThreadWorkspaceAdapter } from '../../adapters';
+import type { ThreadGraphWorkspacePanelProps } from '../ThreadGraphWorkspacePanel';
 import type { PluginContextValue } from '../../plugins/plugin-context';
 import { type WorkspaceTreeNode } from './workspaceTree';
 import { useWorkspaceExplorerController } from './explorer/useWorkspaceExplorerController';
@@ -42,6 +43,7 @@ export function GraphWorkspaceExplorer({
   focusPathRequest,
   workspaceAdapter,
   onActiveFileChange,
+  renderPreview,
 }: {
   activeView: 'chat' | 'shell';
   detail: ThreadDetailDto;
@@ -51,6 +53,7 @@ export function GraphWorkspaceExplorer({
   focusPathRequest?: { path: string; line?: number; requestId: number } | null;
   workspaceAdapter?: ThreadWorkspaceAdapter | null;
   onActiveFileChange?: (relativePath: string | null) => void;
+  renderPreview?: ThreadGraphWorkspacePanelProps['renderPreview'];
 }) {
   useI18n();
   const {
@@ -518,6 +521,7 @@ export function GraphWorkspaceExplorer({
 
   const viewerPanel = (
     <GraphWorkspacePreviewPane
+      renderPreview={renderPreview}
       mobileNavigation={isMobileViewport}
       readingPositions={readingPositions}
       {...(navigation.index > 0 ? { onNavigateBack: () => navigatePreview(-1), previousFilePath: navigation.paths[navigation.index - 1] } : {})}
@@ -596,7 +600,7 @@ export function GraphWorkspaceExplorer({
     );
   }
 
-  if (collapsedPanel === 'explorer' || (isMobileViewport && collapsedPanel === null && activeNode?.kind === 'file')) {
+  if (renderPreview || collapsedPanel === 'explorer' || (isMobileViewport && collapsedPanel === null && activeNode?.kind === 'file')) {
     return (
       <div
         data-testid="workspace-panel"

@@ -548,6 +548,7 @@ interface ThreadGraphWorkspacePanelProps {
     } | null;
     /** The workspace-relative path of the file being read, or null. */
     onActiveFileChange?: (relativePath: string | null) => void;
+    renderPreview?: ((content: ReactNode, path: string | null) => ReactNode) | undefined;
 }
 type WorkspaceTab = 'workspace' | 'tools' | 'guide' | 'graph' | 'extensions';
 interface ThreadGraphWorkspaceFeatures {
@@ -558,7 +559,7 @@ interface ThreadGraphWorkspaceFeatures {
     extensions?: boolean;
     defaultTab?: WorkspaceTab;
 }
-declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
+declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
 export { mergePluginState as A, pluginCapabilities as B, useQuoteScope as C, type DescribeThread as D, ThreadGraphWorkspacePanel as E, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type WorkspaceDocumentSnapshot as u, type WorkspaceSaveReceipt as v, type WorkspaceTab as w, clipQuote as x, composeQuotedPrompt as y, createDefaultPluginContextValue as z };

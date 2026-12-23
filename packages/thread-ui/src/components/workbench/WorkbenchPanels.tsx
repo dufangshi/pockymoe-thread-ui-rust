@@ -62,6 +62,7 @@ export interface WorkbenchPanelsOptions {
   toolsTargetLabel?: string;
   /** The file explorer provides its own single toolbar and close action. */
   inlineFilesHeader?: boolean;
+  filesHeaderActions?: ReactNode;
   toolsOpen?: boolean;
   onCloseTools?: () => void;
   /** A host inspector docked at the right beside the conversation (Git,
@@ -674,10 +675,10 @@ export function WorkbenchPanels({
           {/* The same head as the inspectors beside it: name, whose files, and
               its controls at the end (docs/ui-principles.md §4). */}
           <header>
-            <div>
+            {!filesMinimized && o.filesHeaderActions ? o.filesHeaderActions : <div>
               <strong>{t('workbench.referenceFiles')}</strong>
               {o.toolsTargetLabel && <small>{o.toolsTargetLabel}</small>}
-            </div>
+            </div>}
             {o.inlineFilesHeader && !compact && (
               <button
                 type="button"

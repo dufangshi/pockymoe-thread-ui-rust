@@ -92,6 +92,19 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe('split panes and independent tools', () => {
+  it('keeps the file editor mounted under the host view switch and hides the switch when minimized', () => {
+    options = { ...options, presentation: { ...options.presentation, mode: 'files' }, inlineFilesHeader: true,
+      filesHeaderActions: <button>Canvas</button> };
+    render();
+    const header = host.querySelector('.workbench-tool-drawer > header')!;
+    const editor = host.querySelector('[aria-label="File editor"]')!;
+    expect(header.textContent).toContain('Canvas');
+    act(() => header.querySelector<HTMLButtonElement>('button[aria-pressed]')!.click());
+    expect(header.textContent).not.toContain('Canvas');
+    expect(editor.isConnected).toBe(true);
+    expect(header.querySelector('[data-testid="workbench-close-files"]')).not.toBeNull();
+  });
+
   it('removes the context picker and changes composer focus from actual pane interaction', () => {
     render();
     expect(host.querySelector('select')).toBeNull();

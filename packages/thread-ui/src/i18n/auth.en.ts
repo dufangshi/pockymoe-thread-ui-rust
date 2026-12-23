@@ -308,7 +308,6 @@ export const authEn = {
   "auth.accountUsePassword": "Use your password",
   "auth.accountUseRecovery": "Forgot password? Use your account recovery code",
   "auth.accountDeviceSecurity": "Account key and browsers",
-  "auth.accountSafetyCode": "Your safety code",
   "auth.accountBrowsers": "Browsers with device access",
   "auth.accountCreated": "Created {{value1}}",
   "auth.accountLastSeen": "Last seen {{value1}}",

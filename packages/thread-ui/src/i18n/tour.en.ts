@@ -181,7 +181,7 @@ export const tourEn = {
   "tour.sharing.access.title": "What they can do",
   "tour.sharing.access.body": "View only watches; Collaborator can send messages and stop turns. Files can be off, read-only or read and edit. No share ever includes a terminal.",
   "tour.sharing.submit.title": "Share",
-  "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share takes effect once you check the recipient's safety code; change or revoke it any time.",
+  "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share starts as soon as the recipient accepts it; change or revoke it any time.",
   "tour.sharing.elsewhere.title": "Other ways to share",
   "tour.sharing.elsewhere.body": "The link button makes a read-only page that needs no account; ⋯ in the workspace list shares a whole workspace, and the devices page shares a whole device and lists what others shared with you under Shared. Sharing needs Relay mode.",
 

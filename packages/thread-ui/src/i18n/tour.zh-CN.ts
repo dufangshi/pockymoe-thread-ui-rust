@@ -181,7 +181,7 @@ export const tourZhCN = {
   "tour.sharing.access.title": "给什么权限",
   "tour.sharing.access.body": "「只读」只能看；「协作者」可以发消息、停止回合。文件可以不给、只读或读写。共享出去的权限都不包含终端。",
   "tour.sharing.submit.title": "确认共享",
-  "tour.sharing.submit.body": "在样例里提交只会记在这个页面。真实共享要等你核对对方的安全码后才生效，之后可随时修改或撤销。",
+  "tour.sharing.submit.body": "在示例中，提交只停留在这个页面。真正的共享在对方接受后立即生效；你随时可以修改或撤销。",
   "tour.sharing.elsewhere.title": "其他共享方式",
   "tour.sharing.elsewhere.body": "链接按钮生成只读网页，不需要对方有账号；工作区列表的 ⋯ 可共享整个工作区，设备页可共享整台设备，别人共享给你的在设备页的「共享」里。共享需要 Relay 模式。",
 

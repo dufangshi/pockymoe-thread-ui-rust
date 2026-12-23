@@ -426,7 +426,7 @@ export const adminEn = {
   "admin.eventPasskeyRemoved": "Removed a passkey",
   "admin.eventShareCreated": "Shared",
   "admin.eventShareRevoked": "Revoked a share",
-  "admin.eventShareApproved": "Share approved with the safety code",
+  "admin.eventShareApproved": "Share approved by its owner",
   "admin.eventSharedAccessLeft": "Left a share",
   "admin.eventRegistrationSubmitted": "Asked to register",
   "admin.eventLoginKeyAdded": "Added password sign-in",

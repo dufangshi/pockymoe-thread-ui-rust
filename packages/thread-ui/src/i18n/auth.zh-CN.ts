@@ -308,7 +308,6 @@ export const authZhCN = {
   "auth.accountUsePassword": "使用密码",
   "auth.accountUseRecovery": "忘记密码？使用账户恢复码",
   "auth.accountDeviceSecurity": "账户密钥与浏览器",
-  "auth.accountSafetyCode": "你的安全码",
   "auth.accountBrowsers": "可访问设备的浏览器",
   "auth.accountCreated": "创建于 {{value1}}",
   "auth.accountLastSeen": "上次在线 {{value1}}",

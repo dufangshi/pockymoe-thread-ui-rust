@@ -571,7 +571,7 @@ declare const en: {
     readonly "inbox.openDevices": "Manage sharing";
     readonly "inbox.kind.share_invite": "Share invitation";
     readonly "inbox.kind.grant_invite": "Access invitation";
-    readonly "inbox.kind.share_confirm": "Safety code check";
+    readonly "inbox.kind.share_confirm": "Share answer";
     readonly "inbox.kind.org_invite": "Organization invite";
     readonly "inbox.kind.org_invite_approve": "Member approval";
     readonly "inbox.kind.org_genesis": "First admin";
@@ -580,24 +580,27 @@ declare const en: {
     readonly "inbox.kind.project_approval": "Project approval";
     readonly "inbox.status.pending": "Pending";
     readonly "inbox.status.accepted": "Accepted";
-    readonly "inbox.status.accepted_waiting_confirm": "Waiting for owner check";
     readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
     readonly "inbox.status.approved": "Approved";
     readonly "inbox.status.enrolled": "Ready";
     readonly "inbox.status.declined": "Declined";
     readonly "inbox.status.cancelled": "Cancelled";
     readonly "inbox.status.revoked": "Revoked";
+    readonly "inbox.status.joined": "Joined";
+    readonly "inbox.orgJoined": "{{actor}} joined “{{org}}”";
+    readonly "inbox.later": "Later";
+    readonly "inbox.closeNotice": "Close";
+    readonly "inbox.moreWaiting": {
+        readonly one: "{{count}} more is waiting";
+        readonly other: "{{count}} more are waiting";
+    };
     readonly "inbox.status.expired": "Expired";
     readonly "inbox.status.closed": "Closed";
     readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
-    readonly "inbox.shareConfirmFor": "Confirm safety code for {{actor}}";
-    readonly "inbox.shareConfirmOffline": "{{device}} must be online to sign this protected share.";
-    readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
     readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
     readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
     readonly "inbox.orgInviteAdminFrom": "{{actor}} invited you to join “{{org}}” as an admin";
     readonly "inbox.orgInviteAdminNoActor": "Invitation to join “{{org}}” as an admin";
-    readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
     readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
     readonly "inbox.orgInviteApproveAdminFor": "Approve {{actor}} joining “{{org}}” as an admin";
     readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
@@ -630,13 +633,11 @@ declare const en: {
     readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
     readonly "inbox.fromActor": "From {{actor}}";
     readonly "inbox.onDevice": "On {{device}}";
-    readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
     readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
     readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
     readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
     readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
     readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
-    readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
     readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
     readonly "inbox.accessRead": "View";
     readonly "inbox.accessControl": "Control";
@@ -813,7 +814,7 @@ declare const en: {
     readonly "tour.sharing.access.title": "What they can do";
     readonly "tour.sharing.access.body": "View only watches; Collaborator can send messages and stop turns. Files can be off, read-only or read and edit. No share ever includes a terminal.";
     readonly "tour.sharing.submit.title": "Share";
-    readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share takes effect once you check the recipient's safety code; change or revoke it any time.";
+    readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share starts as soon as the recipient accepts it; change or revoke it any time.";
     readonly "tour.sharing.elsewhere.title": "Other ways to share";
     readonly "tour.sharing.elsewhere.body": "The link button makes a read-only page that needs no account; ⋯ in the workspace list shares a whole workspace, and the devices page shares a whole device and lists what others shared with you under Shared. Sharing needs Relay mode.";
     readonly "tour.more.automation.title": "Automation (read only)";
@@ -1710,11 +1711,7 @@ declare const en: {
     readonly "orgs.invitedByAdmin": "{{name}} invited you to join {{org}} as an admin";
     readonly "orgs.invitationToAdmin": "Invitation to join {{org}} as an admin";
     readonly "orgs.adminInviteConsent": "Accepting means you agree to become an admin. You are one as soon as an admin approves.";
-    readonly "orgs.acceptLead": "Before you join, compare one admin's safety code with them, in person or over a channel you trust. Matching codes prove the relay shows you that admin's real account key.";
-    readonly "orgs.checkWhichAdmin": "Compare the code of";
-    readonly "orgs.adminCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not join, and tell them.";
-    readonly "orgs.acceptedWaiting": "You accepted, and your browser pinned the organization's admin list. An admin now compares your safety code with you; then you join.";
-    readonly "orgs.yourCodeForAdmins": "The admin who approves you compares this code with you.";
+    readonly "orgs.acceptedWaiting": "You accepted. An admin has to sign you onto the admin list; then you join.";
     readonly "orgs.decline": "Decline";
     readonly "orgs.declineTitle": "Decline the invitation to {{org}}?";
     readonly "orgs.declineBody": "An admin can invite you again later.";
@@ -1792,10 +1789,10 @@ declare const en: {
     };
     readonly "orgs.removeMemberTitle": "Remove {{name}} from the organization?";
     readonly "orgs.removeMemberBody": "You sign revocations that end {{name}}'s project memberships on every attached device.";
-    readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Compare their new safety code before you add them to projects.";
-    readonly "orgs.memberCodeMismatch": "This safety code does not match the one {{name}} sees. Do not confirm it; their account may not be theirs.";
+    readonly "orgs.useNewKey": "Accept new key";
+    readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Accept the new key before you add them to projects.";
     readonly "orgs.invitations": "Invitations";
-    readonly "orgs.inviteLead": "An invitation reaches the account with this username or email. The answer is the same whether such an account exists, so nobody learns who has one here. Both sides then compare safety codes.";
+    readonly "orgs.inviteLead": "An invitation reaches the account with this username or email, and they join by accepting it. The answer is the same whether such an account exists, so nobody learns who has one here.";
     readonly "orgs.inviteWho": "Username or email";
     readonly "orgs.invitePlaceholder": "username or email";
     readonly "orgs.inviteAs": "Invite as";
@@ -1803,14 +1800,11 @@ declare const en: {
     readonly "orgs.inviteSent": "Invitation sent to {{login}}, if that account exists. It waits in their Organizations.";
     readonly "orgs.invitationSent": "Waiting for them to accept";
     readonly "orgs.invitationAccepted": "Accepted, waiting for you";
-    readonly "orgs.approveLead": "{{name}} accepted. Compare their safety code with them; when it matches, they join as a member.";
-    readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Compare their safety code with them; when it matches, they join as an admin.";
-    readonly "orgs.inviteeCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not approve, and cancel the invitation.";
+    readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Approving signs them onto the admin list.";
     readonly "orgs.cancelInvitation": "Cancel invitation";
     readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
     readonly "orgs.cancelInvitationTitle": "Cancel the invitation of {{name}}?";
     readonly "orgs.cancelInvitationBody": "They can no longer accept it. You can invite them again.";
-    readonly "orgs.yourCodeForInvitees": "People you invite compare this code with you before they join.";
     readonly "orgs.leave": "Leave organization";
     readonly "orgs.leaveTitle": "Leave {{org}}?";
     readonly "orgs.leaveBody": "You leave every project of the organization. An admin must invite you again to come back.";
@@ -1853,13 +1847,13 @@ declare const en: {
     readonly "orgs.audit.attachment_approved": "{{actor}} approved a member on their device in {{project}}";
     readonly "orgs.audit.other": "{{actor}}: {{event}}";
     readonly "orgs.error.failed": "That did not work. Try again.";
-    readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Compare the new safety code first.";
+    readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Accept the new key first.";
     readonly "orgs.error.admin_not_member": "Only a member whose key an admin confirmed can be an admin.";
     readonly "orgs.error.already_member": "This person is already a member.";
     readonly "orgs.error.genesis_signer_mismatch": "Only the first admin the relay operator named can sign the first admin list.";
     readonly "orgs.error.invitation_limit": "Too many invitations are waiting. Cancel some first.";
     readonly "orgs.error.last_admin": "The last admin cannot leave or step down. Make someone else admin first.";
-    readonly "orgs.error.member_unconfirmed": "Confirm this member's safety code first.";
+    readonly "orgs.error.member_unconfirmed": "Accept this member's account key first.";
     readonly "orgs.error.not_an_admin": "That key is not one of the organization's admins.";
     readonly "orgs.error.org_admin_required": "Only the organization's admins can do this.";
     readonly "orgs.error.org_awaiting_genesis": "The first admin has not signed the admin list yet.";
@@ -1872,11 +1866,9 @@ declare const en: {
     readonly "orgs.error.project_name_taken": "Another project of this organization has that name.";
     readonly "orgs.error.recipient_account_missing": "This account has no account key.";
     readonly "orgs.error.revocation_limit": "This organization holds the most revocations a device accepts.";
-    readonly "orgs.error.roster_changed": "The organization's admins changed. Check their safety codes again.";
+    readonly "orgs.error.roster_changed": "The organization's admins changed. Try again.";
     readonly "orgs.error.roster_pin_mismatch": "The relay served an admin list that does not match the one you checked. Nothing was signed.";
     readonly "orgs.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
-    readonly "orgs.error.safety_code_mismatch": "The safety code does not match.";
-    readonly "orgs.error.safety_code_required": "Compare a safety code first.";
     readonly "orgs.error.stale_certificate": "A newer membership is already stored. Reload and try again.";
     readonly "orgs.error.org_signer_not_admin": "The signer is not an admin of the current admin list.";
     readonly "orgs.error.org_bad_signature": "A signature does not verify.";
@@ -2065,7 +2057,6 @@ declare const en: {
     readonly "orgs.members.filterPending": "Pending";
     readonly "orgs.members.inviteButton": "Invite member";
     readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
-    readonly "orgs.members.showMyCode": "Show my safety code";
     readonly "orgs.members.noMatches": "No members match your filter.";
     readonly "orgs.members.pendingEmpty": "No pending invitations.";
     readonly "orgs.members.statusKeyChanged": "Key changed";
@@ -2101,12 +2092,6 @@ declare const en: {
     readonly "orgs.settings.nameLabel": "Organization name";
     readonly "orgs.settings.saveName": "Save name";
     readonly "orgs.settings.saved": "Saved";
-    readonly "orgs.settings.securityTitle": "Security & verification";
-    readonly "orgs.settings.requireSafetyCode": "Require safety code verification for new members";
-    readonly "orgs.settings.requireSafetyCodeHint": "Both the invitee and an approving admin must compare safety codes before joining.";
-    readonly "orgs.settings.safetyCodeReadOnlyOn": "Safety code verification is required for new invitations.";
-    readonly "orgs.settings.safetyCodeReadOnlyOff": "Safety code verification is optional for new invitations.";
-    readonly "orgs.settings.mySafetyCodeTitle": "Your account safety code";
     readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
     readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
     readonly "orgs.settings.dangerTitle": "Danger zone";
@@ -3245,9 +3230,6 @@ declare const en: {
     readonly "workbench.chooseADevice": "Choose a device";
     readonly "sharing.stopSharingConfirm": "Stop sharing {{device}} with {{name}}? They will lose this access.";
     readonly "sharing.stopSharing": "Stop sharing";
-    readonly "sharing.codeDisagrees": "They do not match";
-    readonly "sharing.codeAgrees": "They match, confirm";
-    readonly "sharing.confirmCodeWith": "Confirm with {{name}} that the safety code they see matches this one.";
     readonly "sharing.open": "Open";
     readonly "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor offline — reconnect the device to open";
     readonly "sharing.supervisorStatusUnavailable": "Supervisor status unavailable";
@@ -3423,10 +3405,9 @@ declare const en: {
     readonly "sharing.recipientTofu": "Owner account key trusted on first use; device certificate verified with it. Compare an invite with the owner for stronger verification.";
     readonly "sharing.granteeConnectionPinned": "Encrypted shared connection · invited owner account verified";
     readonly "sharing.granteeConnectionTofu": "Encrypted shared connection · owner account trusted on first use";
-    readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}\nAccount key safety code: {{value6}}";
+    readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}";
     readonly "sharing.noExpiry": "No expiry";
     readonly "sharing.signReviewed": "Confirm to sign these permissions.";
-    readonly "sharing.acknowledgeUnverified": "Recipient not verified. I understand that this account key may belong to someone else and still want to sign these permissions.";
     readonly "sharing.signCancelled": "Grant signing cancelled. No device permissions were changed.";
     readonly "sharing.rowAltered": "The relay returned permissions that differ from your choices. No device grant was signed.";
     readonly "sharing.confirmInviteHelp": "Compare this device and owner account key with the owner before accepting. The device certificate must verify with that account key. A verified certificate for your own account takes precedence over invite pins.";
@@ -3436,17 +3417,14 @@ declare const en: {
     readonly "sharing.reviewGrantTitle": "Review device grant";
     readonly "sharing.protectedOnline": "A protected device must be online to create, update or revoke shared access. Reconnect the device and sign in to your account.";
     readonly "sharing.recipientNeedsAccount": "The recipient must secure their account before a protected device can honor this share.";
-    readonly "sharing.accountNotConfigured": "Secure your account to see its safety code.";
     readonly "sharing.inviteOwnerKey": "Owner account key: {{value1}}";
-    readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key or recipient safety code through another channel.";
+    readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key through another channel.";
     readonly "sharing.deviceCertificateInvalid": "The protected device certificate is missing or invalid. Reconnect the device and ask the owner to check its protection before continuing.";
     readonly "sharing.reviewDifference": "Before (current device grant): {{value1}}\nAfter (dialog permissions): {{value2}}";
     readonly "sharing.dialogIncomplete": "The edit dialog did not provide every permission and target. Reopen the dialog before signing.";
     readonly "sharing.reviewChanges": "Changed fields (before → after): {{value1}}";
     readonly "sharing.reviewLead": "Allow {{recipient}} to use {{device}}";
     readonly "sharing.reviewRecipient": "Recipient";
-    readonly "sharing.reviewVerified": "Verified";
-    readonly "sharing.reviewUnverified": "Not verified";
     readonly "sharing.reviewDevice": "Device";
     readonly "sharing.reviewScope": "Scope";
     readonly "sharing.scopeAllWorkspaces": "The whole device, all workspaces";
@@ -3462,8 +3440,6 @@ declare const en: {
     readonly "sharing.allowed": "Allowed";
     readonly "sharing.notAllowed": "Not allowed";
     readonly "sharing.reviewExpiry": "Expires";
-    readonly "sharing.reviewSafetyCode": "Safety code";
-    readonly "sharing.reviewSafetyCodeHint": "Check that the recipient sees the same code.";
     readonly "sharing.reviewChangesTitle": "Changes";
     readonly "sharing.reviewTechnical": "Signed content (technical details)";
     readonly "sharing.signAndShare": "Sign and share";
@@ -3523,7 +3499,6 @@ declare const en: {
     readonly "sharing.attentionMissing": "Can't open: not signed on device";
     readonly "sharing.attentionDifferent": "Old permissions on device";
     readonly "sharing.attentionChanged": "Recipient's key changed";
-    readonly "sharing.attentionUnverified": "Safety code not checked";
     readonly "sharing.sharedCountPeople": "{{count}} shares · {{people}} people";
     readonly "sharing.peopleWhoShared": "People who share with you";
     readonly "sharing.peopleIShareWith": "People you share with";
@@ -3538,56 +3513,23 @@ declare const en: {
     readonly "sharing.leaveDescription": "You will no longer have access to “{{name}}” ({{scope}}), shared with you by {{owner}}. To use it again, {{owner}} has to share it again.";
     readonly "sharing.leaving": "Leaving…";
     readonly "sharing.unableToLeave": "Could not leave this share.";
-    readonly "sharing.attentionPending": "Waiting for safety code";
-    readonly "sharing.statePendingTitle": "Waiting for {{name}}'s safety code";
-    readonly "sharing.statePendingText": "{{name}} can't open this yet. When they open it, Pockymoe shows them their safety code. Compare it with the code below over a trusted channel before confirming.";
-    readonly "sharing.statePendingNoAccount": "{{name}} has not secured their account yet, so they have no safety code. Once they sign in and set a password, opening the share shows them their code.";
     readonly "sharing.stateMissingTitle": "{{name}} can't open this now";
     readonly "sharing.stateMissingText": "{{device}} is protected and only accepts shares you signed for it. This one has no signature on the device yet, for example because you shared it before protecting the device.";
     readonly "sharing.stateDifferentTitle": "{{device}} still has the old permissions";
     readonly "sharing.stateDifferentText": "{{name}} gets the permissions you signed before until you sign the current ones.";
     readonly "sharing.stateChangedTitle": "{{name}}'s account key changed";
-    readonly "sharing.stateChangedText": "{{name}} reset their account, or the relay replaced their key. {{device}} refuses them until you check their new safety code and sign again.";
-    readonly "sharing.stateUnverifiedTitle": "Safety code not checked";
-    readonly "sharing.stateUnverifiedText": "{{name}} can already open this. Compare the code below with the code they see over a trusted channel to confirm this is their account.";
-    readonly "sharing.stateVerified": "Safety code checked";
+    readonly "sharing.stateChangedText": "{{name}} started their account over, so {{device}} refuses them until you sign this share for their new key.";
     readonly "sharing.stateNoAccount": "{{name}} has not secured their account, so a protected device cannot accept this share yet.";
-    readonly "sharing.approveWithCode": "Check and approve";
-    readonly "sharing.checkCode": "Check code";
+    readonly "sharing.signFailed": "Could not sign this share.";
+    readonly "sharing.acceptedOpening": "Accepted. Opening…";
     readonly "sharing.signOntoDevice": "Sign onto device";
     readonly "sharing.signCurrentPermissions": "Sign current permissions";
-    readonly "sharing.approveWithoutCode": "Approve without a code";
-    readonly "sharing.codeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not confirm, and stop sharing.";
-    readonly "sharing.codeChecked": "Code matches";
-    readonly "sharing.checkOffHint": "Turn this check off in Account settings.";
-    readonly "sharing.approveFailed": "Could not approve this share.";
-    readonly "sharing.incomingPending": "Waiting for {{name}} to confirm";
-    readonly "sharing.showMyCode": "Show my code";
-    readonly "sharing.incomingPendingText": "{{name}} must confirm your safety code before you can open this.";
-    readonly "sharing.pendingPageTitle": "Waiting for {{name}} to confirm";
     readonly "sharing.pendingWhatThread": "{{owner}} shared the thread “{{title}}” on {{device}} with you.";
     readonly "sharing.pendingWhatWorkspace": "{{owner}} shared the workspace “{{title}}” on {{device}} with you.";
     readonly "sharing.pendingWhatDevice": "{{owner}} shared the device {{device}} with you.";
-    readonly "sharing.pendingYourCode": "Your safety code";
-    readonly "sharing.pendingExplain": "Before you can open it, {{owner}} has to confirm this code. Send it to {{owner}} another way: a chat, an email or in person.";
-    readonly "sharing.pendingWaiting": "This page opens the share as soon as {{owner}} confirms.";
-    readonly "sharing.pendingShareCode": "Send code";
-    readonly "sharing.pendingShareText": "My Pockymoe safety code: {{code}}";
-    readonly "sharing.pendingConfirmed": "Confirmed. Opening…";
     readonly "sharing.pendingGone": "This share is no longer available. {{owner}} may have revoked it.";
-    readonly "sharing.pendingNoAccount": "You don't have a safety code yet. Secure your account in Account settings first.";
     readonly "sharing.pendingBack": "Back to Sharing";
     readonly "sharing.pendingSomeone": "The owner";
-    readonly "sharing.settingsTitle": "Sharing";
-    readonly "sharing.settingsDescription": "How people you share with get access.";
-    readonly "sharing.requireCodeLabel": "Require safety code check for people I share with";
-    readonly "sharing.requireCodeHint": "Before access starts, compare the displayed safety code with the recipient over a trusted channel and confirm they match.";
-    readonly "sharing.requireCodeOffHint": "Off: new shares start at once. Shares made with the check on keep waiting until you approve them.";
-    readonly "sharing.settingSaved": "Saved";
-    readonly "sharing.settingSaveFailed": "Could not save this setting.";
-    readonly "sharing.settingLoadFailed": "Could not load your sharing settings.";
-    readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
-    readonly "sharing.copyCode": "Copy safety code";
     readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
     readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
     readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
@@ -6762,7 +6704,6 @@ declare const en: {
     readonly "auth.accountUsePassword": "Use your password";
     readonly "auth.accountUseRecovery": "Forgot password? Use your account recovery code";
     readonly "auth.accountDeviceSecurity": "Account key and browsers";
-    readonly "auth.accountSafetyCode": "Your safety code";
     readonly "auth.accountBrowsers": "Browsers with device access";
     readonly "auth.accountCreated": "Created {{value1}}";
     readonly "auth.accountLastSeen": "Last seen {{value1}}";
@@ -7737,7 +7678,7 @@ declare const en: {
     readonly "admin.eventPasskeyRemoved": "Removed a passkey";
     readonly "admin.eventShareCreated": "Shared";
     readonly "admin.eventShareRevoked": "Revoked a share";
-    readonly "admin.eventShareApproved": "Share approved with the safety code";
+    readonly "admin.eventShareApproved": "Share approved by its owner";
     readonly "admin.eventSharedAccessLeft": "Left a share";
     readonly "admin.eventRegistrationSubmitted": "Asked to register";
     readonly "admin.eventLoginKeyAdded": "Added password sign-in";
@@ -8665,24 +8606,27 @@ declare const zhCN: {
     "inbox.kind.project_approval": string;
     "inbox.status.pending": string;
     "inbox.status.accepted": string;
-    "inbox.status.accepted_waiting_confirm": string;
     "inbox.status.accepted_waiting_approval": string;
     "inbox.status.approved": string;
     "inbox.status.enrolled": string;
     "inbox.status.declined": string;
     "inbox.status.cancelled": string;
     "inbox.status.revoked": string;
+    "inbox.status.joined": string;
+    "inbox.orgJoined": string;
+    "inbox.later": string;
+    "inbox.closeNotice": string;
+    "inbox.moreWaiting": {
+        one: string;
+        other: string;
+    };
     "inbox.status.expired": string;
     "inbox.status.closed": string;
     "inbox.shareInviteFrom": string;
-    "inbox.shareConfirmFor": string;
-    "inbox.shareConfirmOffline": string;
-    "inbox.shareAcceptedWaitOwner": string;
     "inbox.orgInviteFrom": string;
     "inbox.orgInviteNoActor": string;
     "inbox.orgInviteAdminFrom": string;
     "inbox.orgInviteAdminNoActor": string;
-    "inbox.orgInviteSafetyHint": string;
     "inbox.orgInviteApproveFor": string;
     "inbox.orgInviteApproveAdminFor": string;
     "inbox.orgGenesisTitle": string;
@@ -8715,13 +8659,11 @@ declare const zhCN: {
     "inbox.projectDeclineConfirmBody": string;
     "inbox.fromActor": string;
     "inbox.onDevice": string;
-    "inbox.waitingOwnerCheck": string;
     "inbox.waitingAdminApproval": string;
     "inbox.unlockAccountHint": string;
     "inbox.shareStartedTitle": string;
     "inbox.shareAcceptedBy": string;
     "inbox.shareDeclinedBy": string;
-    "inbox.shareConfirmedFor": string;
     "inbox.orgAdminInviteAnswered": string;
     "inbox.accessRead": string;
     "inbox.accessControl": string;
@@ -8898,7 +8840,7 @@ declare const zhCN: {
     "tour.sharing.access.title": "给什么权限";
     "tour.sharing.access.body": "「只读」只能看；「协作者」可以发消息、停止回合。文件可以不给、只读或读写。共享出去的权限都不包含终端。";
     "tour.sharing.submit.title": "确认共享";
-    "tour.sharing.submit.body": "在样例里提交只会记在这个页面。真实共享要等你核对对方的安全码后才生效，之后可随时修改或撤销。";
+    "tour.sharing.submit.body": "在示例中，提交只停留在这个页面。真正的共享在对方接受后立即生效；你随时可以修改或撤销。";
     "tour.sharing.elsewhere.title": "其他共享方式";
     "tour.sharing.elsewhere.body": "链接按钮生成只读网页，不需要对方有账号；工作区列表的 ⋯ 可共享整个工作区，设备页可共享整台设备，别人共享给你的在设备页的「共享」里。共享需要 Relay 模式。";
     "tour.more.automation.title": "自动化（只读）";
@@ -11622,23 +11564,7 @@ declare const zhCN: {
         one: string;
         other: string;
     };
-    "orgs.acceptLead": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.checkWhichAdmin": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.adminCodeMismatch": string | {
-        one: string;
-        other: string;
-    };
     "orgs.acceptedWaiting": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.yourCodeForAdmins": string | {
         one: string;
         other: string;
     };
@@ -11914,11 +11840,11 @@ declare const zhCN: {
         one: string;
         other: string;
     };
-    "orgs.memberKeyChanged": string | {
+    "orgs.useNewKey": string | {
         one: string;
         other: string;
     };
-    "orgs.memberCodeMismatch": string | {
+    "orgs.memberKeyChanged": string | {
         one: string;
         other: string;
     };
@@ -11958,15 +11884,7 @@ declare const zhCN: {
         one: string;
         other: string;
     };
-    "orgs.approveLead": string | {
-        one: string;
-        other: string;
-    };
     "orgs.approveLeadAdmin": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.inviteeCodeMismatch": string | {
         one: string;
         other: string;
     };
@@ -11983,10 +11901,6 @@ declare const zhCN: {
         other: string;
     };
     "orgs.cancelInvitationBody": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.yourCodeForInvitees": string | {
         one: string;
         other: string;
     };
@@ -12243,14 +12157,6 @@ declare const zhCN: {
         other: string;
     };
     "orgs.error.roster_below_pin": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.error.safety_code_mismatch": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.error.safety_code_required": string | {
         one: string;
         other: string;
     };
@@ -12922,10 +12828,6 @@ declare const zhCN: {
         one: string;
         other: string;
     };
-    "orgs.members.showMyCode": string | {
-        one: string;
-        other: string;
-    };
     "orgs.members.noMatches": string | {
         one: string;
         other: string;
@@ -13051,30 +12953,6 @@ declare const zhCN: {
         other: string;
     };
     "orgs.settings.saved": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.settings.securityTitle": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.settings.requireSafetyCode": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.settings.requireSafetyCodeHint": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.settings.safetyCodeReadOnlyOn": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.settings.safetyCodeReadOnlyOff": string | {
-        one: string;
-        other: string;
-    };
-    "orgs.settings.mySafetyCodeTitle": string | {
         one: string;
         other: string;
     };
@@ -14243,9 +14121,6 @@ declare const zhCN: {
     "workbench.chooseADevice": "选择设备";
     "sharing.stopSharingConfirm": "停止与 {{name}} 共享 {{device}}？对方将失去这项访问权限。";
     "sharing.stopSharing": "停止共享";
-    "sharing.codeDisagrees": "不一致";
-    "sharing.codeAgrees": "一致，确认";
-    "sharing.confirmCodeWith": "请和 {{name}} 确认，对方看到的安全码与这里一致";
     "sharing.open": "打开";
     "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor 离线，请重新连接设备后打开";
     "sharing.supervisorStatusUnavailable": "Supervisor 状态不可用";
@@ -14421,10 +14296,9 @@ declare const zhCN: {
     "sharing.recipientTofu": "所有者账户密钥按首次使用信任，设备证书已通过该密钥验证。请与所有者核对邀请以获得更强的验证。";
     "sharing.granteeConnectionPinned": "加密共享连接 · 邀请的所有者账户已验证";
     "sharing.granteeConnectionTofu": "加密共享连接 · 所有者账户按首次使用信任";
-    "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}\n账户密钥安全码：{{value6}}";
+    "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}";
     "sharing.noExpiry": "永不过期";
     "sharing.signReviewed": "确认后将签署以上权限。";
-    "sharing.acknowledgeUnverified": "接收人尚未验证。我理解此账户密钥可能属于他人，并仍希望签署以上权限。";
     "sharing.signCancelled": "已取消授权签名，设备权限未变更。";
     "sharing.rowAltered": "中继返回的权限与你的选择不符，未签署设备授权。";
     "sharing.confirmInviteHelp": "接受前，请与所有者核对设备和所有者账户密钥。设备证书必须通过该账户密钥验证。已验证的本账户设备证书优先于邀请固定的密钥。";
@@ -14434,17 +14308,14 @@ declare const zhCN: {
     "sharing.reviewGrantTitle": "核对设备授权";
     "sharing.protectedOnline": "受保护设备必须在线才能创建、更新或撤销共享访问。请重新连接设备并登录账户。";
     "sharing.recipientNeedsAccount": "接收人必须先完成账户安全设置，受保护设备才能接受此共享。";
-    "sharing.accountNotConfigured": "完成账户安全设置后即可查看安全码。";
     "sharing.inviteOwnerKey": "所有者账户密钥：{{value1}}";
-    "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥或接收人的安全码。";
+    "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥。";
     "sharing.deviceCertificateInvalid": "受保护设备的证书缺失或无效。请重新连接设备，并联系所有者检查设备保护后再继续。";
     "sharing.reviewDifference": "修改前（设备当前授权）：{{value1}}\n修改后（对话框中的权限）：{{value2}}";
     "sharing.dialogIncomplete": "编辑对话框未提供完整的权限和目标。请重新打开对话框后再签名。";
     "sharing.reviewChanges": "变更字段（修改前 → 修改后）：{{value1}}";
     "sharing.reviewLead": "允许 {{recipient}} 使用 {{device}}";
     "sharing.reviewRecipient": "接收人";
-    "sharing.reviewVerified": "已验证";
-    "sharing.reviewUnverified": "未验证";
     "sharing.reviewDevice": "设备";
     "sharing.reviewScope": "范围";
     "sharing.scopeAllWorkspaces": "整台设备，所有工作区";
@@ -14460,8 +14331,6 @@ declare const zhCN: {
     "sharing.allowed": "允许";
     "sharing.notAllowed": "不允许";
     "sharing.reviewExpiry": "到期";
-    "sharing.reviewSafetyCode": "安全码";
-    "sharing.reviewSafetyCodeHint": "确认接收人看到的安全码与此一致。";
     "sharing.reviewChangesTitle": "变更";
     "sharing.reviewTechnical": "签名内容（技术详情）";
     "sharing.signAndShare": "签署并共享";
@@ -14521,7 +14390,6 @@ declare const zhCN: {
     "sharing.attentionMissing": "无法打开：设备上未签名";
     "sharing.attentionDifferent": "设备上仍是旧权限";
     "sharing.attentionChanged": "对方账号密钥已更换";
-    "sharing.attentionUnverified": "安全码未核对";
     "sharing.sharedCountPeople": "{{count}} 项 · {{people}} 人";
     "sharing.peopleWhoShared": "与你共享的人";
     "sharing.peopleIShareWith": "你共享给的人";
@@ -14536,56 +14404,23 @@ declare const zhCN: {
     "sharing.leaveDescription": "你将不再能访问 {{owner}} 共享给你的{{scope}}「{{name}}」。之后如需再次访问，需要 {{owner}} 重新共享。";
     "sharing.leaving": "正在放弃…";
     "sharing.unableToLeave": "无法放弃这项共享。";
-    "sharing.attentionPending": "等待安全码";
-    "sharing.statePendingTitle": "等待 {{name}} 的安全码";
-    "sharing.statePendingText": "{{name}} 现在还打不开。对方打开时，Pockymoe 会显示对方的安全码。请通过可信渠道核对下面的代码，再确认一致。";
-    "sharing.statePendingNoAccount": "{{name}} 还没有完成账号安全设置，所以还没有安全码。对方登录并设置密码后，打开这个共享就能看到安全码。";
     "sharing.stateMissingTitle": "{{name}} 现在打不开";
     "sharing.stateMissingText": "{{device}} 受保护，只接受你为它签名的共享。这个共享在设备上还没有签名，例如它是在设备受保护之前共享的。";
     "sharing.stateDifferentTitle": "{{device}} 上仍是旧权限";
     "sharing.stateDifferentText": "在你签名当前权限之前，{{name}} 仍按你之前签名的权限访问。";
     "sharing.stateChangedTitle": "{{name}} 的账号密钥已更换";
-    "sharing.stateChangedText": "{{name}} 重置了账号，或者 relay 替换了他的密钥。核对他的新安全码并重新签名之前，{{device}} 会拒绝他。";
-    "sharing.stateUnverifiedTitle": "安全码未核对";
-    "sharing.stateUnverifiedText": "{{name}} 已经可以打开。请通过可信渠道核对下面的代码与对方看到的一致，确认这个账号确实是对方的。";
-    "sharing.stateVerified": "安全码已核对";
+    "sharing.stateChangedText": "{{name}} 重新开始了账号。你为新密钥签名之前，{{device}} 会拒绝对方。";
     "sharing.stateNoAccount": "{{name}} 还没有完成账号安全设置，受保护的设备暂时无法接受这个共享。";
-    "sharing.approveWithCode": "核对并批准";
-    "sharing.checkCode": "核对安全码";
+    "sharing.signFailed": "无法为这个共享签名。";
+    "sharing.acceptedOpening": "已接受，正在打开…";
     "sharing.signOntoDevice": "签名到设备";
     "sharing.signCurrentPermissions": "签名当前权限";
-    "sharing.approveWithoutCode": "不核对直接批准";
-    "sharing.codeMismatch": "这个安全码与 {{name}} 看到的不一致。对方的密钥可能被替换了：不要确认，并停止共享。";
-    "sharing.codeChecked": "安全码一致";
-    "sharing.checkOffHint": "可以在账号设置里关闭这项核对。";
-    "sharing.approveFailed": "无法批准这个共享。";
-    "sharing.incomingPending": "等待 {{name}} 确认";
-    "sharing.showMyCode": "查看我的安全码";
-    "sharing.incomingPendingText": "{{name}} 确认你的安全码之后，你才能打开。";
-    "sharing.pendingPageTitle": "等待 {{name}} 确认";
     "sharing.pendingWhatThread": "{{owner}} 把 {{device}} 上的线程“{{title}}”共享给了你。";
     "sharing.pendingWhatWorkspace": "{{owner}} 把 {{device}} 上的工作区“{{title}}”共享给了你。";
     "sharing.pendingWhatDevice": "{{owner}} 把设备 {{device}} 共享给了你。";
-    "sharing.pendingYourCode": "你的安全码";
-    "sharing.pendingExplain": "打开之前，{{owner}} 需要确认这个安全码。请通过其他方式发给 {{owner}}：聊天、邮件或当面告诉他。";
-    "sharing.pendingWaiting": "{{owner}} 确认后，这个页面会自动打开共享。";
-    "sharing.pendingShareCode": "发送安全码";
-    "sharing.pendingShareText": "我的 Pockymoe 安全码：{{code}}";
-    "sharing.pendingConfirmed": "已确认，正在打开…";
     "sharing.pendingGone": "这个共享已不可用，{{owner}} 可能已撤销。";
-    "sharing.pendingNoAccount": "你还没有安全码。请先在账号设置里完成账号安全设置。";
     "sharing.pendingBack": "返回共享";
     "sharing.pendingSomeone": "所有者";
-    "sharing.settingsTitle": "共享";
-    "sharing.settingsDescription": "你共享的人如何获得访问权限。";
-    "sharing.requireCodeLabel": "共享给他人时要求核对安全码";
-    "sharing.requireCodeHint": "共享生效前，请通过可信渠道和对方核对显示的安全码，并确认一致。";
-    "sharing.requireCodeOffHint": "关闭后，新的共享立即生效。开启时创建、仍在等待的共享，要等你批准后才生效。";
-    "sharing.settingSaved": "已保存";
-    "sharing.settingSaveFailed": "无法保存这项设置。";
-    "sharing.settingLoadFailed": "无法读取你的共享设置。";
-    "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
-    "sharing.copyCode": "复制安全码";
     "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
     "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
     "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
@@ -17760,7 +17595,6 @@ declare const zhCN: {
     "auth.accountUsePassword": "使用密码";
     "auth.accountUseRecovery": "忘记密码？使用账户恢复码";
     "auth.accountDeviceSecurity": "账户密钥与浏览器";
-    "auth.accountSafetyCode": "你的安全码";
     "auth.accountBrowsers": "可访问设备的浏览器";
     "auth.accountCreated": "创建于 {{value1}}";
     "auth.accountLastSeen": "上次在线 {{value1}}";
@@ -18735,7 +18569,7 @@ declare const zhCN: {
     "admin.eventPasskeyRemoved": "移除通行密钥";
     "admin.eventShareCreated": "创建共享";
     "admin.eventShareRevoked": "撤销共享";
-    "admin.eventShareApproved": "以安全码批准共享";
+    "admin.eventShareApproved": "共享由所有者批准";
     "admin.eventSharedAccessLeft": "退出共享";
     "admin.eventRegistrationSubmitted": "提交注册";
     "admin.eventLoginKeyAdded": "开启密码登录";
@@ -19676,7 +19510,7 @@ declare const resources: {
         readonly "inbox.openDevices": "Manage sharing";
         readonly "inbox.kind.share_invite": "Share invitation";
         readonly "inbox.kind.grant_invite": "Access invitation";
-        readonly "inbox.kind.share_confirm": "Safety code check";
+        readonly "inbox.kind.share_confirm": "Share answer";
         readonly "inbox.kind.org_invite": "Organization invite";
         readonly "inbox.kind.org_invite_approve": "Member approval";
         readonly "inbox.kind.org_genesis": "First admin";
@@ -19685,24 +19519,27 @@ declare const resources: {
         readonly "inbox.kind.project_approval": "Project approval";
         readonly "inbox.status.pending": "Pending";
         readonly "inbox.status.accepted": "Accepted";
-        readonly "inbox.status.accepted_waiting_confirm": "Waiting for owner check";
         readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
         readonly "inbox.status.approved": "Approved";
         readonly "inbox.status.enrolled": "Ready";
         readonly "inbox.status.declined": "Declined";
         readonly "inbox.status.cancelled": "Cancelled";
         readonly "inbox.status.revoked": "Revoked";
+        readonly "inbox.status.joined": "Joined";
+        readonly "inbox.orgJoined": "{{actor}} joined “{{org}}”";
+        readonly "inbox.later": "Later";
+        readonly "inbox.closeNotice": "Close";
+        readonly "inbox.moreWaiting": {
+            readonly one: "{{count}} more is waiting";
+            readonly other: "{{count}} more are waiting";
+        };
         readonly "inbox.status.expired": "Expired";
         readonly "inbox.status.closed": "Closed";
         readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
-        readonly "inbox.shareConfirmFor": "Confirm safety code for {{actor}}";
-        readonly "inbox.shareConfirmOffline": "{{device}} must be online to sign this protected share.";
-        readonly "inbox.shareAcceptedWaitOwner": "Accepted. Share your safety code with {{owner}} so they can finish enabling access.";
         readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
         readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
         readonly "inbox.orgInviteAdminFrom": "{{actor}} invited you to join “{{org}}” as an admin";
         readonly "inbox.orgInviteAdminNoActor": "Invitation to join “{{org}}” as an admin";
-        readonly "inbox.orgInviteSafetyHint": "Compare {{actor}}'s safety code over a trusted channel before accepting.";
         readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
         readonly "inbox.orgInviteApproveAdminFor": "Approve {{actor}} joining “{{org}}” as an admin";
         readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
@@ -19735,13 +19572,11 @@ declare const resources: {
         readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
         readonly "inbox.fromActor": "From {{actor}}";
         readonly "inbox.onDevice": "On {{device}}";
-        readonly "inbox.waitingOwnerCheck": "Accepted · waiting for owner safety code check";
         readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
         readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
         readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
         readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
         readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
-        readonly "inbox.shareConfirmedFor": "Safety code of {{actor}} confirmed";
         readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
         readonly "inbox.accessRead": "View";
         readonly "inbox.accessControl": "Control";
@@ -19918,7 +19753,7 @@ declare const resources: {
         readonly "tour.sharing.access.title": "What they can do";
         readonly "tour.sharing.access.body": "View only watches; Collaborator can send messages and stop turns. Files can be off, read-only or read and edit. No share ever includes a terminal.";
         readonly "tour.sharing.submit.title": "Share";
-        readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share takes effect once you check the recipient's safety code; change or revoke it any time.";
+        readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share starts as soon as the recipient accepts it; change or revoke it any time.";
         readonly "tour.sharing.elsewhere.title": "Other ways to share";
         readonly "tour.sharing.elsewhere.body": "The link button makes a read-only page that needs no account; ⋯ in the workspace list shares a whole workspace, and the devices page shares a whole device and lists what others shared with you under Shared. Sharing needs Relay mode.";
         readonly "tour.more.automation.title": "Automation (read only)";
@@ -20815,11 +20650,7 @@ declare const resources: {
         readonly "orgs.invitedByAdmin": "{{name}} invited you to join {{org}} as an admin";
         readonly "orgs.invitationToAdmin": "Invitation to join {{org}} as an admin";
         readonly "orgs.adminInviteConsent": "Accepting means you agree to become an admin. You are one as soon as an admin approves.";
-        readonly "orgs.acceptLead": "Before you join, compare one admin's safety code with them, in person or over a channel you trust. Matching codes prove the relay shows you that admin's real account key.";
-        readonly "orgs.checkWhichAdmin": "Compare the code of";
-        readonly "orgs.adminCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not join, and tell them.";
-        readonly "orgs.acceptedWaiting": "You accepted, and your browser pinned the organization's admin list. An admin now compares your safety code with you; then you join.";
-        readonly "orgs.yourCodeForAdmins": "The admin who approves you compares this code with you.";
+        readonly "orgs.acceptedWaiting": "You accepted. An admin has to sign you onto the admin list; then you join.";
         readonly "orgs.decline": "Decline";
         readonly "orgs.declineTitle": "Decline the invitation to {{org}}?";
         readonly "orgs.declineBody": "An admin can invite you again later.";
@@ -20897,10 +20728,10 @@ declare const resources: {
         };
         readonly "orgs.removeMemberTitle": "Remove {{name}} from the organization?";
         readonly "orgs.removeMemberBody": "You sign revocations that end {{name}}'s project memberships on every attached device.";
-        readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Compare their new safety code before you add them to projects.";
-        readonly "orgs.memberCodeMismatch": "This safety code does not match the one {{name}} sees. Do not confirm it; their account may not be theirs.";
+        readonly "orgs.useNewKey": "Accept new key";
+        readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Accept the new key before you add them to projects.";
         readonly "orgs.invitations": "Invitations";
-        readonly "orgs.inviteLead": "An invitation reaches the account with this username or email. The answer is the same whether such an account exists, so nobody learns who has one here. Both sides then compare safety codes.";
+        readonly "orgs.inviteLead": "An invitation reaches the account with this username or email, and they join by accepting it. The answer is the same whether such an account exists, so nobody learns who has one here.";
         readonly "orgs.inviteWho": "Username or email";
         readonly "orgs.invitePlaceholder": "username or email";
         readonly "orgs.inviteAs": "Invite as";
@@ -20908,14 +20739,11 @@ declare const resources: {
         readonly "orgs.inviteSent": "Invitation sent to {{login}}, if that account exists. It waits in their Organizations.";
         readonly "orgs.invitationSent": "Waiting for them to accept";
         readonly "orgs.invitationAccepted": "Accepted, waiting for you";
-        readonly "orgs.approveLead": "{{name}} accepted. Compare their safety code with them; when it matches, they join as a member.";
-        readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Compare their safety code with them; when it matches, they join as an admin.";
-        readonly "orgs.inviteeCodeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not approve, and cancel the invitation.";
+        readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Approving signs them onto the admin list.";
         readonly "orgs.cancelInvitation": "Cancel invitation";
         readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
         readonly "orgs.cancelInvitationTitle": "Cancel the invitation of {{name}}?";
         readonly "orgs.cancelInvitationBody": "They can no longer accept it. You can invite them again.";
-        readonly "orgs.yourCodeForInvitees": "People you invite compare this code with you before they join.";
         readonly "orgs.leave": "Leave organization";
         readonly "orgs.leaveTitle": "Leave {{org}}?";
         readonly "orgs.leaveBody": "You leave every project of the organization. An admin must invite you again to come back.";
@@ -20958,13 +20786,13 @@ declare const resources: {
         readonly "orgs.audit.attachment_approved": "{{actor}} approved a member on their device in {{project}}";
         readonly "orgs.audit.other": "{{actor}}: {{event}}";
         readonly "orgs.error.failed": "That did not work. Try again.";
-        readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Compare the new safety code first.";
+        readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Accept the new key first.";
         readonly "orgs.error.admin_not_member": "Only a member whose key an admin confirmed can be an admin.";
         readonly "orgs.error.already_member": "This person is already a member.";
         readonly "orgs.error.genesis_signer_mismatch": "Only the first admin the relay operator named can sign the first admin list.";
         readonly "orgs.error.invitation_limit": "Too many invitations are waiting. Cancel some first.";
         readonly "orgs.error.last_admin": "The last admin cannot leave or step down. Make someone else admin first.";
-        readonly "orgs.error.member_unconfirmed": "Confirm this member's safety code first.";
+        readonly "orgs.error.member_unconfirmed": "Accept this member's account key first.";
         readonly "orgs.error.not_an_admin": "That key is not one of the organization's admins.";
         readonly "orgs.error.org_admin_required": "Only the organization's admins can do this.";
         readonly "orgs.error.org_awaiting_genesis": "The first admin has not signed the admin list yet.";
@@ -20977,11 +20805,9 @@ declare const resources: {
         readonly "orgs.error.project_name_taken": "Another project of this organization has that name.";
         readonly "orgs.error.recipient_account_missing": "This account has no account key.";
         readonly "orgs.error.revocation_limit": "This organization holds the most revocations a device accepts.";
-        readonly "orgs.error.roster_changed": "The organization's admins changed. Check their safety codes again.";
+        readonly "orgs.error.roster_changed": "The organization's admins changed. Try again.";
         readonly "orgs.error.roster_pin_mismatch": "The relay served an admin list that does not match the one you checked. Nothing was signed.";
         readonly "orgs.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
-        readonly "orgs.error.safety_code_mismatch": "The safety code does not match.";
-        readonly "orgs.error.safety_code_required": "Compare a safety code first.";
         readonly "orgs.error.stale_certificate": "A newer membership is already stored. Reload and try again.";
         readonly "orgs.error.org_signer_not_admin": "The signer is not an admin of the current admin list.";
         readonly "orgs.error.org_bad_signature": "A signature does not verify.";
@@ -21170,7 +20996,6 @@ declare const resources: {
         readonly "orgs.members.filterPending": "Pending";
         readonly "orgs.members.inviteButton": "Invite member";
         readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
-        readonly "orgs.members.showMyCode": "Show my safety code";
         readonly "orgs.members.noMatches": "No members match your filter.";
         readonly "orgs.members.pendingEmpty": "No pending invitations.";
         readonly "orgs.members.statusKeyChanged": "Key changed";
@@ -21206,12 +21031,6 @@ declare const resources: {
         readonly "orgs.settings.nameLabel": "Organization name";
         readonly "orgs.settings.saveName": "Save name";
         readonly "orgs.settings.saved": "Saved";
-        readonly "orgs.settings.securityTitle": "Security & verification";
-        readonly "orgs.settings.requireSafetyCode": "Require safety code verification for new members";
-        readonly "orgs.settings.requireSafetyCodeHint": "Both the invitee and an approving admin must compare safety codes before joining.";
-        readonly "orgs.settings.safetyCodeReadOnlyOn": "Safety code verification is required for new invitations.";
-        readonly "orgs.settings.safetyCodeReadOnlyOff": "Safety code verification is optional for new invitations.";
-        readonly "orgs.settings.mySafetyCodeTitle": "Your account safety code";
         readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
         readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
         readonly "orgs.settings.dangerTitle": "Danger zone";
@@ -22350,9 +22169,6 @@ declare const resources: {
         readonly "workbench.chooseADevice": "Choose a device";
         readonly "sharing.stopSharingConfirm": "Stop sharing {{device}} with {{name}}? They will lose this access.";
         readonly "sharing.stopSharing": "Stop sharing";
-        readonly "sharing.codeDisagrees": "They do not match";
-        readonly "sharing.codeAgrees": "They match, confirm";
-        readonly "sharing.confirmCodeWith": "Confirm with {{name}} that the safety code they see matches this one.";
         readonly "sharing.open": "Open";
         readonly "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor offline — reconnect the device to open";
         readonly "sharing.supervisorStatusUnavailable": "Supervisor status unavailable";
@@ -22528,10 +22344,9 @@ declare const resources: {
         readonly "sharing.recipientTofu": "Owner account key trusted on first use; device certificate verified with it. Compare an invite with the owner for stronger verification.";
         readonly "sharing.granteeConnectionPinned": "Encrypted shared connection · invited owner account verified";
         readonly "sharing.granteeConnectionTofu": "Encrypted shared connection · owner account trusted on first use";
-        readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}\nAccount key safety code: {{value6}}";
+        readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}";
         readonly "sharing.noExpiry": "No expiry";
         readonly "sharing.signReviewed": "Confirm to sign these permissions.";
-        readonly "sharing.acknowledgeUnverified": "Recipient not verified. I understand that this account key may belong to someone else and still want to sign these permissions.";
         readonly "sharing.signCancelled": "Grant signing cancelled. No device permissions were changed.";
         readonly "sharing.rowAltered": "The relay returned permissions that differ from your choices. No device grant was signed.";
         readonly "sharing.confirmInviteHelp": "Compare this device and owner account key with the owner before accepting. The device certificate must verify with that account key. A verified certificate for your own account takes precedence over invite pins.";
@@ -22541,17 +22356,14 @@ declare const resources: {
         readonly "sharing.reviewGrantTitle": "Review device grant";
         readonly "sharing.protectedOnline": "A protected device must be online to create, update or revoke shared access. Reconnect the device and sign in to your account.";
         readonly "sharing.recipientNeedsAccount": "The recipient must secure their account before a protected device can honor this share.";
-        readonly "sharing.accountNotConfigured": "Secure your account to see its safety code.";
         readonly "sharing.inviteOwnerKey": "Owner account key: {{value1}}";
-        readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key or recipient safety code through another channel.";
+        readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key through another channel.";
         readonly "sharing.deviceCertificateInvalid": "The protected device certificate is missing or invalid. Reconnect the device and ask the owner to check its protection before continuing.";
         readonly "sharing.reviewDifference": "Before (current device grant): {{value1}}\nAfter (dialog permissions): {{value2}}";
         readonly "sharing.dialogIncomplete": "The edit dialog did not provide every permission and target. Reopen the dialog before signing.";
         readonly "sharing.reviewChanges": "Changed fields (before → after): {{value1}}";
         readonly "sharing.reviewLead": "Allow {{recipient}} to use {{device}}";
         readonly "sharing.reviewRecipient": "Recipient";
-        readonly "sharing.reviewVerified": "Verified";
-        readonly "sharing.reviewUnverified": "Not verified";
         readonly "sharing.reviewDevice": "Device";
         readonly "sharing.reviewScope": "Scope";
         readonly "sharing.scopeAllWorkspaces": "The whole device, all workspaces";
@@ -22567,8 +22379,6 @@ declare const resources: {
         readonly "sharing.allowed": "Allowed";
         readonly "sharing.notAllowed": "Not allowed";
         readonly "sharing.reviewExpiry": "Expires";
-        readonly "sharing.reviewSafetyCode": "Safety code";
-        readonly "sharing.reviewSafetyCodeHint": "Check that the recipient sees the same code.";
         readonly "sharing.reviewChangesTitle": "Changes";
         readonly "sharing.reviewTechnical": "Signed content (technical details)";
         readonly "sharing.signAndShare": "Sign and share";
@@ -22628,7 +22438,6 @@ declare const resources: {
         readonly "sharing.attentionMissing": "Can't open: not signed on device";
         readonly "sharing.attentionDifferent": "Old permissions on device";
         readonly "sharing.attentionChanged": "Recipient's key changed";
-        readonly "sharing.attentionUnverified": "Safety code not checked";
         readonly "sharing.sharedCountPeople": "{{count}} shares · {{people}} people";
         readonly "sharing.peopleWhoShared": "People who share with you";
         readonly "sharing.peopleIShareWith": "People you share with";
@@ -22643,56 +22452,23 @@ declare const resources: {
         readonly "sharing.leaveDescription": "You will no longer have access to “{{name}}” ({{scope}}), shared with you by {{owner}}. To use it again, {{owner}} has to share it again.";
         readonly "sharing.leaving": "Leaving…";
         readonly "sharing.unableToLeave": "Could not leave this share.";
-        readonly "sharing.attentionPending": "Waiting for safety code";
-        readonly "sharing.statePendingTitle": "Waiting for {{name}}'s safety code";
-        readonly "sharing.statePendingText": "{{name}} can't open this yet. When they open it, Pockymoe shows them their safety code. Compare it with the code below over a trusted channel before confirming.";
-        readonly "sharing.statePendingNoAccount": "{{name}} has not secured their account yet, so they have no safety code. Once they sign in and set a password, opening the share shows them their code.";
         readonly "sharing.stateMissingTitle": "{{name}} can't open this now";
         readonly "sharing.stateMissingText": "{{device}} is protected and only accepts shares you signed for it. This one has no signature on the device yet, for example because you shared it before protecting the device.";
         readonly "sharing.stateDifferentTitle": "{{device}} still has the old permissions";
         readonly "sharing.stateDifferentText": "{{name}} gets the permissions you signed before until you sign the current ones.";
         readonly "sharing.stateChangedTitle": "{{name}}'s account key changed";
-        readonly "sharing.stateChangedText": "{{name}} reset their account, or the relay replaced their key. {{device}} refuses them until you check their new safety code and sign again.";
-        readonly "sharing.stateUnverifiedTitle": "Safety code not checked";
-        readonly "sharing.stateUnverifiedText": "{{name}} can already open this. Compare the code below with the code they see over a trusted channel to confirm this is their account.";
-        readonly "sharing.stateVerified": "Safety code checked";
+        readonly "sharing.stateChangedText": "{{name}} started their account over, so {{device}} refuses them until you sign this share for their new key.";
         readonly "sharing.stateNoAccount": "{{name}} has not secured their account, so a protected device cannot accept this share yet.";
-        readonly "sharing.approveWithCode": "Check and approve";
-        readonly "sharing.checkCode": "Check code";
+        readonly "sharing.signFailed": "Could not sign this share.";
+        readonly "sharing.acceptedOpening": "Accepted. Opening…";
         readonly "sharing.signOntoDevice": "Sign onto device";
         readonly "sharing.signCurrentPermissions": "Sign current permissions";
-        readonly "sharing.approveWithoutCode": "Approve without a code";
-        readonly "sharing.codeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not confirm, and stop sharing.";
-        readonly "sharing.codeChecked": "Code matches";
-        readonly "sharing.checkOffHint": "Turn this check off in Account settings.";
-        readonly "sharing.approveFailed": "Could not approve this share.";
-        readonly "sharing.incomingPending": "Waiting for {{name}} to confirm";
-        readonly "sharing.showMyCode": "Show my code";
-        readonly "sharing.incomingPendingText": "{{name}} must confirm your safety code before you can open this.";
-        readonly "sharing.pendingPageTitle": "Waiting for {{name}} to confirm";
         readonly "sharing.pendingWhatThread": "{{owner}} shared the thread “{{title}}” on {{device}} with you.";
         readonly "sharing.pendingWhatWorkspace": "{{owner}} shared the workspace “{{title}}” on {{device}} with you.";
         readonly "sharing.pendingWhatDevice": "{{owner}} shared the device {{device}} with you.";
-        readonly "sharing.pendingYourCode": "Your safety code";
-        readonly "sharing.pendingExplain": "Before you can open it, {{owner}} has to confirm this code. Send it to {{owner}} another way: a chat, an email or in person.";
-        readonly "sharing.pendingWaiting": "This page opens the share as soon as {{owner}} confirms.";
-        readonly "sharing.pendingShareCode": "Send code";
-        readonly "sharing.pendingShareText": "My Pockymoe safety code: {{code}}";
-        readonly "sharing.pendingConfirmed": "Confirmed. Opening…";
         readonly "sharing.pendingGone": "This share is no longer available. {{owner}} may have revoked it.";
-        readonly "sharing.pendingNoAccount": "You don't have a safety code yet. Secure your account in Account settings first.";
         readonly "sharing.pendingBack": "Back to Sharing";
         readonly "sharing.pendingSomeone": "The owner";
-        readonly "sharing.settingsTitle": "Sharing";
-        readonly "sharing.settingsDescription": "How people you share with get access.";
-        readonly "sharing.requireCodeLabel": "Require safety code check for people I share with";
-        readonly "sharing.requireCodeHint": "Before access starts, compare the displayed safety code with the recipient over a trusted channel and confirm they match.";
-        readonly "sharing.requireCodeOffHint": "Off: new shares start at once. Shares made with the check on keep waiting until you approve them.";
-        readonly "sharing.settingSaved": "Saved";
-        readonly "sharing.settingSaveFailed": "Could not save this setting.";
-        readonly "sharing.settingLoadFailed": "Could not load your sharing settings.";
-        readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
-        readonly "sharing.copyCode": "Copy safety code";
         readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
         readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
         readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
@@ -25867,7 +25643,6 @@ declare const resources: {
         readonly "auth.accountUsePassword": "Use your password";
         readonly "auth.accountUseRecovery": "Forgot password? Use your account recovery code";
         readonly "auth.accountDeviceSecurity": "Account key and browsers";
-        readonly "auth.accountSafetyCode": "Your safety code";
         readonly "auth.accountBrowsers": "Browsers with device access";
         readonly "auth.accountCreated": "Created {{value1}}";
         readonly "auth.accountLastSeen": "Last seen {{value1}}";
@@ -26842,7 +26617,7 @@ declare const resources: {
         readonly "admin.eventPasskeyRemoved": "Removed a passkey";
         readonly "admin.eventShareCreated": "Shared";
         readonly "admin.eventShareRevoked": "Revoked a share";
-        readonly "admin.eventShareApproved": "Share approved with the safety code";
+        readonly "admin.eventShareApproved": "Share approved by its owner";
         readonly "admin.eventSharedAccessLeft": "Left a share";
         readonly "admin.eventRegistrationSubmitted": "Asked to register";
         readonly "admin.eventLoginKeyAdded": "Added password sign-in";
@@ -27769,24 +27544,27 @@ declare const resources: {
         "inbox.kind.project_approval": string;
         "inbox.status.pending": string;
         "inbox.status.accepted": string;
-        "inbox.status.accepted_waiting_confirm": string;
         "inbox.status.accepted_waiting_approval": string;
         "inbox.status.approved": string;
         "inbox.status.enrolled": string;
         "inbox.status.declined": string;
         "inbox.status.cancelled": string;
         "inbox.status.revoked": string;
+        "inbox.status.joined": string;
+        "inbox.orgJoined": string;
+        "inbox.later": string;
+        "inbox.closeNotice": string;
+        "inbox.moreWaiting": {
+            one: string;
+            other: string;
+        };
         "inbox.status.expired": string;
         "inbox.status.closed": string;
         "inbox.shareInviteFrom": string;
-        "inbox.shareConfirmFor": string;
-        "inbox.shareConfirmOffline": string;
-        "inbox.shareAcceptedWaitOwner": string;
         "inbox.orgInviteFrom": string;
         "inbox.orgInviteNoActor": string;
         "inbox.orgInviteAdminFrom": string;
         "inbox.orgInviteAdminNoActor": string;
-        "inbox.orgInviteSafetyHint": string;
         "inbox.orgInviteApproveFor": string;
         "inbox.orgInviteApproveAdminFor": string;
         "inbox.orgGenesisTitle": string;
@@ -27819,13 +27597,11 @@ declare const resources: {
         "inbox.projectDeclineConfirmBody": string;
         "inbox.fromActor": string;
         "inbox.onDevice": string;
-        "inbox.waitingOwnerCheck": string;
         "inbox.waitingAdminApproval": string;
         "inbox.unlockAccountHint": string;
         "inbox.shareStartedTitle": string;
         "inbox.shareAcceptedBy": string;
         "inbox.shareDeclinedBy": string;
-        "inbox.shareConfirmedFor": string;
         "inbox.orgAdminInviteAnswered": string;
         "inbox.accessRead": string;
         "inbox.accessControl": string;
@@ -28002,7 +27778,7 @@ declare const resources: {
         "tour.sharing.access.title": "给什么权限";
         "tour.sharing.access.body": "「只读」只能看；「协作者」可以发消息、停止回合。文件可以不给、只读或读写。共享出去的权限都不包含终端。";
         "tour.sharing.submit.title": "确认共享";
-        "tour.sharing.submit.body": "在样例里提交只会记在这个页面。真实共享要等你核对对方的安全码后才生效，之后可随时修改或撤销。";
+        "tour.sharing.submit.body": "在示例中，提交只停留在这个页面。真正的共享在对方接受后立即生效；你随时可以修改或撤销。";
         "tour.sharing.elsewhere.title": "其他共享方式";
         "tour.sharing.elsewhere.body": "链接按钮生成只读网页，不需要对方有账号；工作区列表的 ⋯ 可共享整个工作区，设备页可共享整台设备，别人共享给你的在设备页的「共享」里。共享需要 Relay 模式。";
         "tour.more.automation.title": "自动化（只读）";
@@ -30726,23 +30502,7 @@ declare const resources: {
             one: string;
             other: string;
         };
-        "orgs.acceptLead": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.checkWhichAdmin": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.adminCodeMismatch": string | {
-            one: string;
-            other: string;
-        };
         "orgs.acceptedWaiting": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.yourCodeForAdmins": string | {
             one: string;
             other: string;
         };
@@ -31018,11 +30778,11 @@ declare const resources: {
             one: string;
             other: string;
         };
-        "orgs.memberKeyChanged": string | {
+        "orgs.useNewKey": string | {
             one: string;
             other: string;
         };
-        "orgs.memberCodeMismatch": string | {
+        "orgs.memberKeyChanged": string | {
             one: string;
             other: string;
         };
@@ -31062,15 +30822,7 @@ declare const resources: {
             one: string;
             other: string;
         };
-        "orgs.approveLead": string | {
-            one: string;
-            other: string;
-        };
         "orgs.approveLeadAdmin": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.inviteeCodeMismatch": string | {
             one: string;
             other: string;
         };
@@ -31087,10 +30839,6 @@ declare const resources: {
             other: string;
         };
         "orgs.cancelInvitationBody": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.yourCodeForInvitees": string | {
             one: string;
             other: string;
         };
@@ -31347,14 +31095,6 @@ declare const resources: {
             other: string;
         };
         "orgs.error.roster_below_pin": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.error.safety_code_mismatch": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.error.safety_code_required": string | {
             one: string;
             other: string;
         };
@@ -32026,10 +31766,6 @@ declare const resources: {
             one: string;
             other: string;
         };
-        "orgs.members.showMyCode": string | {
-            one: string;
-            other: string;
-        };
         "orgs.members.noMatches": string | {
             one: string;
             other: string;
@@ -32155,30 +31891,6 @@ declare const resources: {
             other: string;
         };
         "orgs.settings.saved": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.settings.securityTitle": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.settings.requireSafetyCode": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.settings.requireSafetyCodeHint": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.settings.safetyCodeReadOnlyOn": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.settings.safetyCodeReadOnlyOff": string | {
-            one: string;
-            other: string;
-        };
-        "orgs.settings.mySafetyCodeTitle": string | {
             one: string;
             other: string;
         };
@@ -33347,9 +33059,6 @@ declare const resources: {
         "workbench.chooseADevice": "选择设备";
         "sharing.stopSharingConfirm": "停止与 {{name}} 共享 {{device}}？对方将失去这项访问权限。";
         "sharing.stopSharing": "停止共享";
-        "sharing.codeDisagrees": "不一致";
-        "sharing.codeAgrees": "一致，确认";
-        "sharing.confirmCodeWith": "请和 {{name}} 确认，对方看到的安全码与这里一致";
         "sharing.open": "打开";
         "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor 离线，请重新连接设备后打开";
         "sharing.supervisorStatusUnavailable": "Supervisor 状态不可用";
@@ -33525,10 +33234,9 @@ declare const resources: {
         "sharing.recipientTofu": "所有者账户密钥按首次使用信任，设备证书已通过该密钥验证。请与所有者核对邀请以获得更强的验证。";
         "sharing.granteeConnectionPinned": "加密共享连接 · 邀请的所有者账户已验证";
         "sharing.granteeConnectionTofu": "加密共享连接 · 所有者账户按首次使用信任";
-        "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}\n账户密钥安全码：{{value6}}";
+        "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}";
         "sharing.noExpiry": "永不过期";
         "sharing.signReviewed": "确认后将签署以上权限。";
-        "sharing.acknowledgeUnverified": "接收人尚未验证。我理解此账户密钥可能属于他人，并仍希望签署以上权限。";
         "sharing.signCancelled": "已取消授权签名，设备权限未变更。";
         "sharing.rowAltered": "中继返回的权限与你的选择不符，未签署设备授权。";
         "sharing.confirmInviteHelp": "接受前，请与所有者核对设备和所有者账户密钥。设备证书必须通过该账户密钥验证。已验证的本账户设备证书优先于邀请固定的密钥。";
@@ -33538,17 +33246,14 @@ declare const resources: {
         "sharing.reviewGrantTitle": "核对设备授权";
         "sharing.protectedOnline": "受保护设备必须在线才能创建、更新或撤销共享访问。请重新连接设备并登录账户。";
         "sharing.recipientNeedsAccount": "接收人必须先完成账户安全设置，受保护设备才能接受此共享。";
-        "sharing.accountNotConfigured": "完成账户安全设置后即可查看安全码。";
         "sharing.inviteOwnerKey": "所有者账户密钥：{{value1}}";
-        "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥或接收人的安全码。";
+        "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥。";
         "sharing.deviceCertificateInvalid": "受保护设备的证书缺失或无效。请重新连接设备，并联系所有者检查设备保护后再继续。";
         "sharing.reviewDifference": "修改前（设备当前授权）：{{value1}}\n修改后（对话框中的权限）：{{value2}}";
         "sharing.dialogIncomplete": "编辑对话框未提供完整的权限和目标。请重新打开对话框后再签名。";
         "sharing.reviewChanges": "变更字段（修改前 → 修改后）：{{value1}}";
         "sharing.reviewLead": "允许 {{recipient}} 使用 {{device}}";
         "sharing.reviewRecipient": "接收人";
-        "sharing.reviewVerified": "已验证";
-        "sharing.reviewUnverified": "未验证";
         "sharing.reviewDevice": "设备";
         "sharing.reviewScope": "范围";
         "sharing.scopeAllWorkspaces": "整台设备，所有工作区";
@@ -33564,8 +33269,6 @@ declare const resources: {
         "sharing.allowed": "允许";
         "sharing.notAllowed": "不允许";
         "sharing.reviewExpiry": "到期";
-        "sharing.reviewSafetyCode": "安全码";
-        "sharing.reviewSafetyCodeHint": "确认接收人看到的安全码与此一致。";
         "sharing.reviewChangesTitle": "变更";
         "sharing.reviewTechnical": "签名内容（技术详情）";
         "sharing.signAndShare": "签署并共享";
@@ -33625,7 +33328,6 @@ declare const resources: {
         "sharing.attentionMissing": "无法打开：设备上未签名";
         "sharing.attentionDifferent": "设备上仍是旧权限";
         "sharing.attentionChanged": "对方账号密钥已更换";
-        "sharing.attentionUnverified": "安全码未核对";
         "sharing.sharedCountPeople": "{{count}} 项 · {{people}} 人";
         "sharing.peopleWhoShared": "与你共享的人";
         "sharing.peopleIShareWith": "你共享给的人";
@@ -33640,56 +33342,23 @@ declare const resources: {
         "sharing.leaveDescription": "你将不再能访问 {{owner}} 共享给你的{{scope}}「{{name}}」。之后如需再次访问，需要 {{owner}} 重新共享。";
         "sharing.leaving": "正在放弃…";
         "sharing.unableToLeave": "无法放弃这项共享。";
-        "sharing.attentionPending": "等待安全码";
-        "sharing.statePendingTitle": "等待 {{name}} 的安全码";
-        "sharing.statePendingText": "{{name}} 现在还打不开。对方打开时，Pockymoe 会显示对方的安全码。请通过可信渠道核对下面的代码，再确认一致。";
-        "sharing.statePendingNoAccount": "{{name}} 还没有完成账号安全设置，所以还没有安全码。对方登录并设置密码后，打开这个共享就能看到安全码。";
         "sharing.stateMissingTitle": "{{name}} 现在打不开";
         "sharing.stateMissingText": "{{device}} 受保护，只接受你为它签名的共享。这个共享在设备上还没有签名，例如它是在设备受保护之前共享的。";
         "sharing.stateDifferentTitle": "{{device}} 上仍是旧权限";
         "sharing.stateDifferentText": "在你签名当前权限之前，{{name}} 仍按你之前签名的权限访问。";
         "sharing.stateChangedTitle": "{{name}} 的账号密钥已更换";
-        "sharing.stateChangedText": "{{name}} 重置了账号，或者 relay 替换了他的密钥。核对他的新安全码并重新签名之前，{{device}} 会拒绝他。";
-        "sharing.stateUnverifiedTitle": "安全码未核对";
-        "sharing.stateUnverifiedText": "{{name}} 已经可以打开。请通过可信渠道核对下面的代码与对方看到的一致，确认这个账号确实是对方的。";
-        "sharing.stateVerified": "安全码已核对";
+        "sharing.stateChangedText": "{{name}} 重新开始了账号。你为新密钥签名之前，{{device}} 会拒绝对方。";
         "sharing.stateNoAccount": "{{name}} 还没有完成账号安全设置，受保护的设备暂时无法接受这个共享。";
-        "sharing.approveWithCode": "核对并批准";
-        "sharing.checkCode": "核对安全码";
+        "sharing.signFailed": "无法为这个共享签名。";
+        "sharing.acceptedOpening": "已接受，正在打开…";
         "sharing.signOntoDevice": "签名到设备";
         "sharing.signCurrentPermissions": "签名当前权限";
-        "sharing.approveWithoutCode": "不核对直接批准";
-        "sharing.codeMismatch": "这个安全码与 {{name}} 看到的不一致。对方的密钥可能被替换了：不要确认，并停止共享。";
-        "sharing.codeChecked": "安全码一致";
-        "sharing.checkOffHint": "可以在账号设置里关闭这项核对。";
-        "sharing.approveFailed": "无法批准这个共享。";
-        "sharing.incomingPending": "等待 {{name}} 确认";
-        "sharing.showMyCode": "查看我的安全码";
-        "sharing.incomingPendingText": "{{name}} 确认你的安全码之后，你才能打开。";
-        "sharing.pendingPageTitle": "等待 {{name}} 确认";
         "sharing.pendingWhatThread": "{{owner}} 把 {{device}} 上的线程“{{title}}”共享给了你。";
         "sharing.pendingWhatWorkspace": "{{owner}} 把 {{device}} 上的工作区“{{title}}”共享给了你。";
         "sharing.pendingWhatDevice": "{{owner}} 把设备 {{device}} 共享给了你。";
-        "sharing.pendingYourCode": "你的安全码";
-        "sharing.pendingExplain": "打开之前，{{owner}} 需要确认这个安全码。请通过其他方式发给 {{owner}}：聊天、邮件或当面告诉他。";
-        "sharing.pendingWaiting": "{{owner}} 确认后，这个页面会自动打开共享。";
-        "sharing.pendingShareCode": "发送安全码";
-        "sharing.pendingShareText": "我的 Pockymoe 安全码：{{code}}";
-        "sharing.pendingConfirmed": "已确认，正在打开…";
         "sharing.pendingGone": "这个共享已不可用，{{owner}} 可能已撤销。";
-        "sharing.pendingNoAccount": "你还没有安全码。请先在账号设置里完成账号安全设置。";
         "sharing.pendingBack": "返回共享";
         "sharing.pendingSomeone": "所有者";
-        "sharing.settingsTitle": "共享";
-        "sharing.settingsDescription": "你共享的人如何获得访问权限。";
-        "sharing.requireCodeLabel": "共享给他人时要求核对安全码";
-        "sharing.requireCodeHint": "共享生效前，请通过可信渠道和对方核对显示的安全码，并确认一致。";
-        "sharing.requireCodeOffHint": "关闭后，新的共享立即生效。开启时创建、仍在等待的共享，要等你批准后才生效。";
-        "sharing.settingSaved": "已保存";
-        "sharing.settingSaveFailed": "无法保存这项设置。";
-        "sharing.settingLoadFailed": "无法读取你的共享设置。";
-        "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
-        "sharing.copyCode": "复制安全码";
         "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
         "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
         "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
@@ -36864,7 +36533,6 @@ declare const resources: {
         "auth.accountUsePassword": "使用密码";
         "auth.accountUseRecovery": "忘记密码？使用账户恢复码";
         "auth.accountDeviceSecurity": "账户密钥与浏览器";
-        "auth.accountSafetyCode": "你的安全码";
         "auth.accountBrowsers": "可访问设备的浏览器";
         "auth.accountCreated": "创建于 {{value1}}";
         "auth.accountLastSeen": "上次在线 {{value1}}";
@@ -37839,7 +37507,7 @@ declare const resources: {
         "admin.eventPasskeyRemoved": "移除通行密钥";
         "admin.eventShareCreated": "创建共享";
         "admin.eventShareRevoked": "撤销共享";
-        "admin.eventShareApproved": "以安全码批准共享";
+        "admin.eventShareApproved": "共享由所有者批准";
         "admin.eventSharedAccessLeft": "退出共享";
         "admin.eventRegistrationSubmitted": "提交注册";
         "admin.eventLoginKeyAdded": "开启密码登录";

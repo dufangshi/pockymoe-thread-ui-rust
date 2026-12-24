@@ -34,10 +34,10 @@ export interface ThreadGraphWorkspacePanelProps {
   settingsContent?: ReactNode;
   activeView?: 'chat' | 'shell';
   features?: ThreadGraphWorkspaceFeatures;
-  focusPathRequest?: { path: string; line?: number; requestId: number } | null;
+  focusPathRequest?: { path: string; line?: number; requestId: number; refresh?: boolean; source?: boolean } | null;
   /** The workspace-relative path of the file being read, or null. */
   onActiveFileChange?: (relativePath: string | null) => void;
-  renderPreview?: ((content: ReactNode, path: string | null) => ReactNode) | undefined;
+  renderPreview?: ((content: ReactNode, path: string | null, html?: { source: string; edit?: (text: string) => void }) => ReactNode) | undefined;
 }
 
 export type WorkspaceTab =

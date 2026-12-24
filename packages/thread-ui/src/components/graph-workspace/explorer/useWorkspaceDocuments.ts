@@ -52,16 +52,20 @@ export function useWorkspaceDocuments(
     };
   }, []);
   const load = useCallback(
-    async (path: string, signal?: AbortSignal) => {
+    async (path: string, signal?: AbortSignal, refresh = false) => {
       if (!adapter?.readDocument) return null;
       const existing = documents.get(path);
-      if (existing) return existing.snapshot;
+      if (existing && (!refresh || isProtected(existing) || existing.editing)) return existing.snapshot;
       const snapshot = await adapter.readDocument({
         ...identity,
         path,
         signal,
       });
       if (signal?.aborted) return null;
+      if (existing && existing === documents.get(path) && !existing.editing && !isProtected(existing)) {
+        documents.delete(path);
+        window.dispatchEvent(new CustomEvent('workspace-model-release', { detail: existing.key }));
+      }
       // Resolve concurrent reads without replacing a newly edited draft.
       if (!documents.has(path)) {
         const all = [...documentStores.values()].flatMap((store) =>

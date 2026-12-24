@@ -50,7 +50,7 @@ export function GraphWorkspaceExplorer({
   artifacts: ThreadArtifactDto[];
   plugins: PluginContextValue;
   status: AgentRuntimeStatusDto | null;
-  focusPathRequest?: { path: string; line?: number; requestId: number } | null;
+  focusPathRequest?: ThreadGraphWorkspacePanelProps['focusPathRequest'];
   workspaceAdapter?: ThreadWorkspaceAdapter | null;
   onActiveFileChange?: (relativePath: string | null) => void;
   renderPreview?: ThreadGraphWorkspacePanelProps['renderPreview'];
@@ -218,6 +218,9 @@ export function GraphWorkspaceExplorer({
     return () => { ++scrollRestoreGenerationRef.current; };
   }, [focusPathRequest]);
   const pendingExplorerScrollRestoreRef = useRef<number | null>(null);
+  const request = focusPathRequest && selectedFilePath &&
+    (relativeWorkspacePath(focusPathRequest.path, detail.workspace.absPath) ?? focusPathRequest.path) === selectedFilePath
+    ? focusPathRequest : null;
   const {
     downloadOnly,
     downloadReason,
@@ -228,6 +231,7 @@ export function GraphWorkspaceExplorer({
     previewFile,
     previewLoading,
   } = useWorkspaceFilePreview({
+    revision: request?.refresh ? request.requestId : 0,
     activeNode,
     adapter: workspaceAdapter,
     identity: workspaceIdentity,
@@ -521,6 +525,7 @@ export function GraphWorkspaceExplorer({
 
   const viewerPanel = (
     <GraphWorkspacePreviewPane
+      sourceRequest={request?.source ? request.requestId : 0}
       renderPreview={renderPreview}
       mobileNavigation={isMobileViewport}
       readingPositions={readingPositions}

@@ -215,6 +215,8 @@ export {
 
 export type { WorkspaceDocumentSnapshot, WorkspaceDocumentSaveInput, WorkspaceSaveReceipt } from "./adapters";
 export { confirmWorkspaceDocumentLeave, getDirtyWorkspaceDocumentCount, approveWorkspaceDocumentUnloadOnce, prepareWorkspaceDocumentUnloadApproval, revokeWorkspaceDocumentUnloadApproval } from "./components/graph-workspace/explorer/workspaceDocuments";
+export { GraphHtmlPreview } from './components/graph-workspace/GraphHtmlPreview';
+export { buildComposerAttachmentDrafts, resolveModelSupportsImages } from './components/composer/composerUtils';
 export { closeFilesPatch, openFilesPatch, splitShown, useWorkbenchPresentation } from "./components/workbench/presentation";
 export type { WorkbenchPresentation, ReferenceMode } from "./components/workbench/presentation";
 export type { WorkbenchInspector, WorkbenchPanelsOptions } from "./components/workbench/WorkbenchPanels";

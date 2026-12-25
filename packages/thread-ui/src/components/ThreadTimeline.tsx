@@ -78,6 +78,7 @@ export interface ThreadTimelineProps {
   threadRunning?: boolean;
   backgroundAgentCount?: number;
   renderTurnNotification?: ((turnId: string) => React.ReactNode) | undefined;
+  renderDeliveries?: ((turnId: string | null) => React.ReactNode) | undefined;
   backendProgress?: { turnId: string; receivedAt: string } | null;
   livePlan?: {
     turnId: string;
@@ -328,6 +329,7 @@ function ThreadTimelineComponent({
   threadRunning = false,
   backgroundAgentCount = 0,
   renderTurnNotification,
+  renderDeliveries,
   pendingSteers = [],
   livePlan = null,
   liveItems = null,
@@ -1011,6 +1013,7 @@ function ThreadTimelineComponent({
     navigateToTurn(target);
   }, [previousTurnScrollRequestKey, nextTurnScrollRequestKey, findTurn, scrollContainerRef, hiddenCount, loadingEarlier, handleLoadEarlierClick, navigateToTurn]);
   const peerGroups = groupPeerWorkTurns(visibleTurns, new Set(harnessSwitches.map(entry => entry.afterTurnId).filter((id): id is string => Boolean(id))));
+  const unassignedDeliveries = renderDeliveries?.(null);
   const renderPeerWork = (turn: ThreadTurnDto, omitAgentId?: string) => {
     // Hydrate the wake envelope without freezing live status or billing at
     // the time its details were opened.
@@ -1209,7 +1212,7 @@ function ThreadTimelineComponent({
             </div>
           )}
 
-          {turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && (
+          {turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && !unassignedDeliveries && (
             // The same centered empty state as an unselected workspace.
             <div className="thread-graph-empty-state is-new-thread px-3 py-8 text-sm sm:px-5" role="status">
               <MessageSquare aria-hidden="true" />
@@ -1252,8 +1255,10 @@ function ThreadTimelineComponent({
                   <TranscriptAgentProvider agent={transcriptAgentFor(turn)}>
                     {peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations)}
                   </TranscriptAgentProvider>
+                  {renderDeliveries?.(turn.id)}
                   {harnessSwitches.filter(entry => entry.afterTurnId === turn.id || continuations.some(child => child.id === entry.afterTurnId)).map(entry => <HarnessSwitchDivider key={entry.id} entry={entry} turn={turn} describeModel={describeHandoffModel} />)}
                   {continuations.map(child => <div key={`peer-requests:${child.id}`}>
+                    {renderDeliveries?.(child.id)}
                     {(activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? <ActivityNoteSection
                       notes={activityNoteAnchors.beforeTurnId.get(child.id) ?? []} onOpenThread={onOpenThread} onOpenLinkedThread={openLinkedThread} /> : null}
                     {(requestEntryAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? <RequestEntrySection
@@ -1504,6 +1509,7 @@ function ThreadTimelineComponent({
             </div>
           )}
 
+          {unassignedDeliveries}
           <div
             ref={tailSentinelRef}
             aria-hidden="true"

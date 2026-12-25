@@ -558,6 +558,7 @@ function MissingLinkedFile({ path }: { path: string }) {
 
 export function GraphWorkspacePreviewPane({
   renderPreview,
+  sourceRequest = 0,
   activeFilePath,
   dirtyFilePaths = new Set(),
   error,
@@ -597,6 +598,7 @@ export function GraphWorkspacePreviewPane({
 }: {
   activeFilePath?: string | null;
   renderPreview?: ThreadGraphWorkspacePanelProps['renderPreview'];
+  sourceRequest?: number;
   dirtyFilePaths?: ReadonlySet<string>;
   error?: string | null;
   /** A linked file or folder that is not on this device. */
@@ -718,8 +720,8 @@ export function GraphWorkspacePreviewPane({
   }, []);
 
   useEffect(() => {
-    setFileView('preview'); setShowConflict(true); setDiffMode('draftDisk'); setActionsOpen(false);
-  }, [activeNode?.path]);
+    setFileView(sourceRequest ? 'source' : 'preview'); setShowConflict(true); setDiffMode('draftDisk'); setActionsOpen(false);
+  }, [activeNode?.path, sourceRequest]);
   useEffect(() => {
     if (!actionsOpen) return;
     const escape = (event: KeyboardEvent) => {
@@ -878,7 +880,15 @@ export function GraphWorkspacePreviewPane({
       : imageUrl ? <WorkspaceImagePreview key={imageUrl} src={imageUrl} alt={node.path || node.name} />
       : pdfUrl ? <WorkspacePdfPreview key={pdfUrl} src={pdfUrl} node={node} />
       : previewFile?.path === node.path ? renderedDocument : null;
-    return <>{failureMarks}{renderPreview(visual, node?.path ?? null)}</>;
+    const html = isHtmlFile && previewFile && !previewFile.truncated && previewFile.path === node?.path && !previewLoading ? {
+      source: content,
+      ...(canEditFile && document?.phase === 'clean' ? {edit: (text: string) => {
+        if (documents?.documents.get(previewFile.path) !== document) return;
+        setDraftContent(text);
+        setEditing(true);
+      }} : {}),
+    } : undefined;
+    return <>{failureMarks}{renderPreview(visual, node?.path ?? null, html)}</>;
   }
   const fileHeaderShown = fileTabs.length === 0 || Boolean(onCloseFileTab && onSelectFileTab);
   // Editing is one labelled tap away, not only inside the ⋯ actions.

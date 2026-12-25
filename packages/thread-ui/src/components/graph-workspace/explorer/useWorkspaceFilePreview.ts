@@ -25,12 +25,14 @@ export function useWorkspaceFilePreview({
   identity,
   onError,
   documents,
+  revision = 0,
 }: {
   activeNode: WorkspaceTreeNode | null;
   adapter?: ThreadWorkspaceAdapter | null;
   identity: WorkspaceExplorerIdentity;
   onError: (error: string | null) => void;
   documents: WorkspaceDocuments;
+  revision?: number;
 }) {
   useI18n();
   const [previewFile, setPreviewFile] =
@@ -80,6 +82,13 @@ export function useWorkspaceFilePreview({
           ...identity,
           path: currentPath,
         });
+        if (revision && IMAGE_EXTENSIONS.has(extension) && currentAdapter.readRawFile) {
+          const blob = await currentAdapter.readRawFile({ ...identity, path: currentPath, signal: abort.signal });
+          if (cancelled) return;
+          objectUrl = URL.createObjectURL(blob);
+          setImageUrl(objectUrl);
+          return;
+        }
         if (rawUrl && IMAGE_EXTENSIONS.has(extension)) {
           if (!cancelled) {
             setImageUrl(rawUrl);
@@ -100,7 +109,7 @@ export function useWorkspaceFilePreview({
           return;
         }
         const safe = !currentPath.startsWith('/') && !/^[a-z]:[\\/]/i.test(currentPath) && !isDrawioPath(currentPath)
-          ? await documents.load(currentPath, abort.signal) : null;
+          ? await documents.load(currentPath, abort.signal, Boolean(revision)) : null;
         if (safe && safe.content == null && !['fileTooLarge','safeUnavailable'].includes(safe.readOnlyReason??'')) {
           if (!cancelled) setDownloadOnly(true); return;
         }
@@ -150,6 +159,7 @@ export function useWorkspaceFilePreview({
     identity,
     onError,
     documents.load,
+    revision,
   ]);
 
   async function loadMore() {

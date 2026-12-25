@@ -19,6 +19,7 @@ import {
   DialogTitle,
   DialogTrigger,
   FilePanelContext,
+  GraphHtmlPreview,
   GraphWorkspaceImageLightbox,
   ImageDiagnosisProvider,
   ImageFallbackProvider,
@@ -61,7 +62,7 @@ import {
   useRevealSelectedTab,
   useTabCloseFocus,
   useTabScrollEdges
-} from "./chunk-6HF2LJZ4.js";
+} from "./chunk-LT7IFZC5.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -29106,6 +29107,7 @@ function ThreadTimelineComponent({
   threadRunning = false,
   backgroundAgentCount = 0,
   renderTurnNotification,
+  renderDeliveries,
   pendingSteers = [],
   livePlan = null,
   liveItems = null,
@@ -29657,6 +29659,7 @@ function ThreadTimelineComponent({
     navigateToTurn(target);
   }, [previousTurnScrollRequestKey, nextTurnScrollRequestKey, findTurn, scrollContainerRef, hiddenCount, loadingEarlier, handleLoadEarlierClick, navigateToTurn]);
   const peerGroups = groupPeerWorkTurns(visibleTurns, new Set(harnessSwitches.map((entry) => entry.afterTurnId).filter((id) => Boolean(id))));
+  const unassignedDeliveries = renderDeliveries?.(null);
   const renderPeerWork = (turn, omitAgentId) => {
     const peerTurn = { ...turn, items: peerTurnItems(loadedTurnDetails[turn.id]?.items, turn.items) };
     const context = peerWorkForTurn(peerTurn);
@@ -29861,7 +29864,7 @@ function ThreadTimelineComponent({
                   showLoadAll && /* @__PURE__ */ jsx92("button", { type: "button", onClick: handleLoadAllClick, className: "thread-history-all", children: translate("chat.loadFullHistory") }),
                   /* @__PURE__ */ jsx92("span", { className: "thread-history-rule", "aria-hidden": "true" })
                 ] }),
-                turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && // The same centered empty state as an unselected workspace.
+                turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && !unassignedDeliveries && // The same centered empty state as an unselected workspace.
                 /* @__PURE__ */ jsxs81("div", { className: "thread-graph-empty-state is-new-thread px-3 py-8 text-sm sm:px-5", role: "status", children: [
                   /* @__PURE__ */ jsx92(MessageSquare4, { "aria-hidden": "true" }),
                   /* @__PURE__ */ jsx92("strong", { children: translate("workbench.newThreadTitle") }),
@@ -29902,8 +29905,10 @@ function ThreadTimelineComponent({
                         ) : null,
                         !harnessSwitches.some((entry) => entry.afterTurnId === (visibleTurns[visibleIndex - 1]?.id ?? null)) && /* @__PURE__ */ jsx92(HarnessSwitchDivider, { describeModel: describeHandoffModel, turn, ...visibleTurns[visibleIndex - 1] ? { previous: visibleTurns[visibleIndex - 1] } : {} }),
                         /* @__PURE__ */ jsx92(TranscriptAgentProvider, { agent: transcriptAgentFor(turn), children: peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations) }),
+                        renderDeliveries?.(turn.id),
                         harnessSwitches.filter((entry) => entry.afterTurnId === turn.id || continuations.some((child) => child.id === entry.afterTurnId)).map((entry) => /* @__PURE__ */ jsx92(HarnessSwitchDivider, { entry, turn, describeModel: describeHandoffModel }, entry.id)),
                         continuations.map((child) => /* @__PURE__ */ jsxs81("div", { children: [
+                          renderDeliveries?.(child.id),
                           (activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx92(
                             ActivityNoteSection,
                             {
@@ -30153,6 +30158,7 @@ function ThreadTimelineComponent({
                     ...adapter ? { adapter } : {}
                   }
                 ) }),
+                unassignedDeliveries,
                 /* @__PURE__ */ jsx92(
                   "div",
                   {
@@ -41312,6 +41318,7 @@ export {
   ErrorMark,
   ExportTranscriptDialog,
   GraphChatThreadChatPanel,
+  GraphHtmlPreview,
   I18nProvider,
   ImageDiagnosisProvider,
   ImageFallbackProvider,
@@ -41368,6 +41375,7 @@ export {
   agentKeyOf,
   agentMonogram,
   approveWorkspaceDocumentUnloadOnce,
+  buildComposerAttachmentDrafts,
   clearThreadReadingState,
   clipQuote,
   closeFilesPatch,
@@ -41420,6 +41428,7 @@ export {
   prepareWorkspaceDocumentUnloadApproval,
   promptLayerRoot,
   relativeWorkspacePath,
+  resolveModelSupportsImages,
   revokeWorkspaceDocumentUnloadApproval,
   setHostPlatform,
   setLocale,

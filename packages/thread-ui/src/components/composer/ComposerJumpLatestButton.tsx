@@ -23,8 +23,8 @@ export function ComposerJumpLatestButton({
 
 /** Turn navigation above the composer, at its right edge. Only what can act
     shows: at the tail just "previous turn"; away from it, previous and next
-    turn and a labelled "Latest". A phone shows only "Latest", and only away
-    from the tail, so nothing sits over the text while reading the newest reply.
+    turn and a labelled "Latest". Phones keep the same turn navigation, with
+    larger touch targets, so mobile does not lose access to earlier turns.
     A phone split's conversation switches sit on the left, unless the phone
     dock holds them. */
 function JumpLatestStrip({

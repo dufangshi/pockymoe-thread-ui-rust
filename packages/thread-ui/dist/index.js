@@ -17118,8 +17118,11 @@ function agentThreadsLabel(title, counts) {
   return counts.running > 0 ? translate("workbench.agentThreadCountRunning", { title, count: counts.total, running: counts.running }) : translate("workbench.agentThreadCount", { title, count: counts.total });
 }
 function groupThreads(threads) {
-  const keys = new Set(threads.map((t2) => t2.key));
-  const groups = threads.filter((t2) => !t2.rootKey || t2.rootKey === t2.key || !keys.has(t2.rootKey)).map((root) => ({ root, children: threads.filter((t2) => t2.key !== root.key && t2.rootKey === root.key).sort((a, b) => Number(!!a.closedAt) - Number(!!b.closedAt)) }));
+  const unique = /* @__PURE__ */ new Map();
+  for (const thread of threads) unique.set(thread.key, thread);
+  const normalized2 = [...unique.values()];
+  const keys = new Set(normalized2.map((t2) => t2.key));
+  const groups = normalized2.filter((t2) => !t2.rootKey || t2.rootKey === t2.key || !keys.has(t2.rootKey)).map((root) => ({ root, children: normalized2.filter((t2) => t2.key !== root.key && t2.rootKey === root.key).sort((a, b) => Number(!!a.closedAt) - Number(!!b.closedAt)) }));
   return groups;
 }
 function GroupedThreadTabs({ threads, currentKey, onNavigate, onClose, onThreadMenu, onPrefetch }) {

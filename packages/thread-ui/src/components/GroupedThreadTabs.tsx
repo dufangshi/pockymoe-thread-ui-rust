@@ -36,9 +36,16 @@ export function agentThreadsLabel(title: string, counts: { total: number; runnin
 }
 
 export function groupThreads(threads: WorkbenchThread[]) {
-  const keys = new Set(threads.map(t => t.key));
-  const groups = threads.filter(t => !t.rootKey || t.rootKey === t.key || !keys.has(t.rootKey))
-    .map(root => ({ root, children: threads.filter(t => t.key !== root.key && t.rootKey === root.key).sort((a, b) => Number(!!a.closedAt) - Number(!!b.closedAt)) }));
+  // Navigation data can briefly contain the same thread from both the live
+  // list and a fetched family. Keep one row per stable thread identity before
+  // building groups; titles are not identities because different threads may
+  // legitimately have the same title.
+  const unique = new Map<string, WorkbenchThread>();
+  for (const thread of threads) unique.set(thread.key, thread);
+  const normalized = [...unique.values()];
+  const keys = new Set(normalized.map(t => t.key));
+  const groups = normalized.filter(t => !t.rootKey || t.rootKey === t.key || !keys.has(t.rootKey))
+    .map(root => ({ root, children: normalized.filter(t => t.key !== root.key && t.rootKey === root.key).sort((a, b) => Number(!!a.closedAt) - Number(!!b.closedAt)) }));
   return groups;
 }
 

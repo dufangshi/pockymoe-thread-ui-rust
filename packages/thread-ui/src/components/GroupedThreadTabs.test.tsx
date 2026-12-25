@@ -52,6 +52,17 @@ describe('agent thread groups', () => {
     expect(groups.map(g => g.root.key)).toEqual(['mac:root', 'wsl:root', 'wsl:orphan']);
     expect(groups[0].children.map(t => t.key)).toEqual(['mac:child', 'mac:grandchild']);
   });
+  it('deduplicates a thread that arrives from both the live list and its fetched family', () => {
+    const duplicate = thread('mac:child', 'mac:root');
+    const groups = groupThreads([
+      thread('mac:root'),
+      duplicate,
+      { ...duplicate, title: 'updated child title' },
+    ]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].children).toHaveLength(1);
+    expect(groups[0].children[0]).toMatchObject({ key: 'mac:child', title: 'updated child title' });
+  });
   it('keeps fan-out collapsed, identifies the selected child and opens navigable child links outside the scrolling tabs', () => {
     const container = document.createElement('nav'); document.body.append(container);
     const root = createRoot(container); const navigate = vi.fn();

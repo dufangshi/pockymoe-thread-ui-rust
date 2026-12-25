@@ -11,12 +11,14 @@ import {
   Bot,
   ChevronDown,
   ChevronRight,
-  Home,
+  Box,
+  FolderKanban,
   FolderOpen,
   Hand,
   LayoutDashboard,
   MessageSquare,
   MessagesSquare,
+  MonitorSmartphone,
   PanelLeft,
   PanelRight,
   Search,
@@ -25,13 +27,15 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import { useTabScrollEdges } from './useTabScrollEdges';
+import { useRevealSelectedTab, useTabScrollEdges } from './useTabScrollEdges';
+import { useTabCloseFocus } from './useTabCloseFocus';
 import { TabScrollButtons } from './TabScrollButtons';
 import { WorkbenchContext } from './WorkbenchContext';
 import { homeRelativePath } from './WorkbenchPath';
 import { PathChip } from './copy/PathChip';
 import { ThreadToolsMenu } from './workbench/ThreadToolsMenu';
 import { StatusMark } from './StatusMark';
+import { ThreadOpeningBar } from './ThreadOpeningIndicator';
 import { ErrorMark } from './copy/ErrorMark';
 import { GroupedThreadTabs, agentThreadCounts, agentThreadsLabel, groupThreads, threadGroupActivity } from './GroupedThreadTabs';
 import { useThemeFeature } from './themeHooks';
@@ -40,7 +44,11 @@ import { PhoneDockContext } from './workbench/phoneDockContext';
 import { ShortcutList } from './workbench/ShortcutList';
 import { inOrder, useDragReorder, usePendingOrder } from './workbench/useDragReorder';
 import type { WorkbenchPaneSwitch } from './workbench/paneSwitch';
-import { ComposerSubscriptionUsage, visibleSubscriptionWindows } from './composer/ComposerSubscriptionUsage';
+import {
+  ComposerSubscriptionUsage,
+  visibleSubscriptionWindows,
+  type SubscriptionUsageModel,
+} from './composer/ComposerSubscriptionUsage';
 import type { AgentSubscriptionUsageDto } from '@pockymoe/shared';
 import { useAppShellNav } from '../app-shell/AppShellNavContext';
 import { formatShortcut, matchesModKey } from './shortcuts';
@@ -51,6 +59,18 @@ const SIDEBAR_WIDTH_KEY = 'pockymoe.sidebar-width';
 const SIDEBAR_MIN = 200, SIDEBAR_MAX = 420;
 const clampSidebar = (width: number) => Math.round(Math.max(SIDEBAR_MIN, Math.min(SIDEBAR_MAX, width)));
 export const PHONE_SYSTEM_EDGE_GUARD = 28;
+
+/** Brings a thread row into its list's view without moving the page: a row
+    already shown stays put (one just clicked does not jump), a hidden one comes
+    to the middle with its neighbours around it. */
+function revealRow(row: HTMLElement, scrollerSelector: string) {
+  const entry = row.closest<HTMLElement>('.matter-thread-entry') ?? row;
+  const scroller = entry.closest<HTMLElement>(scrollerSelector);
+  if (!scroller) return;
+  const box = scroller.getBoundingClientRect(), at = entry.getBoundingClientRect();
+  if (at.top >= box.top && at.bottom <= box.bottom) return;
+  scroller.scrollTop += at.top - box.top - Math.max(0, (box.height - at.height) / 2);
+}
 export function canStartPhoneSidebarSwipe(clientX: number) {
   return clientX > PHONE_SYSTEM_EDGE_GUARD;
 }
@@ -64,6 +84,12 @@ export interface ThreadMenuContext {
   onClose: () => void;
   /** Opened from an editor tab: closing it and its neighbours, as an editor does. */
   tab?: { close: () => void; closeOthers?: (() => void) | undefined; closeRight?: (() => void) | undefined } | undefined;
+}
+
+/** What a row's ⋯ menu adds for that row: an open conversation in a phone's
+    drawer is taken off the list from its menu (the row has no ✕ of its own). */
+export interface ThreadRowActions {
+  close?: (() => void) | undefined;
 }
 
 export interface WorkbenchThread {
@@ -112,11 +138,18 @@ export interface WorkbenchNotification {
   rootHref?: string;
   /** How the turn ended: a completed one is marked like an unread thread. */
   status?: 'unread' | 'failed' | 'interrupted';
+  /** Not about a thread, so no thread status mark: someone joined a project one of your devices is attached to
+      (`projectMember`), or an org assigned you a sandbox whose setup you finish (`sandboxSetup`). */
+  kind?: 'projectMember' | 'sandboxSetup';
 }
 /** A plugin's thread panel in the workbench rail (it opens in the tools drawer). */
 export interface WorkbenchToolPanel {
   id: string;
   label: string;
+  /** Compact tile label in narrow grids (phone More sheet); defaults to `label`. */
+  shortLabel?: string | undefined;
+  /** Extended tooltip on hover; defaults to `label`. */
+  tooltip?: string | undefined;
   icon: ReactNode;
   active: boolean;
   onToggle: () => void;
@@ -139,6 +172,7 @@ export interface MatterWorkbenchOptions {
   statusActions?: ReactNode;
   /** Subscription usage windows (5-hour, weekly); the phone dock shows them in its status bar. */
   subscriptionUsage?: AgentSubscriptionUsageDto | null;
+  subscriptionUsageModel?: SubscriptionUsageModel | null;
   emptyWorkspace?: boolean;
   /** False on host pages without a workspace; browser behavior defaults to enabled. */
   workspaceControlsEnabled?: boolean;
@@ -152,6 +186,10 @@ export interface MatterWorkbenchOptions {
       and finished ones the reader opened before and has not read since. */
   activeThreads?: WorkbenchThread[];
   currentKey: string;
+  /** Thread key currently being opened, shown with an immediate pressed/busy ring. */
+  openingKey?: string | null;
+  /** Shows the thin top progress bar while a thread open is in flight. */
+  openingActive?: boolean;
   favorite: boolean;
   favoriteBusy?: boolean;
   error?: string | null;
@@ -171,7 +209,7 @@ export interface MatterWorkbenchOptions {
       first to last); `workspaceThreads` should then arrive in it. Without it
       tabs and lists keep the host's order and cannot be dragged. */
   onReorderWorkspaceThreads?: ((rootKeys: string[]) => void) | undefined;
-  /** Desktop tabs: the conversations the reader opened (roots with their agent
+  /** The conversations the reader opened (roots with their agent
       threads, in tab order), each closable; without it tabs list this workspace. */
   openTabs?: WorkbenchThread[] | undefined;
   onCloseTab?: ((rootKey: string) => void) | undefined;
@@ -182,9 +220,12 @@ export interface MatterWorkbenchOptions {
   notifications: WorkbenchNotification[];
   unreadCount: number;
   onReadNotifications: () => void;
+  /** Optional site-wide inbox trigger rendered next to the notification bell. */
+  inboxSlot?: ReactNode;
   /** A thread's menu: its ⋯ button in a row, or, with `context`, the same menu
-      opened where the thread was right-clicked (a tab or a row). */
-  renderThreadMenu?: (thread: WorkbenchThread, context?: ThreadMenuContext) => ReactNode;
+      opened where the thread was right-clicked (a tab or a row). `row` adds the
+      row's own items (Remove from open threads). */
+  renderThreadMenu?: (thread: WorkbenchThread, context?: ThreadMenuContext, row?: ThreadRowActions) => ReactNode;
 }
 
 export interface MatterWorkbenchProps {
@@ -292,12 +333,10 @@ export function MatterWorkbench({
     strip.addEventListener('wheel', wheel, { passive: false });
     return () => strip.removeEventListener('wheel', wheel);
   });
-  // On the desktop the tabs are the open conversations, like an editor's files.
-  const desktopTabs = typeof window !== 'undefined' && !window.matchMedia('(max-width: 639px)').matches;
-  const editorTabs = desktopTabs && o.openTabs?.length ? o.openTabs : null;
-  const phoneOpenTabs = !desktopTabs && o.openTabs?.length && o.onCloseTab ? o.openTabs : null;
+  const editorTabs = o.openTabs ?? null;
   const rootOfOpen = (thread: WorkbenchThread) => thread.rootKey && thread.rootKey !== thread.key && (o.openTabs ?? []).some(tab => tab.key === thread.rootKey) ? thread.rootKey : thread.key;
-  const [openOrder, setPendingOpenOrder] = usePendingOrder(groupThreads(o.openTabs ?? []).map(group => group.root.key));
+  const openKeys = groupThreads(editorTabs ?? []).map(group => group.root.key);
+  const [openOrder, setPendingOpenOrder] = usePendingOrder(openKeys);
   const tabStrip = editorTabs ? inOrder(editorTabs, rootOfOpen, openOrder) : tabs;
   const reorderOpen = useRef<(keys: string[]) => void>(() => undefined);
   reorderOpen.current = keys => { setPendingOpenOrder(keys); o.onReorderOpenTabs?.(keys); };
@@ -335,12 +374,10 @@ export function MatterWorkbench({
     drop: (key: string, x: number, y: number) => splitOutside.current.drop(key, x, y),
     end: () => splitOutside.current.end(),
   }), []);
-  useDragReorder(tabsRef, { axis: 'x', itemSelector: '.matter-thread-group', enabled: editorTabs ? Boolean(o.onReorderOpenTabs) : reorderable, onCommit: commitTabOrder,
-    outside: editorTabs && splitThread ? tabOutside : undefined });
   const tabScrollEdges = useTabScrollEdges(tabsRef);
-  useEffect(() => {
-    tabsRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-  }, [o.currentKey, tabs.length]);
+  // The open conversation's tab shows whole, with its × and agent count.
+  useRevealSelectedTab(tabsRef, tabScrollEdges, '.matter-thread-group', '[aria-current="page"]', `${o.currentKey}:${tabStrip.length}`);
+  const tabCloseFocus = useTabCloseFocus(tabsRef, '.matter-thread-group', '.matter-group-tab', tabStrip.length);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState(false);
   const [mobile, setMobile] = useState(
@@ -348,6 +385,8 @@ export function MatterWorkbench({
       typeof window !== 'undefined' &&
       window.matchMedia('(max-width: 639px)').matches,
   );
+  useDragReorder(tabsRef, { axis: 'x', itemSelector: '.matter-thread-group', enabled: editorTabs ? Boolean(o.onReorderOpenTabs) : reorderable, onCommit: commitTabOrder,
+    outside: !mobile && editorTabs && splitThread ? tabOutside : undefined });
   useEffect(() => {
     const query = window.matchMedia('(max-width: 639px)');
     const change = () => setMobile(query.matches);
@@ -355,7 +394,7 @@ export function MatterWorkbench({
     return () => query.removeEventListener('change', change);
   }, []);
   // A theme with phone drawer tools keeps the phone top bar to touch-sized
-  // essentials and moves Home and Chat into the drawer; the device monitor stays.
+  // essentials and drops Chat from the top bar; the device monitor stays.
   const [narrowPhone, setNarrowPhone] = useState(() => typeof window !== 'undefined' && window.innerWidth < 420);
   useEffect(() => {
     const update = () => setNarrowPhone(window.innerWidth < 420);
@@ -584,22 +623,13 @@ export function MatterWorkbench({
     window.addEventListener('keydown', find, true);
     return () => window.removeEventListener('keydown', find, true);
   }, []);
-  // On the desktop the sidebar opens with shortcuts and this workspace; recent
-  // chats wait folded, since the tabs hold the recently opened ones. A phone's
-  // drawer opens with its open conversations (the desktop's tabs) and keeps the
-  // other lists folded to one line each; without open ones it lists this
-  // workspace and recent chats. With only a few open (≤3) the drawer would be
-  // mostly empty, so this workspace starts open too. Each fold is remembered per
-  // form factor, and a fold the reader chose wins over these defaults.
-  const sectionsKey = `${SIDEBAR_SECTIONS_KEY}:${mobile ? (phoneOpenTabs ? 'phone-open' : 'phone') : 'desktop'}`;
-  const sectionDefaults = !mobile ? { open: true, shortcuts: true, workspace: true, recents: false }
-    : phoneOpenTabs ? { open: true, shortcuts: false, workspace: groupThreads(phoneOpenTabs).length <= 3, recents: false }
-    : { open: true, shortcuts: false, workspace: true, recents: true };
+  const sectionsKey = `${SIDEBAR_SECTIONS_KEY}:${mobile ? 'phone' : 'desktop'}`;
+  const sectionDefaults = { shortcuts: !mobile, workspace: true, recents: mobile && !openKeys.length };
   const readSections = () => { try { return { ...sectionDefaults, ...JSON.parse(localStorage.getItem(sectionsKey) ?? '{}') }; } catch { return sectionDefaults; } };
-  const [sections, setSections] = useState<{ open: boolean; shortcuts: boolean; workspace: boolean; recents: boolean }>(readSections);
+  const [sections, setSections] = useState<typeof sectionDefaults>(readSections);
   const [sectionsFor, setSectionsFor] = useState(sectionsKey);
   if (sectionsFor !== sectionsKey) { setSectionsFor(sectionsKey); setSections(readSections()); }
-  const fold = (section: 'open' | 'shortcuts' | 'workspace' | 'recents', open: boolean) => setSections(current => {
+  const fold = (section: keyof typeof sectionDefaults, open: boolean) => setSections(current => {
     const next = { ...current, [section]: open };
     try { localStorage.setItem(sectionsKey, JSON.stringify(next)); } catch { /* Folds still hold for this visit. */ }
     return next;
@@ -608,12 +638,14 @@ export function MatterWorkbench({
   const setShortcutsOpen = (open: boolean) => fold('shortcuts', open);
   const setWorkspaceOpen = (open: boolean) => fold('workspace', open);
   const setRecentsOpen = (open: boolean) => fold('recents', open);
-  const openTabsOpen = sections.open;
+  const [sheetTabsChoice, setSheetTabsOpen] = useState<boolean>();
+  const sheetTabsOpen = sheetTabsChoice ?? openKeys.length > 1;
   // On a phone the tools are inside the menu: closed, it still says one needs a look.
   const toolsAttention = mobile ? o.toolPanels?.find(panel => panel.attention) : undefined;
-  const [sheetRecentsOpen, setSheetRecentsOpen] = useState(true);
-  // The dock's thread sheet keeps its own folds: it is this workspace's list.
-  const [sheetWorkspaceOpen, setSheetWorkspaceOpen] = useState(true);
+  const [sheetRecentsChoice, setSheetRecentsOpen] = useState<boolean>();
+  const [sheetWorkspaceChoice, setSheetWorkspaceOpen] = useState<boolean>();
+  const sheetWorkspaceOpen = sheetWorkspaceChoice ?? (!openKeys.length || !sheetTabsOpen);
+  const sheetRecentsOpen = sheetRecentsChoice ?? !openKeys.length;
   // The desktop sidebar's width follows a drag on its edge, within bounds.
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
     try { const stored = Number(localStorage.getItem(SIDEBAR_WIDTH_KEY)); return stored ? clampSidebar(stored) : null; } catch { return null; }
@@ -636,7 +668,12 @@ export function MatterWorkbench({
   const [legacyExplorerOpen, setLegacyExplorerOpen] = useState(false);
   const workspaceControlsEnabled = o.workspaceControlsEnabled !== false;
   const explorerOpen = workspaceControlsEnabled && (o.panels ? o.panels.presentation.mode === 'files' : legacyExplorerOpen);
-  const panelOptions = !workspaceControlsEnabled && o.panels ? { ...o.panels, presentation: { ...o.panels.presentation, ...closeFilesPatch(o.panels.presentation) }, toolsOpen: false } : o.panels;
+  const openingActive = o.openingActive ?? Boolean(o.openingKey);
+  const panelOptions = o.panels
+    ? !workspaceControlsEnabled
+      ? { ...o.panels, openingActive: o.panels.openingActive ?? openingActive, presentation: { ...o.panels.presentation, ...closeFilesPatch(o.panels.presentation) }, toolsOpen: false }
+      : { ...o.panels, openingActive: o.panels.openingActive ?? openingActive }
+    : undefined;
   const setExplorerOpen = (value: boolean | ((open: boolean) => boolean)) => {
     const next = typeof value === 'function' ? value(explorerOpen) : value;
     if (next && !workspaceControlsEnabled) return;
@@ -673,10 +710,13 @@ export function MatterWorkbench({
     if (dock && searchWasOpen.current && !o.searchOpen) rootRef.current?.querySelector<HTMLElement>('.matter-phone-more')?.focus({ preventScroll: true });
     searchWasOpen.current = o.searchOpen;
   }, [dock, o.searchOpen]);
-  // The current thread's row stays in sight in the workspace list, which scrolls on its own.
-  useEffect(() => {
-    sidebarRef.current?.querySelector('[data-testid="workspace-threads"] [aria-current="page"]')?.scrollIntoView?.({ block: 'nearest' });
-  }, [o.currentKey]);
+  useLayoutEffect(() => {
+    const sidebar = sidebarRef.current;
+    if (!sidebar || (mobile && !sidebarOpen)) return;
+    const row = ['workspace-threads', 'shortcuts', 'recent-chats']
+      .map(list => sidebar.querySelector<HTMLElement>(`[data-testid="${list}"] [aria-current="page"]`)).find(Boolean);
+    if (row) revealRow(row, '.matter-sidebar-scroll');
+  }, [o.currentKey, sidebarOpen, mobile]);
   const [lastReveal, setLastReveal] = useState(revealExplorer);
   if (lastReveal !== revealExplorer) {
     setLastReveal(revealExplorer);
@@ -684,6 +724,7 @@ export function MatterWorkbench({
   }
   // Closing the open conversation's tab moves to its neighbour, as an editor does.
   const closeTab = (rootKey: string) => {
+    tabCloseFocus.remember();
     const groups = groupThreads(tabStrip);
     const at = groups.findIndex(group => group.root.key === rootKey);
     const active = groups[at] && (groups[at]!.root.key === o.currentKey || groups[at]!.children.some(child => child.key === o.currentKey));
@@ -694,6 +735,13 @@ export function MatterWorkbench({
     }
     o.onCloseTab?.(rootKey);
   };
+  // The thread sheet opens with the current thread's row in sight.
+  useEffect(() => {
+    if (!threadsOpen) return;
+    const row = rootRef.current?.querySelector<HTMLElement>('.matter-phone-sheet[data-open] .matter-thread-row[aria-current="page"]');
+    if (row) revealRow(row, '.matter-phone-sheet-body');
+  }, [threadsOpen]);
+  useEffect(() => { if (!mobile || (!dock && !openKeys.length)) setThreadsOpen(false); }, [mobile, dock, openKeys.length]);
   // Arriving at another conversation (from a sheet's row menu too) closes the sheets.
   useEffect(() => { setThreadsOpen(false); setMoreOpen(false); }, [o.currentKey]);
   const navigate = (href: string) => {
@@ -775,8 +823,6 @@ export function MatterWorkbench({
       </button>
       <button aria-label={translate("workbench.goBack")} title={translate("workbench.goBack")} onClick={() => history.back()}><ArrowLeft data-icon="back" /></button>
       <button data-action="go-forward" aria-label={translate("workbench.goForward")} title={translate("workbench.goForward")} onClick={() => history.forward()}><ArrowRight data-icon="forward" /></button>
-      {/* Out of the conversations, back to choosing a workspace. */}
-      {homeHref && <a href={homeHref} onClick={goHome} aria-label={translate("workbench.backToWorkspaces")} title={translate("workbench.workspaces")}><Home data-icon="home" /></a>}
     </div>
   );
   // Right-click (or the menu key) on a tab or a row opens the thread's own ⋯ menu
@@ -829,23 +875,33 @@ export function MatterWorkbench({
       {o.unreadCount > 0 && <span className="matter-unread" />}
     </button>
   );
-  const renderNotification = (n: WorkbenchNotification) => (
+  const renderNotification = (n: WorkbenchNotification) => {
+    const isOpening = Boolean(o.openingKey && n.threadKey === o.openingKey);
+    return (
     <a
       key={n.id}
       href={n.href}
+      data-opening={isOpening || undefined}
+      aria-busy={isOpening || undefined}
       onClick={(e) => {
         e.preventDefault();
+        if (isOpening) return;
         navigate(n.href);
       }}
     >
-      <StatusMark status={n.status ?? 'unread'} />
+      {/* A thread's status mark belongs to threads only (ui-principles §6); a project entry has the project icon. */}
+      {isOpening
+        ? <span className="thread-opening-ring" role="img" aria-label={translate('workbench.openingThread')} />
+        : n.kind === 'projectMember' ? <FolderKanban className="matter-notification-kind" aria-hidden data-icon="project" />
+          : n.kind === 'sandboxSetup' ? <Box className="matter-notification-kind" aria-hidden data-icon="sandbox" /> : <StatusMark status={n.status ?? 'unread'} />}
       <span>
         {n.title}
         {n.summary && <p className="matter-notification-summary">{n.summary}</p>}
         <small>{new Date(n.occurredAt).toLocaleString(getLocale())}</small>
       </span>
     </a>
-  );
+    );
+  };
   // A conversation's agent threads open under its row from a small toggle in it.
   const [agentsOpen, setAgentsOpen] = useState<Record<string, boolean>>({});
   // They open downward: the row that was tapped keeps its place on screen. A
@@ -861,12 +917,21 @@ export function MatterWorkbench({
     while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
     if (scroller) scroller.scrollTop += drift;
   }, [agentsOpen]);
-  const renderThread = (thread: WorkbenchThread, activity = threadGroupActivity(thread), agents?: { total: number; running: number; open: boolean }, onClose?: () => void, place?: string) => (
-    <div key={thread.key} className={`matter-thread-entry ${onClose ? 'is-closable' : ''}`}>
+  const renderThread = (thread: WorkbenchThread, activity = threadGroupActivity(thread), agents?: { total: number; running: number; open: boolean }, onClose?: () => void, place?: string) => {
+    const isOpening = Boolean(o.openingKey && thread.key === o.openingKey);
+    const meta = thread.draft && thread.key !== o.currentKey ? { draft: true, text: thread.draft }
+      : thread.subtitle && thread.subtitle !== place ? { draft: false, text: thread.subtitle } : null;
+    // The phone's open-thread sheet keeps the quick close beside the ⋯ menu;
+    // desktop tabs already have their own close affordance, and a host without
+    // thread menus keeps the row-level close for every surface.
+    const closeButton = onClose && (mobile || !o.renderThreadMenu);
+    return (
+    <div key={thread.key} className={`matter-thread-entry ${closeButton ? 'is-closable' : ''}`}>
     <a
       href={thread.href}
       onClick={(e) => {
         e.preventDefault();
+        if (isOpening) return;
         navigate(thread.href);
       }}
       onPointerDown={() => o.onPrefetchThread?.(thread.href)}
@@ -875,22 +940,36 @@ export function MatterWorkbench({
       onKeyDown={event => openThreadMenuFromKey(event, thread)}
       className="matter-thread-row" style={thread.closedAt ? { color: 'var(--theme-fg-muted)' } : undefined}
       aria-current={thread.key === o.currentKey ? 'page' : undefined}
-      title={`${thread.title}\n${thread.subtitle} · ${activity.label}`}
+      data-opening={isOpening || undefined}
+      aria-busy={isOpening || undefined}
+      title={`${thread.title}\n${thread.subtitle} · ${isOpening ? translate('workbench.openingThread') : activity.label}`}
     >
       {thread.agent && <span className="matter-thread-avatar" data-agent={thread.agent} aria-hidden="true" />}
-      <span
-        className="matter-status-dot"
-        data-status={activity.status}
-        role="img"
-        aria-label={activity.label}
-      />
+      {isOpening ? (
+        <span
+          className="thread-opening-ring"
+          role="img"
+          aria-label={translate('workbench.openingThread')}
+        />
+      ) : (
+        <span
+          className="matter-status-dot"
+          data-status={activity.status}
+          role="img"
+          aria-label={activity.label}
+        />
+      )}
       <span className="matter-thread-copy">
-        <span>{thread.title}</span>
+        <span className="matter-thread-title">{thread.title}</span>
         {/* An unsent prompt takes the subtitle's place, so it is not forgotten.
-            Under "This workspace" the workspace's name would repeat on every row. */}
-        {thread.draft && thread.key !== o.currentKey
-          ? <small className="matter-thread-draft"><b>{translate('workbench.draftLabel')}</b>{thread.draft}</small>
-          : thread.subtitle && thread.subtitle !== place ? <small>{thread.subtitle}</small> : null}
+            Under "This workspace" the workspace's name would repeat on every row.
+            The agent-thread count sits at the end of this second line, never on
+            the title's: an invisible copy of it holds its room here, and the
+            real button (a sibling, since a link cannot hold one) lies over it. */}
+        {meta || agents ? <small className={meta?.draft ? 'matter-thread-draft' : undefined}>
+          {meta?.draft && <b>{translate('workbench.draftLabel')}</b>}{meta && <span className="matter-thread-meta">{meta.text}</span>}
+          {agents && <span className="matter-agent-ghost" aria-hidden="true"><Bot /><span>{agents.total}</span><ChevronRight /></span>}
+        </small> : null}
       </span>
     </a>
     {agents && <button type="button" className="matter-agent-toggle" aria-expanded={agents.open} data-running={agents.running > 0 || undefined}
@@ -904,11 +983,12 @@ export function MatterWorkbench({
       }}>
       <Bot aria-hidden="true" /><span>{agents.total}</span><ChevronRight className="matter-agent-toggle-chevron" aria-hidden="true" />
     </button>}
-    {o.renderThreadMenu?.(thread)}
-    {onClose && <button type="button" className="matter-thread-close" aria-label={translate('workbench.closeTab', { title: thread.title })}
+    {o.renderThreadMenu?.(thread, undefined, onClose ? { close: onClose } : undefined)}
+    {closeButton && <button type="button" className="matter-thread-close" data-sheet-keep="" aria-label={translate('workbench.closeTab', { title: thread.title })}
       title={translate('workbench.closeTab', { title: thread.title })} onClick={onClose}><X aria-hidden="true" /></button>}
     </div>
-  );
+    );
+  };
   const renderThreadGroups = (threads: WorkbenchThread[], reorder = false, onClose?: (rootKey: string) => void, place?: string) => groupThreads(threads).map(({ root, children }) => {
     const open = agentsOpen[root.key] ?? children.some(child => child.key === o.currentKey);
     return <div key={root.key} className="matter-thread-group-entry" data-reorder-key={reorder ? root.key : undefined}>
@@ -926,8 +1006,11 @@ export function MatterWorkbench({
   const notificationList = o.notifications.length ? (
               notificationGroups(o.notifications).map(group => group.title
                 ? <div key={group.key} className="matter-notification-group">
-                  <a className="matter-notification-root" href={group.href} onClick={(e) => { e.preventDefault(); navigate(group.href!); }}>
-                    <MessagesSquare aria-hidden="true" /><span>{group.title}</span>
+                  <a className="matter-notification-root" href={group.href}
+                    data-opening={o.openingKey === group.key || undefined}
+                    aria-busy={o.openingKey === group.key || undefined}
+                    onClick={(e) => { e.preventDefault(); if (o.openingKey === group.key) return; navigate(group.href!); }}>
+                    {o.openingKey === group.key ? <span className="thread-opening-ring" aria-hidden="true" /> : <MessagesSquare aria-hidden="true" />}<span>{group.title}</span>
                   </a>
                   {group.items.map(renderNotification)}
                 </div>
@@ -939,7 +1022,7 @@ export function MatterWorkbench({
   return (
     <div
       ref={rootRef}
-      style={!mobile ? { ...(sidebarWidth ? { '--matter-sidebar-width': `${sidebarWidth}px` } : {}), ...(navigationFrame ? { '--matter-frame-nav-width': homeHref ? '142px' : '110px' } : {}) } as CSSProperties : undefined}
+      style={!mobile ? { ...(sidebarWidth ? { '--matter-sidebar-width': `${sidebarWidth}px` } : {}), ...(navigationFrame ? { '--matter-frame-nav-width': '110px' } : {}) } as CSSProperties : undefined}
       className={`matter-workbench ${navigationFrame ? 'is-navigation-frame' : ''} ${hostedNavigation ? 'is-navigation-hosted' : ''} ${sidebarHidden ? 'is-sidebar-hidden' : ''} ${dock ? 'has-phone-dock' : ''} ${leftHanded ? 'is-left-handed' : ''} ${dock && typing ? 'is-typing' : ''}`}
       onClick={(e) => {
         if (
@@ -992,7 +1075,7 @@ export function MatterWorkbench({
           </button>
         )}
         {o.toolPanels?.map(panel => (
-          <button key={panel.id} aria-label={panel.label} title={panel.label}
+          <button key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label}
             aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>
         ))}
         <button disabled={!workspaceControlsEnabled} aria-label={translate("workbench.toggleExplorer")} aria-pressed={navigationActions?.explorerOpen ?? explorerOpen} aria-expanded={navigationActions?.explorerOpen ?? explorerOpen}
@@ -1005,7 +1088,7 @@ export function MatterWorkbench({
         {o.searchOpen && <div className="matter-topbar-search">{o.search}</div>}
         <span className="matter-topbar-spacer" />
         {/* Usage windows are read, rarely touched: they live in the status bar. */}
-        {visibleSubscriptionWindows(o.subscriptionUsage).length > 0 && <div className="matter-topbar-usage"><ComposerSubscriptionUsage usage={o.subscriptionUsage} /></div>}
+        {visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && <div className="matter-topbar-usage"><ComposerSubscriptionUsage usage={o.subscriptionUsage} model={o.subscriptionUsageModel} /></div>}
         {runningCount > 0 && <button className="matter-running-chip" aria-expanded={runningOpen}
           aria-label={translate('workbench.runningChip', { count: runningCount })} title={translate('workbench.runningChip', { count: runningCount })}
           onClick={() => { setThreadsOpen(false); setMoreOpen(false); setRunningOpen(true); }}>
@@ -1014,6 +1097,7 @@ export function MatterWorkbench({
           <span>{runningCount}</span><span className="matter-running-label">{translate('workbench.running')}</span>
         </button>}
         <div className="matter-connection">{connection}</div>
+        {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
         {bell}
       </header> : mobile && <header className={`matter-topbar ${o.searchOpen ? 'is-search-open' : ''}`}>
         <button
@@ -1034,9 +1118,6 @@ export function MatterWorkbench({
         <button data-action="go-forward" aria-label={translate("workbench.goForward")} onClick={() => history.forward()}>
           <ArrowRight data-icon="forward" />
         </button>
-        {!drawerTools && homeHref && <a href={homeHref} onClick={goHome} aria-label={translate("workbench.backToWorkspaces")} title={translate("workbench.workspaces")}>
-          <Home data-icon="home" />
-        </a>}
         <div className="matter-topbar-search">{o.search ?? <button
           className="matter-search-trigger"
           aria-label={translate("workbench.searchConversation")}
@@ -1060,11 +1141,12 @@ export function MatterWorkbench({
             }}><Terminal data-icon="terminal" /></button>}
             {/* Tools live in the thread tools menu, so the bar has room however many
                 there are. A framed page has no tabs row and so no menu. */}
-            {navigationFrame && o.toolPanels?.map(panel => <button key={panel.id} aria-label={panel.label} title={panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
+            {navigationFrame && o.toolPanels?.map(panel => <button key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
             <button disabled={!workspaceControlsEnabled} aria-label={translate("workbench.toggleExplorer")} aria-pressed={explorerOpen} aria-expanded={explorerOpen} title={translate("workbench.explorer")} onClick={() => setExplorerOpen(open => !open)}><FolderOpen data-icon="explorer" /></button>
             {!mobile && settings}
           </>}
           <div className="matter-connection">{connection}</div>
+          {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
           {bell}
           {mobile && settings}
         </div>
@@ -1102,30 +1184,8 @@ export function MatterWorkbench({
             <X data-icon="close" />
           </button>
         </div>}
-        {/* The drawer's one way out, when the top bar has no Home. Chat needs no
-            button here: the top bar's Terminal and Files buttons toggle back to it.
-            A phone has it at the foot, with the thread map. */}
-        {!mobile && (dock || drawerTools) && homeHref && (
-          <a className="matter-drawer-home" href={homeHref} onClick={goHome}>
-            <Home data-icon="home" /><span>{translate("workbench.allWorkspaces")}</span><ChevronRight aria-hidden="true" />
-          </a>
-        )}
         <div className="matter-sidebar-scroll">
         {o.sidebarLeading}
-        {/* A phone's drawer starts with the conversations opened in this
-            browser, like the desktop's tabs: ✕ takes one off the list. */}
-        {phoneOpenTabs && <>
-          <button className="matter-section-heading" aria-expanded={openTabsOpen} onClick={() => fold('open', !openTabsOpen)}>
-            {openTabsOpen ? <ChevronDown /> : <ChevronRight />}
-            <span>{translate('workbench.openConversations')}</span>
-            <span className="matter-section-count">{groupThreads(phoneOpenTabs).length}</span>
-          </button>
-          {openTabsOpen && (
-            <div className="matter-thread-section" data-testid="open-conversations">
-              {renderThreadGroups(phoneOpenTabs, false, o.onCloseTab)}
-            </div>
-          )}
-        </>}
         {/* Saving or reading the conversation lists failed: a mark after the
             first heading; the lists keep what they last showed. */}
         {o.error ? (
@@ -1182,11 +1242,11 @@ export function MatterWorkbench({
             </div>
           )}
         </div>}
-        {/* On a phone the drawer's destinations sit in one row at its foot,
-            under the thumb: all workspaces (when the top bar has no Home), the
-            thread map, the host's own. */}
-        {mobile ? (((dock || drawerTools) && homeHref) || openThreadMap || o.railBottomLeading) && <div className="matter-drawer-foot">
-          {(dock || drawerTools) && homeHref && <a href={homeHref} onClick={goHome} aria-label={translate('workbench.allWorkspaces')} title={translate('workbench.allWorkspaces')}><Home data-icon="home" /></a>}
+        {mobile ? (homeHref || openThreadMap || o.railBottomLeading) && <div className="matter-drawer-foot">
+          {homeHref && <a href={homeHref} onClick={goHome}>
+            {shellNav?.homeIsDevices ? <MonitorSmartphone aria-hidden /> : <FolderOpen aria-hidden />}
+            <span>{shellNav?.homeIsDevices ? translate('workbench.manageDevices') : translate('workbench.allWorkspaces')}</span>
+          </a>}
           {openThreadMap && <button type="button" aria-label={translate('workbench.threadMap')} title={translate('workbench.threadMap')} onClick={() => { setSidebarOpen(false); openThreadMap(); }}>
             <LayoutDashboard data-icon="thread-map" /></button>}
           {o.railBottomLeading ? <div className="matter-sidebar-host-actions">{o.railBottomLeading}</div> : null}
@@ -1218,19 +1278,22 @@ export function MatterWorkbench({
           <span>{translate("workbench.searchConversation")}</span>
         </button>}</div>}
         <div className="tab-scroll-surface matter-tab-scroll" {...tabScrollEdges}>
-        <nav ref={tabsRef} className="matter-thread-tabs" aria-label={translate("workbench.workspaceThreads")}>
-          <GroupedThreadTabs threads={tabStrip} currentKey={o.currentKey} onNavigate={navigate}
+        <nav ref={tabsRef} className="matter-thread-tabs" aria-label={translate(editorTabs ? 'workbench.openConversations' : 'workbench.workspaceThreads')}>
+          <GroupedThreadTabs threads={tabStrip} currentKey={o.currentKey} openingKey={o.openingKey} onNavigate={navigate}
             onThreadMenu={o.renderThreadMenu && !mobile ? (thread, x, y, returnFocus) => openThreadMenuAt(thread, x, y, returnFocus, true) : undefined}
             onPrefetch={o.onPrefetchThread}
-            onClose={editorTabs && o.onCloseTab ? closeTab : undefined} />
+            onClose={!mobile && editorTabs && o.onCloseTab ? closeTab : undefined} />
         </nav>
         <TabScrollButtons targetRef={tabsRef} edges={tabScrollEdges} />
         </div>
+        {mobile && openKeys.length > 0 && <button type="button" className="matter-open-tabs-count"
+          aria-label={`${translate('workbench.openConversations')} (${openKeys.length})`} aria-haspopup="dialog"
+          aria-expanded={threadsOpen} onClick={() => setThreadsOpen(true)}><span>{openKeys.length}</span></button>}
         {/* New thread stays in reach however many tabs there are. */}
         <div className="matter-tab-add">{newThread}</div>
         {!o.emptyWorkspace && <button ref={toolbarToggleRef} disabled={!workspaceControlsEnabled} className="matter-toolbar-toggle" data-attention={toolsAttention?.attention} aria-label={toolsAttention ? `${translate("workbench.threadTools")}: ${toolsAttention.label}` : translate("workbench.threadTools")} aria-haspopup="menu" aria-expanded={toolbarOpen} aria-controls="matter-thread-tools" onClick={() => setToolbarOpen(open => !open)} title={toolbarOpen ? translate("workbench.hideThreadTools") : translate("workbench.showThreadTools")}><SlidersHorizontal data-icon="thread-tools" />{toolsAttention?.attention ? <span className="tool-attention-mark" aria-hidden="true"><StatusMark status={toolsAttention.attention} /></span> : null}</button>}
         <ThreadToolsMenu id="matter-thread-tools" open={toolbarOpen && !o.emptyWorkspace && workspaceControlsEnabled} anchorRef={toolbarToggleRef} panels={mobile ? <>
-            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-label={panel.label} title={panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
+            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label} aria-pressed={panel.active} onClick={panel.onToggle}>{panel.icon}</button>)}
             {o.statusActions}
           </> : o.statusActions}
           path={o.workspacePath} title={title} favorite={o.favorite} favoriteBusy={o.favoriteBusy} onToggleFavorite={o.onToggleFavorite}
@@ -1241,6 +1304,7 @@ export function MatterWorkbench({
         </div>
         {!mobile && <div className="matter-tabs-end">
           <div className="matter-connection">{connection}</div>
+          {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}
           {bell}
         </div>}
         </div>}
@@ -1248,6 +1312,7 @@ export function MatterWorkbench({
         <PhoneDockContext.Provider value={dock}>
         {navigationFrame ? children : panelOptions ? <WorkbenchContext.Provider value={true}><WorkbenchPanels options={dock ? { ...panelOptions, onPaneSwitchChange: setPaneSwitch } : panelOptions} explorer={explorer} revealExplorer={revealExplorer} toolPanel={toolPanel}>{children}</WorkbenchPanels></WorkbenchContext.Provider> : (
         <div ref={contentRef} style={{ '--explorer-width': `${explorerWidth}px` } as CSSProperties} className={`matter-content ${explorerOpen ? 'has-explorer' : ''}`}>
+          <ThreadOpeningBar active={openingActive} />
           <div className="matter-chat">
             <WorkbenchContext.Provider value={true}>
               {/* A phone has no sidebar: a workspace opened without a thread lists its
@@ -1295,14 +1360,22 @@ export function MatterWorkbench({
           </div>
         </div>}
       </main>
-      {dock && <>
-        <PhoneDock title={title} thread={currentThread} paneSwitch={paneSwitch} pane={pane}
+      {dock && <PhoneDock title={title} thread={currentThread} paneSwitch={paneSwitch} pane={pane}
           terminalEnabled={o.terminalEnabled} onPane={choosePane}
           onOpenThreads={() => { setMoreOpen(false); setThreadsOpen(true); }} onOpenMore={() => { setThreadsOpen(false); setMoreOpen(true); }}
-          threadsOpen={threadsOpen} moreOpen={moreOpen} />
-        <PhoneSheet open={threadsOpen} label={translate('workbench.threadSheet')} title={translate('workbench.threadSheet')} onClose={() => setThreadsOpen(false)}
-          footer={newThread}>
-          {/* Both sections fold; this workspace's conversations keep the order dragged into them. */}
+          threadsOpen={threadsOpen} moreOpen={moreOpen} moreAttention={toolsAttention} />}
+      {mobile && (dock || openKeys.length > 0) && <PhoneSheet open={threadsOpen}
+          label={translate(dock ? 'workbench.threadSheet' : 'workbench.openConversations')}
+          title={translate(dock ? 'workbench.threadSheet' : 'workbench.openConversations')}
+          onClose={() => setThreadsOpen(false)} footer={dock ? newThread : null}>
+          {dock && openKeys.length > 0 && <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetTabsOpen} onClick={() => setSheetTabsOpen(!sheetTabsOpen)}>
+            {sheetTabsOpen ? <ChevronDown /> : <ChevronRight />}
+            <span>{translate('workbench.openConversations')}</span><span className="matter-section-count">{openKeys.length}</span>
+          </button>}
+          {threadsOpen && openKeys.length > 0 && (!dock || sheetTabsOpen) && <div className="matter-thread-section" data-testid="open-conversations">
+            {renderThreadGroups(tabStrip, false, o.onCloseTab ? closeTab : undefined)}
+          </div>}
+          {dock && <>
           <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetWorkspaceOpen} onClick={() => setSheetWorkspaceOpen(!sheetWorkspaceOpen)}>
             {sheetWorkspaceOpen ? <ChevronDown /> : <ChevronRight />}
             {/* The sheet has no sidebar heading: the workspace is named here, once. */}
@@ -1318,7 +1391,9 @@ export function MatterWorkbench({
             </button>
             {sheetRecentsOpen && <div className="matter-thread-section">{renderThreadGroups(o.threads.filter(thread => !tabs.some(tab => tab.key === thread.key)))}</div>}
           </>}
-        </PhoneSheet>
+          </>}
+        </PhoneSheet>}
+      {dock && <>
         <PhoneSheet open={runningOpen} label={translate('workbench.runningSheet')} title={translate('workbench.runningSheet')} onClose={() => setRunningOpen(false)}
           footer={<button type="button" className="matter-phone-sheet-all" onClick={() => { setRunningOpen(false); setThreadsOpen(true); }}>
             <MessagesSquare aria-hidden="true" /><span>{translate('workbench.allThreads')}</span>
@@ -1337,7 +1412,6 @@ export function MatterWorkbench({
           footer={<nav className="matter-phone-sheet-apps" aria-label={translate('workbench.app')}>
             {openThreadMap && <button type="button" onClick={() => { setMoreOpen(false); openThreadMap(); }}><LayoutDashboard data-icon="thread-map" /><span>{translate('workbench.threadMap')}</span></button>}
             <button type="button" aria-label={translate('workbench.workspaceAndShortcuts')} onClick={() => setSidebarOpen(true)}><PanelLeft data-icon="sidebar" /><span>{translate('workbench.drawerShort')}</span></button>
-            {homeHref && <a href={homeHref} aria-label={translate('workbench.backToWorkspaces')} onClick={goHome}><Home data-icon="home" /><span>{translate('workbench.homeShort')}</span></a>}
             <button type="button" onClick={() => history.back()}><ArrowLeft data-icon="back" /><span>{translate('workbench.goBack')}</span></button>
             <div className="matter-phone-sheet-settings">{settings}<span>{translate('workbench.settings')}</span></div>
           </nav>}>
@@ -1348,7 +1422,7 @@ export function MatterWorkbench({
           <div className="matter-phone-sheet-tools">
             {!o.emptyWorkspace && <button type="button" onClick={o.onSearch}><Search data-icon="search" /><span>{translate('workbench.searchConversation')}</span></button>}
             {!o.emptyWorkspace && <button type="button" aria-pressed={o.favorite} disabled={o.favoriteBusy} onClick={o.onToggleFavorite}><Star data-icon="shortcut" fill={o.favorite ? 'currentColor' : 'none'} /><span>{o.favorite ? translate('workbench.removeShortcut') : translate('workbench.addShortcut')}</span></button>}
-            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-pressed={panel.active} onClick={() => { setMoreOpen(false); panel.onToggle(); }}>{panel.icon}<span>{panel.label}</span></button>)}
+            {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label} aria-pressed={panel.active} onClick={() => { setMoreOpen(false); panel.onToggle(); }}>{panel.icon}<span>{panel.shortLabel ?? panel.label}</span></button>)}
             {shellNav?.setPhoneHand && <button type="button" aria-pressed={leftHanded} onClick={() => shellNav.setPhoneHand?.(leftHanded ? 'right' : 'left')}><Hand className="matter-phone-hand-icon" /><span>{translate('workbench.leftHanded')}</span></button>}
             <div className="matter-phone-sheet-host">{actions}{threadMenu}{o.statusActions}</div>
           </div>

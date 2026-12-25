@@ -130,4 +130,21 @@ describe('ComposerJumpLatestButton', () => {
       container?.querySelector<HTMLButtonElement>('[aria-label="Jump to previous turn"]')?.disabled,
     ).toBe(true);
   });
+
+  it('keeps a host control beside the turn navigation, in its own place, only in the chat view', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    const render = (activeView: 'chat' | 'shell') => flushSync(() => {
+      root?.render(<ComposerJumpLatestButton activeView={activeView} followTail={false} extra={<button type="button">Ask aside</button>} />);
+    });
+    render('chat');
+    const extra = container.querySelector('.thread-jump-extra');
+    expect(extra?.textContent).toBe('Ask aside');
+    // Left of the navigation, not inside it, so it never covers "Latest".
+    expect(extra?.nextElementSibling?.classList.contains('thread-jump-nav')).toBe(true);
+    expect(container.querySelector('.thread-jump-nav .thread-jump-extra')).toBeNull();
+    render('shell');
+    expect(container.querySelector('.thread-jump-extra')).toBeNull();
+  });
 });

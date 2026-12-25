@@ -503,6 +503,24 @@ export function useWorkspaceExplorerController({
           if (!restored) return;
           nextModel = restored;
         }
+        // A cached listing can predate the file (an agent just wrote it): read the
+        // root and every ancestor again before calling the target missing.
+        if (!firstLoad && !hasWorkspaceExplorerPath(nextModel, targetPath)) {
+          for (const directoryPath of ['', ...ancestors]) {
+            const reloaded = workspaceTreeNodeToGraphNode(
+              await workspaceAdapter.listTree({ ...workspaceIdentity, path: directoryPath }),
+            );
+            if (!isCurrent()) return;
+            nextModel = mergeWorkspaceExplorerSubtree(nextModel, reloaded);
+          }
+          const reloadedTarget = findWorkspaceExplorerNodeByPath(nextModel, targetPath);
+          if (reloadedTarget?.kind === 'directory') {
+            const loadedNode = workspaceTreeNodeToGraphNode(await workspaceAdapter.listTree({ ...workspaceIdentity, path: targetPath }));
+            if (!isCurrent()) return;
+            nextModel = mergeWorkspaceExplorerSubtree(nextModel, loadedNode);
+            setExpandedPaths(current => new Set(current).add(targetPath));
+          }
+        }
         adapterModelRef.current = nextModel;
         setAdapterModel(nextModel);
         if (!hasWorkspaceExplorerPath(nextModel, targetPath)) {

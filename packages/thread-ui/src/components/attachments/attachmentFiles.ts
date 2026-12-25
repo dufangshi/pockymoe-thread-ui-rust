@@ -34,7 +34,8 @@ export function fileBadge(name: string) {
 
 // A wide (CJK or full-width) character takes about two narrow ones.
 const charWidth = (char: string) => (/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/u.test(char) ? 2 : 1);
-const textWidth = (text: string) => [...text].reduce((sum, char) => sum + charWidth(char), 0);
+/** Width in narrow characters: a wide (CJK or full-width) character counts two. */
+export const textWidth = (text: string) => [...text].reduce((sum, char) => sum + charWidth(char), 0);
 const takeWidth = (chars: string[], budget: number) => {
   const kept: string[] = [];
   for (const char of chars) {

@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { ChevronLeft, FolderOpen, Maximize2, Minus, X } from 'lucide-react';
 import { translate as t, useI18n } from '../../i18n';
+import { ThreadOpeningBar } from '../ThreadOpeningIndicator';
 import { closeFilesPatch, openFilesPatch, splitShown, type WorkbenchPresentation } from './presentation';
 import { FilePanelContext } from './FilePanelContext';
 import { useTerminalKeyboardInset } from './useTerminalKeyboardInset';
@@ -45,7 +46,11 @@ export interface WorkbenchPanelsOptions {
   marks?: Partial<Record<WorkbenchPane, string | undefined>>;
   referenceContent?: ReactNode;
   collaborationContent?: ReactNode;
-  onMakePrimary: () => void;
+  /** A new value brings the reference pane forward where one pane shows at a
+      time (a side chat just asked for, docs/side-chats.md). */
+  revealReference?: number | undefined;
+  /** Absent for a side chat, which stays beside its thread (docs/side-chats.md). */
+  onMakePrimary?: (() => void) | undefined;
   /** A desktop tab dropped on a side of the conversation opens it there, split. */
   onSplitThread?: ((key: string, side: 'left' | 'right') => void) | undefined;
   storageFailed?: boolean;
@@ -57,12 +62,15 @@ export interface WorkbenchPanelsOptions {
   toolsTargetLabel?: string;
   /** The file explorer provides its own single toolbar and close action. */
   inlineFilesHeader?: boolean;
+  filesHeaderActions?: ReactNode;
   toolsOpen?: boolean;
   onCloseTools?: () => void;
   /** A host inspector docked at the right beside the conversation (Git,
       isolation). It takes the files drawer's place, width and resize handle;
       Files replaces it while open. Not modal: the conversation stays usable. */
   inspector?: WorkbenchInspector | null | undefined;
+  /** True while another thread is opening, so the top progress bar appears. */
+  openingActive?: boolean;
 }
 export interface WorkbenchInspector {
   /** Changing it is a new opening: focus moves into the panel. */
@@ -72,6 +80,10 @@ export interface WorkbenchInspector {
   subtitle?: string | undefined;
   /** Header controls before Close, such as a view switch or refresh. */
   actions?: ReactNode;
+  /** When true and `actions` is present (e.g. a view switch whose active tab
+      already names the panel), omit the redundant title row so the switch and
+      Close share one compact header row in DOM order. */
+  compactHeader?: boolean | undefined;
   content: ReactNode;
   onClose: () => void;
 }
@@ -112,6 +124,9 @@ export function WorkbenchPanels({
         setMobileView('reference');
     }
   }, [mode, compact, o.onFocusPane]);
+  useEffect(() => {
+    if (o.revealReference) setMobileView('reference');
+  }, [o.revealReference]);
   const [filesVisited, setFilesVisited] = useState(mode === 'files');
   // Keep terminals mounted after the first open: hiding the panel must not
   // close their sockets or drop scrollback.
@@ -297,7 +312,10 @@ export function WorkbenchPanels({
     shownBefore.current = inspectorShown;
     if (inspectorShown && inspectorShown !== before) {
       if (!before) inspectorOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      inspectorRef.current?.focus({ preventScroll: true });
+      // Keep focus on the header view switch when switching between dock views via keyboard.
+      if (!before || !inspectorRef.current?.contains(document.activeElement)) {
+        inspectorRef.current?.focus({ preventScroll: true });
+      }
     } else if (!inspectorShown && before) {
       const opener = inspectorOpener.current;
       inspectorOpener.current = null;
@@ -401,6 +419,7 @@ export function WorkbenchPanels({
       data-inspector-covers={inspectorCovers || undefined}
       style={{ '--primary-ratio': `${ratio}%`, '--workbench-tool-width': `${visibleDrawerWidth}px`, paddingBottom: keyboardInset || undefined } as CSSProperties}
     >
+      <ThreadOpeningBar active={Boolean(o.openingActive)} />
       {o.storageFailed && (
         <p role="status" className="workbench-persistence-notice">
           {t('workbench.layoutSessionOnly')}
@@ -553,7 +572,7 @@ export function WorkbenchPanels({
                 <FolderOpen size={16} />
               </button>
             )}
-            {showThread && (
+            {showThread && o.onMakePrimary && (
               <button onClick={o.onMakePrimary} data-testid="make-primary">
                 {t('workbench.makePrimary')}
               </button>
@@ -614,11 +633,15 @@ export function WorkbenchPanels({
           }}
         >
           {drawerResizeHandle(inspectorDocked)}
-          <header>
-            <div>
-              <strong id={inspectorTitleId}>{inspector.title}</strong>
-              {inspector.subtitle && <small>{inspector.subtitle}</small>}
-            </div>
+          <header data-compact={Boolean(inspector.compactHeader && inspector.actions) || undefined}>
+            {inspector.compactHeader && inspector.actions ? (
+              <strong id={inspectorTitleId} className="sr-only">{inspector.title}</strong>
+            ) : (
+              <div>
+                <strong id={inspectorTitleId}>{inspector.title}</strong>
+                {inspector.subtitle && <small>{inspector.subtitle}</small>}
+              </div>
+            )}
             {inspector.actions}
             <button
               type="button"
@@ -652,10 +675,10 @@ export function WorkbenchPanels({
           {/* The same head as the inspectors beside it: name, whose files, and
               its controls at the end (docs/ui-principles.md §4). */}
           <header>
-            <div>
+            {!filesMinimized && o.filesHeaderActions ? o.filesHeaderActions : <div>
               <strong>{t('workbench.referenceFiles')}</strong>
               {o.toolsTargetLabel && <small>{o.toolsTargetLabel}</small>}
-            </div>
+            </div>}
             {o.inlineFilesHeader && !compact && (
               <button
                 type="button"

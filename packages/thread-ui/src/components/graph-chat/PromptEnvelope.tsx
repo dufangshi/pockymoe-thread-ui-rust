@@ -44,7 +44,10 @@ export function parsePromptEnvelope(text: string): PromptEnvelope | null {
   }
   if (inner.startsWith('wake: mail ')) {
     // The mail that arrived: sender and subject of each previewed message.
-    const preview = mailWakeEntries(rest).map((entry) => `${shortIds(entry.from)}: ${entry.subject}`).join(' · ');
+    // Another account's mail is named by its sender only, never quoted (docs/orgs-and-projects.md#in-the-inbox).
+    const preview = mailWakeEntries(rest).map((entry) => entry.project
+      ? translate('chat.envelopeProjectMail', { from: shortIds(entry.from.replace(/^project:/, '')) })
+      : `${shortIds(entry.from)}: ${entry.subject}`).join(' · ');
     return { type: 'notice', notice: 'mailWake', preview, body: rest.trim() };
   }
   if (inner.startsWith('wake: ')) {

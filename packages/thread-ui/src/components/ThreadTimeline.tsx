@@ -46,18 +46,30 @@ import {
 } from './timeline/TimelineTurnRows';
 import {
   buildSyntheticLiveTurn,
+  findTurnTarget,
 } from './timeline/timelineScroll';
 import { useDeferredHistoryDetail } from './timeline/useDeferredHistoryDetail';
 import { useTimelineScroll } from './timeline/useTimelineScroll';
+import {
+  peekThreadReadingState,
+  threadReadingStateKey,
+  updateThreadReadingState,
+} from './timeline/readingState';
+import { ThreadReadingStateContext } from './timeline/readingStateContext';
 import { TranscriptLogContext, type TranscriptLogActions } from './timeline/TranscriptLog';
 import { ThreadLinkContext } from './graph-chat/PromptEnvelope';
 import { ScrollAnchorContext } from './timeline/scrollAnchor';
 import { storySegments } from './timeline/activity';
+import { ThreadRefreshingBanner } from './ThreadOpeningIndicator';
 
 const EMPTY_HARNESS_SWITCHES: ThreadHistoryItemDto[] = [];
+/** Maximum operations fetched up front when auto-opening a long running turn. */
+const RUNNING_TURN_INITIAL_TAIL = 30;
 
 export interface ThreadTimelineProps {
   threadId?: string | undefined;
+  /** Device + thread key (`${deviceId}:${threadId}`) used to isolate persisted reading state across devices. */
+  stateKey?: string | undefined;
   harnessSwitches?: ThreadHistoryItemDto[] | undefined;
   turns: ThreadTurnDto[];
   totalTurnCount?: number;
@@ -66,6 +78,7 @@ export interface ThreadTimelineProps {
   threadRunning?: boolean;
   backgroundAgentCount?: number;
   renderTurnNotification?: ((turnId: string) => React.ReactNode) | undefined;
+  renderDeliveries?: ((turnId: string | null) => React.ReactNode) | undefined;
   backendProgress?: { turnId: string; receivedAt: string } | null;
   livePlan?: {
     turnId: string;
@@ -86,10 +99,15 @@ export interface ThreadTimelineProps {
   liveOutput: string;
   scrollRequestKey?: number;
   /** `query` is marked in the message the search landed on. */
-  searchTarget?: { turnId: string; itemId: string; key: number; query?: string };
+  /**
+   * A message to open and bring into view: a search hit (its words marked) or a
+   * quote's source (`onLand` gets the message, or null when only its turn showed).
+   */
+  searchTarget?: { turnId: string; itemId: string; key: number; query?: string; onLand?: (message: HTMLElement | null) => void };
   previousTurnScrollRequestKey?: number;
   nextTurnScrollRequestKey?: number;
   bottomSpacer?: number;
+  contentBottomSpacer?: number;
   className?: string;
   onTailVisibilityChange?: (isVisible: boolean) => void;
   onPreviousTurnAvailabilityChange?: (available: boolean) => void;
@@ -116,7 +134,10 @@ export interface ThreadTimelineProps {
   ) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
   onLoadTurnDetail?: (
     turnId: string,
+    options?: { tail?: number },
   ) => Promise<ThreadTurnDto> | ThreadTurnDto;
+  /** True while displaying a cached thread snapshot before fresh detail lands. */
+  detailRefreshing?: boolean;
   onOpenThread?: (threadId: string) => void;
   onSelectArtifact?: (input: {
     item: ThreadHistoryItemDto & { kind: 'artifact' };
@@ -224,22 +245,83 @@ function knownDeferredItemCount(
   return ids.size;
 }
 
-/**
- * Turns a reader folded or opened, per thread, for as long as the page lives: a
- * timeline that mounts again (another thread and back, a view that reloads) shows
- * them as they were instead of falling back to the defaults.
- */
-const foldChoices = new Map<string, Record<string, boolean>>();
-const FOLD_CHOICE_THREADS = 40;
-function rememberFoldChoices(threadId: string, choices: Record<string, boolean>) {
-  foldChoices.delete(threadId);
-  foldChoices.set(threadId, choices);
-  while (foldChoices.size > FOLD_CHOICE_THREADS) foldChoices.delete(foldChoices.keys().next().value!);
+function coversSummaryTurnItems(
+  summary: ThreadTurnDto,
+  loaded: ThreadTurnDto,
+  live: readonly ThreadHistoryItemDto[] | null | undefined,
+  fullRequested = false,
+) {
+  const reported = summary.deferredItemCount ?? 0;
+  if (fullRequested && loaded.earlierItemCount && loaded.earlierItemCount > 0) {
+    return false;
+  }
+  if (!loaded.earlierItemCount) {
+    return knownDeferredItemCount(loaded, live) >= reported;
+  }
+  const ids = new Set<string>();
+  for (const item of loaded.items) ids.add(item.id);
+  for (const item of live ?? []) ids.add(item.id);
+  return ids.size + loaded.earlierItemCount >= summary.items.length + reported;
 }
+
+function mergeLoadedAndSummaryTurnItems(
+  loadedTurn: ThreadTurnDto | undefined,
+  summaryTurn: ThreadTurnDto,
+): ThreadHistoryItemDto[] {
+  if (!loadedTurn) return summaryTurn.items;
+  const mergedItems = new Map(loadedTurn.items.map((item) => [item.id, item]));
+  if (loadedTurn.earlierItemCount && loadedTurn.earlierItemCount > 0) {
+    // When loadedTurn is a bounded tail slice, summaryTurn.items may still carry
+    // earlier narration items from before the tail window. Never append those
+    // pre-window items after loadedTurn's newer items; only update items inside
+    // the loaded window or append genuinely newer items that follow it.
+    let lastSharedIdx = -1;
+    for (let i = 0; i < summaryTurn.items.length; i += 1) {
+      const item = summaryTurn.items[i]!;
+      if (item.kind !== 'userMessage' && mergedItems.has(item.id)) {
+        lastSharedIdx = i;
+      }
+    }
+    const lastLoadedTs = loadedTurn.items.reduce<number>((max, item) => {
+      if (item.kind === 'userMessage') return max;
+      const ts = Date.parse(item.createdAt ?? '');
+      return Number.isFinite(ts) ? Math.max(max, ts) : max;
+    }, Number.NEGATIVE_INFINITY);
+    for (let i = 0; i < summaryTurn.items.length; i += 1) {
+      const item = summaryTurn.items[i]!;
+      const existing = mergedItems.get(item.id);
+      if (existing) {
+        mergedItems.set(item.id, mergeThreadHistoryItem(existing, item));
+        continue;
+      }
+      if (item.kind === 'userMessage') {
+        mergedItems.set(item.id, item);
+        continue;
+      }
+      if (lastSharedIdx >= 0) {
+        if (i > lastSharedIdx) {
+          mergedItems.set(item.id, item);
+        }
+      } else {
+        const ts = Date.parse(item.createdAt ?? '');
+        if (!Number.isFinite(lastLoadedTs) || (Number.isFinite(ts) && ts >= lastLoadedTs)) {
+          mergedItems.set(item.id, item);
+        }
+      }
+    }
+    return [...mergedItems.values()];
+  }
+  for (const item of summaryTurn.items) {
+    mergedItems.set(item.id, mergeThreadHistoryItem(mergedItems.get(item.id), item));
+  }
+  return [...mergedItems.values()];
+}
+
 type FoldChoicesUpdate = Record<string, boolean> | ((current: Record<string, boolean>) => Record<string, boolean>);
 
 function ThreadTimelineComponent({
   threadId,
+  stateKey,
   turns: loadedTurns,
   totalTurnCount,
   pendingRequests = [],
@@ -247,6 +329,7 @@ function ThreadTimelineComponent({
   threadRunning = false,
   backgroundAgentCount = 0,
   renderTurnNotification,
+  renderDeliveries,
   pendingSteers = [],
   livePlan = null,
   liveItems = null,
@@ -259,6 +342,7 @@ function ThreadTimelineComponent({
   previousTurnScrollRequestKey = 0,
   nextTurnScrollRequestKey = 0,
   bottomSpacer = 0,
+  contentBottomSpacer = 0,
   className = '',
   onTailVisibilityChange,
   onPreviousTurnAvailabilityChange,
@@ -272,6 +356,7 @@ function ThreadTimelineComponent({
   optimisticTurn = null,
   onLoadHistoryItemDetail,
   onLoadTurnDetail,
+  detailRefreshing = false,
   onOpenThread,
   onSelectArtifact,
   onSelectHistoryItemDetail,
@@ -287,21 +372,40 @@ function ThreadTimelineComponent({
     autoCollapseCompletedTurns ??
     shellNav?.autoCollapseCompletedTurns ??
     false;
-  // The reader's choices belong to one thread; another thread starts from its own.
-  const [folds, setFolds] = useState(() => ({ threadId, choices: (threadId && foldChoices.get(threadId)) || {} }));
-  const foldThreadRef = useRef(threadId);
-  foldThreadRef.current = threadId;
+  const effectiveStateKey = stateKey ?? threadReadingStateKey(threadId);
+  const readingStateContextValue = useMemo(
+    () => ({ stateKey: effectiveStateKey }),
+    [effectiveStateKey],
+  );
+  // The reader's choices belong to one device+thread; another starts from its own.
+  const [folds, setFolds] = useState(() => ({
+    key: effectiveStateKey,
+    choices: peekThreadReadingState(effectiveStateKey)?.collapsedTurns ?? {},
+  }));
+  const foldKeyRef = useRef(effectiveStateKey);
+  foldKeyRef.current = effectiveStateKey;
   const collapsedTurnOverrides = useMemo(
-    () => (folds.threadId === threadId ? folds.choices : (threadId && foldChoices.get(threadId)) || {}),
-    [folds, threadId],
+    () =>
+      folds.key === effectiveStateKey
+        ? folds.choices
+        : (peekThreadReadingState(effectiveStateKey)?.collapsedTurns ?? {}),
+    [effectiveStateKey, folds],
   );
   const setCollapsedTurnOverrides = useCallback((update: FoldChoicesUpdate) => {
     setFolds(current => {
-      const owner = foldThreadRef.current;
-      const base = current.threadId === owner ? current.choices : (owner && foldChoices.get(owner)) || {};
+      const owner = foldKeyRef.current;
+      const base =
+        current.key === owner
+          ? current.choices
+          : (peekThreadReadingState(owner)?.collapsedTurns ?? {});
       const choices = typeof update === 'function' ? update(base) : update;
-      if (owner) rememberFoldChoices(owner, choices);
-      return { threadId: owner, choices };
+      if (owner) {
+        updateThreadReadingState(owner, (state) => ({
+          ...state,
+          collapsedTurns: choices,
+        }));
+      }
+      return { key: owner, choices };
     });
   }, []);
   const [cancelingSteerIds, setCancelingSteerIds] = useState<Set<string>>(
@@ -309,7 +413,7 @@ function ThreadTimelineComponent({
   );
   const navigationTargetRef = useRef<string | null>(null);
   const pendingPreviousNavigationRef = useRef(false);
-  const navigationResetRef = useRef({ threadId, scrollRequestKey, searchKey: searchTarget?.key });
+  const navigationResetRef = useRef({ key: effectiveStateKey, scrollRequestKey, searchKey: searchTarget?.key });
   const handledNavigationRef = useRef({ previous: previousTurnScrollRequestKey, next: nextTurnScrollRequestKey });
   const lastSearchKeyRef = useRef<number | null>(null);
   const loadHistoryItemDetail =
@@ -323,6 +427,12 @@ function ThreadTimelineComponent({
   );
   // The summary's deferred count at a working turn's last automatic detail read.
   const turnDetailRequestedAtRef = useRef<Record<string, number | undefined>>({});
+  // Turns for which the reader explicitly requested all earlier steps (no tail limit).
+  const initialFullTurns = peekThreadReadingState(effectiveStateKey)?.fullTurnRequested ?? [];
+  const fullTurnRequestedRef = useRef<Set<string>>(new Set(initialFullTurns));
+  const [fullTurnRequestedIds, setFullTurnRequestedIds] = useState<Set<string>>(
+    () => new Set(initialFullTurns),
+  );
   // A turn's last live operations outlive it until its summary carries them,
   // so its work folds into the work line instead of vanishing first.
   const [endedLiveItems, setEndedLiveItems] = useState<{ turnId: string; items: ThreadHistoryItemDto[] } | null>(null);
@@ -365,6 +475,7 @@ function ThreadTimelineComponent({
     handleTouchEnd,
     preserveScrollPositionForResize,
     holdAnchorNow,
+    holdReply,
     releaseAnchor,
     serverManagedHistory,
     effectiveTotalTurnCount,
@@ -376,6 +487,9 @@ function ThreadTimelineComponent({
     handleLoadAllClick,
   } = useTimelineScroll({
     threadId,
+    stateKey: effectiveStateKey,
+    hasPendingSearchTarget: Boolean(searchTarget && lastSearchKeyRef.current !== searchTarget.key),
+    loadingTurnDetailIds,
     turnsLength: turns.length,
     totalTurnCount,
     loadingEarlier,
@@ -406,7 +520,7 @@ function ThreadTimelineComponent({
     anchor: preserveScrollPositionForResize,
     retryPrompt: adapter?.onRetryPrompt,
   }), [loadHistoryItemDetail, adapter?.workspaceRootPath, adapter?.onRetryPrompt, handleOpenExpandedText, preserveScrollPositionForResize]);
-  const scrollAnchor = useMemo(() => ({ hold: holdAnchorNow }), [holdAnchorNow]);
+  const scrollAnchor = useMemo(() => ({ hold: holdAnchorNow, holdReply }), [holdAnchorNow, holdReply]);
   const openThreadLink = onOpenThread ?? adapter?.onOpenLinkedThread;
   const threadLinks = useMemo(() => ({
     ...(adapter?.getThreadHref ? { href: adapter.getThreadHref } : {}),
@@ -426,25 +540,25 @@ function ThreadTimelineComponent({
     // What may stand above the composer where a toggle is: it stops above those.
     const OBSTACLES = '.thread-jump-nav, .thread-composer-error-tag > *, .thread-composer-pending-queue, .thread-pane-switch';
     const placeToggles = () => {
+      const expanded = container.querySelectorAll<HTMLElement>('.thread-graph-show-more[aria-expanded="true"]');
+      if (!expanded.length) return;
       const bottom = container.getBoundingClientRect().bottom;
       const top = promptBox()?.getBoundingClientRect().top ?? bottom;
       const obstacles = [...(composer?.querySelectorAll<HTMLElement>(OBSTACLES) ?? [])]
         .map((element) => element.getBoundingClientRect()).filter((box) => box.width > 0 && box.height > 0 && box.top < top);
-      for (const toggle of container.querySelectorAll<HTMLElement>('.thread-graph-show-more[aria-expanded="true"]')) {
+      const positions = Array.from(expanded, toggle => {
         const box = toggle.getBoundingClientRect();
         const above = obstacles.filter((other) => box.left < other.right && box.right > other.left).reduce((highest, other) => Math.min(highest, other.top), top);
-        toggle.style.setProperty('--sticky-inset', `${Math.max(0, Math.round(bottom - above))}px`);
-      }
+        return { toggle, inset: Math.max(0, Math.round(bottom - above)) };
+      });
+      for (const { toggle, inset } of positions) toggle.style.setProperty('--sticky-inset', `${inset}px`);
     };
-    const measure = () => {
-      const overlap = composer ? container.getBoundingClientRect().bottom - (promptBox()?.getBoundingClientRect().top ?? 0) : 0;
-      container.style.setProperty('--timeline-bottom-inset', `${Math.max(0, Math.round(overlap))}px`);
-      placeToggles();
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
+    placeToggles();
+    const observer = new ResizeObserver(placeToggles);
     observer.observe(container);
     if (composer) observer.observe(composer);
+    const navigation = composer?.querySelector('.thread-jump-nav');
+    if (navigation) observer.observe(navigation);
     // Opening a message, or switching hands (the strip changes sides).
     const toggles = new MutationObserver(placeToggles);
     toggles.observe(container, { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
@@ -458,10 +572,13 @@ function ThreadTimelineComponent({
   useEffect(() => {
     setLoadedTurnDetails({});
     turnDetailRequestedAtRef.current = {};
+    const savedFull = peekThreadReadingState(effectiveStateKey)?.fullTurnRequested ?? [];
+    fullTurnRequestedRef.current = new Set(savedFull);
+    setFullTurnRequestedIds(new Set(savedFull));
     setEndedLiveItems(null);
     setLoadingTurnDetailIds(new Set());
     setTurnDetailErrors({});
-  }, [threadId]);
+  }, [effectiveStateKey]);
 
   useEffect(() => {
     if (!searchTarget || lastSearchKeyRef.current === searchTarget.key || collapsedTurnOverrides[searchTarget.turnId] !== false) return;
@@ -492,6 +609,7 @@ function ThreadTimelineComponent({
       lastSearchKeyRef.current = searchTarget.key;
       container.scrollTo({ top, behavior: 'instant' });
       target.animate([{ backgroundColor: 'var(--theme-accent-soft)' }, { backgroundColor: 'transparent' }], { duration: 1400 });
+      searchTarget.onLand?.(message ?? null);
       // A long message may hold the words far below its start: bring the first into view.
       if (searchTarget.query) markSearchHits(target, searchTarget.query, (first) => {
         const hit = first.getBoundingClientRect();
@@ -581,6 +699,64 @@ function ThreadTimelineComponent({
     fetchTurnDetail(turn, false);
   }, [loadTurnDetail, loadedTurnDetails, loadingTurnDetailIds]);
 
+  const handleLoadFullTurnItems = useCallback((turn: TimelineTurn) => {
+    fullTurnRequestedRef.current.add(turn.id);
+    if (foldKeyRef.current) {
+      const owner = foldKeyRef.current;
+      updateThreadReadingState(owner, (state) =>
+        state.fullTurnRequested.includes(turn.id)
+          ? state
+          : { ...state, fullTurnRequested: [...state.fullTurnRequested, turn.id] },
+      );
+    }
+    setFullTurnRequestedIds((current) => {
+      if (current.has(turn.id)) return current;
+      const next = new Set(current);
+      next.add(turn.id);
+      return next;
+    });
+    fetchTurnDetail(turn, false);
+  }, [loadTurnDetail, loadingTurnDetailIds]);
+
+  useEffect(() => {
+    if (!loadTurnDetail || detailRefreshing) return;
+    // Restore deferred operations for completed turns the reader left unfolded
+    // (or with an opened narration stretch/run) when returning to a thread tab.
+    const saved = peekThreadReadingState(effectiveStateKey);
+    const savedStretches = saved?.openStretches;
+    const savedOpenRunBefore = saved?.openRunBefore;
+    for (const turn of turns) {
+      if (
+        !isTerminalTurnStatus(turn.status) ||
+        !turn.hasDeferredItems ||
+        loadedTurnDetails[turn.id] ||
+        loadingTurnDetailIds.has(turn.id) ||
+        turnDetailErrors[turn.id]
+      ) {
+        continue;
+      }
+      const explicitlyExpanded = collapsedTurnOverrides[turn.id] === false;
+      const needsWorkForUnfoldedTurn =
+        explicitlyExpanded &&
+        (effectiveAutoCollapseCompletedTurns ||
+          !storySegments(turn) ||
+          savedOpenRunBefore?.[turn.id] !== undefined);
+      const hasOpenStretch = Boolean(savedStretches?.[turn.id]?.length);
+      if (!needsWorkForUnfoldedTurn && !hasOpenStretch) continue;
+      fetchTurnDetail(turn, false);
+    }
+  }, [
+    turns,
+    loadTurnDetail,
+    detailRefreshing,
+    loadedTurnDetails,
+    loadingTurnDetailIds,
+    turnDetailErrors,
+    collapsedTurnOverrides,
+    effectiveAutoCollapseCompletedTurns,
+    effectiveStateKey,
+  ]);
+
   useEffect(() => {
     if (!loadTurnDetail) return;
     // Finish an expanded live history with the authoritative final operation
@@ -603,23 +779,37 @@ function ThreadTimelineComponent({
   }, [turns, loadTurnDetail, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors]);
 
   useEffect(() => {
-    if (!loadTurnDetail) return;
+    if (!loadTurnDetail || detailRefreshing) return;
     // A working turn reads open, so it loads what its summary deferred. Live
     // events add later operations; when a summary reports more than the detail
     // and those events hold (events missed while the connection was down or the
     // tab was suspended), it reads the detail again, once per reported count.
+    // Wait until fresh summary arrives before auto-fetching, and fetch only the
+    // latest tail up front for long running turns (earlier steps load on demand).
     for (const turn of turns) {
       if (turn.status !== 'inProgress' || !turn.hasDeferredItems || collapsedTurnOverrides[turn.id] === true ||
           loadingTurnDetailIds.has(turn.id)) continue;
       const loaded = loadedTurnDetails[turn.id];
       const reported = turn.deferredItemCount ?? 0;
-      if (loaded && knownDeferredItemCount(loaded, liveItems?.turnId === turn.id ? liveItems.items : null) >= reported) continue;
-      if ((loaded || turnDetailErrors[turn.id]) && turnDetailRequestedAtRef.current[turn.id] === reported) continue;
+      const liveForTurn = liveItems?.turnId === turn.id ? liveItems.items : null;
+      const fullRequested = fullTurnRequestedIds.has(turn.id);
+      const needsFullUpgrade = Boolean(fullRequested && loaded?.earlierItemCount);
+      if (loaded && coversSummaryTurnItems(turn, loaded, liveForTurn, fullRequested)) continue;
+      if (!needsFullUpgrade && (loaded || turnDetailErrors[turn.id]) && turnDetailRequestedAtRef.current[turn.id] === reported) continue;
       turnDetailRequestedAtRef.current[turn.id] = reported;
+      const tail = !fullRequested && reported > RUNNING_TURN_INITIAL_TAIL
+        ? RUNNING_TURN_INITIAL_TAIL
+        : undefined;
       setLoadingTurnDetailIds((current) => new Set(current).add(turn.id));
-      void Promise.resolve().then(() => loadTurnDetail(turn.id)).then((detail) => {
+      void Promise.resolve().then(() => (tail ? loadTurnDetail(turn.id, { tail }) : loadTurnDetail(turn.id))).then((detail) => {
         if (detail.id !== turn.id) throw new Error(translate("chat.loadedTurnDetailDidNotMatchThe"));
-        setLoadedTurnDetails((current) => ({ ...current, [turn.id]: detail }));
+        setLoadedTurnDetails((current) => {
+          const existing = current[turn.id];
+          if (tail && fullTurnRequestedRef.current.has(turn.id) && existing && !existing.earlierItemCount) {
+            return current;
+          }
+          return { ...current, [turn.id]: detail };
+        });
         setTurnDetailErrors((current) => current[turn.id] ? { ...current, [turn.id]: undefined } : current);
       }).catch((error: unknown) => {
         setTurnDetailErrors((current) => ({ ...current, [turn.id]: error instanceof Error ? error.message : translate("chat.unableToLoadCompleteTurnHistory") }));
@@ -627,7 +817,7 @@ function ThreadTimelineComponent({
         setLoadingTurnDetailIds((current) => { const next = new Set(current); next.delete(turn.id); return next; });
       });
     }
-  }, [turns, liveItems, loadTurnDetail, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors]);
+  }, [turns, liveItems, loadTurnDetail, detailRefreshing, loadedTurnDetails, collapsedTurnOverrides, loadingTurnDetailIds, turnDetailErrors, fullTurnRequestedIds]);
 
   const collapsedStateForTurn = useCallback((
     turn: TimelineTurn,
@@ -767,12 +957,7 @@ function ThreadTimelineComponent({
     const container = scrollContainerRef.current;
     if (!container) return null;
     const elements = Array.from(container.querySelectorAll<HTMLElement>('[data-timeline-turn]'));
-    const selected = elements.findIndex(element => element.dataset.turnId === navigationTargetRef.current);
-    if (selected >= 0) return elements[selected + direction] ?? null;
-    const anchor = container.getBoundingClientRect().top + 8;
-    return direction < 0
-      ? elements.findLast(element => element.getBoundingClientRect().top < anchor - 10) ?? null
-      : elements.find(element => element.getBoundingClientRect().top > anchor + 2) ?? null;
+    return findTurnTarget(elements, navigationTargetRef.current, container.getBoundingClientRect().top + 8, direction);
   }, [scrollContainerRef]);
   const updateNavigationAvailability = useCallback(() => {
     onPreviousTurnAvailabilityChange?.(!loadingEarlier && (Boolean(findTurn(-1)) || hiddenCount > 0));
@@ -789,10 +974,10 @@ function ThreadTimelineComponent({
   }, [handleScroll, updateNavigationAvailability]);
   useEffect(() => {
     const previous = navigationResetRef.current;
-    if (previous.threadId === threadId && previous.scrollRequestKey === scrollRequestKey && previous.searchKey === searchTarget?.key) return;
-    navigationResetRef.current = { threadId, scrollRequestKey, searchKey: searchTarget?.key };
+    if (previous.key === effectiveStateKey && previous.scrollRequestKey === scrollRequestKey && previous.searchKey === searchTarget?.key) return;
+    navigationResetRef.current = { key: effectiveStateKey, scrollRequestKey, searchKey: searchTarget?.key };
     resetNavigation();
-  }, [threadId, scrollRequestKey, searchTarget?.key, resetNavigation]);
+  }, [effectiveStateKey, scrollRequestKey, searchTarget?.key, resetNavigation]);
   useEffect(() => { updateNavigationAvailability(); }, [visibleTurns, updateNavigationAvailability]);
   const navigateToTurn = useCallback((target: HTMLElement) => {
     const container = scrollContainerRef.current;
@@ -828,6 +1013,7 @@ function ThreadTimelineComponent({
     navigateToTurn(target);
   }, [previousTurnScrollRequestKey, nextTurnScrollRequestKey, findTurn, scrollContainerRef, hiddenCount, loadingEarlier, handleLoadEarlierClick, navigateToTurn]);
   const peerGroups = groupPeerWorkTurns(visibleTurns, new Set(harnessSwitches.map(entry => entry.afterTurnId).filter((id): id is string => Boolean(id))));
+  const unassignedDeliveries = renderDeliveries?.(null);
   const renderPeerWork = (turn: ThreadTurnDto, omitAgentId?: string) => {
     // Hydrate the wake envelope without freezing live status or billing at
     // the time its details were opened.
@@ -847,7 +1033,7 @@ function ThreadTimelineComponent({
     const outsideReply = !expanded && reply && reply.id !== omitAgentId ? reply : null;
     const prompts = expanded ? [] : wakeAddedPrompts(peerTurn, rowLiveItems);
     const envelopeId = peerTurn.items.find(isWakeEnvelope)?.id ?? '';
-    return <PeerWorkGroup key={turn.id} turn={peerTurn} context={context} expanded={expanded}
+    return <PeerWorkGroup key={`${effectiveStateKey ?? ''}:${turn.id}`} turn={peerTurn} context={context} expanded={expanded}
       loading={loadingTurnDetailIds.has(turn.id)} error={turnDetailErrors[turn.id]}
       onToggle={() => handleToggleCollapse(turn, !expanded)} scrollRootRef={scrollContainerRef} reply={outsideReply}
       prompts={prompts} renderPrompt={(item) => (
@@ -870,15 +1056,15 @@ function ThreadTimelineComponent({
     // summary then says what is still deferred.
     const loadedWhileWorking = loadedTurn?.status === 'inProgress' && isTerminalTurnStatus(turn.status);
     // A summary refresh must update messages/usage without dropping the
-    // operations explicitly loaded earlier or restoring stale text.
-    const mergedItems = new Map(loadedTurn?.items.map((item) => [item.id, item]));
-    for (const item of turn.items) mergedItems.set(item.id, mergeThreadHistoryItem(mergedItems.get(item.id), item));
+    // operations explicitly loaded earlier or appending pre-tail narration out of order.
     const hydratedTurn = loadedTurn
       ? {
           ...loadedTurn, ...turn,
           hasDeferredItems: loadedWhileWorking ? turn.hasDeferredItems : loadedTurn.hasDeferredItems,
           deferredItemCount: loadedWhileWorking ? turn.deferredItemCount : loadedTurn.deferredItemCount,
-          items: [...mergedItems.values()],
+          earlierItemCount: loadedWhileWorking ? undefined : loadedTurn.earlierItemCount,
+          activity: turn.activity ?? loadedTurn.activity,
+          items: mergeLoadedAndSummaryTurnItems(loadedTurn, turn),
         }
       : turn;
     let displayTurn = mergeOptimisticTurnItems(
@@ -955,6 +1141,9 @@ function ThreadTimelineComponent({
         forceActive={rowForceActive}
         onToggleCollapse={handleToggleCollapse}
         onLoadTurnItems={handleLoadTurnItems}
+        onLoadFullTurnItems={handleLoadFullTurnItems}
+        loadingFullTurnItems={fullTurnRequestedIds.has(turn.id) && Boolean(hydratedTurn.earlierItemCount)}
+        detailRefreshing={detailRefreshing}
         narrationMode={!effectiveAutoCollapseCompletedTurns}
         deferredItemsLoading={loadingTurnDetailIds.has(turn.id)}
         deferredItemsError={turnDetailErrors[turn.id]}
@@ -971,14 +1160,17 @@ function ThreadTimelineComponent({
 
   };
   return (
+    <ThreadReadingStateContext.Provider value={readingStateContextValue}>
     <ScrollAnchorContext.Provider value={scrollAnchor}>
     <ThreadLinkContext.Provider value={threadLinks}>
     <TranscriptLogContext.Provider value={transcriptLogActions}>
-      <section className={`flex min-h-0 flex-1 flex-col ${className}`.trim()}>
+      <section className={`relative flex min-h-0 flex-1 flex-col ${className}`.trim()}>
+        <ThreadRefreshingBanner active={Boolean(detailRefreshing)} />
         <div
           ref={scrollContainerRef}
           data-testid="thread-scroll-container"
           data-thread-transcript=""
+          data-reading-state-key={effectiveStateKey}
           onScroll={handleTimelineScroll}
           onWheel={(event) => { resetNavigation(); handleWheel(event); }}
           onTouchStart={(event) => { resetNavigation(); handleTouchStart(event); }}
@@ -990,7 +1182,8 @@ function ThreadTimelineComponent({
           className="thread-graph-scroll-container min-h-0 flex-1 overflow-y-auto overscroll-contain"
           style={bottomSpacer > 0 ? { paddingBottom: bottomSpacer } : undefined}
         >
-          <div ref={scrollContentRef} className="thread-graph-scroll-content">
+          <div ref={scrollContentRef} className="thread-graph-scroll-content"
+            style={contentBottomSpacer > 0 ? { paddingBottom: `calc(${contentBottomSpacer}px / var(--chat-zoom, 1))` } : undefined}>
           <div ref={topSentinelRef} aria-hidden="true" className="h-px" />
           {/* One row in the reading column, only while there is more above: the
               button names how many turns are left; the loaded/total count
@@ -1019,7 +1212,7 @@ function ThreadTimelineComponent({
             </div>
           )}
 
-          {turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && (
+          {turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && !unassignedDeliveries && (
             // The same centered empty state as an unselected workspace.
             <div className="thread-graph-empty-state is-new-thread px-3 py-8 text-sm sm:px-5" role="status">
               <MessageSquare aria-hidden="true" />
@@ -1042,7 +1235,8 @@ function ThreadTimelineComponent({
               ) : null}
               {harnessSwitches.filter(entry => !entry.afterTurnId && startIndex === 0 && effectiveTotalTurnCount <= turns.length).map(entry => <HarnessSwitchDivider key={entry.id} entry={entry} turn={{id:entry.id,items:[],status:'completed',startedAt:null,error:null}} describeModel={describeHandoffModel} />)}
               {peerGroups.map(({ turn, index: visibleIndex, continuations }) => (
-                <div key={turn.id} data-timeline-turn data-turn-id={turn.id}>
+                <div key={`${effectiveStateKey ?? ''}:${turn.id}`} data-timeline-turn data-turn-id={turn.id}
+                  data-settled-turn={isTerminalTurnStatus(turn.status) || undefined}>
                   {(activityNoteAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? (
                     <ActivityNoteSection
                       notes={activityNoteAnchors.beforeTurnId.get(turn.id) ?? []}
@@ -1061,9 +1255,10 @@ function ThreadTimelineComponent({
                   <TranscriptAgentProvider agent={transcriptAgentFor(turn)}>
                     {peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations)}
                   </TranscriptAgentProvider>
+                  {renderDeliveries?.(turn.id)}
                   {harnessSwitches.filter(entry => entry.afterTurnId === turn.id || continuations.some(child => child.id === entry.afterTurnId)).map(entry => <HarnessSwitchDivider key={entry.id} entry={entry} turn={turn} describeModel={describeHandoffModel} />)}
-                  {turn.status !== 'inProgress' && adapter?.renderTurnChanges?.(turn.id)}
                   {continuations.map(child => <div key={`peer-requests:${child.id}`}>
+                    {renderDeliveries?.(child.id)}
                     {(activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? <ActivityNoteSection
                       notes={activityNoteAnchors.beforeTurnId.get(child.id) ?? []} onOpenThread={onOpenThread} onOpenLinkedThread={openLinkedThread} /> : null}
                     {(requestEntryAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? <RequestEntrySection
@@ -1314,6 +1509,7 @@ function ThreadTimelineComponent({
             </div>
           )}
 
+          {unassignedDeliveries}
           <div
             ref={tailSentinelRef}
             aria-hidden="true"
@@ -1333,6 +1529,7 @@ function ThreadTimelineComponent({
     </TranscriptLogContext.Provider>
     </ThreadLinkContext.Provider>
     </ScrollAnchorContext.Provider>
+    </ThreadReadingStateContext.Provider>
   );
 }
 

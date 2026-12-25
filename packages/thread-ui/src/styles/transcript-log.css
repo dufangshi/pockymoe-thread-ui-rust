@@ -432,7 +432,8 @@
   .thread-ui-shell { --tlog-row-height: 32px; }
   /* A phone keeps the work line on one row: the edits read "±N" (named in full
      for screen readers and on the file list it opens). */
-  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-full { display: none; }
+  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-full,
+  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-lead-sep { display: none; }
   .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-compact { display: inline; font-variant-numeric: tabular-nums; }
   .tlog-run-body, .tlog-run-live { margin-left: 4px; padding-left: 10px; }
   .tlog-detail { margin-left: 0; }
@@ -490,6 +491,9 @@
 /* The work line's edit counts open the changed files on their own. */
 .thread-ui-shell .tlog-files-toggle > .tlog-files-compact { display: none; }
 .thread-ui-shell .tlog-files-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -500,6 +504,22 @@
   font-variant-numeric: tabular-nums;
   text-decoration: underline dotted var(--tlog-rule);
   text-underline-offset: 3px;
+}
+.thread-ui-shell .tlog-files-chev {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--theme-fg-muted);
+  transition: transform 140ms ease;
+}
+.thread-ui-shell .tlog-files-toggle[aria-expanded='true'] .tlog-files-chev {
+  transform: rotate(90deg);
+}
+.thread-ui-shell .tlog-files-full {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .thread-ui-shell .tlog-files-toggle:active,
 .thread-ui-shell .tlog-files-toggle[aria-expanded='true'] { color: var(--theme-fg); text-decoration-style: solid; }
@@ -681,7 +701,7 @@
 .thread-ui-shell .thread-graph-show-more[aria-expanded='true'] {
   position: sticky;
   /* Just above the composer, or above what stands over it at this spot. */
-  bottom: calc(var(--sticky-inset, var(--timeline-bottom-inset, 0px)) + 6px);
+  bottom: calc(var(--sticky-inset, 0px) + 10px);
   z-index: 6;
   /* A small translucent chip where "Show more" was, at the left of the column:
      the control does not jump sides, and the message's time and copy keep the
@@ -856,6 +876,12 @@
 /* The whole-text key sits in a right gutter of its box: the text wraps before
    it and never runs under it (ui-principles §8). */
 .tlog-viewable > :is(pre, div):not(.tlog-more-lines) { padding-right: 36px; }
+/* A diff scrolls sideways, so a right gutter sits past its longest line and the
+   key would cover the first code lines; instead its first line (the hunk or
+   file label) is as tall as the key and leaves room for it, and the coloured
+   lines run to the box's edge. */
+.tlog-viewable > pre.thread-diff { padding-right: 0; }
+.tlog-viewable > pre.thread-diff > .thread-diff-line:first-child { min-height: 30px; align-items: center; padding-right: 36px; }
 
 /* Details that failed to load: the reason, in the failure color, and a way to try again. */
 .tlog-detail-error {

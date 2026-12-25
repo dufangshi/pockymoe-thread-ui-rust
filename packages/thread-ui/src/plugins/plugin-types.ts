@@ -26,17 +26,33 @@ export interface ThreadPanelContribution {
   label: string;
 }
 
+/**
+ * A plugin's local web page in a thread's dock, declared by the device
+ * (`capabilities.webPanels`). The host opens it as an embedded preview.
+ */
+export interface WebPanelContribution {
+  pluginId: string;
+  id: string;
+  label: string;
+  icon: string;
+}
+
 export interface PluginSettingsSnapshot {
   revision: number;
   values: Record<string, unknown>;
 }
 
-/** Wire formats a saved upstream connection can speak; not a model brand. */
+/**
+ * Wire formats a saved upstream connection can speak; not a model brand. The
+ * `plane_*` kinds hold the Plane plugin's credentials and have no models.
+ */
 export type UpstreamConnectionProtocol =
   | 'openai_chat'
   | 'openai_responses'
   | 'anthropic'
-  | 'gemini';
+  | 'gemini'
+  | 'plane_api'
+  | 'plane_feed';
 
 export interface UpstreamConnectionPickerValue {
   connectionId: string;

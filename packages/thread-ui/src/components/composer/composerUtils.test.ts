@@ -17,12 +17,14 @@ import {
   derivePromptPasteAction,
   draftSignature,
   formatGoalTokenBudgetThousands,
+  hasTransferFiles,
   normalizeAttachmentLabel,
   normalizePromptText,
   parseGoalTokenBudgetThousands,
   parseMcpServerName,
   parseMcpServerNameFromBlock,
   renderHttpMcpBlock,
+  resolveModelSupportsImages,
   tokenizePrompt,
   upsertMcpServerBlock,
   type ComposerAttachmentDraft,
@@ -200,6 +202,15 @@ describe('composer utilities', () => {
         htmlToText: () => '',
       }),
     ).toEqual({ type: 'ignore', preventDefault: false });
+  });
+
+  it('accepts protected drags before file contents are available', () => {
+    const transfer = (types: string[], kind?: string) => ({ types, files: [],
+      items: kind ? [{ kind, getAsFile() { throw new Error('protected'); } }] : [],
+    }) as unknown as DataTransfer;
+    expect(hasTransferFiles(transfer(['Files']))).toBe(true);
+    expect(hasTransferFiles(transfer([], 'file'))).toBe(true);
+    expect(hasTransferFiles(transfer(['text/plain'], 'string'))).toBe(false);
   });
 
   it('derives drag/drop file transfer actions', () => {
@@ -526,5 +537,14 @@ describe('composer utilities', () => {
       'file',
     ]);
     expect(result.insertedAttachmentIds).toEqual(['drop-1', 'drop-2']);
+  });
+
+  it('resolves whether the active model accepts image inputs across metadata and negotiated state', () => {
+    expect(resolveModelSupportsImages({ input: ['text', 'image'] }, false)).toBe(true);
+    expect(resolveModelSupportsImages({ input: ['text'] }, true)).toBe(false);
+    expect(resolveModelSupportsImages({ input: [] }, false)).toBe(false);
+    expect(resolveModelSupportsImages(null, false)).toBe(false);
+    expect(resolveModelSupportsImages(null, true)).toBe(true);
+    expect(resolveModelSupportsImages(null, null)).toBe(true);
   });
 });

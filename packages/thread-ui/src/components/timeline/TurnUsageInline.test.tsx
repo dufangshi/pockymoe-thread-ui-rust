@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { ThreadTurnDto } from '@pockymoe/shared';
 import { ThreadTimeline } from '../ThreadTimeline';
 import { TurnStatusBar } from './turnStatus';
-import { TurnUsageInline } from './TurnUsageInline';
+import { formatTurnRuntimeSummary, TurnUsageInline } from './TurnUsageInline';
 import { shortModelName } from './TurnHead';
 import { TurnModels } from './TurnModels';
 
@@ -51,6 +51,21 @@ const turn: ThreadTurnDto = {
   ],
 };
 
+const provider = 'remote-codex-332d488f-e81e-4dff-a521-128965010789';
+
+describe('turn model labels', () => {
+  it.each([
+    [JSON.stringify([provider, 'deepseek-v4.1-flash-1214']), 'deepseek-v4.1-flash-1214'],
+    ['pmroute-332d488f-e81e-4dff-a521-128965010789-MiniMax-M4', 'MiniMax-M4'],
+    ['pmroute-custom-model', 'pmroute-custom-model'],
+    ['[preview]custom', '[preview]custom'],
+    ['["a","b","c"]', '["a","b","c"]'],
+    ['["", "b"]', '["", "b"]'],
+  ])('displays only the model in a recognized route: %s', (model, expected) => {
+    expect(formatTurnRuntimeSummary({ ...turn, model })).toBe(`${expected} · high`);
+  });
+});
+
 describe('TurnModels', () => {
   const render = (models?: { model: string; calls: number }[]) => {
     const host = document.createElement('div');
@@ -68,7 +83,7 @@ describe('TurnModels', () => {
   });
 
   it('shows a switch mid-turn as the models in the order they ran', () => {
-    const view = render([{ model: 'claude-opus-4-7', calls: 12 }, { model: 'claude-sonnet-4-6', calls: 5 }]);
+    const view = render([{ model: JSON.stringify([provider, 'claude-opus-4-7']), calls: 12 }, { model: 'claude-sonnet-4-6', calls: 5 }]);
     const button = view.host.querySelector('button.thread-turn-head-models')!;
     expect(button.textContent).toBe('opus 4.7 → sonnet 4.6 · max');
     expect(button.getAttribute('aria-label')).toBe('Models this turn called: opus 4.7 → sonnet 4.6');
@@ -241,7 +256,8 @@ describe('turn usage in the visible timeline', () => {
     const root = createRoot(container);
     const split: ThreadTurnDto = { ...turn, tokenUsage: { ...turn.tokenUsage!, generationSpeed: {
       ...turn.tokenUsage!.generationSpeed!, averageOutputTokensPerSecond: 100, outputTimeMs: 20000,
-      splitMethod: 'streamedRequests', llmRequests: 5, firstTokenMs: 1500, firstTokenRequests: 2, burstRequests: 3,
+      splitMethod: 'parentStreamedRequests', usageScope: 'request', subagentOutputTokens: 12000,
+      llmRequests: 5, firstTokenMs: 1500, firstTokenRequests: 2, burstRequests: 3,
       prefillTokens: 5000, prefillCachedTokens: 18000, prefillTokensPerSecond: 1666.7,
       decodeTokens: 1800, decodeMs: 12000, decodeTokensPerSecond: 150,
     } } };
@@ -252,6 +268,7 @@ describe('turn usage in the visible timeline', () => {
       expect(speed.textContent).toBe('100.0 tok/s');
       await act(async () => speed.click());
       const details = document.querySelector('.thread-speed-details')!;
+      expect(details.textContent).toContain('excluding tools, waits, and 12K subagent tokens');
       expect(details.textContent).toContain('Model calls5 calls');
       expect(details.textContent).toContain('First token');
       expect(details.textContent).toContain('1.5 s average · 2 requests');
@@ -270,7 +287,7 @@ describe('turn usage in the visible timeline', () => {
     const root = createRoot(container);
     const live: ThreadTurnDto = { ...turn, status: 'inProgress', completedAt: null, tokenUsage: { ...turn.tokenUsage!, generationSpeed: {
       ...turn.tokenUsage!.generationSpeed!, active: true, averageOutputTokensPerSecond: 90, outputTimeMs: 10000,
-      splitMethod: 'streamedRequests', llmRequests: 3,
+      splitMethod: 'parentStreamedRequests', llmRequests: 3,
     } } };
     try {
       flushSync(() => root.render(<ThreadTimeline turns={[live]} activeTurnId={turn.id} liveOutput="Working..." />));
@@ -282,26 +299,61 @@ describe('turn usage in the visible timeline', () => {
       expect(details.textContent).toContain('Combined output speed so far');
       expect(details.textContent).toContain('Model calls3 calls');
       expect(details.textContent).toContain('the call count includes the one in progress');
+      expect(details.textContent).toContain('No per-request timing yet.');
     } finally { flushSync(() => root.unmount()); container.remove(); vi.unstubAllGlobals(); }
   });
 
-  it('does not split speeds measured before replies that arrive in one piece were told apart', async () => {
+  it('explains honestly when a harness only reports turn-level usage', async () => {
     vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
     const container = document.createElement('div');
     document.body.append(container);
     const root = createRoot(container);
-    const old: ThreadTurnDto = { ...turn, tokenUsage: { ...turn.tokenUsage!, generationSpeed: {
-      ...turn.tokenUsage!.generationSpeed!, averageOutputTokensPerSecond: 146.7, outputTimeMs: 161000,
-      firstTokenMs: 6011, firstTokenRequests: 14, prefillTokens: 19223, prefillTokensPerSecond: 228.4,
-      decodeTokens: 13018, decodeMs: 750, decodeTokensPerSecond: 17357,
+    const turnOnly: ThreadTurnDto = { ...turn, tokenUsage: { ...turn.tokenUsage!, generationSpeed: {
+      ...turn.tokenUsage!.generationSpeed!, averageOutputTokensPerSecond: 80, outputTimeMs: 25000,
+      splitMethod: 'parentStreamedRequests', usageScope: 'turn', llmRequests: 5,
+      firstTokenMs: null, firstTokenRequests: 0, burstRequests: 0,
+      prefillTokens: 0, prefillTokensPerSecond: null, decodeTokens: 0, decodeMs: 0, decodeTokensPerSecond: null,
     } } };
     try {
-      flushSync(() => root.render(<ThreadTimeline turns={[old]} liveOutput="" />));
+      flushSync(() => root.render(<ThreadTimeline turns={[turnOnly]} liveOutput="" />));
       flushSync(() => container.querySelector<HTMLButtonElement>('.thread-turn-head-main')!.click());
       await act(async () => container.querySelector<HTMLButtonElement>('button.thread-turn-head-speed')!.click());
       const details = document.querySelector('.thread-speed-details')!;
+      expect(details.textContent).toContain('Model calls5 calls');
+      expect(details.textContent).not.toContain('First token');
+      expect(details.textContent).not.toContain('Prefill');
       expect(details.textContent).not.toContain('Decode');
-      expect(details.textContent).toContain('only the combined speed is known');
+      expect(details.textContent).toContain('reports usage only at the end of a turn');
+    } finally { flushSync(() => root.unmount()); container.remove(); vi.unstubAllGlobals(); }
+  });
+
+  it('does not split speeds measured with older splitMethod or none at all', async () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+    const container = document.createElement('div');
+    document.body.append(container);
+    const root = createRoot(container);
+    const legacySnapshots: Array<'streamedRequests' | undefined> = [undefined, 'streamedRequests'];
+    try {
+      for (const legacyMethod of legacySnapshots) {
+        const old: ThreadTurnDto = { ...turn, tokenUsage: { ...turn.tokenUsage!, generationSpeed: {
+          ...turn.tokenUsage!.generationSpeed!, averageOutputTokensPerSecond: 146.7, outputTimeMs: 161000,
+          ...(legacyMethod ? { splitMethod: legacyMethod } : {}),
+          llmRequests: 14, firstTokenMs: 6011, firstTokenRequests: 14, prefillTokens: 19223, prefillTokensPerSecond: 228.4,
+          decodeTokens: 13018, decodeMs: 750, decodeTokensPerSecond: 17357,
+        } } };
+        flushSync(() => root.render(<ThreadTimeline turns={[old]} liveOutput="" />));
+        const headBtn = container.querySelector<HTMLButtonElement>('.thread-turn-head-main')!;
+        if (headBtn.getAttribute('aria-expanded') !== 'true') {
+          flushSync(() => headBtn.click());
+        }
+        const speedBtn = container.querySelector<HTMLButtonElement>('button.thread-turn-head-speed')!;
+        await act(async () => speedBtn.click());
+        const details = document.querySelector('.thread-speed-details')!;
+        expect(details.textContent).not.toContain('Model calls');
+        expect(details.textContent).not.toContain('Decode');
+        expect(details.textContent).toContain('only the combined speed is known');
+        await act(async () => speedBtn.click());
+      }
     } finally { flushSync(() => root.unmount()); container.remove(); vi.unstubAllGlobals(); }
   });
 

@@ -1,11 +1,11 @@
 import { translate, useI18n } from '../../i18n';
 import {
   memo,
-  useState,
   type ReactNode,
   type RefObject,
 } from 'react';
 import { Brain, PencilLine } from 'lucide-react';
+import { usePersistedBoolean } from '../timeline/readingStateContext';
 import { CopyButton } from '../copy/CopyButton';
 import { ForkTurnButton } from './ForkTurnButton';
 
@@ -91,8 +91,12 @@ export const GraphChatCompactMessageItem = memo(
     timeTitle?: string | null | undefined;
     onBeforeMessageResize?: (anchor?: Element | null) => void;
   }) {
-  const { locale: i18nLocale } = useI18n();
-    const [reasoningOpen, setReasoningOpen] = useState(false);
+  useI18n();
+    const [reasoningOpen, setReasoningOpen] = usePersistedBoolean(
+      'messageReasoningOpen',
+      item.id,
+      false,
+    );
     const failure = useTurnFailure(item.id);
     const added = useAddedPrompt(item.id) && item.kind === 'userMessage';
     const editTurnId = useEditTurn(item.id);
@@ -121,7 +125,7 @@ export const GraphChatCompactMessageItem = memo(
     // Fork sits beside copy and appears with it (hover, focus or a tap).
     const copyButton = (
       <>
-        {item.kind === 'userMessage' && editTurnId && adapter?.onEditTurn && <button type="button" className="thread-graph-message-copy" aria-label={i18nLocale === 'zh-CN' ? '从这里编辑' : 'Edit from here'} title={i18nLocale === 'zh-CN' ? '从这里编辑' : 'Edit from here'} onClick={() => adapter.onEditTurn?.(editTurnId)}><PencilLine data-icon="edit-from-here" className="h-3.5 w-3.5" aria-hidden="true" /></button>}
+        {item.kind === 'userMessage' && editTurnId && adapter?.onEditTurn && <button type="button" className="thread-graph-message-copy" aria-label={translate('chat.editFromHere')} title={translate('chat.editFromHere')} onClick={() => adapter.onEditTurn?.(editTurnId)}><PencilLine data-icon="edit-from-here" className="h-3.5 w-3.5" aria-hidden="true" /></button>}
         {onForkTurn && forkTurnId ? <ForkTurnButton onFork={() => onForkTurn(forkTurnId)} /> : null}
         <CopyButton value={text} label={copyLabel} className="thread-graph-message-copy" />
       </>
@@ -229,6 +233,9 @@ export const GraphChatCompactMessageItem = memo(
               : {})}
             {...(adapter?.resolveHref
               ? { resolveHref: adapter.resolveHref }
+              : {})}
+            {...(adapter?.resolveHrefPending
+              ? { resolveHrefPending: adapter.resolveHrefPending }
               : {})}
           />
         ) : (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ThreadHistoryItemDto } from '@pockymoe/shared';
-import { activityFromItems, activityParts, stretchBetween, stretchFromItems, itemsDuration, logStatus, toolResultText, turnActivity, turnChangedFiles } from './activity';
+import { activityFromItems, activityParts, resolveTurnFileSummary, stretchBetween, stretchFromItems, itemsDuration, logStatus, toolResultText, turnActivity, turnChangedFiles } from './activity';
 
 const item = (kind: ThreadHistoryItemDto['kind'], extra: Partial<ThreadHistoryItemDto> = {}): ThreadHistoryItemDto => ({ id: kind, kind, text: kind, ...extra });
 
@@ -148,5 +148,22 @@ describe('folded answer stretches', () => {
     expect(stretchFromItems([item('toolCall')], null)).toEqual({ before: null, tools: 1 });
     expect(stretchFromItems([], 'answer')).toBeNull();
     expect(stretchFromItems([item('agentMessage'), item('userMessage')], null)).toBeNull();
+  });
+});
+
+describe('resolveTurnFileSummary', () => {
+  it('uses the harness file changes, and nothing when there are none', () => {
+    const harnessParts = activityParts(activityFromItems([
+      { id: 'e1', kind: 'fileChange', text: 'src/a.ts', status: 'completed', addedLines: 5, removedLines: 1 },
+    ])).filter(part => ['edits', 'added', 'removed'].includes(part.key));
+    const harnessFiles = [{ path: 'src/a.ts', itemId: 'e1', addedLines: 5, removedLines: 1 }];
+    const harness = resolveTurnFileSummary({ harnessFileParts: harnessParts, harnessFiles });
+    expect(harness.source).toBe('harness');
+    expect(harness.fileParts).toEqual(harnessParts);
+    expect(harness.compactCount).toBe(1);
+    expect(harness.canExpand).toBe(true);
+    const empty = resolveTurnFileSummary({ harnessFileParts: [], harnessFiles: [] });
+    expect(empty.source).toBe('none');
+    expect(empty.fileParts).toEqual([]);
   });
 });

@@ -32,6 +32,38 @@ afterEach(() => {
 });
 
 describe('GraphChatMessageContent', () => {
+  it('never rolls back at the streaming threshold and flushes the final text immediately', () => {
+    vi.useFakeTimers();
+    try {
+      const short = 'a'.repeat(1999);
+      const element = render(<GraphChatMessageContent content="a" streaming />);
+      const update = (content: string, streaming = true) => act(() => {
+        root!.render(<GraphChatMessageContent content={content} streaming={streaming} />);
+      });
+      update(short);
+      update(`${short}bc`);
+      expect(element.textContent).toContain(short);
+      update(`${short}bcd`);
+      update(`${short}bcde`);
+      act(() => vi.advanceTimersByTime(220));
+      expect(element.textContent).toContain('bcde');
+      update(`${short}bcdef`);
+      update(`${short}bcdefg`, false);
+      expect(element.textContent).toContain('bcdefg');
+      update('new'.repeat(800), false);
+      act(() => vi.advanceTimersByTime(220));
+      expect(element.textContent).toContain('new'.repeat(800));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('marks prose ready for offline export without loading a syntax highlighter', () => {
+    const element = render(<GraphChatMessageContent content="A plain reply with $x^2$." />);
+    expect(element.querySelector('.katex')).not.toBeNull();
+    expect(element.querySelector('[data-markdown-ready]')?.getAttribute('data-markdown-ready')).toBe('true');
+  });
+
   it('keeps an image mounted while the message re-renders, so it does not blink', () => {
     const first = '![chart](https://example.com/chart.png)\n\nStill';
     const element = render(<GraphChatMessageContent content={first} resolveHref={href => href} />);
@@ -40,6 +72,30 @@ describe('GraphChatMessageContent', () => {
     // A streamed word and a new resolver identity are ordinary re-renders.
     act(() => root!.render(<GraphChatMessageContent content={`${first} writing`} resolveHref={href => href} />));
     expect(element.querySelector('img')).toBe(image);
+  });
+
+  it('marks a code block whose lines run past its right edge, and clears it at the end', () => {
+    const element = render(<GraphChatMessageContent content={'```\nmatched 18,204 / 18,260 (99.69%) unmatched local: 41 unmatched remote: 15\n```'} />);
+    const scroller = element.querySelector<HTMLElement>('.thread-graph-code-scroll')!;
+    expect(scroller.getAttribute('data-overflow-end')).toBe('false');
+    Object.defineProperty(scroller, 'clientWidth', { configurable: true, value: 300 });
+    Object.defineProperty(scroller, 'scrollWidth', { configurable: true, value: 720 });
+    act(() => { window.dispatchEvent(new Event('resize')); });
+    expect(scroller.getAttribute('data-overflow-end')).toBe('true');
+    expect(scroller.getAttribute('data-overflow-start')).toBe('false');
+    act(() => { scroller.scrollLeft = 420; scroller.dispatchEvent(new Event('scroll')); });
+    expect(scroller.getAttribute('data-overflow-end')).toBe('false');
+    expect(scroller.getAttribute('data-overflow-start')).toBe('true');
+  });
+
+  it('shows a named placeholder, not bare alt text, for a picture with no address', () => {
+    const element = render(<GraphChatMessageContent readOnly content={'Before\n\n![Receipt scan](/home/dev/missing.png)\n\nAfter'} />);
+    const placeholder = element.querySelector('.image-unavailable');
+    expect(placeholder?.getAttribute('role')).toBe('img');
+    // A screen reader hears that it failed, not just the picture's name.
+    expect(placeholder?.getAttribute('aria-label')).toBe('Receipt scan · could not load');
+    expect(placeholder?.textContent).toContain('Receipt scan');
+    expect(element.querySelector('img')).toBeNull();
   });
 
   it('reveals code actions only for touch/pen taps and clears them when switching to a mouse', () => {
@@ -329,4 +385,59 @@ it('makes verified inline and plain paths clickable while leaving missing paths,
   expect(open).toHaveBeenCalledWith({ path: 'docs/assets' });
   act(() => links[1]!.click());
   expect(open).toHaveBeenCalledWith({ path: 'docs/readme.md' });
+});
+
+it('holds local Markdown images in loading state while permissions are pending and mounts once resolved', () => {
+  const markdown = '![PR 评审](/home/user/outside/pr.png)';
+  const element = render(
+    <GraphChatMessageContent
+      content={markdown}
+      resolveHref={() => ''}
+      resolveHrefPending
+    />,
+  );
+  expect(element.querySelector('img')).toBeNull();
+  expect(element.querySelector('.error-mark')).toBeNull();
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('loading');
+
+  act(() => {
+    root!.render(
+      <GraphChatMessageContent
+        content={markdown}
+        resolveHref={(href) => `/relay/devices/d/api/threads/t/linked-files/raw?path=${encodeURIComponent(href)}`}
+        resolveHrefPending={false}
+      />,
+    );
+  });
+  const img = element.querySelector('img');
+  expect(img?.getAttribute('src')).toBe('/relay/devices/d/api/threads/t/linked-files/raw?path=%2Fhome%2Fuser%2Foutside%2Fpr.png');
+  act(() => { img!.dispatchEvent(new Event('load')); });
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('ready');
+});
+
+it('re-resolves a failed Markdown image when resolveHref later updates', () => {
+  const markdown = '![PR 评审](/home/user/outside/pr.png)';
+  const element = render(
+    <GraphChatMessageContent
+      content={markdown}
+      resolveHref={() => '/stale.png'}
+    />,
+  );
+  const firstImg = element.querySelector('img')!;
+  expect(firstImg.getAttribute('src')).toBe('/stale.png');
+  act(() => { firstImg.dispatchEvent(new Event('error')); });
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('waiting');
+
+  act(() => {
+    root!.render(
+      <GraphChatMessageContent
+        content={markdown}
+        resolveHref={() => '/relay/devices/d/api/threads/t/linked-files/raw?path=%2Fhome%2Fuser%2Foutside%2Fpr.png'}
+      />,
+    );
+  });
+  const nextImg = element.querySelector('img')!;
+  expect(nextImg.getAttribute('src')).toBe('/relay/devices/d/api/threads/t/linked-files/raw?path=%2Fhome%2Fuser%2Foutside%2Fpr.png');
+  act(() => { nextImg.dispatchEvent(new Event('load')); });
+  expect(element.querySelector('.recoverable-image')?.getAttribute('data-image-state')).toBe('ready');
 });

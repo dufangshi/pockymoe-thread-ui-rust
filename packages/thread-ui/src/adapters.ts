@@ -1,4 +1,4 @@
-import type { QuoteScope } from './components/quotes/QuoteScope';
+import type { QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 import type {
   ShellEventEnvelope,
   ShellSessionDto,
@@ -36,7 +36,6 @@ export type DescribeThread = (threadId: string) => ThreadLinkInfo | null | undef
 
 export interface ThreadTimelineAdapter {
   onEditTurn?: (turnId: string) => void;
-  renderTurnChanges?: (turnId: string) => ReactNode;
   resolveWorkspacePath?: (path: string) => Promise<boolean>;
   workspaceRootPath?: string | undefined;
   getImageAssetUrl?: (input: {
@@ -45,6 +44,8 @@ export interface ThreadTimelineAdapter {
     variant?: ThreadImageAssetVariant;
   }) => string;
   resolveHref?: (href: string) => string;
+  /** True while local file/image permissions are still loading. */
+  resolveHrefPending?: boolean;
   onOpenLinkedThread?: (threadId: string) => void;
   /** An address for a thread on this device, so links to it can open in a new tab. */
   getThreadHref?: (threadId: string) => string;
@@ -60,6 +61,7 @@ export interface ThreadTimelineAdapter {
   ) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
   onLoadTurnDetail?: (
     turnId: string,
+    options?: { tail?: number },
   ) => Promise<ThreadTurnDto> | ThreadTurnDto;
   /** Forks a new thread keeping history through this finished turn, then opens
       it. Set only where the harness can fork at a chosen turn. */
@@ -225,8 +227,16 @@ export interface ThreadShellAdapter {
 
 export interface ThreadDetailUiAdapter {
   editTurn?: (turnId: string) => void;
-  renderTurnChanges?: (turnId: string) => ReactNode;
   onQuoteScope?: (scope: QuoteScope | null) => void;
+  /** Offered as the pane's `QuoteScope.onAskInSideChat`: opens a side chat of this thread. */
+  askInSideChat?: (quote: SideChatQuote) => void;
+  /** Offered as the pane's `QuoteScope.onQuickAsk`: asks aside about the selection. */
+  quickAsk?: (quote: SideChatQuote) => void;
+  /**
+   * Puts a turn that is not loaded (older history) into the conversation, so a
+   * quote from it can be shown where it was. Without it such a quote shows its card.
+   */
+  revealTurn?: (turnId: string) => Promise<void> | void;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
   forkTurn?: (turnId: string) => Promise<void>;
@@ -242,6 +252,8 @@ export interface ThreadDetailUiAdapter {
     closeNavigation: () => void;
     currentWorkspaceId?: string | null;
   }) => ReactNode;
+  /** See ThreadWorkspaceLayout's `onOpenNewThread`: the host's own new-thread window. */
+  openNewThread?: (input: { workspaceId?: string | null }) => void;
   renameThread?: (threadId: string, title: string) => Promise<void> | void;
   deleteThread?: (thread: ThreadDto) => Promise<void> | void;
   cancelPendingSteer?: (
@@ -261,10 +273,13 @@ export interface ThreadDetailUiAdapter {
   ) => Promise<ThreadHistoryItemDetailDto> | ThreadHistoryItemDetailDto;
   loadTurnDetail?: (
     turnId: string,
+    options?: { tail?: number },
   ) => Promise<ThreadTurnDto> | ThreadTurnDto;
   getImageAssetUrl?: (path: string, variant?: ThreadImageAssetVariant) => string;
   openWorkspaceFile?: (input: { path: string; line?: number }) => void;
   workspace?: ThreadWorkspaceAdapter | null;
+  /** True while workspace/linked-file permissions are still loading, so local images wait instead of requesting raw paths. */
+  workspacePending?: boolean;
   shell?: ThreadShellAdapter | null;
 }
 

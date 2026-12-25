@@ -179,6 +179,16 @@ export function restoreEditorSelection(
   currentSelection?.addRange(range);
 }
 
+export function removeEditorAttachment(editor: HTMLDivElement, tile: HTMLElement) {
+  if (!editor.contains(tile)) return;
+  const caret = document.createRange();
+  caret.setStartBefore(tile);
+  caret.collapse(true);
+  tile.remove();
+  editor.focus({ preventScroll: true });
+  window.getSelection()?.collapse(caret.startContainer, caret.startOffset);
+}
+
 export function restoreSelectionAfterInsertedAttachments(
   editor: HTMLDivElement,
   insertedClientIds: string[],

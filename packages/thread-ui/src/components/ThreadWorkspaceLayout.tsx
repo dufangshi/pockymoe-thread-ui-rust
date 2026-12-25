@@ -129,6 +129,9 @@ interface ThreadWorkspaceLayoutProps {
     closeNavigation: () => void;
     currentWorkspaceId?: string | null;
   }) => ReactNode;
+  /** The host opens its own new-thread window (one for the whole app): the
+      buttons call this instead of opening the layout's dialog. */
+  onOpenNewThread?: (input: { workspaceId?: string | null }) => void;
   renderThreadLink?: (input: {
     thread: ThreadDto;
     children: ReactNode;
@@ -462,6 +465,7 @@ export function ThreadWorkspaceLayout({
   onNewThread,
   onNewThreadTitle,
   renderNewThreadDialogContent,
+  onOpenNewThread,
   renderThreadLink,
   onCloseAppNavigation,
   onRenameThread,
@@ -739,11 +743,15 @@ export function ThreadWorkspaceLayout({
         type="button"
         aria-label={compact ? newThreadLabel : undefined}
         aria-haspopup="dialog"
-        aria-expanded={createThreadDialogOpen}
-        aria-controls={createThreadDialogId}
+        {...(onOpenNewThread ? {} : { 'aria-expanded': createThreadDialogOpen, 'aria-controls': createThreadDialogId })}
         title={newThreadLabel}
         className={className}
         onClick={(event) => {
+          if (onOpenNewThread) {
+            closeNavigationSurfaces();
+            onOpenNewThread({ workspaceId: currentWorkspaceId ?? null });
+            return;
+          }
           createThreadTrigger.current = event.currentTarget;
           setCreateThreadDialogOpen(true);
         }}
@@ -754,6 +762,7 @@ export function ThreadWorkspaceLayout({
   }
 
   function renderNewThreadDialog() {
+    if (onOpenNewThread) return null;
     return (
       <Dialog
         open={createThreadDialogOpen}

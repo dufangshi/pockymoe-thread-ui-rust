@@ -1,4 +1,5 @@
 import './styles/usage-colors.css';
+import './styles/agent-art.css';
 import './styles/base.css';
 import './styles/form-controls.css';
 import './styles/timeline-shell.css';
@@ -24,6 +25,7 @@ import './styles/touch.css';
 export { CopyButton, useCopy } from './components/copy/CopyButton';
 export { formatFileSize } from './components/attachments/attachmentFiles';
 export { formatReasoningEffortLabel } from './components/composer/composerUtils';
+export { shortModelName } from './components/timeline/TurnModels';
 export type { ComposerUploadProgressState } from './components/composer/ComposerUploadProgress';
 export { copyText } from './components/shell/terminalClipboard';
 export { PathChip } from './components/copy/PathChip';
@@ -32,10 +34,13 @@ export { ErrorMark } from './components/copy/ErrorMark';
 export { Select, type SelectProps, type SelectOption } from './components/Select';
 export { formatShortcut, isMacPlatform, matchesModKey, matchesSendModKey, setHostPlatform, type ShortcutModifiers } from './components/shortcuts';
 export { useMenuKeyboard } from './components/menu/useMenuKeyboard';
+export { closeSecondaries } from './components/menu/useExclusiveSecondary';
 export { useModalFocus } from './components/menu/useModalFocus';
 export { useLongPress } from './components/menu/useLongPress';
 export { confirmAsync } from './components/menu/confirmAsync';
+export { PROMPT_LAYER_ATTR, inPromptLayer, isPromptOpen, promptLayerRoot } from './components/layers/promptLayer';
 export { StatusMark, navigationStatusLabel } from './components/StatusMark';
+export { AgentChip, useAgentArt, agentMonogram } from './components/AgentChip';
 export { displayThreadTitle, DEFAULT_THREAD_TITLE } from './components/threadTitle';
 
 export type {
@@ -61,6 +66,7 @@ export {
   type ComposerSendShortcut,
 } from './components/ThreadComposer';
 export type { ThreadContextInspector } from './components/composer/ComposerContextControl';
+export type { SubscriptionUsageModel } from './components/composer/ComposerSubscriptionUsage';
 export {
   modelFactsFromCatalog,
   type ComposerModelPickerSource,
@@ -78,6 +84,20 @@ export {
   ThreadTimeline,
   type ThreadTimelineProps,
 } from './components/ThreadTimeline';
+export {
+  ThreadReadingStateStore,
+  threadReadingStateStore,
+  threadReadingStateKey,
+  getThreadReadingState,
+  peekThreadReadingState,
+  getInitialThreadFollowTail,
+  updateThreadReadingState,
+  setPinnedThreadReadingKeys,
+  flushThreadReadingState,
+  clearThreadReadingState,
+  type ThreadReadingState,
+  type ThreadScrollAnchor,
+} from './components/timeline/readingState';
 export {
   ThreadShellPanel,
   type ThreadShellPanelHandle,
@@ -97,12 +117,14 @@ export {
   ThreadActionsDialog,
   type CreateThreadShareInput,
   type ThreadActionsDialogProps,
+  type OwnProfileOffer,
   type ThreadShareSummary,
   type ThreadShareScope,
 } from './components/ExportTranscriptDialog';
 export { LongTextDialog } from './components/LongTextDialog';
 export {
   formatLongTimestamp,
+  formatRelativeTime,
   formatShortTimestamp,
   historyItemAccentClassName,
   historyItemLabel,
@@ -120,6 +142,7 @@ export {
   createDefaultPluginContextValue,
   PluginContext,
   mergePluginState,
+  pluginCapabilities,
   type PluginContextValue,
 } from './plugins/plugin-context';
 export { PluginProvider } from './plugins/PluginProvider';
@@ -142,6 +165,7 @@ export type {
   PluginActionOutputContext,
   InlineCodeRenderContext,
   ThreadPanelContribution,
+  WebPanelContribution,
   UpstreamConnectionHost,
   UpstreamConnectionPickerProps,
   UpstreamConnectionPickerValue,
@@ -169,11 +193,12 @@ export {
   type AppShellNavigationMenuProps,
   type AppShellSettingsDialogProps,
 } from './app-shell/AppShellNavigation';
-export type { MatterWorkbenchOptions, ThreadMenuContext, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
+export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
 export { MatterWorkbench } from './components/MatterWorkbench';
 export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } from './components/threadMap/types';
 export { ThreadMap } from './components/threadMap/ThreadMap';
 export { ThreadMapDialog } from './components/threadMap/ThreadMapDialog';
+export { squarify, type MapRect } from './components/threadMap/squarify';
 export type { ThreadMapDevice, ThreadMapPrice, ThreadMapThread, ThreadMapWorkspace } from './components/threadMap/model';
 export { PublicTranscript, transcriptSnapshot, type PublicTranscriptSnapshot } from './components/PublicTranscript';
 
@@ -190,6 +215,8 @@ export {
 
 export type { WorkspaceDocumentSnapshot, WorkspaceDocumentSaveInput, WorkspaceSaveReceipt } from "./adapters";
 export { confirmWorkspaceDocumentLeave, getDirtyWorkspaceDocumentCount, approveWorkspaceDocumentUnloadOnce, prepareWorkspaceDocumentUnloadApproval, revokeWorkspaceDocumentUnloadApproval } from "./components/graph-workspace/explorer/workspaceDocuments";
+export { GraphHtmlPreview } from './components/graph-workspace/GraphHtmlPreview';
+export { buildComposerAttachmentDrafts, resolveModelSupportsImages } from './components/composer/composerUtils';
 export { closeFilesPatch, openFilesPatch, splitShown, useWorkbenchPresentation } from "./components/workbench/presentation";
 export type { WorkbenchPresentation, ReferenceMode } from "./components/workbench/presentation";
 export type { WorkbenchInspector, WorkbenchPanelsOptions } from "./components/workbench/WorkbenchPanels";
@@ -199,12 +226,23 @@ export { SettingsDialog } from './components/SettingsDialog';
 export { useSheetViewport } from './components/useSheetViewport';
 
 export { createWorkspacePathResolver } from './components/workspacePathLinks';
+export { localFileHref, relativeWorkspacePath } from './components/workspacePaths';
 
+export {
+  CSS_VARIABLES_SYNTAX_THEME,
+  getGraphChatHighlighter,
+  grammarForLanguage,
+  syntaxThemeFor,
+  type HighlighterCore,
+  type ThemedToken,
+} from './components/graph-chat/graphChatShiki';
+export { languageForPath } from './components/graph-workspace/workspaceTree';
 export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThreadChatPanel';
 
 export { THEME_FEATURES, isThemeFeature, useThemeFeature, documentThemeFeatures, type ThemeFeature } from './components/themeHooks';
-export { THEME_AGENT_KEY_PATTERN, agentDisplayName, agentKeyBase, agentKeyOf, isAcpAgentKey, themeAgentKey, themeAgentName, threadAgentKey, threadThemeAgentKey, type HarnessProtocol } from './components/themeAgent';
+export { THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, agentDisplayName, agentKeyBase, agentKeyOf, isAcpAgentKey, themeAgentKey, themeAgentName, threadAgentKey, threadThemeAgentKey, type HarnessProtocol } from './components/themeAgent';
 export { ThreadLoadingIndicator } from './components/ThreadLoadingIndicator';
+export { ThreadOpeningBar, ThreadOpeningSkeleton, ThreadRefreshingBanner, type ThreadOpeningMeta } from './components/ThreadOpeningIndicator';
 
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';
 import './styles/notifications.css';
@@ -218,4 +256,6 @@ export { useVisibleClock } from './visibleClock';
 import './styles/request-animations.css';
 
 export type { PromptQuote } from './components/composer/promptQuotes';
-export type { QuoteScope } from './components/quotes/QuoteScope';
+export { clipQuote, composeQuotedPrompt } from './components/composer/promptQuotes';
+export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';

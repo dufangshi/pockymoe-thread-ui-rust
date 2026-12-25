@@ -92,6 +92,19 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe('split panes and independent tools', () => {
+  it('keeps the file editor mounted under the host view switch and hides the switch when minimized', () => {
+    options = { ...options, presentation: { ...options.presentation, mode: 'files' }, inlineFilesHeader: true,
+      filesHeaderActions: <button>Canvas</button> };
+    render();
+    const header = host.querySelector('.workbench-tool-drawer > header')!;
+    const editor = host.querySelector('[aria-label="File editor"]')!;
+    expect(header.textContent).toContain('Canvas');
+    act(() => header.querySelector<HTMLButtonElement>('button[aria-pressed]')!.click());
+    expect(header.textContent).not.toContain('Canvas');
+    expect(editor.isConnected).toBe(true);
+    expect(header.querySelector('[data-testid="workbench-close-files"]')).not.toBeNull();
+  });
+
   it('removes the context picker and changes composer focus from actual pane interaction', () => {
     render();
     expect(host.querySelector('select')).toBeNull();
@@ -451,6 +464,37 @@ describe('host inspector dock', () => {
     act(() => window.dispatchEvent(new PopStateEvent('popstate')));
     expect(onClose).toHaveBeenCalledOnce();
     expect(options.onPresentationChange).not.toHaveBeenCalled();
+  });
+  it('preserves focus inside the dock header switch when switching between dock views', () => {
+    const onClose = vi.fn();
+    const headerActions = <div role="group"><button data-view="git">Git</button><button data-view="isolation">Environments</button></div>;
+    options = { ...options, inspector: { id: 'git', title: 'Git', actions: headerActions, content: <p>git</p>, onClose } };
+    render();
+    const envBtn = host.querySelector<HTMLButtonElement>('[data-view="isolation"]')!;
+    envBtn.focus();
+    expect(document.activeElement).toBe(envBtn);
+    options = { ...options, inspector: { id: 'isolation', title: 'Isolated environments', actions: headerActions, content: <p>env</p>, onClose } };
+    render();
+    expect(document.activeElement).toBe(envBtn);
+  });
+  it('merges the header into one compact row in DOM order when compactHeader is set', () => {
+    const onClose = vi.fn();
+    const headerActions = <div className="inspector-switch" role="group"><button data-view="git">Git</button><button data-view="isolation">Environments</button></div>;
+    options = { ...options, inspector: { id: 'git', title: 'Git', subtitle: 'Primary', compactHeader: true, actions: headerActions, content: <p>git</p>, onClose } };
+    render();
+    const panel = host.querySelector<HTMLElement>('[data-testid="workbench-inspector"]')!;
+    const header = panel.querySelector('header')!;
+    expect(header.hasAttribute('data-compact')).toBe(true);
+    // Accessible title still labels the complementary region via sr-only heading.
+    const titleEl = document.getElementById(panel.getAttribute('aria-labelledby')!)!;
+    expect(titleEl.textContent).toBe('Git');
+    expect(titleEl.classList.contains('sr-only')).toBe(true);
+    // Redundant visible title+subtitle wrapper is omitted; switch precedes Close in DOM order.
+    expect(header.querySelector('small')).toBeNull();
+    const children = [...header.children];
+    expect(children[0]).toBe(titleEl);
+    expect(children[1]!.classList.contains('inspector-switch')).toBe(true);
+    expect(children[2]!.getAttribute('data-testid')).toBe('workbench-close-inspector');
   });
 });
 describe('host inspector in a narrow workbench', () => {

@@ -34,9 +34,10 @@ export interface ThreadGraphWorkspacePanelProps {
   settingsContent?: ReactNode;
   activeView?: 'chat' | 'shell';
   features?: ThreadGraphWorkspaceFeatures;
-  focusPathRequest?: { path: string; line?: number; requestId: number } | null;
+  focusPathRequest?: { path: string; line?: number; requestId: number; refresh?: boolean; source?: boolean } | null;
   /** The workspace-relative path of the file being read, or null. */
   onActiveFileChange?: (relativePath: string | null) => void;
+  renderPreview?: ((content: ReactNode, path: string | null, html?: { source: string; edit?: (text: string) => void }) => ReactNode) | undefined;
 }
 
 export type WorkspaceTab =
@@ -315,6 +316,7 @@ export function ThreadGraphWorkspacePanel({
   features: featureConfig,
   focusPathRequest = null,
   onActiveFileChange,
+  renderPreview,
 }: ThreadGraphWorkspacePanelProps) {
   const { locale: i18nLocale } = useI18n();
   const features = useMemo(
@@ -419,6 +421,7 @@ export function ThreadGraphWorkspacePanel({
             status={status}
             focusPathRequest={focusPathRequest}
             workspaceAdapter={workspaceAdapter ?? null}
+            renderPreview={renderPreview}
             {...(onActiveFileChange ? { onActiveFileChange } : {})}
           />
         ) : null}

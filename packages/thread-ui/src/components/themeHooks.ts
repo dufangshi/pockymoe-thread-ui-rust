@@ -10,7 +10,7 @@ import { useSyncExternalStore } from 'react';
 /** Capability flags a theme pack may declare in `theme.json` `features`. Unknown
  *  flags are ignored. Version 1 of the catalog; see docs/theme-packs.md. */
 export const THEME_FEATURES = [
-  /** Phones: Home and Chat move from the top bar into the thread drawer. */
+  /** Phones: Chat moves out of the compact top bar; Terminal and Files toggle back. */
   'workbench.phoneDrawerTools',
   /** The model chip shows the agent's avatar and a menu chevron. */
   'composer.modelAvatar',
@@ -82,12 +82,21 @@ export function cssHexVariable(element: Element | null | undefined, name: string
   return /^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value) ? value : undefined;
 }
 
-/** The first painted background behind an element: a popup on the page's body
-    takes the inks of the place it explains, whatever the theme paints there. */
+/** The first solid background behind an element: a popup on the page's body
+    takes the inks of the place it explains, whatever the theme paints there.
+    A see-through tint (a selected or keyboard-focused row: `oklab(0 0 0 / 0)`,
+    `rgba(…, 0.02)`) is passed over, or the popup had no ground and the page
+    showed through its text. */
 export function surfaceBehind(element: Element | null | undefined) {
   for (let node = element; node instanceof Element; node = node.parentElement) {
     const color = getComputedStyle(node).backgroundColor;
-    if (color && color !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(color)) return color;
+    if (solid(color)) return color;
   }
   return undefined;
+}
+
+function solid(color: string) {
+  if (!color || color === 'transparent') return false;
+  const alpha = /\/\s*([\d.]+)(%?)\s*\)$/.exec(color) ?? /^rgba\([^)]*,\s*([\d.]+)(%?)\s*\)$/.exec(color);
+  return !alpha || Number(alpha[1]) / (alpha[2] ? 100 : 1) >= 1;
 }

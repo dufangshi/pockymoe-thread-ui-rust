@@ -1,6 +1,7 @@
 import { translate, useI18n } from '../../i18n';
 import {
   useLayoutEffect,
+  useRef,
   type MutableRefObject,
   type RefObject,
 } from 'react';
@@ -24,6 +25,8 @@ interface UseComposerPromptDomSyncInput {
   promptSegments: PromptSegment[];
   attachmentPreviewUrls: Record<string, string>;
   previewSignature: string;
+  /** False when the active model is known not to accept images; photo chips warn before send. */
+  imageSupported?: boolean;
   pendingSelectionRef: MutableRefObject<PromptSelectionRange | null>;
   pendingInsertedAttachmentIdsRef: MutableRefObject<string[]>;
   selectionSnapshotRef: MutableRefObject<PromptSelectionRange | null>;
@@ -33,14 +36,17 @@ interface UseComposerPromptDomSyncInput {
   /** The text the editor last reported as its own (an input event). */
   editorTextRef: MutableRefObject<string | null>;
   /** The editor holds newer text than the state: take it in. */
-  adoptEditorText: () => void;
+  adoptEditorText: () => void | (() => void);
 }
 
 /** Lucide's quote mark, for tiles built outside React. */
 export const QUOTE_GLYPH_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>';
 
-/** A quote where the prompt refers to it: its mark and number. Tapping it opens
-    its card (ComposerPromptEditor), which reads the quote kept on the token. */
+/** Lucide's triangle-alert mark, for unsupported-image photo chips built outside React. */
+const WARNING_GLYPH_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+
+/** A quote where the prompt refers to it: its mark and number. Tapping it goes
+    to the quote (ComposerPromptEditor finds it by the token's client id). */
 function createPromptQuoteToken(attachment: ComposerQuoteDraft) {
   const n = attachment.placeholder.match(/\d+/)?.[0] ?? '';
   const token = document.createElement('span');
@@ -48,11 +54,10 @@ function createPromptQuoteToken(attachment: ComposerQuoteDraft) {
   token.dataset.clientId = attachment.clientId;
   token.dataset.placeholder = attachment.placeholder;
   token.dataset.kind = 'quote';
-  token.dataset.quote = JSON.stringify(attachment.quote);
   token.contentEditable = 'false';
   token.className = 'quote-tile';
   token.setAttribute('role', 'button');
-  token.setAttribute('aria-label', translate('chat.quoteDetails', { n }));
+  token.setAttribute('aria-label', translate('chat.quoteGoTo', { n }));
   token.title = attachment.quote.text.slice(0, 120);
   token.tabIndex = 0;
   const icon = document.createElement('span');
@@ -71,11 +76,13 @@ function createPromptQuoteToken(attachment: ComposerQuoteDraft) {
 function createPromptAttachmentToken(
   segment: Extract<PromptSegment, { type: 'attachment' }>,
   attachmentPreviewUrls: Record<string, string>,
+  imageSupported: boolean,
 ) {
   const { attachment } = segment;
   if (isQuoteDraft(attachment)) return createPromptQuoteToken(attachment);
   const name = basenameFromAttachmentPath(attachment.originalName || attachmentDisplayLabel(attachment)) || attachmentDisplayLabel(attachment);
   const family = fileFamily(name, attachment.kind, attachment.file?.type);
+  const imageUnsupported = attachment.kind === 'photo' && !imageSupported;
   const token = document.createElement('span');
   token.dataset.segmentType = 'attachment';
   token.dataset.clientId = attachment.clientId;
@@ -83,12 +90,20 @@ function createPromptAttachmentToken(
   token.dataset.family = family;
   token.dataset.kind = attachment.kind;
   token.dataset.name = name;
+  if (imageUnsupported) token.dataset.imageUnsupported = 'true';
   if (attachment.file) token.dataset.size = String(attachment.file.size);
   token.contentEditable = 'false';
   token.className = 'attachment-tile';
   token.setAttribute('role', 'button');
-  token.setAttribute('aria-label', translate('chat.attachmentDetails', { name }));
-  token.title = name;
+  token.setAttribute(
+    'aria-label',
+    imageUnsupported
+      ? translate('chat.attachmentDetailsImageUnsupported', { name })
+      : translate('chat.attachmentDetails', { name }),
+  );
+  token.title = imageUnsupported
+    ? `${name} — ${translate('chat.imageUnsupportedTitle')}`
+    : name;
   token.tabIndex = 0;
 
   const icon = document.createElement('span');
@@ -116,12 +131,21 @@ function createPromptAttachmentToken(
   label.className = 'attachment-tile-name';
   label.textContent = shortFileName(name);
   token.append(icon, label);
+  if (imageUnsupported) {
+    const warning = document.createElement('span');
+    warning.className = 'attachment-tile-warning';
+    warning.setAttribute('aria-hidden', 'true');
+    warning.innerHTML = `${WARNING_GLYPH_SVG}<span></span>`;
+    warning.lastElementChild!.textContent = translate('chat.imageUnsupportedBadge');
+    token.append(warning);
+  }
   return token;
 }
 
 function buildPromptFragment(
   promptSegments: PromptSegment[],
   attachmentPreviewUrls: Record<string, string>,
+  imageSupported: boolean,
 ) {
   const fragment = document.createDocumentFragment();
 
@@ -133,7 +157,7 @@ function buildPromptFragment(
       continue;
     }
 
-    fragment.append(createPromptAttachmentToken(segment, attachmentPreviewUrls));
+    fragment.append(createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported));
   }
 
   return fragment;
@@ -146,6 +170,7 @@ export function useComposerPromptDomSync({
   promptSegments,
   attachmentPreviewUrls,
   previewSignature,
+  imageSupported = true,
   pendingSelectionRef,
   pendingInsertedAttachmentIdsRef,
   selectionSnapshotRef,
@@ -156,47 +181,51 @@ export function useComposerPromptDomSync({
   adoptEditorText,
 }: UseComposerPromptDomSyncInput) {
   useI18n();
+  const lastSync = useRef<{ editor: HTMLDivElement; prompt: string } | null>(null);
   useLayoutEffect(() => {
     const editor = promptRef.current;
-    if (!editor || isShellView || editor.dataset.imeComposing === 'true') {
+    if (!editor || isShellView) {
+      lastSync.current = null;
       return;
     }
+    if (editor.dataset.imeComposing === 'true') return;
 
     const pendingSelection = pendingSelectionRef.current;
-    let shouldSyncDom = serializeEditorPrompt() !== prompt;
+    const differs = serializeEditorPrompt() !== prompt;
     // The state is what the editor itself reported, and the editor has moved on
     // since: a keyboard is in the middle of a sequence (a voice keyboard deleting
     // what it wrote to insert the tidied text, a composition that just ended).
     // Rebuilding the prompt from the older state here would put back text the
     // keyboard has already replaced and move the caret under it, so its next
     // step lands in the wrong place. The editor is right; the state follows.
-    if (shouldSyncDom && pendingSelection === null && editorTextRef.current === prompt && document.activeElement === editor) {
-      shouldSyncDom = false;
-      traceInput(editor, 'sync-skipped', `state=${prompt.length}`);
-      adoptEditorText();
-    }
+    const unchangedDraft = lastSync.current?.editor === editor && lastSync.current.prompt === prompt;
+    const fromInput = editorTextRef.current === prompt && document.activeElement === editor;
+    const shouldAdopt = differs && pendingSelection === null && (unchangedDraft || fromInput);
+    const shouldSyncDom = differs && !shouldAdopt;
+    lastSync.current = { editor, prompt };
 
     if (shouldSyncDom) {
       traceInput(editor, 'sync-replace', `state=${prompt.length}:focused=${document.activeElement === editor}`);
       editor.replaceChildren(
-        buildPromptFragment(promptSegments, attachmentPreviewUrls),
+        buildPromptFragment(promptSegments, attachmentPreviewUrls, imageSupported),
       );
       editorTextRef.current = null;
     } else if (renderedPreviewSignatureRef.current !== previewSignature) {
-      // A thumbnail becoming available must not replace the text nodes tracked
-      // by native dictation/autocorrection, or disturb its live selection.
+      // A thumbnail becoming available (or the active model's image support changing)
+      // must not replace the text nodes tracked by native dictation/autocorrection,
+      // or disturb its live selection.
       const attachments = new Map(promptSegments.flatMap(segment =>
         segment.type === 'attachment' ? [[segment.attachment.clientId, segment] as const] : [],
       ));
       for (const token of editor.querySelectorAll<HTMLElement>('[data-segment-type="attachment"]')) {
         const segment = attachments.get(token.dataset.clientId ?? '');
-        if (segment) token.replaceWith(createPromptAttachmentToken(segment, attachmentPreviewUrls));
+        if (segment) token.replaceWith(createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported));
       }
     }
     renderedPreviewSignatureRef.current = previewSignature;
 
     if (pendingSelection !== null) {
-      editor.focus();
+      editor.focus({ preventScroll: true });
       if (
         !restoreSelectionAfterInsertedAttachments(
           editor,
@@ -206,6 +235,9 @@ export function useComposerPromptDomSync({
         restoreSelection(pendingSelection);
       }
       selectionSnapshotRef.current = pendingSelection;
+      if (pendingSelection.start === prompt.length && pendingSelection.end === prompt.length) {
+        editor.scrollTop = editor.scrollHeight - editor.clientHeight;
+      }
     } else if (document.activeElement === editor && shouldSyncDom) {
       // Replacing the content drops the caret to the start. Without a known
       // position, the end is where typing continues, never the start.
@@ -214,8 +246,13 @@ export function useComposerPromptDomSync({
 
     pendingSelectionRef.current = null;
     pendingInsertedAttachmentIdsRef.current = [];
+    if (shouldAdopt) {
+      traceInput(editor, 'sync-skipped', `state=${prompt.length}`);
+      return adoptEditorText();
+    }
   }, [
     attachmentPreviewUrls,
+    imageSupported,
     isShellView,
     previewSignature,
     prompt,

@@ -9,6 +9,17 @@ function subscribePhone(onChange: () => void) {
   query?.addEventListener('change', onChange);
   return () => query?.removeEventListener('change', onChange);
 }
+const TOUCH_KEYBOARD = '(hover: none) and (pointer: coarse)';
+function subscribeTouchKeyboard(onChange: () => void) {
+  const query = typeof window === 'undefined' ? undefined : window.matchMedia?.(TOUCH_KEYBOARD);
+  query?.addEventListener('change', onChange);
+  return () => query?.removeEventListener('change', onChange);
+}
+/**
+ * A touch device typing on its on-screen keyboard: Return must add a line there,
+ * never send, whatever the send shortcut says (a stray tap sent half a message).
+ */
+export const useTouchKeyboard = () => useSyncExternalStore(subscribeTouchKeyboard, () => Boolean(window.matchMedia?.(TOUCH_KEYBOARD).matches), () => false);
 /** Phone width (docs/ui-principles.md §4): the composer's windows rise from the bottom. */
 export const useIsPhone = () => useSyncExternalStore(subscribePhone, () => Boolean(window.matchMedia?.(PHONE).matches), () => false);
 

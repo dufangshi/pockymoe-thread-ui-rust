@@ -697,7 +697,7 @@
 
 .thread-ui-shell
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select) {
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
   border-color: var(--theme-border) !important;
   background: var(--theme-panel) !important;
   color: var(--theme-fg) !important;
@@ -711,7 +711,7 @@
 
 .thread-ui-shell
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select):focus {
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus {
   border-color: color-mix(
     in oklch,
     var(--theme-accent-solid) 38%,
@@ -773,17 +773,17 @@
 
 .thread-ui-shell.thread-ui-theme-dark
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select),
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
 .thread-ui-shell[data-theme-effective="dark"]
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select),
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
 :root[data-theme-effective="dark"]
   .thread-ui-shell
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select),
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
 .thread-ui-shell.dark
   :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface="true"])
-  :where(input, textarea, select) {
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
   border-color: #303642 !important;
   background: #11141a !important;
   color: rgb(241 245 249) !important;
@@ -836,6 +836,8 @@
 
 /* Turn navigation above the composer, at its right edge. */
 .thread-ui-shell .thread-jump-latest-cluster {
+  --jump-nav-height: 30px;
+  min-height: var(--jump-nav-height);
   position: absolute;
   right: 4px;
   bottom: 4px;
@@ -848,12 +850,14 @@
 }
 .thread-ui-shell .thread-jump-latest-cluster.has-pane-switch { justify-content: space-between; }
 .thread-ui-shell .thread-jump-panes { display: flex; min-width: 0; gap: 5px; }
+/* A host control beside the turn navigation (the Web's Ask aside chip). */
+.thread-ui-shell .thread-jump-extra { display: inline-flex; flex: none; align-items: center; pointer-events: auto; }
 .thread-ui-shell .thread-jump-nav {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 1px;
-  height: 30px;
+  height: var(--jump-nav-height);
   padding: 2px;
   border: 1px solid color-mix(in srgb, var(--theme-border-strong) 70%, transparent);
   border-radius: 999px;
@@ -900,7 +904,7 @@
 }
 @media (max-width: 639px) {
   /* Touch: 36px row, 44px-wide targets through their hit areas. */
-  .thread-ui-shell .thread-jump-nav { height: 36px; }
+  .thread-ui-shell .thread-jump-latest-cluster { --jump-nav-height: 36px; }
   .thread-ui-shell .thread-jump-nav > button { width: 40px; height: 30px; }
   .thread-ui-shell .thread-jump-nav > .thread-jump-latest { width: auto; height: 30px; }
   .thread-ui-shell .thread-jump-nav > button::after { content: ''; position: absolute; inset: -6px -4px; }

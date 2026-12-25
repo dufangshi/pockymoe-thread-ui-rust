@@ -465,3 +465,23 @@ it.each([false, true])('omits Session settings even when thread content is suppl
   await act(async () => { root?.unmount(); });
   root = null; container?.remove(); container = null;
 });
+
+it.each([false, true])('hands New thread to the host window instead of its own dialog (mobile=%s)', mobile => {
+  mockViewport(mobile);
+  Element.prototype.scrollIntoView = vi.fn();
+  const open = vi.fn();
+  const host = render(<ThreadWorkspaceLayout threads={[]} status={null} currentWorkspaceId="w1"
+    onOpenNewThread={open}
+    renderNewThreadDialogContent={() => <p>own dialog</p>}
+    workbench={{ threads: [], currentKey: '', activeView: 'chat', terminalEnabled: false, onViewChange: () => {}, onSearch: () => {}, workspacePath: '/project', favorite: false,
+      onToggleFavorite: () => {}, onNavigate: () => {}, notifications: [], unreadCount: 0, onReadNotifications: () => {} }}>
+    <p>Chat</p>
+  </ThreadWorkspaceLayout>);
+  const button = host.querySelector<HTMLButtonElement>('button[title="New thread"]')
+    ?? document.querySelector<HTMLButtonElement>('button[title="New thread"]');
+  expect(button).not.toBeNull();
+  act(() => button!.click());
+  expect(open).toHaveBeenCalledWith({ workspaceId: 'w1' });
+  expect(document.querySelector('[data-testid="create-thread-dialog"]')).toBeNull();
+  expect(document.body.textContent).not.toContain('own dialog');
+});

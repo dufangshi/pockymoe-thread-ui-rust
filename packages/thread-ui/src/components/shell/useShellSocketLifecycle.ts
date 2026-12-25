@@ -19,6 +19,11 @@ import {
   deriveShellLifecycleEventAction,
 } from './shellEvents';
 import {
+  applyShellConnectedDiagnostics,
+  applyShellOutputDiagnostics,
+  type ShellRuntimeDiagnostics,
+} from './shellDiagnostics';
+import {
   applyShellSocketCleanupEffects,
   applyShellSocketCloseEffects,
   clearWindowTimerRef,
@@ -66,6 +71,7 @@ export interface UseShellSocketLifecycleInput {
   intentionalDisconnectRef: MutableRefObject<boolean>;
   userDisconnectedShellIdRef: MutableRefObject<string | null>;
   shellSnapshotRef: MutableRefObject<string>;
+  diagnosticsRef?: MutableRefObject<ShellRuntimeDiagnostics>;
   pendingCommandRef: MutableRefObject<ShellPendingCommand | null>;
   lastCommandOutputRef: MutableRefObject<string>;
   snapshotCursorRef: MutableRefObject<ShellSnapshotCursor>;
@@ -107,6 +113,7 @@ export function useShellSocketLifecycle({
   intentionalDisconnectRef,
   userDisconnectedShellIdRef,
   shellSnapshotRef,
+  diagnosticsRef,
   pendingCommandRef,
   lastCommandOutputRef,
   snapshotCursorRef,
@@ -185,6 +192,7 @@ export function useShellSocketLifecycle({
     const nextAttachSize = attachStartAction.attachSize;
 
     shellIdRef.current = shellId;
+    shellSnapshotRef.current = '';
     terminal.reset();
     setConnectionError(null);
     setViewerId(null);
@@ -236,6 +244,12 @@ export function useShellSocketLifecycle({
 
         if (event.type === 'shell.connected') {
           clearWindowTimerRef(attachTimeoutRef);
+          if (diagnosticsRef) {
+            diagnosticsRef.current = applyShellConnectedDiagnostics(
+              diagnosticsRef.current,
+              event.payload,
+            );
+          }
           const connectedAction = deriveShellConnectedEventAction(event);
           setViewerId(connectedAction.viewerId);
           setIsConnecting(false);
@@ -249,6 +263,12 @@ export function useShellSocketLifecycle({
         }
 
         if (event.type === 'shell.output') {
+          if (diagnosticsRef) {
+            diagnosticsRef.current = applyShellOutputDiagnostics(
+              diagnosticsRef.current,
+              event.payload,
+            );
+          }
           const { output, snapshotUpdate } = deriveShellOutputEventApplication({
             event,
             shellCwd,

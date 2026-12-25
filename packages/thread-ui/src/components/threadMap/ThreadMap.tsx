@@ -58,7 +58,7 @@ const reducedMotion = () => typeof window !== 'undefined' && typeof window.match
  * then), tapping a thread opens it. On touch, pinching in goes up a level,
  * spreading opens the block under the fingers and dragging down dismisses.
  */
-export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, onOpen, onNavigate, onRetry, onDismiss,
+export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading, actions, onOpen, onNavigate, onRetry, onDismiss,
   presentation = 'dialog', phone = false, scope: controlledScope, onScopeChange, stableLayout = false,
   filterText, onFilterChange, deviceExtras, onQuickLook, revealKey, pulseKeys,
 }: ThreadMapProps) {
@@ -109,8 +109,8 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
     return stableLayout ? orders.current.apply(tree, frozen) : tree;
   }, [devices, allLabel, enhanced, page, scope, expandedWorkspaces, expandedDevices, cachedDevices, stableLayout, frozen, layoutRevision, focusId, phone, phoneQuery]);
   const nodes = useMemo(() => indexMap(root), [root]);
-  const latest = useRef({ onOpen, onQuickLook });
-  latest.current = { onOpen, onQuickLook };
+  const latest = useRef({ onOpen, onQuickLook, openingKey });
+  latest.current = { onOpen, onQuickLook, openingKey };
   const quickLook = useCallback((key: string) => latest.current.onQuickLook?.(key), []);
   const setScope = (next: MapScope) => {
     orders.current.clear(); setExpandedWorkspaces(new Set()); setExpandedDevices(new Set());
@@ -125,7 +125,7 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
     return result;
   }, [nodes, query, locale]);
   const hasMatch = (node: MapNode): boolean => matches.has(node.id) || node.children.some(hasMatch) || Boolean(node.thread?.children?.some(child => { const indexed = nodes.get(`thread:${child.key}`); return indexed && hasMatch(indexed); }));
-  const openFirstMatch = () => { const first = [...nodes.values()].find(node => node.thread && matches.has(node.id)); if (first?.thread) latest.current.onOpen(first.thread); };
+  const openFirstMatch = () => { const first = [...nodes.values()].find(node => node.thread && matches.has(node.id)); if (first?.thread && latest.current.openingKey !== first.thread.key) latest.current.onOpen(first.thread); };
   const expand = (node: MapNode) => {
     setLayoutRevision(revision => revision + 1);
     if (node.compressed === 'threads') setExpandedWorkspaces(previous => new Set([...previous, node.parent!.id]));
@@ -435,6 +435,7 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
   const open = (thread: ThreadMapThread) => (event: ReactMouseEvent) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
+    if (latest.current.openingKey === thread.key) return;
     latest.current.onOpen(thread);
   };
   const showTip = (lines: string[], trigger: HTMLElement) => {
@@ -482,8 +483,9 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
             <ChevronUp aria-hidden="true" />
           </button>
           {box.width >= 80 && <a className="thread-map-group-open" href={thread.href} onClick={open(thread)}
+            data-opening={thread.key === openingKey || undefined} aria-busy={thread.key === openingKey || undefined}
             aria-label={translate('workbench.threadMapOpenThread', { title: thread.title })} title={translate('workbench.threadMapOpenThread', { title: thread.title })}>
-            <ArrowUpRight aria-hidden="true" />
+            {thread.key === openingKey ? <span className="thread-opening-ring" aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
           </a>}
         </div>
         {render(children, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y })}
@@ -512,7 +514,7 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
         spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
         const thread = item.thread!;
         if (thread.children?.length && openGroups.has(thread.key)) return group(item, box, depth, offset);
-        return <ThreadTile key={item.id} node={item} box={box} hours={hours} current={thread.key === currentKey}
+        return <ThreadTile key={item.id} node={item} box={box} hours={hours} current={thread.key === currentKey} opening={thread.key === openingKey}
           phone={phone} onOpen={open(thread)} hover={hover(() => describe(item, hours))} dimmed={Boolean(query.trim()) && !hasMatch(item)}
           onQuickLook={onQuickLook ? quickLook : undefined} onShowChildren={thread.children?.length ? () => toggleGroup(thread.key) : undefined} />;
       }
@@ -630,7 +632,9 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
           </small></span>
           <PhoneMapMenu scope={scope} setScope={setScope} onRefresh={() => setLayoutRevision(n => n + 1)} list={phoneList} onToggleList={() => setPhoneList(value => !value)}
             destinations={children.map(node => ({ id: node.id, label: describe(node, hours).join(' · ') }))} onGoTo={id => {
-              const node = nodes.get(id); if (node?.thread) onOpen(node.thread); else if (node) navigate(node);
+              const node = nodes.get(id);
+              if (node?.thread) { if (latest.current.openingKey !== node.thread.key) onOpen(node.thread); }
+              else if (node) navigate(node);
             }} />
         </div>
         <label className="thread-map-filter thread-map-phone-search"><input ref={filter} type="search" value={query} placeholder={translate('workbench.threadMapFilter')} aria-label={translate('workbench.threadMapFilter')} onChange={event => setFilter(event.target.value)} />
@@ -664,7 +668,7 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
           <List aria-hidden="true" />
           <Select aria-label={translate('workbench.threadMapGoTo')} value="" onValueChange={value => {
             const node = nodes.get(value);
-            if (node?.thread) onOpen(node.thread);
+            if (node?.thread) { if (latest.current.openingKey !== node.thread.key) onOpen(node.thread); }
             else if (node) navigate(node);
           }}>
             <option value="">{translate('workbench.threadMapGoTo')}</option>
@@ -680,10 +684,16 @@ export function ThreadMap({ devices, currentKey, hours = 24, heading, actions, o
         onFocusCapture={() => { focusInside.current = true; if (stableLayout) freeze(); }}
         onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) { focusInside.current = false; if (stableLayout) thaw(); } }}>
         {children.length
-          ? <div ref={stage} className="thread-map-stage">{page ? <DenseMap current={current} bounds={bounds} hours={hours} currentKey={currentKey} frozen={stableLayout && frozen}
+          ? <div ref={stage} className="thread-map-stage">{page ? <DenseMap current={current} bounds={bounds} hours={hours} currentKey={currentKey} openingKey={openingKey} frozen={stableLayout && frozen}
             version={`${scope}:${layoutRevision}`} query={query} matches={hasMatch} extras={deviceExtras} cached={cachedDevices}
             navigate={navigate} expand={expand} onOpen={open} onQuickLook={onQuickLook ? quickLook : undefined} hover={hover}
-            register={items => { spatial.current = items; }} onRetry={onRetry} /> : phone && phoneList ? <MapScrollList label={current.label}><div className="thread-map-phone-list">{children.map(node => <button type="button" key={node.id} onClick={() => node.thread ? onOpen(node.thread) : navigate(node)}>{describe(node, hours).join(' · ')}</button>)}</div></MapScrollList> : size.width > 0 && render(children, bounds, 0)}</div>
+            register={items => { spatial.current = items; }} onRetry={onRetry} /> : phone && phoneList ? <MapScrollList label={current.label}><div className="thread-map-phone-list">{children.map(node => {
+              const isOpening = Boolean(node.thread && node.thread.key === openingKey);
+              return <button type="button" key={node.id} data-opening={isOpening || undefined} aria-busy={isOpening || undefined} onClick={() => {
+                if (node.thread) { if (!isOpening) onOpen(node.thread); }
+                else navigate(node);
+              }}>{isOpening ? <span className="thread-opening-ring" aria-hidden="true" /> : null}<span>{describe(node, hours).join(' · ')}</span></button>;
+            })}</div></MapScrollList> : size.width > 0 && render(children, bounds, 0)}</div>
           : phone && query.trim() ? <div className="thread-map-empty" role="status">{translate('workbench.threadMapNoMatches', { query })}<button type="button" onClick={() => setFilter('')}>{translate('workbench.threadMapClearSearch')}</button></div> : !(current.device && cachedDevices.has(current.device.id)) && devices.some(device => device.state === 'loading')
             // A short read: placeholder tiles where the map will be (ui-principles §6 loading skeleton).
             ? <div className="thread-map-skeleton" role="status" aria-label={translate('workbench.threadMapLoading')}>

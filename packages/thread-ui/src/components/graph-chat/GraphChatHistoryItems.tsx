@@ -1,4 +1,5 @@
 import { RecoverableImage } from '../RecoverableImage';
+import { PathChip } from '../copy/PathChip';
 import { translate, useI18n } from '../../i18n';
 import {
   memo,
@@ -863,13 +864,13 @@ export const GraphChatFileReadItem = memo(function GraphChatFileReadItem({
 export const GraphChatImageItem = memo(function GraphChatImageItem({
   threadId,
   item,
-  onOpen,
   getImageAssetUrl,
   timeMeta,
 }: {
   threadId: string | undefined;
   item: ThreadHistoryItemDto & { kind: 'image' };
-  onOpen: (title: string, text: string) => void;
+  /** Unused since the path became a PathChip; kept so callers need not change. */
+  onOpen?: ((title: string, text: string) => void) | undefined;
   getImageAssetUrl?: GetImageAssetUrl | undefined;
   timeMeta?: ReactNode;
 }) {
@@ -899,7 +900,7 @@ export const GraphChatImageItem = memo(function GraphChatImageItem({
         <RecoverableImage src={imageUrl} alt={item.text || translate('chat.imagePreview')}
           className="thread-graph-history-event-image" loading="lazy"
           resolveSrc={threadId && assetPath && getImageAssetUrl ? () => getImageAssetUrl({ threadId, path: assetPath, variant: 'thumbnail' }) ?? imageUrl : undefined}
-          renderImage={image => <button type="button" onClick={() => setLightboxOpen(true)} className="block w-full text-left" title={translate('files.openImagePreview')}>{image}</button>} />
+          renderImage={image => <button type="button" onClick={() => setLightboxOpen(true)} className="thread-graph-history-event-image-button" title={translate('files.openImagePreview')}>{image}</button>} />
       ) : (
         <div className="thread-graph-history-event-summary">{item.text}</div>
       )}
@@ -911,16 +912,9 @@ export const GraphChatImageItem = memo(function GraphChatImageItem({
           onClose={() => setLightboxOpen(false)}
         />
       ) : null}
-      {assetPath ? (
-        <button
-          type="button"
-          onClick={() => onOpen(translate("chat.imagePath"), assetPath)}
-          className="thread-graph-history-event-path"
-          title={assetPath}
-        >
-          {assetPath}
-        </button>
-      ) : null}
+      {/* The picture's file is a path like any other (ui-principles §2): its
+          start and file name stay, a tap shows all of it, and it copies. */}
+      {assetPath ? <PathChip path={assetPath} className="thread-graph-history-event-path" /> : null}
     </GraphChatHistoryEventFrame>
   );
 });

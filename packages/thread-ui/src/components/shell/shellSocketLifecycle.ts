@@ -157,6 +157,7 @@ export function deriveShellOutputEventApplication({
         currentSnapshot,
         data: output.data,
         replace: output.replace,
+        replay: output.replay,
         isCommandRunning: output.isCommandRunning,
         pendingCommand,
       })

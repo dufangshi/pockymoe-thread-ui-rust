@@ -159,10 +159,11 @@ function Usage({ thread }: { thread: ThreadMapThread }) {
  * colored speck. The tile is one link; the price and the agent-thread button sit
  * above it.
  */
-function ThreadTileContent({ node, box, hours, current, onOpen, hover, onShowChildren, dimmed, onQuickLook, readable = false, phone = false }: {
+function ThreadTileContent({ node, box, hours, current, opening = false, onOpen, hover, onShowChildren, dimmed, onQuickLook, readable = false, phone = false }: {
   phone?: boolean;
   readable?: boolean;
   dimmed?: boolean;
+  opening?: boolean;
   onQuickLook?: (key: string) => void;
   node: MapNode;
   box: MapRect;
@@ -239,16 +240,25 @@ function ThreadTileContent({ node, box, hours, current, onOpen, hover, onShowChi
   return (
     <div className="thread-map-tile" data-map-id={node.id} data-readable={readable || undefined} data-phone-tile={phone || undefined} data-size={tier} data-heat={heatLevel(thread.activeMs)}
       data-dimmed={dimmed || undefined} data-waiting={waiting || undefined} data-unread={thread.unread || undefined}
-      data-running={!waiting && (thread.running || node.running > 0) || undefined} data-failed={thread.failed || undefined} data-current={current || undefined}
+      data-running={!waiting && (thread.running || node.running > 0) || undefined} data-failed={thread.failed || undefined}
+      data-current={current || undefined} data-opening={opening || undefined} aria-busy={opening || undefined}
       style={{ left: box.x, top: box.y, width: w, height: h, '--lines': lines, '--prompt-lines': promptLines, '--spark-h': `${sparkHeight}px` } as CSSProperties}>
-      <a href={thread.href} className="thread-map-tile-link" aria-label={details.join(' · ')} aria-current={current ? 'page' : undefined}
+      <a href={thread.href} className="thread-map-tile-link"
+        aria-label={opening ? `${details.join(' · ')} · ${translate('workbench.openingThread')}` : details.join(' · ')}
+        aria-current={current ? 'page' : undefined} aria-busy={opening || undefined}
         tabIndex={tier === 'dot' ? -1 : undefined} onClick={onOpen} {...hover} />
-      {tier !== 'dot' && (
+      {tier !== 'dot' ? (
         <span className="thread-map-tile-head">
           {chip}
-          {/* The navigation's marks for a failed or interrupted last turn; running has its heartbeat. */}
-          {waiting ? <StatusMark status="waiting" /> : (thread.failed || thread.interrupted) && !thread.running ? <StatusMark status={thread.failed ? 'failed' : 'interrupted'} /> : null}
-          {thread.unread && <StatusMark status="unread" />}
+          {opening ? (
+            <span className="thread-opening-ring" aria-hidden="true" />
+          ) : (
+            <>
+              {/* The navigation's marks for a failed or interrupted last turn; running has its heartbeat. */}
+              {waiting ? <StatusMark status="waiting" /> : (thread.failed || thread.interrupted) && !thread.running ? <StatusMark status={thread.failed ? 'failed' : 'interrupted'} /> : null}
+              {thread.unread && <StatusMark status="unread" />}
+            </>
+          )}
           {titled && <span className="thread-map-tile-title">{thread.title}</span>}
           {showChildren && childrenButton(childrenWidth > 24)}
           {showAge && (
@@ -258,7 +268,9 @@ function ThreadTileContent({ node, box, hours, current, onOpen, hover, onShowChi
             </span>
           )}
         </span>
-      )}
+      ) : opening ? (
+        <span className="thread-opening-ring" aria-hidden="true" />
+      ) : null}
       {onQuickLook && tier === 'card' && <button type="button" className="thread-map-quick-look"
         aria-label={translate('workbench.threadMapQuickLook', { title: thread.title })} onClick={() => onQuickLook(thread.key)}>ⓘ</button>}
       {childrenRow && <span className="thread-map-tile-children-row">{childrenButton(true)}</span>}
@@ -291,5 +303,5 @@ function ThreadTileContent({ node, box, hours, current, onOpen, hover, onShowChi
 export const ThreadTile = memo(ThreadTileContent, (a, b) =>
   a.node.thread === b.node.thread && a.node.parent?.label === b.node.parent?.label && a.node.running === b.node.running
   && a.box.x === b.box.x && a.box.y === b.box.y && a.box.width === b.box.width && a.box.height === b.box.height
-  && a.phone === b.phone && a.readable === b.readable && a.hours === b.hours && a.current === b.current && a.dimmed === b.dimmed && a.onQuickLook === b.onQuickLook
+  && a.phone === b.phone && a.readable === b.readable && a.hours === b.hours && a.current === b.current && a.opening === b.opening && a.dimmed === b.dimmed && a.onQuickLook === b.onQuickLook
   && Boolean(a.onShowChildren) === Boolean(b.onShowChildren));

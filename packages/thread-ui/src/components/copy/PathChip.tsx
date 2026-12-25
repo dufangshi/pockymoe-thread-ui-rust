@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { translate, useI18n } from '../../i18n';
 import { CopyButton } from './CopyButton';
+import { MiddleName } from './MiddleName';
 
 /** Splits a path into the part that may shorten and its last segment. */
 export function splitPath(path: string) {
@@ -29,7 +30,9 @@ export function PathChip({ path, display, copyValue, label, className }: {
       <button type="button" className="path-chip-text" aria-expanded={whole}
         aria-label={translate('common.pathShowWhole', { path })} onClick={() => setWhole(value => !value)}>
         {head ? <span className="path-chip-head">{head}</span> : null}
-        <span className="path-chip-tail">{tail}</span>
+        {/* A last segment too long for the chip shortens in its middle and keeps
+            its extension (ui-principles §14), not "wechat_settlement_expo…". */}
+        <span className="path-chip-tail">{whole ? tail : <MiddleName name={tail} />}</span>
       </button>
       <CopyButton value={copyValue ?? path} label={label ?? translate('common.copyPath')} />
     </span>

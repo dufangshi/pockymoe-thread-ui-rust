@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { threadStatusLabel, turnStatusLabel, formatMessageTimestamp, formatPreciseMessageTimestamp } from './threadPresentation';
+import { setLocale } from '../i18n';
+import { threadStatusLabel, turnStatusLabel, formatMessageTimestamp, formatPreciseMessageTimestamp, formatRelativeTime } from './threadPresentation';
 
 afterEach(() => vi.useRealTimers());
 
@@ -44,4 +45,23 @@ describe.each([
 it('labels uncertain backend state without claiming completion or a user interrupt', () => {
   expect(threadStatusLabel('recovering')).toBe('Confirming status');
   expect(turnStatusLabel('recovering')).toBe('Confirming status');
+});
+
+describe('formatRelativeTime', () => {
+  afterEach(() => setLocale('en'));
+
+  it('formats seconds, minutes, hours, days and older dates across locales', () => {
+    const now = Date.UTC(2026, 10, 29, 20, 0, 0);
+    setLocale('en');
+    expect(formatRelativeTime(now - 10_000, now)).toBe('just now');
+    expect(formatRelativeTime(now - 3 * 60_000, now)).toContain('3');
+    expect(formatRelativeTime(now - 2 * 3_600_000, now)).toContain('2');
+    expect(formatRelativeTime(now - 4 * 86_400_000, now)).toContain('4');
+    expect(formatRelativeTime(Date.UTC(2025, 0, 15), now)).toContain('2025');
+
+    setLocale('zh-CN');
+    expect(formatRelativeTime(now - 10_000, now)).toBe('刚刚');
+    expect(formatRelativeTime(now - 3 * 60_000, now)).toContain('3');
+    expect(formatRelativeTime(null, now)).toBe('时间不可用');
+  });
 });

@@ -1,5 +1,5 @@
 import { translate, useI18n } from '../../i18n';
-import { useState, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
 /** Room a prompt's time and copy need beside its bubble. */
 const SIDE_ACTIONS_WIDTH = 132;
@@ -121,8 +121,10 @@ export function GraphChatMessageFrame({
   // never cover its text or failure mark; a bubble as wide as the row keeps them
   // inside, over a fade.
   const [actionsBeside, setActionsBeside] = useState(false);
-  const placeActions = (bubble: HTMLElement) => {
-    if (!isUser) return;
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const placeActions = () => {
+    const bubble = bubbleRef.current;
+    if (!isUser || !bubble) return;
     const row = bubble.closest('.thread-graph-message')?.getBoundingClientRect();
     const box = bubble.getBoundingClientRect();
     setActionsBeside(Boolean(row && box.left - row.left >= SIDE_ACTIONS_WIDTH));
@@ -150,9 +152,24 @@ export function GraphChatMessageFrame({
     ) {
       return;
     }
-    placeActions(event.currentTarget);
+    placeActions();
     setTouchActionsVisible((visible) => !visible);
   }
+  // A prompt's actions answer the pointer anywhere on its row (the column's
+  // width at the prompt's height), not only over its narrow bubble; a reply's
+  // stay on its own bubble, so the two never compete.
+  const pointerHandlers = {
+    onPointerUp: handleMessagePointerUp,
+    onPointerEnter: (event: PointerEvent<HTMLDivElement>) => {
+      if (event.pointerType === 'mouse') {
+        setTouchActionsVisible(false);
+        placeActions();
+      }
+    },
+    onPointerLeave: (event: PointerEvent<HTMLDivElement>) => {
+      if (event.pointerType === 'mouse') setTouchActionsVisible(false);
+    },
+  };
 
   return (
     <div
@@ -161,6 +178,7 @@ export function GraphChatMessageFrame({
       data-role={isUser ? 'user' : 'assistant'}
       data-variant={variant}
       className={`thread-graph-message flex ${isUser ? 'justify-end' : 'justify-start'}`}
+      {...(isUser ? pointerHandlers : {})}
     >
       <div
         className={`thread-graph-message-stack min-w-0 ${isUser ? 'is-user' : 'is-assistant'}`}
@@ -170,16 +188,10 @@ export function GraphChatMessageFrame({
         <div
           data-touch-actions={touchActionsVisible ? 'true' : 'false'}
           data-actions-beside={actionsBeside || undefined}
+          ref={bubbleRef}
           className={`thread-graph-message-bubble relative min-w-0 ${isUser ? 'is-user' : 'is-assistant'}`}
-          onPointerUp={handleMessagePointerUp}
-          onPointerEnter={(event) => {
-            if (event.pointerType === 'mouse') {
-              setTouchActionsVisible(false);
-              placeActions(event.currentTarget);
-            }
-          }}
-          onPointerLeave={(event) => { if (event.pointerType === 'mouse') setTouchActionsVisible(false); }}
-          onFocus={(event) => placeActions(event.currentTarget)}
+          {...(isUser ? {} : pointerHandlers)}
+          onFocus={placeActions}
         >
           {isUser && sender ? <MessageSenderMark sender={sender} /> : null}
           {!isUser && metaControl ? (

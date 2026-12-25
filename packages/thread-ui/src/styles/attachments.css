@@ -41,7 +41,12 @@
   }
 }
 .attachment-tile:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 1px; }
-.attachment-tile-icon { position: relative; display: grid; flex: none; place-items: center; width: 100%; height: 40px; }
+/* A sent photo's tile is wrapped by RecoverableImage: the wrapper sits on the
+   line like a file's tile, centred, so tiles in one prompt line up. */
+.recoverable-image:has(> .attachment-tile) { vertical-align: middle; }
+/* One fixed cell: an implicit auto row grew to a tall photo's height (a phone
+   screenshot ran 143px into a 40px slot and pushed the name out of the tile). */
+.attachment-tile-icon { position: relative; display: grid; flex: none; grid-template: 100% / 100%; place-items: center; width: 100%; height: 40px; }
 .attachment-tile-icon > img { width: 100%; height: 100%; border-radius: 6px; background: var(--theme-bg); object-fit: cover; }
 .attachment-tile-glyph { display: block; width: 28px; height: 34px; }
 .attachment-glyph { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -63,6 +68,23 @@
   line-height: 11px;
 }
 .attachment-tile-name { display: block; max-width: 100%; overflow: hidden; color: var(--theme-fg-soft, var(--theme-fg)); font-size: 10px; letter-spacing: -0.01em; text-overflow: ellipsis; }
+.attachment-tile[data-image-unsupported='true'] {
+  border-color: var(--status-warning-border, color-mix(in srgb, var(--status-warning-fg, #b45309) 55%, var(--theme-border)));
+  background: var(--status-warning-bg, color-mix(in srgb, var(--status-warning-fg, #b45309) 10%, var(--theme-surface)));
+}
+.attachment-tile[data-image-unsupported='true'] .attachment-tile-icon > img { opacity: 0.72; }
+.attachment-tile-warning {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  color: var(--status-warning-fg, #b45309);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.attachment-tile-warning > svg { flex: none; width: 11px; height: 11px; }
 
 :is(.attachment-tile, .attachment-card)[data-family='pdf'] { --file-color: #e5484d; }
 :is(.attachment-tile, .attachment-card)[data-family='image'] { --file-color: #3b8fe0; }
@@ -127,6 +149,46 @@ button.attachment-card-preview:focus-visible { outline: 2px solid var(--theme-ac
 .attachment-card-info > span { color: var(--theme-fg-muted); font-size: 11.5px; }
 /* Where it is: a quiet path chip, shortened in the middle, with copy. */
 .attachment-card-info > .attachment-card-path { margin-top: 3px; color: var(--theme-fg-muted); font-size: 11px; }
+.attachment-card-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--status-warning-border, color-mix(in srgb, var(--status-warning-fg, #b45309) 42%, var(--theme-border)));
+  border-radius: 8px;
+  background: var(--status-warning-bg, color-mix(in srgb, var(--status-warning-fg, #b45309) 10%, var(--theme-surface)));
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.attachment-card-notice > svg { flex: none; width: 14px; height: 14px; margin-top: 1px; color: var(--status-warning-fg, #b45309); }
+.attachment-card-notice > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.attachment-card-notice strong { color: var(--status-warning-fg, var(--theme-fg)); font-weight: 600; }
+.attachment-card-notice span { color: var(--theme-fg-soft, var(--theme-fg-muted)); }
+.composer-image-unsupported-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--status-warning-border, color-mix(in srgb, var(--status-warning-fg, #b45309) 42%, var(--theme-border)));
+  border-radius: 8px;
+  background: var(--status-warning-bg, color-mix(in srgb, var(--status-warning-fg, #b45309) 10%, var(--theme-surface)));
+  color: var(--theme-fg);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.composer-image-unsupported-notice > svg { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--status-warning-fg, #b45309); }
+.composer-image-unsupported-notice-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  row-gap: 2px;
+  min-width: 0;
+}
+.composer-image-unsupported-notice-body > strong { color: var(--status-warning-fg, var(--theme-fg)); font-weight: 600; }
+.composer-image-unsupported-notice-body > span { color: var(--theme-fg-soft, var(--theme-fg-muted)); }
 .attachment-card-actions { display: flex; gap: 6px; margin-top: 10px; }
 .attachment-card-actions > button {
   display: inline-flex;
@@ -166,8 +228,11 @@ button.attachment-card-preview:focus-visible { outline: 2px solid var(--theme-ac
 .recoverable-image { position: relative; display: inline-grid; max-width: 100%; }
 .image-recovery-error { position: absolute; right: 0; top: 0; z-index: 2; }
 .image-unavailable { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 64px; min-height: 40px; padding: 0 10px; color: var(--theme-fg-muted); background: var(--theme-surface); border-radius: 6px; }
-/* The reason mark sits at the placeholder's top right: keep the caption clear of it. */
-.image-unavailable:has(> .image-unavailable-caption) { padding-right: 24px; }
+/* The reason mark sits at the placeholder's top right: keep the caption clear of it.
+   Only a picture that tried to load has that mark. */
+.recoverable-image .image-unavailable:has(> .image-unavailable-caption) { padding-right: 24px; }
+/* A placeholder in running text sits on the line like the picture would. */
+.image-unavailable { vertical-align: middle; }
 .image-unavailable-caption { font-size: 12px; line-height: 1.3; max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* A tile already prints the file name under its thumbnail. */
 .attachment-tile-icon .image-unavailable-caption { display: none; }

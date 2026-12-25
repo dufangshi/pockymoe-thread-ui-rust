@@ -480,6 +480,30 @@ describe('useTimelineScroll', () => {
     };
   }
 
+  it('holds a reading position through completion and the later work fold until the reader scrolls', () => {
+    const harness = anchoredHarness();
+    try {
+      latestResult!.handleScroll();
+      latestResult!.holdReply(harness.anchor, 100);
+      expect(harness.scroller.scrollTop).toBe(200);
+      harness.scroller.scrollTop = 150;
+      latestResult!.handleScroll();
+      harness.move(34);
+      latestResult!.holdReply(harness.anchor, 250);
+      expect(harness.anchor.getBoundingClientRect().top).toBe(250);
+      harness.move(-8);
+      latestResult!.holdReply(harness.anchor, 250);
+      expect(harness.anchor.getBoundingClientRect().top).toBe(250);
+      harness.move(-70);
+      harness.frame(16);
+      expect(harness.anchor.getBoundingClientRect().top).toBe(250);
+      latestResult!.releaseAnchor();
+      harness.move(-20);
+      harness.frame(32);
+      expect(harness.anchor.getBoundingClientRect().top).toBe(230);
+    } finally { harness.unmount(); }
+  });
+
   it('holds the anchor through expansion, collapse and content revisions even when initially at the tail', () => {
     const h = anchoredHarness();
     try {

@@ -2,7 +2,8 @@ import { createRoot } from 'react-dom/client';
 import { ConfirmDialog } from '../ConfirmDialog';
 
 /** The app's own confirmation in place of `window.confirm` (see
-    docs/ui-principles.md §11): resolves true when confirmed. */
+    docs/ui-principles.md §11): resolves true when confirmed. The caller waits
+    for it, so it is drawn in the prompt layer, above the window that asked (§4). */
 export function confirmAsync({ title, description, confirmLabel, cancelLabel, tone, signal }: {
   title: string;
   description: string;
@@ -29,7 +30,7 @@ export function confirmAsync({ title, description, confirmLabel, cancelLabel, to
     const abort = () => finish(false);
     signal?.addEventListener('abort', abort, { once: true });
     root.render(
-      <ConfirmDialog open title={title} description={description} confirmLabel={confirmLabel}
+      <ConfirmDialog open prompt title={title} description={description} confirmLabel={confirmLabel}
         {...(cancelLabel ? { cancelLabel } : {})}
         {...(tone ? { tone } : {})}
         onCancel={() => finish(false)} onConfirm={() => finish(true)} />,

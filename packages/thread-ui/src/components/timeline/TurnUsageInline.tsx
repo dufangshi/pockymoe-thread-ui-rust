@@ -1,13 +1,28 @@
-import { getLocale } from '../../i18n';
-import { translate, useI18n } from '../../i18n';
+import { getLocale, translate, useI18n } from '../../i18n';
+import { MiddleName } from '../copy/MiddleName';
 import { TokenMetricIcon } from './TokenMetricIcon';
 import { TokenUsageCost } from './TokenUsageCost';
 import type { TimelineTurn } from './timelineItems';
 import { formatCompactTokenCount } from './tokenFormatting';
 
+export function displayModelName(raw: string) {
+  let model = raw.trim();
+  if (model.startsWith('[') && model.endsWith(']')) {
+    try {
+      const pair: unknown = JSON.parse(model);
+      if (Array.isArray(pair) && pair.length === 2 && pair.every(part => typeof part === 'string' && part.trim())) {
+        model = pair[1].trim();
+      }
+    } catch {
+      return model;
+    }
+  }
+  return model.replace(/^pmroute-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}-(?=.)/i, '');
+}
+
 /** The model that ran; Claude names its API error replies' model "<synthetic>". */
 export function knownTurnModel(turn: TimelineTurn) {
-  const model = turn.model?.trim();
+  const model = turn.model && displayModelName(turn.model);
   return model && model !== '<synthetic>' ? model : null;
 }
 
@@ -54,9 +69,7 @@ export function TurnUsageInline({
         className="thread-turn-usage-model"
         title={formatTurnRuntimeSummary(turn)}
       >
-        <span className="thread-turn-usage-model-name">
-          {turnModel(turn)}
-        </span>
+        <MiddleName className="thread-turn-usage-model-name" name={turnModel(turn)} />
         {turn.reasoningEffort?.trim() ? (
           <span className="thread-turn-usage-effort">
             {' '}
@@ -64,44 +77,46 @@ export function TurnUsageInline({
           </span>
         ) : null}
       </span>
-      {/* Without a price the cost button itself shows the total, once. */}
-      {usage && price ? (
-        <span
-          className="thread-turn-usage-tokens"
-          aria-label={translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) })}
-        >
+      <span className="thread-turn-usage-metrics">
+        {/* Without a price the cost button itself shows the total, once. */}
+        {usage && price ? (
           <span
-            title={translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) })}
+            className="thread-turn-usage-tokens"
+            aria-label={translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) })}
           >
-            <TokenMetricIcon />
-            <span className="thread-turn-usage-value">
-              {formatCompactTokenCount(usage.totalTokens)}
+            <span
+              title={translate("chat.totalTokens", { value1: usage.totalTokens.toLocaleString(getLocale()) })}
+            >
+              <TokenMetricIcon />
+              <span className="thread-turn-usage-value">
+                {formatCompactTokenCount(usage.totalTokens)}
+              </span>
             </span>
           </span>
-        </span>
-      ) : null}
-      <TokenUsageCost usage={usage} price={price} readOnly={readOnly} />
-      {/* No speed yet: nothing, rather than an unlabelled dash. */}
-      {rate != null && Number.isFinite(rate) && rate >= 0 ? (
-        <span
-          className="thread-turn-token-speed"
-          data-testid="turn-token-speed"
-          aria-label={
-            recent
-              ? measured
-                ? translate("chat.latestConfirmedOutputTokenSpeed")
-                : translate("chat.recentOutputTokenSpeed")
-              : translate("chat.averageOutputTokenSpeed")
-          }
-          title={`${translate("chat.tokenSpeedUnits")} · ${speedTitle}${rate == null ? translate("chat.waitingForTheFirstOutputTokenUsage") : ''}`}
-        >
-          <TokenMetricIcon speed />
-          {rate.toLocaleString(getLocale(), {
-            maximumFractionDigits: 1,
-            minimumFractionDigits: 1,
-          })}
-        </span>
-      ) : null}
+        ) : null}
+        <TokenUsageCost usage={usage} price={price} readOnly={readOnly} />
+        {/* No speed yet: nothing, rather than an unlabelled dash. */}
+        {rate != null && Number.isFinite(rate) && rate >= 0 ? (
+          <span
+            className="thread-turn-token-speed"
+            data-testid="turn-token-speed"
+            aria-label={
+              recent
+                ? measured
+                  ? translate("chat.latestConfirmedOutputTokenSpeed")
+                  : translate("chat.recentOutputTokenSpeed")
+                : translate("chat.averageOutputTokenSpeed")
+            }
+            title={`${translate("chat.tokenSpeedUnits")} · ${speedTitle}${rate == null ? translate("chat.waitingForTheFirstOutputTokenUsage") : ''}`}
+          >
+            <TokenMetricIcon speed />
+            {rate.toLocaleString(getLocale(), {
+              maximumFractionDigits: 1,
+              minimumFractionDigits: 1,
+            })}
+          </span>
+        ) : null}
+      </span>
     </span>
   );
 }

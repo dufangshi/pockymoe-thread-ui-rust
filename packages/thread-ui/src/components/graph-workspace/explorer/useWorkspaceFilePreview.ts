@@ -14,9 +14,10 @@ import type { WorkspaceTreeNode } from '../workspaceTree';
 import type { WorkspaceExplorerIdentity } from './useWorkspaceExplorerPersistence';
 
 import type { WorkspaceDocuments } from "./useWorkspaceDocuments";
-import { DRAWIO_MAX_BYTES, isBinaryPreview, isDownloadOnlyPath, isDrawioPath } from './filePreviewPolicy';
+import { DRAWIO_MAX_BYTES, isBinaryPreview, isDownloadOnlyPath, isDrawioPath, isHtmlPath } from './filePreviewPolicy';
 
 const PREVIEW_CHUNK_BYTES = 24_000;
+const HTML_AUTOLOAD_BYTES = 8 * 1024 * 1024;
 
 export function useWorkspaceFilePreview({
   activeNode,
@@ -24,12 +25,14 @@ export function useWorkspaceFilePreview({
   identity,
   onError,
   documents,
+  revision = 0,
 }: {
   activeNode: WorkspaceTreeNode | null;
   adapter?: ThreadWorkspaceAdapter | null;
   identity: WorkspaceExplorerIdentity;
   onError: (error: string | null) => void;
   documents: WorkspaceDocuments;
+  revision?: number;
 }) {
   useI18n();
   const [previewFile, setPreviewFile] =
@@ -79,6 +82,13 @@ export function useWorkspaceFilePreview({
           ...identity,
           path: currentPath,
         });
+        if (revision && IMAGE_EXTENSIONS.has(extension) && currentAdapter.readRawFile) {
+          const blob = await currentAdapter.readRawFile({ ...identity, path: currentPath, signal: abort.signal });
+          if (cancelled) return;
+          objectUrl = URL.createObjectURL(blob);
+          setImageUrl(objectUrl);
+          return;
+        }
         if (rawUrl && IMAGE_EXTENSIONS.has(extension)) {
           if (!cancelled) {
             setImageUrl(rawUrl);
@@ -99,15 +109,21 @@ export function useWorkspaceFilePreview({
           return;
         }
         const safe = !currentPath.startsWith('/') && !/^[a-z]:[\\/]/i.test(currentPath) && !isDrawioPath(currentPath)
-          ? await documents.load(currentPath, abort.signal) : null;
+          ? await documents.load(currentPath, abort.signal, Boolean(revision)) : null;
         if (safe && safe.content == null && !['fileTooLarge','safeUnavailable'].includes(safe.readOnlyReason??'')) {
           if (!cancelled) setDownloadOnly(true); return;
         }
-        const file = safe?.content != null ? { ...safe, content: safe.content, nextOffset: safe.size } : await currentAdapter.readFile({
+        let file = safe?.content != null ? { ...safe, content: safe.content, nextOffset: safe.size } : await currentAdapter.readFile({
           ...identity,
           path: currentPath,
           limit: isDrawioPath(currentPath) ? DRAWIO_MAX_BYTES : PREVIEW_CHUNK_BYTES,
         });
+        if (!cancelled && file.truncated && isHtmlPath(currentPath) && file.size <= HTML_AUTOLOAD_BYTES && currentAdapter.readRawFile) {
+          const complete = await currentAdapter.readRawFile({ ...identity, path: currentPath, signal: abort.signal })
+            .then(async blob => cancelled || blob.size > HTML_AUTOLOAD_BYTES ? null : { content: await blob.text(), size: blob.size })
+            .catch(() => null);
+          if (complete) file = { ...file, ...complete, nextOffset: complete.size, truncated: false };
+        }
         if (!cancelled) {
           if (isBinaryPreview(file.content)) { setDownloadOnly(true); setDownloadReason('unsupportedEncodingOrBinaryFile'); }
           else setPreviewFile(file);
@@ -143,6 +159,7 @@ export function useWorkspaceFilePreview({
     identity,
     onError,
     documents.load,
+    revision,
   ]);
 
   async function loadMore() {

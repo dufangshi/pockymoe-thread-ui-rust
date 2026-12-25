@@ -38,7 +38,8 @@
   .matter-topbar.is-status-only.is-search-open .matter-topbar-usage { display: none; }
   .matter-topbar.is-status-only.is-search-open .matter-topbar-status,
   .matter-topbar.is-status-only.is-search-open .matter-topbar-spacer,
-  .matter-topbar.is-status-only.is-search-open .matter-running-chip { display: none; }
+  .matter-topbar.is-status-only.is-search-open .matter-running-chip,
+  .matter-topbar.is-status-only.is-search-open .matter-inbox-slot { display: none; }
   .matter-topbar.is-status-only.is-search-open .matter-topbar-search { flex: 1; min-width: 0; }
   .matter-topbar.is-status-only:not(#_) > button,
   .matter-topbar.is-status-only:not(#_) .matter-connection > button {
@@ -76,7 +77,12 @@
     .matter-topbar.is-status-only:not(#_) .matter-topbar-usage .thread-subscription-usage { gap: 6px; padding: 0 3px; }
     .matter-topbar.is-status-only:not(#_) > .matter-running-chip { padding: 0 7px; }
   }
-  .matter-topbar.is-status-only .matter-connection:empty { display: none; }
+  .matter-topbar.is-status-only .matter-connection:empty,
+  .matter-topbar.is-status-only .matter-inbox-slot:empty { display: none; }
+  .matter-topbar.is-status-only:not(#_) .matter-inbox-slot > button {
+    width: auto;
+    min-width: 0;
+  }
 
   /* The bottom navigation row. */
   .thread-ui-shell .matter-workbench.has-phone-dock .matter-phone-dock {
@@ -164,6 +170,8 @@
     color: var(--theme-fg);
     box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
   }
+  .thread-ui-shell .matter-workbench .matter-phone-more[data-attention] { position: relative; }
+  .thread-ui-shell .matter-workbench .matter-phone-more > .tool-attention-mark { top: 4px; right: 4px; }
 
   /* The composer (or the files prompt) and the dock are one bottom panel: one
      surface from the composer's top edge down, which the conversation scrolls
@@ -275,7 +283,7 @@
   }
   .thread-ui-shell .matter-workbench .matter-phone-sheet-close:active { background: var(--theme-hover); }
   .matter-phone-sheet-close svg { width: 20px; height: 20px; }
-  .matter-phone-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 6px; }
+  .matter-phone-sheet-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; padding: 0 10px 6px; }
   .matter-phone-sheet-body h3 {
     margin: 10px 8px 6px;
     overflow: hidden;
@@ -393,13 +401,17 @@
     text-align: center;
   }
   .matter-phone-sheet-tools svg { width: 22px; height: 22px; }
+  .matter-phone-sheet-tools > button > span {
+    display: -webkit-box; max-width: 100%; overflow: hidden;
+    -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: break-word;
+  }
   /* Host controls arrive as icon buttons; label them from their accessible names.
      A window a control opens is never flattened into the grid; such windows
      float over the page as their own sheet. */
   .matter-phone-sheet-host { display: contents; }
   .matter-phone-sheet-host :is(div, span):not(:has(svg)):not(.matter-phone-sheet-host [role=dialog] *, [role=dialog]) { display: none; }
   .matter-phone-sheet-host :is(div, span):has(> :is(button, a)):not(.matter-phone-sheet-host [role=dialog] *, [role=dialog]) { display: contents; }
-  .thread-ui-shell .matter-workbench .matter-phone-sheet-host :is(button, a)[aria-label]:not(.matter-phone-sheet-host [role=dialog] *) {
+  .thread-ui-shell .matter-workbench .matter-phone-sheet-host :is(button, a)[aria-label]:not(.error-mark, .matter-phone-sheet-host [role=dialog] *) {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -418,11 +430,19 @@
   }
   /* Labels wrap to two lines rather than end in "…": a tap target's name must be
      readable on touch (ui-principles §14), and English names run longer. */
-  .matter-phone-sheet-host :is(button, a)[aria-label]:not(.matter-phone-sheet-host [role=dialog] *)::after {
+  .matter-phone-sheet-host :is(button, a)[aria-label]:not(.error-mark, .matter-phone-sheet-host [role=dialog] *)::after {
     content: attr(aria-label); display: -webkit-box; max-width: 100%; overflow: hidden;
     -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: break-word;
   }
   .thread-ui-shell .matter-workbench .matter-phone-sheet-host svg { width: 22px; height: 22px; }
+  .thread-ui-shell .matter-workbench .matter-phone-sheet-host .matter-thread-tools-unavailable {
+    display: grid; position: relative; min-width: 0;
+  }
+  .matter-phone-sheet-host .matter-thread-tools-unavailable > button:disabled { opacity: .45; }
+  .matter-phone-sheet-host .matter-thread-tools-unavailable > button.error-mark.error-mark.error-mark {
+    position: absolute; top: 7px; right: 4px;
+  }
+  .thread-ui-shell .matter-workbench .matter-phone-sheet-host .error-mark svg { width: 14px; height: 14px; }
   .thread-ui-shell .matter-workbench .matter-phone-sheet-tools :is(button, a)[aria-pressed='true'] {
     background: var(--theme-surface-strong);
     color: var(--theme-fg);

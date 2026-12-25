@@ -7,7 +7,7 @@ import { expect, it } from 'vitest';
 const allowed = new Map([
   ['request-animations.css', ['request-spin', 'request-pulse']],
   ['base.css', ['history-lift']],
-  ['timeline-shell.css', ['thread-loading-rotate', 'thread-loading-pulse']],
+  ['timeline-shell.css', ['thread-loading-rotate', 'thread-loading-pulse', 'thread-opening-bar-sweep', 'thread-opening-skeleton-pulse']],
   ['layout-workspace.css', ['thread-graph-download-sweep']],
   ['matter-workbench.css', ['workbench-picker-spin']],
 ]);

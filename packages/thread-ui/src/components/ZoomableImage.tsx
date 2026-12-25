@@ -213,6 +213,7 @@ export function ZoomableImage({
   className,
   fullSrc,
   loading,
+  resolveSrc,
   src,
   width,
   height,
@@ -224,6 +225,7 @@ export function ZoomableImage({
   width?: string | number;
   height?: string | number;
   loading?: 'eager' | 'lazy';
+  resolveSrc?: ImageResolver | undefined;
   src: string;
 }) {
   const { locale: i18nLocale } = useI18n();
@@ -236,7 +238,7 @@ export function ZoomableImage({
   const dimension = (value?: string | number) => typeof value === 'number' ? value
     : value && /^\d+(?:\.\d+)?%?$/.test(value) ? value.endsWith('%') ? value : Number(value) : undefined;
   const imageStyle = { width: dimension(width), height: dimension(height) };
-  const imageProps = { src, alt, className, loading, style: imageStyle };
+  const imageProps = { src, resolveSrc, alt, className, loading, style: imageStyle };
 
   function closeLightbox() {
     setOpen(false);
@@ -262,6 +264,7 @@ export function ZoomableImage({
       {open ? (
         <GraphWorkspaceImageLightbox
           src={fullSrc || src}
+          resolveSrc={fullSrc ? undefined : resolveSrc}
           alt={alt}
           gallery={gallery}
           onClose={closeLightbox}

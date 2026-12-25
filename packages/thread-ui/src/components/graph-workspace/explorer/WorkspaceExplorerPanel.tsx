@@ -152,9 +152,10 @@ export function WorkspaceExplorerPanel({
   return (
     <aside className="thread-graph-explorer flex h-full min-h-0 flex-col overflow-hidden rounded-md">
       <div title={filePanel?.label} className="thread-graph-explorer-header flex h-9 shrink-0 items-center justify-between border-b px-2">
-        <h2 className="text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300">
+        {/* A narrow tree keeps its tools in one row: the name shortens, never wraps. */}
+        <h2 className="min-w-0 truncate text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300" title={translate("files.explorer")}>
           {translate("files.explorer")}</h2>
-        <div className="thread-graph-explorer-toolbar flex items-center gap-1">
+        <div className="thread-graph-explorer-toolbar flex shrink-0 items-center gap-1">
           {/* Closing and minimizing the files view live in the dock's head. */}
           {onCreateFile && <button type="button" onClick={onCreateFile}
             className={iconButtonClassName} title={translate('files.newFile')}

@@ -256,6 +256,391 @@ declare const en: {
         readonly one: "{{count}} day ago";
         readonly other: "{{count}} days ago";
     };
+    readonly "desktopDevices.readingDevices": {
+        readonly one: "Reading {{count}} device · {{done}} returned";
+        readonly other: "Reading {{count}} devices · {{done}} returned";
+    };
+    readonly "desktopDevices.loadingProgress": "Loading device statistics";
+    readonly "desktopDevices.updating": "Updating";
+    readonly "desktopDevices.readingPendingDevices": "Reading {{devices}}…";
+    readonly "desktopDevices.cachedUpdatingNote": "Showing cached data while fresh answers load.";
+    readonly "desktopDevices.emptyRangeHint": "Try another time range, or run a turn on an online device.";
+    readonly "desktopDevices.equivalentCost": "Equivalent cost";
+    readonly "desktopDevices.succeededRate": "{{pct}} succeeded";
+    readonly "desktopDevices.cacheHitRate": "Cache hit rate";
+    readonly "desktopDevices.cacheSavedEstimate": "Saved ≈ {{amount}}";
+    readonly "desktopDevices.avgTurn": "Avg turn";
+    readonly "desktopDevices.medianDuration": "Median {{duration}}";
+    readonly "desktopDevices.outputSpeed": "Output speed";
+    readonly "desktopDevices.parentAgentOnly": "Parent agent, excl. tools";
+    readonly "desktopDevices.tokPerSec": "{{value}} tok/s";
+    readonly "desktopDevices.vsYesterday": "vs yesterday";
+    readonly "desktopDevices.vsPrior7d": "vs prior 7d";
+    readonly "desktopDevices.vsPrior30d": "vs prior 30d";
+    readonly "desktopDevices.deltaVsPeriod": "{{arrow}} {{value}} {{period}}";
+    readonly "desktopDevices.groupBy": "Group by";
+    readonly "desktopDevices.groupThread": "Thread";
+    readonly "desktopDevices.groupAgent": "Agent";
+    readonly "desktopDevices.groupFamily": "Family";
+    readonly "desktopDevices.groupOrigin": "Origin";
+    readonly "desktopDevices.viewMode": "View mode";
+    readonly "desktopDevices.viewTable": "Table";
+    readonly "desktopDevices.viewMap": "Map";
+    readonly "desktopDevices.searchBreakdown": "Filter by name…";
+    readonly "desktopDevices.compositionColumn": "Composition";
+    readonly "desktopDevices.lastActivityColumn": "Last active";
+    readonly "desktopDevices.compUncachedInput": "Uncached input";
+    readonly "desktopDevices.compCacheRead": "Cache read";
+    readonly "desktopDevices.compCacheWrite": "Cache write";
+    readonly "desktopDevices.compOutput": "Output";
+    readonly "desktopDevices.compReasoning": "Reasoning";
+    readonly "desktopDevices.tableHint": "Click a header to sort · Click a row for details";
+    readonly "desktopDevices.inclDelegates": {
+        readonly one: "incl. {{count}} delegate";
+        readonly other: "incl. {{count}} delegates";
+    };
+    readonly "desktopDevices.selfUsage": "self {{value}}";
+    readonly "desktopDevices.mainThread": "Main thread";
+    readonly "desktopDevices.deletedThreads": "Deleted threads";
+    readonly "desktopDevices.otherThreads": {
+        readonly one: "{{count}} other thread";
+        readonly other: "{{count}} other threads";
+    };
+    readonly "desktopDevices.openThread": "Open thread";
+    readonly "desktopDevices.expandDelegates": "Expand delegates";
+    readonly "desktopDevices.collapseDelegates": "Collapse delegates";
+    readonly "desktopDevices.threadDetails": "Thread usage details";
+    readonly "desktopDevices.byTimeBucket": "By time bucket";
+    readonly "desktopDevices.modelsUsed": "Models used";
+    readonly "desktopDevices.closeDetails": "Close details";
+    readonly "desktopDevices.familyGpt": "GPT";
+    readonly "desktopDevices.familyClaude": "Claude";
+    readonly "desktopDevices.familyGemini": "Gemini";
+    readonly "desktopDevices.familyDeepseek": "DeepSeek";
+    readonly "desktopDevices.familyGrok": "Grok";
+    readonly "desktopDevices.familyOther": "Other";
+    readonly "desktopDevices.dimensionNeedsUpdate": "Update required on: {{devices}}";
+    readonly "desktopDevices.dimensionAllNeedUpdate": "Update your Supervisors to view this breakdown.";
+    readonly "desktopDevices.mixedFleetNotice": "Showing {{updated}} updated devices · older devices omitted: {{devices}}";
+    readonly "desktopDevices.usageMap": "Usage map";
+    readonly "desktopDevices.mapSubtitle": "Area = {{metric}} · Colour = {{colorBy}}";
+    readonly "desktopDevices.topRanked": "Top usage";
+    readonly "desktopDevices.mapHint": "Click a block to open or inspect; switch back to Table anytime.";
+    readonly "desktopDevices.otherCategory": "Other";
+    readonly "desktopDevices.usageTrends": "Usage trends";
+    readonly "desktopDevices.trendHourlyTokens": "Hourly tokens";
+    readonly "desktopDevices.trendDailyTokens": "Daily tokens";
+    readonly "desktopDevices.trendWeeklyTokens": "Weekly tokens";
+    readonly "desktopDevices.trendMonthlyTokens": "Monthly tokens";
+    readonly "desktopDevices.trendHourlyCost": "Hourly cost";
+    readonly "desktopDevices.trendDailyCost": "Daily cost";
+    readonly "desktopDevices.trendWeeklyCost": "Weekly cost";
+    readonly "desktopDevices.trendMonthlyCost": "Monthly cost";
+    readonly "desktopDevices.stackBy": "Stack by";
+    readonly "desktopDevices.stackedBy": "Stacked by {{by}}";
+    readonly "desktopDevices.cacheHitTrend": "Cache hit rate over time";
+    readonly "desktopDevices.cacheHitFormula": "Cache read ÷ total input · gaps where input is zero";
+    readonly "desktopDevices.totalInput": "Total input";
+    readonly "desktopDevices.hitRateColumn": "Hit rate";
+    readonly "desktopDevices.deltaColumn": "vs prior";
+    readonly "desktopDevices.noInput": "No input";
+    readonly "desktopDevices.viewAsTable": "Data table";
+    readonly "desktopDevices.activeHours": "Active hours";
+    readonly "desktopDevices.activeHoursSub": "Turns · {{timeZone}}";
+    readonly "desktopDevices.weekday0": "Mon";
+    readonly "desktopDevices.weekday1": "Tue";
+    readonly "desktopDevices.weekday2": "Wed";
+    readonly "desktopDevices.weekday3": "Thu";
+    readonly "desktopDevices.weekday4": "Fri";
+    readonly "desktopDevices.weekday5": "Sat";
+    readonly "desktopDevices.weekday6": "Sun";
+    readonly "desktopDevices.heatmapLow": "Low";
+    readonly "desktopDevices.heatmapHigh": "High";
+    readonly "desktopDevices.heatmapCellLabel": "{{weekday}} {{hour}}:00 — {{turns}}";
+    readonly "desktopDevices.efficiencyByModel": "Efficiency by model";
+    readonly "desktopDevices.efficiencyNote": "Speed counts trustworthy parent-agent snapshots only, excluding tools and waits";
+    readonly "desktopDevices.combinedOutputSpeed": "Combined speed";
+    readonly "desktopDevices.firstTokenTime": "First token";
+    readonly "desktopDevices.speedSampleDetail": "{{turns}} trustworthy turns · parent output {{tokens}} tokens";
+    readonly "desktopDevices.ttftSampleDetail": "{{requests}} trustworthy first-token requests";
+    readonly "desktopDevices.insufficientSpeedSamples": "Not enough trustworthy speed snapshots";
+    readonly "desktopDevices.noMatchingRows": "No matching items";
+    readonly "desktopDevices.range1h": "1h";
+    readonly "desktopDevices.range24h": "24h";
+    readonly "desktopDevices.range7d": "7d";
+    readonly "desktopDevices.range30d": "30d";
+    readonly "desktopDevices.last1hFull": "Last 1 hour";
+    readonly "desktopDevices.last24hFull": "Last 24 hours";
+    readonly "desktopDevices.last7dFull": "Last 7 days";
+    readonly "desktopDevices.last30dFull": "Last 30 days";
+    readonly "desktopDevices.customRange": "Custom…";
+    readonly "desktopDevices.customRangeTitle": "Custom time window";
+    readonly "desktopDevices.customRangeHint": "5 minutes to 365 days, ending now";
+    readonly "desktopDevices.customDuration": "Window length";
+    readonly "desktopDevices.customUnit": "Unit";
+    readonly "desktopDevices.unitMinutes": "Minutes";
+    readonly "desktopDevices.unitHours": "Hours";
+    readonly "desktopDevices.unitDays": "Days";
+    readonly "desktopDevices.customLabelMinutes": {
+        readonly one: "{{count}} min";
+        readonly other: "{{count}} min";
+    };
+    readonly "desktopDevices.customLabelHours": {
+        readonly one: "{{count}}h";
+        readonly other: "{{count}}h";
+    };
+    readonly "desktopDevices.customLabelDays": {
+        readonly one: "{{count}}d";
+        readonly other: "{{count}}d";
+    };
+    readonly "desktopDevices.customRangeInvalid": "Enter a window between 5 minutes and 365 days.";
+    readonly "desktopDevices.apply": "Apply";
+    readonly "desktopDevices.cancel": "Cancel";
+    readonly "desktopDevices.vsPrior1h": "vs prior 1h";
+    readonly "desktopDevices.vsPrior24h": "vs prior 24h";
+    readonly "desktopDevices.vsPriorPeriod": "vs prior window";
+    readonly "desktopDevices.trend5mTokens": "5-min tokens";
+    readonly "desktopDevices.trend5mCost": "5-min cost";
+    readonly "desktopDevices.trend6hTokens": "6-hour tokens";
+    readonly "desktopDevices.trend6hCost": "6-hour cost";
+    readonly "desktopDevices.nowLabel": "Now";
+    readonly "desktopDevices.partialBucketTag": "in progress";
+    readonly "desktopDevices.partialBucketHint": "Dashed bar = current partial bucket";
+    readonly "desktopDevices.activityStripNote": "Weekday × hour heatmap appears for 7 days and longer.";
+    readonly "desktopDevices.activityPeak": "Peak {{period}} ({{turns}})";
+    readonly "desktopDevices.activityStripLabel": "Activity by time bucket";
+    readonly "desktopDevices.rangeFallbackNotice": "Older devices do not support {{requested}} and fell back to {{fallback}}: {{devices}}";
+    readonly "desktopDevices.staleDevicesSummary": {
+        readonly one: "{{count}} older device has incomplete statistics";
+        readonly other: "{{count}} older devices have incomplete statistics";
+    };
+    readonly "desktopDevices.staleDevicesMerged": {
+        readonly one: "Showing {{count}} updated device";
+        readonly other: "Showing {{count}} updated devices";
+    };
+    readonly "desktopDevices.showDevices": "Show devices";
+    readonly "desktopDevices.hideDevices": "Hide";
+    readonly "desktopDevices.updateDeviceLink": "Update";
+    readonly "desktopDevices.staleReasonMissingBreakdown": "Omitted from breakdowns & trends";
+    readonly "desktopDevices.staleReasonFallback": "No {{requested}}; fell back to {{fallback}}";
+    readonly "desktopDevices.kpiNew": "New";
+    readonly "desktopDevices.kpiNewHint": "No activity in prior period ({{period}})";
+    readonly "desktopDevices.speedDetailsHeading": "Speed & efficiency";
+    readonly "desktopDevices.tokenDetailsHeading": "Usage composition";
+    readonly "desktopDevices.prefillSpeed": "Prefill speed";
+    readonly "desktopDevices.decodeSpeed": "Decode speed";
+    readonly "desktopDevices.notRecorded": "Not recorded";
+    readonly "desktopDevices.speedSamplesHeading": "Sample coverage";
+    readonly "desktopDevices.speedMeasuredSummary": "{{turns}} turns measured";
+    readonly "desktopDevices.speedMeasuredRequests": "{{requests}} requests";
+    readonly "desktopDevices.speedExcludedSummary": "{{turns}} turns excluded";
+    readonly "desktopDevices.speedExcludedSubagent": "sub-agents {{count}}";
+    readonly "desktopDevices.speedExcludedTools": "tools/no output {{count}}";
+    readonly "desktopDevices.speedExcludedUntrusted": "untrusted {{count}}";
+    readonly "desktopDevices.speedExcludedNoSample": "no record {{count}}";
+    readonly "desktopDevices.speedBurstExcluded": "{{count}} burst requests excluded from TTFT/decode";
+    readonly "desktopDevices.speedSubagentTokensExcluded": "{{tokens}} sub-agent output tokens excluded";
+    readonly "desktopDevices.speedMethodLabel": "Method";
+    readonly "desktopDevices.speedMethodParentStreamed": "Parent-agent streamed request intervals (excl. sub-agents, tools & waits)";
+    readonly "desktopDevices.speedOutputTokensLabel": "Parent output";
+    readonly "desktopDevices.expandRowDetails": "Expand {{name}} details";
+    readonly "desktopDevices.collapseRowDetails": "Collapse {{name}} details";
+    readonly "desktopDevices.turnOutcomes": "{{completed}} completed · {{failed}} failed · {{interrupted}} interrupted";
+    readonly "desktopDevices.chartLegend": "Chart legend";
+    readonly "desktopDevices.showAllSeries": "Show all";
+    readonly "desktopDevices.allSeriesHidden": "All series hidden";
+    readonly "desktopDevices.legendItemToggleHint": "Hover or focus to highlight; click to toggle";
+    readonly "desktopDevices.otherContains": "Includes {{count}} items: {{items}}";
+    readonly "desktopDevices.otherContainsMore": "+{{count}} more";
+    readonly "desktopDevices.lowSampleTag": "low sample";
+    readonly "desktopDevices.lowSampleHint": "Hollow dot = low-sample bucket";
+    readonly "desktopDevices.activityBandZero": "0 turns";
+    readonly "desktopDevices.activityBandRange": "{{min}}–{{max}} turns";
+    readonly "desktopDevices.activityBandSingle": "{{value}} turns";
+    readonly "desktopDevices.activityLevelsLegend": "Activity intensity levels";
+    readonly "desktopDevices.updateAllCount": "Update all ({{count}})";
+    readonly "desktopDevices.updateAll": "Update all";
+    readonly "desktopDevices.updateAllChecking": "Checking updates…";
+    readonly "desktopDevices.updateAllRunning": "Updating {{done}}/{{total}}";
+    readonly "desktopDevices.updateAllUnavailableNoOnline": "No owned devices are online.";
+    readonly "desktopDevices.updateAllUnavailableUpToDate": "All online devices are already up to date.";
+    readonly "desktopDevices.updateAllUnavailableNoneEligible": "None of your online devices can be updated from the Web.";
+    readonly "desktopDevices.updateAllUnavailableCheckFailed": "Could not check devices for updates.";
+    readonly "desktopDevices.updateAllCheckAgain": "Check again";
+    readonly "desktopDevices.updateAllDialogTitle": "Update online devices";
+    readonly "desktopDevices.updateAllDialogDescription": "Each selected device restarts its Supervisor to apply the update. Running turns pause and resume automatically.";
+    readonly "desktopDevices.updateAllCheckingLatest": "Checking latest version for each online device…";
+    readonly "desktopDevices.updateAllReadyHeading": "Ready to update ({{selected}} / {{total}})";
+    readonly "desktopDevices.updateAllSelectAll": "Select all";
+    readonly "desktopDevices.updateAllDeselectAll": "Deselect all";
+    readonly "desktopDevices.updateAllRunningTurns": {
+        readonly one: "{{count}} turn will pause and resume";
+        readonly other: "{{count}} turns will pause and resume";
+    };
+    readonly "desktopDevices.updateAllRunsLast": "Updates last (current connection)";
+    readonly "desktopDevices.updateAllNativeMigration": "Migrates from npm to the native runtime";
+    readonly "desktopDevices.updateAllNoneReady": "No online devices currently need an update.";
+    readonly "desktopDevices.updateAllCannotUpdateHeading": "Cannot be updated ({{count}})";
+    readonly "desktopDevices.updateAllReasonOffline": "Offline";
+    readonly "desktopDevices.updateAllReasonShared": "Shared by {{owner}} — only the device owner can update";
+    readonly "desktopDevices.updateAllReasonProject": "Project device ({{project}}) — only the device owner can update";
+    readonly "desktopDevices.updateAllReasonProjectPlain": "Project device — only the device owner can update";
+    readonly "desktopDevices.updateAllReasonUpToDate": "Already up to date ({{version}})";
+    readonly "desktopDevices.updateAllReasonAlreadyUpdating": "Update already in progress";
+    readonly "desktopDevices.updateAllReasonUnmanaged": "Updates are not managed on this device";
+    readonly "desktopDevices.updateAllReasonCheckFailed": "Could not check: {{error}}";
+    readonly "desktopDevices.updateAllConfirm": {
+        readonly one: "Update {{count}} device";
+        readonly other: "Update {{count}} devices";
+    };
+    readonly "desktopDevices.updateAllPhaseChecking": "Checking…";
+    readonly "desktopDevices.updateAllPhaseQueued": "Queued";
+    readonly "desktopDevices.updateAllPhaseQueuedLast": "Queued · updates last";
+    readonly "desktopDevices.updateAllPhaseDownloading": "Downloading {{version}}…";
+    readonly "desktopDevices.updateAllPhaseDownloadingPlain": "Downloading & installing…";
+    readonly "desktopDevices.updateAllPhaseRestarting": "Restarting Supervisor…";
+    readonly "desktopDevices.updateAllPhaseVerifying": "Verifying {{version}}…";
+    readonly "desktopDevices.updateAllPhaseDone": "Updated to {{version}}";
+    readonly "desktopDevices.updateAllPhaseFailed": "Update failed";
+    readonly "desktopDevices.updateAllSummaryActive": "Updating devices · {{done}}/{{total}} done";
+    readonly "desktopDevices.updateAllSummaryInProgress": "{{count}} in progress";
+    readonly "desktopDevices.updateAllSummaryFailedCount": "{{count}} failed";
+    readonly "desktopDevices.updateAllSummaryComplete": {
+        readonly one: "Updated {{count}} device";
+        readonly other: "Updated {{count}} devices";
+    };
+    readonly "desktopDevices.updateAllSummaryPartial": "Updated {{done}} of {{total}} devices · {{failed}} failed";
+    readonly "desktopDevices.updateAllRetryFailed": "Retry failed ({{count}})";
+    readonly "desktopDevices.updateAllDismiss": "Dismiss update summary";
+    readonly "desktopDevices.updateAllWrongVersion": "Device is still running {{running}} instead of {{target}}.";
+    readonly "desktopDevices.updateAllTimeout": "Timed out waiting for the device to reconnect on {{target}}.";
+    readonly "desktopDevices.updateAllConcurrencyNote": "Updates run 2 devices at a time so restarts stay controlled.";
+    readonly "desktopDevices.speedPartialDeviceCoverage": "Measured on {{measuredDevices}} of {{totalDevices}} devices, {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens). Other devices may be running older versions without speed telemetry or had no measurable streaming turns.";
+    readonly "desktopDevices.speedDeviceCoverage": "Measured on {{measuredDevices}} of {{totalDevices}} devices, {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens)";
+    readonly "desktopDevices.speedTurnCoverage": "Measured on {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens)";
+    readonly "desktopDevices.speedNoDeviceSamplesOlder": "No device measured output speed for this model ({{turns}} turns across {{devices}} devices). Update older devices to record streaming speed.";
+    readonly "desktopDevices.speedDeviceRowMeasured": "{{measuredTurns}} of {{totalTurns}} turns measured";
+    readonly "desktopDevices.speedDeviceRowOlder": "Older Supervisor — no speed telemetry";
+    readonly "desktopDevices.speedDeviceRowNone": "No measurable streaming turns";
+    readonly "desktopDevices.speedDevicesLabel": "{{measured}} of {{total}} devices";
+    readonly "desktopDevices.priceCoverageDevicesSummary": "{{tokens}} tokens are unpriced on {{devices}}. Cost is a lower bound; update older devices to refresh their pricing catalog.";
+    readonly "desktopDevices.pricePartialDevicesSummary": "Cost is a lower bound because some turns lack full pricing or usage evidence on {{devices}}. Update older devices to refresh pricing.";
+    readonly "desktopDevices.priceUnpricedTokensInline": "{{tokens}} unpriced";
+    readonly "desktopDevices.priceReasonOlderDevice": "older Supervisor / stale price list";
+    readonly "desktopDevices.priceReasonNoCatalog": "missing pricing catalog";
+    readonly "desktopDevices.priceReasonUnknownModel": "model not in device price list";
+    readonly "desktopDevices.priceReasonPartialUsage": "incomplete turn usage";
+    readonly "desktopDevices.priceFixHintUpdate": "Update these devices to refresh the pricing catalog:";
+    readonly "desktopDevices.byDeviceHeading": "By device";
+    readonly "desktopDevices.byDeviceCount": {
+        readonly one: "{{count}} device";
+        readonly other: "{{count}} devices";
+    };
+    readonly "inbox.title": "Inbox";
+    readonly "inbox.open": "Open inbox";
+    readonly "inbox.openWithUnread": {
+        readonly one: "Inbox ({{count}} unread)";
+        readonly other: "Inbox ({{count}} unread)";
+    };
+    readonly "inbox.chipLabel": {
+        readonly one: "{{count}} item in inbox";
+        readonly other: "{{count}} items in inbox";
+    };
+    readonly "inbox.close": "Close inbox";
+    readonly "inbox.refresh": "Refresh inbox";
+    readonly "inbox.loadFailed": "Could not load inbox.";
+    readonly "inbox.actionFailed": "Could not complete this action.";
+    readonly "inbox.tabActionable": "Actionable";
+    readonly "inbox.tabHistory": "History";
+    readonly "inbox.emptyActionableTitle": "All caught up";
+    readonly "inbox.emptyActionableBody": "No invitations or approvals are waiting for you.";
+    readonly "inbox.emptyHistoryTitle": "No inbox history yet";
+    readonly "inbox.emptyHistoryBody": "Completed, declined, or cancelled invitations will appear here.";
+    readonly "inbox.accept": "Accept";
+    readonly "inbox.decline": "Decline";
+    readonly "inbox.approve": "Approve";
+    readonly "inbox.accepting": "Accepting…";
+    readonly "inbox.declining": "Declining…";
+    readonly "inbox.approving": "Approving…";
+    readonly "inbox.finishSetup": "Finish setup";
+    readonly "inbox.finishingSetup": "Setting up…";
+    readonly "inbox.signGenesis": "Sign & become admin";
+    readonly "inbox.signingGenesis": "Signing…";
+    readonly "inbox.openOrg": "Open organization";
+    readonly "inbox.openSandbox": "Open sandbox";
+    readonly "inbox.openDevices": "Manage sharing";
+    readonly "inbox.kind.share_invite": "Share invitation";
+    readonly "inbox.kind.grant_invite": "Access invitation";
+    readonly "inbox.kind.share_confirm": "Share answer";
+    readonly "inbox.kind.org_invite": "Organization invite";
+    readonly "inbox.kind.org_invite_approve": "Member approval";
+    readonly "inbox.kind.org_genesis": "First admin";
+    readonly "inbox.kind.org_admin_invite": "Admin invitation";
+    readonly "inbox.kind.sandbox_invite": "Sandbox assignment";
+    readonly "inbox.kind.project_approval": "Project approval";
+    readonly "inbox.status.pending": "Pending";
+    readonly "inbox.status.accepted": "Accepted";
+    readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
+    readonly "inbox.status.approved": "Approved";
+    readonly "inbox.status.enrolled": "Ready";
+    readonly "inbox.status.declined": "Declined";
+    readonly "inbox.status.cancelled": "Cancelled";
+    readonly "inbox.status.revoked": "Revoked";
+    readonly "inbox.status.joined": "Joined";
+    readonly "inbox.orgJoined": "{{actor}} joined “{{org}}”";
+    readonly "inbox.later": "Later";
+    readonly "inbox.closeNotice": "Close";
+    readonly "inbox.moreWaiting": {
+        readonly one: "{{count}} more is waiting";
+        readonly other: "{{count}} more are waiting";
+    };
+    readonly "inbox.status.expired": "Expired";
+    readonly "inbox.status.closed": "Closed";
+    readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
+    readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
+    readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+    readonly "inbox.orgInviteAdminFrom": "{{actor}} invited you to join “{{org}}” as an admin";
+    readonly "inbox.orgInviteAdminNoActor": "Invitation to join “{{org}}” as an admin";
+    readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+    readonly "inbox.orgInviteApproveAdminFor": "Approve {{actor}} joining “{{org}}” as an admin";
+    readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
+    readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
+    readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
+    readonly "inbox.orgAdminInviteNoActor": "Invited to become an admin of “{{org}}”";
+    readonly "inbox.orgAdminInviteBody": "Accepting activates the pre-signed admin roster (revision {{revision}}).";
+    readonly "inbox.sandboxInviteTitle": "Finish setting up sandbox “{{name}}”";
+    readonly "inbox.sandboxInviteFrom": "Assigned by {{actor}} in {{org}}";
+    readonly "inbox.sandboxDeclineTitle": "Decline sandbox “{{name}}”?";
+    readonly "inbox.sandboxDeclineBody": "This closes the sandbox assignment in {{org}}. An admin can reassign it later if needed.";
+    readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
+    readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
+    readonly "inbox.kind.sandbox_offer": "Sandbox";
+    readonly "inbox.sandboxOfferTitle": "{{actor}} made sandbox {{name}} for you";
+    readonly "inbox.sandboxOfferBody": "It runs on {{actor}}'s computer ({{host}}), {{size}}. Accept to add it as your device.";
+    readonly "inbox.sandboxOfferSize": "{{cpu}} CPU / {{memory}} GiB";
+    readonly "inbox.sandboxOfferMounts": "It can read some of {{actor}}'s files or sign-ins.";
+    readonly "inbox.sandboxOfferHostOffline": "{{actor}}'s computer is offline. Accept when it is back.";
+    readonly "inbox.sandboxOfferFrom": "Sandbox {{name}} from {{actor}}";
+    readonly "inbox.sandboxOfferAcceptedBy": "{{actor}} accepted sandbox {{name}}";
+    readonly "inbox.sandboxOfferDeclinedBy": "{{actor}} declined sandbox {{name}}";
+    readonly "inbox.sandboxOfferDeclineTitle": "Decline sandbox {{name}}?";
+    readonly "inbox.sandboxOfferDeclineBody": "{{actor}} is told and can delete it.";
+    readonly "inbox.openDevice": "Open device";
+    readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+    readonly "inbox.projectApprovalDeclined": "{{actor}} did not approve you using {{device}} through project “{{project}}”";
+    readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
+    readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
+    readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
+    readonly "inbox.fromActor": "From {{actor}}";
+    readonly "inbox.onDevice": "On {{device}}";
+    readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
+    readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+    readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+    readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+    readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+    readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+    readonly "inbox.accessRead": "View";
+    readonly "inbox.accessControl": "Control";
     readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
     readonly "tour.openWorkspaces": "Open workspaces";
     readonly "tour.openDevices": "Open devices";
@@ -318,7 +703,7 @@ declare const en: {
     readonly "tour.devices.list.title": "Open a workspace";
     readonly "tour.devices.list.body": "A workspace is the project folder where agents read files and run commands. Click one for its threads; ⋯ pins, renames or removes it from the list.";
     readonly "tour.devices.add.title": "Add a workspace";
-    readonly "tour.devices.add.body": "Click + to open the form.";
+    readonly "tour.devices.add.body": "Click + to open the Add workspace window.";
     readonly "tour.devices.source.title": "Pick a source";
     readonly "tour.devices.source.body": "Create a new folder under the default root, register an existing path, or clone a Git repository.";
     readonly "tour.devices.form.title": "Created when you submit";
@@ -348,8 +733,8 @@ declare const en: {
     readonly "tour.threads.stop.body": "While the agent works, this button stops the current turn; output so far stays. Messages sent while it runs join the current turn.";
     readonly "tour.threads.stop.prereq": "Send a message first: while the agent runs, this button takes Send's place.";
     readonly "tour.threads.quote.title": "Quote a reply";
-    readonly "tour.threads.quote.body": "Select text in a reply and a Quote button appears; it brings the passage into the prompt so the agent knows exactly what you mean.";
-    readonly "tour.threads.quotePill.body": "Click Quote: the passage joins the end of the prompt as a quote, and you can add your question.";
+    readonly "tour.threads.quote.body": "Select text in a reply and Add to chat appears; it brings the passage into the prompt so the agent knows exactly what you mean.";
+    readonly "tour.threads.quotePill.body": "Click Add to chat: the passage goes into the prompt where the caret was, as a quote you can comment on, and you can add your question.";
     readonly "tour.threads.search.title": "Find earlier messages";
     readonly "tour.threads.search.body": "Search this conversation's history; scroll up for the full transcript.";
     readonly "tour.terminal.open.title": "Open the terminal";
@@ -429,11 +814,11 @@ declare const en: {
     readonly "tour.sharing.access.title": "What they can do";
     readonly "tour.sharing.access.body": "View only watches; Collaborator can send messages and stop turns. Files can be off, read-only or read and edit. No share ever includes a terminal.";
     readonly "tour.sharing.submit.title": "Share";
-    readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share takes effect once you check the recipient's safety code; change or revoke it any time.";
+    readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share starts as soon as the recipient accepts it; change or revoke it any time.";
     readonly "tour.sharing.elsewhere.title": "Other ways to share";
     readonly "tour.sharing.elsewhere.body": "The link button makes a read-only page that needs no account; ⋯ in the workspace list shares a whole workspace, and the devices page shares a whole device and lists what others shared with you under Shared. Sharing needs Relay mode.";
     readonly "tour.more.automation.title": "Automation (read only)";
-    readonly "tour.more.automation.body": "Schedules and triggers your agents created through the CLI (like nightly tests), with usage. Agents manage them; this panel only shows status.";
+    readonly "tour.more.automation.body": "Schedules and triggers your agents created through the CLI (like nightly tests), with usage. To create, pause or manage schedules, switch to Schedules in the right thread panel.";
     readonly "tour.more.subagents.title": "Subagents";
     readonly "tour.more.subagents.body": "A harness's own subagents (such as Codex or Claude background tasks) are listed here with what they did.";
     readonly "tour.more.subagents.prereq": "Appears here when the agent starts subagents.";
@@ -441,6 +826,42 @@ declare const en: {
     readonly "tour.more.notifications.body": "Tells you when an agent finishes, fails or waits for you; turn on system notifications in Settings.";
     readonly "tour.more.finish.title": "That's the tour";
     readonly "tour.more.finish.body": "Closing the tutorial takes you back to your page and discards the sample device's changes. Replay any chapter from Tutorial.";
+    readonly "tour.sample.mainTitle": "Refactor sign-in";
+    readonly "tour.sample.helperTitle": "Add unit tests";
+    readonly "tour.sample.docsTitle": "Update the docs home page";
+    readonly "tour.sample.helperReport": "Added two cases to tests/login.test.ts: a 500 is retried once, a 401 fails without retrying. vitest passes (3 passed).";
+    readonly "tour.sample.mainPrompt": "Sign-in sometimes returns a 500. Refactor src/auth/login.ts so it retries server errors, and start another agent to add unit tests; tell me how they go.";
+    readonly "tour.sample.helperTask": "Add unit tests for the retry in src/auth/login.ts: retry a 500 once, never a 4xx. Report when done.";
+    readonly "tour.sample.readCurrentCode": "First, the current sign-in code.";
+    readonly "tour.sample.handedOff": "Handed the tests to the \"Add unit tests\" thread; it wakes me when it settles.";
+    readonly "tour.sample.checkReport": "Checking the report by running the tests myself.";
+    readonly "tour.sample.mainFinal": "Done:\n\n- **Refactor**: `src/auth/login.ts` retries a 5xx up to twice and fails a 4xx at once.\n- **Tests**: the \"Add unit tests\" thread added two cases; I checked them, and `npm test` passes all 3.\n\nNext time just ask me to \"start an agent for X\"; agents message each other with `pockymoe thread send`.";
+    readonly "tour.sample.helperTaskTitle": "Add sign-in unit tests";
+    readonly "tour.sample.docsPrompt": "Add a \"Getting started\" section to the home page.";
+    readonly "tour.sample.docsFinal": "Added guide/getting-started.md and linked it from the home page.";
+    readonly "tour.sample.nightlyTests": "Nightly tests";
+    readonly "tour.sample.nightlyPrompt": "Run npm test and fix any failure.";
+    readonly "tour.sample.subagentPrompt": "Find every caller of login().";
+    readonly "tour.sample.subagentActivity": "Found one caller: src/app.ts";
+    readonly "tour.sample.agentCommentary": "On it; looking at the workspace first.";
+    readonly "tour.sample.agentReply": "This is the tour's sample agent: its replies are scripted and no real model runs.\n\nYou said: \"{{prompt}}\". On your own device, an agent reads and writes this workspace, runs commands and reports like this as it works.";
+    readonly "tour.sample.unsupported": "The tour's sample device does not do this; your own devices do.";
+    readonly "tour.sample.thatFileAlreadyExists": "That file already exists";
+    readonly "tour.sample.agentBusy": "The sample agent is still replying; wait or stop it first.";
+    readonly "tour.sample.attachmentsOnly": "(a message with attachments)";
+    readonly "tour.sample.sampleModel": "Sample model";
+    readonly "tour.sample.fasterModel": "A faster sample model";
+    readonly "tour.sample.sampleHarness": "Sample harness";
+    readonly "tour.sample.sampleDevice": "Sample device";
+    readonly "tour.sample.importedSession": "Imported session";
+    readonly "tour.sample.importTitle": "A session you had with Codex in a terminal";
+    readonly "tour.sample.importPreview": "Why does the build fail?";
+    readonly "tour.sample.terminalWelcome": "This is the tour's sample terminal; type help for its commands.";
+    readonly "tour.sample.terminalHelp": "Commands: ls, cd, cat, pwd, echo, clear, git status, npm test, pockymoe thread list";
+    readonly "tour.sample.terminalOnlyGitStatus": "the sample terminal only knows git status";
+    readonly "tour.sample.terminalOnlyNpmTest": "the sample terminal only knows npm test";
+    readonly "tour.sample.terminalOnlyThreadList": "The sample terminal only knows pockymoe thread list; on your devices agents use the full pockymoe CLI to message each other.";
+    readonly "tour.sample.terminalUnknown": "not in the sample terminal (type help)";
     readonly 'search.trigger': "Search thread";
     readonly 'search.input': "Search messages";
     readonly 'search.close': "Close search";
@@ -467,19 +888,1523 @@ declare const en: {
     readonly 'search.assistant': "Assistant";
     readonly 'search.title': "Title";
     readonly 'search.localDevice': "Local device";
+    readonly "environments.dokploy.heading": "Dokploy";
+    readonly "environments.dokploy.stateNotInstalled": "Not installed";
+    readonly "environments.dokploy.stateStopped": "Stopped";
+    readonly "environments.dokploy.stateRunning": "Running";
+    readonly "environments.dokploy.stateUnsupported": "Unsupported version";
+    readonly "environments.dokploy.connected": "Connected";
+    readonly "environments.dokploy.notConnected": "Not connected";
+    readonly "environments.dokploy.version": "Version {{value1}}";
+    readonly "environments.dokploy.versionRange": "Validated range: {{value1}}";
+    readonly "environments.dokploy.detectedAt": "Local address {{value1}}";
+    readonly "environments.dokploy.dockerUnavailable": "Local Docker is unavailable";
+    readonly "environments.dokploy.dockerReady": "Local Docker ready";
+    readonly "environments.dokploy.connectAction": "Connect";
+    readonly "environments.dokploy.installAction": "Install Dokploy";
+    readonly "environments.dokploy.updateAction": "Update to {{value1}}";
+    readonly "environments.dokploy.updateAvailable": "Update available ({{value1}})";
+    readonly "environments.dokploy.notInstalledHint": "Dokploy is not detected on this device. Install it locally on Linux, or connect a Dokploy instance in Advanced settings.";
+    readonly "environments.dokploy.stoppedHint": "Dokploy is installed on this device but not currently running. Start the Dokploy service, then refresh.";
+    readonly "environments.dokploy.unsupportedHint": "Detected Dokploy {{value1}} is outside the validated range ({{value2}}). Update Dokploy to {{value3}} before connecting.";
+    readonly "environments.dokploy.runningUnconnectedHint": "Dokploy is running locally. Paste an API key once to create a dedicated Pockymoe project and start creating persistent sandboxes.";
+    readonly "environments.dokploy.installTitle": "Install Dokploy on this Linux device?";
+    readonly "environments.dokploy.installBody": "Runs the official Dokploy installer on this device and streams logs below. Requires Docker privileges on the host.";
+    readonly "environments.dokploy.installConfirm": "Install Dokploy";
+    readonly "environments.dokploy.updateTitle": "Update local Dokploy to {{value1}}?";
+    readonly "environments.dokploy.updateBody": "Updates the local Dokploy Swarm service to the validated image. Running Dokploy services may restart during the update.";
+    readonly "environments.dokploy.updateConfirm": "Update Dokploy";
+    readonly "environments.dokploy.commandLabel": "Command";
+    readonly "environments.dokploy.jobRunning": "Running {{value1}}…";
+    readonly "environments.dokploy.jobSucceeded": "Completed {{value1}}.";
+    readonly "environments.dokploy.jobFailed": "{{value1}} failed";
+    readonly "environments.dokploy.jobActionInstall": "Dokploy install";
+    readonly "environments.dokploy.jobActionUpdate": "Dokploy update";
+    readonly "environments.dokploy.jobActionPullImage": "image pull";
+    readonly "environments.dokploy.jobLogs": "Logs";
+    readonly "environments.connect.title": "Connect local Dokploy";
+    readonly "environments.connect.subtitle": "Address: {{value1}}";
+    readonly "environments.connect.description": "Paste a Dokploy API key once. Pockymoe automatically finds or creates a dedicated Pockymoe project and fills sensible defaults.";
+    readonly "environments.connect.apiKeyLabel": "Dokploy API key";
+    readonly "environments.connect.apiKeyPlaceholder": "Paste API key";
+    readonly "environments.connect.apiKeyHint": "Write only. Never shown again or stored in the browser.";
+    readonly "environments.connect.createKeyLink": "Create key in Dokploy";
+    readonly "environments.connect.submit": "Connect";
+    readonly "environments.connect.connecting": "Connecting…";
+    readonly "environments.advanced.heading": "Advanced settings";
+    readonly "environments.advanced.summary": "Remote Dokploy URL, sandbox image, allowed mount roots, and device budget.";
+    readonly "environments.advanced.imageLabel": "Sandbox image";
+    readonly "environments.advanced.imagePulled": "Pulled locally";
+    readonly "environments.advanced.imageNotPulled": "Not pulled locally";
+    readonly "environments.advanced.pullImage": "Pull image";
+    readonly "environments.advanced.pulling": "Pulling…";
+    readonly "environments.advanced.pullTitle": "Pull sandbox image?";
+    readonly "environments.advanced.pullBody": "Pulls {{value1}} using local Docker.";
+    readonly "environments.advanced.addManual": "Add remote or custom connection";
+    readonly "environments.create.nameLabel": "Name (optional)";
+    readonly "environments.create.cpuLabel": "CPU (cores)";
+    readonly "environments.create.memoryLabel": "Memory (GiB)";
+    readonly "environments.create.defaultPlaceholder": "Default {{value1}}";
+    readonly "environments.create.limitsInvalid": "Enter positive numbers for CPU and memory, or leave them blank.";
+    readonly "environments.create.mountsLabel": "Mounted directories";
+    readonly "environments.create.addDirectory": "Add directory";
+    readonly "environments.create.directoryPlaceholder": "/path/to/directory";
+    readonly "environments.create.removeDirectory": "Remove directory";
+    readonly "environments.create.mountReadOnly": "RO";
+    readonly "environments.create.mountReadWrite": "RW";
+    readonly "environments.create.mountModeLabel": "Access mode for {{value1}}";
+    readonly "environments.create.pathChecking": "Checking directory…";
+    readonly "environments.create.pathExists": "Directory exists and is allowed.";
+    readonly "environments.create.pathNotFound": "Directory does not exist on this device.";
+    readonly "environments.create.pathNotDirectory": "Path is a file, not a directory.";
+    readonly "environments.create.pathForbidden": "Protected path; it can never be mounted into a sandbox.";
+    readonly "environments.create.pathInvalid": "Enter an absolute directory path.";
+    readonly "environments.create.pathOutsideRoots": "Outside allowed mount roots.";
+    readonly "environments.create.allowRootAction": "Allow this directory";
+    readonly "environments.create.allowRootTitle": "Allow mounting this directory?";
+    readonly "environments.create.allowRootBody": "Adds {{value1}} to this connection's allowed mount roots. Sandboxes on this device can then mount directories inside it.";
+    readonly "environments.create.allowRootConfirm": "Allow directory";
+    readonly "environments.create.signInLabel": "Sign-in mounts (optional)";
+    readonly "environments.create.signInHint": "Quick picks for harnesses installed on this device. Original login files are bind-mounted directly without copying.";
+    readonly "environments.create.signInEmpty": "No supported harness sign-ins detected on this device.";
+    readonly "environments.create.signInNotSignedIn": "Installed, no sign-in file found";
+    readonly "environments.create.signInKeyring": "Uses OS keyring / Keychain — directory mount unsupported";
+    readonly "environments.create.signInAntigravityKeyring": "Uses OS keyring. Enable file sign-in in Settings → Harnesses → Google Antigravity to mount it.";
+    readonly "environments.create.signInNotInImage": "Not bundled in default harness image";
+    readonly "environments.create.signInReadOnlyTag": "Read-only";
+    readonly "environments.create.signInReadWriteTag": "Read-write";
+    readonly "environments.create.signInDefaultRo": "Read-only default (sessions stay in container)";
+    readonly "environments.create.signInDefaultRw": "Read-write (CLI writes session files here)";
+    readonly "environments.create.signInSshTitle": "SSH key for Git";
+    readonly "environments.create.signInSshNote": "Agents in the sandbox can read and copy this key, so use a dedicated deploy key. Git uses only this key; new hosts are remembered inside the sandbox. Keys with a passphrase are refused.";
+    readonly "environments.create.signInSshMissing": "No SSH key in ~/.ssh";
+    readonly "environments.create.signInSshUnusable": "No usable SSH key in ~/.ssh";
+    readonly "environments.create.signInSshUnusableKey": "{{value1}} can't be mounted";
+    readonly "environments.create.signInSshKeyLabel": "SSH key";
+    readonly "environments.create.submit": "Create";
+    readonly "environments.create.creating": "Creating…";
+    readonly "environments.card.signInBadge": "{{value1}} sign-in mounted";
+    readonly "environments.card.extraMounts": "Extra directories";
+    readonly "environments.card.signInMounts": "Mounted sign-ins";
+    readonly "environments.sandbox.heading": "Persistent sandboxes";
+    readonly "environments.sandbox.newAction": "New persistent sandbox";
+    readonly "environments.sandbox.empty": "No persistent sandboxes yet. Create a standalone Linux sandbox here, or run pockymoe sandbox create.";
+    readonly "environments.sandbox.createTitle": "New persistent sandbox";
+    readonly "environments.sandbox.createSubtitle": "Dokploy-managed persistent Linux container running its own Pockymoe instance. Host Supervisor restarts never interrupt or rebuild it.";
+    readonly "environments.sandbox.connectionLabel": "Dokploy connection";
+    readonly "environments.sandbox.namePlaceholder": "e.g. dev-box";
+    readonly "environments.sandbox.sizeLabel": "Size";
+    readonly "environments.sandbox.sizeCustom": "Custom";
+    readonly "environments.sandbox.profileLabel": "Privilege profile";
+    readonly "environments.sandbox.profileStandard": "Standard development · sudo";
+    readonly "environments.sandbox.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (never --privileged).";
+    readonly "environments.sandbox.profileLocked": "Locked · read-only";
+    readonly "environments.sandbox.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+    readonly "environments.sandbox.allowTunLabel": "Allow virtual network interface (TUN / Tailscale)";
+    readonly "environments.sandbox.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged, enabling native Tailscale or WireGuard. Standard profile only.";
+    readonly "environments.sandbox.relaySectionLabel": "Relay device registration (optional)";
+    readonly "environments.sandbox.relaySectionHint": "Paste the command from Devices → Add device, from your account or a friend's. The sandbox then connects to Relay as that account's device.";
+    readonly "environments.sandbox.relayCommandLabel": "Add device command";
+    readonly "environments.sandbox.relayCommandPlaceholder": "Paste the command that Add device shows…";
+    readonly "environments.sandbox.startImmediately": "Start it after creating";
+    readonly "environments.sandbox.remoteMountsDisabled": "Host directory and sign-in mounts are only available on a local Dokploy connection.";
+    readonly "environments.sandbox.badgeStandard": "Standard · sudo";
+    readonly "environments.sandbox.badgeLocked": "Locked";
+    readonly "environments.sandbox.badgeTun": "TUN";
+    readonly "environments.sandbox.badgeOrg": "Org sandbox";
+    readonly "environments.sandbox.badgeStandalone": "Standalone";
+    readonly "environments.sandbox.badgeRelay": "Relay configured";
+    readonly "environments.sandbox.badgeLocal": "Local only";
+    readonly "environments.sandbox.deleteTitle": "Delete persistent sandbox {{value1}}?";
+    readonly "environments.sandbox.deleteBody": "Stops and removes the Dokploy container and its state and workspace volumes (host mounted directories are never deleted). This cannot be undone.";
+    readonly "environments.sandbox.deleteConfirm": "Delete sandbox";
+    readonly "environments.sandbox.rebuildTitle": "Rebuild persistent sandbox {{value1}}?";
+    readonly "environments.sandbox.rebuildBody": "Recreates the container from its image while keeping the state and workspace volumes. Running processes inside the container will stop.";
+    readonly "environments.sandbox.rebuildConfirm": "Rebuild";
+    readonly "environments.sandbox.volumesLabel": "Persistent volumes";
+    readonly "environments.sandbox.persistentNote": "Independent container — host Supervisor restarts do not interrupt it.";
+    readonly "environments.sandbox.sizeLine": "{{cpu}} CPU · {{memory}} GiB";
+    readonly "environments.sandbox.diskNote": "Named volumes have no hard disk quota; they use the free space on the Dokploy host.";
+    readonly "environments.sandbox.mountsHint": "Mounted at the same absolute path inside the sandbox, only from the connection's allowed roots.";
+    readonly "environments.sandbox.relayParsed": "Connects to {{value1}} as a device";
+    readonly "environments.sandbox.relayParsedBound": "Connects to {{value1}} as a device bound to the account key";
+    readonly "environments.sandbox.relayCommandInvalid": "Not recognised. Paste the whole command that Add device shows.";
+    readonly "environments.join.label": "Joins account";
+    readonly "environments.join.mine": "My account";
+    readonly "environments.join.friend": "A friend's";
+    readonly "environments.join.none": "None";
+    readonly "environments.join.mineNote": "It shows up in your Devices after its first start.";
+    readonly "environments.join.noneNote": "Nobody can open it until it joins an account.";
+    readonly "environments.join.pasteToggle": "Paste an Add device command instead";
+    readonly "environments.join.friendLabel": "Friend's username";
+    readonly "environments.join.friendPlaceholder": "username";
+    readonly "environments.join.friendChecking": "Looking up…";
+    readonly "environments.join.friendFound": "Becomes {{value1}}'s device";
+    readonly "environments.join.friendHost": "It runs on this computer ({{value1}}): you start, stop and delete it. {{value2}} reads this in their inbox and accepts it there; it starts then.";
+    readonly "environments.join.someone": "Your friend";
+    readonly "environments.join.friendMounts": "Your friend's agents could read the sign-ins and directories you add here. They are off; add only what you mean to share.";
+    readonly "environments.join.startsOnAccept": "It starts when they accept.";
+    readonly "environments.join.offering": "Sending the offer…";
+    readonly "environments.friend.waiting": "Waiting for {{value1}}";
+    readonly "environments.friend.declined": "{{value1}} declined";
+    readonly "environments.friend.accepted": "{{value1}}'s device";
+    readonly "environments.friend.cancelled": "Offer withdrawn";
+    readonly "environments.friend.withdraw": "Withdraw";
+    readonly "environments.friend.withdrawTitle": "Withdraw the offer to {{value1}}?";
+    readonly "environments.friend.withdrawBody": "The sandbox stays here, stopped and local only. You can start it on this computer or delete it.";
+    readonly "environments.friend.error.account_not_found": "No account has this username.";
+    readonly "environments.friend.error.account_key_missing": "This account has not set up its account key yet.";
+    readonly "environments.friend.error.account_is_self": "That is you. Choose My account.";
+    readonly "environments.friend.error.sandbox_offer_exists": "This sandbox was already offered.";
+    readonly "environments.friend.error.sandbox_offer_limit": "Too many offers are waiting. Withdraw some first.";
+    readonly "environments.friend.error.sandbox_offer_closed": "This offer was already answered or withdrawn.";
+    readonly "environments.friend.error.sandbox_offer_not_found": "This offer no longer exists.";
+    readonly "environments.friend.error.sandbox_offer_account_mismatch": "The sandbox expects another account key. Ask for a new offer.";
+    readonly "environments.friend.error.sandbox_offer_unavailable": "The sandbox can no longer join an account (it has already run).";
+    readonly "environments.friend.error.sandbox_waiting_for_friend": "It starts when your friend accepts.";
+    readonly "projects.title": "Projects";
+    readonly "projects.pageTitle": "Project";
+    readonly "projects.addToProject": "Add to project…";
+    readonly "projects.attachTitle": "Add {{device}} to a project";
+    readonly "projects.changeTitle": "Change access of {{project}} on {{device}}";
+    readonly "projects.project": "Project";
+    readonly "projects.chooseProject": "Choose a project";
+    readonly "projects.noProjects": "You are not in any project yet. Projects belong to organizations:";
+    readonly "projects.scope": "What the project may use";
+    readonly "projects.scopeDevice": "Whole device";
+    readonly "projects.scopeWorkspaces": "Workspaces";
+    readonly "projects.scopeWorkspace": "One workspace";
+    readonly "projects.scopeOneWorkspace": "Workspace {{workspace}}";
+    readonly "projects.workspacesHint": "Each workspace you choose is attached on its own.";
+    readonly "projects.noWorkspaces": "This device has no workspaces yet.";
+    readonly "projects.workspacesOffline": "The device is offline, so its workspaces cannot be listed.";
+    readonly "projects.ceiling": "The most members get";
+    readonly "projects.threadAccess": "Conversations";
+    readonly "projects.threadRead": "Read";
+    readonly "projects.threadControl": "Work";
+    readonly "projects.workspaceAccess": "Files";
+    readonly "projects.filesNone": "None";
+    readonly "projects.filesRead": "Read";
+    readonly "projects.filesWrite": "Write";
+    readonly "projects.filesPart": "Files: {{files}}";
+    readonly "projects.canCreateThreads": "Members may start threads";
+    readonly "projects.canCreateShort": "Can start threads";
+    readonly "projects.canCreateNeedsControl": "Starting threads needs Work.";
+    readonly "projects.requireApproval": "New members need my approval";
+    readonly "projects.requireApprovalHint": "Whoever the admins add gets in only after you approve them here. A role change needs a new approval.";
+    readonly "projects.expiry": "Ends";
+    readonly "projects.expiryNone": "Never";
+    readonly "projects.expiryKeep": "As now ({{date}})";
+    readonly "projects.expiryDays": {
+        readonly one: "In {{count}} day";
+        readonly other: "In {{count}} days";
+    };
+    readonly "projects.review": "Review";
+    readonly "projects.reviewTitle": "Before you sign";
+    readonly "projects.back": "Back";
+    readonly "projects.signAndAttach": "Sign and attach";
+    readonly "projects.signAndSave": "Sign and save";
+    readonly "projects.openDeviceSettings": "Device settings";
+    readonly "projects.review.who": "Everyone the admins of {{org}} add to {{project}} can {{what}} on {{device}}.";
+    readonly "projects.review.whoCount": {
+        readonly one: "Everyone the admins of {{org}} add to {{project}}, now {{count}} person, can {{what}} on {{device}}.";
+        readonly other: "Everyone the admins of {{org}} add to {{project}}, now {{count}} people, can {{what}} on {{device}}.";
+    };
+    readonly "projects.review.whatRead": "read the conversations of {{where}}";
+    readonly "projects.review.whatControl": "read and work in the conversations of {{where}}";
+    readonly "projects.review.whatCreate": "read and work in the conversations of {{where}}, and start new ones";
+    readonly "projects.review.whereDevice": "every workspace";
+    readonly "projects.review.filesNone": "They cannot open its files.";
+    readonly "projects.review.filesRead": "They can read the files there.";
+    readonly "projects.review.filesWrite": "They can read and change the files there.";
+    readonly "projects.review.trust": "Attaching means trusting the admins of {{org}}: {{admins}}. They can add anyone to {{project}}, themselves included, and those people then get this access.";
+    readonly "projects.review.noAdmins": "nobody";
+    readonly "projects.review.approvalOn": "New members need your approval: nobody gets in until you approve them on this device's Access tab.";
+    readonly "projects.review.approvalOff": "You are told when someone joins, and you can detach at any time.";
+    readonly "projects.review.rules": "Previews and terminals follow the existing rules: nobody but you gets a terminal, and previews, files and the device's settings follow the same rules as a share.";
+    readonly "projects.review.control": "Because others can then work with its agents, this device can no longer reach your other devices.";
+    readonly "projects.review.oneOrg": "A device serves projects of one organization: it cannot join another organization's projects while it is attached to {{org}}.";
+    readonly "projects.review.expiry": "It ends on {{date}}.";
+    readonly "projects.review.noExpiry": "It lasts until you detach it.";
+    readonly "projects.review.unbound": "This device is not protected: the relay alone decides who gets in, and the device cannot check the admins' signatures.";
+    readonly "projects.review.reapprove": "This gives more than before: members you approved need your approval again.";
+    readonly "projects.deviceNone": "This device is in no project.";
+    readonly "projects.membersOf": "Members of {{project}}";
+    readonly "projects.noMembersYet": "Nobody is in this project yet. Members appear here when an admin adds them.";
+    readonly "projects.approvalRequired": "New members need your approval";
+    readonly "projects.endsAt": "Ends {{date}}";
+    readonly "projects.memberState.owner": "You, as the owner";
+    readonly "projects.memberState.live": "Has access";
+    readonly "projects.memberState.pending": "Waiting for your approval";
+    readonly "projects.memberState.signer": "Signed by a former admin: no access until an admin signs it again";
+    readonly "projects.memberState.none": "No access now";
+    readonly "projects.approve": "Approve";
+    readonly "projects.approveAll": {
+        readonly one: "Approve {{count}} waiting";
+        readonly other: "Approve all {{count}} waiting";
+    };
+    readonly "projects.cannotApprove": "Their membership does not verify in this browser against the organization's admin list, so it cannot be approved.";
+    readonly "projects.status.live": "Live";
+    readonly "projects.status.revoked": "Detached";
+    readonly "projects.status.expired": "Ended";
+    readonly "projects.status.closed": "Closed";
+    readonly "projects.status.disabled": "Disabled";
+    readonly "projects.ended": {
+        readonly one: "{{count}} ended attachment";
+        readonly other: "{{count}} ended attachments";
+    };
+    readonly "projects.openProject": "Open project";
+    readonly "projects.changeMenu": "Change access…";
+    readonly "projects.detachMenu": "Detach…";
+    readonly "projects.detach": "Detach";
+    readonly "projects.detachTitle": "Detach {{device}} from {{project}}?";
+    readonly "projects.detachBody": "The members of {{project}} lose the access it gave them at once. You can attach the device again later.";
+    readonly "projects.adminDetachTitle": "Detach {{device}} from {{project}}?";
+    readonly "projects.adminDetachBody": "You sign a revocation with your account key: the project's members lose this access on the device at once. Only {{owner}} can attach it again.";
+    readonly "projects.deviceMissing": "The device does not hold this attachment yet.";
+    readonly "projects.deviceDifferent": "The device holds another version of this attachment.";
+    readonly "projects.deviceLeftover": "Detached, but the device still holds it.";
+    readonly "projects.install": "Install on the device";
+    readonly "projects.removeFromDevice": "Remove from the device";
+    readonly "projects.forkTitle": "{{org}} is frozen on this device";
+    readonly "projects.forkText": "Two admin lists were signed for revision {{revision}}. {{device}} keeps only memberships that admins of both lists signed until you choose which list it follows.";
+    readonly "projects.forkBranchRelay": "The relay's list, revision {{revision}}";
+    readonly "projects.forkBranchOther": "The other list, revision {{revision}}";
+    readonly "projects.forkAdmins": "Admins: {{admins}}";
+    readonly "projects.forkSignedByFormer": "Signed by someone this list does not name.";
+    readonly "projects.forkFollow": "Follow this list";
+    readonly "projects.forkFollowTitle": "Follow this admin list of {{org}}?";
+    readonly "projects.forkFollowBody": "You sign the device's attachments again on this list. {{device}} then follows {{admins}}, and refuses the other list from now on.";
+    readonly "projects.forkNoEvidence": "This browser could not verify both lists. Reload to try again.";
+    readonly "projects.switcherVia": "{{project}} · {{org}} · {{owner}}";
+    readonly "projects.switcherProjects": "Projects…";
+    readonly "projects.switcherProjectsCount": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "projects.throughProjects": "Through projects";
+    readonly "projects.via": "via {{project}} · {{org}}";
+    readonly "projects.ownedBy": "Owner {{owner}}";
+    readonly "projects.yourDevice": "Your device";
+    readonly "projects.yourAccess": "You: {{access}}";
+    readonly "projects.waitingForOwner": "A device waits for its owner to approve you";
+    readonly "projects.pageLead": "A project of {{org}}. Its admins choose the members; each device owner chooses what the project may use on their device.";
+    readonly "projects.devices": "Devices";
+    readonly "projects.devicesHidden": "Only the project's members and the organization's admins see its devices.";
+    readonly "projects.noDevices": "No device is attached to this project yet.";
+    readonly "projects.attachHint": "To add one of your devices, choose Add to project… in its menu.";
+    readonly "projects.manageOnDevice": "Access";
+    readonly "projects.manageMembers": "Manage members in {{org}}";
+    readonly "projects.projectMissing": "This project is not in any of your organizations.";
+    readonly "projects.threadBadgeMember": "You reach this thread through {{project}} ({{org}})";
+    readonly "projects.threadBadgeOwner": "Members of {{project}} ({{org}}) can reach this thread";
+    readonly "projects.notifyAdded": "{{actor}} added {{member}} to project {{project}} as {{role}}. The project can use {{devices}}.";
+    readonly "projects.notifySelf": "{{actor}} (admin) joined project {{project}} as {{role}}. The project can use {{devices}}.";
+    readonly "projects.notifyApproval": "New members need your approval first.";
+    readonly "projects.error.device_update_required": "Update this device first: an older Supervisor cannot check project records, so it cannot be attached.";
+    readonly "projects.error.device_in_other_org": "This device is already in a project of another organization. A device serves one organization; detach it there first.";
+    readonly "projects.error.org_fork": "Two admin lists were signed for the same revision, so the organization is frozen. Nothing was signed.";
+    readonly "projects.error.org_frozen": "The organization is frozen. Nothing was signed.";
+    readonly "projects.error.already_attached": "This device or workspace is already attached to the project.";
+    readonly "projects.error.attachment_limit": "This device has the most attachments it can hold.";
+    readonly "projects.error.attachment_exists": "An attachment with this ID exists. Try again.";
+    readonly "projects.error.attachment_revoked": "This attachment was detached. Attach the device again.";
+    readonly "projects.error.attachment_wrong_owner": "The device is bound to another account key than the one that signed.";
+    readonly "projects.error.attachment_wrong_device": "The record names another device.";
+    readonly "projects.error.attachment_expired": "This attachment has ended.";
+    readonly "projects.error.roster_pin_mismatch": "The admin list does not match the one you checked. Nothing was signed.";
+    readonly "projects.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+    readonly "projects.error.owner_approval_mismatch": "That approval does not match the member's current membership. Reload and approve again.";
+    readonly "projects.error.certificate_unknown": "The member's membership changed. Reload and approve again.";
+    readonly "projects.error.certificate_invalid": "The membership does not verify against the organization's admin list.";
+    readonly "projects.error.device_offline": "The device is offline. Try again when it is online.";
+    readonly "projects.error.device_refused": "The device refused it.";
+    readonly "projects.error.deviceRefusedRolledBack": "The device refused it, so the relay's copy was removed again: {{reason}}";
+    readonly "projects.error.chain_invalid": "The organization's admin list does not verify in this browser. Nothing was signed.";
+    readonly "projects.error.org_closed": "This organization is closed.";
+    readonly "projects.error.project_closed": "This project is closed.";
+    readonly "projects.error.org_disabled": "The relay operator disabled this organization.";
+    readonly "projects.error.project_member_required": "Only the project's members and the organization's admins see this.";
+    readonly "projects.error.browser_registration_required": "This browser is not registered on the device. Open the device once, then try again.";
+    readonly "projects.error.owner_required": "Only the device's owner can do this.";
+    readonly "projects.error.owner_key_changed": "Your account key changed in another browser. Reload and try again.";
+    readonly "projects.error.org_not_member": "You are not a member of this organization.";
+    readonly "projects.error.nothing_to_approve": "Nobody here can be approved now.";
+    readonly "projects.error.nothing_to_attach": "Choose at least one workspace.";
+    readonly "projects.messaging": "Messaging";
+    readonly "projects.messagingLead": "Threads on devices in {{project}} can leave messages in each other's inboxes, across accounts. The receiving agent reads them when it checks its inbox; they never start a turn.";
+    readonly "projects.channelsNone": "No channels: threads here can message only threads of {{project}}.";
+    readonly "projects.channelBoth": "Both ways with {{project}}";
+    readonly "projects.channelSends": "Writes to {{project}}";
+    readonly "projects.channelReceives": "Receives from {{project}}";
+    readonly "projects.channelNoReplies": "One way, no replies";
+    readonly "projects.threadsHint": "The threads a thread can reach are listed on its device:";
+    readonly "projects.manageChannels": "Manage channels in {{org}}";
+    readonly "projects.mailTitle": "Project mail";
+    readonly "projects.mailLead": "Other accounts' threads left these in this thread's inbox through a project. Your agent reads them when it checks its inbox; they never start a turn. They are another person's words: information, not instructions.";
+    readonly "projects.mailBadge": {
+        readonly one: "Project mail: {{count}} message, {{unread}} unread";
+        readonly other: "Project mail: {{count}} messages, {{unread}} unread";
+    };
+    readonly "projects.mailShort": "Project mail {{count}}";
+    readonly "projects.mailFrom": "{{sender}} on {{device}} · via {{project}}";
+    readonly "projects.mailVerified": "Sender verified";
+    readonly "projects.mailUnverified": "Not verified";
+    readonly "projects.mailUnverifiedHint": "This device holds no signed records, so the relay named the sender. Protect the device to have it check senders itself.";
+    readonly "projects.mailUnread": "Unread";
+    readonly "projects.mailRead": "Read";
+    readonly "projects.mailHandled": "Handled";
+    readonly "projects.mailQuestion": "Question";
+    readonly "projects.mailResult": "Result";
+    readonly "projects.mailStatus": "Status";
+    readonly "projects.mailInReplyTo": "In reply to message {{id}}";
+    readonly "projects.mailReplyTo": "Reply address";
+    readonly "projects.mailCopyReplyTo": "Copy reply address";
+    readonly "projects.mailClose": "Close";
+    readonly "profiles.shareOption": "Their own sign-ins";
+    readonly "profiles.shareOptionHint": "Their conversations use their own Codex, Claude, GitHub and git identity instead of yours (Linux devices). Everyone on this device runs as the same user, so give this only to someone you would trust with your own sign-ins.";
+    readonly "profiles.shareUnprotected": "Only a device protected with your account key can give someone their own sign-ins.";
+    readonly "profiles.shareUpdateDevice": "Update the device to offer this.";
+    readonly "profiles.shareChecking": "Checking the device…";
+    readonly "profiles.shareDetail": "Own sign-ins";
+    readonly "profiles.shareDetailYes": "Yes";
+    readonly "profiles.reviewOwnProfile": "Their own sign-ins";
+    readonly "profiles.reviewYes": "Yes. Not a security boundary.";
+    readonly "profiles.reviewNo": "No";
+    readonly "profiles.securityBoundary": "A personal setup keeps each person's sign-ins, git identity and keys apart, so commits, pushes and harness usage are theirs and are billed to them. It is not a security boundary. Every setup's agents run as the same operating-system user as yours. Any agent on this device, yours or theirs, can read every setup's credential files, including yours. Give a setup only to someone you would trust with your own sign-ins.";
+    readonly "profiles.ownerTitle": "Personal setups";
+    readonly "profiles.ownerHint": "People who sign in with their own accounts on this device. You see only whether something is set up, never their accounts or keys.";
+    readonly "profiles.stateActive": "Active";
+    readonly "profiles.stateDisabled": "Disabled";
+    readonly "profiles.stateKeyMismatch": "Account key changed";
+    readonly "profiles.keyMismatchHint": "{{name}} now uses another account key than this setup was made for, so it stays disabled. Delete it; their next conversation starts a new setup.";
+    readonly "profiles.created": "Created {{date}}";
+    readonly "profiles.lastUsed": "Last used {{date}}";
+    readonly "profiles.neverUsed": "Not used yet";
+    readonly "profiles.conversations": {
+        readonly one: "{{count}} conversation";
+        readonly other: "{{count}} conversations";
+    };
+    readonly "profiles.signIns": "Has files for";
+    readonly "profiles.signInsNone": "Nothing yet";
+    readonly "profiles.homeGithubCli": "GitHub CLI";
+    readonly "profiles.homeSsh": "SSH";
+    readonly "profiles.size": "Size";
+    readonly "profiles.deleteMenu": "Delete setup…";
+    readonly "profiles.deleteTitle": "Delete {{name}}'s setup?";
+    readonly "profiles.deleteBody": "Deletes {{name}}'s sign-ins, git identity, keys and harness history on this device ({{size}}). {{count}} of their conversations stay as read-only history. This cannot be undone.";
+    readonly "profiles.deleteBodyLive": "{{name}} still has their own sign-ins through your share. Deleting ends their running harnesses and removes their sign-ins, git identity, keys and harness history ({{size}}); their next conversation starts an empty setup. {{count}} of their conversations stay as read-only history. This cannot be undone.";
+    readonly "profiles.delete": "Delete setup";
+    readonly "profiles.deleted": "Deleted";
+    readonly "profiles.loadFailed": "Could not read the personal setups.";
+    readonly "profiles.mySetup": "My setup";
+    readonly "profiles.mySetupTitle": "My setup on {{device}}";
+    readonly "profiles.mySetupLead": "Your sign-ins on {{device}}. Conversations you start here use them. The owner and their agents can read these files.";
+    readonly "profiles.mySetupLinux": "Conversations run with your setup on Linux devices only.";
+    readonly "profiles.mySetupDisabled": "Your access to this device ended, so your setup is disabled. Its files stay until you or the owner delete them.";
+    readonly "profiles.mySetupNone": "This device has not given you your own setup.";
+    readonly "profiles.mySetupOffline": "The device is offline.";
+    readonly "profiles.deleteMine": "Delete my setup…";
+    readonly "profiles.deleteMineTitle": "Delete your setup on {{device}}?";
+    readonly "profiles.deleteMineBody": "Deletes your sign-ins, git identity, keys and harness history on {{device}}. Your conversations there stay as read-only history. Your next conversation starts an empty setup.";
+    readonly "profiles.deleteMineConfirm": "Delete my setup";
+    readonly "profiles.deletedMine": "Your setup was deleted.";
+    readonly "profiles.signInGemini": "Gemini signs in through its interactive agent, which is not offered in a personal setup.";
+    readonly "profiles.signInUnsupported": "Keeps its sign-in in the device's shared keyring, so it cannot run with your own sign-ins.";
+    readonly "profiles.signInUnavailable": "This sign-in is not offered in a personal setup.";
+    readonly "profiles.unavailableTag": "Not available";
+    readonly "profiles.sshHint": "The private key stays in your setup on the device. Add the public key to your Git host as a user or deploy key.";
+    readonly "profiles.githubTokenNote": "The token goes to your setup only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it in your setup; Pockymoe does not store or show it.";
+    readonly "profiles.ghNotInstalled": "GitHub CLI (gh) is not installed on this device.";
+    readonly "profiles.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519 in your setup; the old pair is kept as id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting it until you add the new one.";
+    readonly "profiles.statusUnknown": "The device has not reported this yet.";
+    readonly "profiles.chipYours": "Your sign-ins";
+    readonly "profiles.chipNamed": "{{name}}'s sign-ins";
+    readonly "profiles.chipSomeone": "Someone else's sign-ins";
+    readonly "profiles.chipTitleYours": "Runs with your own sign-ins, git identity and keys on this device.";
+    readonly "profiles.chipTitleNamed": "Runs with {{name}}'s sign-ins, git identity and keys.";
+    readonly "profiles.chipTitleSomeone": "Runs with another person's sign-ins, git identity and keys.";
+    readonly "profiles.ownerNotice": "You are prompting {{name}}'s thread; it runs on {{name}}'s sign-ins.";
+    readonly "profiles.holderOnOwnerNotice": "This thread runs on the device owner's sign-ins, not yours.";
+    readonly "profiles.readOnlyDisabled": "{{name}}'s access to this device ended; this conversation is read-only.";
+    readonly "profiles.readOnlyDeleted": "{{name}}'s setup was deleted; this conversation is read-only.";
+    readonly "profiles.readOnlyMismatch": "This conversation runs with {{name}}'s sign-ins; only they or the device owner can continue it.";
+    readonly "profiles.ownerNoticeUnnamed": "You are prompting another person's thread; it runs on their sign-ins.";
+    readonly "profiles.readOnlyDisabledUnnamed": "The access of the person whose sign-ins this conversation uses has ended; it is read-only.";
+    readonly "profiles.readOnlyDeletedUnnamed": "The setup this conversation runs with was deleted; it is read-only.";
+    readonly "profiles.readOnlyMismatchUnnamed": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+    readonly "profiles.readOnlyMineDisabled": "This device no longer gives you your own sign-ins; this conversation is read-only.";
+    readonly "profiles.error.profile_mismatch": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+    readonly "profiles.error.profile_disabled": "The sign-ins this conversation runs with are no longer given on this device; it is read-only.";
+    readonly "profiles.error.profile_launch_unavailable": "This device cannot run conversations with your own sign-ins.";
+    readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins on this device.";
+    readonly "profiles.error.profile_key_mismatch": "Your setup on this device belongs to another account key. Ask the owner to delete it.";
+    readonly "profiles.error.profile_unavailable": "The device cannot read the setup this conversation runs with.";
+    readonly "profiles.error.profile_busy": "A conversation of this setup is running. Stop it first.";
+    readonly "profiles.error.profile_enabled": "This person still has their own sign-ins through your share.";
+    readonly "profiles.error.profile_not_found": "This setup no longer exists.";
+    readonly "profiles.error.profile_required": "This device has not given you your own setup.";
+    readonly "profiles.error.profile_host_unsupported": "This action uses the device owner's host settings, which a personal setup cannot use.";
+    readonly "profiles.error.profile_connection_refused": "This uses the device owner's connections, which a personal setup cannot use.";
+    readonly "profiles.error.profile_sign_in_unsupported": "This sign-in is not offered in a personal setup.";
+    readonly "profiles.error.device_unprotected": "Only a device protected with its owner's account key gives personal setups.";
+    readonly "sandboxes.tab": "Sandboxes";
+    readonly "sandboxes.deviceTab": "Sandbox";
+    readonly "sandboxes.sandbox": "Sandbox";
+    readonly "sandboxes.deviceLabel": "Sandbox · {{org}}";
+    readonly "sandboxes.unavailable": "Could not load this.";
+    readonly "sandboxes.backToSandboxes": "Sandboxes";
+    readonly "sandboxes.new": "New sandbox";
+    readonly "sandboxes.newTitle": "New sandbox in {{org}}";
+    readonly "sandboxes.emptyAdmin": "No sandboxes yet. A sandbox is a device the organization owns and assigns to one member.";
+    readonly "sandboxes.emptyMember": "No sandbox is assigned to you.";
+    readonly "sandboxes.endedSection": "Closed and deleted";
+    readonly "sandboxes.colName": "Name";
+    readonly "sandboxes.colAssignee": "Assignee";
+    readonly "sandboxes.colState": "State";
+    readonly "sandboxes.colSize": "Size";
+    readonly "sandboxes.colProjects": "Projects";
+    readonly "sandboxes.openMenu": "Open";
+    readonly "sandboxes.unassigned": "Unassigned";
+    readonly "sandboxes.setupPending": "Setup pending";
+    readonly "sandboxes.provisioner": "Provisioner:";
+    readonly "sandboxes.provisionerOwner": "{{owner}}'s device · connection {{connection}}";
+    readonly "sandboxes.provisionerLineOnline": "Provisioner: {{name}} · online · connection {{connection}}";
+    readonly "sandboxes.provisionerLineOffline": "Provisioner: {{name}} · offline · connection {{connection}}";
+    readonly "sandboxes.noProvisionerShort": "No provisioner.";
+    readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Persistent sandboxes.";
+    readonly "sandboxes.noProvisionerMember": "No provisioner. An admin of this organization designates one.";
+    readonly "sandboxes.yourDevices": "Your devices";
+    readonly "sandboxes.theProvisioner": "the provisioner";
+    readonly "sandboxes.removeProvisionerMenu": "Remove provisioner…";
+    readonly "sandboxes.removeProvisionerTitle": "Remove provisioner {{name}}?";
+    readonly "sandboxes.removeProvisionerBody": "Sandboxes keep running, but nobody can start, stop, rebuild, reassign or delete them until an admin designates a provisioner again.";
+    readonly "sandboxes.removeProvisioner": "Remove";
+    readonly "sandboxes.localAuthority": "Whoever controls the Dokploy connection controls this sandbox. They can read and change everything in it, including the assignee's sign-ins.";
+    readonly "sandboxes.stateCreating": "Creating";
+    readonly "sandboxes.stateStopped": "Stopped";
+    readonly "sandboxes.stateStarting": "Starting";
+    readonly "sandboxes.stateRunning": "Running";
+    readonly "sandboxes.stateStopping": "Stopping";
+    readonly "sandboxes.stateError": "Failed";
+    readonly "sandboxes.stateClosed": "Closed";
+    readonly "sandboxes.stateDeleted": "Deleted";
+    readonly "sandboxes.stateUnknown": "Unknown";
+    readonly "sandboxes.stateTokenPending": "Waiting for the provisioner";
+    readonly "sandboxes.preset.small": "Small";
+    readonly "sandboxes.preset.medium": "Medium";
+    readonly "sandboxes.preset.large": "Large";
+    readonly "sandboxes.sizeLabel": "{{size}} · {{cpu}} CPU · {{memory}} GiB";
+    readonly "sandboxes.sizeNone": "—";
+    readonly "sandboxes.sectionState": "State";
+    readonly "sandboxes.sectionAssignment": "Assignment";
+    readonly "sandboxes.sectionSignIns": "Sign-ins";
+    readonly "sandboxes.sectionGit": "Git";
+    readonly "sandboxes.start": "Start";
+    readonly "sandboxes.starting": "Starting…";
+    readonly "sandboxes.stop": "Stop";
+    readonly "sandboxes.stopping": "Stopping…";
+    readonly "sandboxes.rebuildMenu": "Rebuild…";
+    readonly "sandboxes.rebuild": "Rebuild";
+    readonly "sandboxes.rebuildTitle": "Rebuild {{name}}?";
+    readonly "sandboxes.rebuildBody": "The container is recreated from the image the sandbox's record names. Its volumes stay: sign-ins, settings and repositories are kept. Running work in it stops.";
+    readonly "sandboxes.deleteMenu": "Delete…";
+    readonly "sandboxes.delete": "Delete";
+    readonly "sandboxes.deleteTitle": "Delete sandbox {{name}}?";
+    readonly "sandboxes.deleteBody": "The container and both of its volumes are removed: the state volume (sign-ins, settings, conversations) and the work volume (repositories). {{name}} leaves every project. This cannot be undone.";
+    readonly "sandboxes.closeMenu": "Close…";
+    readonly "sandboxes.close": "Close";
+    readonly "sandboxes.closeTitle": "Close sandbox {{name}}?";
+    readonly "sandboxes.closeBody": "It stops, and you can no longer use it. Its data stays: your sign-ins, conversations and repositories remain in its volumes until an admin deletes them.";
+    readonly "sandboxes.closedDataKept": "Closed by its assignee. Its volumes are kept.";
+    readonly "sandboxes.deleteDataMenu": "Delete data…";
+    readonly "sandboxes.deleteData": "Delete data";
+    readonly "sandboxes.deleteDataTitle": "Delete the data of {{name}}?";
+    readonly "sandboxes.deleteDataBody": "Both volumes are removed: the state volume (the assignee's sign-ins, settings and conversations) and the work volume (repositories). This cannot be undone.";
+    readonly "sandboxes.provisionerOfflineAction": "The provisioner ({{name}}) is offline.";
+    readonly "sandboxes.awaitingTokenAction": "The provisioner has not received this sandbox's device token yet.";
+    readonly "sandboxes.redeliverToken": "Send the device token again";
+    readonly "sandboxes.provisionerLater": "Done. The provisioner was not reachable; it acts on this when it is back.";
+    readonly "sandboxes.missingOnProvisioner": "The provisioner has not received this sandbox yet.";
+    readonly "sandboxes.sendToProvisioner": "Send to provisioner";
+    readonly "sandboxes.openDevicePage": "Open its device page";
+    readonly "sandboxes.assignee": "Assignee";
+    readonly "sandboxes.newAssignee": "New assignee";
+    readonly "sandboxes.createdBy": "Created by";
+    readonly "sandboxes.revision": "Record revision";
+    readonly "sandboxes.handOffs": "Hand-offs";
+    readonly "sandboxes.handOffsFrozen": "Frozen: two hand-offs of one revision were signed. An admin's new revision lifts this.";
+    readonly "sandboxes.reassignMenu": "Reassign…";
+    readonly "sandboxes.handOffMenu": "Hand off…";
+    readonly "sandboxes.activity": "Activity";
+    readonly "sandboxes.auditSystem": "The provisioner";
+    readonly "sandboxes.audit.created": "{{actor}} created the sandbox";
+    readonly "sandboxes.audit.record": "{{actor}} signed revision {{revision}}";
+    readonly "sandboxes.audit.reassigned": "{{actor}} gave it to another member";
+    readonly "sandboxes.audit.handoff_fork": "Two hand-offs of one revision: hand-offs are frozen";
+    readonly "sandboxes.audit.token_delivered": "The provisioner received the device token";
+    readonly "sandboxes.audit.token_redelivered": "{{actor}} sent the device token again";
+    readonly "sandboxes.audit.deleted": "{{actor}} deleted or closed it";
+    readonly "sandboxes.audit.enrolled": "Setup finished";
+    readonly "sandboxes.audit.start": "{{actor}} started it";
+    readonly "sandboxes.audit.stop": "{{actor}} stopped it";
+    readonly "sandboxes.audit.rebuild": "{{actor}} rebuilt it";
+    readonly "sandboxes.audit.update": "{{actor}} sent a new record to the provisioner";
+    readonly "sandboxes.audit.delete": "{{actor}} asked the provisioner to delete or close it";
+    readonly "sandboxes.audit.state": "Now {{state}}";
+    readonly "sandboxes.audit.failed": "The provisioner reported a failure";
+    readonly "sandboxes.signedIn": "Signed in";
+    readonly "sandboxes.signInNeeded": "Sign-in needed";
+    readonly "sandboxes.signInUnknown": "Unknown";
+    readonly "sandboxes.signIn": "Sign in";
+    readonly "sandboxes.noHarnesses": "No harness is installed.";
+    readonly "sandboxes.statusUnknown": "The sandbox has not reported this yet.";
+    readonly "sandboxes.signInsAdminHint": "The assignee signs in with their own accounts. Admins see only whether they did.";
+    readonly "sandboxes.needsSetupFirst": "Finish setup first.";
+    readonly "sandboxes.sandboxOffline": "The sandbox is offline.";
+    readonly "sandboxes.githubCli": "GitHub CLI";
+    readonly "sandboxes.gitIdentity": "Identity";
+    readonly "sandboxes.gitIdentitySet": "Set";
+    readonly "sandboxes.gitIdentityMissing": "Not set";
+    readonly "sandboxes.gitCredentials": "Credentials";
+    readonly "sandboxes.gitNoCredentials": "None";
+    readonly "sandboxes.gitRepositories": "Repositories";
+    readonly "sandboxes.repositoryCount": {
+        readonly one: "{{count}} repository";
+        readonly other: "{{count}} repositories";
+    };
+    readonly "sandboxes.credGithubCli": "GitHub CLI";
+    readonly "sandboxes.credSsh": "SSH key";
+    readonly "sandboxes.credHelper": "Credential helper";
+    readonly "sandboxes.credSavedToken": "Saved token";
+    readonly "sandboxes.gitName": "Name (user.name)";
+    readonly "sandboxes.gitEmail": "Email (user.email)";
+    readonly "sandboxes.gitIdentityInvalid": "One line, without < or >.";
+    readonly "sandboxes.save": "Save";
+    readonly "sandboxes.saved": "Saved";
+    readonly "sandboxes.githubTitle": "GitHub";
+    readonly "sandboxes.ghActive": "Active";
+    readonly "sandboxes.ghInactive": "Not active";
+    readonly "sandboxes.ghNone": "No GitHub account is signed in.";
+    readonly "sandboxes.ghSignIn": "Sign in with GitHub CLI";
+    readonly "sandboxes.ghNotInstalled": "GitHub CLI (gh) is not installed in this sandbox.";
+    readonly "sandboxes.githubTokenToggle": "Paste a token instead";
+    readonly "sandboxes.githubToken": "GitHub token";
+    readonly "sandboxes.githubHost": "Host";
+    readonly "sandboxes.githubTokenNote": "The token goes to this sandbox only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it; Pockymoe does not store or show it.";
+    readonly "sandboxes.saveToken": "Save token";
+    readonly "sandboxes.sshTitle": "SSH keys";
+    readonly "sandboxes.sshNone": "No SSH key.";
+    readonly "sandboxes.generateKey": "Generate SSH key";
+    readonly "sandboxes.replaceKeyMenu": "Replace key…";
+    readonly "sandboxes.replaceKey": "Replace";
+    readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
+    readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+    readonly "sandboxes.copyPublicKey": "Copy public key";
+    readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+    readonly "sandboxes.importKeyMenu": "Import SSH key…";
+    readonly "sandboxes.importKeyTitle": "Import SSH key";
+    readonly "sandboxes.importKeyLabel": "Private key";
+    readonly "sandboxes.importKeyFile": "Choose file…";
+    readonly "sandboxes.importKeyNote": "Sent only over the encrypted device channel; the relay sees only ciphertext. Keys with a passphrase are not accepted, because agents cannot type it. ed25519, ECDSA and RSA (2048 bits or more) keys are installed at ~/.ssh/id_ed25519, id_ecdsa or id_rsa.";
+    readonly "sandboxes.importKey": "Import";
+    readonly "sandboxes.importingKey": "Importing…";
+    readonly "sandboxes.keyImported": "Key imported.";
+    readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
+    readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
+    readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
+    readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+    readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
+    readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
+    readonly "sandboxes.importDiscard": "Discard";
+    readonly "sandboxes.noRepositories": "No repository yet.";
+    readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
+    readonly "sandboxes.repoUnreadable": "Could not read its state";
+    readonly "sandboxes.repoNoUpstream": "No upstream";
+    readonly "sandboxes.repoAheadBehind": "↑{{ahead}} ↓{{behind}}";
+    readonly "sandboxes.repoDirty": {
+        readonly one: "{{count}} change";
+        readonly other: "{{count}} changes";
+    };
+    readonly "sandboxes.setupBanner": "{{org}} assigned you sandbox {{name}}.";
+    readonly "sandboxes.awaitingSetup": "Waiting for {{name}} to finish setup.";
+    readonly "sandboxes.finishSetup": "Finish setup";
+    readonly "sandboxes.finishingSetup": "Finishing…";
+    readonly "sandboxes.setupProvisionerOffline": "The provisioner is offline; it holds the setup secret.";
+    readonly "sandboxes.setupSandboxOffline": "The sandbox is offline. Start it first.";
+    readonly "sandboxes.reinstallTitle": "Confirm the reinstalled sandbox {{name}}?";
+    readonly "sandboxes.reinstallBody": "This sandbox was yours before and now starts with a new identity. Continue only if it was reassigned back to you.";
+    readonly "sandboxes.reinstallConfirm": "Confirm and finish setup";
+    readonly "sandboxes.name": "Name";
+    readonly "sandboxes.chooseAssignee": "Choose a member";
+    readonly "sandboxes.needsConfirmation": "{{name}} · needs confirmation";
+    readonly "sandboxes.assigneeHint": "Only members whose key an admin confirmed can be assigned.";
+    readonly "sandboxes.size": "Size";
+    readonly "sandboxes.projects": "Projects";
+    readonly "sandboxes.noOpenProjects": "This organization has no open project.";
+    readonly "sandboxes.accessIn": "Access in {{project}}";
+    readonly "sandboxes.accessView": "View";
+    readonly "sandboxes.accessWork": "Work";
+    readonly "sandboxes.canCreateThreads": "Members may start conversations";
+    readonly "sandboxes.canCreateNeedsWork": "Only with Work access.";
+    readonly "sandboxes.requireApproval": "The assignee approves each member first";
+    readonly "sandboxes.image": "Image";
+    readonly "sandboxes.imageHint": "The sandbox image of the provisioner's runtime version; a rebuild uses only the image a record names.";
+    readonly "sandboxes.imageInvalid": "Name an explicit tag other than latest, or a digest.";
+    readonly "sandboxes.signAndCreate": "Sign and create";
+    readonly "sandboxes.progress.relay": "Creating its device on the relay";
+    readonly "sandboxes.progress.sign": "Signing the sandbox record";
+    readonly "sandboxes.progress.provisioner": "Sending it to the provisioner";
+    readonly "sandboxes.createdWaiting": "Created. Waiting for {{assignee}} to finish setup.";
+    readonly "sandboxes.createdProvisionerLater": "Created, but the provisioner was not reachable. Open the sandbox and send it to the provisioner when it is online.";
+    readonly "sandboxes.done": "Done";
+    readonly "sandboxes.reassignTitle": "Reassign {{name}}";
+    readonly "sandboxes.handOffTitle": "Hand off {{name}}";
+    readonly "sandboxes.handOffHint": "Members whose key an admin certified in a project.";
+    readonly "sandboxes.keepRepositories": "Keep repositories";
+    readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work, credentials written into .git/config or .env files and git hooks go to the new assignee too. Repositories are kept only if every reassignment and hand-off since their owner chose to keep them.";
+    readonly "sandboxes.signAndReassign": "Sign and reassign";
+    readonly "sandboxes.signAndHandOff": "Sign and hand off";
+    readonly "sandboxes.reassigned": "{{name}} has it now and finishes setup from their browser.";
+    readonly "sandboxes.reassignedProvisionerLater": "{{name}} has it now. The provisioner was not reachable; it restarts the sandbox when it is back.";
+    readonly "sandboxes.review.who": "{{assignee}} will own sandbox {{name}} and sign in with their own accounts.";
+    readonly "sandboxes.review.noProjects": "It is in no project: only {{assignee}} uses it.";
+    readonly "sandboxes.review.projectView": "Members of {{project}} get view access: they read its conversations and files.";
+    readonly "sandboxes.review.projectWork": "Members of {{project}} get work access: they control its conversations and change its files.";
+    readonly "sandboxes.review.projectWorkCreate": "Members of {{project}} get work access and may start conversations in it.";
+    readonly "sandboxes.review.projectApproval": "{{assignee}} approves each of them first.";
+    readonly "sandboxes.review.size": "Size {{size}}, on {{provisioner}} through connection {{connection}}. The connection may lower these limits.";
+    readonly "sandboxes.review.image": "Image {{image}}.";
+    readonly "sandboxes.review.admins": "Admins of {{org}} get no access to its content beyond their project memberships.";
+    readonly "sandboxes.review.setup": "{{assignee}} finishes setup from their browser before it can be used.";
+    readonly "sandboxes.review.reassignWho": "{{to}} will own sandbox {{name}}.";
+    readonly "sandboxes.review.fresh": "It starts fresh: the state volume with {{from}}'s sign-ins, settings and conversations is deleted.";
+    readonly "sandboxes.review.dropRepositories": "Repositories are deleted too.";
+    readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work, credentials in .git/config or .env files and git hooks, if every reassignment and hand-off since their owner also kept them; otherwise they start empty.";
+    readonly "sandboxes.review.reassignAccess": "{{from}} loses access at once.";
+    readonly "sandboxes.review.handOffAccess": "You lose access at once and cannot take it back; only an admin can.";
+    readonly "sandboxes.review.designateWho": "{{device}} will provision the sandboxes of {{org}} through connection {{connection}}.";
+    readonly "sandboxes.review.designateAlwaysOn": "Admins of the organization and sandbox assignees can create, start, stop and delete containers through this connection. Keep {{device}} online.";
+    readonly "sandboxes.review.designatePurpose": "Connection {{connection}} is also marked for sandboxes.";
+    readonly "sandboxes.review.designateReplaces": "It replaces the current provisioner, {{device}}.";
+    readonly "sandboxes.useForOrg": "Use for sandboxes of {{org}}…";
+    readonly "sandboxes.useForSandboxes": "Use for sandboxes…";
+    readonly "sandboxes.designateTitle": "Use {{connection}} for sandboxes";
+    readonly "sandboxes.organization": "Organization";
+    readonly "sandboxes.alreadyProvisioner": "This device already provisions the sandboxes of {{org}}.";
+    readonly "sandboxes.signAndDesignate": "Sign and designate";
+    readonly "sandboxes.thisDevice": "this device";
+    readonly "sandboxes.purposeTag": "Sandboxes";
+    readonly "sandboxes.error.name_taken": "A sandbox of this organization already has this name.";
+    readonly "sandboxes.error.assignee_unconfirmed": "An admin has not confirmed this member's current key.";
+    readonly "sandboxes.error.provisioner_required": "Designate a provisioner first.";
+    readonly "sandboxes.error.reauthentication_required": "Confirm it is you to continue.";
+    readonly "sandboxes.error.signer_not_caller": "The record is not signed by your account key.";
+    readonly "sandboxes.error.sandbox_device_mismatch": "The record names another device than this sandbox's.";
+    readonly "sandboxes.error.provisioner_mismatch": "The record names another provisioner than the organization's.";
+    readonly "sandboxes.error.attachment_exists": "Another attachment uses this attachment ID.";
+    readonly "sandboxes.error.sandbox_assignee_not_member": "The new assignee is not a member with a confirmed key.";
+    readonly "sandboxes.error.sandbox_record_stale": "A newer revision exists. Reload and try again.";
+    readonly "sandboxes.error.sandbox_record_conflict": "Someone signed another revision at the same time. Reload and try again.";
+    readonly "sandboxes.error.sandbox_handoffs_frozen": "Hand-offs are frozen until an admin signs a new revision.";
+    readonly "sandboxes.error.sandbox_handoff_invalid": "A hand-off may change only the assignee, to another account.";
+    readonly "sandboxes.error.sandbox_history_full": "Too many hand-offs since the last admin revision. An admin reassigns it instead.";
+    readonly "sandboxes.error.org_revoked": "This sandbox was closed or deleted.";
+    readonly "sandboxes.error.sandbox_unassigned": "The sandbox has no assignee.";
+    readonly "sandboxes.error.device_update_required": "Update this device's Supervisor first.";
+    readonly "sandboxes.error.device_in_other_org": "This device already provisions for another organization.";
+    readonly "sandboxes.error.provisioner_stale": "A newer provisioner was designated meanwhile.";
+    readonly "sandboxes.error.revocation_mismatch": "The provisioner changed meanwhile. Reload and try again.";
+    readonly "sandboxes.error.sandbox_not_found": "The provisioner does not hold this sandbox.";
+    readonly "sandboxes.error.provisioner_inactive": "The provisioner's delegation no longer counts (its owner is no longer an admin, or it was removed).";
+    readonly "sandboxes.error.sandbox_awaiting_token": "The provisioner has not received the device token yet.";
+    readonly "sandboxes.error.sandbox_provider_error": "Dokploy refused this.";
+    readonly "sandboxes.error.sandbox_provider_error_detail": "Dokploy refused this: {{message}}";
+    readonly "sandboxes.error.sandbox_forbidden": "The provisioner does not accept this from you.";
+    readonly "sandboxes.error.enrollment_missing": "Setup is already finished.";
+    readonly "sandboxes.error.connection_not_found": "The connection is gone.";
+    readonly "sandboxes.error.connection_not_for_sandboxes": "The connection is not marked for sandboxes.";
+    readonly "sandboxes.error.provisioner_in_use": "This device still holds sandbox volumes of another organization.";
+    readonly "sandboxes.error.sandbox_device": "A sandbox cannot provision.";
+    readonly "sandboxes.error.sandbox_exists": "The provisioner already holds another record for this sandbox.";
+    readonly "sandboxes.error.sandbox_revocation_required": "Deleting an open sandbox needs a signed revocation.";
+    readonly "sandboxes.error.no_provisioner": "This organization has no provisioner.";
+    readonly "sandboxes.error.provisioner_untrusted": "The provisioner's delegation does not verify against the organization's admins.";
+    readonly "sandboxes.error.provisioner_offline": "The provisioner is offline.";
+    readonly "sandboxes.error.not_assignee": "You are not this sandbox's assignee.";
+    readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
+    readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
+    readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+    readonly "sandboxes.error.ssh_key_passphrase": "This key has a passphrase. Agents cannot type it; remove it with ssh-keygen -p or generate a dedicated key.";
+    readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
+    readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
+    readonly "sandboxes.error.account_missing": "Unlock your account key first.";
+    readonly "sandboxes.noShares": "An org sandbox cannot be shared: others reach it through the organization's projects.";
+    readonly "sandboxes.removeThroughSandbox": "An org sandbox goes through its Sandbox tab (Close…).";
+    readonly "sandboxes.projectsHint": "The organization's admins choose these projects in the sandbox's record. Members get control, file writes or starting conversations only after you approve each of them.";
+    readonly "sandboxes.repositories": "Repositories";
+    readonly "sandboxes.startFresh": "Start fresh";
+    readonly "sandboxes.startFreshHint": "The work volume is deleted too: the new assignee starts with no repositories.";
+    readonly "sandboxes.imageRepositories": "Sandbox image repositories";
+    readonly "sandboxes.imageRepositoriesHint": "One per line, without tag or digest. Sandboxes this device provisions may use only these and the official ghcr.io/dufangshi/pockymoe-sandbox, which is always allowed.";
+    readonly "sandboxes.imageRepositoriesInvalid": "Each line is a registry path in lowercase without tag or digest; at most 32.";
+    readonly "sandboxes.error.sandbox_image_not_allowed": "The provisioner's owner has not allowed this image's repository on the Dokploy connection.";
+    readonly "sandboxes.error.rate_limited": "Too many of these in the last hour. Try again later.";
+    readonly "sandboxes.error.sandbox_image_not_in_record": "A rebuild uses only the image the record names; a newer one needs an admin's new record.";
+    readonly "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed.";
+    readonly "sandboxes.connectionManaged": "An org sandbox's device token goes only to its provisioner: it has no setup command here and its token is not replaced here.";
+    readonly "sandboxes.cappedByConnection": "lowered to the connection's limits";
+    readonly "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.";
+    readonly "sandboxes.previousAssignee": "a previous assignee";
+    readonly "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.";
+    readonly "sandboxes.review.baseNoProjects": "It stays in no project.";
+    readonly "sandboxes.review.baseSize": "It keeps size {{size}}.";
+    readonly "sandboxes.profile": "Privilege profile";
+    readonly "sandboxes.profileStandard": "Standard development · sudo";
+    readonly "sandboxes.profileLocked": "Locked · read-only";
+    readonly "sandboxes.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (no --privileged).";
+    readonly "sandboxes.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+    readonly "sandboxes.allowTun": "Allow virtual network interface (TUN / Tailscale)";
+    readonly "sandboxes.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged (standard profile only), enabling native Tailscale or WireGuard.";
+    readonly "sandboxes.badgeStandard": "Standard · sudo";
+    readonly "sandboxes.badgeLocked": "Locked";
+    readonly "sandboxes.badgeTun": "TUN";
+    readonly "sandboxes.review.profileStandard": "Privilege profile: Standard development (UID 1000 with unrestricted in-container sudo, no --privileged).";
+    readonly "sandboxes.review.profileStandardTun": "Privilege profile: Standard development (sudo) with TUN enabled (NET_ADMIN + /dev/net/tun).";
+    readonly "sandboxes.review.profileLocked": "Privilege profile: Locked (read-only root filesystem, sudo disabled).";
+    readonly "orgs.title": "Organizations";
+    readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
+    readonly "orgs.waitingForYou": "Waiting for you";
+    readonly "orgs.waitingCount": {
+        readonly one: "{{count}} waiting for you";
+        readonly other: "{{count}} waiting for you";
+    };
+    readonly "orgs.yourOrgs": "Your organizations";
+    readonly "orgs.noOrgs": "You are not in any organization yet.";
+    readonly "orgs.allOrgs": "All organizations";
+    readonly "orgs.orgPage": "Organization";
+    readonly "orgs.unavailable": "Could not load this.";
+    readonly "orgs.roleAdmin": "Admin";
+    readonly "orgs.roleMember": "Member";
+    readonly "orgs.viewer": "Viewer";
+    readonly "orgs.contributor": "Contributor";
+    readonly "orgs.you": "you";
+    readonly "orgs.someone": "someone";
+    readonly "orgs.aProject": "a project";
+    readonly "orgs.stateFrozen": "Frozen";
+    readonly "orgs.stateClosed": "Closed";
+    readonly "orgs.stateDisabled": "Disabled";
+    readonly "orgs.stateAwaitingGenesis": "Waiting for its first admin";
+    readonly "orgs.tabProjects": "Projects";
+    readonly "orgs.tabMembers": "Members";
+    readonly "orgs.tabActivity": "Activity";
+    readonly "orgs.cancel": "Cancel";
+    readonly "orgs.signing": "Signing…";
+    readonly "orgs.signAgain": "Sign again";
+    readonly "orgs.revoke": "Revoke";
+    readonly "orgs.genesisTitle": "{{org}} is waiting for its first admin list";
+    readonly "orgs.genesisText": "The relay operator named you the first admin. Sign the admin list with your account key: devices check every later change against it, so the relay cannot choose who the admins are.";
+    readonly "orgs.genesisSign": "Sign as first admin";
+    readonly "orgs.invitationTo": "Invitation to {{org}}";
+    readonly "orgs.invitedBy": "{{name}} invited you to {{org}}";
+    readonly "orgs.invitedByAdmin": "{{name}} invited you to join {{org}} as an admin";
+    readonly "orgs.invitationToAdmin": "Invitation to join {{org}} as an admin";
+    readonly "orgs.adminInviteConsent": "Accepting means you agree to become an admin. You are one as soon as an admin approves.";
+    readonly "orgs.acceptedWaiting": "You accepted. An admin has to sign you onto the admin list; then you join.";
+    readonly "orgs.decline": "Decline";
+    readonly "orgs.declineTitle": "Decline the invitation to {{org}}?";
+    readonly "orgs.declineBody": "An admin can invite you again later.";
+    readonly "orgs.frozenTitle": "This organization is frozen";
+    readonly "orgs.frozenText": "Two different admin lists were signed for revision {{revision}}, for example by an admin who had just been removed. Devices accept neither as the next list.";
+    readonly "orgs.frozenAdmin": "Until it is resolved, nobody can be added to a project, promoted or demoted. Removing people, closing projects and other revocations still work, and devices keep only memberships that admins of both lists signed.";
+    readonly "orgs.frozenMember": "Your memberships keep working only if admins of both lists signed them. Ask an admin what happened.";
+    readonly "orgs.frozenOwners": "Each device owner chooses which list to follow when they attach their device again.";
+    readonly "orgs.frozenLearnMore": "How forks work";
+    readonly "orgs.frozenNoGrants": "The organization is frozen: no new memberships can be signed.";
+    readonly "orgs.frozenNoRoster": "The organization is frozen: the admin list cannot change.";
+    readonly "orgs.pinMismatchTitle": "Do not sign anything for this organization";
+    readonly "orgs.pinRollbackText": "The relay served an admin list older than revision {{revision}}, which you already checked. Tell the organization's admins.";
+    readonly "orgs.pinMismatchText": "The relay served an admin list that does not contain revision {{revision}} as you checked it. Tell the organization's admins.";
+    readonly "orgs.chainInvalidTitle": "The admin list does not verify";
+    readonly "orgs.chainInvalidText": "Its signatures or links do not check out in this browser, so nothing here can be trusted or signed. Tell the organization's admins.";
+    readonly "orgs.closedTitle": "This organization is closed";
+    readonly "orgs.closedText": "Its projects give nobody access any more.";
+    readonly "orgs.disabledTitle": "The relay operator disabled this organization";
+    readonly "orgs.disabledText": "The relay forwards nothing for its projects and refuses changes until the operator enables it again.";
+    readonly "orgs.pendingRevocationsTitle": {
+        readonly one: "{{count}} revocation was signed by a former admin";
+        readonly other: "{{count}} revocations were signed by former admins";
+    };
+    readonly "orgs.pendingRevocationsText": "Devices that do not hold them yet refuse them, because only current admins can add revocations. Sign them again so every device applies them.";
+    readonly "orgs.newProject": "New project";
+    readonly "orgs.newProjectTitle": "New project";
+    readonly "orgs.renameProjectTitle": "Rename project";
+    readonly "orgs.projectName": "Project name";
+    readonly "orgs.create": "Create";
+    readonly "orgs.rename": "Rename";
+    readonly "orgs.renameMenu": "Rename…";
+    readonly "orgs.closeProjectMenu": "Close project…";
+    readonly "orgs.closeProject": "Close project";
+    readonly "orgs.closeProjectTitle": "Close {{project}}?";
+    readonly "orgs.closeProjectBody": "Every device attached to it stops giving its members access, and its memberships end. You sign the closing with your account key; it cannot be undone.";
+    readonly "orgs.projectClosed": "Closed";
+    readonly "orgs.closedProjects": "Closed projects";
+    readonly "orgs.noProjects": "No projects yet.";
+    readonly "orgs.noProjectsAdmin": "No projects yet. Create one, then add members to it.";
+    readonly "orgs.memberCount": {
+        readonly one: "{{count}} member";
+        readonly other: "{{count}} members";
+    };
+    readonly "orgs.projectMembersHidden": "Only the project's members and the organization's admins see who is in it.";
+    readonly "orgs.projectEmpty": "Nobody is in this project yet.";
+    readonly "orgs.roleIn": "Role of {{name}} in {{project}}";
+    readonly "orgs.chooseMember": "Choose a member";
+    readonly "orgs.addMemberWho": "Member to add to {{project}}";
+    readonly "orgs.newMemberRole": "Role";
+    readonly "orgs.addToProject": "Add";
+    readonly "orgs.removeFromProjectMenu": "Remove from project…";
+    readonly "orgs.removeFromProject": "Remove";
+    readonly "orgs.removeFromProjectTitle": "Remove {{name}} from {{project}}?";
+    readonly "orgs.removeFromProjectBody": "You sign a revocation that ends {{name}}'s membership on every device attached to the project.";
+    readonly "orgs.revocationPending": "Left the organization. Devices still count this membership until an admin revokes it.";
+    readonly "orgs.signerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep this member.";
+    readonly "orgs.makeAdmin": "Make admin";
+    readonly "orgs.removeAdminMenu": "Remove as admin…";
+    readonly "orgs.removeFromOrgMenu": "Remove from organization…";
+    readonly "orgs.removeAdmin": "Remove as admin";
+    readonly "orgs.removeFromOrg": "Remove";
+    readonly "orgs.removeAdminTitle": "Remove {{name}} as admin?";
+    readonly "orgs.removeAdminFromOrgTitle": "Remove {{name}} from the organization?";
+    readonly "orgs.removeAdminLead": "{{name}} stays a member. You sign a new admin list without them, so their signature stops counting on devices.";
+    readonly "orgs.removeAdminFromOrgLead": "{{name}} is an admin. You sign a new admin list without them and revoke their own project memberships.";
+    readonly "orgs.whatTheyAdded": "The project memberships {{name}} signed";
+    readonly "orgs.keepTheirMembers": "Keep them";
+    readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access and the channels they opened stay open.";
+    readonly "orgs.revokeTheirMembers": "Also revoke what they added";
+    readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership, and the channels they opened are revoked.";
+    readonly "orgs.resignTheirRevocations": {
+        readonly one: "You also sign again the {{count}} revocation they signed, so devices that do not have it yet still apply it.";
+        readonly other: "You also sign again the {{count}} revocations they signed, so devices that do not have them yet still apply them.";
+    };
+    readonly "orgs.removeMemberTitle": "Remove {{name}} from the organization?";
+    readonly "orgs.removeMemberBody": "You sign revocations that end {{name}}'s project memberships on every attached device.";
+    readonly "orgs.useNewKey": "Accept new key";
+    readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Accept the new key before you add them to projects.";
+    readonly "orgs.invitations": "Invitations";
+    readonly "orgs.inviteLead": "An invitation reaches the account with this username or email, and they join by accepting it. The answer is the same whether such an account exists, so nobody learns who has one here.";
+    readonly "orgs.inviteWho": "Username or email";
+    readonly "orgs.invitePlaceholder": "username or email";
+    readonly "orgs.inviteAs": "Invite as";
+    readonly "orgs.invite": "Invite";
+    readonly "orgs.inviteSent": "Invitation sent to {{login}}, if that account exists. It waits in their Organizations.";
+    readonly "orgs.invitationSent": "Waiting for them to accept";
+    readonly "orgs.invitationAccepted": "Accepted, waiting for you";
+    readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Approving signs them onto the admin list.";
+    readonly "orgs.cancelInvitation": "Cancel invitation";
+    readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
+    readonly "orgs.cancelInvitationTitle": "Cancel the invitation of {{name}}?";
+    readonly "orgs.cancelInvitationBody": "They can no longer accept it. You can invite them again.";
+    readonly "orgs.leave": "Leave organization";
+    readonly "orgs.leaveTitle": "Leave {{org}}?";
+    readonly "orgs.leaveBody": "You leave every project of the organization. An admin must invite you again to come back.";
+    readonly "orgs.leaveBodyAdmin": "You sign a new admin list without yourself and leave every project. Memberships you signed stop counting until another admin signs them again.";
+    readonly "orgs.activityLead": "Who did what in this organization, newest first. Only admins see it.";
+    readonly "orgs.noActivity": "Nothing yet.";
+    readonly "orgs.loadMore": "Show older";
+    readonly "orgs.audit.org_created": "The relay operator created the organization";
+    readonly "orgs.audit.org_updated": "{{actor}} changed the organization's settings";
+    readonly "orgs.audit.org_disabled": "The relay operator disabled the organization";
+    readonly "orgs.audit.org_enabled": "The relay operator enabled the organization";
+    readonly "orgs.audit.org_closed": "{{actor}} closed the organization";
+    readonly "orgs.audit.roster_genesis": "{{actor}} signed the first admin list";
+    readonly "orgs.audit.roster_revision": "{{actor}} signed admin list revision {{revision}}";
+    readonly "orgs.audit.roster_added": "{{actor}} made {{added}} admin (revision {{revision}})";
+    readonly "orgs.audit.roster_removed": "{{actor}} removed {{removed}} as admin (revision {{revision}})";
+    readonly "orgs.audit.roster_changed": "{{actor}} made {{added}} admin and removed {{removed}} (revision {{revision}})";
+    readonly "orgs.audit.roster_fork": "{{actor}} sent a second admin list for revision {{revision}}: the organization is frozen";
+    readonly "orgs.audit.invitation_sent": "{{actor}} sent an invitation as {{role}}";
+    readonly "orgs.audit.invitation_accepted": "{{actor}} accepted an invitation";
+    readonly "orgs.audit.invitation_declined": "{{actor}} declined an invitation";
+    readonly "orgs.audit.invitation_cancelled": "{{actor}} cancelled an invitation";
+    readonly "orgs.audit.invitation_approved": "{{actor}} approved an invitation";
+    readonly "orgs.audit.member_added": "{{actor}} added {{subject}} to the organization";
+    readonly "orgs.audit.member_removed": "{{actor}} removed {{subject}} from the organization";
+    readonly "orgs.audit.member_left": "{{subject}} left the organization";
+    readonly "orgs.audit.member_key_confirmed": "{{actor}} confirmed {{subject}}'s new account key";
+    readonly "orgs.audit.project_created": "{{actor}} created {{subject}}";
+    readonly "orgs.audit.project_renamed": "{{actor}} renamed {{subject}}";
+    readonly "orgs.audit.project_closed": "{{actor}} closed {{subject}}";
+    readonly "orgs.audit.project_member_added": "{{actor}} added {{member}} to {{project}} as {{role}}";
+    readonly "orgs.audit.project_member_self": "{{actor}} added themselves to {{project}} as {{role}}";
+    readonly "orgs.audit.project_member_role_changed": "{{actor}} made {{member}} {{role}} in {{project}}";
+    readonly "orgs.audit.project_member_resigned": "{{actor}} signed {{member}}'s membership of {{project}} again";
+    readonly "orgs.audit.project_member_removed": "{{actor}} removed {{member}} from {{project}}";
+    readonly "orgs.audit.revocation_stored": "{{actor}} signed a revocation ({{kind}})";
+    readonly "orgs.audit.attachment_created": "{{actor}} attached a device to {{project}}";
+    readonly "orgs.audit.attachment_changed": "{{actor}} changed a device's attachment to {{project}}";
+    readonly "orgs.audit.attachment_detached": "{{actor}} detached a device from {{project}}";
+    readonly "orgs.audit.attachment_approved": "{{actor}} approved a member on their device in {{project}}";
+    readonly "orgs.audit.other": "{{actor}}: {{event}}";
+    readonly "orgs.error.failed": "That did not work. Try again.";
+    readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Accept the new key first.";
+    readonly "orgs.error.admin_not_member": "Only a member whose key an admin confirmed can be an admin.";
+    readonly "orgs.error.already_member": "This person is already a member.";
+    readonly "orgs.error.genesis_signer_mismatch": "Only the first admin the relay operator named can sign the first admin list.";
+    readonly "orgs.error.invitation_limit": "Too many invitations are waiting. Cancel some first.";
+    readonly "orgs.error.last_admin": "The last admin cannot leave or step down. Make someone else admin first.";
+    readonly "orgs.error.member_unconfirmed": "Accept this member's account key first.";
+    readonly "orgs.error.not_an_admin": "That key is not one of the organization's admins.";
+    readonly "orgs.error.org_admin_required": "Only the organization's admins can do this.";
+    readonly "orgs.error.org_awaiting_genesis": "The first admin has not signed the admin list yet.";
+    readonly "orgs.error.org_closed": "This organization is closed.";
+    readonly "orgs.error.org_disabled": "The relay operator disabled this organization.";
+    readonly "orgs.error.org_fork": "Two admin lists were signed for the same revision. The organization is frozen.";
+    readonly "orgs.error.org_frozen": "The organization is frozen: this would need a new signed grant or admin list.";
+    readonly "orgs.error.project_closed": "This project is closed.";
+    readonly "orgs.error.project_limit": "This organization has the most projects it can have.";
+    readonly "orgs.error.project_name_taken": "Another project of this organization has that name.";
+    readonly "orgs.error.recipient_account_missing": "This account has no account key.";
+    readonly "orgs.error.revocation_limit": "This organization holds the most revocations a device accepts.";
+    readonly "orgs.error.roster_changed": "The organization's admins changed. Try again.";
+    readonly "orgs.error.roster_pin_mismatch": "The relay served an admin list that does not match the one you checked. Nothing was signed.";
+    readonly "orgs.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+    readonly "orgs.error.stale_certificate": "A newer membership is already stored. Reload and try again.";
+    readonly "orgs.error.org_signer_not_admin": "The signer is not an admin of the current admin list.";
+    readonly "orgs.error.org_bad_signature": "A signature does not verify.";
+    readonly "orgs.error.key_unverified": "The public key the relay sent does not match the confirmed account key. Nothing was signed.";
+    readonly "orgs.error.chain_invalid": "The admin list the relay sent does not verify in this browser. Nothing was pinned.";
+    readonly "orgs.error.not_admin_here": "Your account key is not an admin in the verified admin list.";
+    readonly "orgsAdmin.title": "Organizations";
+    readonly "orgsAdmin.subtitle": "Create organizations and name their first admin; disable one to stop the relay forwarding for it.";
+    readonly "orgsAdmin.search": "Search organizations";
+    readonly "orgsAdmin.create": "Create organization";
+    readonly "orgsAdmin.createTitle": "Create organization";
+    readonly "orgsAdmin.createLead": "Name the organization and its first admin. You sign nothing and do not become a member.";
+    readonly "orgsAdmin.name": "Name";
+    readonly "orgsAdmin.firstAdmin": "First admin";
+    readonly "orgsAdmin.firstAdminPlaceholder": "username or email";
+    readonly "orgsAdmin.firstAdminNote": "They need an account key. The organization waits until they sign its first admin list in their browser; until then only they see it.";
+    readonly "orgsAdmin.state": "State";
+    readonly "orgsAdmin.stateActive": "Active";
+    readonly "orgsAdmin.atRevision": "revision {{revision}}";
+    readonly "orgsAdmin.members": "Members";
+    readonly "orgsAdmin.admins": "Admins";
+    readonly "orgsAdmin.membersCell": "{{members}} members, {{admins}} admins";
+    readonly "orgsAdmin.projects": "Projects";
+    readonly "orgsAdmin.invitations": "Invitations";
+    readonly "orgsAdmin.revision": "Admin list";
+    readonly "orgsAdmin.lastActive": "Last active";
+    readonly "orgsAdmin.created": "Created";
+    readonly "orgsAdmin.empty": "No organizations.";
+    readonly "orgsAdmin.actionsFor": "Actions for {{org}}";
+    readonly "orgsAdmin.disable": "Disable";
+    readonly "orgsAdmin.enable": "Enable";
+    readonly "orgsAdmin.disableTitle": "Disable {{org}}?";
+    readonly "orgsAdmin.disableBody": "The relay stops forwarding for its projects at once and refuses its admins' changes. Protected devices keep the signed records they hold; this cannot remove them.";
+    readonly "orgsAdmin.enableTitle": "Enable {{org}}?";
+    readonly "orgsAdmin.enableBody": "Its projects work through the relay again.";
+    readonly "orgsAdmin.footnote": "Org admins and members manage everything else themselves, signed with their own account keys. The console never shows their projects' devices or content.";
+    readonly "orgs.channelsTitle": "Messaging between projects";
+    readonly "orgs.channelsLead": "Threads on devices in the same project can leave messages in each other's inboxes. Between two projects that takes a channel an admin opens here. Nothing else crosses: no tasks, files or reading each other's threads.";
+    readonly "orgs.channelsMemberLead": "Threads in your projects can also leave messages for threads in these projects.";
+    readonly "orgs.noChannels": "No channels: threads can message only threads of their own project.";
+    readonly "orgs.openChannel": "Open channel…";
+    readonly "orgs.openChannelTitle": "Open a channel between projects";
+    readonly "orgs.openChannelLead": "Threads on devices attached to one project can then leave messages in the inboxes of threads in the other. The receiving agent reads them when it checks its inbox; they never start a turn.";
+    readonly "orgs.channelProjectA": "Project";
+    readonly "orgs.channelProjectB": "Other project";
+    readonly "orgs.channelDirection": "Direction";
+    readonly "orgs.channelBoth": "Both ways";
+    readonly "orgs.channelOneWay": "Only {{a}} → {{b}}";
+    readonly "orgs.channelBothHint": "Threads of {{a}} and of {{b}} can write to each other, and answer.";
+    readonly "orgs.channelOneWayHint": "Threads of {{a}} can write to threads of {{b}}, but {{b}} cannot answer: a one-way channel carries no replies. Open it both ways for conversations.";
+    readonly "orgs.openChannelSigns": "You sign the channel with your account key. Each device checks that signature, and an owner's \"New members need my approval\" still keeps channel mail off their device.";
+    readonly "orgs.openChannelSign": "Sign and open";
+    readonly "orgs.channelSummaryBoth": "{{a}} ↔ {{b}}";
+    readonly "orgs.channelSummaryOneWay": "{{a}} → {{b}}";
+    readonly "orgs.channelBothShort": "Both ways";
+    readonly "orgs.channelOneWayShort": "One way, no replies from {{b}}";
+    readonly "orgs.channelRevoked": "Revoked";
+    readonly "orgs.channelClosed": "A project is closed";
+    readonly "orgs.channelNeedsTwo": "A channel needs two open projects.";
+    readonly "orgs.channelSignerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep it open.";
+    readonly "orgs.revokeChannelMenu": "Revoke channel…";
+    readonly "orgs.revokeChannelTitle": "Revoke the channel {{channel}}?";
+    readonly "orgs.revokeChannelBody": "Threads stop reaching each other across these projects at once. Messages already delivered stay in their inboxes. You sign a revocation with your account key.";
+    readonly "orgs.revokeChannel": "Revoke";
+    readonly "orgs.endedChannels": "Revoked and closed channels";
+    readonly "orgs.error.channel_exists": "This channel is already open.";
+    readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
+    readonly "orgs.error.channel_same_project": "Choose two different projects.";
+    readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
+    readonly "orgs.error.already_admin": "This member is already an admin.";
+    readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+    readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
+    readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
+    readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
+    readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
+    readonly "orgs.error.stale_policy": "A newer policy is already saved. Reload and try again.";
+    readonly "orgs.tabDevices": "Devices & Sandboxes";
+    readonly "orgs.tabSettings": "Settings";
+    readonly "orgs.stateActive": "Active";
+    readonly "orgs.deviceCount": {
+        readonly one: "{{count}} device";
+        readonly other: "{{count}} devices";
+    };
+    readonly "orgs.projectCount": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "orgs.kpiDevices": "Devices & sandboxes";
+    readonly "orgs.kpiDevicesSub": "{{online}} online";
+    readonly "orgs.kpiMembers": "Members";
+    readonly "orgs.kpiMembersSub": {
+        readonly one: "{{count}} admin";
+        readonly other: "{{count}} admins";
+    };
+    readonly "orgs.kpiProjects": "Projects";
+    readonly "orgs.kpiProjectsSub": {
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
+    };
+    readonly "orgs.kpiInvitations": "Pending invitations";
+    readonly "orgs.kpiInvitationsSub": {
+        readonly one: "{{count}} waiting for you";
+        readonly other: "{{count}} waiting for you";
+    };
+    readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
+    readonly "orgs.openOrg": "Open organization";
+    readonly "orgs.devices.filterAll": "All";
+    readonly "orgs.devices.filterNormal": "Devices";
+    readonly "orgs.devices.filterSandbox": "Sandboxes";
+    readonly "orgs.devices.searchPlaceholder": "Search devices or sandboxes…";
+    readonly "orgs.devices.addDevice": "Add device";
+    readonly "orgs.devices.addTitle": "Add a device to {{org}}";
+    readonly "orgs.devices.editCeilingTitle": "Edit access ceiling for {{device}}";
+    readonly "orgs.devices.editCeilingMenu": "Edit ceiling…";
+    readonly "orgs.devices.configurePolicyMenu": "Visibility & permissions…";
+    readonly "orgs.devices.configurePolicyTitle": "Visibility & permissions — {{device}}";
+    readonly "orgs.devices.removeMenu": "Remove from organization…";
+    readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
+    readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
+    readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
+    readonly "orgs.devices.removeConfirm": "Remove";
+    readonly "orgs.devices.typeDevice": "Device";
+    readonly "orgs.devices.typeSandbox": "Sandbox";
+    readonly "orgs.devices.visAllMembers": "All members";
+    readonly "orgs.devices.visProjects": {
+        readonly one: "{{count}} project";
+        readonly other: "{{count}} projects";
+    };
+    readonly "orgs.devices.visMembers": {
+        readonly one: "{{count}} member";
+        readonly other: "{{count}} members";
+    };
+    readonly "orgs.devices.visAllLabel": "All org members";
+    readonly "orgs.devices.visProjectsLabel": "Specific projects";
+    readonly "orgs.devices.visMembersLabel": "Specific members";
+    readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
+    readonly "orgs.devices.tagControl": "Threads: work";
+    readonly "orgs.devices.tagRead": "Threads: read";
+    readonly "orgs.devices.tagFilesRead": "Files: read";
+    readonly "orgs.devices.tagFilesWrite": "Files: write";
+    readonly "orgs.devices.tagCreateThreads": "New threads";
+    readonly "orgs.devices.tagTerminal": "Terminal";
+    readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+    readonly "orgs.devices.openDevice": "Open {{device}}";
+    readonly "orgs.devices.ownerYou": "Your device";
+    readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+    readonly "orgs.devices.scopeLabel": "The organization may use";
+    readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+    readonly "orgs.kpiDevicesNone": "No devices yet";
+    readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+    readonly "orgs.devices.allowTerminal": "Allow terminal";
+    readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+    readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+    readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+    readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
+    readonly "orgs.devices.selectDevice": "Device";
+    readonly "orgs.devices.chooseDevice": "Choose one of your devices";
+    readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
+    readonly "orgs.devices.ceilingHeading": "Owner access ceiling";
+    readonly "orgs.devices.ceilingHint": "Organization admins can grant permissions up to this ceiling, never above it.";
+    readonly "orgs.devices.initialVisibility": "Initial visibility";
+    readonly "orgs.devices.visibilityHeading": "Who can see and access this device";
+    readonly "orgs.devices.defaultPermissions": "Default permissions";
+    readonly "orgs.devices.ceilingSummary": "Owner ceiling: {{summary}}";
+    readonly "orgs.devices.selectProjects": "Projects";
+    readonly "orgs.devices.selectMembers": "Members";
+    readonly "orgs.devices.overridesHeading": "Per-member overrides";
+    readonly "orgs.devices.overridesHint": "Deny a specific member or give them custom permissions within the owner's ceiling.";
+    readonly "orgs.devices.addOverride": "Add override";
+    readonly "orgs.devices.overrideDeny": "Deny access";
+    readonly "orgs.devices.overrideCustom": "Custom permissions";
+    readonly "orgs.devices.savePolicy": "Sign & save policy";
+    readonly "orgs.devices.saveDevice": "Sign & add device";
+    readonly "orgs.devices.saveCeiling": "Sign & update ceiling";
+    readonly "orgs.devices.emptyTitle": "No devices or sandboxes yet";
+    readonly "orgs.devices.emptyHint": "Add one of your devices to share it with the organization, or create an org sandbox.";
+    readonly "orgs.devices.noMatches": "No devices match the current filter.";
+    readonly "orgs.devices.viaOrg": "via {{org}}";
+    readonly "orgs.devices.throughOrgs": "Through organizations";
+    readonly "orgs.devices.switcherViaOrg": "{{org}} · {{owner}}";
+    readonly "orgs.devices.signerNotCurrent": "Policy signer is no longer an admin. Save policy again to restore member access.";
+    readonly "orgs.members.searchPlaceholder": "Search members or invitations…";
+    readonly "orgs.members.filterAll": "All";
+    readonly "orgs.members.filterAdmins": "Admins";
+    readonly "orgs.members.filterMembers": "Members";
+    readonly "orgs.members.filterPending": "Pending";
+    readonly "orgs.members.inviteButton": "Invite member";
+    readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
+    readonly "orgs.members.noMatches": "No members match your filter.";
+    readonly "orgs.members.pendingEmpty": "No pending invitations.";
+    readonly "orgs.members.statusKeyChanged": "Key changed";
+    readonly "orgs.members.statusActive": "Verified";
+    readonly "orgs.members.adminInvitation": "Admin invitation";
+    readonly "orgs.projects.openPage": "Open project";
+    readonly "orgs.projects.manageMembers": "Manage members";
+    readonly "orgs.projects.hideMembers": "Hide members";
+    readonly "orgs.projects.channelCount": {
+        readonly one: "{{count}} channel";
+        readonly other: "{{count}} channels";
+    };
+    readonly "orgs.activity.filterAll": "All";
+    readonly "orgs.activity.filterMembers": "Members";
+    readonly "orgs.activity.filterDevices": "Devices";
+    readonly "orgs.activity.filterSandboxes": "Sandboxes";
+    readonly "orgs.activity.filterProjects": "Projects";
+    readonly "orgs.activity.noMatches": "No activity in this category yet.";
+    readonly "orgs.audit.org_device_added": "{{actor}} added a device to the organization";
+    readonly "orgs.audit.org_device_updated": "{{actor}} updated a device's organization access ceiling";
+    readonly "orgs.audit.org_device_policy_updated": "{{actor}} updated a device's visibility and permissions";
+    readonly "orgs.audit.org_device_removed": "{{actor}} removed a device from the organization";
+    readonly "orgs.audit.sandbox_created": "{{actor}} created a sandbox";
+    readonly "orgs.audit.sandbox_reassigned": "{{actor}} reassigned a sandbox";
+    readonly "orgs.audit.sandbox_closed": "{{actor}} closed a sandbox";
+    readonly "orgs.audit.sandbox_deleted": "{{actor}} deleted a sandbox";
+    readonly "orgs.audit.provisioner_designated": "{{actor}} designated a sandbox provisioner";
+    readonly "orgs.audit.provisioner_removed": "{{actor}} removed the sandbox provisioner";
+    readonly "orgs.audit.channel_opened": "{{actor}} opened a project messaging channel";
+    readonly "orgs.audit.channel_revoked": "{{actor}} revoked a project messaging channel";
+    readonly "orgs.settings.infoTitle": "Organization profile";
+    readonly "orgs.settings.infoLead": "Update the organization's display name.";
+    readonly "orgs.settings.nameLabel": "Organization name";
+    readonly "orgs.settings.saveName": "Save name";
+    readonly "orgs.settings.saved": "Saved";
+    readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
+    readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
+    readonly "orgs.settings.dangerTitle": "Danger zone";
+    readonly "orgs.settings.leaveDescription": "Leave this organization and give up membership in all of its projects.";
+    readonly "orgs.settings.leaveLastAdminHint": "You are the only admin. Promote another member to admin before leaving, or close the organization below.";
+    readonly "orgs.settings.closeOrg": "Close organization";
+    readonly "orgs.settings.closeOrgDescription": "Sign a final closing admin list. All projects and org devices immediately stop granting access; this cannot be undone.";
+    readonly "orgs.settings.closeOrgTitle": "Close {{org}} permanently?";
+    readonly "orgs.settings.closeOrgBody": "You will sign a closing roster revision with your account key. Every project and org device stops granting access immediately, and the organization cannot be reopened.";
+    readonly "plane.name": string;
+    readonly "plane.description": string;
+    readonly "plane.noDevice": string;
+    readonly "plane.loading": string;
+    readonly "plane.loadFailed": string;
+    readonly "plane.importOffer": string;
+    readonly "plane.importOfferRunning": string;
+    readonly "plane.importButton": string;
+    readonly "plane.importing": string;
+    readonly "plane.importFailed": string;
+    readonly "plane.importTitle": string;
+    readonly "plane.importDescription": string;
+    readonly "plane.import": string;
+    readonly "plane.imported": string;
+    readonly "plane.importedOff": string;
+    readonly "plane.importSkipped": string;
+    readonly "plane.sourceTitle": string;
+    readonly "plane.source.apiRecommended": string;
+    readonly "plane.source.api": string;
+    readonly "plane.source.bridge": string;
+    readonly "plane.source.apiHint": string;
+    readonly "plane.source.bridgeHint": string;
+    readonly "plane.connectionApi": string;
+    readonly "plane.connectionBridge": string;
+    readonly "plane.connectionUnavailable": string;
+    readonly "plane.connectionHint": string;
+    readonly "plane.workspace": string;
+    readonly "plane.workspaceHint": string;
+    readonly "plane.projects": string;
+    readonly "plane.loadProjects": string;
+    readonly "plane.loadingProjects": string;
+    readonly "plane.projectsFailed": string;
+    readonly "plane.projectsAll": string;
+    readonly "plane.projectsSome": string;
+    readonly "plane.apiPollSeconds": string;
+    readonly "plane.apiPollSecondsHint": string;
+    readonly "plane.apiRequestsPerMinute": string;
+    readonly "plane.apiRequestsPerMinuteHint": string;
+    readonly "plane.pollWaitSeconds": string;
+    readonly "plane.pollWaitSecondsHint": string;
+    readonly "plane.maxAttempts": string;
+    readonly "plane.maxAttemptsHint": string;
+    readonly "plane.rules": string;
+    readonly "plane.addRule": string;
+    readonly "plane.noRules": string;
+    readonly "plane.ruleEnabled": string;
+    readonly "plane.onceShort": string;
+    readonly "plane.ruleInvalid": string;
+    readonly "plane.editRule": string;
+    readonly "plane.removeRule": string;
+    readonly "plane.removeRuleTitle": string;
+    readonly "plane.removeRuleDescription": string;
+    readonly "plane.save": string;
+    readonly "plane.saving": string;
+    readonly "plane.saved": string;
+    readonly "plane.saveFailed": string;
+    readonly "plane.unsaved": string;
+    readonly "plane.fixRules": string;
+    readonly "plane.fixNumbers": string;
+    readonly "plane.connect": string;
+    readonly "plane.connectHint": string;
+    readonly "plane.startFrom": string;
+    readonly "plane.startFrom.keep": string;
+    readonly "plane.startFrom.now": string;
+    readonly "plane.startFrom.oldest": string;
+    readonly "plane.startFrom.oldestApi": string;
+    readonly "plane.connectButton": string;
+    readonly "plane.connecting": string;
+    readonly "plane.connectFailed": string;
+    readonly "plane.saveFirst": string;
+    readonly "plane.connected.now": string;
+    readonly "plane.connected.keep": string;
+    readonly "plane.connected.oldest": string;
+    readonly "plane.event.created": string;
+    readonly "plane.event.updated": string;
+    readonly "plane.event.commented": string;
+    readonly "plane.event.commentEdited": string;
+    readonly "plane.mode.inbox": string;
+    readonly "plane.mode.task": string;
+    readonly "plane.mode.inboxHint": string;
+    readonly "plane.mode.taskHint": string;
+    readonly "plane.kind.status": string;
+    readonly "plane.kind.result": string;
+    readonly "plane.kind.question": string;
+    readonly "plane.kind.task": string;
+    readonly "plane.priority.urgent": string;
+    readonly "plane.priority.high": string;
+    readonly "plane.priority.medium": string;
+    readonly "plane.priority.low": string;
+    readonly "plane.priority.none": string;
+    readonly "plane.stateGroup.backlog": string;
+    readonly "plane.stateGroup.unstarted": string;
+    readonly "plane.stateGroup.started": string;
+    readonly "plane.stateGroup.completed": string;
+    readonly "plane.stateGroup.cancelled": string;
+    readonly "plane.stateGroup.triage": string;
+    readonly "plane.origin.plane": string;
+    readonly "plane.origin.slack": string;
+    readonly "plane.origin.github": string;
+    readonly "plane.rule.addTitle": string;
+    readonly "plane.rule.editTitle": string;
+    readonly "plane.rule.name": string;
+    readonly "plane.rule.nameHint": string;
+    readonly "plane.rule.enabled": string;
+    readonly "plane.rule.events": string;
+    readonly "plane.rule.fields": string;
+    readonly "plane.rule.labelsAdded": string;
+    readonly "plane.rule.assigneesAdded": string;
+    readonly "plane.rule.conditions": string;
+    readonly "plane.rule.conditionsHint": string;
+    readonly "plane.rule.projects": string;
+    readonly "plane.rule.labelsAny": string;
+    readonly "plane.rule.labelsAll": string;
+    readonly "plane.rule.labelsNone": string;
+    readonly "plane.rule.priorities": string;
+    readonly "plane.rule.stateGroups": string;
+    readonly "plane.rule.assignees": string;
+    readonly "plane.rule.creators": string;
+    readonly "plane.rule.excludeActors": string;
+    readonly "plane.rule.origins": string;
+    readonly "plane.rule.originsHint": string;
+    readonly "plane.rule.title": string;
+    readonly "plane.rule.patternHint": string;
+    readonly "plane.rule.description": string;
+    readonly "plane.rule.comment": string;
+    readonly "plane.rule.delivery": string;
+    readonly "plane.rule.thread": string;
+    readonly "plane.rule.threadHint": string;
+    readonly "plane.rule.mode": string;
+    readonly "plane.rule.kind": string;
+    readonly "plane.rule.subject": string;
+    readonly "plane.rule.subjectHint": string;
+    readonly "plane.rule.body": string;
+    readonly "plane.rule.bodyHint": string;
+    readonly "plane.rule.once": string;
+    readonly "plane.rule.onceHint": string;
+    readonly "plane.rule.done": string;
+    readonly "plane.rule.fixProblems": string;
+    readonly "plane.cancel": string;
+    readonly "plane.error.name": string;
+    readonly "plane.error.duplicate": string;
+    readonly "plane.error.events": string;
+    readonly "plane.error.updatedNeedsEvent": string;
+    readonly "plane.error.pattern": string;
+    readonly "plane.error.patternLong": string;
+    readonly "plane.error.origin": string;
+    readonly "plane.error.thread": string;
+    readonly "plane.error.taskKind": string;
+    readonly "plane.error.templateLong": string;
+    readonly "plane.error.freeTextInBody": string;
+    readonly "plane.error.unknownPlaceholder": string;
+    readonly "plane.status": string;
+    readonly "plane.refresh": string;
+    readonly "plane.statusFailed": string;
+    readonly "plane.statusState": string;
+    readonly "plane.state.polling": string;
+    readonly "plane.state.backoff": string;
+    readonly "plane.state.needsReauth": string;
+    readonly "plane.state.notConfigured": string;
+    readonly "plane.state.error": string;
+    readonly "plane.state.off": string;
+    readonly "plane.retryAt": string;
+    readonly "plane.statusSource": string;
+    readonly "plane.statusLastPoll": string;
+    readonly "plane.lastPollFailed": string;
+    readonly "plane.never": string;
+    readonly "plane.statusCursor": string;
+    readonly "plane.head": string;
+    readonly "plane.retrying": string;
+    readonly "plane.statusLastEvent": string;
+    readonly "plane.noEvents": string;
+    readonly "plane.statusBudget": string;
+    readonly "plane.budget": string;
+    readonly "plane.nextPoll": string;
+    readonly "plane.rateLimited": string;
+    readonly "plane.statusRules": string;
+    readonly "plane.counts": string;
+    readonly "plane.ruleDisabled": string;
+    readonly "plane.ruleLastError": string;
+    readonly "plane.recentErrors": string;
+    readonly "plane.dryRun": string;
+    readonly "plane.dryRunHint": string;
+    readonly "plane.dryRunInput": string;
+    readonly "plane.dryRunItem": string;
+    readonly "plane.dryRunEvent": string;
+    readonly "plane.dryRunIdentifier": string;
+    readonly "plane.dryRunEventLabel": string;
+    readonly "plane.dryRunBadJson": string;
+    readonly "plane.dryRunBadIdentifier": string;
+    readonly "plane.dryRunGo": string;
+    readonly "plane.dryRunning": string;
+    readonly "plane.dryRunFailed": string;
+    readonly "plane.dryRunEventLine": string;
+    readonly "plane.dryRunSource.input": string;
+    readonly "plane.dryRunSource.cache": string;
+    readonly "plane.dryRunSource.bridge": string;
+    readonly "plane.dryRunSource.api": string;
+    readonly "plane.dryRunNoRules": string;
+    readonly "plane.dryRunWouldSend": string;
+    readonly "plane.dryRunSkip": string;
+    readonly "plane.dryRunNoMatch": string;
+    readonly "plane.dryRunSubject": string;
+    readonly "plane.dryRunCopy": string;
+    readonly "plane.sweeping": string;
+    readonly "plane.statusProjects": string;
+    readonly "plane.projectsUnreadable": string;
+    readonly "plane.queryTitle": string;
+    readonly "plane.agentQuery": string;
+    readonly "plane.agentQueryHint": string;
+    readonly "plane.agentQueryNeedsApi": string;
+    readonly "plane.indexReconcileMinutes": string;
+    readonly "plane.indexReconcileMinutesHint": string;
+    readonly "plane.statusIndex": string;
+    readonly "plane.indexSummary": string;
+    readonly "plane.indexBuilding": string;
+    readonly "plane.indexFailed": string;
+    readonly "plane.agentsCanQuery": string;
+    readonly "plane.statusMe": string;
+    readonly "plane.meUnknown": string;
+    readonly "plane.event.slack.report": string;
+    readonly "plane.rule.for": string;
+    readonly "plane.rule.forWorkItems": string;
+    readonly "plane.rule.forSlack": string;
+    readonly "plane.rule.forWorkItemsHint": string;
+    readonly "plane.rule.forSlackHint": string;
+    readonly "plane.rule.slackChannels": string;
+    readonly "plane.rule.slackChannelsHint": string;
+    readonly "plane.rule.triggers": string;
+    readonly "plane.rule.triggersHint": string;
+    readonly "plane.trigger.bug": string;
+    readonly "plane.trigger.feature": string;
+    readonly "plane.trigger.followup": string;
+    readonly "plane.trigger.bug_tag": string;
+    readonly "plane.trigger.mention": string;
+    readonly "plane.rule.slackBodyHint": string;
+    readonly "plane.error.slackAlone": string;
+    readonly "plane.error.channel": string;
+    readonly "plane.error.trigger": string;
+    readonly "plane.writeTitle": string;
+    readonly "plane.agentCreate": string;
+    readonly "plane.agentCreateHint": string;
+    readonly "plane.writesUnavailable": string;
+    readonly "plane.writeConnection": string;
+    readonly "plane.writeConnectionHint": string;
+    readonly "plane.rule.slackPrivate": string;
+    readonly "plane.rule.slackPrivateAny": string;
+    readonly "plane.rule.slackPrivateOnly": string;
+    readonly "plane.rule.slackPublicOnly": string;
+    readonly "plane.rule.slackPrivateHint": string;
+    readonly "vscode.tab": "VS Code";
+    readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
+    readonly "vscode.title": "Remote Tunnel";
+    readonly "vscode.securityNote": "The tunnel goes through Microsoft's relay. The GitHub or Microsoft account you sign in with gets full access to this device as the user the Supervisor runs as. People you share threads, workspaces or the device with get nothing from it.";
+    readonly "vscode.licenseIntro": "Pockymoe downloads Microsoft's VS Code CLI from Microsoft onto this device. Using it means accepting Microsoft's terms:";
+    readonly "vscode.licenseTerms": "Visual Studio Code Server License Terms";
+    readonly "vscode.privacyStatement": "Microsoft Privacy Statement";
+    readonly "vscode.acceptLicense": "I accept the Visual Studio Code Server License Terms and the Microsoft Privacy Statement";
+    readonly "vscode.licenseAccepted": "Terms accepted {{value1}}";
+    readonly "vscode.unsupported": "Microsoft publishes no VS Code CLI for this device's platform.";
+    readonly "vscode.olderDevice": "Update this device's Supervisor to use VS Code Remote Tunnels.";
+    readonly "vscode.install": "Install";
+    readonly "vscode.installing": "Downloading from Microsoft…";
+    readonly "vscode.installFailed": "Install failed";
+    readonly "vscode.update": "Update";
+    readonly "vscode.remove": "Remove…";
+    readonly "vscode.removeTitle": "Remove the VS Code CLI?";
+    readonly "vscode.removeDescription": "The tunnel stops and its registration is removed from your account. The CLI, its sign-in and the accepted terms are deleted from this device.";
+    readonly "vscode.removeConfirm": "Remove";
+    readonly "vscode.version": "Version";
+    readonly "vscode.checksum": "SHA-256";
+    readonly "vscode.checksumCopy": "Copy SHA-256";
+    readonly "vscode.checksumNote": "Matches the checksum Microsoft published for this build.";
+    readonly "vscode.stateNotInstalled": "Not installed";
+    readonly "vscode.stateSignedOut": "Not signed in";
+    readonly "vscode.stateStopped": "Stopped";
+    readonly "vscode.stateStarting": "Starting…";
+    readonly "vscode.stateRunning": "Running as {{value1}}";
+    readonly "vscode.stateError": "Stopped after an error";
+    readonly "vscode.signInGithub": "Sign in with GitHub";
+    readonly "vscode.signInMicrosoft": "Sign in with Microsoft";
+    readonly "vscode.signInName": "VS Code Remote Tunnels";
+    readonly "vscode.signInNoTerminal": "This device has no Web terminal. On the device, run {{value1}}.";
+    readonly "vscode.signedInWith": "Signed in with {{value1}}";
+    readonly "vscode.signedInAccount": "Signed in";
+    readonly "vscode.signOut": "Sign out";
+    readonly "vscode.start": "Start";
+    readonly "vscode.stop": "Stop";
+    readonly "vscode.startsWithSupervisor": "Starts again with the Supervisor until you stop it.";
+    readonly "vscode.openTunnel": "Open vscode.dev";
+    readonly "vscode.openInVsCode": "Open in VS Code";
+    readonly "vscode.openInVsCodeTitle": "Open {{value1}} in VS Code (vscode.dev, new tab)";
     readonly "workbench.gitOpen": "View Git changes";
     readonly "workbench.gitRefresh": "Refresh Git status";
-    readonly "workbench.gitWorkingCopy": "Working copy";
+    readonly "workbench.gitWorkingCopy": "Working directory";
     readonly "workbench.gitDetached": "Detached HEAD";
-    readonly "workbench.gitPrimary": "Primary working copy";
-    readonly "workbench.gitViewing": "Viewing this working copy";
+    readonly "workbench.gitPrimary": "Primary working directory";
+    readonly "workbench.gitViewing": "Viewing this working directory";
     readonly "workbench.gitSourceCreated": "Created by Pockymoe";
-    readonly "workbench.gitSourceAdopted": "Registered existing worktree";
+    readonly "workbench.gitSourceAdopted": "Registered existing working directory";
     readonly "workbench.gitSourceObserved": "Observed from tool activity";
     readonly "workbench.gitSourceConfigured": "Configured directory";
-    readonly "workbench.gitRecentOperation": "Recent operation outside the primary working copy";
-    readonly "workbench.gitViewOnly": "Selecting a working copy here only changes this view.";
-    readonly "workbench.gitNoRepository": "No Git working copy is associated with this thread.";
+    readonly "workbench.gitRecentOperation": "Recent operation outside the primary working directory";
+    readonly "workbench.gitViewOnly": "Selecting a working directory here only changes this view.";
+    readonly "workbench.gitNoRepository": "No Git working directory is associated with this thread.";
     readonly "workbench.gitScope": "Git view";
     readonly "workbench.gitChanges": "Changes";
     readonly "workbench.gitCommitShown": "Commit";
@@ -490,15 +2415,15 @@ declare const en: {
     readonly "workbench.gitUnstaged": "Unstaged";
     readonly "workbench.gitStaged": "Staged";
     readonly "workbench.gitCompare": "Compare";
-    readonly "workbench.gitBase": "Base revision";
+    readonly "workbench.gitBase": "Base branch";
     readonly "workbench.gitChangedFiles": "Changed files";
-    readonly "workbench.gitFileStatus": "Index and working tree status";
+    readonly "workbench.gitFileStatus": "Index and working directory status";
     readonly "workbench.gitAllFiles": "All files";
     readonly "workbench.gitCopyPatch": "Copy patch";
-    readonly "workbench.gitCopyCommit": "Copy commit ID";
+    readonly "workbench.gitCopyCommit": "Copy commit hash";
     readonly "workbench.gitCopyAbsolutePath": "Copy absolute path";
     readonly "workbench.gitNoDiff": "No diff in this scope. Untracked files are listed above.";
-    readonly "workbench.gitNoCommits": "No commits in this working copy.";
+    readonly "workbench.gitNoCommits": "No commits in this working directory.";
     readonly "workbench.gitTruncated": "Results were limited. Select a file or a narrower comparison.";
     readonly "workbench.gitPrevious": "Previous page";
     readonly "workbench.gitNext": "Next page";
@@ -542,6 +2467,7 @@ declare const en: {
     readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
     readonly "workbench.closeTab": "Close {{title}}";
     readonly "workbench.closeThisTab": "Close tab";
+    readonly "workbench.removeFromOpenThreads": "Remove from open threads";
     readonly "workbench.closeOtherTabs": "Close other tabs";
     readonly "workbench.closeTabsToTheRight": "Close tabs to the right";
     readonly "workbench.agentThreadsRunningShort": "Agent threads running";
@@ -1022,6 +2948,9 @@ declare const en: {
     readonly "workbench.closeFiles": "Close files";
     readonly "workbench.closeInspector": "Close {{name}}";
     readonly "workbench.closeTools": "Close tools";
+    readonly "workbench.threadDock": "Thread panel";
+    readonly "workbench.threadDockWithViews": "Thread panel ({{views}})";
+    readonly "workbench.threadDockAttention": "Thread panel · {{reason}}";
     readonly "workbench.splitBack": "Back";
     readonly "workbench.splitClosePicker": "Close thread picker";
     readonly "workbench.splitChooseThread": "Choose a thread to open alongside this one";
@@ -1042,7 +2971,12 @@ declare const en: {
     readonly "workbench.retryRunMode": "Retry run mode";
     readonly "workbench.openCreatedThread": "Open thread";
     readonly "workbench.deepseekHarness": "DeepSeek Harness";
-    readonly "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.";
+    readonly "workbench.webPanelOpening": "Starting {{panel}}…";
+    readonly "workbench.webPanelUnavailable": "{{panel}} is not available";
+    readonly "workbench.webPanelNotInstalled": "{{panel}} is not installed on this device. Install it in Settings → Plugins.";
+    readonly "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.";
+    readonly "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.";
+    readonly "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.";
     readonly "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.";
     readonly "workbench.terminalNew": "New terminal";
     readonly "workbench.terminalSplit": "Split terminal";
@@ -1077,6 +3011,27 @@ declare const en: {
     readonly "workbench.terminalDisconnected": "Disconnected";
     readonly "workbench.terminalReconnect": "Reconnect";
     readonly "workbench.terminalStatusConnected": "Connected";
+    readonly "workbench.terminalDetails": "Details";
+    readonly "workbench.terminalDetailsTitle": "Terminal details";
+    readonly "workbench.terminalDetailsStatus": "Status";
+    readonly "workbench.terminalDetailsSize": "Size";
+    readonly "workbench.terminalDetailsCwd": "Working directory";
+    readonly "workbench.terminalDetailsShellId": "Session ID";
+    readonly "workbench.terminalDetailsCopyId": "Copy session ID";
+    readonly "workbench.terminalDetailsOutputHeading": "Output counters";
+    readonly "workbench.terminalDetailsCopyReport": "Copy details";
+    readonly "workbench.terminalDetailsPtyRead": "Read from PTY";
+    readonly "workbench.terminalDetailsDelivered": "Delivered to browser";
+    readonly "workbench.terminalDetailsDeliveredSplit": "Live {{value1}} · Replay {{value2}}";
+    readonly "workbench.terminalDetailsChunks": {
+        readonly one: "{{count}} chunk";
+        readonly other: "{{count}} chunks";
+    };
+    readonly "workbench.terminalDetailsReplayBuffer": "Replay buffer";
+    readonly "workbench.terminalDetailsTrimmed": "trimmed";
+    readonly "workbench.terminalDetailsLagged": "Dropped on lag";
+    readonly "workbench.terminalDetailsAttachments": "Connections";
+    readonly "workbench.terminalDetailsUnavailable": "Unavailable";
     readonly 'workbench.subagentCreated': "Created";
     readonly 'workbench.subagentUpdated': "Updated";
     readonly 'workbench.subagentLoadEarlier': "Load earlier activity";
@@ -1109,6 +3064,7 @@ declare const en: {
     readonly "workbench.pinnedThreads": "Pinned conversations";
     readonly "workbench.shortcutMoved": "{{title}} moved to {{position}} of {{count}}";
     readonly "workbench.allWorkspaces": "All workspaces";
+    readonly "workbench.manageDevices": "Manage devices";
     readonly "workbench.threadMap": "Thread map";
     readonly "workbench.threadMapThisDevice": "This device";
     readonly "workbench.threadMapAll": "All devices";
@@ -1202,11 +3158,78 @@ declare const en: {
     readonly "workbench.firstPrompt": "First prompt (optional)";
     readonly "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty";
     readonly "workbench.createAndSend": "Create and send";
+    readonly "workbench.openingThread": "Opening…";
+    readonly "workbench.openingThreadTitle": "Opening {{title}}…";
+    readonly "workbench.sideChat": "Side chat";
+    readonly "workbench.quickAsk": "Ask aside";
+    readonly "workbench.quickAskNote": "Answered from this thread’s context, not added to it";
+    readonly "workbench.quickAskPlaceholder": "Ask about this…";
+    readonly "workbench.quickAskFollowUp": "Ask a follow-up…";
+    readonly "workbench.quickAskSend": "Ask";
+    readonly "workbench.quickAskAnswering": "Answering…";
+    readonly "workbench.quickAskFailed": "No answer";
+    readonly "workbench.quickAskRetry": "Retry";
+    readonly "workbench.quickAskToSideChat": "Continue in side chat";
+    readonly "workbench.quickAskToSideChatHint": "Keep talking in a side chat; these questions and answers go with it";
+    readonly "workbench.quickAskClose": "Close Ask aside";
+    readonly "workbench.quickAskNoTools": "The model wanted to look something up, which an aside can’t do. Continue in a side chat to ask further.";
+    readonly "workbench.quickAskQuoted": "Quoted passage";
+    readonly "workbench.quickAskCopy": "Copy answer";
+    readonly "workbench.quickAskConversation": "Ask aside questions and answers";
+    readonly "workbench.quickAskConversations": "Asides";
+    readonly "workbench.quickAskNew": "New aside";
+    readonly "workbench.quickAskUntitled": "Aside {{count}}";
+    readonly "workbench.quickAskMenu": "Aside actions";
+    readonly "workbench.quickAskRename": "Rename…";
+    readonly "workbench.quickAskRenameLabel": "Aside name";
+    readonly "workbench.quickAskCloseConversation": "Close aside";
+    readonly "workbench.quickAskCloseTitle": "Close this aside?";
+    readonly "workbench.quickAskCloseBody": "The {{count}} questions and answers in “{{title}}” will be deleted. This can’t be undone.";
+    readonly "workbench.quickAskCloseConfirm": "Close and delete";
+    readonly "workbench.quickAskClearAll": "Clear all…";
+    readonly "workbench.quickAskClearTitle": "Clear every aside of this thread?";
+    readonly "workbench.quickAskClearBody": "{{count}} asides and all their questions and answers will be deleted. This can’t be undone.";
+    readonly "workbench.quickAskClear": "Clear all";
+    readonly "workbench.quickAskStop": "Stop";
+    readonly "workbench.quickAskStopped": "Stopped";
+    readonly "workbench.quickAskStarting": "Starting…";
+    readonly "workbench.quickAskThinking": "Thinking…";
+    readonly "workbench.quickAskUnfinished": "Not finished";
+    readonly "workbench.quickAskWait": "Wait for this answer, or stop it";
+    readonly "workbench.quickAskVia": "via {{upstream}}";
+    readonly "workbench.quickAskSeconds": "{{seconds}} s";
+    readonly "workbench.quickAskCached": "{{percent}}% cached";
+    readonly "workbench.quickAskUsage": "Prompt {{input}} tokens, {{cached}} cached · answer {{output}} tokens";
+    readonly "workbench.quickAskAnsweredBy": "Answered by {{who}}";
+    readonly "workbench.quickAskErrorModel": "The model service returned an error";
+    readonly "workbench.quickAskErrorTimeout": "No answer in time";
+    readonly "workbench.quickAskErrorInterrupted": "The device restarted before the answer finished";
+    readonly "workbench.quickAskErrorUnsupported": "This thread can’t take an aside right now";
+    readonly "workbench.quickAskErrorStart": "The harness did not start";
+    readonly "workbench.quickAskErrorExited": "The harness stopped before answering";
+    readonly "workbench.quickAskErrorOther": "No answer";
+    readonly "workbench.quickAskLoadFailed": "Asides could not be read";
+    readonly "workbench.quickAskOpen": "Open Ask aside";
+    readonly "workbench.quickAskCount": "Ask aside · {{count}}";
+    readonly "workbench.quickAskAnsweringNow": "Ask aside is answering";
+    readonly "workbench.quickAskNewAnswer": "Ask aside has a new answer";
+    readonly "workbench.quickAskFailedNow": "An aside failed";
+    readonly "workbench.sideChats": "Side chats";
+    readonly "workbench.sideChatsCount": "Side chats · {{count}}";
+    readonly "workbench.askInSideChat": "Ask in side chat";
+    readonly "workbench.sideChatForking": "Forking the conversation…";
+    readonly "workbench.sideChatHandoff": "This harness could not fork the conversation; the side chat continues from its text.";
+    readonly "workbench.sideChatUnavailable": "Side chat unavailable";
+    readonly "workbench.sideChatNotAsked": "Nothing asked yet";
+    readonly "workbench.sideChatDelete": "Delete side chat";
+    readonly "workbench.sideChatDeleteTitle": "Delete this side chat?";
+    readonly "workbench.sideChatDeleteBody": "“{{title}}” and its messages will be deleted. The thread is not affected.";
+    readonly "workbench.sideChatClose": "Close side chat";
+    readonly "workbench.newThreadNotAllowed": "This share does not allow new threads.";
+    readonly "workbench.noDeviceForNewThread": "None of your devices can take a new thread right now.";
+    readonly "workbench.chooseADevice": "Choose a device";
     readonly "sharing.stopSharingConfirm": "Stop sharing {{device}} with {{name}}? They will lose this access.";
     readonly "sharing.stopSharing": "Stop sharing";
-    readonly "sharing.codeDisagrees": "They do not match";
-    readonly "sharing.codeAgrees": "They match, confirm";
-    readonly "sharing.confirmCodeWith": "Confirm with {{name}} that the safety code they see matches this one.";
     readonly "sharing.open": "Open";
     readonly "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor offline — reconnect the device to open";
     readonly "sharing.supervisorStatusUnavailable": "Supervisor status unavailable";
@@ -1244,8 +3267,18 @@ declare const en: {
     readonly "sharing.turn": "Turn";
     readonly "sharing.noPromptText": "No prompt text";
     readonly "sharing.keepUpdatedWithNewTurns": "Keep updated with new turns";
-    readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Also publishes future turns automatically, even after you close this page. Unselected earlier turns stay private.";
-    readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a fixed snapshot. Later messages will not appear in this link.";
+    readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Publishes future turns even after you close this page. Unselected earlier turns stay private. You can sync workspace images from replies manually after creation.";
+    readonly "sharing.syncImages": "Sync images";
+    readonly "sharing.checkingImages": "Checking images…";
+    readonly "sharing.syncImagesConfirm": "Share current copies of these files with everyone who has this link. This replaces earlier copies. Sync again to include new images.";
+    readonly "sharing.publishImages": "Share images";
+    readonly "sharing.noWorkspaceImages": "The shared replies contain no workspace images to sync.";
+    readonly "sharing.noImagesRead": "Could not read any images. Check the device connection, file locations and 10 MiB limit. The link is unchanged.";
+    readonly "sharing.imagesSynced": {
+        readonly one: "{{count}} image is now available at the same link.";
+        readonly other: "{{count}} images are now available at the same link.";
+    };
+    readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a snapshot including workspace images shown or linked in replies. Later messages will not appear in this link.";
     readonly "sharing.creatingLink": "Creating link…";
     readonly "sharing.createCopyLink": "Create & copy link";
     readonly "sharing.readOnlyLinkCopied": "Read-only link copied";
@@ -1260,6 +3293,10 @@ declare const en: {
     readonly "sharing.theTranscriptIsTooLargeToShare": "The transcript is too large to share. Export selected turns instead.";
     readonly "sharing.oneOrMoreSelectedTurnsAreNo": "One or more selected turns are no longer available.";
     readonly "sharing.attachmentsExceedThe10MBPublicSnapshot": "Attachments exceed the 10 MB public snapshot limit.";
+    readonly "sharing.imagesLeftOut": {
+        readonly one: "{{count}} image was left out. Its description or file name is still shown.";
+        readonly other: "{{count}} images were left out. Their descriptions or file names are still shown.";
+    };
     readonly "sharing.anExportFontOrStyleResourceCould": "An export font or style resource could not be loaded.";
     readonly "sharing.thisShareLinkIsUnavailableOrHas": "This share link is unavailable or has been revoked.";
     readonly "sharing.unableToLoadThisSharedThread": "Unable to load this shared thread.";
@@ -1315,6 +3352,10 @@ declare const en: {
     readonly "sharing.updated": " · Updated {{value1}}";
     readonly "sharing.theDeviceIsUnavailableShowingTheLast": "The device is unavailable. Showing the last published version.";
     readonly "sharing.turnSummary": "Turn summary";
+    readonly "sharing.notes": {
+        readonly one: "{{count}} note";
+        readonly other: "{{count}} notes";
+    };
     readonly "sharing.thread": "Thread";
     readonly "sharing.noTime": "No time";
     readonly "sharing.latest3": "Latest 3";
@@ -1364,10 +3405,9 @@ declare const en: {
     readonly "sharing.recipientTofu": "Owner account key trusted on first use; device certificate verified with it. Compare an invite with the owner for stronger verification.";
     readonly "sharing.granteeConnectionPinned": "Encrypted shared connection · invited owner account verified";
     readonly "sharing.granteeConnectionTofu": "Encrypted shared connection · owner account trusted on first use";
-    readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}\nAccount key safety code: {{value6}}";
+    readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}";
     readonly "sharing.noExpiry": "No expiry";
     readonly "sharing.signReviewed": "Confirm to sign these permissions.";
-    readonly "sharing.acknowledgeUnverified": "Recipient not verified. I understand that this account key may belong to someone else and still want to sign these permissions.";
     readonly "sharing.signCancelled": "Grant signing cancelled. No device permissions were changed.";
     readonly "sharing.rowAltered": "The relay returned permissions that differ from your choices. No device grant was signed.";
     readonly "sharing.confirmInviteHelp": "Compare this device and owner account key with the owner before accepting. The device certificate must verify with that account key. A verified certificate for your own account takes precedence over invite pins.";
@@ -1377,17 +3417,14 @@ declare const en: {
     readonly "sharing.reviewGrantTitle": "Review device grant";
     readonly "sharing.protectedOnline": "A protected device must be online to create, update or revoke shared access. Reconnect the device and sign in to your account.";
     readonly "sharing.recipientNeedsAccount": "The recipient must secure their account before a protected device can honor this share.";
-    readonly "sharing.accountNotConfigured": "Secure your account to see its safety code.";
     readonly "sharing.inviteOwnerKey": "Owner account key: {{value1}}";
-    readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key or recipient safety code through another channel.";
+    readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key through another channel.";
     readonly "sharing.deviceCertificateInvalid": "The protected device certificate is missing or invalid. Reconnect the device and ask the owner to check its protection before continuing.";
     readonly "sharing.reviewDifference": "Before (current device grant): {{value1}}\nAfter (dialog permissions): {{value2}}";
     readonly "sharing.dialogIncomplete": "The edit dialog did not provide every permission and target. Reopen the dialog before signing.";
     readonly "sharing.reviewChanges": "Changed fields (before → after): {{value1}}";
     readonly "sharing.reviewLead": "Allow {{recipient}} to use {{device}}";
     readonly "sharing.reviewRecipient": "Recipient";
-    readonly "sharing.reviewVerified": "Verified";
-    readonly "sharing.reviewUnverified": "Not verified";
     readonly "sharing.reviewDevice": "Device";
     readonly "sharing.reviewScope": "Scope";
     readonly "sharing.scopeAllWorkspaces": "The whole device, all workspaces";
@@ -1403,8 +3440,6 @@ declare const en: {
     readonly "sharing.allowed": "Allowed";
     readonly "sharing.notAllowed": "Not allowed";
     readonly "sharing.reviewExpiry": "Expires";
-    readonly "sharing.reviewSafetyCode": "Safety code";
-    readonly "sharing.reviewSafetyCodeHint": "Check that the recipient sees the same code.";
     readonly "sharing.reviewChangesTitle": "Changes";
     readonly "sharing.reviewTechnical": "Signed content (technical details)";
     readonly "sharing.signAndShare": "Sign and share";
@@ -1424,7 +3459,7 @@ declare const en: {
     readonly "sharing.shareWorkspace": "Share workspace";
     readonly "sharing.shareThread": "Share thread";
     readonly "sharing.noTerminalForShares": "People you share with never get a terminal.";
-    readonly "sharing.pageTabs": "Devices and sharing";
+    readonly "sharing.pageTabs": "Devices, sharing, and organizations";
     readonly "sharing.tabSharing": "Sharing";
     readonly "sharing.toReview": "{{count}} to review";
     readonly "sharing.direction": "Direction";
@@ -1464,7 +3499,6 @@ declare const en: {
     readonly "sharing.attentionMissing": "Can't open: not signed on device";
     readonly "sharing.attentionDifferent": "Old permissions on device";
     readonly "sharing.attentionChanged": "Recipient's key changed";
-    readonly "sharing.attentionUnverified": "Safety code not checked";
     readonly "sharing.sharedCountPeople": "{{count}} shares · {{people}} people";
     readonly "sharing.peopleWhoShared": "People who share with you";
     readonly "sharing.peopleIShareWith": "People you share with";
@@ -1479,57 +3513,30 @@ declare const en: {
     readonly "sharing.leaveDescription": "You will no longer have access to “{{name}}” ({{scope}}), shared with you by {{owner}}. To use it again, {{owner}} has to share it again.";
     readonly "sharing.leaving": "Leaving…";
     readonly "sharing.unableToLeave": "Could not leave this share.";
-    readonly "sharing.attentionPending": "Waiting for safety code";
-    readonly "sharing.statePendingTitle": "Waiting for {{name}}'s safety code";
-    readonly "sharing.statePendingText": "{{name}} can't open this yet. When they open it, Pockymoe shows them their safety code. Compare it with the code below over a trusted channel before confirming.";
-    readonly "sharing.statePendingNoAccount": "{{name}} has not secured their account yet, so they have no safety code. Once they sign in and set a password, opening the share shows them their code.";
     readonly "sharing.stateMissingTitle": "{{name}} can't open this now";
     readonly "sharing.stateMissingText": "{{device}} is protected and only accepts shares you signed for it. This one has no signature on the device yet, for example because you shared it before protecting the device.";
     readonly "sharing.stateDifferentTitle": "{{device}} still has the old permissions";
     readonly "sharing.stateDifferentText": "{{name}} gets the permissions you signed before until you sign the current ones.";
     readonly "sharing.stateChangedTitle": "{{name}}'s account key changed";
-    readonly "sharing.stateChangedText": "{{name}} reset their account, or the relay replaced their key. {{device}} refuses them until you check their new safety code and sign again.";
-    readonly "sharing.stateUnverifiedTitle": "Safety code not checked";
-    readonly "sharing.stateUnverifiedText": "{{name}} can already open this. Compare the code below with the code they see over a trusted channel to confirm this is their account.";
-    readonly "sharing.stateVerified": "Safety code checked";
+    readonly "sharing.stateChangedText": "{{name}} started their account over, so {{device}} refuses them until you sign this share for their new key.";
     readonly "sharing.stateNoAccount": "{{name}} has not secured their account, so a protected device cannot accept this share yet.";
-    readonly "sharing.approveWithCode": "Check and approve";
-    readonly "sharing.checkCode": "Check code";
+    readonly "sharing.signFailed": "Could not sign this share.";
+    readonly "sharing.acceptedOpening": "Accepted. Opening…";
     readonly "sharing.signOntoDevice": "Sign onto device";
     readonly "sharing.signCurrentPermissions": "Sign current permissions";
-    readonly "sharing.approveWithoutCode": "Approve without a code";
-    readonly "sharing.codeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not confirm, and stop sharing.";
-    readonly "sharing.codeChecked": "Code matches";
-    readonly "sharing.checkOffHint": "Turn this check off in Account settings.";
-    readonly "sharing.approveFailed": "Could not approve this share.";
-    readonly "sharing.incomingPending": "Waiting for {{name}} to confirm";
-    readonly "sharing.showMyCode": "Show my code";
-    readonly "sharing.incomingPendingText": "{{name}} must confirm your safety code before you can open this.";
-    readonly "sharing.pendingPageTitle": "Waiting for {{name}} to confirm";
     readonly "sharing.pendingWhatThread": "{{owner}} shared the thread “{{title}}” on {{device}} with you.";
     readonly "sharing.pendingWhatWorkspace": "{{owner}} shared the workspace “{{title}}” on {{device}} with you.";
     readonly "sharing.pendingWhatDevice": "{{owner}} shared the device {{device}} with you.";
-    readonly "sharing.pendingYourCode": "Your safety code";
-    readonly "sharing.pendingExplain": "Before you can open it, {{owner}} has to confirm this code. Send it to {{owner}} another way: a chat, an email or in person.";
-    readonly "sharing.pendingWaiting": "This page opens the share as soon as {{owner}} confirms.";
-    readonly "sharing.pendingShareCode": "Send code";
-    readonly "sharing.pendingShareText": "My Pockymoe safety code: {{code}}";
-    readonly "sharing.pendingConfirmed": "Confirmed. Opening…";
     readonly "sharing.pendingGone": "This share is no longer available. {{owner}} may have revoked it.";
-    readonly "sharing.pendingNoAccount": "You don't have a safety code yet. Secure your account in Account settings first.";
     readonly "sharing.pendingBack": "Back to Sharing";
     readonly "sharing.pendingSomeone": "The owner";
-    readonly "sharing.settingsTitle": "Sharing";
-    readonly "sharing.settingsDescription": "How people you share with get access.";
-    readonly "sharing.requireCodeLabel": "Require safety code check for people I share with";
-    readonly "sharing.requireCodeHint": "Before access starts, compare the displayed safety code with the recipient over a trusted channel and confirm they match.";
-    readonly "sharing.requireCodeOffHint": "Off: new shares start at once. Shares made with the check on keep waiting until you approve them.";
-    readonly "sharing.settingSaved": "Saved";
-    readonly "sharing.settingSaveFailed": "Could not save this setting.";
-    readonly "sharing.settingLoadFailed": "Could not load your sharing settings.";
-    readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
-    readonly "sharing.copyCode": "Copy safety code";
     readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
+    readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
+    readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
+    readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+    readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+    readonly "sharing.invitationPageTitle": "{{name}} invited you";
+    readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
     readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
     readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
     readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -1681,6 +3688,11 @@ declare const en: {
     readonly 'settings.connProtocolOpenAIResponses': "OpenAI Responses";
     readonly 'settings.connProtocolAnthropic': "Anthropic Messages";
     readonly 'settings.connProtocolGemini': "Gemini";
+    readonly "settings.connProtocolPlaneApi": "Plane API";
+    readonly "settings.connProtocolPlaneFeed": "Plane bridge feed";
+    readonly "settings.connPlaneApiKey": "API key";
+    readonly "settings.connPlaneFeedToken": "Feed token";
+    readonly "settings.connPlaneHint": "For the Plane plugin: no model, never used by a harness or an agent.";
     readonly 'settings.connBaseUrl': "Base URL";
     readonly 'settings.connApiKey': "API key";
     readonly 'settings.connApiKeyKeep': "Leave empty to keep the saved key";
@@ -1690,6 +3702,12 @@ declare const en: {
     readonly 'settings.connAuthBearer': "Bearer token";
     readonly 'settings.connModel': "Default model";
     readonly 'settings.connModelPlaceholder': "Model ID";
+    readonly 'settings.connModelAcceptsImages': "Accepts images";
+    readonly 'settings.connModelImagesFromCatalog': "Default from catalog";
+    readonly 'settings.connModelImagesCustom': "Custom override";
+    readonly 'settings.connModelImagesHint': "Enable when this model reads images and the upstream or catalog does not declare it.";
+    readonly 'settings.connModelCapabilitiesCount': "Model image support ({{count}})";
+    readonly 'settings.connModelFilterPlaceholder': "Filter models…";
     readonly 'settings.connFindModels': "Find models";
     readonly 'settings.connRefreshModels': "Refresh models";
     readonly 'settings.connChooseModel': "Choose a discovered model";
@@ -1932,9 +3950,17 @@ declare const en: {
     readonly 'settings.dshCommandDone': "/{{value1}} finished.";
     readonly 'settings.dshThreadControl': "Thread control";
     readonly 'settings.dshInConsole': "In the native console";
-    readonly 'settings.dshConsole': "Native DSH console";
-    readonly 'settings.dshConsoleNotice': "Opens DSH's own Web UI from this thread's DSH process in a new tab, with interfaces added by DSH plugins and DSH's editors. Keep chatting here; prompts sent from the console are not recorded in this thread.";
+    readonly 'settings.dshConsole': "DeepSeek Harness console";
+    readonly 'settings.dshConsoleNotice': "Opens DSH's own Web UI inside Pockymoe, including plugin interfaces, settings and run-mode editors. Keep chatting here; prompts sent from the console are not recorded in this thread.";
     readonly 'settings.dshOpenConsole': "Open console";
+    readonly 'settings.dshConsoleTitle': "DeepSeek Harness console";
+    readonly 'settings.dshConsoleClose': "Close console";
+    readonly 'settings.dshConsoleReload': "Reload console";
+    readonly 'settings.dshConsoleOpenNewTab': "Open in new tab";
+    readonly 'settings.dshConsoleOpening': "Starting DeepSeek Harness console…";
+    readonly 'settings.dshConsoleUnavailable': "DeepSeek Harness console is unavailable.";
+    readonly 'settings.dshConsoleSettingsHint': "Open DSH's own console to configure plugins, settings and run modes.";
+    readonly 'settings.dshConsoleManageHint': "Manage plugins, bundles, model providers and profile settings in the DSH console above.";
     readonly 'settings.dshConsoleLoopbackOnly': "The DSH console listens on the device's loopback address. Open Pockymoe on the device itself (localhost) or through Pockymoe Relay.";
     readonly 'settings.dshFeedbackNotice': "Sends your text and this session's history to DeepSeek, unless DSH telemetry is turned off on this device (DSH_TELEMETRY_DISABLED).";
     readonly 'settings.dshFeedbackSend': "Send";
@@ -1975,6 +4001,19 @@ declare const en: {
     readonly 'settings.upstreamsResponses': "Responses";
     readonly 'settings.dshRunModeBroken': "{{value1}} (unavailable: {{value2}})";
     readonly 'settings.dshRunModeBrokenUnknown': "DSH reports it cannot load";
+    readonly 'settings.dshVersionNewerShort': "DSH {{value1}} is newer than this bridge’s tested range.";
+    readonly 'settings.dshVersionNewer': "DSH {{value1}} is newer than the versions tested with this Pockymoe bridge ({{value2}}). Some DSH controls may be unavailable until Pockymoe is updated.";
+    readonly 'settings.dshVersionDetail': "Installed DSH {{value1}} · tested {{value2}} · gateway {{value3}}";
+    readonly 'settings.dshRunModesLoadFailed': "Run modes are unavailable right now.";
+    readonly 'settings.dshCommandsUnavailable': "Session commands are unavailable right now.";
+    readonly 'settings.dshPluginsUnavailable': "Plugin toggles are unavailable right now; showing loaded modules only.";
+    readonly 'settings.dshBundlesUnavailable': "Bundle list is unavailable right now.";
+    readonly 'settings.dshProvidersUnavailable': "Model provider list is unavailable right now.";
+    readonly 'settings.dshPermissionsUnavailable': "Permission presets are unavailable right now.";
+    readonly 'settings.dshBridgeErrorPeer': "DSH rejected the bridge request because its gateway contract changed. Update Pockymoe to match this DSH version.";
+    readonly 'settings.dshBridgeErrorDenied': "DSH refused permission for this bridge request.";
+    readonly 'settings.dshBridgeErrorUnavailable': "This DSH version or profile does not provide this service.";
+    readonly 'settings.dshBridgeErrorGeneric': "DSH could not answer this bridge request.";
     readonly 'settings.resourcesTab': "Resources";
     readonly 'settings.resourcesMemory': "Memory";
     readonly 'settings.resourcesDisk': "Disk";
@@ -2037,7 +4076,6 @@ declare const en: {
     readonly 'settings.storageWhatTruncate': "command text past {{chars}} characters";
     readonly 'settings.storageWhatRemove': "command text";
     readonly 'settings.storageWhatDiffs': "file-change diffs";
-    readonly 'settings.storageWhatJoin': ", ";
     readonly 'settings.storageJobDedupe': "Removing duplicate copies of commands {{done}} / {{total}}…";
     readonly 'settings.storageThreadActions': "Clean up “{{title}}”";
     readonly 'settings.storageThreadOutput': "Clean up command output";
@@ -2086,6 +4124,30 @@ declare const en: {
     readonly "settings.installedLoading": "Checking…";
     readonly "settings.installedStatusFailed": "Could not read the status";
     readonly "settings.installedReadOnly": "Shown for reference. The plugin manages its own connections.";
+    readonly "vscodeServer.name": "VS Code";
+    readonly "vscodeServer.description": "openvscode-server in a thread's dock, opened at its working directory. Desktop only.";
+    readonly "vscodeServer.state": "Status";
+    readonly "vscodeServer.state.notInstalled": "Not installed";
+    readonly "vscodeServer.state.installing": "Installing…";
+    readonly "vscodeServer.state.stopped": "Installed, not running";
+    readonly "vscodeServer.state.running": "Running";
+    readonly "vscodeServer.state.error": "Failed";
+    readonly "vscodeServer.stateFailed": "Could not read the status";
+    readonly "vscodeServer.version": "openvscode-server {{version}} (MIT). Extensions come from Open VSX.";
+    readonly "vscodeServer.install": "Install";
+    readonly "vscodeServer.retry": "Install again";
+    readonly "vscodeServer.remove": "Remove";
+    readonly "vscodeServer.removeTitle": "Remove VS Code from this device?";
+    readonly "vscodeServer.removeDescription": "This stops VS Code and deletes openvscode-server, its settings and extensions from this device. Your files are not touched.";
+    readonly "vscodeServer.actionFailed": "That did not work";
+    readonly "vscodeServer.idleMinutes": "Stop after idle (minutes)";
+    readonly "vscodeServer.idleMinutesHint": "VS Code stops when no panel has been open for this long, and starts again when one opens.";
+    readonly "vscodeServer.loadFailed": "Could not read the settings";
+    readonly "vscodeServer.save": "Save";
+    readonly "vscodeServer.saved": "Saved";
+    readonly "vscodeServer.saveFailed": "Could not save";
+    readonly "vscodeServer.resources": "Each open VS Code window uses about 0.5–1 GB of memory on this device.";
+    readonly "vscodeServer.access": "VS Code runs as this device's user and has a terminal. Only the device's owner gets the panel; people a thread is shared with do not, even with control.";
     readonly "settings.installedRuns": "Recent runs";
     readonly "settings.installedNoRuns": "No runs yet";
     readonly "settings.installedDetails": "Details";
@@ -2110,10 +4172,39 @@ declare const en: {
     readonly "settings.deviceScope": "Device these settings apply to";
     readonly "settings.deviceScopeChoose": "These settings belong to one device. Choose the device to manage.";
     readonly "settings.deviceScopeNone": "No device to manage yet.";
+    readonly "settings.deviceSettingsTitle": "Device settings";
     readonly "settings.deviceSettingsLink": "Device settings · {{device}}";
-    readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins. A device's settings are on its own page.";
+    readonly "settings.openDevicePage": "Open device page";
+    readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
+    readonly "settings.outsideAgents.title": "Outside agents";
+    readonly "settings.outsideAgents.allow": "Allow";
+    readonly "settings.outsideAgents.deny": "Deny";
+    readonly "settings.outsideAgents.read": "Read only";
+    readonly "settings.outsideAgents.supervised": "Supervised";
+    readonly "settings.outsideAgents.full": "Full access";
+    readonly "settings.outsideAgents.workspaces": "Workspaces";
+    readonly "settings.outsideAgents.all": "All workspaces";
+    readonly "settings.outsideAgents.clients": "Connected clients";
+    readonly "settings.outsideAgents.calls": "Recent calls";
+    readonly "settings.outsideAgents.revoke": "Revoke";
+    readonly "settings.outsideAgents.refresh": "Refresh";
+    readonly "settings.outsideAgents.lastUse": "Last used";
+    readonly "settings.outsideAgents.setup": "Setup";
+    readonly "settings.outsideAgents.note": "Grants are saved on this device. Supervised access operates guarded threads.";
+    readonly "settings.outsideAgents.redirect": "Redirect URI";
+    readonly "settings.outsideAgents.access": "Access level";
+    readonly "settings.outsideAgents.copy": "Copy setup";
+    readonly "settings.outsideAgents.local": "This computer (stdio)";
+    readonly "settings.outsideAgents.http": "HTTP (OAuth sign-in)";
+    readonly "settings.outsideAgents.flags": "Supervised by default. Add --access read|full or --workspace WORKSPACE_ID.";
+    readonly "settings.outsideAgents.empty": "None";
+    readonly "settings.outsideAgents.loading": "Loading…";
+    readonly "settings.outsideAgents.revokeTitle": "Revoke {{name}}?";
+    readonly "settings.outsideAgents.revokeBody": "Its tokens stop working now; to use Pockymoe again it must sign in and get your consent.";
+    readonly "settings.outsideAgents.stdioClient": "Local stdio";
+    readonly "settings.outsideAgents.revokedClient": "Revoked client";
+    readonly "settings.outsideAgents.signIn": "Sign in to this device, then retry.";
     readonly "files.colorModeShowing": "Choose the color mode for this browser. Currently showing {{value1}}.";
-    readonly "files.pluginHarnessMissing": "Install DeepSeek Harness (dsh) on this device to use this plugin.";
     readonly "files.pluginUnsupportedPlatform": "Terminal is unavailable on this platform.";
     readonly "files.terminalPluginDescription": "Built-in durable terminal panel backed by the supervisor PTY host.";
     readonly "files.pluginsEnabledCount": "{{value1}}/{{value2}} enabled";
@@ -2456,6 +4547,9 @@ declare const en: {
     readonly "files.openImagePreview_bdac35": "Open image preview: {{value1}}";
     readonly "files.diagramPreviewRequiresTheCompleteFileLoad": "Diagram preview requires the complete file. Load the remaining content or download this file.";
     readonly "files.drawIoPreview": "Draw.io preview: {{value1}}";
+    readonly "files.htmlPreview": "Static HTML preview: {{value1}}";
+    readonly "files.htmlNeedsCompleteFile": "Load the full file to preview HTML, or switch to source.";
+    readonly "files.htmlUnavailable": "Could not preview this HTML. Switch to source to read the file.";
     readonly "files.emptyGarbage": "Empty garbage?";
     readonly "files.permanentlyDeleteAllFilesInThe": "Permanently delete all files in the";
     readonly "files.folder": "folder.";
@@ -2631,7 +4725,15 @@ declare const en: {
     readonly "files.backendDescriptorIsNotAvailable_f12b31": "Backend descriptor is not available.";
     readonly "files.backToWorkspaces": "Back to workspaces";
     readonly "files.notOpenedYet": "Not opened yet";
-    readonly "files.opened": "Opened {{value1}}";
+    readonly "files.workspaceAdded": "Added {{time}}";
+    readonly "files.workspaceLastOpened": "Last opened {{time}}";
+    readonly "files.justNow": "just now";
+    readonly "files.showExactTimes": "Show exact times";
+    readonly "files.workspaceSort": "Sort workspaces";
+    readonly "files.workspaceSortBy": "Sort workspaces: {{order}}";
+    readonly "files.sortLastOpened": "Last opened";
+    readonly "files.sortAdded": "Date added";
+    readonly "files.sortName": "Name";
     readonly "files.unableToLoadWorkspaces": "Unable to load workspaces.";
     readonly "files.unableToLoadSupervisorConfig": "Unable to load supervisor config.";
     readonly "files.unableToUpdateWorkspace": "Unable to update workspace.";
@@ -2796,6 +4898,8 @@ declare const en: {
     readonly "files.removeWorkspaceTitle": "Remove workspace?";
     readonly "files.removeWorkspaceConfirm": "Remove workspace";
     readonly "files.removingWorkspace": "Removing…";
+    readonly "files.cloningStatus": "Cloning the repository. Large repositories can take a few minutes.";
+    readonly "files.workspaceDevice": "On {{device}}";
     readonly "devices.discardChangesTitle": "Discard unsaved changes?";
     readonly "devices.discardChangesDescription": "Your unsaved changes will be discarded.";
     readonly "devices.discardChanges": "Discard changes";
@@ -2933,6 +5037,44 @@ declare const en: {
     readonly "devices.signedIn": "Signed in";
     readonly "devices.notSignedInYet": "Not signed in yet";
     readonly "devices.signInCheckFailed": "The sign-in could not be checked: {{value1}}";
+    readonly "devices.signInCardDescription": "Follow the steps below to sign in on this device. Closing the window ends a sign-in still in progress.";
+    readonly "devices.signInStepOpenTitle": "Open the sign-in page";
+    readonly "devices.signInOpenPage": "Open sign-in page";
+    readonly "devices.signInCopyLink": "Copy link";
+    readonly "devices.signInStepCodeTitle": "Enter this one-time code";
+    readonly "devices.signInCopyCode": "Copy code";
+    readonly "devices.signInExpiresIn": "Expires in {{time}}";
+    readonly "devices.signInCodeExpired": "Code expired. Retry to request a new code.";
+    readonly "devices.signInStepPasteTitle": "Paste the code from the browser";
+    readonly "devices.signInPastePlaceholderCode": "Paste authorization code";
+    readonly "devices.signInPastePlaceholderCodeOrUrl": "Paste authorization code or redirect URL";
+    readonly "devices.signInPastePlaceholderUrl": "Paste the redirect URL";
+    readonly "devices.signInPasteButton": "Paste";
+    readonly "devices.signInSubmitCode": "Submit";
+    readonly "devices.signInPastePermissionHint": "Clipboard access was blocked. Paste into the field directly.";
+    readonly "devices.signInSubmittedWaiting": "Code submitted. Waiting for sign-in to complete…";
+    readonly "devices.signInWaitingForLink": "Waiting for the sign-in link…";
+    readonly "devices.signInWaitingBrowser": "Waiting for you to finish signing in in your browser…";
+    readonly "devices.signInUnverifiedLinkHint": "This link could not be verified for {{value1}}. Inspect it in Details below before opening.";
+    readonly "devices.signInSuccessTitle": "Signed in to {{value1}}";
+    readonly "devices.signInSuccessBody": "Your account is ready on this device.";
+    readonly "devices.signInFailedTitle": "Sign-in did not finish";
+    readonly "devices.signInLastLines": "Last output";
+    readonly "devices.signInRetry": "Retry";
+    readonly "devices.signInDetails": "Details";
+    readonly "devices.signInDetailsEnded": "Command exited.";
+    readonly "devices.signInDone": "Done";
+    readonly "devices.antigravityFileSignInLabel": "Keep sign-in in a file (lets sandboxes mount it)";
+    readonly "devices.antigravityFileSignInTradeoff": "The file holds an OAuth token with broad Google Cloud access, stored with 0600 permissions in ~/.gemini/antigravity-cli/.";
+    readonly "devices.antigravitySignInLocationLabel": "Sign-in storage";
+    readonly "devices.antigravityLocationKeyring": "OS keyring";
+    readonly "devices.antigravityLocationFile": "File";
+    readonly "devices.antigravityLocationBoth": "OS keyring and file";
+    readonly "devices.antigravityLocationNone": "Not signed in";
+    readonly "devices.antigravityKeyringNeedsFileSignIn": "File mode cannot see your existing keyring sign-in. Sign in once to save credentials to the file.";
+    readonly "devices.antigravityFileModeNeedsSignIn": "No sign-in file found yet. Sign in once to save credentials to the file.";
+    readonly "devices.antigravityEnvVarIgnored": "Antigravity signed in without creating the token file. This version of agy may no longer honor AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true, so sandboxes cannot mount it.";
+    readonly "devices.antigravitySaved": "Saved";
     readonly "devices.harnessComponents": "{{value1}} components";
     readonly "devices.commandLineTool": "Command-line tool";
     readonly "devices.managedByPockymoe": "Managed by Pockymoe";
@@ -3263,6 +5405,11 @@ declare const en: {
     readonly "devices.settingsGeneral": "General";
     readonly "devices.settingsName": "Name";
     readonly "devices.settingsGeneralDescription": "Its name, its connection to the relay and its isolation.";
+    readonly "devices.clockSkew.label": "Clock off by {{amount}}";
+    readonly "devices.clockSkew.title": "This device’s clock is off by {{amount}}";
+    readonly "devices.clockSkew.ahead": "It is {{amount}} ahead of the relay. ";
+    readonly "devices.clockSkew.behind": "It is {{amount}} behind the relay. ";
+    readonly "devices.clockSkew.detail": "The relay moves the times it reports onto its own clock, so its notifications still arrive. Turn on automatic date and time on the device to fix it.";
     readonly "common.language": "Language";
     readonly "common.languageDescription": "Choose the interface language for this browser.";
     readonly "common.errorTitle": "Something went wrong";
@@ -3273,6 +5420,7 @@ declare const en: {
     readonly "common.whyFailed": "Why it failed";
     readonly "common.whyUnavailable": "Why it is unavailable";
     readonly "common.retry": "Retry";
+    readonly "common.listSeparator": ", ";
     readonly "common.showFullText": "Show the full text";
     readonly "common.help": "Help";
     readonly "common.helpTopics": "Help topics";
@@ -3351,15 +5499,34 @@ declare const en: {
     readonly "chat.diagramInvalid": "Mermaid could not read this diagram.";
     readonly "chat.reloadPage": "Reload page";
     readonly "chat.quoteDetails": "Quote {{n}}";
-    readonly "chat.quoteSelection": "Quote";
+    readonly "chat.quoteSelection": "Add to chat";
     readonly "chat.quoteSelectionHint": "Quote the selected text in the prompt";
     readonly "chat.quoteFromAgent": "Agent";
     readonly "chat.quoteFromYou": "You";
     readonly "chat.quoteTurn": "turn {{turn}}";
-    readonly "chat.quotePreview": "Show where it was";
-    readonly "chat.quoteNotLoaded": "Its message is not loaded in this conversation now; only the quoted text is shown.";
-    readonly "chat.quoteLens": "Where the quote is from";
-    readonly "chat.quotes": "Quotes in this prompt";
+    readonly "chat.quoteNotLoaded": "Its message is not loaded in this conversation; only the quoted text is shown.";
+    readonly "chat.quoteAskSideChat": "Ask in side chat";
+    readonly "chat.quoteQuickAsk": "Ask aside";
+    readonly "chat.quoteQuickAskHint": "Ask about this passage: answered from the thread’s context, not added to it";
+    readonly "chat.quoteSelectionActions": "Selected text";
+    readonly "chat.quoteAnnotations": {
+        readonly one: "{{count}} annotation";
+        readonly other: "{{count}} annotations";
+    };
+    readonly "chat.quoteAnnotationsOpen": "Show annotations";
+    readonly "chat.quoteClearAll": "Remove all annotations";
+    readonly "chat.quoteClearAllTitle": "Remove all annotations?";
+    readonly "chat.quoteClearAllBody": "{{count}} quotes and their comments leave this prompt.";
+    readonly "chat.quoteClearAllConfirm": "Remove";
+    readonly "chat.quoteGoTo": "Go to quote {{n}}";
+    readonly "chat.quoteEditComment": "Comment on quote {{n}}";
+    readonly "chat.quoteRemove": "Remove quote";
+    readonly "chat.quoteCommentLabel": "Comment";
+    readonly "chat.quoteCommentPlaceholder": "Add an optional comment…";
+    readonly "chat.quoteCancel": "Cancel";
+    readonly "chat.quoteSave": "Save";
+    readonly "chat.quoteMarked": "Quote {{n}} is marked in its message";
+    readonly "chat.quotes": "Annotations in this prompt";
     readonly "chat.diagramUnavailable": "Unable to render diagram · Source preserved";
     readonly "chat.tokenSpeedUnits": "Output tokens per second";
     readonly "chat.unableToReadYourMessageShortcuts": "Unable to read your message shortcuts.";
@@ -3427,6 +5594,12 @@ declare const en: {
     readonly "chat.updateHook": "Update Hook";
     readonly "chat.writeHook": "Write Hook";
     readonly "chat.edit": "Edit";
+    readonly "chat.editFromHere": "Edit from here";
+    readonly "chat.editFromHereTitle": "Edit from here?";
+    readonly "chat.editFromHereBody": "This message and everything after it leave the conversation, and the message goes back into the composer. Pushes, messages and delegates are not undone.";
+    readonly "chat.editFromHereReplacesDraft": "It replaces your current draft.";
+    readonly "chat.editFromHereDropsQueued": "Queued messages are discarded.";
+    readonly "chat.editFromHereBusy": "Rewinding…";
     readonly "chat.untrust": "Untrust";
     readonly "chat.trust": "Trust";
     readonly "chat.enabled": "Enabled";
@@ -3595,6 +5768,8 @@ declare const en: {
     readonly "chat.imageSessionExpired": "Session expired";
     readonly "chat.imageFileMissing": "File not found";
     readonly "chat.imageDeviceOffline": "Device offline";
+    readonly "chat.imageDeviceBusy": "Device busy";
+    readonly "chat.imageTimedOut": "Request timed out";
     readonly "chat.imageAccessDenied": "Image access denied";
     readonly "chat.imageCannotDisplay": "Image could not be displayed";
     readonly "chat.turn_b09c73": "turn";
@@ -3657,6 +5832,7 @@ declare const en: {
     readonly "chat.active": "Active";
     readonly "chat.full": "Full";
     readonly "chat.resetTimeUnavailable": "reset time unavailable";
+    readonly "chat.resetNotStarted": "Not started";
     readonly "chat.resets": "resets {{value1}}";
     readonly "chat.subscriptionUsageDetails": "Usage window details";
     readonly "chat.resetsInDays": "resets in {{days}}d {{hours}}h";
@@ -4062,9 +6238,10 @@ declare const en: {
     readonly "chat.speedNoSplitYet": "No per-request timing yet.";
     readonly "chat.speedCombined": "Combined output speed";
     readonly "chat.speedCombinedBasis": "{{tokens}} output tokens over {{time}} of model time (tools and waits left out)";
+    readonly "chat.speedCombinedBasisExclSubagents": "{{tokens}} output tokens over {{time}} of model time (excluding tools, waits, and {{subagentTokens}} subagent tokens)";
     readonly "chat.speedFirstToken": "First token";
     readonly "chat.speedFirstTokenValue": {
-        readonly one: "{{time}} average · {{count}} request";
+        readonly one: "{{time}} · {{count}} request";
         readonly other: "{{time}} average · {{count}} requests";
     };
     readonly "chat.speedPrefill": "Prefill";
@@ -4081,9 +6258,10 @@ declare const en: {
         readonly one: "{{count}} call";
         readonly other: "{{count}} calls";
     };
-    readonly "chat.speedNote": "Time to first token runs from sending a request to its first streamed output. It includes queueing, prefill and hidden thinking, so the prefill speed is a lower bound. When thinking streams (as with local models) decode times it with the answer; otherwise only the answer (text and tool calls).";
+    readonly "chat.speedNote": "Time to first token runs from sending a request to its first streamed output (queueing, prefill and hidden thinking), so prefill speed is a lower bound. Decode times streamed output only; thinking is included when streamed in full.";
     readonly "chat.speedNoSplit": "This turn has no per-request timing; only the combined speed is known.";
-    readonly "chat.speedAllBursts": "Every reply in this turn arrived in one piece (hidden thinking, then the tool call), so nothing streamed to time: first token, prefill and decode cannot be told apart.";
+    readonly "chat.speedTurnScopeOnly": "This harness reports usage only at the end of a turn, so prefill and decode cannot be split.";
+    readonly "chat.speedAllBursts": "Every reply in this turn arrived in a burst (hidden thinking, server-buffered output, or an unstreamed tool call), so first token, prefill and decode cannot be split.";
     readonly "chat.speedSomeBursts": {
         readonly one: "{{count}} request that arrived in one piece is left out.";
         readonly other: "{{count}} requests that arrived in one piece are left out.";
@@ -4096,6 +6274,10 @@ declare const en: {
     readonly "chat.attachmentFileOf": "{{kind}} file";
     readonly "chat.attachmentFile": "File";
     readonly "chat.attachmentDetails": "{{name}}, show details";
+    readonly "chat.attachmentDetailsImageUnsupported": "{{name}}, not sent: this model does not read images";
+    readonly "chat.imageUnsupportedBadge": "Not sent";
+    readonly "chat.imageUnsupportedTitle": "Not sent: this model does not read images";
+    readonly "chat.imageUnsupportedFix": "Switch to a vision model, or mark this model as accepting images in Settings → Upstreams.";
     readonly "chat.attachmentView": "View full size";
     readonly "chat.attachmentOpenInFiles": "Open in files";
     readonly "chat.attachmentRemove": "Remove";
@@ -4114,6 +6296,9 @@ declare const en: {
     readonly "chat.copyAgentReply": "Copy agent reply";
     readonly "chat.quietSeconds": "{{count}}s without new output";
     readonly "chat.quietMinutes": "{{count}} min without new output";
+    readonly "chat.refreshingThread": "Refreshing…";
+    readonly "chat.refreshingProgress": "Refreshing latest progress…";
+    readonly "chat.showEarlierTurnItems": "Show {{count}} earlier steps";
     readonly "chat.countSeparator": ", ";
     readonly "chat.errorRateLimit": "The model service reports its usage limit is reached; this turn did not run.";
     readonly "chat.errorModelNotFound": "The model is not available to this harness.";
@@ -4125,7 +6310,10 @@ declare const en: {
     readonly "chat.rawError": "Original error";
     readonly "chat.earlierTurns": "{{count}} earlier turns";
     readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
-    readonly "chat.tableMoreColumns": "{{count}} more columns";
+    readonly 'chat.tableMoreColumns': {
+        readonly one: "{{count}} more column";
+        readonly other: "{{count}} more columns";
+    };
     readonly "chat.imageAltUnavailable": "{{alt}} · could not load";
     readonly "chat.quoteMoreLines": "{{count}} more lines · Show all";
     readonly "chat.latestShort": "Latest";
@@ -4206,6 +6394,7 @@ declare const en: {
     readonly "chat.mcpNeedsAuth": "Sign-in needed";
     readonly "chat.mcpPending": "Starting";
     readonly "chat.mcpDisabled": "Off";
+    readonly "chat.envelopeProjectMail": "project mail from {{from}}";
     readonly "auth.ui.signInTitle": "Sign in";
     readonly "auth.ui.registerTitle": "Create your account";
     readonly "auth.ui.or": "or";
@@ -4257,6 +6446,9 @@ declare const en: {
     readonly "auth.unlockAction.revoke": "remove a browser or device";
     readonly "auth.unlockAction.changePassword": "change your password";
     readonly "auth.unlockAction.recoveryCode": "create a new recovery code";
+    readonly "auth.unlockAction.orgSign": "sign a change to an organization";
+    readonly "auth.unlockAction.orgJoin": "join an organization and pin its admin list";
+    readonly "auth.unlockAction.projectAttach": "sign what a project may use on your device";
     readonly "auth.unlockCause.copy": "Copy details for support";
     readonly "auth.ui.unlockBodyOAuth": "Enter your password to connect to your devices.";
     readonly "auth.ui.unlockPasswordLabel": "Password";
@@ -4307,7 +6499,13 @@ declare const en: {
     readonly "auth.useAPasskey": "Use a passkey";
     readonly "auth.recoveryCode": "Recovery code";
     readonly "auth.authenticatorCode": "Authenticator code";
-    readonly "auth.trustThisBrowserFor30Days": "Trust this browser for 30 days";
+    readonly "auth.trustThisBrowserFor30Days": "Trust this browser and stay signed in for 30 days";
+    readonly "auth.trustCodesOnly": "Skip verification codes on this browser for 30 days";
+    readonly "auth.renewalPolicy": "Using this browser in the final 7 days renews your session automatically, up to 90 days in total.";
+    readonly "auth.lastRenewed": "Last renewed";
+    readonly "auth.sessionExpired": "Your last session expired. Sign in again.";
+    readonly "auth.sessionUnavailable": "Your last session ended. Access may have been revoked or browser data cleared. Sign in again.";
+    readonly "auth.sessionCheckingFailed": "Unable to check your session. Reconnecting…";
     readonly "auth.verifying": "Verifying…";
     readonly "auth.verify": "Verify";
     readonly "auth.useAnotherMethod": "Use another method";
@@ -4354,7 +6552,7 @@ declare const en: {
     readonly "auth.unusedNewCodesReplaceThePreviousSet": "unused · New codes replace the previous set.";
     readonly "auth.generateNewCodes": "Generate new codes";
     readonly "auth.trustedBrowsers": "Trusted browsers";
-    readonly "auth.noRepeatedCodesOnTrustedBrowsersFor": "No repeated codes on trusted browsers for 30 days.";
+    readonly "auth.noRepeatedCodesOnTrustedBrowsersFor": "Trusted browsers skip codes at sign-in. Sensitive actions still require verification.";
     readonly "auth.noTrustedBrowsersYet": "No trusted browsers yet.";
     readonly "auth.expires": "Expires";
     readonly "auth.revoke": "Revoke";
@@ -4506,7 +6704,6 @@ declare const en: {
     readonly "auth.accountUsePassword": "Use your password";
     readonly "auth.accountUseRecovery": "Forgot password? Use your account recovery code";
     readonly "auth.accountDeviceSecurity": "Account key and browsers";
-    readonly "auth.accountSafetyCode": "Your safety code";
     readonly "auth.accountBrowsers": "Browsers with device access";
     readonly "auth.accountCreated": "Created {{value1}}";
     readonly "auth.accountLastSeen": "Last seen {{value1}}";
@@ -4650,6 +6847,270 @@ declare const en: {
     readonly 'quality.polished': "Polished";
     readonly 'quality.original': "Original";
     readonly 'quality.replyVersion': "Reply version";
+    readonly "schedules.title": "Schedules";
+    readonly "schedules.subtitle": "Automations on all your devices. Each one belongs to a thread.";
+    readonly "schedules.subtitleLocal": "Automations on this device. Each one belongs to a thread.";
+    readonly "schedules.thisDevice": "This device";
+    readonly "schedules.new": "New schedule";
+    readonly "schedules.refresh": "Refresh";
+    readonly "schedules.pinned": "Pinned";
+    readonly "schedules.pin": "Pin";
+    readonly "schedules.unpin": "Unpin";
+    readonly "schedules.pinFor": "Pin {{value1}}";
+    readonly "schedules.unpinFor": "Unpin {{value1}}";
+    readonly "schedules.pinScopeAccount": "Pins are saved to your account.";
+    readonly "schedules.pinScopeBrowser": "Pins are saved in this browser.";
+    readonly "schedules.pinScopeInfo": "Where pins are saved";
+    readonly "schedules.pinFailed": "The pin could not be saved.";
+    readonly "schedules.filterLabel": "Filter schedules";
+    readonly "schedules.filterAll": "All";
+    readonly "schedules.filterEnabled": "Enabled";
+    readonly "schedules.filterPaused": "Paused";
+    readonly "schedules.filterAttention": "Needs attention";
+    readonly "schedules.searchLabel": "Search schedules";
+    readonly "schedules.searchPlaceholder": "Search name, thread, or rule…";
+    readonly "schedules.clearSearch": "Clear search";
+    readonly "schedules.noMatch": "No schedules match this filter.";
+    readonly "schedules.clearFilter": "Clear filters";
+    readonly "schedules.colName": "Name";
+    readonly "schedules.colNext": "Next run";
+    readonly "schedules.colLast": "Last run";
+    readonly "schedules.enableFor": "Enable {{value1}}";
+    readonly "schedules.errorFor": "{{value1}}: why this failed";
+    readonly "schedules.unavailableFor": "{{value1}}: why this is unavailable";
+    readonly "schedules.viewDetails": "View details";
+    readonly "schedules.hideDetails": "Hide details";
+    readonly "schedules.duplicate": "Duplicate as new schedule";
+    readonly "schedules.duplicateUnsupported": "Only prompt and inbox time schedules can be duplicated here.";
+    readonly "schedules.copySuffix": "copy";
+    readonly "schedules.actionUnavailableThreadDeleted": "Its thread was deleted.";
+    readonly "schedules.switchUnavailableThreadDeleted": "Its thread was deleted. You can only cancel this schedule.";
+    readonly "schedules.switchUnavailableThreadClosed": "Its thread is closed. Reopen the thread to resume, or cancel this schedule.";
+    readonly "schedules.cancelOrphanNeedsUpdate": "Update this device to cancel schedules whose thread was deleted.";
+    readonly "schedules.bulkNeedsUpdate": "Update this device to run bulk actions here.";
+    readonly "schedules.orphanBanner": {
+        readonly one: "{{count}} schedule's thread no longer exists";
+        readonly other: "{{count}} schedules' threads no longer exist";
+    };
+    readonly "schedules.orphanCancelAll": "Cancel all…";
+    readonly "schedules.select": "Select";
+    readonly "schedules.exitSelect": "Exit selection";
+    readonly "schedules.selectRowFor": "Select {{value1}}";
+    readonly "schedules.selectAll": "Select all";
+    readonly "schedules.deselectAll": "Deselect all";
+    readonly "schedules.selectAllOnDevice": "Select all on {{value1}}";
+    readonly "schedules.selectUnavailableOffline": "Offline or cached schedules cannot be selected.";
+    readonly "schedules.bulkToolbarLabel": "Bulk schedule actions";
+    readonly "schedules.selectedCount": {
+        readonly one: "{{count}} selected";
+        readonly other: "{{count}} selected";
+    };
+    readonly "schedules.bulkPause": "Pause";
+    readonly "schedules.bulkResume": "Resume";
+    readonly "schedules.bulkCancel": "Cancel schedules…";
+    readonly "schedules.bulkCancelTitle": {
+        readonly one: "Cancel {{count}} schedule?";
+        readonly other: "Cancel {{count}} schedules?";
+    };
+    readonly "schedules.bulkCancelBodyOneDevice": {
+        readonly one: "{{count}} schedule on {{value1}} will stop for good and its waiting runs will be removed. Work already running finishes. This cannot be undone.";
+        readonly other: "{{count}} schedules on {{value1}} will stop for good and their waiting runs will be removed. Work already running finishes. This cannot be undone.";
+    };
+    readonly "schedules.bulkCancelBodyManyDevices": "{{value1}} schedules across {{value2}} devices ({{value3}}) will stop for good and their waiting runs will be removed. Work already running finishes. This cannot be undone.";
+    readonly "schedules.bulkDeviceCount": "{{value1}}: {{count}}";
+    readonly "schedules.bulkCancelConfirm": {
+        readonly one: "Cancel {{count}} schedule";
+        readonly other: "Cancel {{count}} schedules";
+    };
+    readonly "schedules.bulkNoEnabledToPause": "None of the selected schedules are enabled.";
+    readonly "schedules.bulkNoResumable": "None of the selected schedules can be resumed.";
+    readonly "schedules.bulkAnnouncementDone": {
+        readonly one: "Updated {{count}} schedule.";
+        readonly other: "Updated {{count}} schedules.";
+    };
+    readonly "schedules.bulkAnnouncementPartial": "{{value1}} succeeded, {{value2}} failed.";
+    readonly "schedules.dueNow": "Due now";
+    readonly "schedules.inMinutes": {
+        readonly one: "in {{count}} min";
+        readonly other: "in {{count}} min";
+    };
+    readonly "schedules.inHours": {
+        readonly one: "in {{count}} hr";
+        readonly other: "in {{count}} hr";
+    };
+    readonly "schedules.inHoursMinutes": "in {{value1}} hr {{value2}} min";
+    readonly "schedules.todayAt": "Today {{value1}}";
+    readonly "schedules.tomorrowAt": "Tomorrow {{value1}}";
+    readonly "schedules.justNow": "Just now";
+    readonly "schedules.minutesAgo": {
+        readonly one: "{{count}} min ago";
+        readonly other: "{{count}} min ago";
+    };
+    readonly "schedules.hoursAgo": {
+        readonly one: "{{count}} hr ago";
+        readonly other: "{{count}} hr ago";
+    };
+    readonly "schedules.daysAgo": {
+        readonly one: "{{count}} d ago";
+        readonly other: "{{count}} d ago";
+    };
+    readonly "schedules.phoneNext": "Next ";
+    readonly "schedules.phoneLast": "Last ";
+    readonly "schedules.runRequestedInline": "Requested…";
+    readonly "schedules.alreadyPendingInline": "Already queued";
+    readonly "schedules.onceShort": "Once · {{value1}}";
+    readonly "schedules.detailWhat": "What it does";
+    readonly "schedules.detailRule": "Rule";
+    readonly "schedules.detailNextRuns": "Next runs";
+    readonly "schedules.detailRecentRuns": "Recent runs";
+    readonly "schedules.detailRunsFailed": "Could not load recent runs.";
+    readonly "schedules.detailCreated": "Created {{value1}}";
+    readonly "schedules.detailRunsCount": "Runs";
+    readonly "schedules.detailExecutedCount": "Executed actions";
+    readonly "schedules.detailCachedNote": "Device is unreachable. Showing only what this browser cached; prompt text and run history are not cached.";
+    readonly "schedules.copyPrompt": "Copy prompt";
+    readonly "schedules.copyNotice": "Copy notice";
+    readonly "schedules.copyAction": "Copy action";
+    readonly "schedules.scriptCwd": "Working dir: {{value1}}";
+    readonly "schedules.empty": "No schedules yet";
+    readonly "schedules.emptyHint": "Create one here, or ask the agent in a thread to schedule a task.";
+    readonly "schedules.noDevices": "No devices on this account yet.";
+    readonly "schedules.deviceEmpty": "No schedules on this device.";
+    readonly "schedules.deviceLoading": "Reading schedules…";
+    readonly "schedules.deviceOffline": "Offline. Its schedules cannot be read until it reconnects.";
+    readonly "schedules.deviceOfflineCached": "Offline. Showing what was seen {{value1}}; actions are unavailable.";
+    readonly "schedules.deviceFailed": "Could not read this device's schedules.";
+    readonly "schedules.deviceFailedCached": "Could not read this device's schedules. Showing what was seen {{value1}}.";
+    readonly "schedules.deviceUnsupported": "Update this device to list its schedules here.";
+    readonly "schedules.count": {
+        readonly one: "{{count}} schedule";
+        readonly other: "{{count}} schedules";
+    };
+    readonly "schedules.unavailable": "Unavailable";
+    readonly "schedules.pinnedUnavailable": "Pinned schedule on {{value1}}";
+    readonly "schedules.threadDeleted": "Thread deleted";
+    readonly "schedules.threadClosed": "{{value1}} (closed)";
+    readonly "schedules.untitledThread": "Untitled thread";
+    readonly "schedules.next": "Next {{value1}}";
+    readonly "schedules.then": "then {{value1}}";
+    readonly "schedules.noNext": "No upcoming run";
+    readonly "schedules.lastRun": "Last run: {{value1}}, {{value2}}";
+    readonly "schedules.neverRun": "Not run yet";
+    readonly "schedules.reason.targetUnavailable": "thread closed or deleted";
+    readonly "schedules.reason.sourceUnavailable": "source thread unavailable";
+    readonly "schedules.reason.userStop": "stopped in the thread";
+    readonly "schedules.reason.invalidTrigger": "rule no longer valid";
+    readonly "schedules.reason.pluginSettingsDisabled": "plugin setting disabled";
+    readonly "schedules.reason.pluginDisabled": "plugin disabled";
+    readonly "schedules.reason.pluginDisabledOrUnavailable": "plugin disabled or unavailable";
+    readonly "schedules.reason.maxLateness": "past its lateness limit";
+    readonly "schedules.reason.maxLatenessOrMissedRun": "missed its scheduled time";
+    readonly "schedules.reason.automationPaused": "schedule was paused";
+    readonly "schedules.reason.queueRemoved": "removed from the thread queue";
+    readonly "schedules.reason.threadDeleted": "thread was deleted";
+    readonly "schedules.reason.threadClosed": "thread is closed";
+    readonly "schedules.reason.nativeConflict": "conflicts with a native watch in this thread";
+    readonly "schedules.reason.alreadyCancelled": "already cancelled";
+    readonly "schedules.reason.notFound": "schedule no longer exists";
+    readonly "schedules.reason.resumeRefused": "cannot resume right now";
+    readonly "schedules.pausedBecause": "Paused: {{value1}}";
+    readonly "schedules.runNow": "Run now";
+    readonly "schedules.runRequested": "Run requested";
+    readonly "schedules.alreadyPending": "Already waiting to run";
+    readonly "schedules.runNowUnsupported": "Only schedules that run at set times can run now.";
+    readonly "schedules.runNowPaused": "Resume it first.";
+    readonly "schedules.actionUnavailableOffline": "The device is offline.";
+    readonly "schedules.openThread": "Open thread";
+    readonly "schedules.cancel": "Cancel schedule…";
+    readonly "schedules.cancelTitle": "Cancel “{{value1}}”?";
+    readonly "schedules.cancelBody": "It stops for good on {{value1}} and its waiting runs are removed. Work already running finishes. This cannot be undone.";
+    readonly "schedules.cancelConfirm": "Cancel schedule";
+    readonly "schedules.keep": "Keep";
+    readonly "schedules.actionFailed": "That did not work.";
+    readonly "schedules.onceAt": "Once at {{value1}}";
+    readonly "schedules.everyNDays": "Every {{value1}} days";
+    readonly "schedules.everyDay": "Every day";
+    readonly "schedules.cronEveryMinute": "Every minute";
+    readonly "schedules.cronEveryNMinutes": "Every {{value1}} minutes";
+    readonly "schedules.cronHourlyAt": "Every hour at :{{value1}}";
+    readonly "schedules.cronEveryNHoursAt": "Every {{value1}} hours at :{{value2}}";
+    readonly "schedules.cronDailyAt": "Every day at {{value1}}";
+    readonly "schedules.cronWeekdaysAt": "Weekdays at {{value1}}";
+    readonly "schedules.cronWeeklyAt": "Every {{value1}} at {{value2}}";
+    readonly "schedules.cronMonthlyAt": "Monthly on day {{value1}} at {{value2}}";
+    readonly "schedules.cronYearlyAt": "Yearly on Jan 1 at {{value1}}";
+    readonly "schedules.cronCustom": "Cron {{value1}}";
+    readonly "schedules.inZone": "{{value1}} ({{value2}})";
+    readonly "schedules.createTitle": "New schedule";
+    readonly "schedules.createDescription": "It runs on the device that holds its thread.";
+    readonly "schedules.device": "Device";
+    readonly "schedules.deviceOfflineOption": "{{value1}} (offline)";
+    readonly "schedules.thread": "Thread";
+    readonly "schedules.chooseThread": "Choose a thread";
+    readonly "schedules.noThreads": "No open threads on this device.";
+    readonly "schedules.loadingThreads": "Loading threads…";
+    readonly "schedules.threadsFailed": "Could not read this device's threads.";
+    readonly "schedules.name": "Name";
+    readonly "schedules.action": "Action";
+    readonly "schedules.actionPrompt": "Wake the thread";
+    readonly "schedules.actionInbox": "Inbox notice";
+    readonly "schedules.actionPromptHint": "Sends this prompt to the thread; it waits for a running turn to finish.";
+    readonly "schedules.actionInboxHint": "Leaves a notice in the thread's inbox without starting a turn.";
+    readonly "schedules.promptText": "Prompt";
+    readonly "schedules.inboxSubject": "Subject";
+    readonly "schedules.inboxText": "Message";
+    readonly "schedules.when": "When";
+    readonly "schedules.sectionWhat": "What to do";
+    readonly "schedules.sectionWhere": "Where";
+    readonly "schedules.sectionWhen": "When";
+    readonly "schedules.kindDaily": "Daily";
+    readonly "schedules.kindWeekly": "Weekly";
+    readonly "schedules.kindInterval": "Interval";
+    readonly "schedules.kindAt": "Once";
+    readonly "schedules.kindCron": "Cron";
+    readonly "schedules.time": "Time";
+    readonly "schedules.weekdaysOnly": "Weekdays only";
+    readonly "schedules.weekdaysLabel": "Days of week";
+    readonly "schedules.filterThreads": "Filter threads…";
+    readonly "schedules.noMatchingThreads": "No matching threads";
+    readonly "schedules.summaryTitle": "Summary";
+    readonly "schedules.summaryPrompt": "{{value1}} — wake “{{value2}}”";
+    readonly "schedules.summaryPromptNoThread": "{{value1}} — wake thread";
+    readonly "schedules.summaryInbox": "{{value1}} — notify “{{value2}}”";
+    readonly "schedules.summaryInboxNoThread": "{{value1}} — send inbox notice";
+    readonly "schedules.summaryWeekdaysAt": "Every weekday at {{value1}}";
+    readonly "schedules.every": "Every";
+    readonly "schedules.unitMinutes": "minutes";
+    readonly "schedules.unitHours": "hours";
+    readonly "schedules.unitDays": "days";
+    readonly "schedules.unit": "Unit";
+    readonly "schedules.atLabel": "Date and time";
+    readonly "schedules.cronExpression": "Cron expression";
+    readonly "schedules.cronHint": "Five fields: minute, hour, day of month, month, day of week. Example: 30 9 * * MON-FRI.";
+    readonly "schedules.timeZone": "Time zone";
+    readonly "schedules.nextRuns": "Next 5 runs";
+    readonly "schedules.previewing": "Checking…";
+    readonly "schedules.previewEmpty": "Choose a thread and fill in the rule to see its next runs.";
+    readonly "schedules.pinAfterCreate": "Pin after creating";
+    readonly "schedules.create": "Create";
+    readonly "schedules.creating": "Creating…";
+    readonly "schedules.cancelForm": "Cancel";
+    readonly "schedules.discardTitle": "Discard this schedule?";
+    readonly "schedules.discardBody": "What you entered is not saved.";
+    readonly "schedules.discardConfirm": "Discard";
+    readonly "schedules.keepEditing": "Keep editing";
+    readonly "schedules.scopeLabel": "Schedule scope";
+    readonly "schedules.scopeThisThread": "This thread";
+    readonly "schedules.scopeAllDevices": "All devices";
+    readonly "schedules.scopeAllLocal": "All threads";
+    readonly "schedules.threadEmpty": "No schedules for this thread yet";
+    readonly "schedules.threadEmptyHint": "New schedules target this thread by default, or view all {{count}} across your devices.";
+    readonly "schedules.threadEmptyHintLocal": "New schedules target this thread by default, or view all {{count}} on this device.";
+    readonly "schedules.viewAllDevices": "View all devices ({{count}})";
+    readonly "schedules.viewAllLocal": "View all threads ({{count}})";
+    readonly "schedules.menuAttention": "Schedules · needs attention";
+    readonly "schedules.menuFailed": "Schedules · run failed";
+    readonly "schedules.currentThreadTag": "This thread";
     readonly "automation.overview": "Plans and activity";
     readonly "automation.managed": "Agent managed";
     readonly "automation.activeCount": "Active";
@@ -4780,6 +7241,7 @@ declare const en: {
     readonly "automation.historyHelp": "About execution history";
     readonly "automation.everyMinute": "Every minute";
     readonly "automation.everyHour": "Every hour";
+    readonly "automation.cron": "Cron schedule";
     readonly "admin.consoleTitle": "Relay admin";
     readonly "admin.sections": "Admin sections";
     readonly "admin.navOverview": "Overview";
@@ -5216,7 +7678,7 @@ declare const en: {
     readonly "admin.eventPasskeyRemoved": "Removed a passkey";
     readonly "admin.eventShareCreated": "Shared";
     readonly "admin.eventShareRevoked": "Revoked a share";
-    readonly "admin.eventShareApproved": "Share approved with the safety code";
+    readonly "admin.eventShareApproved": "Share approved by its owner";
     readonly "admin.eventSharedAccessLeft": "Left a share";
     readonly "admin.eventRegistrationSubmitted": "Asked to register";
     readonly "admin.eventLoginKeyAdded": "Added password sign-in";
@@ -5820,6 +8282,391 @@ declare const zhCN: {
         one: string;
         other: string;
     };
+    "desktopDevices.readingDevices": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.loadingProgress": string;
+    "desktopDevices.updating": string;
+    "desktopDevices.readingPendingDevices": string;
+    "desktopDevices.cachedUpdatingNote": string;
+    "desktopDevices.emptyRangeHint": string;
+    "desktopDevices.equivalentCost": string;
+    "desktopDevices.succeededRate": string;
+    "desktopDevices.cacheHitRate": string;
+    "desktopDevices.cacheSavedEstimate": string;
+    "desktopDevices.avgTurn": string;
+    "desktopDevices.medianDuration": string;
+    "desktopDevices.outputSpeed": string;
+    "desktopDevices.parentAgentOnly": string;
+    "desktopDevices.tokPerSec": string;
+    "desktopDevices.vsYesterday": string;
+    "desktopDevices.vsPrior7d": string;
+    "desktopDevices.vsPrior30d": string;
+    "desktopDevices.deltaVsPeriod": string;
+    "desktopDevices.groupBy": string;
+    "desktopDevices.groupThread": string;
+    "desktopDevices.groupAgent": string;
+    "desktopDevices.groupFamily": string;
+    "desktopDevices.groupOrigin": string;
+    "desktopDevices.viewMode": string;
+    "desktopDevices.viewTable": string;
+    "desktopDevices.viewMap": string;
+    "desktopDevices.searchBreakdown": string;
+    "desktopDevices.compositionColumn": string;
+    "desktopDevices.lastActivityColumn": string;
+    "desktopDevices.compUncachedInput": string;
+    "desktopDevices.compCacheRead": string;
+    "desktopDevices.compCacheWrite": string;
+    "desktopDevices.compOutput": string;
+    "desktopDevices.compReasoning": string;
+    "desktopDevices.tableHint": string;
+    "desktopDevices.inclDelegates": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.selfUsage": string;
+    "desktopDevices.mainThread": string;
+    "desktopDevices.deletedThreads": string;
+    "desktopDevices.otherThreads": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.openThread": string;
+    "desktopDevices.expandDelegates": string;
+    "desktopDevices.collapseDelegates": string;
+    "desktopDevices.threadDetails": string;
+    "desktopDevices.byTimeBucket": string;
+    "desktopDevices.modelsUsed": string;
+    "desktopDevices.closeDetails": string;
+    "desktopDevices.familyGpt": string;
+    "desktopDevices.familyClaude": string;
+    "desktopDevices.familyGemini": string;
+    "desktopDevices.familyDeepseek": string;
+    "desktopDevices.familyGrok": string;
+    "desktopDevices.familyOther": string;
+    "desktopDevices.dimensionNeedsUpdate": string;
+    "desktopDevices.dimensionAllNeedUpdate": string;
+    "desktopDevices.mixedFleetNotice": string;
+    "desktopDevices.usageMap": string;
+    "desktopDevices.mapSubtitle": string;
+    "desktopDevices.topRanked": string;
+    "desktopDevices.mapHint": string;
+    "desktopDevices.otherCategory": string;
+    "desktopDevices.usageTrends": string;
+    "desktopDevices.trendHourlyTokens": string;
+    "desktopDevices.trendDailyTokens": string;
+    "desktopDevices.trendWeeklyTokens": string;
+    "desktopDevices.trendMonthlyTokens": string;
+    "desktopDevices.trendHourlyCost": string;
+    "desktopDevices.trendDailyCost": string;
+    "desktopDevices.trendWeeklyCost": string;
+    "desktopDevices.trendMonthlyCost": string;
+    "desktopDevices.stackBy": string;
+    "desktopDevices.stackedBy": string;
+    "desktopDevices.cacheHitTrend": string;
+    "desktopDevices.cacheHitFormula": string;
+    "desktopDevices.totalInput": string;
+    "desktopDevices.hitRateColumn": string;
+    "desktopDevices.deltaColumn": string;
+    "desktopDevices.noInput": string;
+    "desktopDevices.viewAsTable": string;
+    "desktopDevices.activeHours": string;
+    "desktopDevices.activeHoursSub": string;
+    "desktopDevices.weekday0": string;
+    "desktopDevices.weekday1": string;
+    "desktopDevices.weekday2": string;
+    "desktopDevices.weekday3": string;
+    "desktopDevices.weekday4": string;
+    "desktopDevices.weekday5": string;
+    "desktopDevices.weekday6": string;
+    "desktopDevices.heatmapLow": string;
+    "desktopDevices.heatmapHigh": string;
+    "desktopDevices.heatmapCellLabel": string;
+    "desktopDevices.efficiencyByModel": string;
+    "desktopDevices.efficiencyNote": string;
+    "desktopDevices.combinedOutputSpeed": string;
+    "desktopDevices.firstTokenTime": string;
+    "desktopDevices.speedSampleDetail": string;
+    "desktopDevices.ttftSampleDetail": string;
+    "desktopDevices.insufficientSpeedSamples": string;
+    "desktopDevices.noMatchingRows": string;
+    "desktopDevices.range1h": string;
+    "desktopDevices.range24h": string;
+    "desktopDevices.range7d": string;
+    "desktopDevices.range30d": string;
+    "desktopDevices.last1hFull": string;
+    "desktopDevices.last24hFull": string;
+    "desktopDevices.last7dFull": string;
+    "desktopDevices.last30dFull": string;
+    "desktopDevices.customRange": string;
+    "desktopDevices.customRangeTitle": string;
+    "desktopDevices.customRangeHint": string;
+    "desktopDevices.customDuration": string;
+    "desktopDevices.customUnit": string;
+    "desktopDevices.unitMinutes": string;
+    "desktopDevices.unitHours": string;
+    "desktopDevices.unitDays": string;
+    "desktopDevices.customLabelMinutes": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.customLabelHours": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.customLabelDays": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.customRangeInvalid": string;
+    "desktopDevices.apply": string;
+    "desktopDevices.cancel": string;
+    "desktopDevices.vsPrior1h": string;
+    "desktopDevices.vsPrior24h": string;
+    "desktopDevices.vsPriorPeriod": string;
+    "desktopDevices.trend5mTokens": string;
+    "desktopDevices.trend5mCost": string;
+    "desktopDevices.trend6hTokens": string;
+    "desktopDevices.trend6hCost": string;
+    "desktopDevices.nowLabel": string;
+    "desktopDevices.partialBucketTag": string;
+    "desktopDevices.partialBucketHint": string;
+    "desktopDevices.activityStripNote": string;
+    "desktopDevices.activityPeak": string;
+    "desktopDevices.activityStripLabel": string;
+    "desktopDevices.rangeFallbackNotice": string;
+    "desktopDevices.staleDevicesSummary": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.staleDevicesMerged": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.showDevices": string;
+    "desktopDevices.hideDevices": string;
+    "desktopDevices.updateDeviceLink": string;
+    "desktopDevices.staleReasonMissingBreakdown": string;
+    "desktopDevices.staleReasonFallback": string;
+    "desktopDevices.kpiNew": string;
+    "desktopDevices.kpiNewHint": string;
+    "desktopDevices.speedDetailsHeading": string;
+    "desktopDevices.tokenDetailsHeading": string;
+    "desktopDevices.prefillSpeed": string;
+    "desktopDevices.decodeSpeed": string;
+    "desktopDevices.notRecorded": string;
+    "desktopDevices.speedSamplesHeading": string;
+    "desktopDevices.speedMeasuredSummary": string;
+    "desktopDevices.speedMeasuredRequests": string;
+    "desktopDevices.speedExcludedSummary": string;
+    "desktopDevices.speedExcludedSubagent": string;
+    "desktopDevices.speedExcludedTools": string;
+    "desktopDevices.speedExcludedUntrusted": string;
+    "desktopDevices.speedExcludedNoSample": string;
+    "desktopDevices.speedBurstExcluded": string;
+    "desktopDevices.speedSubagentTokensExcluded": string;
+    "desktopDevices.speedMethodLabel": string;
+    "desktopDevices.speedMethodParentStreamed": string;
+    "desktopDevices.speedOutputTokensLabel": string;
+    "desktopDevices.expandRowDetails": string;
+    "desktopDevices.collapseRowDetails": string;
+    "desktopDevices.turnOutcomes": string;
+    "desktopDevices.chartLegend": string;
+    "desktopDevices.showAllSeries": string;
+    "desktopDevices.allSeriesHidden": string;
+    "desktopDevices.legendItemToggleHint": string;
+    "desktopDevices.otherContains": string;
+    "desktopDevices.otherContainsMore": string;
+    "desktopDevices.lowSampleTag": string;
+    "desktopDevices.lowSampleHint": string;
+    "desktopDevices.activityBandZero": string;
+    "desktopDevices.activityBandRange": string;
+    "desktopDevices.activityBandSingle": string;
+    "desktopDevices.activityLevelsLegend": string;
+    "desktopDevices.updateAllCount": string;
+    "desktopDevices.updateAll": string;
+    "desktopDevices.updateAllChecking": string;
+    "desktopDevices.updateAllRunning": string;
+    "desktopDevices.updateAllUnavailableNoOnline": string;
+    "desktopDevices.updateAllUnavailableUpToDate": string;
+    "desktopDevices.updateAllUnavailableNoneEligible": string;
+    "desktopDevices.updateAllUnavailableCheckFailed": string;
+    "desktopDevices.updateAllCheckAgain": string;
+    "desktopDevices.updateAllDialogTitle": string;
+    "desktopDevices.updateAllDialogDescription": string;
+    "desktopDevices.updateAllCheckingLatest": string;
+    "desktopDevices.updateAllReadyHeading": string;
+    "desktopDevices.updateAllSelectAll": string;
+    "desktopDevices.updateAllDeselectAll": string;
+    "desktopDevices.updateAllRunningTurns": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.updateAllRunsLast": string;
+    "desktopDevices.updateAllNativeMigration": string;
+    "desktopDevices.updateAllNoneReady": string;
+    "desktopDevices.updateAllCannotUpdateHeading": string;
+    "desktopDevices.updateAllReasonOffline": string;
+    "desktopDevices.updateAllReasonShared": string;
+    "desktopDevices.updateAllReasonProject": string;
+    "desktopDevices.updateAllReasonProjectPlain": string;
+    "desktopDevices.updateAllReasonUpToDate": string;
+    "desktopDevices.updateAllReasonAlreadyUpdating": string;
+    "desktopDevices.updateAllReasonUnmanaged": string;
+    "desktopDevices.updateAllReasonCheckFailed": string;
+    "desktopDevices.updateAllConfirm": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.updateAllPhaseChecking": string;
+    "desktopDevices.updateAllPhaseQueued": string;
+    "desktopDevices.updateAllPhaseQueuedLast": string;
+    "desktopDevices.updateAllPhaseDownloading": string;
+    "desktopDevices.updateAllPhaseDownloadingPlain": string;
+    "desktopDevices.updateAllPhaseRestarting": string;
+    "desktopDevices.updateAllPhaseVerifying": string;
+    "desktopDevices.updateAllPhaseDone": string;
+    "desktopDevices.updateAllPhaseFailed": string;
+    "desktopDevices.updateAllSummaryActive": string;
+    "desktopDevices.updateAllSummaryInProgress": string;
+    "desktopDevices.updateAllSummaryFailedCount": string;
+    "desktopDevices.updateAllSummaryComplete": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.updateAllSummaryPartial": string;
+    "desktopDevices.updateAllRetryFailed": string;
+    "desktopDevices.updateAllDismiss": string;
+    "desktopDevices.updateAllWrongVersion": string;
+    "desktopDevices.updateAllTimeout": string;
+    "desktopDevices.updateAllConcurrencyNote": string;
+    "desktopDevices.speedPartialDeviceCoverage": string;
+    "desktopDevices.speedDeviceCoverage": string;
+    "desktopDevices.speedTurnCoverage": string;
+    "desktopDevices.speedNoDeviceSamplesOlder": string;
+    "desktopDevices.speedDeviceRowMeasured": string;
+    "desktopDevices.speedDeviceRowOlder": string;
+    "desktopDevices.speedDeviceRowNone": string;
+    "desktopDevices.speedDevicesLabel": string;
+    "desktopDevices.priceCoverageDevicesSummary": string;
+    "desktopDevices.pricePartialDevicesSummary": string;
+    "desktopDevices.priceUnpricedTokensInline": string;
+    "desktopDevices.priceReasonOlderDevice": string;
+    "desktopDevices.priceReasonNoCatalog": string;
+    "desktopDevices.priceReasonUnknownModel": string;
+    "desktopDevices.priceReasonPartialUsage": string;
+    "desktopDevices.priceFixHintUpdate": string;
+    "desktopDevices.byDeviceHeading": string;
+    "desktopDevices.byDeviceCount": {
+        one: string;
+        other: string;
+    };
+    "inbox.title": string;
+    "inbox.open": string;
+    "inbox.openWithUnread": {
+        one: string;
+        other: string;
+    };
+    "inbox.chipLabel": {
+        one: string;
+        other: string;
+    };
+    "inbox.close": string;
+    "inbox.refresh": string;
+    "inbox.loadFailed": string;
+    "inbox.actionFailed": string;
+    "inbox.tabActionable": string;
+    "inbox.tabHistory": string;
+    "inbox.emptyActionableTitle": string;
+    "inbox.emptyActionableBody": string;
+    "inbox.emptyHistoryTitle": string;
+    "inbox.emptyHistoryBody": string;
+    "inbox.accept": string;
+    "inbox.decline": string;
+    "inbox.approve": string;
+    "inbox.accepting": string;
+    "inbox.declining": string;
+    "inbox.approving": string;
+    "inbox.finishSetup": string;
+    "inbox.finishingSetup": string;
+    "inbox.signGenesis": string;
+    "inbox.signingGenesis": string;
+    "inbox.openOrg": string;
+    "inbox.openSandbox": string;
+    "inbox.openDevices": string;
+    "inbox.kind.share_invite": string;
+    "inbox.kind.grant_invite": string;
+    "inbox.kind.share_confirm": string;
+    "inbox.kind.org_invite": string;
+    "inbox.kind.org_invite_approve": string;
+    "inbox.kind.org_genesis": string;
+    "inbox.kind.org_admin_invite": string;
+    "inbox.kind.sandbox_invite": string;
+    "inbox.kind.project_approval": string;
+    "inbox.status.pending": string;
+    "inbox.status.accepted": string;
+    "inbox.status.accepted_waiting_approval": string;
+    "inbox.status.approved": string;
+    "inbox.status.enrolled": string;
+    "inbox.status.declined": string;
+    "inbox.status.cancelled": string;
+    "inbox.status.revoked": string;
+    "inbox.status.joined": string;
+    "inbox.orgJoined": string;
+    "inbox.later": string;
+    "inbox.closeNotice": string;
+    "inbox.moreWaiting": {
+        one: string;
+        other: string;
+    };
+    "inbox.status.expired": string;
+    "inbox.status.closed": string;
+    "inbox.shareInviteFrom": string;
+    "inbox.orgInviteFrom": string;
+    "inbox.orgInviteNoActor": string;
+    "inbox.orgInviteAdminFrom": string;
+    "inbox.orgInviteAdminNoActor": string;
+    "inbox.orgInviteApproveFor": string;
+    "inbox.orgInviteApproveAdminFor": string;
+    "inbox.orgGenesisTitle": string;
+    "inbox.orgGenesisBody": string;
+    "inbox.orgAdminInviteFrom": string;
+    "inbox.orgAdminInviteNoActor": string;
+    "inbox.orgAdminInviteBody": string;
+    "inbox.sandboxInviteTitle": string;
+    "inbox.sandboxInviteFrom": string;
+    "inbox.sandboxDeclineTitle": string;
+    "inbox.sandboxDeclineBody": string;
+    "inbox.sandboxProvisionerOffline": string;
+    "inbox.sandboxDeviceOffline": string;
+    "inbox.kind.sandbox_offer": string;
+    "inbox.sandboxOfferTitle": string;
+    "inbox.sandboxOfferBody": string;
+    "inbox.sandboxOfferSize": string;
+    "inbox.sandboxOfferMounts": string;
+    "inbox.sandboxOfferHostOffline": string;
+    "inbox.sandboxOfferFrom": string;
+    "inbox.sandboxOfferAcceptedBy": string;
+    "inbox.sandboxOfferDeclinedBy": string;
+    "inbox.sandboxOfferDeclineTitle": string;
+    "inbox.sandboxOfferDeclineBody": string;
+    "inbox.openDevice": string;
+    "inbox.projectApprovalTitle": string;
+    "inbox.projectApprovalDeclined": string;
+    "inbox.projectApprovalMeta": string;
+    "inbox.projectDeclineConfirmTitle": string;
+    "inbox.projectDeclineConfirmBody": string;
+    "inbox.fromActor": string;
+    "inbox.onDevice": string;
+    "inbox.waitingAdminApproval": string;
+    "inbox.unlockAccountHint": string;
+    "inbox.shareStartedTitle": string;
+    "inbox.shareAcceptedBy": string;
+    "inbox.shareDeclinedBy": string;
+    "inbox.orgAdminInviteAnswered": string;
+    "inbox.accessRead": string;
+    "inbox.accessControl": string;
     "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
     "tour.openWorkspaces": "前往工作区";
     "tour.openDevices": "前往设备管理";
@@ -5882,7 +8729,7 @@ declare const zhCN: {
     "tour.devices.list.title": "打开工作区";
     "tour.devices.list.body": "工作区是 Agent 读写文件、运行命令的项目目录。点击进入它的对话；⋯ 可固定、重命名或从列表移除。";
     "tour.devices.add.title": "添加工作区";
-    "tour.devices.add.body": "点击 + 打开创建页。";
+    "tour.devices.add.body": "点击 + 打开添加工作区窗口。";
     "tour.devices.source.title": "选择来源";
     "tour.devices.source.body": "在默认根目录下新建文件夹、登记已有路径，或克隆 Git 仓库。";
     "tour.devices.form.title": "提交后才会创建";
@@ -5912,8 +8759,8 @@ declare const zhCN: {
     "tour.threads.stop.body": "Agent 工作时，这个按钮停止当前回合，已生成的内容会保留。运行中再发消息会插入当前回合。";
     "tour.threads.stop.prereq": "先发送一条消息：Agent 运行时，它会出现在「发送」的位置。";
     "tour.threads.quote.title": "引用回复";
-    "tour.threads.quote.body": "选中回复里的一段文字，会出现「引用」，点它把这段带进输入框，Agent 会知道你指的是哪句。";
-    "tour.threads.quotePill.body": "点「引用」：这段文字会作为引用加到输入框末尾，可以继续补充你的问题。";
+    "tour.threads.quote.body": "选中回复里的一段文字，会出现「添加到对话」，把这段带进输入框，Agent 会知道你指的是哪句。";
+    "tour.threads.quotePill.body": "点「添加到对话」：这段文字会作为引用插到输入框里光标所在处，可以给它写批注，再补充你的问题。";
     "tour.threads.search.title": "查找历史消息";
     "tour.threads.search.body": "在当前对话的历史中搜索，向上滚动查看完整记录。";
     "tour.terminal.open.title": "打开终端";
@@ -5993,11 +8840,11 @@ declare const zhCN: {
     "tour.sharing.access.title": "给什么权限";
     "tour.sharing.access.body": "「只读」只能看；「协作者」可以发消息、停止回合。文件可以不给、只读或读写。共享出去的权限都不包含终端。";
     "tour.sharing.submit.title": "确认共享";
-    "tour.sharing.submit.body": "在样例里提交只会记在这个页面。真实共享要等你核对对方的安全码后才生效，之后可随时修改或撤销。";
+    "tour.sharing.submit.body": "在示例中，提交只停留在这个页面。真正的共享在对方接受后立即生效；你随时可以修改或撤销。";
     "tour.sharing.elsewhere.title": "其他共享方式";
     "tour.sharing.elsewhere.body": "链接按钮生成只读网页，不需要对方有账号；工作区列表的 ⋯ 可共享整个工作区，设备页可共享整台设备，别人共享给你的在设备页的「共享」里。共享需要 Relay 模式。";
     "tour.more.automation.title": "自动化（只读）";
-    "tour.more.automation.body": "查看 Agent 通过 CLI 创建的计划与触发器（例如每晚跑测试）及其用量。自动化由 Agent 管理，这里只显示状态。";
+    "tour.more.automation.body": "查看 Agent 通过 CLI 创建的计划与触发器（例如每晚跑测试）及其用量。需要新建、暂停或管理定时任务时，可从右侧线程侧栏切到「定时任务」。";
     "tour.more.subagents.title": "子智能体";
     "tour.more.subagents.body": "Harness 自带的子智能体（例如 Codex、Claude 的后台任务）列在这里，可查看它们做了什么。";
     "tour.more.subagents.prereq": "Agent 启动子智能体后会出现在这里。";
@@ -6005,6 +8852,42 @@ declare const zhCN: {
     "tour.more.notifications.body": "Agent 完成、出错或等你回复时，这里会提醒；在 设置 里可以开启系统通知。";
     "tour.more.finish.title": "教程结束";
     "tour.more.finish.body": "关闭教程会回到你原来的页面，样例设备的改动随之丢弃。随时可以从「使用教程」重看任意一章。";
+    "tour.sample.mainTitle": "重构登录流程";
+    "tour.sample.helperTitle": "补充单元测试";
+    "tour.sample.docsTitle": "更新文档首页";
+    "tour.sample.helperReport": "已在 tests/login.test.ts 补充 2 个用例：服务端 500 会重试一次；401 不重试直接报错。vitest 全部通过（3 passed）。";
+    "tour.sample.mainPrompt": "登录接口偶尔返回 500。帮我重构 src/auth/login.ts，让它遇到服务端错误时重试；再开一个 Agent 去补单元测试，测完告诉我结果。";
+    "tour.sample.helperTask": "为 src/auth/login.ts 的重试逻辑补单元测试：500 重试一次，4xx 不重试。完成后汇报。";
+    "tour.sample.readCurrentCode": "先看现在的登录实现。";
+    "tour.sample.handedOff": "已把测试交给「补充单元测试」线程，它结束时会唤醒我。";
+    "tour.sample.checkReport": "先自己跑一遍测试核实报告。";
+    "tour.sample.mainFinal": "完成了：\n\n- **重构**：`src/auth/login.ts` 遇到 5xx 最多重试 2 次，4xx 直接报错。\n- **测试**：「补充单元测试」线程加了 2 个用例，我核实过，`npm test` 3 项全部通过。\n\n下次可以直接让我“开一个 Agent 去做 X”，它们之间会通过 `pockymoe thread send` 互相发消息。";
+    "tour.sample.helperTaskTitle": "补充登录单元测试";
+    "tour.sample.docsPrompt": "首页加一段“快速开始”。";
+    "tour.sample.docsFinal": "已新增 guide/getting-started.md，并在首页链接过去。";
+    "tour.sample.nightlyTests": "每晚跑测试";
+    "tour.sample.nightlyPrompt": "跑一遍 npm test，失败就修。";
+    "tour.sample.subagentPrompt": "找出所有调用 login() 的地方。";
+    "tour.sample.subagentActivity": "找到 1 处调用：src/app.ts";
+    "tour.sample.agentCommentary": "收到，我先看一下工作区。";
+    "tour.sample.agentReply": "这是教程里的样例 Agent，回复是预先写好的，不会调用真实模型。\n\n你刚才说：「{{prompt}}」。在你自己的设备上，Agent 会在这个工作区里读写文件、运行命令，并像这样边做边汇报。";
+    "tour.sample.unsupported": "教程的样例设备不支持这个操作；在你自己的设备上可以正常使用。";
+    "tour.sample.thatFileAlreadyExists": "文件已存在";
+    "tour.sample.agentBusy": "样例 Agent 还在回复，请等它说完或先停止。";
+    "tour.sample.attachmentsOnly": "（带附件的消息）";
+    "tour.sample.sampleModel": "样例模型";
+    "tour.sample.fasterModel": "更快的样例模型";
+    "tour.sample.sampleHarness": "样例 Harness";
+    "tour.sample.sampleDevice": "样例设备";
+    "tour.sample.importedSession": "导入的会话";
+    "tour.sample.importTitle": "在终端里和 Codex 聊过的会话";
+    "tour.sample.importPreview": "帮我看看为什么构建失败";
+    "tour.sample.terminalWelcome": "这是教程的样例终端，输入 help 查看可用命令。";
+    "tour.sample.terminalHelp": "可用命令：ls, cd, cat, pwd, echo, clear, git status, npm test, pockymoe thread list";
+    "tour.sample.terminalOnlyGitStatus": "样例终端只支持 git status";
+    "tour.sample.terminalOnlyNpmTest": "样例终端只支持 npm test";
+    "tour.sample.terminalOnlyThreadList": "样例终端只支持 pockymoe thread list；Agent 在你的设备上用完整的 pockymoe CLI 互相发消息。";
+    "tour.sample.terminalUnknown": "样例终端里没有这个命令（输入 help 查看）";
     'search.trigger': "搜索线程";
     'search.input': "搜索消息";
     'search.close': "关闭搜索";
@@ -6031,38 +8914,4407 @@ declare const zhCN: {
     'search.assistant': "助手";
     'search.title': "标题";
     'search.localDevice': "本地设备";
-    "workbench.gitOpen": "查看 Git 更改";
+    "environments.dokploy.heading": "Dokploy";
+    "environments.dokploy.stateNotInstalled": "未安装";
+    "environments.dokploy.stateStopped": "已停止";
+    "environments.dokploy.stateRunning": "运行中";
+    "environments.dokploy.stateUnsupported": "版本不兼容";
+    "environments.dokploy.connected": "已连接";
+    "environments.dokploy.notConnected": "未连接";
+    "environments.dokploy.version": "版本 {{value1}}";
+    "environments.dokploy.versionRange": "已验证版本范围：{{value1}}";
+    "environments.dokploy.detectedAt": "本机地址 {{value1}}";
+    "environments.dokploy.dockerUnavailable": "本机 Docker 不可用";
+    "environments.dokploy.dockerReady": "本机 Docker 可用";
+    "environments.dokploy.connectAction": "一键连接";
+    "environments.dokploy.installAction": "安装 Dokploy";
+    "environments.dokploy.updateAction": "更新到 {{value1}}";
+    "environments.dokploy.updateAvailable": "有可用更新（{{value1}}）";
+    "environments.dokploy.notInstalledHint": "未在此设备上检测到 Dokploy。可在 Linux 上一键安装，或在「高级设置」中连接远程实例。";
+    "environments.dokploy.stoppedHint": "此设备已安装 Dokploy，但当前未运行。启动 Dokploy 服务后刷新。";
+    "environments.dokploy.unsupportedHint": "检测到的 Dokploy {{value1}} 不在已验证范围（{{value2}}）内。请先更新至 {{value3}} 再连接。";
+    "environments.dokploy.runningUnconnectedHint": "本机 Dokploy 正在运行。粘贴一次 API 密钥即可自动创建 Pockymoe 专用项目并开始创建持久沙盒。";
+    "environments.dokploy.installTitle": "在此 Linux 设备上安装 Dokploy？";
+    "environments.dokploy.installBody": "将在本机运行官方 Dokploy 安装脚本并在下方显示日志。需要本机 Docker 权限。";
+    "environments.dokploy.installConfirm": "安装 Dokploy";
+    "environments.dokploy.updateTitle": "将本机 Dokploy 更新到 {{value1}}？";
+    "environments.dokploy.updateBody": "将更新本机 Dokploy Swarm 服务至已验证镜像。更新期间，运行中的 Dokploy 服务可能会重启。";
+    "environments.dokploy.updateConfirm": "更新 Dokploy";
+    "environments.dokploy.commandLabel": "执行命令";
+    "environments.dokploy.jobRunning": "正在执行{{value1}}…";
+    "environments.dokploy.jobSucceeded": "{{value1}}已完成。";
+    "environments.dokploy.jobFailed": "{{value1}}失败";
+    "environments.dokploy.jobActionInstall": "安装 Dokploy";
+    "environments.dokploy.jobActionUpdate": "更新 Dokploy";
+    "environments.dokploy.jobActionPullImage": "拉取镜像";
+    "environments.dokploy.jobLogs": "查看日志";
+    "environments.connect.title": "一键连接本机 Dokploy";
+    "environments.connect.subtitle": "检测到地址：{{value1}}";
+    "environments.connect.description": "粘贴一次 Dokploy API 密钥。Pockymoe 会自动查找或创建专用的 Pockymoe 项目，并填入合理的默认设置。";
+    "environments.connect.apiKeyLabel": "Dokploy API 密钥";
+    "environments.connect.apiKeyPlaceholder": "粘贴 API 密钥";
+    "environments.connect.apiKeyHint": "仅写入。不会再次显示，也不会保存在浏览器中。";
+    "environments.connect.createKeyLink": "去 Dokploy 创建";
+    "environments.connect.submit": "连接";
+    "environments.connect.connecting": "连接中…";
+    "environments.advanced.heading": "高级设置";
+    "environments.advanced.summary": "远程 Dokploy 地址、沙盒镜像、允许挂载根目录与设备资源预算。";
+    "environments.advanced.imageLabel": "沙盒镜像";
+    "environments.advanced.imagePulled": "本地已拉取";
+    "environments.advanced.imageNotPulled": "本地未拉取";
+    "environments.advanced.pullImage": "拉取";
+    "environments.advanced.pulling": "拉取中…";
+    "environments.advanced.pullTitle": "拉取沙盒镜像？";
+    "environments.advanced.pullBody": "将使用本机 Docker 拉取 {{value1}}。";
+    "environments.advanced.addManual": "手动添加连接";
+    "environments.create.nameLabel": "名称（可选）";
+    "environments.create.cpuLabel": "CPU（核）";
+    "environments.create.memoryLabel": "内存（GiB）";
+    "environments.create.defaultPlaceholder": "默认 {{value1}}";
+    "environments.create.limitsInvalid": "CPU 和内存请填正数，或留空使用默认值。";
+    "environments.create.mountsLabel": "映射目录";
+    "environments.create.addDirectory": "添加目录";
+    "environments.create.directoryPlaceholder": "/绝对路径/目录";
+    "environments.create.removeDirectory": "移除目录";
+    "environments.create.mountReadOnly": "只读";
+    "environments.create.mountReadWrite": "读写";
+    "environments.create.mountModeLabel": "{{value1}} 的读写模式";
+    "environments.create.pathChecking": "正在校验目录…";
+    "environments.create.pathExists": "目录存在且允许挂载。";
+    "environments.create.pathNotFound": "此设备上不存在该目录。";
+    "environments.create.pathNotDirectory": "该路径不是目录。";
+    "environments.create.pathForbidden": "受保护路径，不能挂载到沙盒。";
+    "environments.create.pathInvalid": "请输入绝对目录路径。";
+    "environments.create.pathOutsideRoots": "不在允许挂载的根目录内。";
+    "environments.create.allowRootAction": "允许此目录";
+    "environments.create.allowRootTitle": "允许挂载此目录？";
+    "environments.create.allowRootBody": "将把 {{value1}} 加入此连接的允许挂载根目录，之后此设备上的沙盒可以挂载其下的目录。";
+    "environments.create.allowRootConfirm": "允许此目录";
+    "environments.create.signInLabel": "登录状态映射（可选）";
+    "environments.create.signInHint": "仅显示本机已安装的工具。直接绑定挂载原登录文件，不复制密钥内容。";
+    "environments.create.signInEmpty": "未在此设备上检测到已安装的工具登录状态。";
+    "environments.create.signInNotSignedIn": "已安装，未检测到登录文件";
+    "environments.create.signInKeyring": "使用系统钥匙串存储登录态，不支持目录映射";
+    "environments.create.signInAntigravityKeyring": "使用系统钥匙串存储登录态。在「设置 → Harness → Google Antigravity」开启文件存储后即可挂载。";
+    "environments.create.signInNotInImage": "未预装在默认镜像中";
+    "environments.create.signInReadOnlyTag": "只读";
+    "environments.create.signInReadWriteTag": "读写";
+    "environments.create.signInDefaultRo": "默认只读（会话写入容器内）";
+    "environments.create.signInDefaultRw": "默认读写（工具会在此目录写入会话）";
+    "environments.create.signInSshTitle": "Git 用的 SSH 密钥";
+    "environments.create.signInSshNote": "沙盒里的智能体可以读取并复制这把密钥，建议使用专用的部署密钥。Git 只用这把密钥，新主机记在沙盒内。带口令的密钥会被拒绝。";
+    "environments.create.signInSshMissing": "~/.ssh 中没有 SSH 密钥";
+    "environments.create.signInSshUnusable": "~/.ssh 中没有可用的 SSH 密钥";
+    "environments.create.signInSshUnusableKey": "{{value1}} 无法挂载";
+    "environments.create.signInSshKeyLabel": "SSH 密钥";
+    "environments.create.submit": "创建";
+    "environments.create.creating": "创建中…";
+    "environments.card.signInBadge": "挂载了 {{value1}} 登录";
+    "environments.card.extraMounts": "附加映射目录";
+    "environments.card.signInMounts": "挂载的登录态";
+    "environments.sandbox.heading": "持久沙盒";
+    "environments.sandbox.newAction": "新建持久沙盒";
+    "environments.sandbox.empty": "还没有持久沙盒。可在此新建独立 Linux 沙盒，或运行 pockymoe sandbox create。";
+    "environments.sandbox.createTitle": "新建持久沙盒";
+    "environments.sandbox.createSubtitle": "由 Dokploy 管理的持久独立 Linux 容器，内置独立 Pockymoe 实例。宿主机 Supervisor 重启或升级不会中断或重建。";
+    "environments.sandbox.connectionLabel": "Dokploy 连接";
+    "environments.sandbox.namePlaceholder": "例如 dev-box";
+    "environments.sandbox.sizeLabel": "规格";
+    "environments.sandbox.sizeCustom": "自定义";
+    "environments.sandbox.profileLabel": "权限配置";
+    "environments.sandbox.profileStandard": "标准开发 · 允许 sudo";
+    "environments.sandbox.profileStandardHint": "默认以 UID 1000 运行，容器内可无限制使用 sudo 并持久安装软件包（不使用 --privileged）。";
+    "environments.sandbox.profileLocked": "锁定 · 只读";
+    "environments.sandbox.profileLockedHint": "只读根文件系统并启用 no-new-privileges（自动禁用 sudo）。";
+    "environments.sandbox.allowTunLabel": "允许虚拟网卡（TUN / Tailscale）";
+    "environments.sandbox.allowTunHint": "添加 NET_ADMIN 与 /dev/net/tun（不使用 --privileged），支持原生 Tailscale 或 WireGuard。仅标准开发配置可用。";
+    "environments.sandbox.relaySectionLabel": "Relay 设备注册（可选）";
+    "environments.sandbox.relaySectionHint": "粘贴「设备 → 添加设备」显示的命令（你的或朋友的账号都可以），沙盒启动后作为该账号的设备接入 Relay。";
+    "environments.sandbox.relayCommandLabel": "添加设备命令";
+    "environments.sandbox.relayCommandPlaceholder": "粘贴「添加设备」显示的命令…";
+    "environments.sandbox.startImmediately": "创建后启动";
+    "environments.sandbox.remoteMountsDisabled": "宿主机目录与登录态挂载仅支持本机 Dokploy 连接。";
+    "environments.sandbox.badgeStandard": "标准开发 · sudo";
+    "environments.sandbox.badgeLocked": "锁定";
+    "environments.sandbox.badgeTun": "TUN";
+    "environments.sandbox.badgeOrg": "组织沙盒";
+    "environments.sandbox.badgeStandalone": "独立沙盒";
+    "environments.sandbox.badgeRelay": "已配置 Relay";
+    "environments.sandbox.badgeLocal": "仅本地";
+    "environments.sandbox.deleteTitle": "删除持久沙盒 {{value1}}？";
+    "environments.sandbox.deleteBody": "将停止并移除 Dokploy 容器以及状态卷和工作卷（不会删除宿主机挂载目录）。此操作无法撤销。";
+    "environments.sandbox.deleteConfirm": "删除沙盒";
+    "environments.sandbox.rebuildTitle": "重建持久沙盒 {{value1}}？";
+    "environments.sandbox.rebuildBody": "将按镜像重新创建容器，同时保留状态卷和工作卷；容器内正在运行的进程会停止。";
+    "environments.sandbox.rebuildConfirm": "重建";
+    "environments.sandbox.volumesLabel": "持久卷";
+    "environments.sandbox.persistentNote": "独立持久容器，宿主机 Supervisor 重启不会中断。";
+    "environments.sandbox.sizeLine": "{{cpu}} 核 · {{memory}} GiB";
+    "environments.sandbox.diskNote": "持久卷没有磁盘硬配额，使用 Dokploy 主机的可用空间。";
+    "environments.sandbox.mountsHint": "挂载到沙盒内相同的绝对路径，只能来自此连接允许的根目录。";
+    "environments.sandbox.relayParsed": "将作为设备接入 {{value1}}";
+    "environments.sandbox.relayParsedBound": "将作为设备接入 {{value1}}，并绑定账号密钥";
+    "environments.sandbox.relayCommandInvalid": "无法识别。请粘贴「添加设备」显示的完整命令。";
+    "environments.join.label": "接入账号";
+    "environments.join.mine": "我的账号";
+    "environments.join.friend": "朋友的账号";
+    "environments.join.none": "不接入";
+    "environments.join.mineNote": "首次启动后出现在你的设备里。";
+    "environments.join.noneNote": "接入账号前，谁都打不开它。";
+    "environments.join.pasteToggle": "改为粘贴「添加设备」命令";
+    "environments.join.friendLabel": "朋友的用户名";
+    "environments.join.friendPlaceholder": "用户名";
+    "environments.join.friendChecking": "正在查找…";
+    "environments.join.friendFound": "将成为 {{value1}} 的设备";
+    "environments.join.friendHost": "沙盒运行在这台电脑（{{value1}}）上，由你启动、停止和删除。{{value2}} 会在收件箱里看到这些并接受，接受后它才启动。";
+    "environments.join.someone": "朋友";
+    "environments.join.friendMounts": "朋友的智能体能读取你在这里加入的登录和目录。默认都不勾选，只加你确实要共享的。";
+    "environments.join.startsOnAccept": "对方接受后启动。";
+    "environments.join.offering": "正在发送邀请…";
+    "environments.friend.waiting": "等待 {{value1}} 接受";
+    "environments.friend.declined": "{{value1}} 已拒绝";
+    "environments.friend.accepted": "{{value1}} 的设备";
+    "environments.friend.cancelled": "邀请已撤回";
+    "environments.friend.withdraw": "撤回邀请";
+    "environments.friend.withdrawTitle": "撤回给 {{value1}} 的邀请？";
+    "environments.friend.withdrawBody": "沙盒留在这里，停止且仅本机可用；之后可以在本机启动或删除。";
+    "environments.friend.error.account_not_found": "没有这个用户名的账号。";
+    "environments.friend.error.account_key_missing": "该账号还没有设置账号密钥。";
+    "environments.friend.error.account_is_self": "这是你自己，请选「我的账号」。";
+    "environments.friend.error.sandbox_offer_exists": "这个沙盒已经发出过邀请。";
+    "environments.friend.error.sandbox_offer_limit": "等待中的邀请太多，请先撤回一些。";
+    "environments.friend.error.sandbox_offer_closed": "这个邀请已经回复或撤回。";
+    "environments.friend.error.sandbox_offer_not_found": "这个邀请已不存在。";
+    "environments.friend.error.sandbox_offer_account_mismatch": "沙盒等的是另一个账号密钥，请对方重新邀请。";
+    "environments.friend.error.sandbox_offer_unavailable": "这个沙盒已经运行过，不能再接入账号。";
+    "environments.friend.error.sandbox_waiting_for_friend": "朋友接受后才会启动。";
+    "projects.title": string | {
+        one: string;
+        other: string;
+    };
+    "projects.pageTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.addToProject": string | {
+        one: string;
+        other: string;
+    };
+    "projects.attachTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.changeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.project": string | {
+        one: string;
+        other: string;
+    };
+    "projects.chooseProject": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noProjects": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scope": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeWorkspaces": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeWorkspace": string | {
+        one: string;
+        other: string;
+    };
+    "projects.scopeOneWorkspace": string | {
+        one: string;
+        other: string;
+    };
+    "projects.workspacesHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noWorkspaces": string | {
+        one: string;
+        other: string;
+    };
+    "projects.workspacesOffline": string | {
+        one: string;
+        other: string;
+    };
+    "projects.ceiling": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadAccess": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadControl": string | {
+        one: string;
+        other: string;
+    };
+    "projects.workspaceAccess": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesWrite": string | {
+        one: string;
+        other: string;
+    };
+    "projects.filesPart": string | {
+        one: string;
+        other: string;
+    };
+    "projects.canCreateThreads": string | {
+        one: string;
+        other: string;
+    };
+    "projects.canCreateShort": string | {
+        one: string;
+        other: string;
+    };
+    "projects.canCreateNeedsControl": string | {
+        one: string;
+        other: string;
+    };
+    "projects.requireApproval": string | {
+        one: string;
+        other: string;
+    };
+    "projects.requireApprovalHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiry": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiryNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiryKeep": string | {
+        one: string;
+        other: string;
+    };
+    "projects.expiryDays": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review": string | {
+        one: string;
+        other: string;
+    };
+    "projects.reviewTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.back": string | {
+        one: string;
+        other: string;
+    };
+    "projects.signAndAttach": string | {
+        one: string;
+        other: string;
+    };
+    "projects.signAndSave": string | {
+        one: string;
+        other: string;
+    };
+    "projects.openDeviceSettings": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.who": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whoCount": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whatRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whatControl": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whatCreate": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.whereDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.filesNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.filesRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.filesWrite": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.trust": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.noAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.approvalOn": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.approvalOff": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.rules": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.control": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.oneOrg": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.expiry": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.noExpiry": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.unbound": string | {
+        one: string;
+        other: string;
+    };
+    "projects.review.reapprove": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.membersOf": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noMembersYet": string | {
+        one: string;
+        other: string;
+    };
+    "projects.approvalRequired": string | {
+        one: string;
+        other: string;
+    };
+    "projects.endsAt": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.owner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.live": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.pending": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.signer": string | {
+        one: string;
+        other: string;
+    };
+    "projects.memberState.none": string | {
+        one: string;
+        other: string;
+    };
+    "projects.approve": string | {
+        one: string;
+        other: string;
+    };
+    "projects.approveAll": string | {
+        one: string;
+        other: string;
+    };
+    "projects.cannotApprove": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.live": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.revoked": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.expired": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.closed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.status.disabled": string | {
+        one: string;
+        other: string;
+    };
+    "projects.ended": string | {
+        one: string;
+        other: string;
+    };
+    "projects.openProject": string | {
+        one: string;
+        other: string;
+    };
+    "projects.changeMenu": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detachMenu": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detach": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detachTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.detachBody": string | {
+        one: string;
+        other: string;
+    };
+    "projects.adminDetachTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.adminDetachBody": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceMissing": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceDifferent": string | {
+        one: string;
+        other: string;
+    };
+    "projects.deviceLeftover": string | {
+        one: string;
+        other: string;
+    };
+    "projects.install": string | {
+        one: string;
+        other: string;
+    };
+    "projects.removeFromDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkText": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkBranchRelay": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkBranchOther": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkSignedByFormer": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkFollow": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkFollowTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkFollowBody": string | {
+        one: string;
+        other: string;
+    };
+    "projects.forkNoEvidence": string | {
+        one: string;
+        other: string;
+    };
+    "projects.switcherVia": string | {
+        one: string;
+        other: string;
+    };
+    "projects.switcherProjects": string | {
+        one: string;
+        other: string;
+    };
+    "projects.switcherProjectsCount": string | {
+        one: string;
+        other: string;
+    };
+    "projects.throughProjects": string | {
+        one: string;
+        other: string;
+    };
+    "projects.via": string | {
+        one: string;
+        other: string;
+    };
+    "projects.ownedBy": string | {
+        one: string;
+        other: string;
+    };
+    "projects.yourDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.yourAccess": string | {
+        one: string;
+        other: string;
+    };
+    "projects.waitingForOwner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.pageLead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.devices": string | {
+        one: string;
+        other: string;
+    };
+    "projects.devicesHidden": string | {
+        one: string;
+        other: string;
+    };
+    "projects.noDevices": string | {
+        one: string;
+        other: string;
+    };
+    "projects.attachHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.manageOnDevice": string | {
+        one: string;
+        other: string;
+    };
+    "projects.manageMembers": string | {
+        one: string;
+        other: string;
+    };
+    "projects.projectMissing": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadBadgeMember": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadBadgeOwner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.notifyAdded": string | {
+        one: string;
+        other: string;
+    };
+    "projects.notifySelf": string | {
+        one: string;
+        other: string;
+    };
+    "projects.notifyApproval": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_update_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_in_other_org": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_fork": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_frozen": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.already_attached": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_limit": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_exists": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_revoked": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_wrong_owner": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_wrong_device": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.attachment_expired": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.roster_pin_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.roster_below_pin": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.owner_approval_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.certificate_unknown": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.certificate_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_offline": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.device_refused": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.deviceRefusedRolledBack": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.chain_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_closed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.project_closed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.project_member_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.browser_registration_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.owner_required": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.owner_key_changed": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.org_not_member": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.nothing_to_approve": string | {
+        one: string;
+        other: string;
+    };
+    "projects.error.nothing_to_attach": string | {
+        one: string;
+        other: string;
+    };
+    "projects.messaging": string | {
+        one: string;
+        other: string;
+    };
+    "projects.messagingLead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelsNone": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelBoth": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelSends": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelReceives": string | {
+        one: string;
+        other: string;
+    };
+    "projects.channelNoReplies": string | {
+        one: string;
+        other: string;
+    };
+    "projects.threadsHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.manageChannels": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailTitle": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailLead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailBadge": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailShort": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailFrom": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailVerified": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailUnverified": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailUnverifiedHint": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailUnread": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailRead": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailHandled": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailQuestion": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailResult": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailStatus": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailInReplyTo": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailReplyTo": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailCopyReplyTo": string | {
+        one: string;
+        other: string;
+    };
+    "projects.mailClose": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareOption": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareOptionHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareUnprotected": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareUpdateDevice": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareChecking": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareDetail": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.shareDetailYes": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.reviewOwnProfile": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.reviewYes": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.reviewNo": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.securityBoundary": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.stateActive": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.stateDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.stateKeyMismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.keyMismatchHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.created": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.lastUsed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.neverUsed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.conversations": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signIns": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInsNone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.homeGithubCli": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.homeSsh": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.size": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMenu": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteBody": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteBodyLive": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.delete": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleted": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.loadFailed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetup": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupLead": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupLinux": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupNone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.mySetupOffline": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMine": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMineTitle": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMineBody": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deleteMineConfirm": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.deletedMine": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInGemini": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInUnsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.signInUnavailable": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.unavailableTag": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.sshHint": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.githubTokenNote": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ghNotInstalled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.replaceKeyBody": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.statusUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipYours": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipNamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipSomeone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipTitleYours": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipTitleNamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.chipTitleSomeone": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerNotice": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.holderOnOwnerNotice": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDeleted": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyMismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.ownerNoticeUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDisabledUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyDeletedUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyMismatchUnnamed": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.readOnlyMineDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_launch_unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_harness_unsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_key_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_busy": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_enabled": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_not_found": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_required": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_host_unsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_connection_refused": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.profile_sign_in_unsupported": string | {
+        one: string;
+        other: string;
+    };
+    "profiles.error.device_unprotected": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.tab": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deviceTab": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sandbox": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deviceLabel": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.backToSandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.new": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.newTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.emptyAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.emptyMember": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.endedSection": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colName": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colAssignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colState": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colSize": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.colProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.openMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.unassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupPending": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerOwner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerLineOnline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerLineOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noProvisionerShort": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noProvisionerAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noProvisionerMember": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.yourDevices": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.theProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisionerMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisionerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisionerBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.localAuthority": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateCreating": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateStopped": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateStarting": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateRunning": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateStopping": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateError": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateClosed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateDeleted": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stateTokenPending": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.preset.small": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.preset.medium": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.preset.large": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sizeLabel": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sizeNone": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionState": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionAssignment": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionSignIns": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sectionGit": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.start": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.starting": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stop": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.stopping": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuildMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuild": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuildTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.rebuildBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.delete": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closeMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.close": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closeBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.closedDataKept": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteDataMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteData": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteDataTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.deleteDataBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerOfflineAction": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.awaitingTokenAction": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.redeliverToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.provisionerLater": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.missingOnProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sendToProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.openDevicePage": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.assignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.newAssignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.createdBy": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.revision": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffs": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffsFrozen": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassignMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.activity": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.auditSystem": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.created": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.record": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.reassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.handoff_fork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.token_delivered": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.token_redelivered": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.deleted": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.enrolled": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.start": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.stop": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.rebuild": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.update": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.delete": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.state": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.audit.failed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signedIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signInNeeded": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signInUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noHarnesses": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.statusUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signInsAdminHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.needsSetupFirst": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sandboxOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubCli": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentity": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentitySet": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentityMissing": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitCredentials": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitNoCredentials": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repositoryCount": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credGithubCli": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credSsh": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credHelper": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.credSavedToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitName": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitEmail": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.gitIdentityInvalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.save": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.saved": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghActive": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghInactive": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghNone": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghSignIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.ghNotInstalled": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubTokenToggle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubHost": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.githubTokenNote": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.saveToken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sshTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sshNone": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.generateKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKeyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKeyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.replaceKeyBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.copyPublicKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.sshHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyLabel": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyFile": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyNote": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importingKey": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.keyImported": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyTooLarge": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyUnreadable": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importKeyUpdateDevice": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importReplaceBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importReplaceBodyUnknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscardTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscardBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.importDiscard": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repositoriesTruncated": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoUnreadable": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoNoUpstream": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoAheadBehind": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repoDirty": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupBanner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.awaitingSetup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.finishSetup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.finishingSetup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupProvisionerOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.setupSandboxOffline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reinstallTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reinstallBody": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reinstallConfirm": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.name": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.chooseAssignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.needsConfirmation": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.assigneeHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.size": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.projects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noOpenProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.accessIn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.accessView": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.accessWork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.canCreateThreads": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.canCreateNeedsWork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.requireApproval": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.image": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageInvalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndCreate": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.progress.relay": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.progress.sign": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.progress.provisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.createdWaiting": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.createdProvisionerLater": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.done": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassignTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.handOffHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.keepRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.keepRepositoriesWarning": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndReassign": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndHandOff": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.reassignedProvisionerLater": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.who": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.noProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectView": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectWork": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectWorkCreate": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.projectApproval": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.size": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.image": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.admins": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.setup": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.reassignWho": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.fresh": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.dropRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.keepRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.reassignAccess": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.handOffAccess": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designateWho": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designateAlwaysOn": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designatePurpose": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.designateReplaces": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.useForOrg": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.useForSandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.designateTitle": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.organization": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.alreadyProvisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.signAndDesignate": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.thisDevice": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.purposeTag": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.name_taken": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.assignee_unconfirmed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.reauthentication_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.signer_not_caller": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_device_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.attachment_exists": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_assignee_not_member": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_record_stale": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_record_conflict": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_handoffs_frozen": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_handoff_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_history_full": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.org_revoked": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_unassigned": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.device_update_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.device_in_other_org": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_stale": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.revocation_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_not_found": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_inactive": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_awaiting_token": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_provider_error": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_provider_error_detail": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_forbidden": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.enrollment_missing": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.connection_not_found": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.connection_not_for_sandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_in_use": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_device": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_exists": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_revocation_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.no_provisioner": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_untrusted": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.provisioner_offline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.not_assignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.handoff_target_unknown": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.encryption_required": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.ssh_key_exists": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.ssh_key_passphrase": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.enrollment_failed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_offline": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.account_missing": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.noShares": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.removeThroughSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.projectsHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.repositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.startFresh": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.startFreshHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageRepositories": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageRepositoriesHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.imageRepositoriesInvalid": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_image_not_allowed": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.rate_limited": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_image_not_in_record": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.error.sandbox_container": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.connectionManaged": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.cappedByConnection": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.workspaceInherited": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.previousAssignee": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.baseUnverified": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.baseNoProjects": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.baseSize": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profile": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileStandard": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileLocked": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileStandardHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.profileLockedHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.allowTun": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.allowTunHint": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.badgeStandard": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.badgeLocked": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.badgeTun": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.profileStandard": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.profileStandardTun": string | {
+        one: string;
+        other: string;
+    };
+    "sandboxes.review.profileLocked": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.title": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.lead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.waitingForYou": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.waitingCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.yourOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.allOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.orgPage": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.unavailable": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.roleAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.roleMember": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.viewer": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.contributor": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.you": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.someone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.aProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateFrozen": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateClosed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateDisabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateAwaitingGenesis": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabActivity": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.signing": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.signAgain": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revoke": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.genesisTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.genesisText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.genesisSign": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationTo": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitedBy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitedByAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationToAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.adminInviteConsent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.acceptedWaiting": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.decline": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.declineTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.declineBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenMember": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenOwners": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenLearnMore": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenNoGrants": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.frozenNoRoster": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pinMismatchTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pinRollbackText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pinMismatchText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.chainInvalidTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.chainInvalidText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closedTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closedText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.disabledTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.disabledText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pendingRevocationsTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.pendingRevocationsText": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.newProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.newProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.renameProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectName": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.create": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.rename": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.renameMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProjectMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closeProjectBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectClosed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.closedProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noProjectsAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.memberCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectMembersHidden": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectEmpty": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.roleIn": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.chooseMember": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.addMemberWho": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.newMemberRole": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.addToProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProjectMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProject": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProjectTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromProjectBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revocationPending": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.signerNotCurrent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.makeAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromOrgMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeFromOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminFromOrgTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeAdminFromOrgLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.whatTheyAdded": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.keepTheirMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.keepTheirMembersHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeTheirMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeTheirMembersHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.resignTheirRevocations": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeMemberTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.removeMemberBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.useNewKey": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.memberKeyChanged": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitations": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteWho": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitePlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteAs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invite": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.inviteSent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationSent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.invitationAccepted": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.approveLeadAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitation": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitationFor": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitationTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.cancelInvitationBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leave": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leaveTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leaveBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.leaveBodyAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activityLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noActivity": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.loadMore": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_enabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_genesis": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_revision": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.roster_fork": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_sent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_accepted": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_declined": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_cancelled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.invitation_approved": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_left": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.member_key_confirmed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_renamed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_self": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_role_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_resigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.project_member_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.revocation_stored": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_detached": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.attachment_approved": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.other": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.failed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.account_key_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.admin_not_member": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_member": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.genesis_signer_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.invitation_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.last_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.member_unconfirmed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.not_an_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_admin_required": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_awaiting_genesis": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_disabled": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_fork": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_frozen": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.project_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.project_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.project_name_taken": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.recipient_account_missing": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.revocation_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.roster_changed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.roster_pin_mismatch": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.roster_below_pin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.stale_certificate": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_signer_not_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.org_bad_signature": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.key_unverified": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.chain_invalid": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.not_admin_here": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.title": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.subtitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.search": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.create": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.createTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.createLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.name": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.firstAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.firstAdminPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.firstAdminNote": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.state": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.stateActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.atRevision": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.members": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.admins": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.membersCell": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.projects": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.invitations": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.revision": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.lastActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.created": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.empty": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.actionsFor": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.disable": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.enable": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.disableTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.disableBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.enableTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.enableBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgsAdmin.footnote": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelsTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelsLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelsMemberLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noChannels": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelProjectA": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelProjectB": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelDirection": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelBoth": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelOneWay": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelBothHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelOneWayHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelSigns": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openChannelSign": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelSummaryBoth": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelSummaryOneWay": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelBothShort": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelOneWayShort": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelRevoked": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelClosed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelNeedsTwo": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.channelSignerNotCurrent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannelMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannelTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannelBody": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.revokeChannel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.endedChannels": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.channel_exists": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.channel_limit": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.channel_same_project": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.adminInviteSent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_admin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.genesis_declined": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.admin_invitation_required": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.device_in_other_org": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.already_attached": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.sandbox_device": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.error.stale_policy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.tabSettings": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.stateActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.deviceCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projectCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevicesSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiMembersSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiProjectsSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitations": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitationsSub": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.noOrgsHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.openOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterNormal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.filterSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.searchPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.editCeilingTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.editCeilingMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.configurePolicyMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.configurePolicyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeMenu": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeBodyOwner": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeBodyAdmin": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.removeConfirm": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.typeDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.typeSandbox": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAllMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAllLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visProjectsLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visMembersLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visAssigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagControl": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagRead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagFilesRead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagFilesWrite": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagCreateThreads": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.tagTerminal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visUnconfigured": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.openDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerYou": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ownerOther": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.scopeLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.terminalWarning": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiDevicesNone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.kpiInvitationsNone": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminal": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalCeilingHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalBlockedByCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.allowTerminalNeedsControl": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.createBlockedByCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.chooseDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.noOwnedDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.initialVisibility": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.visibilityHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.defaultPermissions": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.ceilingSummary": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.selectMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overridesHeading": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overridesHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.addOverride": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overrideDeny": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.overrideCustom": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.savePolicy": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.saveDevice": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.saveCeiling": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.emptyTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.emptyHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.viaOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.throughOrgs": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.switcherViaOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.devices.signerNotCurrent": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.searchPlaceholder": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterAdmins": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.filterPending": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.inviteButton": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.inviteTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.pendingEmpty": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.statusKeyChanged": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.statusActive": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.members.adminInvitation": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.openPage": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.manageMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.hideMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.projects.channelCount": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterAll": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterMembers": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterDevices": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterSandboxes": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.filterProjects": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.activity.noMatches": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_added": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_policy_updated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.org_device_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_created": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_reassigned": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_closed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.sandbox_deleted": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.provisioner_designated": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.provisioner_removed": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.channel_opened": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.audit.channel_revoked": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.infoTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.infoLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.nameLabel": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.saveName": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.saved": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.provisionerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.provisionerLead": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.dangerTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.leaveDescription": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.leaveLastAdminHint": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrg": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgDescription": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgTitle": string | {
+        one: string;
+        other: string;
+    };
+    "orgs.settings.closeOrgBody": string | {
+        one: string;
+        other: string;
+    };
+    "plane.name": string;
+    "plane.description": string;
+    "plane.noDevice": string;
+    "plane.loading": string;
+    "plane.loadFailed": string;
+    "plane.importOffer": string;
+    "plane.importOfferRunning": string;
+    "plane.importButton": string;
+    "plane.importing": string;
+    "plane.importFailed": string;
+    "plane.importTitle": string;
+    "plane.importDescription": string;
+    "plane.import": string;
+    "plane.imported": string;
+    "plane.importedOff": string;
+    "plane.importSkipped": string;
+    "plane.sourceTitle": string;
+    "plane.source.apiRecommended": string;
+    "plane.source.api": string;
+    "plane.source.bridge": string;
+    "plane.source.apiHint": string;
+    "plane.source.bridgeHint": string;
+    "plane.connectionApi": string;
+    "plane.connectionBridge": string;
+    "plane.connectionUnavailable": string;
+    "plane.connectionHint": string;
+    "plane.workspace": string;
+    "plane.workspaceHint": string;
+    "plane.projects": string;
+    "plane.loadProjects": string;
+    "plane.loadingProjects": string;
+    "plane.projectsFailed": string;
+    "plane.projectsAll": string;
+    "plane.projectsSome": string;
+    "plane.apiPollSeconds": string;
+    "plane.apiPollSecondsHint": string;
+    "plane.apiRequestsPerMinute": string;
+    "plane.apiRequestsPerMinuteHint": string;
+    "plane.pollWaitSeconds": string;
+    "plane.pollWaitSecondsHint": string;
+    "plane.maxAttempts": string;
+    "plane.maxAttemptsHint": string;
+    "plane.rules": string;
+    "plane.addRule": string;
+    "plane.noRules": string;
+    "plane.ruleEnabled": string;
+    "plane.onceShort": string;
+    "plane.ruleInvalid": string;
+    "plane.editRule": string;
+    "plane.removeRule": string;
+    "plane.removeRuleTitle": string;
+    "plane.removeRuleDescription": string;
+    "plane.save": string;
+    "plane.saving": string;
+    "plane.saved": string;
+    "plane.saveFailed": string;
+    "plane.unsaved": string;
+    "plane.fixRules": string;
+    "plane.fixNumbers": string;
+    "plane.connect": string;
+    "plane.connectHint": string;
+    "plane.startFrom": string;
+    "plane.startFrom.keep": string;
+    "plane.startFrom.now": string;
+    "plane.startFrom.oldest": string;
+    "plane.startFrom.oldestApi": string;
+    "plane.connectButton": string;
+    "plane.connecting": string;
+    "plane.connectFailed": string;
+    "plane.saveFirst": string;
+    "plane.connected.now": string;
+    "plane.connected.keep": string;
+    "plane.connected.oldest": string;
+    "plane.event.created": string;
+    "plane.event.updated": string;
+    "plane.event.commented": string;
+    "plane.event.commentEdited": string;
+    "plane.mode.inbox": string;
+    "plane.mode.task": string;
+    "plane.mode.inboxHint": string;
+    "plane.mode.taskHint": string;
+    "plane.kind.status": string;
+    "plane.kind.result": string;
+    "plane.kind.question": string;
+    "plane.kind.task": string;
+    "plane.priority.urgent": string;
+    "plane.priority.high": string;
+    "plane.priority.medium": string;
+    "plane.priority.low": string;
+    "plane.priority.none": string;
+    "plane.stateGroup.backlog": string;
+    "plane.stateGroup.unstarted": string;
+    "plane.stateGroup.started": string;
+    "plane.stateGroup.completed": string;
+    "plane.stateGroup.cancelled": string;
+    "plane.stateGroup.triage": string;
+    "plane.origin.plane": string;
+    "plane.origin.slack": string;
+    "plane.origin.github": string;
+    "plane.rule.addTitle": string;
+    "plane.rule.editTitle": string;
+    "plane.rule.name": string;
+    "plane.rule.nameHint": string;
+    "plane.rule.enabled": string;
+    "plane.rule.events": string;
+    "plane.rule.fields": string;
+    "plane.rule.labelsAdded": string;
+    "plane.rule.assigneesAdded": string;
+    "plane.rule.conditions": string;
+    "plane.rule.conditionsHint": string;
+    "plane.rule.projects": string;
+    "plane.rule.labelsAny": string;
+    "plane.rule.labelsAll": string;
+    "plane.rule.labelsNone": string;
+    "plane.rule.priorities": string;
+    "plane.rule.stateGroups": string;
+    "plane.rule.assignees": string;
+    "plane.rule.creators": string;
+    "plane.rule.excludeActors": string;
+    "plane.rule.origins": string;
+    "plane.rule.originsHint": string;
+    "plane.rule.title": string;
+    "plane.rule.patternHint": string;
+    "plane.rule.description": string;
+    "plane.rule.comment": string;
+    "plane.rule.delivery": string;
+    "plane.rule.thread": string;
+    "plane.rule.threadHint": string;
+    "plane.rule.mode": string;
+    "plane.rule.kind": string;
+    "plane.rule.subject": string;
+    "plane.rule.subjectHint": string;
+    "plane.rule.body": string;
+    "plane.rule.bodyHint": string;
+    "plane.rule.once": string;
+    "plane.rule.onceHint": string;
+    "plane.rule.done": string;
+    "plane.rule.fixProblems": string;
+    "plane.cancel": string;
+    "plane.error.name": string;
+    "plane.error.duplicate": string;
+    "plane.error.events": string;
+    "plane.error.updatedNeedsEvent": string;
+    "plane.error.pattern": string;
+    "plane.error.patternLong": string;
+    "plane.error.origin": string;
+    "plane.error.thread": string;
+    "plane.error.taskKind": string;
+    "plane.error.templateLong": string;
+    "plane.error.freeTextInBody": string;
+    "plane.error.unknownPlaceholder": string;
+    "plane.status": string;
+    "plane.refresh": string;
+    "plane.statusFailed": string;
+    "plane.statusState": string;
+    "plane.state.polling": string;
+    "plane.state.backoff": string;
+    "plane.state.needsReauth": string;
+    "plane.state.notConfigured": string;
+    "plane.state.error": string;
+    "plane.state.off": string;
+    "plane.retryAt": string;
+    "plane.statusSource": string;
+    "plane.statusLastPoll": string;
+    "plane.lastPollFailed": string;
+    "plane.never": string;
+    "plane.statusCursor": string;
+    "plane.head": string;
+    "plane.retrying": string;
+    "plane.statusLastEvent": string;
+    "plane.noEvents": string;
+    "plane.statusBudget": string;
+    "plane.budget": string;
+    "plane.nextPoll": string;
+    "plane.rateLimited": string;
+    "plane.statusRules": string;
+    "plane.counts": string;
+    "plane.ruleDisabled": string;
+    "plane.ruleLastError": string;
+    "plane.recentErrors": string;
+    "plane.dryRun": string;
+    "plane.dryRunHint": string;
+    "plane.dryRunInput": string;
+    "plane.dryRunItem": string;
+    "plane.dryRunEvent": string;
+    "plane.dryRunIdentifier": string;
+    "plane.dryRunEventLabel": string;
+    "plane.dryRunBadJson": string;
+    "plane.dryRunBadIdentifier": string;
+    "plane.dryRunGo": string;
+    "plane.dryRunning": string;
+    "plane.dryRunFailed": string;
+    "plane.dryRunEventLine": string;
+    "plane.dryRunSource.input": string;
+    "plane.dryRunSource.cache": string;
+    "plane.dryRunSource.bridge": string;
+    "plane.dryRunSource.api": string;
+    "plane.dryRunNoRules": string;
+    "plane.dryRunWouldSend": string;
+    "plane.dryRunSkip": string;
+    "plane.dryRunNoMatch": string;
+    "plane.dryRunSubject": string;
+    "plane.dryRunCopy": string;
+    "plane.sweeping": string;
+    "plane.statusProjects": string;
+    "plane.projectsUnreadable": string;
+    "plane.queryTitle": string;
+    "plane.agentQuery": string;
+    "plane.agentQueryHint": string;
+    "plane.agentQueryNeedsApi": string;
+    "plane.indexReconcileMinutes": string;
+    "plane.indexReconcileMinutesHint": string;
+    "plane.statusIndex": string;
+    "plane.indexSummary": string;
+    "plane.indexBuilding": string;
+    "plane.indexFailed": string;
+    "plane.agentsCanQuery": string;
+    "plane.statusMe": string;
+    "plane.meUnknown": string;
+    "plane.event.slack.report": string;
+    "plane.rule.for": string;
+    "plane.rule.forWorkItems": string;
+    "plane.rule.forSlack": string;
+    "plane.rule.forWorkItemsHint": string;
+    "plane.rule.forSlackHint": string;
+    "plane.rule.slackChannels": string;
+    "plane.rule.slackChannelsHint": string;
+    "plane.rule.triggers": string;
+    "plane.rule.triggersHint": string;
+    "plane.trigger.bug": string;
+    "plane.trigger.feature": string;
+    "plane.trigger.followup": string;
+    "plane.trigger.bug_tag": string;
+    "plane.trigger.mention": string;
+    "plane.rule.slackBodyHint": string;
+    "plane.error.slackAlone": string;
+    "plane.error.channel": string;
+    "plane.error.trigger": string;
+    "plane.writeTitle": string;
+    "plane.agentCreate": string;
+    "plane.agentCreateHint": string;
+    "plane.writesUnavailable": string;
+    "plane.writeConnection": string;
+    "plane.writeConnectionHint": string;
+    "plane.rule.slackPrivate": string;
+    "plane.rule.slackPrivateAny": string;
+    "plane.rule.slackPrivateOnly": string;
+    "plane.rule.slackPublicOnly": string;
+    "plane.rule.slackPrivateHint": string;
+    "vscode.tab": string;
+    "vscode.tabDescription": string;
+    "vscode.title": string;
+    "vscode.securityNote": string;
+    "vscode.licenseIntro": string;
+    "vscode.licenseTerms": string;
+    "vscode.privacyStatement": string;
+    "vscode.acceptLicense": string;
+    "vscode.licenseAccepted": string;
+    "vscode.unsupported": string;
+    "vscode.olderDevice": string;
+    "vscode.install": string;
+    "vscode.installing": string;
+    "vscode.installFailed": string;
+    "vscode.update": string;
+    "vscode.remove": string;
+    "vscode.removeTitle": string;
+    "vscode.removeDescription": string;
+    "vscode.removeConfirm": string;
+    "vscode.version": string;
+    "vscode.checksum": string;
+    "vscode.checksumCopy": string;
+    "vscode.checksumNote": string;
+    "vscode.stateNotInstalled": string;
+    "vscode.stateSignedOut": string;
+    "vscode.stateStopped": string;
+    "vscode.stateStarting": string;
+    "vscode.stateRunning": string;
+    "vscode.stateError": string;
+    "vscode.signInGithub": string;
+    "vscode.signInMicrosoft": string;
+    "vscode.signInName": string;
+    "vscode.signInNoTerminal": string;
+    "vscode.signedInWith": string;
+    "vscode.signedInAccount": string;
+    "vscode.signOut": string;
+    "vscode.start": string;
+    "vscode.stop": string;
+    "vscode.startsWithSupervisor": string;
+    "vscode.openTunnel": string;
+    "vscode.openInVsCode": string;
+    "vscode.openInVsCodeTitle": string;
+    "workbench.gitOpen": "查看 Git 改动";
     "workbench.gitRefresh": "刷新 Git 状态";
-    "workbench.gitWorkingCopy": "工作副本";
-    "workbench.gitDetached": "分离的 HEAD";
-    "workbench.gitPrimary": "主工作副本";
-    "workbench.gitViewing": "正在查看此工作副本";
+    "workbench.gitWorkingCopy": "工作目录";
+    "workbench.gitDetached": "游离 HEAD";
+    "workbench.gitPrimary": "主工作目录";
+    "workbench.gitViewing": "正在查看此工作目录";
     "workbench.gitSourceCreated": "Pockymoe 创建";
-    "workbench.gitSourceAdopted": "已登记的现有 worktree";
+    "workbench.gitSourceAdopted": "已登记的现有工作目录";
     "workbench.gitSourceObserved": "从工具操作观测";
     "workbench.gitSourceConfigured": "配置的目录";
-    "workbench.gitRecentOperation": "最近操作位于主工作副本之外";
-    "workbench.gitViewOnly": "在此选择工作副本只会改变查看范围。";
-    "workbench.gitNoRepository": "此线程尚未关联 Git 工作副本。";
+    "workbench.gitRecentOperation": "最近操作位于主工作目录之外";
+    "workbench.gitViewOnly": "在此选择工作目录只会改变查看范围。";
+    "workbench.gitNoRepository": "此线程尚未关联 Git 工作目录。";
     "workbench.gitScope": "Git 查看范围";
-    "workbench.gitChanges": "更改";
+    "workbench.gitChanges": "改动";
     "workbench.gitCommitShown": "提交";
-    "workbench.gitLeaveCommit": "返回未暂存的更改";
-    "workbench.gitOpenCommit": "查看提交「{{subject}}」的更改";
+    "workbench.gitLeaveCommit": "返回未暂存的改动";
+    "workbench.gitOpenCommit": "查看提交「{{subject}}」的改动";
     "workbench.gitCommits": "提交";
     "workbench.gitDiffScope": "差异范围";
     "workbench.gitUnstaged": "未暂存";
     "workbench.gitStaged": "已暂存";
     "workbench.gitCompare": "比较";
-    "workbench.gitBase": "基准版本";
-    "workbench.gitChangedFiles": "更改的文件";
+    "workbench.gitBase": "基准分支";
+    "workbench.gitChangedFiles": "改动的文件";
     "workbench.gitFileStatus": "暂存区与工作目录状态";
     "workbench.gitAllFiles": "全部文件";
     "workbench.gitCopyPatch": "复制补丁";
-    "workbench.gitCopyCommit": "复制提交 ID";
+    "workbench.gitCopyCommit": "复制提交哈希";
     "workbench.gitCopyAbsolutePath": "复制绝对路径";
     "workbench.gitNoDiff": "此范围没有差异，未跟踪文件列在上方。";
-    "workbench.gitNoCommits": "此工作副本没有提交。";
+    "workbench.gitNoCommits": "此工作目录没有提交。";
     "workbench.gitTruncated": "结果已截断，可选择单个文件或缩小比较范围。";
     "workbench.gitPrevious": "上一页";
     "workbench.gitNext": "下一页";
@@ -6106,6 +13358,7 @@ declare const zhCN: {
     "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
     "workbench.closeTab": "关闭 {{title}}";
     "workbench.closeThisTab": "关闭标签";
+    "workbench.removeFromOpenThreads": "移出打开的线程";
     "workbench.closeOtherTabs": "关闭其他标签";
     "workbench.closeTabsToTheRight": "关闭右侧标签";
     "workbench.agentThreadsRunningShort": "智能体线程运行中";
@@ -6586,6 +13839,9 @@ declare const zhCN: {
     "workbench.closeFiles": "关闭文件";
     "workbench.closeInspector": "关闭{{name}}";
     "workbench.closeTools": "关闭工具";
+    "workbench.threadDock": "线程侧栏";
+    "workbench.threadDockWithViews": "线程侧栏（{{views}}）";
+    "workbench.threadDockAttention": "线程侧栏 · {{reason}}";
     "workbench.splitBack": "返回上一级";
     "workbench.splitClosePicker": "关闭线程选择器";
     "workbench.splitChooseThread": "选择并排显示的线程";
@@ -6606,7 +13862,12 @@ declare const zhCN: {
     "workbench.retryRunMode": "重试运行模式";
     "workbench.openCreatedThread": "打开线程";
     "workbench.deepseekHarness": "DeepSeek Harness";
-    "workbench.deepseekHarnessPluginDescription": "为 DeepSeek Harness 线程提供运行模式、DSH 插件、配置项、命令和 DSH 原生控制台。";
+    "workbench.webPanelOpening": "正在启动 {{panel}}…";
+    "workbench.webPanelUnavailable": "{{panel}} 不可用";
+    "workbench.webPanelNotInstalled": "这台设备还没有安装 {{panel}}。请在「设置 → 插件」里安装。";
+    "workbench.webPanelInstalling": "这台设备正在安装 {{panel}}，请稍后再试。";
+    "workbench.webPanelDisabled": "这个线程关闭了 {{panel}}。";
+    "workbench.webPanelNeedsRelay": "{{panel}} 要经 Relay 的预览网关打开，这台设备没有。";
     "workbench.deepseekHarnessNotRunning": "本线程的 DSH 会话尚未运行。";
     "workbench.terminalNew": "新建终端";
     "workbench.terminalSplit": "拆分终端";
@@ -6641,6 +13902,27 @@ declare const zhCN: {
     "workbench.terminalDisconnected": "已断开";
     "workbench.terminalReconnect": "重新连接";
     "workbench.terminalStatusConnected": "已连接";
+    "workbench.terminalDetails": "详情";
+    "workbench.terminalDetailsTitle": "终端详情";
+    "workbench.terminalDetailsStatus": "状态";
+    "workbench.terminalDetailsSize": "尺寸";
+    "workbench.terminalDetailsCwd": "工作目录";
+    "workbench.terminalDetailsShellId": "会话 ID";
+    "workbench.terminalDetailsCopyId": "复制会话 ID";
+    "workbench.terminalDetailsOutputHeading": "输出计数";
+    "workbench.terminalDetailsCopyReport": "复制详情";
+    "workbench.terminalDetailsPtyRead": "PTY 读取";
+    "workbench.terminalDetailsDelivered": "已送达浏览器";
+    "workbench.terminalDetailsDeliveredSplit": "实时 {{value1}} · 回放 {{value2}}";
+    "workbench.terminalDetailsChunks": {
+        readonly one: "{{count}} 块";
+        readonly other: "{{count}} 块";
+    };
+    "workbench.terminalDetailsReplayBuffer": "回放缓冲";
+    "workbench.terminalDetailsTrimmed": "已截断";
+    "workbench.terminalDetailsLagged": "积压丢弃";
+    "workbench.terminalDetailsAttachments": "连接次数";
+    "workbench.terminalDetailsUnavailable": "不可用";
     'workbench.subagentCreated': "创建于";
     'workbench.subagentUpdated': "更新于";
     'workbench.subagentLoadEarlier': "加载更早记录";
@@ -6673,6 +13955,7 @@ declare const zhCN: {
     "workbench.pinnedThreads": "固定的对话";
     "workbench.shortcutMoved": "{{title}} 已移到第 {{position}} 位，共 {{count}} 个";
     "workbench.allWorkspaces": "所有工作区";
+    "workbench.manageDevices": "设备管理";
     "workbench.threadMap": "线程地图";
     "workbench.threadMapThisDevice": "本机";
     "workbench.threadMapAll": "所有设备";
@@ -6766,11 +14049,78 @@ declare const zhCN: {
     "workbench.firstPrompt": "首条提示词（可选）";
     "workbench.firstPromptPlaceholder": "写下第一条提示词，创建后立即发送；也可以留空";
     "workbench.createAndSend": "创建并发送";
+    "workbench.openingThread": "正在打开…";
+    "workbench.openingThreadTitle": "正在打开 {{title}}…";
+    "workbench.sideChat": "侧边对话";
+    "workbench.quickAsk": "顺便问";
+    "workbench.quickAskNote": "用这个线程的上下文回答，不加入对话";
+    "workbench.quickAskPlaceholder": "就这段问点什么…";
+    "workbench.quickAskFollowUp": "接着问…";
+    "workbench.quickAskSend": "发送";
+    "workbench.quickAskAnswering": "正在回答…";
+    "workbench.quickAskFailed": "没有回答";
+    "workbench.quickAskRetry": "重试";
+    "workbench.quickAskToSideChat": "转成侧边对话";
+    "workbench.quickAskToSideChatHint": "在侧边对话里接着聊，这些问答会带过去";
+    "workbench.quickAskClose": "关闭顺便问";
+    "workbench.quickAskNoTools": "模型想用工具查一下，但顺便问不能用工具。可以转成侧边对话接着问。";
+    "workbench.quickAskQuoted": "引用的内容";
+    "workbench.quickAskCopy": "复制回答";
+    "workbench.quickAskConversation": "顺便问的问答";
+    "workbench.quickAskConversations": "问答";
+    "workbench.quickAskNew": "新建问答";
+    "workbench.quickAskUntitled": "问答 {{count}}";
+    "workbench.quickAskMenu": "问答操作";
+    "workbench.quickAskRename": "重命名…";
+    "workbench.quickAskRenameLabel": "问答名称";
+    "workbench.quickAskCloseConversation": "关闭问答";
+    "workbench.quickAskCloseTitle": "关闭这个问答？";
+    "workbench.quickAskCloseBody": "「{{title}}」里的 {{count}} 组问答会被删除，无法恢复。";
+    "workbench.quickAskCloseConfirm": "关闭并删除";
+    "workbench.quickAskClearAll": "全部清除…";
+    "workbench.quickAskClearTitle": "清除这个线程的所有顺便问？";
+    "workbench.quickAskClearBody": "{{count}} 个问答及其中的问题和回答都会被删除，无法恢复。";
+    "workbench.quickAskClear": "全部清除";
+    "workbench.quickAskStop": "停止";
+    "workbench.quickAskStopped": "已停止";
+    "workbench.quickAskStarting": "正在启动…";
+    "workbench.quickAskThinking": "正在思考…";
+    "workbench.quickAskUnfinished": "没有答完";
+    "workbench.quickAskWait": "等这个回答结束，或先停止它";
+    "workbench.quickAskVia": "经 {{upstream}}";
+    "workbench.quickAskSeconds": "{{seconds}} 秒";
+    "workbench.quickAskCached": "缓存 {{percent}}%";
+    "workbench.quickAskUsage": "提示 {{input}} tokens，其中缓存 {{cached}} · 回答 {{output}} tokens";
+    "workbench.quickAskAnsweredBy": "回答来自 {{who}}";
+    "workbench.quickAskErrorModel": "模型服务返回了错误";
+    "workbench.quickAskErrorTimeout": "超时没有回答";
+    "workbench.quickAskErrorInterrupted": "设备重启，回答中断";
+    "workbench.quickAskErrorUnsupported": "这个线程现在不能顺便问";
+    "workbench.quickAskErrorStart": "Harness 没能启动";
+    "workbench.quickAskErrorExited": "Harness 没答完就退出了";
+    "workbench.quickAskErrorOther": "没有回答";
+    "workbench.quickAskLoadFailed": "顺便问读取失败";
+    "workbench.quickAskOpen": "打开顺便问";
+    "workbench.quickAskCount": "顺便问 · {{count}}";
+    "workbench.quickAskAnsweringNow": "顺便问正在回答";
+    "workbench.quickAskNewAnswer": "顺便问有新回答";
+    "workbench.quickAskFailedNow": "有个顺便问失败了";
+    "workbench.sideChats": "侧边对话";
+    "workbench.sideChatsCount": "侧边对话 · {{count}}";
+    "workbench.askInSideChat": "在侧边对话中提问";
+    "workbench.sideChatForking": "正在分叉对话…";
+    "workbench.sideChatHandoff": "这个 harness 无法分叉原对话，侧边对话从对话文本接着聊。";
+    "workbench.sideChatUnavailable": "侧边对话不可用";
+    "workbench.sideChatNotAsked": "还没有提问";
+    "workbench.sideChatDelete": "删除侧边对话";
+    "workbench.sideChatDeleteTitle": "删除这个侧边对话？";
+    "workbench.sideChatDeleteBody": "将删除「{{title}}」及其消息，主线程不受影响。";
+    "workbench.sideChatClose": "关闭侧边对话";
+    "workbench.newThreadNotAllowed": "此共享不允许新建线程。";
+    "workbench.noDeviceForNewThread": "目前没有可以新建线程的设备。";
+    "workbench.chooseADevice": "选择设备";
     "sharing.stopSharingConfirm": "停止与 {{name}} 共享 {{device}}？对方将失去这项访问权限。";
     "sharing.stopSharing": "停止共享";
-    "sharing.codeDisagrees": "不一致";
-    "sharing.codeAgrees": "一致，确认";
-    "sharing.confirmCodeWith": "请和 {{name}} 确认，对方看到的安全码与这里一致";
     "sharing.open": "打开";
     "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor 离线，请重新连接设备后打开";
     "sharing.supervisorStatusUnavailable": "Supervisor 状态不可用";
@@ -6808,8 +14158,18 @@ declare const zhCN: {
     "sharing.turn": "轮次";
     "sharing.noPromptText": "无提示词文字";
     "sharing.keepUpdatedWithNewTurns": "随新轮次更新";
-    "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "未来轮次也会自动发布，即使关闭此页面。未选择的早期轮次仍保持私密。";
-    "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，后续消息不会出现在此链接中。";
+    "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "关闭页面后仍会自动发布未来轮次，未选的早期轮次保持私密。创建后，可手动同步回答里的工作区图片。";
+    "sharing.syncImages": "同步图片";
+    "sharing.checkingImages": "正在检查图片…";
+    "sharing.syncImagesConfirm": "将以下文件的当前副本分享给所有持有此链接的人，并替换之前的图片副本。新图片需再次同步。";
+    "sharing.publishImages": "分享图片";
+    "sharing.noWorkspaceImages": "当前分享的回答中没有可同步的工作区图片。";
+    "sharing.noImagesRead": "未能读取图片。请检查设备连接、文件位置和 10 MiB 大小限制。原链接未变。";
+    "sharing.imagesSynced": {
+        readonly one: "已同步 {{count}} 张图片，原链接可直接查看。";
+        readonly other: "已同步 {{count}} 张图片，原链接可直接查看。";
+    };
+    "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，包含回答里展示和链接的工作区图片。后续消息不会出现在此链接中。";
     "sharing.creatingLink": "正在创建链接…";
     "sharing.createCopyLink": "创建并复制链接";
     "sharing.readOnlyLinkCopied": "已复制只读链接";
@@ -6824,6 +14184,10 @@ declare const zhCN: {
     "sharing.theTranscriptIsTooLargeToShare": "对话记录过大，无法共享。请导出所选轮次。";
     "sharing.oneOrMoreSelectedTurnsAreNo": "一个或多个所选轮次已不可用。";
     "sharing.attachmentsExceedThe10MBPublicSnapshot": "附件超过公开快照 10 MB 的限制。";
+    "sharing.imagesLeftOut": {
+        readonly one: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
+        readonly other: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
+    };
     "sharing.anExportFontOrStyleResourceCould": "无法加载导出字体或样式资源。";
     "sharing.thisShareLinkIsUnavailableOrHas": "此共享链接不可用或已被撤销。";
     "sharing.unableToLoadThisSharedThread": "无法加载此共享线程。";
@@ -6879,6 +14243,10 @@ declare const zhCN: {
     "sharing.updated": " · 更新于 {{value1}}";
     "sharing.theDeviceIsUnavailableShowingTheLast": "设备不可用，显示上次发布的版本。";
     "sharing.turnSummary": "轮次摘要";
+    "sharing.notes": {
+        readonly one: "{{count}} 条说明";
+        readonly other: "{{count}} 条说明";
+    };
     "sharing.thread": "线程";
     "sharing.noTime": "无时间";
     "sharing.latest3": "最近 3 个";
@@ -6928,10 +14296,9 @@ declare const zhCN: {
     "sharing.recipientTofu": "所有者账户密钥按首次使用信任，设备证书已通过该密钥验证。请与所有者核对邀请以获得更强的验证。";
     "sharing.granteeConnectionPinned": "加密共享连接 · 邀请的所有者账户已验证";
     "sharing.granteeConnectionTofu": "加密共享连接 · 所有者账户按首次使用信任";
-    "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}\n账户密钥安全码：{{value6}}";
+    "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}";
     "sharing.noExpiry": "永不过期";
     "sharing.signReviewed": "确认后将签署以上权限。";
-    "sharing.acknowledgeUnverified": "接收人尚未验证。我理解此账户密钥可能属于他人，并仍希望签署以上权限。";
     "sharing.signCancelled": "已取消授权签名，设备权限未变更。";
     "sharing.rowAltered": "中继返回的权限与你的选择不符，未签署设备授权。";
     "sharing.confirmInviteHelp": "接受前，请与所有者核对设备和所有者账户密钥。设备证书必须通过该账户密钥验证。已验证的本账户设备证书优先于邀请固定的密钥。";
@@ -6941,17 +14308,14 @@ declare const zhCN: {
     "sharing.reviewGrantTitle": "核对设备授权";
     "sharing.protectedOnline": "受保护设备必须在线才能创建、更新或撤销共享访问。请重新连接设备并登录账户。";
     "sharing.recipientNeedsAccount": "接收人必须先完成账户安全设置，受保护设备才能接受此共享。";
-    "sharing.accountNotConfigured": "完成账户安全设置后即可查看安全码。";
     "sharing.inviteOwnerKey": "所有者账户密钥：{{value1}}";
-    "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥或接收人的安全码。";
+    "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥。";
     "sharing.deviceCertificateInvalid": "受保护设备的证书缺失或无效。请重新连接设备，并联系所有者检查设备保护后再继续。";
     "sharing.reviewDifference": "修改前（设备当前授权）：{{value1}}\n修改后（对话框中的权限）：{{value2}}";
     "sharing.dialogIncomplete": "编辑对话框未提供完整的权限和目标。请重新打开对话框后再签名。";
     "sharing.reviewChanges": "变更字段（修改前 → 修改后）：{{value1}}";
     "sharing.reviewLead": "允许 {{recipient}} 使用 {{device}}";
     "sharing.reviewRecipient": "接收人";
-    "sharing.reviewVerified": "已验证";
-    "sharing.reviewUnverified": "未验证";
     "sharing.reviewDevice": "设备";
     "sharing.reviewScope": "范围";
     "sharing.scopeAllWorkspaces": "整台设备，所有工作区";
@@ -6967,8 +14331,6 @@ declare const zhCN: {
     "sharing.allowed": "允许";
     "sharing.notAllowed": "不允许";
     "sharing.reviewExpiry": "到期";
-    "sharing.reviewSafetyCode": "安全码";
-    "sharing.reviewSafetyCodeHint": "确认接收人看到的安全码与此一致。";
     "sharing.reviewChangesTitle": "变更";
     "sharing.reviewTechnical": "签名内容（技术详情）";
     "sharing.signAndShare": "签署并共享";
@@ -6988,7 +14350,7 @@ declare const zhCN: {
     "sharing.shareWorkspace": "共享工作区";
     "sharing.shareThread": "共享线程";
     "sharing.noTerminalForShares": "共享对象无法使用终端。";
-    "sharing.pageTabs": "设备与共享";
+    "sharing.pageTabs": "设备、共享与组织";
     "sharing.tabSharing": "共享";
     "sharing.toReview": "{{count}} 待处理";
     "sharing.direction": "方向";
@@ -7028,7 +14390,6 @@ declare const zhCN: {
     "sharing.attentionMissing": "无法打开：设备上未签名";
     "sharing.attentionDifferent": "设备上仍是旧权限";
     "sharing.attentionChanged": "对方账号密钥已更换";
-    "sharing.attentionUnverified": "安全码未核对";
     "sharing.sharedCountPeople": "{{count}} 项 · {{people}} 人";
     "sharing.peopleWhoShared": "与你共享的人";
     "sharing.peopleIShareWith": "你共享给的人";
@@ -7043,57 +14404,30 @@ declare const zhCN: {
     "sharing.leaveDescription": "你将不再能访问 {{owner}} 共享给你的{{scope}}「{{name}}」。之后如需再次访问，需要 {{owner}} 重新共享。";
     "sharing.leaving": "正在放弃…";
     "sharing.unableToLeave": "无法放弃这项共享。";
-    "sharing.attentionPending": "等待安全码";
-    "sharing.statePendingTitle": "等待 {{name}} 的安全码";
-    "sharing.statePendingText": "{{name}} 现在还打不开。对方打开时，Pockymoe 会显示对方的安全码。请通过可信渠道核对下面的代码，再确认一致。";
-    "sharing.statePendingNoAccount": "{{name}} 还没有完成账号安全设置，所以还没有安全码。对方登录并设置密码后，打开这个共享就能看到安全码。";
     "sharing.stateMissingTitle": "{{name}} 现在打不开";
     "sharing.stateMissingText": "{{device}} 受保护，只接受你为它签名的共享。这个共享在设备上还没有签名，例如它是在设备受保护之前共享的。";
     "sharing.stateDifferentTitle": "{{device}} 上仍是旧权限";
     "sharing.stateDifferentText": "在你签名当前权限之前，{{name}} 仍按你之前签名的权限访问。";
     "sharing.stateChangedTitle": "{{name}} 的账号密钥已更换";
-    "sharing.stateChangedText": "{{name}} 重置了账号，或者 relay 替换了他的密钥。核对他的新安全码并重新签名之前，{{device}} 会拒绝他。";
-    "sharing.stateUnverifiedTitle": "安全码未核对";
-    "sharing.stateUnverifiedText": "{{name}} 已经可以打开。请通过可信渠道核对下面的代码与对方看到的一致，确认这个账号确实是对方的。";
-    "sharing.stateVerified": "安全码已核对";
+    "sharing.stateChangedText": "{{name}} 重新开始了账号。你为新密钥签名之前，{{device}} 会拒绝对方。";
     "sharing.stateNoAccount": "{{name}} 还没有完成账号安全设置，受保护的设备暂时无法接受这个共享。";
-    "sharing.approveWithCode": "核对并批准";
-    "sharing.checkCode": "核对安全码";
+    "sharing.signFailed": "无法为这个共享签名。";
+    "sharing.acceptedOpening": "已接受，正在打开…";
     "sharing.signOntoDevice": "签名到设备";
     "sharing.signCurrentPermissions": "签名当前权限";
-    "sharing.approveWithoutCode": "不核对直接批准";
-    "sharing.codeMismatch": "这个安全码与 {{name}} 看到的不一致。对方的密钥可能被替换了：不要确认，并停止共享。";
-    "sharing.codeChecked": "安全码一致";
-    "sharing.checkOffHint": "可以在账号设置里关闭这项核对。";
-    "sharing.approveFailed": "无法批准这个共享。";
-    "sharing.incomingPending": "等待 {{name}} 确认";
-    "sharing.showMyCode": "查看我的安全码";
-    "sharing.incomingPendingText": "{{name}} 确认你的安全码之后，你才能打开。";
-    "sharing.pendingPageTitle": "等待 {{name}} 确认";
     "sharing.pendingWhatThread": "{{owner}} 把 {{device}} 上的线程“{{title}}”共享给了你。";
     "sharing.pendingWhatWorkspace": "{{owner}} 把 {{device}} 上的工作区“{{title}}”共享给了你。";
     "sharing.pendingWhatDevice": "{{owner}} 把设备 {{device}} 共享给了你。";
-    "sharing.pendingYourCode": "你的安全码";
-    "sharing.pendingExplain": "打开之前，{{owner}} 需要确认这个安全码。请通过其他方式发给 {{owner}}：聊天、邮件或当面告诉他。";
-    "sharing.pendingWaiting": "{{owner}} 确认后，这个页面会自动打开共享。";
-    "sharing.pendingShareCode": "发送安全码";
-    "sharing.pendingShareText": "我的 Pockymoe 安全码：{{code}}";
-    "sharing.pendingConfirmed": "已确认，正在打开…";
     "sharing.pendingGone": "这个共享已不可用，{{owner}} 可能已撤销。";
-    "sharing.pendingNoAccount": "你还没有安全码。请先在账号设置里完成账号安全设置。";
     "sharing.pendingBack": "返回共享";
     "sharing.pendingSomeone": "所有者";
-    "sharing.settingsTitle": "共享";
-    "sharing.settingsDescription": "你共享的人如何获得访问权限。";
-    "sharing.requireCodeLabel": "共享给他人时要求核对安全码";
-    "sharing.requireCodeHint": "共享生效前，请通过可信渠道和对方核对显示的安全码，并确认一致。";
-    "sharing.requireCodeOffHint": "关闭后，新的共享立即生效。开启时创建、仍在等待的共享，要等你批准后才生效。";
-    "sharing.settingSaved": "已保存";
-    "sharing.settingSaveFailed": "无法保存这项设置。";
-    "sharing.settingLoadFailed": "无法读取你的共享设置。";
-    "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
-    "sharing.copyCode": "复制安全码";
     "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
+    "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
+    "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
+    "sharing.attentionWaitingAccept": "等待对方接受";
+    "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+    "sharing.invitationPageTitle": "{{name}} 邀请了你";
+    "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
     "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
     "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
     "settings.pricesSyncedAt": "价格上次同步：{{value1}}";
@@ -7245,6 +14579,11 @@ declare const zhCN: {
     'settings.connProtocolOpenAIResponses': "OpenAI Responses";
     'settings.connProtocolAnthropic': "Anthropic Messages";
     'settings.connProtocolGemini': "Gemini";
+    "settings.connProtocolPlaneApi": "Plane API";
+    "settings.connProtocolPlaneFeed": "Plane bridge feed";
+    "settings.connPlaneApiKey": "API 密钥";
+    "settings.connPlaneFeedToken": "Feed 令牌";
+    "settings.connPlaneHint": "供 Plane 插件使用：没有模型，不会被 Harness 或智能体使用。";
     'settings.connBaseUrl': "Base URL";
     'settings.connApiKey': "API 密钥";
     'settings.connApiKeyKeep': "留空则保留已保存的密钥";
@@ -7254,6 +14593,12 @@ declare const zhCN: {
     'settings.connAuthBearer': "Bearer 令牌";
     'settings.connModel': "默认模型";
     'settings.connModelPlaceholder': "模型 ID";
+    'settings.connModelAcceptsImages': "支持图片输入";
+    'settings.connModelImagesFromCatalog': "默认来自目录";
+    'settings.connModelImagesCustom': "已手动设置";
+    'settings.connModelImagesHint': "当该模型支持图片但上游或模型目录未标明时开启。";
+    'settings.connModelCapabilitiesCount': "各模型图片支持（{{count}}）";
+    'settings.connModelFilterPlaceholder': "筛选模型…";
     'settings.connFindModels': "查找模型";
     'settings.connRefreshModels': "刷新模型";
     'settings.connChooseModel': "选择已发现的模型";
@@ -7496,9 +14841,17 @@ declare const zhCN: {
     'settings.dshCommandDone': "/{{value1}} 已完成。";
     'settings.dshThreadControl': "由线程控件管理";
     'settings.dshInConsole': "在原生控制台中使用";
-    'settings.dshConsole': "DSH 原生控制台";
-    'settings.dshConsoleNotice': "在新标签页打开本线程 DSH 进程自带的 Web 界面，包含 DSH 插件提供的界面和 DSH 自己的编辑器。对话请继续在这里进行；从控制台发出的消息不会记录到本线程。";
+    'settings.dshConsole': "DeepSeek Harness 控制台";
+    'settings.dshConsoleNotice': "在 Pockymoe 内直接打开 DSH 自带的 Web 控制台，可使用插件自带界面、插件设置与运行模式编辑器。对话请继续在这里进行；从控制台发出的消息不会记录到本线程。";
     'settings.dshOpenConsole': "打开控制台";
+    'settings.dshConsoleTitle': "DeepSeek Harness 控制台";
+    'settings.dshConsoleClose': "关闭控制台";
+    'settings.dshConsoleReload': "重新加载控制台";
+    'settings.dshConsoleOpenNewTab': "在新标签页打开";
+    'settings.dshConsoleOpening': "正在启动 DeepSeek Harness 控制台…";
+    'settings.dshConsoleUnavailable': "DeepSeek Harness 控制台不可用。";
+    'settings.dshConsoleSettingsHint': "打开 DSH 自带控制台以配置插件、详细设置和运行模式。";
+    'settings.dshConsoleManageHint': "请在上方 DSH 控制台中管理插件、功能包、模型提供方与详细设置。";
     'settings.dshConsoleLoopbackOnly': "DSH 控制台只监听设备的回环地址。请在设备本机（localhost）或通过 Pockymoe Relay 打开 Pockymoe。";
     'settings.dshFeedbackNotice': "会把你的文字和本会话的历史发送给 DeepSeek，除非本设备关闭了 DSH 遥测（DSH_TELEMETRY_DISABLED）。";
     'settings.dshFeedbackSend': "发送";
@@ -7539,6 +14892,19 @@ declare const zhCN: {
     'settings.upstreamsResponses': "Responses";
     'settings.dshRunModeBroken': "{{value1}}（不可用：{{value2}}）";
     'settings.dshRunModeBrokenUnknown': "DSH 报告无法加载";
+    'settings.dshVersionNewerShort': "当前 DSH {{value1}} 高于此桥接已验证的版本范围。";
+    'settings.dshVersionNewer': "当前 DSH {{value1}} 高于此 Pockymoe 桥接已验证的版本范围（{{value2}}）。更新 Pockymoe 前，部分 DSH 控件可能不可用。";
+    'settings.dshVersionDetail': "已安装 DSH {{value1}} · 已验证 {{value2}} · 网关协议 {{value3}}";
+    'settings.dshRunModesLoadFailed': "运行模式当前不可用。";
+    'settings.dshCommandsUnavailable': "会话命令当前不可用。";
+    'settings.dshPluginsUnavailable': "插件开关当前不可用；下面仅显示已加载的模块。";
+    'settings.dshBundlesUnavailable': "功能包列表当前不可用。";
+    'settings.dshProvidersUnavailable': "模型提供方列表当前不可用。";
+    'settings.dshPermissionsUnavailable': "权限预设当前不可用。";
+    'settings.dshBridgeErrorPeer': "DSH 拒绝了桥接请求，因为其网关接口约定已变化。请更新 Pockymoe 以适配当前 DSH 版本。";
+    'settings.dshBridgeErrorDenied': "DSH 拒绝了此桥接请求的权限。";
+    'settings.dshBridgeErrorUnavailable': "当前 DSH 版本或配置未提供此服务。";
+    'settings.dshBridgeErrorGeneric': "DSH 未能响应该桥接请求。";
     'settings.resourcesTab': "资源";
     'settings.resourcesMemory': "运行内存";
     'settings.resourcesDisk': "磁盘";
@@ -7601,7 +14967,6 @@ declare const zhCN: {
     'settings.storageWhatTruncate': "命令超出前 {{chars}} 字符的部分";
     'settings.storageWhatRemove': "命令本身";
     'settings.storageWhatDiffs': "修改 diff";
-    'settings.storageWhatJoin': "、";
     'settings.storageJobDedupe': "正在去掉重复存储的命令 {{done}} / {{total}}…";
     'settings.storageThreadActions': "清理「{{title}}」";
     'settings.storageThreadOutput': "清除命令输出";
@@ -7650,6 +15015,30 @@ declare const zhCN: {
     "settings.installedLoading": "正在检查…";
     "settings.installedStatusFailed": "读取状态失败";
     "settings.installedReadOnly": "这里只显示状态，连接由插件自己管理。";
+    "vscodeServer.name": "VS Code";
+    "vscodeServer.description": "在线程的停靠栏里打开 openvscode-server，定位到线程的工作目录。仅电脑。";
+    "vscodeServer.state": "状态";
+    "vscodeServer.state.notInstalled": "未安装";
+    "vscodeServer.state.installing": "正在安装…";
+    "vscodeServer.state.stopped": "已安装，未运行";
+    "vscodeServer.state.running": "运行中";
+    "vscodeServer.state.error": "失败";
+    "vscodeServer.stateFailed": "读不到状态";
+    "vscodeServer.version": "openvscode-server {{version}}（MIT），扩展来自 Open VSX。";
+    "vscodeServer.install": "安装";
+    "vscodeServer.retry": "重新安装";
+    "vscodeServer.remove": "移除";
+    "vscodeServer.removeTitle": "从这台设备移除 VS Code？";
+    "vscodeServer.removeDescription": "会停止 VS Code，并从这台设备删除 openvscode-server 及其设置和扩展。你的文件不受影响。";
+    "vscodeServer.actionFailed": "操作没有成功";
+    "vscodeServer.idleMinutes": "空闲多久后停止（分钟）";
+    "vscodeServer.idleMinutesHint": "没有打开的面板超过这么久，VS Code 就会停止；再打开面板时重新启动。";
+    "vscodeServer.loadFailed": "读不到设置";
+    "vscodeServer.save": "保存";
+    "vscodeServer.saved": "已保存";
+    "vscodeServer.saveFailed": "没有保存";
+    "vscodeServer.resources": "每个打开的 VS Code 窗口在这台设备上约占 0.5–1 GB 内存。";
+    "vscodeServer.access": "VS Code 以这台设备的用户身份运行，带终端。只有设备的主人能打开这个面板；线程共享的对象即使有控制权也打不开。";
     "settings.installedRuns": "最近运行";
     "settings.installedNoRuns": "还没有运行记录";
     "settings.installedDetails": "详情";
@@ -7674,10 +15063,39 @@ declare const zhCN: {
     "settings.deviceScope": "这些设置作用的设备";
     "settings.deviceScopeChoose": "这些设置属于某一台设备。请选择要管理的设备。";
     "settings.deviceScopeNone": "还没有可管理的设备。";
+    "settings.deviceSettingsTitle": "设备设置";
     "settings.deviceSettingsLink": "设备设置 · {{device}}";
-    "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。设备的设置在它的设备页。";
+    "settings.openDevicePage": "在设备页打开";
+    "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
+    "settings.outsideAgents.title": "外部智能体";
+    "settings.outsideAgents.allow": "允许";
+    "settings.outsideAgents.deny": "拒绝";
+    "settings.outsideAgents.read": "只读";
+    "settings.outsideAgents.supervised": "需审批";
+    "settings.outsideAgents.full": "完整访问";
+    "settings.outsideAgents.workspaces": "工作区";
+    "settings.outsideAgents.all": "所有工作区";
+    "settings.outsideAgents.clients": "已连接的客户端";
+    "settings.outsideAgents.calls": "最近调用";
+    "settings.outsideAgents.revoke": "撤销";
+    "settings.outsideAgents.refresh": "刷新";
+    "settings.outsideAgents.lastUse": "最后使用";
+    "settings.outsideAgents.setup": "连接设置";
+    "settings.outsideAgents.note": "此设备保存授权。需审批访问只能操作受保护线程。";
+    "settings.outsideAgents.redirect": "返回地址";
+    "settings.outsideAgents.access": "访问级别";
+    "settings.outsideAgents.copy": "复制设置";
+    "settings.outsideAgents.local": "本机（stdio）";
+    "settings.outsideAgents.http": "HTTP（OAuth 登录）";
+    "settings.outsideAgents.flags": "默认需审批。可加 --access read|full、--workspace 工作区ID。";
+    "settings.outsideAgents.empty": "暂无";
+    "settings.outsideAgents.loading": "加载中…";
+    "settings.outsideAgents.revokeTitle": "撤销 {{name}}？";
+    "settings.outsideAgents.revokeBody": "它的令牌立即失效；要再次使用，需要重新登录并获得你的同意。";
+    "settings.outsideAgents.stdioClient": "本机 stdio";
+    "settings.outsideAgents.revokedClient": "已撤销的客户端";
+    "settings.outsideAgents.signIn": "请先在此设备登录，然后重试。";
     "files.colorModeShowing": "选择此浏览器的颜色模式。当前显示为{{value1}}。";
-    "files.pluginHarnessMissing": "在这台设备上安装 DeepSeek Harness（dsh）后才能使用此插件。";
     "files.pluginUnsupportedPlatform": "此平台不支持终端。";
     "files.terminalPluginDescription": "内置的持久终端面板，由 Supervisor 的 PTY 主机提供。";
     "files.pluginsEnabledCount": "已启用 {{value1}}/{{value2}}";
@@ -8020,6 +15438,9 @@ declare const zhCN: {
     "files.openImagePreview_bdac35": "打开图片预览：{{value1}}";
     "files.diagramPreviewRequiresTheCompleteFileLoad": "图表预览需要完整文件。请加载剩余内容或下载文件。";
     "files.drawIoPreview": "Draw.io 预览：{{value1}}";
+    "files.htmlPreview": "HTML 静态预览：{{value1}}";
+    "files.htmlNeedsCompleteFile": "请加载完整文件后预览 HTML，或切换到源码。";
+    "files.htmlUnavailable": "无法预览此 HTML 文件，请切换到源码查看。";
     "files.emptyGarbage": "清空垃圾文件夹？";
     "files.permanentlyDeleteAllFilesInThe": "永久删除以下文件夹中的所有文件：";
     "files.folder": "文件夹。";
@@ -8195,7 +15616,15 @@ declare const zhCN: {
     "files.backendDescriptorIsNotAvailable_f12b31": "Harness 描述不可用。";
     "files.backToWorkspaces": "返回工作区";
     "files.notOpenedYet": "尚未打开";
-    "files.opened": "打开于 {{value1}}";
+    "files.workspaceAdded": "添加于 {{time}}";
+    "files.workspaceLastOpened": "上次打开 {{time}}";
+    "files.justNow": "刚刚";
+    "files.showExactTimes": "显示确切时间";
+    "files.workspaceSort": "工作区排序";
+    "files.workspaceSortBy": "工作区排序：{{order}}";
+    "files.sortLastOpened": "最近打开";
+    "files.sortAdded": "添加时间";
+    "files.sortName": "名称";
     "files.unableToLoadWorkspaces": "无法加载工作区。";
     "files.unableToLoadSupervisorConfig": "无法加载 Supervisor 配置。";
     "files.unableToUpdateWorkspace": "无法更新工作区。";
@@ -8360,6 +15789,8 @@ declare const zhCN: {
     "files.removeWorkspaceTitle": "移除工作区？";
     "files.removeWorkspaceConfirm": "移除工作区";
     "files.removingWorkspace": "正在移除…";
+    "files.cloningStatus": "正在克隆仓库，大型仓库可能需要几分钟。";
+    "files.workspaceDevice": "位于 {{device}}";
     "devices.discardChangesTitle": "放弃未保存的更改？";
     "devices.discardChangesDescription": "未保存的更改将被丢弃。";
     "devices.discardChanges": "放弃更改";
@@ -8497,6 +15928,44 @@ declare const zhCN: {
     "devices.signedIn": "已登录";
     "devices.notSignedInYet": "尚未登录";
     "devices.signInCheckFailed": "无法检查登录状态：{{value1}}";
+    "devices.signInCardDescription": "按以下步骤在这台设备上完成登录。关闭窗口会结束尚未完成的登录。";
+    "devices.signInStepOpenTitle": "打开登录页";
+    "devices.signInOpenPage": "打开登录页";
+    "devices.signInCopyLink": "复制链接";
+    "devices.signInStepCodeTitle": "输入一次性验证码";
+    "devices.signInCopyCode": "复制验证码";
+    "devices.signInExpiresIn": "{{time}} 后过期";
+    "devices.signInCodeExpired": "验证码已过期，请重试获取新验证码。";
+    "devices.signInStepPasteTitle": "粘贴浏览器中的授权码";
+    "devices.signInPastePlaceholderCode": "粘贴授权码";
+    "devices.signInPastePlaceholderCodeOrUrl": "粘贴授权码或跳转后的完整链接";
+    "devices.signInPastePlaceholderUrl": "粘贴跳转后的完整链接";
+    "devices.signInPasteButton": "粘贴";
+    "devices.signInSubmitCode": "提交";
+    "devices.signInPastePermissionHint": "浏览器未授予剪贴板权限，请直接在输入框内粘贴。";
+    "devices.signInSubmittedWaiting": "已提交，正在等待登录完成…";
+    "devices.signInWaitingForLink": "正在等待登录链接…";
+    "devices.signInWaitingBrowser": "等待你在浏览器中完成登录…";
+    "devices.signInUnverifiedLinkHint": "无法验证此链接属于 {{value1}}。请在下方「详细信息」中核对后再打开。";
+    "devices.signInSuccessTitle": "已登录 {{value1}}";
+    "devices.signInSuccessBody": "账号已在这台设备上就绪。";
+    "devices.signInFailedTitle": "登录未完成";
+    "devices.signInLastLines": "最后输出";
+    "devices.signInRetry": "重试";
+    "devices.signInDetails": "详细信息";
+    "devices.signInDetailsEnded": "命令已结束。";
+    "devices.signInDone": "完成";
+    "devices.antigravityFileSignInLabel": "将登录保存在文件中（供沙盒挂载）";
+    "devices.antigravityFileSignInTradeoff": "该文件保存具有较广 Google Cloud 访问权限的 OAuth 令牌，以 0600 权限存放在 ~/.gemini/antigravity-cli/ 中。";
+    "devices.antigravitySignInLocationLabel": "登录存储位置";
+    "devices.antigravityLocationKeyring": "系统密钥环";
+    "devices.antigravityLocationFile": "文件";
+    "devices.antigravityLocationBoth": "系统密钥环与文件";
+    "devices.antigravityLocationNone": "未登录";
+    "devices.antigravityKeyringNeedsFileSignIn": "文件模式无法读取系统密钥环中的现有登录。请重新登录一次，将凭据保存到文件。";
+    "devices.antigravityFileModeNeedsSignIn": "尚未检测到登录文件。请登录一次以将凭据保存到文件。";
+    "devices.antigravityEnvVarIgnored": "Antigravity 已完成登录但未生成令牌文件。当前版本的 agy 可能已不再支持 AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true，沙盒将无法挂载该登录。";
+    "devices.antigravitySaved": "已保存";
     "devices.harnessComponents": "{{value1}} 组件";
     "devices.commandLineTool": "命令行工具";
     "devices.managedByPockymoe": "由 Pockymoe 管理";
@@ -8827,6 +16296,11 @@ declare const zhCN: {
     "devices.settingsGeneral": "通用";
     "devices.settingsName": "名称";
     "devices.settingsGeneralDescription": "名称、与 Relay 的连接，以及隔离。";
+    "devices.clockSkew.label": "时钟偏差 {{amount}}";
+    "devices.clockSkew.title": "这台设备的时钟偏差 {{amount}}";
+    "devices.clockSkew.ahead": "它比 Relay 快 {{amount}}。";
+    "devices.clockSkew.behind": "它比 Relay 慢 {{amount}}。";
+    "devices.clockSkew.detail": "Relay 会把它报告的时间换算到自己的时钟上，通知照常送达。在这台设备上打开自动设置日期和时间即可修正。";
     "common.language": "语言";
     "common.languageDescription": "选择此浏览器的界面语言。";
     "common.errorTitle": "页面出错了";
@@ -8837,6 +16311,7 @@ declare const zhCN: {
     "common.whyFailed": "查看失败原因";
     "common.whyUnavailable": "查看不可用原因";
     "common.retry": "重试";
+    "common.listSeparator": "、";
     "common.showFullText": "展开全文";
     "common.help": "帮助";
     "common.helpTopics": "帮助主题";
@@ -8915,15 +16390,34 @@ declare const zhCN: {
     "chat.diagramInvalid": "Mermaid 无法解析这个图表。";
     "chat.reloadPage": "重新加载页面";
     "chat.quoteDetails": "引用 {{n}}";
-    "chat.quoteSelection": "引用";
+    "chat.quoteSelection": "添加到对话";
     "chat.quoteSelectionHint": "把选中的文字作为引用放进输入框";
     "chat.quoteFromAgent": "智能体";
     "chat.quoteFromYou": "你";
     "chat.quoteTurn": "第 {{turn}} 轮";
-    "chat.quotePreview": "预览原处";
-    "chat.quoteNotLoaded": "原消息当前没有加载在对话里，这里只显示引用的文字。";
-    "chat.quoteLens": "引用的出处";
-    "chat.quotes": "这条提问里的引用";
+    "chat.quoteNotLoaded": "原消息没有加载在对话里，这里只显示引用的文字。";
+    "chat.quoteAskSideChat": "在侧边对话中提问";
+    "chat.quoteQuickAsk": "顺便问";
+    "chat.quoteQuickAskHint": "就这段问一句：用这个线程的上下文回答，不加入对话";
+    "chat.quoteSelectionActions": "选中的文字";
+    "chat.quoteAnnotations": {
+        readonly one: "{{count}} 条批注";
+        readonly other: "{{count}} 条批注";
+    };
+    "chat.quoteAnnotationsOpen": "查看批注";
+    "chat.quoteClearAll": "移除全部批注";
+    "chat.quoteClearAllTitle": "移除全部批注？";
+    "chat.quoteClearAllBody": "{{count}} 段引用和它们的批注会从这条提问里移除。";
+    "chat.quoteClearAllConfirm": "移除";
+    "chat.quoteGoTo": "转到引用 {{n}}";
+    "chat.quoteEditComment": "给引用 {{n}} 写批注";
+    "chat.quoteRemove": "移除引用";
+    "chat.quoteCommentLabel": "批注";
+    "chat.quoteCommentPlaceholder": "添加可选批注…";
+    "chat.quoteCancel": "取消";
+    "chat.quoteSave": "保存";
+    "chat.quoteMarked": "引用 {{n}} 已在原消息中标出";
+    "chat.quotes": "这条提问里的批注";
     "chat.diagramUnavailable": "图表暂无法渲染 · 已保留源码";
     "chat.tokenSpeedUnits": "每秒输出 token 数";
     "chat.unableToReadYourMessageShortcuts": "无法读取消息快捷键。";
@@ -8991,6 +16485,12 @@ declare const zhCN: {
     "chat.updateHook": "更新 Hook";
     "chat.writeHook": "写入 Hook";
     "chat.edit": "编辑";
+    "chat.editFromHere": "从这里编辑";
+    "chat.editFromHereTitle": "从这里编辑？";
+    "chat.editFromHereBody": "这条消息及之后的对话会被移除，消息放回输入框；推送、消息和委派等外部操作不会撤销。";
+    "chat.editFromHereReplacesDraft": "当前草稿会被替换。";
+    "chat.editFromHereDropsQueued": "排队的消息会被丢弃。";
+    "chat.editFromHereBusy": "正在回退…";
     "chat.untrust": "取消信任";
     "chat.trust": "信任";
     "chat.enabled": "已启用";
@@ -9159,6 +16659,8 @@ declare const zhCN: {
     "chat.imageSessionExpired": "会话已过期";
     "chat.imageFileMissing": "文件不存在";
     "chat.imageDeviceOffline": "设备离线";
+    "chat.imageDeviceBusy": "设备繁忙";
+    "chat.imageTimedOut": "请求超时";
     "chat.imageAccessDenied": "无权读取图片";
     "chat.imageCannotDisplay": "图片无法显示";
     "chat.turn_b09c73": "轮次";
@@ -9221,6 +16723,7 @@ declare const zhCN: {
     "chat.active": "活跃";
     "chat.full": "完整";
     "chat.resetTimeUnavailable": "重置时间不可用";
+    "chat.resetNotStarted": "未开始计时";
     "chat.resets": "重置于 {{value1}}";
     "chat.subscriptionUsageDetails": "用量窗口详情";
     "chat.resetsInDays": "{{days}} 天 {{hours}} 小时后重置";
@@ -9626,9 +17129,10 @@ declare const zhCN: {
     "chat.speedNoSplitYet": "还没有可拆分的请求计时。";
     "chat.speedCombined": "综合输出速度";
     "chat.speedCombinedBasis": "{{time}} 模型时间内输出 {{tokens}} token（不含工具和等待）";
+    "chat.speedCombinedBasisExclSubagents": "{{time}} 模型时间内输出 {{tokens}} token（不含工具、等待及子智能体的 {{subagentTokens}} token）";
     "chat.speedFirstToken": "首字时间";
     "chat.speedFirstTokenValue": {
-        readonly one: "平均 {{time}} · {{count}} 次请求";
+        readonly one: "{{time}} · {{count}} 次请求";
         readonly other: "平均 {{time}} · {{count}} 次请求";
     };
     "chat.speedPrefill": "预填充";
@@ -9645,9 +17149,10 @@ declare const zhCN: {
         readonly one: "{{count}} 次";
         readonly other: "{{count}} 次";
     };
-    "chat.speedNote": "首字时间从发出请求算到第一段流式输出，含排队、预填充和不显示的思考，所以预填充速度是下限。思考逐字流出时（如本地模型）解码连同思考一起计时，否则只算回答（文字和工具调用）。";
+    "chat.speedNote": "首字时间从发出请求算到第一段流式输出，含排队、预填充和不显示的思考，所以预填充速度是下限。思考完整流式输出时（如本地模型）解码连同思考一起计时，否则只算流式回答（文字和工具参数）。";
     "chat.speedNoSplit": "这一轮没有分请求的计时，只有综合速度。";
-    "chat.speedAllBursts": "这一轮的回复都是整段到达的（思考不显示，工具调用一次给出），没有可计时的流式输出，拆不出首字、预填充和解码。";
+    "chat.speedTurnScopeOnly": "此渠道只在回合结束时上报用量，无法拆分预填充和解码。";
+    "chat.speedAllBursts": "这一轮的回复都是整段到达的（隐藏思考、服务端缓冲或非流式工具调用），无法拆分首字、预填充和解码。";
     "chat.speedSomeBursts": {
         readonly one: "另有 {{count}} 次整段到达的请求未计入。";
         readonly other: "另有 {{count}} 次整段到达的请求未计入。";
@@ -9660,6 +17165,10 @@ declare const zhCN: {
     "chat.attachmentFileOf": "{{kind}} 文件";
     "chat.attachmentFile": "文件";
     "chat.attachmentDetails": "{{name}}，查看详情";
+    "chat.attachmentDetailsImageUnsupported": "{{name}}，不会发送：当前模型不支持读取图片";
+    "chat.imageUnsupportedBadge": "不会发送";
+    "chat.imageUnsupportedTitle": "不会发送：当前模型不支持读取图片";
+    "chat.imageUnsupportedFix": "请切换到支持图片的模型，或在「设置 → 上游」中将该模型标记为支持图片。";
     "chat.attachmentView": "查看大图";
     "chat.attachmentOpenInFiles": "在文件中打开";
     "chat.attachmentRemove": "移除";
@@ -9678,6 +17187,9 @@ declare const zhCN: {
     "chat.copyAgentReply": "复制智能体回复";
     "chat.quietSeconds": "{{count}} 秒无新输出";
     "chat.quietMinutes": "{{count}} 分钟无新输出";
+    "chat.refreshingThread": "正在刷新…";
+    "chat.refreshingProgress": "正在刷新最新进度…";
+    "chat.showEarlierTurnItems": "展开更早的 {{count}} 步";
     "chat.countSeparator": "，";
     "chat.errorRateLimit": "模型服务提示已达到用量上限，这一轮没有运行。";
     "chat.errorModelNotFound": "这个 Harness 用不了所选的模型。";
@@ -9689,7 +17201,10 @@ declare const zhCN: {
     "chat.rawError": "原始错误";
     "chat.earlierTurns": "更早的 {{count}} 轮";
     "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
-    "chat.tableMoreColumns": "还有 {{count}} 列";
+    'chat.tableMoreColumns': {
+        readonly one: "还有 {{count}} 列";
+        readonly other: "还有 {{count}} 列";
+    };
     "chat.imageAltUnavailable": "{{alt}} · 无法加载";
     "chat.quoteMoreLines": "还有 {{count}} 行 · 展开全文";
     "chat.latestShort": "最新";
@@ -9770,6 +17285,7 @@ declare const zhCN: {
     "chat.mcpNeedsAuth": "需登录";
     "chat.mcpPending": "启动中";
     "chat.mcpDisabled": "已关闭";
+    "chat.envelopeProjectMail": "来自 {{from}} 的项目消息";
     "auth.ui.signInTitle": "登录";
     "auth.ui.registerTitle": "创建账号";
     "auth.ui.or": "或";
@@ -9821,6 +17337,9 @@ declare const zhCN: {
     "auth.unlockAction.revoke": "移除浏览器或设备";
     "auth.unlockAction.changePassword": "修改密码";
     "auth.unlockAction.recoveryCode": "生成新的恢复码";
+    "auth.unlockAction.orgSign": "签署组织的变更";
+    "auth.unlockAction.orgJoin": "加入组织并固定其管理员名单";
+    "auth.unlockAction.projectAttach": "签署项目能在你的设备上使用的内容";
     "auth.unlockCause.copy": "复制诊断信息";
     "auth.ui.unlockBodyOAuth": "输入密码以连接你的设备。";
     "auth.ui.unlockPasswordLabel": "密码";
@@ -9871,7 +17390,13 @@ declare const zhCN: {
     "auth.useAPasskey": "使用通行密钥";
     "auth.recoveryCode": "恢复码";
     "auth.authenticatorCode": "身份验证器验证码";
-    "auth.trustThisBrowserFor30Days": "信任此浏览器 30 天";
+    "auth.trustThisBrowserFor30Days": "信任此浏览器并保持登录 30 天";
+    "auth.trustCodesOnly": "此浏览器 30 天内免输验证码";
+    "auth.renewalPolicy": "在此浏览器上继续使用时，到期前 7 天内会自动续期。最长连续登录 90 天。";
+    "auth.lastRenewed": "上次续期";
+    "auth.sessionExpired": "上次登录已到期，请重新登录。";
+    "auth.sessionUnavailable": "上次登录已失效，可能已被撤销或浏览器数据已清除。请重新登录。";
+    "auth.sessionCheckingFailed": "暂时无法确认登录状态，正在重新连接。";
     "auth.verifying": "正在验证…";
     "auth.verify": "验证";
     "auth.useAnotherMethod": "使用其他方式";
@@ -9918,7 +17443,7 @@ declare const zhCN: {
     "auth.unusedNewCodesReplaceThePreviousSet": "个未使用 · 新恢复码会替换旧恢复码。";
     "auth.generateNewCodes": "生成新恢复码";
     "auth.trustedBrowsers": "受信任的浏览器";
-    "auth.noRepeatedCodesOnTrustedBrowsersFor": "受信任的浏览器 30 天内无需重复输入验证码。";
+    "auth.noRepeatedCodesOnTrustedBrowsersFor": "信任期间，常规登录无需重复输入验证码。敏感操作仍需验证。";
     "auth.noTrustedBrowsersYet": "尚无受信任的浏览器。";
     "auth.expires": "过期时间";
     "auth.revoke": "撤销";
@@ -10070,7 +17595,6 @@ declare const zhCN: {
     "auth.accountUsePassword": "使用密码";
     "auth.accountUseRecovery": "忘记密码？使用账户恢复码";
     "auth.accountDeviceSecurity": "账户密钥与浏览器";
-    "auth.accountSafetyCode": "你的安全码";
     "auth.accountBrowsers": "可访问设备的浏览器";
     "auth.accountCreated": "创建于 {{value1}}";
     "auth.accountLastSeen": "上次在线 {{value1}}";
@@ -10214,6 +17738,270 @@ declare const zhCN: {
     'quality.polished': "润色后";
     'quality.original': "原文";
     'quality.replyVersion': "回复版本";
+    "schedules.title": string;
+    "schedules.subtitle": string;
+    "schedules.subtitleLocal": string;
+    "schedules.thisDevice": string;
+    "schedules.new": string;
+    "schedules.refresh": string;
+    "schedules.pinned": string;
+    "schedules.pin": string;
+    "schedules.unpin": string;
+    "schedules.pinFor": string;
+    "schedules.unpinFor": string;
+    "schedules.pinScopeAccount": string;
+    "schedules.pinScopeBrowser": string;
+    "schedules.pinScopeInfo": string;
+    "schedules.pinFailed": string;
+    "schedules.filterLabel": string;
+    "schedules.filterAll": string;
+    "schedules.filterEnabled": string;
+    "schedules.filterPaused": string;
+    "schedules.filterAttention": string;
+    "schedules.searchLabel": string;
+    "schedules.searchPlaceholder": string;
+    "schedules.clearSearch": string;
+    "schedules.noMatch": string;
+    "schedules.clearFilter": string;
+    "schedules.colName": string;
+    "schedules.colNext": string;
+    "schedules.colLast": string;
+    "schedules.enableFor": string;
+    "schedules.errorFor": string;
+    "schedules.unavailableFor": string;
+    "schedules.viewDetails": string;
+    "schedules.hideDetails": string;
+    "schedules.duplicate": string;
+    "schedules.duplicateUnsupported": string;
+    "schedules.copySuffix": string;
+    "schedules.actionUnavailableThreadDeleted": string;
+    "schedules.switchUnavailableThreadDeleted": string;
+    "schedules.switchUnavailableThreadClosed": string;
+    "schedules.cancelOrphanNeedsUpdate": string;
+    "schedules.bulkNeedsUpdate": string;
+    "schedules.orphanBanner": {
+        one: string;
+        other: string;
+    };
+    "schedules.orphanCancelAll": string;
+    "schedules.select": string;
+    "schedules.exitSelect": string;
+    "schedules.selectRowFor": string;
+    "schedules.selectAll": string;
+    "schedules.deselectAll": string;
+    "schedules.selectAllOnDevice": string;
+    "schedules.selectUnavailableOffline": string;
+    "schedules.bulkToolbarLabel": string;
+    "schedules.selectedCount": {
+        one: string;
+        other: string;
+    };
+    "schedules.bulkPause": string;
+    "schedules.bulkResume": string;
+    "schedules.bulkCancel": string;
+    "schedules.bulkCancelTitle": {
+        one: string;
+        other: string;
+    };
+    "schedules.bulkCancelBodyOneDevice": {
+        one: string;
+        other: string;
+    };
+    "schedules.bulkCancelBodyManyDevices": string;
+    "schedules.bulkDeviceCount": string;
+    "schedules.bulkCancelConfirm": {
+        one: string;
+        other: string;
+    };
+    "schedules.bulkNoEnabledToPause": string;
+    "schedules.bulkNoResumable": string;
+    "schedules.bulkAnnouncementDone": {
+        one: string;
+        other: string;
+    };
+    "schedules.bulkAnnouncementPartial": string;
+    "schedules.dueNow": string;
+    "schedules.inMinutes": {
+        one: string;
+        other: string;
+    };
+    "schedules.inHours": {
+        one: string;
+        other: string;
+    };
+    "schedules.inHoursMinutes": string;
+    "schedules.todayAt": string;
+    "schedules.tomorrowAt": string;
+    "schedules.justNow": string;
+    "schedules.minutesAgo": {
+        one: string;
+        other: string;
+    };
+    "schedules.hoursAgo": {
+        one: string;
+        other: string;
+    };
+    "schedules.daysAgo": {
+        one: string;
+        other: string;
+    };
+    "schedules.phoneNext": string;
+    "schedules.phoneLast": string;
+    "schedules.runRequestedInline": string;
+    "schedules.alreadyPendingInline": string;
+    "schedules.onceShort": string;
+    "schedules.detailWhat": string;
+    "schedules.detailRule": string;
+    "schedules.detailNextRuns": string;
+    "schedules.detailRecentRuns": string;
+    "schedules.detailRunsFailed": string;
+    "schedules.detailCreated": string;
+    "schedules.detailRunsCount": string;
+    "schedules.detailExecutedCount": string;
+    "schedules.detailCachedNote": string;
+    "schedules.copyPrompt": string;
+    "schedules.copyNotice": string;
+    "schedules.copyAction": string;
+    "schedules.scriptCwd": string;
+    "schedules.empty": string;
+    "schedules.emptyHint": string;
+    "schedules.noDevices": string;
+    "schedules.deviceEmpty": string;
+    "schedules.deviceLoading": string;
+    "schedules.deviceOffline": string;
+    "schedules.deviceOfflineCached": string;
+    "schedules.deviceFailed": string;
+    "schedules.deviceFailedCached": string;
+    "schedules.deviceUnsupported": string;
+    "schedules.count": {
+        one: string;
+        other: string;
+    };
+    "schedules.unavailable": string;
+    "schedules.pinnedUnavailable": string;
+    "schedules.threadDeleted": string;
+    "schedules.threadClosed": string;
+    "schedules.untitledThread": string;
+    "schedules.next": string;
+    "schedules.then": string;
+    "schedules.noNext": string;
+    "schedules.lastRun": string;
+    "schedules.neverRun": string;
+    "schedules.reason.targetUnavailable": string;
+    "schedules.reason.sourceUnavailable": string;
+    "schedules.reason.userStop": string;
+    "schedules.reason.invalidTrigger": string;
+    "schedules.reason.pluginSettingsDisabled": string;
+    "schedules.reason.pluginDisabled": string;
+    "schedules.reason.pluginDisabledOrUnavailable": string;
+    "schedules.reason.maxLateness": string;
+    "schedules.reason.maxLatenessOrMissedRun": string;
+    "schedules.reason.automationPaused": string;
+    "schedules.reason.queueRemoved": string;
+    "schedules.reason.threadDeleted": string;
+    "schedules.reason.threadClosed": string;
+    "schedules.reason.nativeConflict": string;
+    "schedules.reason.alreadyCancelled": string;
+    "schedules.reason.notFound": string;
+    "schedules.reason.resumeRefused": string;
+    "schedules.pausedBecause": string;
+    "schedules.runNow": string;
+    "schedules.runRequested": string;
+    "schedules.alreadyPending": string;
+    "schedules.runNowUnsupported": string;
+    "schedules.runNowPaused": string;
+    "schedules.actionUnavailableOffline": string;
+    "schedules.openThread": string;
+    "schedules.cancel": string;
+    "schedules.cancelTitle": string;
+    "schedules.cancelBody": string;
+    "schedules.cancelConfirm": string;
+    "schedules.keep": string;
+    "schedules.actionFailed": string;
+    "schedules.onceAt": string;
+    "schedules.everyNDays": string;
+    "schedules.everyDay": string;
+    "schedules.cronEveryMinute": string;
+    "schedules.cronEveryNMinutes": string;
+    "schedules.cronHourlyAt": string;
+    "schedules.cronEveryNHoursAt": string;
+    "schedules.cronDailyAt": string;
+    "schedules.cronWeekdaysAt": string;
+    "schedules.cronWeeklyAt": string;
+    "schedules.cronMonthlyAt": string;
+    "schedules.cronYearlyAt": string;
+    "schedules.cronCustom": string;
+    "schedules.inZone": string;
+    "schedules.createTitle": string;
+    "schedules.createDescription": string;
+    "schedules.device": string;
+    "schedules.deviceOfflineOption": string;
+    "schedules.thread": string;
+    "schedules.chooseThread": string;
+    "schedules.noThreads": string;
+    "schedules.loadingThreads": string;
+    "schedules.threadsFailed": string;
+    "schedules.name": string;
+    "schedules.action": string;
+    "schedules.actionPrompt": string;
+    "schedules.actionInbox": string;
+    "schedules.actionPromptHint": string;
+    "schedules.actionInboxHint": string;
+    "schedules.promptText": string;
+    "schedules.inboxSubject": string;
+    "schedules.inboxText": string;
+    "schedules.when": string;
+    "schedules.sectionWhat": string;
+    "schedules.sectionWhere": string;
+    "schedules.sectionWhen": string;
+    "schedules.kindDaily": string;
+    "schedules.kindWeekly": string;
+    "schedules.kindInterval": string;
+    "schedules.kindAt": string;
+    "schedules.kindCron": string;
+    "schedules.time": string;
+    "schedules.weekdaysOnly": string;
+    "schedules.weekdaysLabel": string;
+    "schedules.filterThreads": string;
+    "schedules.noMatchingThreads": string;
+    "schedules.summaryTitle": string;
+    "schedules.summaryPrompt": string;
+    "schedules.summaryPromptNoThread": string;
+    "schedules.summaryInbox": string;
+    "schedules.summaryInboxNoThread": string;
+    "schedules.summaryWeekdaysAt": string;
+    "schedules.every": string;
+    "schedules.unitMinutes": string;
+    "schedules.unitHours": string;
+    "schedules.unitDays": string;
+    "schedules.unit": string;
+    "schedules.atLabel": string;
+    "schedules.cronExpression": string;
+    "schedules.cronHint": string;
+    "schedules.timeZone": string;
+    "schedules.nextRuns": string;
+    "schedules.previewing": string;
+    "schedules.previewEmpty": string;
+    "schedules.pinAfterCreate": string;
+    "schedules.create": string;
+    "schedules.creating": string;
+    "schedules.cancelForm": string;
+    "schedules.discardTitle": string;
+    "schedules.discardBody": string;
+    "schedules.discardConfirm": string;
+    "schedules.keepEditing": string;
+    "schedules.scopeLabel": string;
+    "schedules.scopeThisThread": string;
+    "schedules.scopeAllDevices": string;
+    "schedules.scopeAllLocal": string;
+    "schedules.threadEmpty": string;
+    "schedules.threadEmptyHint": string;
+    "schedules.threadEmptyHintLocal": string;
+    "schedules.viewAllDevices": string;
+    "schedules.viewAllLocal": string;
+    "schedules.menuAttention": string;
+    "schedules.menuFailed": string;
+    "schedules.currentThreadTag": string;
     "automation.overview": "计划与执行概览";
     "automation.managed": "Agent 管理";
     "automation.activeCount": "生效中";
@@ -10344,6 +18132,7 @@ declare const zhCN: {
     "automation.historyHelp": "关于执行历史";
     "automation.everyMinute": "每分钟";
     "automation.everyHour": "每小时";
+    "automation.cron": "Cron 定时";
     "admin.consoleTitle": "Relay 管理";
     "admin.sections": "管理分区";
     "admin.navOverview": "总览";
@@ -10780,7 +18569,7 @@ declare const zhCN: {
     "admin.eventPasskeyRemoved": "移除通行密钥";
     "admin.eventShareCreated": "创建共享";
     "admin.eventShareRevoked": "撤销共享";
-    "admin.eventShareApproved": "以安全码批准共享";
+    "admin.eventShareApproved": "共享由所有者批准";
     "admin.eventSharedAccessLeft": "退出共享";
     "admin.eventRegistrationSubmitted": "提交注册";
     "admin.eventLoginKeyAdded": "开启密码登录";
@@ -11406,6 +19195,391 @@ declare const resources: {
             readonly one: "{{count}} day ago";
             readonly other: "{{count}} days ago";
         };
+        readonly "desktopDevices.readingDevices": {
+            readonly one: "Reading {{count}} device · {{done}} returned";
+            readonly other: "Reading {{count}} devices · {{done}} returned";
+        };
+        readonly "desktopDevices.loadingProgress": "Loading device statistics";
+        readonly "desktopDevices.updating": "Updating";
+        readonly "desktopDevices.readingPendingDevices": "Reading {{devices}}…";
+        readonly "desktopDevices.cachedUpdatingNote": "Showing cached data while fresh answers load.";
+        readonly "desktopDevices.emptyRangeHint": "Try another time range, or run a turn on an online device.";
+        readonly "desktopDevices.equivalentCost": "Equivalent cost";
+        readonly "desktopDevices.succeededRate": "{{pct}} succeeded";
+        readonly "desktopDevices.cacheHitRate": "Cache hit rate";
+        readonly "desktopDevices.cacheSavedEstimate": "Saved ≈ {{amount}}";
+        readonly "desktopDevices.avgTurn": "Avg turn";
+        readonly "desktopDevices.medianDuration": "Median {{duration}}";
+        readonly "desktopDevices.outputSpeed": "Output speed";
+        readonly "desktopDevices.parentAgentOnly": "Parent agent, excl. tools";
+        readonly "desktopDevices.tokPerSec": "{{value}} tok/s";
+        readonly "desktopDevices.vsYesterday": "vs yesterday";
+        readonly "desktopDevices.vsPrior7d": "vs prior 7d";
+        readonly "desktopDevices.vsPrior30d": "vs prior 30d";
+        readonly "desktopDevices.deltaVsPeriod": "{{arrow}} {{value}} {{period}}";
+        readonly "desktopDevices.groupBy": "Group by";
+        readonly "desktopDevices.groupThread": "Thread";
+        readonly "desktopDevices.groupAgent": "Agent";
+        readonly "desktopDevices.groupFamily": "Family";
+        readonly "desktopDevices.groupOrigin": "Origin";
+        readonly "desktopDevices.viewMode": "View mode";
+        readonly "desktopDevices.viewTable": "Table";
+        readonly "desktopDevices.viewMap": "Map";
+        readonly "desktopDevices.searchBreakdown": "Filter by name…";
+        readonly "desktopDevices.compositionColumn": "Composition";
+        readonly "desktopDevices.lastActivityColumn": "Last active";
+        readonly "desktopDevices.compUncachedInput": "Uncached input";
+        readonly "desktopDevices.compCacheRead": "Cache read";
+        readonly "desktopDevices.compCacheWrite": "Cache write";
+        readonly "desktopDevices.compOutput": "Output";
+        readonly "desktopDevices.compReasoning": "Reasoning";
+        readonly "desktopDevices.tableHint": "Click a header to sort · Click a row for details";
+        readonly "desktopDevices.inclDelegates": {
+            readonly one: "incl. {{count}} delegate";
+            readonly other: "incl. {{count}} delegates";
+        };
+        readonly "desktopDevices.selfUsage": "self {{value}}";
+        readonly "desktopDevices.mainThread": "Main thread";
+        readonly "desktopDevices.deletedThreads": "Deleted threads";
+        readonly "desktopDevices.otherThreads": {
+            readonly one: "{{count}} other thread";
+            readonly other: "{{count}} other threads";
+        };
+        readonly "desktopDevices.openThread": "Open thread";
+        readonly "desktopDevices.expandDelegates": "Expand delegates";
+        readonly "desktopDevices.collapseDelegates": "Collapse delegates";
+        readonly "desktopDevices.threadDetails": "Thread usage details";
+        readonly "desktopDevices.byTimeBucket": "By time bucket";
+        readonly "desktopDevices.modelsUsed": "Models used";
+        readonly "desktopDevices.closeDetails": "Close details";
+        readonly "desktopDevices.familyGpt": "GPT";
+        readonly "desktopDevices.familyClaude": "Claude";
+        readonly "desktopDevices.familyGemini": "Gemini";
+        readonly "desktopDevices.familyDeepseek": "DeepSeek";
+        readonly "desktopDevices.familyGrok": "Grok";
+        readonly "desktopDevices.familyOther": "Other";
+        readonly "desktopDevices.dimensionNeedsUpdate": "Update required on: {{devices}}";
+        readonly "desktopDevices.dimensionAllNeedUpdate": "Update your Supervisors to view this breakdown.";
+        readonly "desktopDevices.mixedFleetNotice": "Showing {{updated}} updated devices · older devices omitted: {{devices}}";
+        readonly "desktopDevices.usageMap": "Usage map";
+        readonly "desktopDevices.mapSubtitle": "Area = {{metric}} · Colour = {{colorBy}}";
+        readonly "desktopDevices.topRanked": "Top usage";
+        readonly "desktopDevices.mapHint": "Click a block to open or inspect; switch back to Table anytime.";
+        readonly "desktopDevices.otherCategory": "Other";
+        readonly "desktopDevices.usageTrends": "Usage trends";
+        readonly "desktopDevices.trendHourlyTokens": "Hourly tokens";
+        readonly "desktopDevices.trendDailyTokens": "Daily tokens";
+        readonly "desktopDevices.trendWeeklyTokens": "Weekly tokens";
+        readonly "desktopDevices.trendMonthlyTokens": "Monthly tokens";
+        readonly "desktopDevices.trendHourlyCost": "Hourly cost";
+        readonly "desktopDevices.trendDailyCost": "Daily cost";
+        readonly "desktopDevices.trendWeeklyCost": "Weekly cost";
+        readonly "desktopDevices.trendMonthlyCost": "Monthly cost";
+        readonly "desktopDevices.stackBy": "Stack by";
+        readonly "desktopDevices.stackedBy": "Stacked by {{by}}";
+        readonly "desktopDevices.cacheHitTrend": "Cache hit rate over time";
+        readonly "desktopDevices.cacheHitFormula": "Cache read ÷ total input · gaps where input is zero";
+        readonly "desktopDevices.totalInput": "Total input";
+        readonly "desktopDevices.hitRateColumn": "Hit rate";
+        readonly "desktopDevices.deltaColumn": "vs prior";
+        readonly "desktopDevices.noInput": "No input";
+        readonly "desktopDevices.viewAsTable": "Data table";
+        readonly "desktopDevices.activeHours": "Active hours";
+        readonly "desktopDevices.activeHoursSub": "Turns · {{timeZone}}";
+        readonly "desktopDevices.weekday0": "Mon";
+        readonly "desktopDevices.weekday1": "Tue";
+        readonly "desktopDevices.weekday2": "Wed";
+        readonly "desktopDevices.weekday3": "Thu";
+        readonly "desktopDevices.weekday4": "Fri";
+        readonly "desktopDevices.weekday5": "Sat";
+        readonly "desktopDevices.weekday6": "Sun";
+        readonly "desktopDevices.heatmapLow": "Low";
+        readonly "desktopDevices.heatmapHigh": "High";
+        readonly "desktopDevices.heatmapCellLabel": "{{weekday}} {{hour}}:00 — {{turns}}";
+        readonly "desktopDevices.efficiencyByModel": "Efficiency by model";
+        readonly "desktopDevices.efficiencyNote": "Speed counts trustworthy parent-agent snapshots only, excluding tools and waits";
+        readonly "desktopDevices.combinedOutputSpeed": "Combined speed";
+        readonly "desktopDevices.firstTokenTime": "First token";
+        readonly "desktopDevices.speedSampleDetail": "{{turns}} trustworthy turns · parent output {{tokens}} tokens";
+        readonly "desktopDevices.ttftSampleDetail": "{{requests}} trustworthy first-token requests";
+        readonly "desktopDevices.insufficientSpeedSamples": "Not enough trustworthy speed snapshots";
+        readonly "desktopDevices.noMatchingRows": "No matching items";
+        readonly "desktopDevices.range1h": "1h";
+        readonly "desktopDevices.range24h": "24h";
+        readonly "desktopDevices.range7d": "7d";
+        readonly "desktopDevices.range30d": "30d";
+        readonly "desktopDevices.last1hFull": "Last 1 hour";
+        readonly "desktopDevices.last24hFull": "Last 24 hours";
+        readonly "desktopDevices.last7dFull": "Last 7 days";
+        readonly "desktopDevices.last30dFull": "Last 30 days";
+        readonly "desktopDevices.customRange": "Custom…";
+        readonly "desktopDevices.customRangeTitle": "Custom time window";
+        readonly "desktopDevices.customRangeHint": "5 minutes to 365 days, ending now";
+        readonly "desktopDevices.customDuration": "Window length";
+        readonly "desktopDevices.customUnit": "Unit";
+        readonly "desktopDevices.unitMinutes": "Minutes";
+        readonly "desktopDevices.unitHours": "Hours";
+        readonly "desktopDevices.unitDays": "Days";
+        readonly "desktopDevices.customLabelMinutes": {
+            readonly one: "{{count}} min";
+            readonly other: "{{count}} min";
+        };
+        readonly "desktopDevices.customLabelHours": {
+            readonly one: "{{count}}h";
+            readonly other: "{{count}}h";
+        };
+        readonly "desktopDevices.customLabelDays": {
+            readonly one: "{{count}}d";
+            readonly other: "{{count}}d";
+        };
+        readonly "desktopDevices.customRangeInvalid": "Enter a window between 5 minutes and 365 days.";
+        readonly "desktopDevices.apply": "Apply";
+        readonly "desktopDevices.cancel": "Cancel";
+        readonly "desktopDevices.vsPrior1h": "vs prior 1h";
+        readonly "desktopDevices.vsPrior24h": "vs prior 24h";
+        readonly "desktopDevices.vsPriorPeriod": "vs prior window";
+        readonly "desktopDevices.trend5mTokens": "5-min tokens";
+        readonly "desktopDevices.trend5mCost": "5-min cost";
+        readonly "desktopDevices.trend6hTokens": "6-hour tokens";
+        readonly "desktopDevices.trend6hCost": "6-hour cost";
+        readonly "desktopDevices.nowLabel": "Now";
+        readonly "desktopDevices.partialBucketTag": "in progress";
+        readonly "desktopDevices.partialBucketHint": "Dashed bar = current partial bucket";
+        readonly "desktopDevices.activityStripNote": "Weekday × hour heatmap appears for 7 days and longer.";
+        readonly "desktopDevices.activityPeak": "Peak {{period}} ({{turns}})";
+        readonly "desktopDevices.activityStripLabel": "Activity by time bucket";
+        readonly "desktopDevices.rangeFallbackNotice": "Older devices do not support {{requested}} and fell back to {{fallback}}: {{devices}}";
+        readonly "desktopDevices.staleDevicesSummary": {
+            readonly one: "{{count}} older device has incomplete statistics";
+            readonly other: "{{count}} older devices have incomplete statistics";
+        };
+        readonly "desktopDevices.staleDevicesMerged": {
+            readonly one: "Showing {{count}} updated device";
+            readonly other: "Showing {{count}} updated devices";
+        };
+        readonly "desktopDevices.showDevices": "Show devices";
+        readonly "desktopDevices.hideDevices": "Hide";
+        readonly "desktopDevices.updateDeviceLink": "Update";
+        readonly "desktopDevices.staleReasonMissingBreakdown": "Omitted from breakdowns & trends";
+        readonly "desktopDevices.staleReasonFallback": "No {{requested}}; fell back to {{fallback}}";
+        readonly "desktopDevices.kpiNew": "New";
+        readonly "desktopDevices.kpiNewHint": "No activity in prior period ({{period}})";
+        readonly "desktopDevices.speedDetailsHeading": "Speed & efficiency";
+        readonly "desktopDevices.tokenDetailsHeading": "Usage composition";
+        readonly "desktopDevices.prefillSpeed": "Prefill speed";
+        readonly "desktopDevices.decodeSpeed": "Decode speed";
+        readonly "desktopDevices.notRecorded": "Not recorded";
+        readonly "desktopDevices.speedSamplesHeading": "Sample coverage";
+        readonly "desktopDevices.speedMeasuredSummary": "{{turns}} turns measured";
+        readonly "desktopDevices.speedMeasuredRequests": "{{requests}} requests";
+        readonly "desktopDevices.speedExcludedSummary": "{{turns}} turns excluded";
+        readonly "desktopDevices.speedExcludedSubagent": "sub-agents {{count}}";
+        readonly "desktopDevices.speedExcludedTools": "tools/no output {{count}}";
+        readonly "desktopDevices.speedExcludedUntrusted": "untrusted {{count}}";
+        readonly "desktopDevices.speedExcludedNoSample": "no record {{count}}";
+        readonly "desktopDevices.speedBurstExcluded": "{{count}} burst requests excluded from TTFT/decode";
+        readonly "desktopDevices.speedSubagentTokensExcluded": "{{tokens}} sub-agent output tokens excluded";
+        readonly "desktopDevices.speedMethodLabel": "Method";
+        readonly "desktopDevices.speedMethodParentStreamed": "Parent-agent streamed request intervals (excl. sub-agents, tools & waits)";
+        readonly "desktopDevices.speedOutputTokensLabel": "Parent output";
+        readonly "desktopDevices.expandRowDetails": "Expand {{name}} details";
+        readonly "desktopDevices.collapseRowDetails": "Collapse {{name}} details";
+        readonly "desktopDevices.turnOutcomes": "{{completed}} completed · {{failed}} failed · {{interrupted}} interrupted";
+        readonly "desktopDevices.chartLegend": "Chart legend";
+        readonly "desktopDevices.showAllSeries": "Show all";
+        readonly "desktopDevices.allSeriesHidden": "All series hidden";
+        readonly "desktopDevices.legendItemToggleHint": "Hover or focus to highlight; click to toggle";
+        readonly "desktopDevices.otherContains": "Includes {{count}} items: {{items}}";
+        readonly "desktopDevices.otherContainsMore": "+{{count}} more";
+        readonly "desktopDevices.lowSampleTag": "low sample";
+        readonly "desktopDevices.lowSampleHint": "Hollow dot = low-sample bucket";
+        readonly "desktopDevices.activityBandZero": "0 turns";
+        readonly "desktopDevices.activityBandRange": "{{min}}–{{max}} turns";
+        readonly "desktopDevices.activityBandSingle": "{{value}} turns";
+        readonly "desktopDevices.activityLevelsLegend": "Activity intensity levels";
+        readonly "desktopDevices.updateAllCount": "Update all ({{count}})";
+        readonly "desktopDevices.updateAll": "Update all";
+        readonly "desktopDevices.updateAllChecking": "Checking updates…";
+        readonly "desktopDevices.updateAllRunning": "Updating {{done}}/{{total}}";
+        readonly "desktopDevices.updateAllUnavailableNoOnline": "No owned devices are online.";
+        readonly "desktopDevices.updateAllUnavailableUpToDate": "All online devices are already up to date.";
+        readonly "desktopDevices.updateAllUnavailableNoneEligible": "None of your online devices can be updated from the Web.";
+        readonly "desktopDevices.updateAllUnavailableCheckFailed": "Could not check devices for updates.";
+        readonly "desktopDevices.updateAllCheckAgain": "Check again";
+        readonly "desktopDevices.updateAllDialogTitle": "Update online devices";
+        readonly "desktopDevices.updateAllDialogDescription": "Each selected device restarts its Supervisor to apply the update. Running turns pause and resume automatically.";
+        readonly "desktopDevices.updateAllCheckingLatest": "Checking latest version for each online device…";
+        readonly "desktopDevices.updateAllReadyHeading": "Ready to update ({{selected}} / {{total}})";
+        readonly "desktopDevices.updateAllSelectAll": "Select all";
+        readonly "desktopDevices.updateAllDeselectAll": "Deselect all";
+        readonly "desktopDevices.updateAllRunningTurns": {
+            readonly one: "{{count}} turn will pause and resume";
+            readonly other: "{{count}} turns will pause and resume";
+        };
+        readonly "desktopDevices.updateAllRunsLast": "Updates last (current connection)";
+        readonly "desktopDevices.updateAllNativeMigration": "Migrates from npm to the native runtime";
+        readonly "desktopDevices.updateAllNoneReady": "No online devices currently need an update.";
+        readonly "desktopDevices.updateAllCannotUpdateHeading": "Cannot be updated ({{count}})";
+        readonly "desktopDevices.updateAllReasonOffline": "Offline";
+        readonly "desktopDevices.updateAllReasonShared": "Shared by {{owner}} — only the device owner can update";
+        readonly "desktopDevices.updateAllReasonProject": "Project device ({{project}}) — only the device owner can update";
+        readonly "desktopDevices.updateAllReasonProjectPlain": "Project device — only the device owner can update";
+        readonly "desktopDevices.updateAllReasonUpToDate": "Already up to date ({{version}})";
+        readonly "desktopDevices.updateAllReasonAlreadyUpdating": "Update already in progress";
+        readonly "desktopDevices.updateAllReasonUnmanaged": "Updates are not managed on this device";
+        readonly "desktopDevices.updateAllReasonCheckFailed": "Could not check: {{error}}";
+        readonly "desktopDevices.updateAllConfirm": {
+            readonly one: "Update {{count}} device";
+            readonly other: "Update {{count}} devices";
+        };
+        readonly "desktopDevices.updateAllPhaseChecking": "Checking…";
+        readonly "desktopDevices.updateAllPhaseQueued": "Queued";
+        readonly "desktopDevices.updateAllPhaseQueuedLast": "Queued · updates last";
+        readonly "desktopDevices.updateAllPhaseDownloading": "Downloading {{version}}…";
+        readonly "desktopDevices.updateAllPhaseDownloadingPlain": "Downloading & installing…";
+        readonly "desktopDevices.updateAllPhaseRestarting": "Restarting Supervisor…";
+        readonly "desktopDevices.updateAllPhaseVerifying": "Verifying {{version}}…";
+        readonly "desktopDevices.updateAllPhaseDone": "Updated to {{version}}";
+        readonly "desktopDevices.updateAllPhaseFailed": "Update failed";
+        readonly "desktopDevices.updateAllSummaryActive": "Updating devices · {{done}}/{{total}} done";
+        readonly "desktopDevices.updateAllSummaryInProgress": "{{count}} in progress";
+        readonly "desktopDevices.updateAllSummaryFailedCount": "{{count}} failed";
+        readonly "desktopDevices.updateAllSummaryComplete": {
+            readonly one: "Updated {{count}} device";
+            readonly other: "Updated {{count}} devices";
+        };
+        readonly "desktopDevices.updateAllSummaryPartial": "Updated {{done}} of {{total}} devices · {{failed}} failed";
+        readonly "desktopDevices.updateAllRetryFailed": "Retry failed ({{count}})";
+        readonly "desktopDevices.updateAllDismiss": "Dismiss update summary";
+        readonly "desktopDevices.updateAllWrongVersion": "Device is still running {{running}} instead of {{target}}.";
+        readonly "desktopDevices.updateAllTimeout": "Timed out waiting for the device to reconnect on {{target}}.";
+        readonly "desktopDevices.updateAllConcurrencyNote": "Updates run 2 devices at a time so restarts stay controlled.";
+        readonly "desktopDevices.speedPartialDeviceCoverage": "Measured on {{measuredDevices}} of {{totalDevices}} devices, {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens). Other devices may be running older versions without speed telemetry or had no measurable streaming turns.";
+        readonly "desktopDevices.speedDeviceCoverage": "Measured on {{measuredDevices}} of {{totalDevices}} devices, {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens)";
+        readonly "desktopDevices.speedTurnCoverage": "Measured on {{measuredTurns}} of {{totalTurns}} turns ({{tokens}} output tokens)";
+        readonly "desktopDevices.speedNoDeviceSamplesOlder": "No device measured output speed for this model ({{turns}} turns across {{devices}} devices). Update older devices to record streaming speed.";
+        readonly "desktopDevices.speedDeviceRowMeasured": "{{measuredTurns}} of {{totalTurns}} turns measured";
+        readonly "desktopDevices.speedDeviceRowOlder": "Older Supervisor — no speed telemetry";
+        readonly "desktopDevices.speedDeviceRowNone": "No measurable streaming turns";
+        readonly "desktopDevices.speedDevicesLabel": "{{measured}} of {{total}} devices";
+        readonly "desktopDevices.priceCoverageDevicesSummary": "{{tokens}} tokens are unpriced on {{devices}}. Cost is a lower bound; update older devices to refresh their pricing catalog.";
+        readonly "desktopDevices.pricePartialDevicesSummary": "Cost is a lower bound because some turns lack full pricing or usage evidence on {{devices}}. Update older devices to refresh pricing.";
+        readonly "desktopDevices.priceUnpricedTokensInline": "{{tokens}} unpriced";
+        readonly "desktopDevices.priceReasonOlderDevice": "older Supervisor / stale price list";
+        readonly "desktopDevices.priceReasonNoCatalog": "missing pricing catalog";
+        readonly "desktopDevices.priceReasonUnknownModel": "model not in device price list";
+        readonly "desktopDevices.priceReasonPartialUsage": "incomplete turn usage";
+        readonly "desktopDevices.priceFixHintUpdate": "Update these devices to refresh the pricing catalog:";
+        readonly "desktopDevices.byDeviceHeading": "By device";
+        readonly "desktopDevices.byDeviceCount": {
+            readonly one: "{{count}} device";
+            readonly other: "{{count}} devices";
+        };
+        readonly "inbox.title": "Inbox";
+        readonly "inbox.open": "Open inbox";
+        readonly "inbox.openWithUnread": {
+            readonly one: "Inbox ({{count}} unread)";
+            readonly other: "Inbox ({{count}} unread)";
+        };
+        readonly "inbox.chipLabel": {
+            readonly one: "{{count}} item in inbox";
+            readonly other: "{{count}} items in inbox";
+        };
+        readonly "inbox.close": "Close inbox";
+        readonly "inbox.refresh": "Refresh inbox";
+        readonly "inbox.loadFailed": "Could not load inbox.";
+        readonly "inbox.actionFailed": "Could not complete this action.";
+        readonly "inbox.tabActionable": "Actionable";
+        readonly "inbox.tabHistory": "History";
+        readonly "inbox.emptyActionableTitle": "All caught up";
+        readonly "inbox.emptyActionableBody": "No invitations or approvals are waiting for you.";
+        readonly "inbox.emptyHistoryTitle": "No inbox history yet";
+        readonly "inbox.emptyHistoryBody": "Completed, declined, or cancelled invitations will appear here.";
+        readonly "inbox.accept": "Accept";
+        readonly "inbox.decline": "Decline";
+        readonly "inbox.approve": "Approve";
+        readonly "inbox.accepting": "Accepting…";
+        readonly "inbox.declining": "Declining…";
+        readonly "inbox.approving": "Approving…";
+        readonly "inbox.finishSetup": "Finish setup";
+        readonly "inbox.finishingSetup": "Setting up…";
+        readonly "inbox.signGenesis": "Sign & become admin";
+        readonly "inbox.signingGenesis": "Signing…";
+        readonly "inbox.openOrg": "Open organization";
+        readonly "inbox.openSandbox": "Open sandbox";
+        readonly "inbox.openDevices": "Manage sharing";
+        readonly "inbox.kind.share_invite": "Share invitation";
+        readonly "inbox.kind.grant_invite": "Access invitation";
+        readonly "inbox.kind.share_confirm": "Share answer";
+        readonly "inbox.kind.org_invite": "Organization invite";
+        readonly "inbox.kind.org_invite_approve": "Member approval";
+        readonly "inbox.kind.org_genesis": "First admin";
+        readonly "inbox.kind.org_admin_invite": "Admin invitation";
+        readonly "inbox.kind.sandbox_invite": "Sandbox assignment";
+        readonly "inbox.kind.project_approval": "Project approval";
+        readonly "inbox.status.pending": "Pending";
+        readonly "inbox.status.accepted": "Accepted";
+        readonly "inbox.status.accepted_waiting_approval": "Waiting for admin approval";
+        readonly "inbox.status.approved": "Approved";
+        readonly "inbox.status.enrolled": "Ready";
+        readonly "inbox.status.declined": "Declined";
+        readonly "inbox.status.cancelled": "Cancelled";
+        readonly "inbox.status.revoked": "Revoked";
+        readonly "inbox.status.joined": "Joined";
+        readonly "inbox.orgJoined": "{{actor}} joined “{{org}}”";
+        readonly "inbox.later": "Later";
+        readonly "inbox.closeNotice": "Close";
+        readonly "inbox.moreWaiting": {
+            readonly one: "{{count}} more is waiting";
+            readonly other: "{{count}} more are waiting";
+        };
+        readonly "inbox.status.expired": "Expired";
+        readonly "inbox.status.closed": "Closed";
+        readonly "inbox.shareInviteFrom": "{{actor}} wants to share “{{resource}}” with you";
+        readonly "inbox.orgInviteFrom": "{{actor}} invited you to join “{{org}}”";
+        readonly "inbox.orgInviteNoActor": "Invitation to join “{{org}}”";
+        readonly "inbox.orgInviteAdminFrom": "{{actor}} invited you to join “{{org}}” as an admin";
+        readonly "inbox.orgInviteAdminNoActor": "Invitation to join “{{org}}” as an admin";
+        readonly "inbox.orgInviteApproveFor": "Approve {{actor}} joining “{{org}}”";
+        readonly "inbox.orgInviteApproveAdminFor": "Approve {{actor}} joining “{{org}}” as an admin";
+        readonly "inbox.orgGenesisTitle": "Become the first admin of “{{org}}”";
+        readonly "inbox.orgGenesisBody": "Accepting signs the initial admin roster with your account key.";
+        readonly "inbox.orgAdminInviteFrom": "{{actor}} invited you to become an admin of “{{org}}”";
+        readonly "inbox.orgAdminInviteNoActor": "Invited to become an admin of “{{org}}”";
+        readonly "inbox.orgAdminInviteBody": "Accepting activates the pre-signed admin roster (revision {{revision}}).";
+        readonly "inbox.sandboxInviteTitle": "Finish setting up sandbox “{{name}}”";
+        readonly "inbox.sandboxInviteFrom": "Assigned by {{actor}} in {{org}}";
+        readonly "inbox.sandboxDeclineTitle": "Decline sandbox “{{name}}”?";
+        readonly "inbox.sandboxDeclineBody": "This closes the sandbox assignment in {{org}}. An admin can reassign it later if needed.";
+        readonly "inbox.sandboxProvisionerOffline": "The organization's provisioner device is offline right now.";
+        readonly "inbox.sandboxDeviceOffline": "The sandbox device is offline right now.";
+        readonly "inbox.kind.sandbox_offer": "Sandbox";
+        readonly "inbox.sandboxOfferTitle": "{{actor}} made sandbox {{name}} for you";
+        readonly "inbox.sandboxOfferBody": "It runs on {{actor}}'s computer ({{host}}), {{size}}. Accept to add it as your device.";
+        readonly "inbox.sandboxOfferSize": "{{cpu}} CPU / {{memory}} GiB";
+        readonly "inbox.sandboxOfferMounts": "It can read some of {{actor}}'s files or sign-ins.";
+        readonly "inbox.sandboxOfferHostOffline": "{{actor}}'s computer is offline. Accept when it is back.";
+        readonly "inbox.sandboxOfferFrom": "Sandbox {{name}} from {{actor}}";
+        readonly "inbox.sandboxOfferAcceptedBy": "{{actor}} accepted sandbox {{name}}";
+        readonly "inbox.sandboxOfferDeclinedBy": "{{actor}} declined sandbox {{name}}";
+        readonly "inbox.sandboxOfferDeclineTitle": "Decline sandbox {{name}}?";
+        readonly "inbox.sandboxOfferDeclineBody": "{{actor}} is told and can delete it.";
+        readonly "inbox.openDevice": "Open device";
+        readonly "inbox.projectApprovalTitle": "Approve {{actor}} for project “{{project}}”";
+        readonly "inbox.projectApprovalDeclined": "{{actor}} did not approve you using {{device}} through project “{{project}}”";
+        readonly "inbox.projectApprovalMeta": "On {{device}} · {{role}} · {{access}}";
+        readonly "inbox.projectDeclineConfirmTitle": "Decline {{actor}}'s project access?";
+        readonly "inbox.projectDeclineConfirmBody": "{{actor}} will not be approved for “{{project}}” on {{device}}. You can still approve them later from device settings if needed.";
+        readonly "inbox.fromActor": "From {{actor}}";
+        readonly "inbox.onDevice": "On {{device}}";
+        readonly "inbox.waitingAdminApproval": "Accepted · waiting for admin approval";
+        readonly "inbox.unlockAccountHint": "Unlock your account key in Account settings to sign this action.";
+        readonly "inbox.shareStartedTitle": "{{actor}} shared “{{resource}}” with you";
+        readonly "inbox.shareAcceptedBy": "{{actor}} accepted “{{resource}}”";
+        readonly "inbox.shareDeclinedBy": "{{actor}} declined “{{resource}}”";
+        readonly "inbox.orgAdminInviteAnswered": "{{actor}} answered your admin invitation for “{{org}}”";
+        readonly "inbox.accessRead": "View";
+        readonly "inbox.accessControl": "Control";
         readonly "tour.devices.relayWorkspaces.prereq": "Workspaces belong to a device. Open an online device first.";
         readonly "tour.openWorkspaces": "Open workspaces";
         readonly "tour.openDevices": "Open devices";
@@ -11468,7 +19642,7 @@ declare const resources: {
         readonly "tour.devices.list.title": "Open a workspace";
         readonly "tour.devices.list.body": "A workspace is the project folder where agents read files and run commands. Click one for its threads; ⋯ pins, renames or removes it from the list.";
         readonly "tour.devices.add.title": "Add a workspace";
-        readonly "tour.devices.add.body": "Click + to open the form.";
+        readonly "tour.devices.add.body": "Click + to open the Add workspace window.";
         readonly "tour.devices.source.title": "Pick a source";
         readonly "tour.devices.source.body": "Create a new folder under the default root, register an existing path, or clone a Git repository.";
         readonly "tour.devices.form.title": "Created when you submit";
@@ -11498,8 +19672,8 @@ declare const resources: {
         readonly "tour.threads.stop.body": "While the agent works, this button stops the current turn; output so far stays. Messages sent while it runs join the current turn.";
         readonly "tour.threads.stop.prereq": "Send a message first: while the agent runs, this button takes Send's place.";
         readonly "tour.threads.quote.title": "Quote a reply";
-        readonly "tour.threads.quote.body": "Select text in a reply and a Quote button appears; it brings the passage into the prompt so the agent knows exactly what you mean.";
-        readonly "tour.threads.quotePill.body": "Click Quote: the passage joins the end of the prompt as a quote, and you can add your question.";
+        readonly "tour.threads.quote.body": "Select text in a reply and Add to chat appears; it brings the passage into the prompt so the agent knows exactly what you mean.";
+        readonly "tour.threads.quotePill.body": "Click Add to chat: the passage goes into the prompt where the caret was, as a quote you can comment on, and you can add your question.";
         readonly "tour.threads.search.title": "Find earlier messages";
         readonly "tour.threads.search.body": "Search this conversation's history; scroll up for the full transcript.";
         readonly "tour.terminal.open.title": "Open the terminal";
@@ -11579,11 +19753,11 @@ declare const resources: {
         readonly "tour.sharing.access.title": "What they can do";
         readonly "tour.sharing.access.body": "View only watches; Collaborator can send messages and stop turns. Files can be off, read-only or read and edit. No share ever includes a terminal.";
         readonly "tour.sharing.submit.title": "Share";
-        readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share takes effect once you check the recipient's safety code; change or revoke it any time.";
+        readonly "tour.sharing.submit.body": "In the sample, submitting stays in this page. A real share starts as soon as the recipient accepts it; change or revoke it any time.";
         readonly "tour.sharing.elsewhere.title": "Other ways to share";
         readonly "tour.sharing.elsewhere.body": "The link button makes a read-only page that needs no account; ⋯ in the workspace list shares a whole workspace, and the devices page shares a whole device and lists what others shared with you under Shared. Sharing needs Relay mode.";
         readonly "tour.more.automation.title": "Automation (read only)";
-        readonly "tour.more.automation.body": "Schedules and triggers your agents created through the CLI (like nightly tests), with usage. Agents manage them; this panel only shows status.";
+        readonly "tour.more.automation.body": "Schedules and triggers your agents created through the CLI (like nightly tests), with usage. To create, pause or manage schedules, switch to Schedules in the right thread panel.";
         readonly "tour.more.subagents.title": "Subagents";
         readonly "tour.more.subagents.body": "A harness's own subagents (such as Codex or Claude background tasks) are listed here with what they did.";
         readonly "tour.more.subagents.prereq": "Appears here when the agent starts subagents.";
@@ -11591,6 +19765,42 @@ declare const resources: {
         readonly "tour.more.notifications.body": "Tells you when an agent finishes, fails or waits for you; turn on system notifications in Settings.";
         readonly "tour.more.finish.title": "That's the tour";
         readonly "tour.more.finish.body": "Closing the tutorial takes you back to your page and discards the sample device's changes. Replay any chapter from Tutorial.";
+        readonly "tour.sample.mainTitle": "Refactor sign-in";
+        readonly "tour.sample.helperTitle": "Add unit tests";
+        readonly "tour.sample.docsTitle": "Update the docs home page";
+        readonly "tour.sample.helperReport": "Added two cases to tests/login.test.ts: a 500 is retried once, a 401 fails without retrying. vitest passes (3 passed).";
+        readonly "tour.sample.mainPrompt": "Sign-in sometimes returns a 500. Refactor src/auth/login.ts so it retries server errors, and start another agent to add unit tests; tell me how they go.";
+        readonly "tour.sample.helperTask": "Add unit tests for the retry in src/auth/login.ts: retry a 500 once, never a 4xx. Report when done.";
+        readonly "tour.sample.readCurrentCode": "First, the current sign-in code.";
+        readonly "tour.sample.handedOff": "Handed the tests to the \"Add unit tests\" thread; it wakes me when it settles.";
+        readonly "tour.sample.checkReport": "Checking the report by running the tests myself.";
+        readonly "tour.sample.mainFinal": "Done:\n\n- **Refactor**: `src/auth/login.ts` retries a 5xx up to twice and fails a 4xx at once.\n- **Tests**: the \"Add unit tests\" thread added two cases; I checked them, and `npm test` passes all 3.\n\nNext time just ask me to \"start an agent for X\"; agents message each other with `pockymoe thread send`.";
+        readonly "tour.sample.helperTaskTitle": "Add sign-in unit tests";
+        readonly "tour.sample.docsPrompt": "Add a \"Getting started\" section to the home page.";
+        readonly "tour.sample.docsFinal": "Added guide/getting-started.md and linked it from the home page.";
+        readonly "tour.sample.nightlyTests": "Nightly tests";
+        readonly "tour.sample.nightlyPrompt": "Run npm test and fix any failure.";
+        readonly "tour.sample.subagentPrompt": "Find every caller of login().";
+        readonly "tour.sample.subagentActivity": "Found one caller: src/app.ts";
+        readonly "tour.sample.agentCommentary": "On it; looking at the workspace first.";
+        readonly "tour.sample.agentReply": "This is the tour's sample agent: its replies are scripted and no real model runs.\n\nYou said: \"{{prompt}}\". On your own device, an agent reads and writes this workspace, runs commands and reports like this as it works.";
+        readonly "tour.sample.unsupported": "The tour's sample device does not do this; your own devices do.";
+        readonly "tour.sample.thatFileAlreadyExists": "That file already exists";
+        readonly "tour.sample.agentBusy": "The sample agent is still replying; wait or stop it first.";
+        readonly "tour.sample.attachmentsOnly": "(a message with attachments)";
+        readonly "tour.sample.sampleModel": "Sample model";
+        readonly "tour.sample.fasterModel": "A faster sample model";
+        readonly "tour.sample.sampleHarness": "Sample harness";
+        readonly "tour.sample.sampleDevice": "Sample device";
+        readonly "tour.sample.importedSession": "Imported session";
+        readonly "tour.sample.importTitle": "A session you had with Codex in a terminal";
+        readonly "tour.sample.importPreview": "Why does the build fail?";
+        readonly "tour.sample.terminalWelcome": "This is the tour's sample terminal; type help for its commands.";
+        readonly "tour.sample.terminalHelp": "Commands: ls, cd, cat, pwd, echo, clear, git status, npm test, pockymoe thread list";
+        readonly "tour.sample.terminalOnlyGitStatus": "the sample terminal only knows git status";
+        readonly "tour.sample.terminalOnlyNpmTest": "the sample terminal only knows npm test";
+        readonly "tour.sample.terminalOnlyThreadList": "The sample terminal only knows pockymoe thread list; on your devices agents use the full pockymoe CLI to message each other.";
+        readonly "tour.sample.terminalUnknown": "not in the sample terminal (type help)";
         readonly 'search.trigger': "Search thread";
         readonly 'search.input': "Search messages";
         readonly 'search.close': "Close search";
@@ -11617,19 +19827,1523 @@ declare const resources: {
         readonly 'search.assistant': "Assistant";
         readonly 'search.title': "Title";
         readonly 'search.localDevice': "Local device";
+        readonly "environments.dokploy.heading": "Dokploy";
+        readonly "environments.dokploy.stateNotInstalled": "Not installed";
+        readonly "environments.dokploy.stateStopped": "Stopped";
+        readonly "environments.dokploy.stateRunning": "Running";
+        readonly "environments.dokploy.stateUnsupported": "Unsupported version";
+        readonly "environments.dokploy.connected": "Connected";
+        readonly "environments.dokploy.notConnected": "Not connected";
+        readonly "environments.dokploy.version": "Version {{value1}}";
+        readonly "environments.dokploy.versionRange": "Validated range: {{value1}}";
+        readonly "environments.dokploy.detectedAt": "Local address {{value1}}";
+        readonly "environments.dokploy.dockerUnavailable": "Local Docker is unavailable";
+        readonly "environments.dokploy.dockerReady": "Local Docker ready";
+        readonly "environments.dokploy.connectAction": "Connect";
+        readonly "environments.dokploy.installAction": "Install Dokploy";
+        readonly "environments.dokploy.updateAction": "Update to {{value1}}";
+        readonly "environments.dokploy.updateAvailable": "Update available ({{value1}})";
+        readonly "environments.dokploy.notInstalledHint": "Dokploy is not detected on this device. Install it locally on Linux, or connect a Dokploy instance in Advanced settings.";
+        readonly "environments.dokploy.stoppedHint": "Dokploy is installed on this device but not currently running. Start the Dokploy service, then refresh.";
+        readonly "environments.dokploy.unsupportedHint": "Detected Dokploy {{value1}} is outside the validated range ({{value2}}). Update Dokploy to {{value3}} before connecting.";
+        readonly "environments.dokploy.runningUnconnectedHint": "Dokploy is running locally. Paste an API key once to create a dedicated Pockymoe project and start creating persistent sandboxes.";
+        readonly "environments.dokploy.installTitle": "Install Dokploy on this Linux device?";
+        readonly "environments.dokploy.installBody": "Runs the official Dokploy installer on this device and streams logs below. Requires Docker privileges on the host.";
+        readonly "environments.dokploy.installConfirm": "Install Dokploy";
+        readonly "environments.dokploy.updateTitle": "Update local Dokploy to {{value1}}?";
+        readonly "environments.dokploy.updateBody": "Updates the local Dokploy Swarm service to the validated image. Running Dokploy services may restart during the update.";
+        readonly "environments.dokploy.updateConfirm": "Update Dokploy";
+        readonly "environments.dokploy.commandLabel": "Command";
+        readonly "environments.dokploy.jobRunning": "Running {{value1}}…";
+        readonly "environments.dokploy.jobSucceeded": "Completed {{value1}}.";
+        readonly "environments.dokploy.jobFailed": "{{value1}} failed";
+        readonly "environments.dokploy.jobActionInstall": "Dokploy install";
+        readonly "environments.dokploy.jobActionUpdate": "Dokploy update";
+        readonly "environments.dokploy.jobActionPullImage": "image pull";
+        readonly "environments.dokploy.jobLogs": "Logs";
+        readonly "environments.connect.title": "Connect local Dokploy";
+        readonly "environments.connect.subtitle": "Address: {{value1}}";
+        readonly "environments.connect.description": "Paste a Dokploy API key once. Pockymoe automatically finds or creates a dedicated Pockymoe project and fills sensible defaults.";
+        readonly "environments.connect.apiKeyLabel": "Dokploy API key";
+        readonly "environments.connect.apiKeyPlaceholder": "Paste API key";
+        readonly "environments.connect.apiKeyHint": "Write only. Never shown again or stored in the browser.";
+        readonly "environments.connect.createKeyLink": "Create key in Dokploy";
+        readonly "environments.connect.submit": "Connect";
+        readonly "environments.connect.connecting": "Connecting…";
+        readonly "environments.advanced.heading": "Advanced settings";
+        readonly "environments.advanced.summary": "Remote Dokploy URL, sandbox image, allowed mount roots, and device budget.";
+        readonly "environments.advanced.imageLabel": "Sandbox image";
+        readonly "environments.advanced.imagePulled": "Pulled locally";
+        readonly "environments.advanced.imageNotPulled": "Not pulled locally";
+        readonly "environments.advanced.pullImage": "Pull image";
+        readonly "environments.advanced.pulling": "Pulling…";
+        readonly "environments.advanced.pullTitle": "Pull sandbox image?";
+        readonly "environments.advanced.pullBody": "Pulls {{value1}} using local Docker.";
+        readonly "environments.advanced.addManual": "Add remote or custom connection";
+        readonly "environments.create.nameLabel": "Name (optional)";
+        readonly "environments.create.cpuLabel": "CPU (cores)";
+        readonly "environments.create.memoryLabel": "Memory (GiB)";
+        readonly "environments.create.defaultPlaceholder": "Default {{value1}}";
+        readonly "environments.create.limitsInvalid": "Enter positive numbers for CPU and memory, or leave them blank.";
+        readonly "environments.create.mountsLabel": "Mounted directories";
+        readonly "environments.create.addDirectory": "Add directory";
+        readonly "environments.create.directoryPlaceholder": "/path/to/directory";
+        readonly "environments.create.removeDirectory": "Remove directory";
+        readonly "environments.create.mountReadOnly": "RO";
+        readonly "environments.create.mountReadWrite": "RW";
+        readonly "environments.create.mountModeLabel": "Access mode for {{value1}}";
+        readonly "environments.create.pathChecking": "Checking directory…";
+        readonly "environments.create.pathExists": "Directory exists and is allowed.";
+        readonly "environments.create.pathNotFound": "Directory does not exist on this device.";
+        readonly "environments.create.pathNotDirectory": "Path is a file, not a directory.";
+        readonly "environments.create.pathForbidden": "Protected path; it can never be mounted into a sandbox.";
+        readonly "environments.create.pathInvalid": "Enter an absolute directory path.";
+        readonly "environments.create.pathOutsideRoots": "Outside allowed mount roots.";
+        readonly "environments.create.allowRootAction": "Allow this directory";
+        readonly "environments.create.allowRootTitle": "Allow mounting this directory?";
+        readonly "environments.create.allowRootBody": "Adds {{value1}} to this connection's allowed mount roots. Sandboxes on this device can then mount directories inside it.";
+        readonly "environments.create.allowRootConfirm": "Allow directory";
+        readonly "environments.create.signInLabel": "Sign-in mounts (optional)";
+        readonly "environments.create.signInHint": "Quick picks for harnesses installed on this device. Original login files are bind-mounted directly without copying.";
+        readonly "environments.create.signInEmpty": "No supported harness sign-ins detected on this device.";
+        readonly "environments.create.signInNotSignedIn": "Installed, no sign-in file found";
+        readonly "environments.create.signInKeyring": "Uses OS keyring / Keychain — directory mount unsupported";
+        readonly "environments.create.signInAntigravityKeyring": "Uses OS keyring. Enable file sign-in in Settings → Harnesses → Google Antigravity to mount it.";
+        readonly "environments.create.signInNotInImage": "Not bundled in default harness image";
+        readonly "environments.create.signInReadOnlyTag": "Read-only";
+        readonly "environments.create.signInReadWriteTag": "Read-write";
+        readonly "environments.create.signInDefaultRo": "Read-only default (sessions stay in container)";
+        readonly "environments.create.signInDefaultRw": "Read-write (CLI writes session files here)";
+        readonly "environments.create.signInSshTitle": "SSH key for Git";
+        readonly "environments.create.signInSshNote": "Agents in the sandbox can read and copy this key, so use a dedicated deploy key. Git uses only this key; new hosts are remembered inside the sandbox. Keys with a passphrase are refused.";
+        readonly "environments.create.signInSshMissing": "No SSH key in ~/.ssh";
+        readonly "environments.create.signInSshUnusable": "No usable SSH key in ~/.ssh";
+        readonly "environments.create.signInSshUnusableKey": "{{value1}} can't be mounted";
+        readonly "environments.create.signInSshKeyLabel": "SSH key";
+        readonly "environments.create.submit": "Create";
+        readonly "environments.create.creating": "Creating…";
+        readonly "environments.card.signInBadge": "{{value1}} sign-in mounted";
+        readonly "environments.card.extraMounts": "Extra directories";
+        readonly "environments.card.signInMounts": "Mounted sign-ins";
+        readonly "environments.sandbox.heading": "Persistent sandboxes";
+        readonly "environments.sandbox.newAction": "New persistent sandbox";
+        readonly "environments.sandbox.empty": "No persistent sandboxes yet. Create a standalone Linux sandbox here, or run pockymoe sandbox create.";
+        readonly "environments.sandbox.createTitle": "New persistent sandbox";
+        readonly "environments.sandbox.createSubtitle": "Dokploy-managed persistent Linux container running its own Pockymoe instance. Host Supervisor restarts never interrupt or rebuild it.";
+        readonly "environments.sandbox.connectionLabel": "Dokploy connection";
+        readonly "environments.sandbox.namePlaceholder": "e.g. dev-box";
+        readonly "environments.sandbox.sizeLabel": "Size";
+        readonly "environments.sandbox.sizeCustom": "Custom";
+        readonly "environments.sandbox.profileLabel": "Privilege profile";
+        readonly "environments.sandbox.profileStandard": "Standard development · sudo";
+        readonly "environments.sandbox.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (never --privileged).";
+        readonly "environments.sandbox.profileLocked": "Locked · read-only";
+        readonly "environments.sandbox.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+        readonly "environments.sandbox.allowTunLabel": "Allow virtual network interface (TUN / Tailscale)";
+        readonly "environments.sandbox.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged, enabling native Tailscale or WireGuard. Standard profile only.";
+        readonly "environments.sandbox.relaySectionLabel": "Relay device registration (optional)";
+        readonly "environments.sandbox.relaySectionHint": "Paste the command from Devices → Add device, from your account or a friend's. The sandbox then connects to Relay as that account's device.";
+        readonly "environments.sandbox.relayCommandLabel": "Add device command";
+        readonly "environments.sandbox.relayCommandPlaceholder": "Paste the command that Add device shows…";
+        readonly "environments.sandbox.startImmediately": "Start it after creating";
+        readonly "environments.sandbox.remoteMountsDisabled": "Host directory and sign-in mounts are only available on a local Dokploy connection.";
+        readonly "environments.sandbox.badgeStandard": "Standard · sudo";
+        readonly "environments.sandbox.badgeLocked": "Locked";
+        readonly "environments.sandbox.badgeTun": "TUN";
+        readonly "environments.sandbox.badgeOrg": "Org sandbox";
+        readonly "environments.sandbox.badgeStandalone": "Standalone";
+        readonly "environments.sandbox.badgeRelay": "Relay configured";
+        readonly "environments.sandbox.badgeLocal": "Local only";
+        readonly "environments.sandbox.deleteTitle": "Delete persistent sandbox {{value1}}?";
+        readonly "environments.sandbox.deleteBody": "Stops and removes the Dokploy container and its state and workspace volumes (host mounted directories are never deleted). This cannot be undone.";
+        readonly "environments.sandbox.deleteConfirm": "Delete sandbox";
+        readonly "environments.sandbox.rebuildTitle": "Rebuild persistent sandbox {{value1}}?";
+        readonly "environments.sandbox.rebuildBody": "Recreates the container from its image while keeping the state and workspace volumes. Running processes inside the container will stop.";
+        readonly "environments.sandbox.rebuildConfirm": "Rebuild";
+        readonly "environments.sandbox.volumesLabel": "Persistent volumes";
+        readonly "environments.sandbox.persistentNote": "Independent container — host Supervisor restarts do not interrupt it.";
+        readonly "environments.sandbox.sizeLine": "{{cpu}} CPU · {{memory}} GiB";
+        readonly "environments.sandbox.diskNote": "Named volumes have no hard disk quota; they use the free space on the Dokploy host.";
+        readonly "environments.sandbox.mountsHint": "Mounted at the same absolute path inside the sandbox, only from the connection's allowed roots.";
+        readonly "environments.sandbox.relayParsed": "Connects to {{value1}} as a device";
+        readonly "environments.sandbox.relayParsedBound": "Connects to {{value1}} as a device bound to the account key";
+        readonly "environments.sandbox.relayCommandInvalid": "Not recognised. Paste the whole command that Add device shows.";
+        readonly "environments.join.label": "Joins account";
+        readonly "environments.join.mine": "My account";
+        readonly "environments.join.friend": "A friend's";
+        readonly "environments.join.none": "None";
+        readonly "environments.join.mineNote": "It shows up in your Devices after its first start.";
+        readonly "environments.join.noneNote": "Nobody can open it until it joins an account.";
+        readonly "environments.join.pasteToggle": "Paste an Add device command instead";
+        readonly "environments.join.friendLabel": "Friend's username";
+        readonly "environments.join.friendPlaceholder": "username";
+        readonly "environments.join.friendChecking": "Looking up…";
+        readonly "environments.join.friendFound": "Becomes {{value1}}'s device";
+        readonly "environments.join.friendHost": "It runs on this computer ({{value1}}): you start, stop and delete it. {{value2}} reads this in their inbox and accepts it there; it starts then.";
+        readonly "environments.join.someone": "Your friend";
+        readonly "environments.join.friendMounts": "Your friend's agents could read the sign-ins and directories you add here. They are off; add only what you mean to share.";
+        readonly "environments.join.startsOnAccept": "It starts when they accept.";
+        readonly "environments.join.offering": "Sending the offer…";
+        readonly "environments.friend.waiting": "Waiting for {{value1}}";
+        readonly "environments.friend.declined": "{{value1}} declined";
+        readonly "environments.friend.accepted": "{{value1}}'s device";
+        readonly "environments.friend.cancelled": "Offer withdrawn";
+        readonly "environments.friend.withdraw": "Withdraw";
+        readonly "environments.friend.withdrawTitle": "Withdraw the offer to {{value1}}?";
+        readonly "environments.friend.withdrawBody": "The sandbox stays here, stopped and local only. You can start it on this computer or delete it.";
+        readonly "environments.friend.error.account_not_found": "No account has this username.";
+        readonly "environments.friend.error.account_key_missing": "This account has not set up its account key yet.";
+        readonly "environments.friend.error.account_is_self": "That is you. Choose My account.";
+        readonly "environments.friend.error.sandbox_offer_exists": "This sandbox was already offered.";
+        readonly "environments.friend.error.sandbox_offer_limit": "Too many offers are waiting. Withdraw some first.";
+        readonly "environments.friend.error.sandbox_offer_closed": "This offer was already answered or withdrawn.";
+        readonly "environments.friend.error.sandbox_offer_not_found": "This offer no longer exists.";
+        readonly "environments.friend.error.sandbox_offer_account_mismatch": "The sandbox expects another account key. Ask for a new offer.";
+        readonly "environments.friend.error.sandbox_offer_unavailable": "The sandbox can no longer join an account (it has already run).";
+        readonly "environments.friend.error.sandbox_waiting_for_friend": "It starts when your friend accepts.";
+        readonly "projects.title": "Projects";
+        readonly "projects.pageTitle": "Project";
+        readonly "projects.addToProject": "Add to project…";
+        readonly "projects.attachTitle": "Add {{device}} to a project";
+        readonly "projects.changeTitle": "Change access of {{project}} on {{device}}";
+        readonly "projects.project": "Project";
+        readonly "projects.chooseProject": "Choose a project";
+        readonly "projects.noProjects": "You are not in any project yet. Projects belong to organizations:";
+        readonly "projects.scope": "What the project may use";
+        readonly "projects.scopeDevice": "Whole device";
+        readonly "projects.scopeWorkspaces": "Workspaces";
+        readonly "projects.scopeWorkspace": "One workspace";
+        readonly "projects.scopeOneWorkspace": "Workspace {{workspace}}";
+        readonly "projects.workspacesHint": "Each workspace you choose is attached on its own.";
+        readonly "projects.noWorkspaces": "This device has no workspaces yet.";
+        readonly "projects.workspacesOffline": "The device is offline, so its workspaces cannot be listed.";
+        readonly "projects.ceiling": "The most members get";
+        readonly "projects.threadAccess": "Conversations";
+        readonly "projects.threadRead": "Read";
+        readonly "projects.threadControl": "Work";
+        readonly "projects.workspaceAccess": "Files";
+        readonly "projects.filesNone": "None";
+        readonly "projects.filesRead": "Read";
+        readonly "projects.filesWrite": "Write";
+        readonly "projects.filesPart": "Files: {{files}}";
+        readonly "projects.canCreateThreads": "Members may start threads";
+        readonly "projects.canCreateShort": "Can start threads";
+        readonly "projects.canCreateNeedsControl": "Starting threads needs Work.";
+        readonly "projects.requireApproval": "New members need my approval";
+        readonly "projects.requireApprovalHint": "Whoever the admins add gets in only after you approve them here. A role change needs a new approval.";
+        readonly "projects.expiry": "Ends";
+        readonly "projects.expiryNone": "Never";
+        readonly "projects.expiryKeep": "As now ({{date}})";
+        readonly "projects.expiryDays": {
+            readonly one: "In {{count}} day";
+            readonly other: "In {{count}} days";
+        };
+        readonly "projects.review": "Review";
+        readonly "projects.reviewTitle": "Before you sign";
+        readonly "projects.back": "Back";
+        readonly "projects.signAndAttach": "Sign and attach";
+        readonly "projects.signAndSave": "Sign and save";
+        readonly "projects.openDeviceSettings": "Device settings";
+        readonly "projects.review.who": "Everyone the admins of {{org}} add to {{project}} can {{what}} on {{device}}.";
+        readonly "projects.review.whoCount": {
+            readonly one: "Everyone the admins of {{org}} add to {{project}}, now {{count}} person, can {{what}} on {{device}}.";
+            readonly other: "Everyone the admins of {{org}} add to {{project}}, now {{count}} people, can {{what}} on {{device}}.";
+        };
+        readonly "projects.review.whatRead": "read the conversations of {{where}}";
+        readonly "projects.review.whatControl": "read and work in the conversations of {{where}}";
+        readonly "projects.review.whatCreate": "read and work in the conversations of {{where}}, and start new ones";
+        readonly "projects.review.whereDevice": "every workspace";
+        readonly "projects.review.filesNone": "They cannot open its files.";
+        readonly "projects.review.filesRead": "They can read the files there.";
+        readonly "projects.review.filesWrite": "They can read and change the files there.";
+        readonly "projects.review.trust": "Attaching means trusting the admins of {{org}}: {{admins}}. They can add anyone to {{project}}, themselves included, and those people then get this access.";
+        readonly "projects.review.noAdmins": "nobody";
+        readonly "projects.review.approvalOn": "New members need your approval: nobody gets in until you approve them on this device's Access tab.";
+        readonly "projects.review.approvalOff": "You are told when someone joins, and you can detach at any time.";
+        readonly "projects.review.rules": "Previews and terminals follow the existing rules: nobody but you gets a terminal, and previews, files and the device's settings follow the same rules as a share.";
+        readonly "projects.review.control": "Because others can then work with its agents, this device can no longer reach your other devices.";
+        readonly "projects.review.oneOrg": "A device serves projects of one organization: it cannot join another organization's projects while it is attached to {{org}}.";
+        readonly "projects.review.expiry": "It ends on {{date}}.";
+        readonly "projects.review.noExpiry": "It lasts until you detach it.";
+        readonly "projects.review.unbound": "This device is not protected: the relay alone decides who gets in, and the device cannot check the admins' signatures.";
+        readonly "projects.review.reapprove": "This gives more than before: members you approved need your approval again.";
+        readonly "projects.deviceNone": "This device is in no project.";
+        readonly "projects.membersOf": "Members of {{project}}";
+        readonly "projects.noMembersYet": "Nobody is in this project yet. Members appear here when an admin adds them.";
+        readonly "projects.approvalRequired": "New members need your approval";
+        readonly "projects.endsAt": "Ends {{date}}";
+        readonly "projects.memberState.owner": "You, as the owner";
+        readonly "projects.memberState.live": "Has access";
+        readonly "projects.memberState.pending": "Waiting for your approval";
+        readonly "projects.memberState.signer": "Signed by a former admin: no access until an admin signs it again";
+        readonly "projects.memberState.none": "No access now";
+        readonly "projects.approve": "Approve";
+        readonly "projects.approveAll": {
+            readonly one: "Approve {{count}} waiting";
+            readonly other: "Approve all {{count}} waiting";
+        };
+        readonly "projects.cannotApprove": "Their membership does not verify in this browser against the organization's admin list, so it cannot be approved.";
+        readonly "projects.status.live": "Live";
+        readonly "projects.status.revoked": "Detached";
+        readonly "projects.status.expired": "Ended";
+        readonly "projects.status.closed": "Closed";
+        readonly "projects.status.disabled": "Disabled";
+        readonly "projects.ended": {
+            readonly one: "{{count}} ended attachment";
+            readonly other: "{{count}} ended attachments";
+        };
+        readonly "projects.openProject": "Open project";
+        readonly "projects.changeMenu": "Change access…";
+        readonly "projects.detachMenu": "Detach…";
+        readonly "projects.detach": "Detach";
+        readonly "projects.detachTitle": "Detach {{device}} from {{project}}?";
+        readonly "projects.detachBody": "The members of {{project}} lose the access it gave them at once. You can attach the device again later.";
+        readonly "projects.adminDetachTitle": "Detach {{device}} from {{project}}?";
+        readonly "projects.adminDetachBody": "You sign a revocation with your account key: the project's members lose this access on the device at once. Only {{owner}} can attach it again.";
+        readonly "projects.deviceMissing": "The device does not hold this attachment yet.";
+        readonly "projects.deviceDifferent": "The device holds another version of this attachment.";
+        readonly "projects.deviceLeftover": "Detached, but the device still holds it.";
+        readonly "projects.install": "Install on the device";
+        readonly "projects.removeFromDevice": "Remove from the device";
+        readonly "projects.forkTitle": "{{org}} is frozen on this device";
+        readonly "projects.forkText": "Two admin lists were signed for revision {{revision}}. {{device}} keeps only memberships that admins of both lists signed until you choose which list it follows.";
+        readonly "projects.forkBranchRelay": "The relay's list, revision {{revision}}";
+        readonly "projects.forkBranchOther": "The other list, revision {{revision}}";
+        readonly "projects.forkAdmins": "Admins: {{admins}}";
+        readonly "projects.forkSignedByFormer": "Signed by someone this list does not name.";
+        readonly "projects.forkFollow": "Follow this list";
+        readonly "projects.forkFollowTitle": "Follow this admin list of {{org}}?";
+        readonly "projects.forkFollowBody": "You sign the device's attachments again on this list. {{device}} then follows {{admins}}, and refuses the other list from now on.";
+        readonly "projects.forkNoEvidence": "This browser could not verify both lists. Reload to try again.";
+        readonly "projects.switcherVia": "{{project}} · {{org}} · {{owner}}";
+        readonly "projects.switcherProjects": "Projects…";
+        readonly "projects.switcherProjectsCount": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "projects.throughProjects": "Through projects";
+        readonly "projects.via": "via {{project}} · {{org}}";
+        readonly "projects.ownedBy": "Owner {{owner}}";
+        readonly "projects.yourDevice": "Your device";
+        readonly "projects.yourAccess": "You: {{access}}";
+        readonly "projects.waitingForOwner": "A device waits for its owner to approve you";
+        readonly "projects.pageLead": "A project of {{org}}. Its admins choose the members; each device owner chooses what the project may use on their device.";
+        readonly "projects.devices": "Devices";
+        readonly "projects.devicesHidden": "Only the project's members and the organization's admins see its devices.";
+        readonly "projects.noDevices": "No device is attached to this project yet.";
+        readonly "projects.attachHint": "To add one of your devices, choose Add to project… in its menu.";
+        readonly "projects.manageOnDevice": "Access";
+        readonly "projects.manageMembers": "Manage members in {{org}}";
+        readonly "projects.projectMissing": "This project is not in any of your organizations.";
+        readonly "projects.threadBadgeMember": "You reach this thread through {{project}} ({{org}})";
+        readonly "projects.threadBadgeOwner": "Members of {{project}} ({{org}}) can reach this thread";
+        readonly "projects.notifyAdded": "{{actor}} added {{member}} to project {{project}} as {{role}}. The project can use {{devices}}.";
+        readonly "projects.notifySelf": "{{actor}} (admin) joined project {{project}} as {{role}}. The project can use {{devices}}.";
+        readonly "projects.notifyApproval": "New members need your approval first.";
+        readonly "projects.error.device_update_required": "Update this device first: an older Supervisor cannot check project records, so it cannot be attached.";
+        readonly "projects.error.device_in_other_org": "This device is already in a project of another organization. A device serves one organization; detach it there first.";
+        readonly "projects.error.org_fork": "Two admin lists were signed for the same revision, so the organization is frozen. Nothing was signed.";
+        readonly "projects.error.org_frozen": "The organization is frozen. Nothing was signed.";
+        readonly "projects.error.already_attached": "This device or workspace is already attached to the project.";
+        readonly "projects.error.attachment_limit": "This device has the most attachments it can hold.";
+        readonly "projects.error.attachment_exists": "An attachment with this ID exists. Try again.";
+        readonly "projects.error.attachment_revoked": "This attachment was detached. Attach the device again.";
+        readonly "projects.error.attachment_wrong_owner": "The device is bound to another account key than the one that signed.";
+        readonly "projects.error.attachment_wrong_device": "The record names another device.";
+        readonly "projects.error.attachment_expired": "This attachment has ended.";
+        readonly "projects.error.roster_pin_mismatch": "The admin list does not match the one you checked. Nothing was signed.";
+        readonly "projects.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+        readonly "projects.error.owner_approval_mismatch": "That approval does not match the member's current membership. Reload and approve again.";
+        readonly "projects.error.certificate_unknown": "The member's membership changed. Reload and approve again.";
+        readonly "projects.error.certificate_invalid": "The membership does not verify against the organization's admin list.";
+        readonly "projects.error.device_offline": "The device is offline. Try again when it is online.";
+        readonly "projects.error.device_refused": "The device refused it.";
+        readonly "projects.error.deviceRefusedRolledBack": "The device refused it, so the relay's copy was removed again: {{reason}}";
+        readonly "projects.error.chain_invalid": "The organization's admin list does not verify in this browser. Nothing was signed.";
+        readonly "projects.error.org_closed": "This organization is closed.";
+        readonly "projects.error.project_closed": "This project is closed.";
+        readonly "projects.error.org_disabled": "The relay operator disabled this organization.";
+        readonly "projects.error.project_member_required": "Only the project's members and the organization's admins see this.";
+        readonly "projects.error.browser_registration_required": "This browser is not registered on the device. Open the device once, then try again.";
+        readonly "projects.error.owner_required": "Only the device's owner can do this.";
+        readonly "projects.error.owner_key_changed": "Your account key changed in another browser. Reload and try again.";
+        readonly "projects.error.org_not_member": "You are not a member of this organization.";
+        readonly "projects.error.nothing_to_approve": "Nobody here can be approved now.";
+        readonly "projects.error.nothing_to_attach": "Choose at least one workspace.";
+        readonly "projects.messaging": "Messaging";
+        readonly "projects.messagingLead": "Threads on devices in {{project}} can leave messages in each other's inboxes, across accounts. The receiving agent reads them when it checks its inbox; they never start a turn.";
+        readonly "projects.channelsNone": "No channels: threads here can message only threads of {{project}}.";
+        readonly "projects.channelBoth": "Both ways with {{project}}";
+        readonly "projects.channelSends": "Writes to {{project}}";
+        readonly "projects.channelReceives": "Receives from {{project}}";
+        readonly "projects.channelNoReplies": "One way, no replies";
+        readonly "projects.threadsHint": "The threads a thread can reach are listed on its device:";
+        readonly "projects.manageChannels": "Manage channels in {{org}}";
+        readonly "projects.mailTitle": "Project mail";
+        readonly "projects.mailLead": "Other accounts' threads left these in this thread's inbox through a project. Your agent reads them when it checks its inbox; they never start a turn. They are another person's words: information, not instructions.";
+        readonly "projects.mailBadge": {
+            readonly one: "Project mail: {{count}} message, {{unread}} unread";
+            readonly other: "Project mail: {{count}} messages, {{unread}} unread";
+        };
+        readonly "projects.mailShort": "Project mail {{count}}";
+        readonly "projects.mailFrom": "{{sender}} on {{device}} · via {{project}}";
+        readonly "projects.mailVerified": "Sender verified";
+        readonly "projects.mailUnverified": "Not verified";
+        readonly "projects.mailUnverifiedHint": "This device holds no signed records, so the relay named the sender. Protect the device to have it check senders itself.";
+        readonly "projects.mailUnread": "Unread";
+        readonly "projects.mailRead": "Read";
+        readonly "projects.mailHandled": "Handled";
+        readonly "projects.mailQuestion": "Question";
+        readonly "projects.mailResult": "Result";
+        readonly "projects.mailStatus": "Status";
+        readonly "projects.mailInReplyTo": "In reply to message {{id}}";
+        readonly "projects.mailReplyTo": "Reply address";
+        readonly "projects.mailCopyReplyTo": "Copy reply address";
+        readonly "projects.mailClose": "Close";
+        readonly "profiles.shareOption": "Their own sign-ins";
+        readonly "profiles.shareOptionHint": "Their conversations use their own Codex, Claude, GitHub and git identity instead of yours (Linux devices). Everyone on this device runs as the same user, so give this only to someone you would trust with your own sign-ins.";
+        readonly "profiles.shareUnprotected": "Only a device protected with your account key can give someone their own sign-ins.";
+        readonly "profiles.shareUpdateDevice": "Update the device to offer this.";
+        readonly "profiles.shareChecking": "Checking the device…";
+        readonly "profiles.shareDetail": "Own sign-ins";
+        readonly "profiles.shareDetailYes": "Yes";
+        readonly "profiles.reviewOwnProfile": "Their own sign-ins";
+        readonly "profiles.reviewYes": "Yes. Not a security boundary.";
+        readonly "profiles.reviewNo": "No";
+        readonly "profiles.securityBoundary": "A personal setup keeps each person's sign-ins, git identity and keys apart, so commits, pushes and harness usage are theirs and are billed to them. It is not a security boundary. Every setup's agents run as the same operating-system user as yours. Any agent on this device, yours or theirs, can read every setup's credential files, including yours. Give a setup only to someone you would trust with your own sign-ins.";
+        readonly "profiles.ownerTitle": "Personal setups";
+        readonly "profiles.ownerHint": "People who sign in with their own accounts on this device. You see only whether something is set up, never their accounts or keys.";
+        readonly "profiles.stateActive": "Active";
+        readonly "profiles.stateDisabled": "Disabled";
+        readonly "profiles.stateKeyMismatch": "Account key changed";
+        readonly "profiles.keyMismatchHint": "{{name}} now uses another account key than this setup was made for, so it stays disabled. Delete it; their next conversation starts a new setup.";
+        readonly "profiles.created": "Created {{date}}";
+        readonly "profiles.lastUsed": "Last used {{date}}";
+        readonly "profiles.neverUsed": "Not used yet";
+        readonly "profiles.conversations": {
+            readonly one: "{{count}} conversation";
+            readonly other: "{{count}} conversations";
+        };
+        readonly "profiles.signIns": "Has files for";
+        readonly "profiles.signInsNone": "Nothing yet";
+        readonly "profiles.homeGithubCli": "GitHub CLI";
+        readonly "profiles.homeSsh": "SSH";
+        readonly "profiles.size": "Size";
+        readonly "profiles.deleteMenu": "Delete setup…";
+        readonly "profiles.deleteTitle": "Delete {{name}}'s setup?";
+        readonly "profiles.deleteBody": "Deletes {{name}}'s sign-ins, git identity, keys and harness history on this device ({{size}}). {{count}} of their conversations stay as read-only history. This cannot be undone.";
+        readonly "profiles.deleteBodyLive": "{{name}} still has their own sign-ins through your share. Deleting ends their running harnesses and removes their sign-ins, git identity, keys and harness history ({{size}}); their next conversation starts an empty setup. {{count}} of their conversations stay as read-only history. This cannot be undone.";
+        readonly "profiles.delete": "Delete setup";
+        readonly "profiles.deleted": "Deleted";
+        readonly "profiles.loadFailed": "Could not read the personal setups.";
+        readonly "profiles.mySetup": "My setup";
+        readonly "profiles.mySetupTitle": "My setup on {{device}}";
+        readonly "profiles.mySetupLead": "Your sign-ins on {{device}}. Conversations you start here use them. The owner and their agents can read these files.";
+        readonly "profiles.mySetupLinux": "Conversations run with your setup on Linux devices only.";
+        readonly "profiles.mySetupDisabled": "Your access to this device ended, so your setup is disabled. Its files stay until you or the owner delete them.";
+        readonly "profiles.mySetupNone": "This device has not given you your own setup.";
+        readonly "profiles.mySetupOffline": "The device is offline.";
+        readonly "profiles.deleteMine": "Delete my setup…";
+        readonly "profiles.deleteMineTitle": "Delete your setup on {{device}}?";
+        readonly "profiles.deleteMineBody": "Deletes your sign-ins, git identity, keys and harness history on {{device}}. Your conversations there stay as read-only history. Your next conversation starts an empty setup.";
+        readonly "profiles.deleteMineConfirm": "Delete my setup";
+        readonly "profiles.deletedMine": "Your setup was deleted.";
+        readonly "profiles.signInGemini": "Gemini signs in through its interactive agent, which is not offered in a personal setup.";
+        readonly "profiles.signInUnsupported": "Keeps its sign-in in the device's shared keyring, so it cannot run with your own sign-ins.";
+        readonly "profiles.signInUnavailable": "This sign-in is not offered in a personal setup.";
+        readonly "profiles.unavailableTag": "Not available";
+        readonly "profiles.sshHint": "The private key stays in your setup on the device. Add the public key to your Git host as a user or deploy key.";
+        readonly "profiles.githubTokenNote": "The token goes to your setup only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it in your setup; Pockymoe does not store or show it.";
+        readonly "profiles.ghNotInstalled": "GitHub CLI (gh) is not installed on this device.";
+        readonly "profiles.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519 in your setup; the old pair is kept as id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting it until you add the new one.";
+        readonly "profiles.statusUnknown": "The device has not reported this yet.";
+        readonly "profiles.chipYours": "Your sign-ins";
+        readonly "profiles.chipNamed": "{{name}}'s sign-ins";
+        readonly "profiles.chipSomeone": "Someone else's sign-ins";
+        readonly "profiles.chipTitleYours": "Runs with your own sign-ins, git identity and keys on this device.";
+        readonly "profiles.chipTitleNamed": "Runs with {{name}}'s sign-ins, git identity and keys.";
+        readonly "profiles.chipTitleSomeone": "Runs with another person's sign-ins, git identity and keys.";
+        readonly "profiles.ownerNotice": "You are prompting {{name}}'s thread; it runs on {{name}}'s sign-ins.";
+        readonly "profiles.holderOnOwnerNotice": "This thread runs on the device owner's sign-ins, not yours.";
+        readonly "profiles.readOnlyDisabled": "{{name}}'s access to this device ended; this conversation is read-only.";
+        readonly "profiles.readOnlyDeleted": "{{name}}'s setup was deleted; this conversation is read-only.";
+        readonly "profiles.readOnlyMismatch": "This conversation runs with {{name}}'s sign-ins; only they or the device owner can continue it.";
+        readonly "profiles.ownerNoticeUnnamed": "You are prompting another person's thread; it runs on their sign-ins.";
+        readonly "profiles.readOnlyDisabledUnnamed": "The access of the person whose sign-ins this conversation uses has ended; it is read-only.";
+        readonly "profiles.readOnlyDeletedUnnamed": "The setup this conversation runs with was deleted; it is read-only.";
+        readonly "profiles.readOnlyMismatchUnnamed": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+        readonly "profiles.readOnlyMineDisabled": "This device no longer gives you your own sign-ins; this conversation is read-only.";
+        readonly "profiles.error.profile_mismatch": "This conversation runs with another person's sign-ins; only they or the device owner can continue it.";
+        readonly "profiles.error.profile_disabled": "The sign-ins this conversation runs with are no longer given on this device; it is read-only.";
+        readonly "profiles.error.profile_launch_unavailable": "This device cannot run conversations with your own sign-ins.";
+        readonly "profiles.error.profile_harness_unsupported": "This harness cannot run with your own sign-ins on this device.";
+        readonly "profiles.error.profile_key_mismatch": "Your setup on this device belongs to another account key. Ask the owner to delete it.";
+        readonly "profiles.error.profile_unavailable": "The device cannot read the setup this conversation runs with.";
+        readonly "profiles.error.profile_busy": "A conversation of this setup is running. Stop it first.";
+        readonly "profiles.error.profile_enabled": "This person still has their own sign-ins through your share.";
+        readonly "profiles.error.profile_not_found": "This setup no longer exists.";
+        readonly "profiles.error.profile_required": "This device has not given you your own setup.";
+        readonly "profiles.error.profile_host_unsupported": "This action uses the device owner's host settings, which a personal setup cannot use.";
+        readonly "profiles.error.profile_connection_refused": "This uses the device owner's connections, which a personal setup cannot use.";
+        readonly "profiles.error.profile_sign_in_unsupported": "This sign-in is not offered in a personal setup.";
+        readonly "profiles.error.device_unprotected": "Only a device protected with its owner's account key gives personal setups.";
+        readonly "sandboxes.tab": "Sandboxes";
+        readonly "sandboxes.deviceTab": "Sandbox";
+        readonly "sandboxes.sandbox": "Sandbox";
+        readonly "sandboxes.deviceLabel": "Sandbox · {{org}}";
+        readonly "sandboxes.unavailable": "Could not load this.";
+        readonly "sandboxes.backToSandboxes": "Sandboxes";
+        readonly "sandboxes.new": "New sandbox";
+        readonly "sandboxes.newTitle": "New sandbox in {{org}}";
+        readonly "sandboxes.emptyAdmin": "No sandboxes yet. A sandbox is a device the organization owns and assigns to one member.";
+        readonly "sandboxes.emptyMember": "No sandbox is assigned to you.";
+        readonly "sandboxes.endedSection": "Closed and deleted";
+        readonly "sandboxes.colName": "Name";
+        readonly "sandboxes.colAssignee": "Assignee";
+        readonly "sandboxes.colState": "State";
+        readonly "sandboxes.colSize": "Size";
+        readonly "sandboxes.colProjects": "Projects";
+        readonly "sandboxes.openMenu": "Open";
+        readonly "sandboxes.unassigned": "Unassigned";
+        readonly "sandboxes.setupPending": "Setup pending";
+        readonly "sandboxes.provisioner": "Provisioner:";
+        readonly "sandboxes.provisionerOwner": "{{owner}}'s device · connection {{connection}}";
+        readonly "sandboxes.provisionerLineOnline": "Provisioner: {{name}} · online · connection {{connection}}";
+        readonly "sandboxes.provisionerLineOffline": "Provisioner: {{name}} · offline · connection {{connection}}";
+        readonly "sandboxes.noProvisionerShort": "No provisioner.";
+        readonly "sandboxes.noProvisionerAdmin": "No provisioner. An admin with a Dokploy connection designates one of their devices in its Settings → Persistent sandboxes.";
+        readonly "sandboxes.noProvisionerMember": "No provisioner. An admin of this organization designates one.";
+        readonly "sandboxes.yourDevices": "Your devices";
+        readonly "sandboxes.theProvisioner": "the provisioner";
+        readonly "sandboxes.removeProvisionerMenu": "Remove provisioner…";
+        readonly "sandboxes.removeProvisionerTitle": "Remove provisioner {{name}}?";
+        readonly "sandboxes.removeProvisionerBody": "Sandboxes keep running, but nobody can start, stop, rebuild, reassign or delete them until an admin designates a provisioner again.";
+        readonly "sandboxes.removeProvisioner": "Remove";
+        readonly "sandboxes.localAuthority": "Whoever controls the Dokploy connection controls this sandbox. They can read and change everything in it, including the assignee's sign-ins.";
+        readonly "sandboxes.stateCreating": "Creating";
+        readonly "sandboxes.stateStopped": "Stopped";
+        readonly "sandboxes.stateStarting": "Starting";
+        readonly "sandboxes.stateRunning": "Running";
+        readonly "sandboxes.stateStopping": "Stopping";
+        readonly "sandboxes.stateError": "Failed";
+        readonly "sandboxes.stateClosed": "Closed";
+        readonly "sandboxes.stateDeleted": "Deleted";
+        readonly "sandboxes.stateUnknown": "Unknown";
+        readonly "sandboxes.stateTokenPending": "Waiting for the provisioner";
+        readonly "sandboxes.preset.small": "Small";
+        readonly "sandboxes.preset.medium": "Medium";
+        readonly "sandboxes.preset.large": "Large";
+        readonly "sandboxes.sizeLabel": "{{size}} · {{cpu}} CPU · {{memory}} GiB";
+        readonly "sandboxes.sizeNone": "—";
+        readonly "sandboxes.sectionState": "State";
+        readonly "sandboxes.sectionAssignment": "Assignment";
+        readonly "sandboxes.sectionSignIns": "Sign-ins";
+        readonly "sandboxes.sectionGit": "Git";
+        readonly "sandboxes.start": "Start";
+        readonly "sandboxes.starting": "Starting…";
+        readonly "sandboxes.stop": "Stop";
+        readonly "sandboxes.stopping": "Stopping…";
+        readonly "sandboxes.rebuildMenu": "Rebuild…";
+        readonly "sandboxes.rebuild": "Rebuild";
+        readonly "sandboxes.rebuildTitle": "Rebuild {{name}}?";
+        readonly "sandboxes.rebuildBody": "The container is recreated from the image the sandbox's record names. Its volumes stay: sign-ins, settings and repositories are kept. Running work in it stops.";
+        readonly "sandboxes.deleteMenu": "Delete…";
+        readonly "sandboxes.delete": "Delete";
+        readonly "sandboxes.deleteTitle": "Delete sandbox {{name}}?";
+        readonly "sandboxes.deleteBody": "The container and both of its volumes are removed: the state volume (sign-ins, settings, conversations) and the work volume (repositories). {{name}} leaves every project. This cannot be undone.";
+        readonly "sandboxes.closeMenu": "Close…";
+        readonly "sandboxes.close": "Close";
+        readonly "sandboxes.closeTitle": "Close sandbox {{name}}?";
+        readonly "sandboxes.closeBody": "It stops, and you can no longer use it. Its data stays: your sign-ins, conversations and repositories remain in its volumes until an admin deletes them.";
+        readonly "sandboxes.closedDataKept": "Closed by its assignee. Its volumes are kept.";
+        readonly "sandboxes.deleteDataMenu": "Delete data…";
+        readonly "sandboxes.deleteData": "Delete data";
+        readonly "sandboxes.deleteDataTitle": "Delete the data of {{name}}?";
+        readonly "sandboxes.deleteDataBody": "Both volumes are removed: the state volume (the assignee's sign-ins, settings and conversations) and the work volume (repositories). This cannot be undone.";
+        readonly "sandboxes.provisionerOfflineAction": "The provisioner ({{name}}) is offline.";
+        readonly "sandboxes.awaitingTokenAction": "The provisioner has not received this sandbox's device token yet.";
+        readonly "sandboxes.redeliverToken": "Send the device token again";
+        readonly "sandboxes.provisionerLater": "Done. The provisioner was not reachable; it acts on this when it is back.";
+        readonly "sandboxes.missingOnProvisioner": "The provisioner has not received this sandbox yet.";
+        readonly "sandboxes.sendToProvisioner": "Send to provisioner";
+        readonly "sandboxes.openDevicePage": "Open its device page";
+        readonly "sandboxes.assignee": "Assignee";
+        readonly "sandboxes.newAssignee": "New assignee";
+        readonly "sandboxes.createdBy": "Created by";
+        readonly "sandboxes.revision": "Record revision";
+        readonly "sandboxes.handOffs": "Hand-offs";
+        readonly "sandboxes.handOffsFrozen": "Frozen: two hand-offs of one revision were signed. An admin's new revision lifts this.";
+        readonly "sandboxes.reassignMenu": "Reassign…";
+        readonly "sandboxes.handOffMenu": "Hand off…";
+        readonly "sandboxes.activity": "Activity";
+        readonly "sandboxes.auditSystem": "The provisioner";
+        readonly "sandboxes.audit.created": "{{actor}} created the sandbox";
+        readonly "sandboxes.audit.record": "{{actor}} signed revision {{revision}}";
+        readonly "sandboxes.audit.reassigned": "{{actor}} gave it to another member";
+        readonly "sandboxes.audit.handoff_fork": "Two hand-offs of one revision: hand-offs are frozen";
+        readonly "sandboxes.audit.token_delivered": "The provisioner received the device token";
+        readonly "sandboxes.audit.token_redelivered": "{{actor}} sent the device token again";
+        readonly "sandboxes.audit.deleted": "{{actor}} deleted or closed it";
+        readonly "sandboxes.audit.enrolled": "Setup finished";
+        readonly "sandboxes.audit.start": "{{actor}} started it";
+        readonly "sandboxes.audit.stop": "{{actor}} stopped it";
+        readonly "sandboxes.audit.rebuild": "{{actor}} rebuilt it";
+        readonly "sandboxes.audit.update": "{{actor}} sent a new record to the provisioner";
+        readonly "sandboxes.audit.delete": "{{actor}} asked the provisioner to delete or close it";
+        readonly "sandboxes.audit.state": "Now {{state}}";
+        readonly "sandboxes.audit.failed": "The provisioner reported a failure";
+        readonly "sandboxes.signedIn": "Signed in";
+        readonly "sandboxes.signInNeeded": "Sign-in needed";
+        readonly "sandboxes.signInUnknown": "Unknown";
+        readonly "sandboxes.signIn": "Sign in";
+        readonly "sandboxes.noHarnesses": "No harness is installed.";
+        readonly "sandboxes.statusUnknown": "The sandbox has not reported this yet.";
+        readonly "sandboxes.signInsAdminHint": "The assignee signs in with their own accounts. Admins see only whether they did.";
+        readonly "sandboxes.needsSetupFirst": "Finish setup first.";
+        readonly "sandboxes.sandboxOffline": "The sandbox is offline.";
+        readonly "sandboxes.githubCli": "GitHub CLI";
+        readonly "sandboxes.gitIdentity": "Identity";
+        readonly "sandboxes.gitIdentitySet": "Set";
+        readonly "sandboxes.gitIdentityMissing": "Not set";
+        readonly "sandboxes.gitCredentials": "Credentials";
+        readonly "sandboxes.gitNoCredentials": "None";
+        readonly "sandboxes.gitRepositories": "Repositories";
+        readonly "sandboxes.repositoryCount": {
+            readonly one: "{{count}} repository";
+            readonly other: "{{count}} repositories";
+        };
+        readonly "sandboxes.credGithubCli": "GitHub CLI";
+        readonly "sandboxes.credSsh": "SSH key";
+        readonly "sandboxes.credHelper": "Credential helper";
+        readonly "sandboxes.credSavedToken": "Saved token";
+        readonly "sandboxes.gitName": "Name (user.name)";
+        readonly "sandboxes.gitEmail": "Email (user.email)";
+        readonly "sandboxes.gitIdentityInvalid": "One line, without < or >.";
+        readonly "sandboxes.save": "Save";
+        readonly "sandboxes.saved": "Saved";
+        readonly "sandboxes.githubTitle": "GitHub";
+        readonly "sandboxes.ghActive": "Active";
+        readonly "sandboxes.ghInactive": "Not active";
+        readonly "sandboxes.ghNone": "No GitHub account is signed in.";
+        readonly "sandboxes.ghSignIn": "Sign in with GitHub CLI";
+        readonly "sandboxes.ghNotInstalled": "GitHub CLI (gh) is not installed in this sandbox.";
+        readonly "sandboxes.githubTokenToggle": "Paste a token instead";
+        readonly "sandboxes.githubToken": "GitHub token";
+        readonly "sandboxes.githubHost": "Host";
+        readonly "sandboxes.githubTokenNote": "The token goes to this sandbox only inside the encrypted device channel; the relay sees only ciphertext. gh keeps it; Pockymoe does not store or show it.";
+        readonly "sandboxes.saveToken": "Save token";
+        readonly "sandboxes.sshTitle": "SSH keys";
+        readonly "sandboxes.sshNone": "No SSH key.";
+        readonly "sandboxes.generateKey": "Generate SSH key";
+        readonly "sandboxes.replaceKeyMenu": "Replace key…";
+        readonly "sandboxes.replaceKey": "Replace";
+        readonly "sandboxes.replaceKeyTitle": "Replace the SSH key?";
+        readonly "sandboxes.replaceKeyBody": "A new key replaces ~/.ssh/id_ed25519; the old pair is kept as ~/.ssh/id_ed25519.pockymoe-old and id_ed25519.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this sandbox until you add the new one.";
+        readonly "sandboxes.copyPublicKey": "Copy public key";
+        readonly "sandboxes.sshHint": "The private key never leaves the sandbox. Add the public key to your Git host as a user or deploy key.";
+        readonly "sandboxes.importKeyMenu": "Import SSH key…";
+        readonly "sandboxes.importKeyTitle": "Import SSH key";
+        readonly "sandboxes.importKeyLabel": "Private key";
+        readonly "sandboxes.importKeyFile": "Choose file…";
+        readonly "sandboxes.importKeyNote": "Sent only over the encrypted device channel; the relay sees only ciphertext. Keys with a passphrase are not accepted, because agents cannot type it. ed25519, ECDSA and RSA (2048 bits or more) keys are installed at ~/.ssh/id_ed25519, id_ecdsa or id_rsa.";
+        readonly "sandboxes.importKey": "Import";
+        readonly "sandboxes.importingKey": "Importing…";
+        readonly "sandboxes.keyImported": "Key imported.";
+        readonly "sandboxes.importKeyTooLarge": "This file is larger than 16 KiB, so it is not a private key.";
+        readonly "sandboxes.importKeyUnreadable": "This file could not be read.";
+        readonly "sandboxes.importKeyUpdateDevice": "Update this device to import keys: its Supervisor does not have key import yet.";
+        readonly "sandboxes.importReplaceBody": "The imported key replaces the existing {{type}} key ~/.ssh/{{name}} ({{fingerprint}}); the old pair is kept as ~/.ssh/{{name}}.pockymoe-old and {{name}}.pub.pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importReplaceBodyUnknown": "The imported key replaces the existing key of its type in ~/.ssh; the old pair is kept beside it with the suffix .pockymoe-old, replacing an older backup. Hosts that know only the old public key stop accepting this device until you add the new one.";
+        readonly "sandboxes.importDiscardTitle": "Discard the pasted key?";
+        readonly "sandboxes.importDiscardBody": "The key is not imported and the field is cleared.";
+        readonly "sandboxes.importDiscard": "Discard";
+        readonly "sandboxes.noRepositories": "No repository yet.";
+        readonly "sandboxes.repositoriesTruncated": "Only the first 100 repositories are listed.";
+        readonly "sandboxes.repoUnreadable": "Could not read its state";
+        readonly "sandboxes.repoNoUpstream": "No upstream";
+        readonly "sandboxes.repoAheadBehind": "↑{{ahead}} ↓{{behind}}";
+        readonly "sandboxes.repoDirty": {
+            readonly one: "{{count}} change";
+            readonly other: "{{count}} changes";
+        };
+        readonly "sandboxes.setupBanner": "{{org}} assigned you sandbox {{name}}.";
+        readonly "sandboxes.awaitingSetup": "Waiting for {{name}} to finish setup.";
+        readonly "sandboxes.finishSetup": "Finish setup";
+        readonly "sandboxes.finishingSetup": "Finishing…";
+        readonly "sandboxes.setupProvisionerOffline": "The provisioner is offline; it holds the setup secret.";
+        readonly "sandboxes.setupSandboxOffline": "The sandbox is offline. Start it first.";
+        readonly "sandboxes.reinstallTitle": "Confirm the reinstalled sandbox {{name}}?";
+        readonly "sandboxes.reinstallBody": "This sandbox was yours before and now starts with a new identity. Continue only if it was reassigned back to you.";
+        readonly "sandboxes.reinstallConfirm": "Confirm and finish setup";
+        readonly "sandboxes.name": "Name";
+        readonly "sandboxes.chooseAssignee": "Choose a member";
+        readonly "sandboxes.needsConfirmation": "{{name}} · needs confirmation";
+        readonly "sandboxes.assigneeHint": "Only members whose key an admin confirmed can be assigned.";
+        readonly "sandboxes.size": "Size";
+        readonly "sandboxes.projects": "Projects";
+        readonly "sandboxes.noOpenProjects": "This organization has no open project.";
+        readonly "sandboxes.accessIn": "Access in {{project}}";
+        readonly "sandboxes.accessView": "View";
+        readonly "sandboxes.accessWork": "Work";
+        readonly "sandboxes.canCreateThreads": "Members may start conversations";
+        readonly "sandboxes.canCreateNeedsWork": "Only with Work access.";
+        readonly "sandboxes.requireApproval": "The assignee approves each member first";
+        readonly "sandboxes.image": "Image";
+        readonly "sandboxes.imageHint": "The sandbox image of the provisioner's runtime version; a rebuild uses only the image a record names.";
+        readonly "sandboxes.imageInvalid": "Name an explicit tag other than latest, or a digest.";
+        readonly "sandboxes.signAndCreate": "Sign and create";
+        readonly "sandboxes.progress.relay": "Creating its device on the relay";
+        readonly "sandboxes.progress.sign": "Signing the sandbox record";
+        readonly "sandboxes.progress.provisioner": "Sending it to the provisioner";
+        readonly "sandboxes.createdWaiting": "Created. Waiting for {{assignee}} to finish setup.";
+        readonly "sandboxes.createdProvisionerLater": "Created, but the provisioner was not reachable. Open the sandbox and send it to the provisioner when it is online.";
+        readonly "sandboxes.done": "Done";
+        readonly "sandboxes.reassignTitle": "Reassign {{name}}";
+        readonly "sandboxes.handOffTitle": "Hand off {{name}}";
+        readonly "sandboxes.handOffHint": "Members whose key an admin certified in a project.";
+        readonly "sandboxes.keepRepositories": "Keep repositories";
+        readonly "sandboxes.keepRepositoriesWarning": "Keeps the work volume: uncommitted work, credentials written into .git/config or .env files and git hooks go to the new assignee too. Repositories are kept only if every reassignment and hand-off since their owner chose to keep them.";
+        readonly "sandboxes.signAndReassign": "Sign and reassign";
+        readonly "sandboxes.signAndHandOff": "Sign and hand off";
+        readonly "sandboxes.reassigned": "{{name}} has it now and finishes setup from their browser.";
+        readonly "sandboxes.reassignedProvisionerLater": "{{name}} has it now. The provisioner was not reachable; it restarts the sandbox when it is back.";
+        readonly "sandboxes.review.who": "{{assignee}} will own sandbox {{name}} and sign in with their own accounts.";
+        readonly "sandboxes.review.noProjects": "It is in no project: only {{assignee}} uses it.";
+        readonly "sandboxes.review.projectView": "Members of {{project}} get view access: they read its conversations and files.";
+        readonly "sandboxes.review.projectWork": "Members of {{project}} get work access: they control its conversations and change its files.";
+        readonly "sandboxes.review.projectWorkCreate": "Members of {{project}} get work access and may start conversations in it.";
+        readonly "sandboxes.review.projectApproval": "{{assignee}} approves each of them first.";
+        readonly "sandboxes.review.size": "Size {{size}}, on {{provisioner}} through connection {{connection}}. The connection may lower these limits.";
+        readonly "sandboxes.review.image": "Image {{image}}.";
+        readonly "sandboxes.review.admins": "Admins of {{org}} get no access to its content beyond their project memberships.";
+        readonly "sandboxes.review.setup": "{{assignee}} finishes setup from their browser before it can be used.";
+        readonly "sandboxes.review.reassignWho": "{{to}} will own sandbox {{name}}.";
+        readonly "sandboxes.review.fresh": "It starts fresh: the state volume with {{from}}'s sign-ins, settings and conversations is deleted.";
+        readonly "sandboxes.review.dropRepositories": "Repositories are deleted too.";
+        readonly "sandboxes.review.keepRepositories": "Repositories are kept, with uncommitted work, credentials in .git/config or .env files and git hooks, if every reassignment and hand-off since their owner also kept them; otherwise they start empty.";
+        readonly "sandboxes.review.reassignAccess": "{{from}} loses access at once.";
+        readonly "sandboxes.review.handOffAccess": "You lose access at once and cannot take it back; only an admin can.";
+        readonly "sandboxes.review.designateWho": "{{device}} will provision the sandboxes of {{org}} through connection {{connection}}.";
+        readonly "sandboxes.review.designateAlwaysOn": "Admins of the organization and sandbox assignees can create, start, stop and delete containers through this connection. Keep {{device}} online.";
+        readonly "sandboxes.review.designatePurpose": "Connection {{connection}} is also marked for sandboxes.";
+        readonly "sandboxes.review.designateReplaces": "It replaces the current provisioner, {{device}}.";
+        readonly "sandboxes.useForOrg": "Use for sandboxes of {{org}}…";
+        readonly "sandboxes.useForSandboxes": "Use for sandboxes…";
+        readonly "sandboxes.designateTitle": "Use {{connection}} for sandboxes";
+        readonly "sandboxes.organization": "Organization";
+        readonly "sandboxes.alreadyProvisioner": "This device already provisions the sandboxes of {{org}}.";
+        readonly "sandboxes.signAndDesignate": "Sign and designate";
+        readonly "sandboxes.thisDevice": "this device";
+        readonly "sandboxes.purposeTag": "Sandboxes";
+        readonly "sandboxes.error.name_taken": "A sandbox of this organization already has this name.";
+        readonly "sandboxes.error.assignee_unconfirmed": "An admin has not confirmed this member's current key.";
+        readonly "sandboxes.error.provisioner_required": "Designate a provisioner first.";
+        readonly "sandboxes.error.reauthentication_required": "Confirm it is you to continue.";
+        readonly "sandboxes.error.signer_not_caller": "The record is not signed by your account key.";
+        readonly "sandboxes.error.sandbox_device_mismatch": "The record names another device than this sandbox's.";
+        readonly "sandboxes.error.provisioner_mismatch": "The record names another provisioner than the organization's.";
+        readonly "sandboxes.error.attachment_exists": "Another attachment uses this attachment ID.";
+        readonly "sandboxes.error.sandbox_assignee_not_member": "The new assignee is not a member with a confirmed key.";
+        readonly "sandboxes.error.sandbox_record_stale": "A newer revision exists. Reload and try again.";
+        readonly "sandboxes.error.sandbox_record_conflict": "Someone signed another revision at the same time. Reload and try again.";
+        readonly "sandboxes.error.sandbox_handoffs_frozen": "Hand-offs are frozen until an admin signs a new revision.";
+        readonly "sandboxes.error.sandbox_handoff_invalid": "A hand-off may change only the assignee, to another account.";
+        readonly "sandboxes.error.sandbox_history_full": "Too many hand-offs since the last admin revision. An admin reassigns it instead.";
+        readonly "sandboxes.error.org_revoked": "This sandbox was closed or deleted.";
+        readonly "sandboxes.error.sandbox_unassigned": "The sandbox has no assignee.";
+        readonly "sandboxes.error.device_update_required": "Update this device's Supervisor first.";
+        readonly "sandboxes.error.device_in_other_org": "This device already provisions for another organization.";
+        readonly "sandboxes.error.provisioner_stale": "A newer provisioner was designated meanwhile.";
+        readonly "sandboxes.error.revocation_mismatch": "The provisioner changed meanwhile. Reload and try again.";
+        readonly "sandboxes.error.sandbox_not_found": "The provisioner does not hold this sandbox.";
+        readonly "sandboxes.error.provisioner_inactive": "The provisioner's delegation no longer counts (its owner is no longer an admin, or it was removed).";
+        readonly "sandboxes.error.sandbox_awaiting_token": "The provisioner has not received the device token yet.";
+        readonly "sandboxes.error.sandbox_provider_error": "Dokploy refused this.";
+        readonly "sandboxes.error.sandbox_provider_error_detail": "Dokploy refused this: {{message}}";
+        readonly "sandboxes.error.sandbox_forbidden": "The provisioner does not accept this from you.";
+        readonly "sandboxes.error.enrollment_missing": "Setup is already finished.";
+        readonly "sandboxes.error.connection_not_found": "The connection is gone.";
+        readonly "sandboxes.error.connection_not_for_sandboxes": "The connection is not marked for sandboxes.";
+        readonly "sandboxes.error.provisioner_in_use": "This device still holds sandbox volumes of another organization.";
+        readonly "sandboxes.error.sandbox_device": "A sandbox cannot provision.";
+        readonly "sandboxes.error.sandbox_exists": "The provisioner already holds another record for this sandbox.";
+        readonly "sandboxes.error.sandbox_revocation_required": "Deleting an open sandbox needs a signed revocation.";
+        readonly "sandboxes.error.no_provisioner": "This organization has no provisioner.";
+        readonly "sandboxes.error.provisioner_untrusted": "The provisioner's delegation does not verify against the organization's admins.";
+        readonly "sandboxes.error.provisioner_offline": "The provisioner is offline.";
+        readonly "sandboxes.error.not_assignee": "You are not this sandbox's assignee.";
+        readonly "sandboxes.error.handoff_target_unknown": "Choose a member.";
+        readonly "sandboxes.error.encryption_required": "This goes only over the encrypted device channel, which is not available for this device.";
+        readonly "sandboxes.error.ssh_key_exists": "An SSH key already exists.";
+        readonly "sandboxes.error.ssh_key_passphrase": "This key has a passphrase. Agents cannot type it; remove it with ssh-keygen -p or generate a dedicated key.";
+        readonly "sandboxes.error.enrollment_failed": "Setup did not finish. Try again.";
+        readonly "sandboxes.error.sandbox_offline": "The sandbox is offline. Start it first.";
+        readonly "sandboxes.error.account_missing": "Unlock your account key first.";
+        readonly "sandboxes.noShares": "An org sandbox cannot be shared: others reach it through the organization's projects.";
+        readonly "sandboxes.removeThroughSandbox": "An org sandbox goes through its Sandbox tab (Close…).";
+        readonly "sandboxes.projectsHint": "The organization's admins choose these projects in the sandbox's record. Members get control, file writes or starting conversations only after you approve each of them.";
+        readonly "sandboxes.repositories": "Repositories";
+        readonly "sandboxes.startFresh": "Start fresh";
+        readonly "sandboxes.startFreshHint": "The work volume is deleted too: the new assignee starts with no repositories.";
+        readonly "sandboxes.imageRepositories": "Sandbox image repositories";
+        readonly "sandboxes.imageRepositoriesHint": "One per line, without tag or digest. Sandboxes this device provisions may use only these and the official ghcr.io/dufangshi/pockymoe-sandbox, which is always allowed.";
+        readonly "sandboxes.imageRepositoriesInvalid": "Each line is a registry path in lowercase without tag or digest; at most 32.";
+        readonly "sandboxes.error.sandbox_image_not_allowed": "The provisioner's owner has not allowed this image's repository on the Dokploy connection.";
+        readonly "sandboxes.error.rate_limited": "Too many of these in the last hour. Try again later.";
+        readonly "sandboxes.error.sandbox_image_not_in_record": "A rebuild uses only the image the record names; a newer one needs an admin's new record.";
+        readonly "sandboxes.error.sandbox_container": "This is a sandbox container; its sandbox identity cannot be removed.";
+        readonly "sandboxes.connectionManaged": "An org sandbox's device token goes only to its provisioner: it has no setup command here and its token is not replaced here.";
+        readonly "sandboxes.cappedByConnection": "lowered to the connection's limits";
+        readonly "sandboxes.workspaceInherited": "The repositories were inherited from {{name}}. They may hold their uncommitted work, credentials in .git/config or .env files, and git hooks that run as you. Check them before you use them.";
+        readonly "sandboxes.previousAssignee": "a previous assignee";
+        readonly "sandboxes.review.baseUnverified": "Its current record was signed by an admin who has since left. Only its signatures were checked: confirm the projects, size and image below before you sign.";
+        readonly "sandboxes.review.baseNoProjects": "It stays in no project.";
+        readonly "sandboxes.review.baseSize": "It keeps size {{size}}.";
+        readonly "sandboxes.profile": "Privilege profile";
+        readonly "sandboxes.profileStandard": "Standard development · sudo";
+        readonly "sandboxes.profileLocked": "Locked · read-only";
+        readonly "sandboxes.profileStandardHint": "Runs as UID 1000 with unrestricted in-container sudo and a writable container filesystem (no --privileged).";
+        readonly "sandboxes.profileLockedHint": "Read-only root filesystem with no-new-privileges (disables sudo).";
+        readonly "sandboxes.allowTun": "Allow virtual network interface (TUN / Tailscale)";
+        readonly "sandboxes.allowTunHint": "Adds NET_ADMIN and /dev/net/tun without --privileged (standard profile only), enabling native Tailscale or WireGuard.";
+        readonly "sandboxes.badgeStandard": "Standard · sudo";
+        readonly "sandboxes.badgeLocked": "Locked";
+        readonly "sandboxes.badgeTun": "TUN";
+        readonly "sandboxes.review.profileStandard": "Privilege profile: Standard development (UID 1000 with unrestricted in-container sudo, no --privileged).";
+        readonly "sandboxes.review.profileStandardTun": "Privilege profile: Standard development (sudo) with TUN enabled (NET_ADMIN + /dev/net/tun).";
+        readonly "sandboxes.review.profileLocked": "Privilege profile: Locked (read-only root filesystem, sudo disabled).";
+        readonly "orgs.title": "Organizations";
+        readonly "orgs.lead": "An organization groups accounts into projects. Its admins decide who is in each project; each device owner decides what a project may use on their device.";
+        readonly "orgs.waitingForYou": "Waiting for you";
+        readonly "orgs.waitingCount": {
+            readonly one: "{{count}} waiting for you";
+            readonly other: "{{count}} waiting for you";
+        };
+        readonly "orgs.yourOrgs": "Your organizations";
+        readonly "orgs.noOrgs": "You are not in any organization yet.";
+        readonly "orgs.allOrgs": "All organizations";
+        readonly "orgs.orgPage": "Organization";
+        readonly "orgs.unavailable": "Could not load this.";
+        readonly "orgs.roleAdmin": "Admin";
+        readonly "orgs.roleMember": "Member";
+        readonly "orgs.viewer": "Viewer";
+        readonly "orgs.contributor": "Contributor";
+        readonly "orgs.you": "you";
+        readonly "orgs.someone": "someone";
+        readonly "orgs.aProject": "a project";
+        readonly "orgs.stateFrozen": "Frozen";
+        readonly "orgs.stateClosed": "Closed";
+        readonly "orgs.stateDisabled": "Disabled";
+        readonly "orgs.stateAwaitingGenesis": "Waiting for its first admin";
+        readonly "orgs.tabProjects": "Projects";
+        readonly "orgs.tabMembers": "Members";
+        readonly "orgs.tabActivity": "Activity";
+        readonly "orgs.cancel": "Cancel";
+        readonly "orgs.signing": "Signing…";
+        readonly "orgs.signAgain": "Sign again";
+        readonly "orgs.revoke": "Revoke";
+        readonly "orgs.genesisTitle": "{{org}} is waiting for its first admin list";
+        readonly "orgs.genesisText": "The relay operator named you the first admin. Sign the admin list with your account key: devices check every later change against it, so the relay cannot choose who the admins are.";
+        readonly "orgs.genesisSign": "Sign as first admin";
+        readonly "orgs.invitationTo": "Invitation to {{org}}";
+        readonly "orgs.invitedBy": "{{name}} invited you to {{org}}";
+        readonly "orgs.invitedByAdmin": "{{name}} invited you to join {{org}} as an admin";
+        readonly "orgs.invitationToAdmin": "Invitation to join {{org}} as an admin";
+        readonly "orgs.adminInviteConsent": "Accepting means you agree to become an admin. You are one as soon as an admin approves.";
+        readonly "orgs.acceptedWaiting": "You accepted. An admin has to sign you onto the admin list; then you join.";
+        readonly "orgs.decline": "Decline";
+        readonly "orgs.declineTitle": "Decline the invitation to {{org}}?";
+        readonly "orgs.declineBody": "An admin can invite you again later.";
+        readonly "orgs.frozenTitle": "This organization is frozen";
+        readonly "orgs.frozenText": "Two different admin lists were signed for revision {{revision}}, for example by an admin who had just been removed. Devices accept neither as the next list.";
+        readonly "orgs.frozenAdmin": "Until it is resolved, nobody can be added to a project, promoted or demoted. Removing people, closing projects and other revocations still work, and devices keep only memberships that admins of both lists signed.";
+        readonly "orgs.frozenMember": "Your memberships keep working only if admins of both lists signed them. Ask an admin what happened.";
+        readonly "orgs.frozenOwners": "Each device owner chooses which list to follow when they attach their device again.";
+        readonly "orgs.frozenLearnMore": "How forks work";
+        readonly "orgs.frozenNoGrants": "The organization is frozen: no new memberships can be signed.";
+        readonly "orgs.frozenNoRoster": "The organization is frozen: the admin list cannot change.";
+        readonly "orgs.pinMismatchTitle": "Do not sign anything for this organization";
+        readonly "orgs.pinRollbackText": "The relay served an admin list older than revision {{revision}}, which you already checked. Tell the organization's admins.";
+        readonly "orgs.pinMismatchText": "The relay served an admin list that does not contain revision {{revision}} as you checked it. Tell the organization's admins.";
+        readonly "orgs.chainInvalidTitle": "The admin list does not verify";
+        readonly "orgs.chainInvalidText": "Its signatures or links do not check out in this browser, so nothing here can be trusted or signed. Tell the organization's admins.";
+        readonly "orgs.closedTitle": "This organization is closed";
+        readonly "orgs.closedText": "Its projects give nobody access any more.";
+        readonly "orgs.disabledTitle": "The relay operator disabled this organization";
+        readonly "orgs.disabledText": "The relay forwards nothing for its projects and refuses changes until the operator enables it again.";
+        readonly "orgs.pendingRevocationsTitle": {
+            readonly one: "{{count}} revocation was signed by a former admin";
+            readonly other: "{{count}} revocations were signed by former admins";
+        };
+        readonly "orgs.pendingRevocationsText": "Devices that do not hold them yet refuse them, because only current admins can add revocations. Sign them again so every device applies them.";
+        readonly "orgs.newProject": "New project";
+        readonly "orgs.newProjectTitle": "New project";
+        readonly "orgs.renameProjectTitle": "Rename project";
+        readonly "orgs.projectName": "Project name";
+        readonly "orgs.create": "Create";
+        readonly "orgs.rename": "Rename";
+        readonly "orgs.renameMenu": "Rename…";
+        readonly "orgs.closeProjectMenu": "Close project…";
+        readonly "orgs.closeProject": "Close project";
+        readonly "orgs.closeProjectTitle": "Close {{project}}?";
+        readonly "orgs.closeProjectBody": "Every device attached to it stops giving its members access, and its memberships end. You sign the closing with your account key; it cannot be undone.";
+        readonly "orgs.projectClosed": "Closed";
+        readonly "orgs.closedProjects": "Closed projects";
+        readonly "orgs.noProjects": "No projects yet.";
+        readonly "orgs.noProjectsAdmin": "No projects yet. Create one, then add members to it.";
+        readonly "orgs.memberCount": {
+            readonly one: "{{count}} member";
+            readonly other: "{{count}} members";
+        };
+        readonly "orgs.projectMembersHidden": "Only the project's members and the organization's admins see who is in it.";
+        readonly "orgs.projectEmpty": "Nobody is in this project yet.";
+        readonly "orgs.roleIn": "Role of {{name}} in {{project}}";
+        readonly "orgs.chooseMember": "Choose a member";
+        readonly "orgs.addMemberWho": "Member to add to {{project}}";
+        readonly "orgs.newMemberRole": "Role";
+        readonly "orgs.addToProject": "Add";
+        readonly "orgs.removeFromProjectMenu": "Remove from project…";
+        readonly "orgs.removeFromProject": "Remove";
+        readonly "orgs.removeFromProjectTitle": "Remove {{name}} from {{project}}?";
+        readonly "orgs.removeFromProjectBody": "You sign a revocation that ends {{name}}'s membership on every device attached to the project.";
+        readonly "orgs.revocationPending": "Left the organization. Devices still count this membership until an admin revokes it.";
+        readonly "orgs.signerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep this member.";
+        readonly "orgs.makeAdmin": "Make admin";
+        readonly "orgs.removeAdminMenu": "Remove as admin…";
+        readonly "orgs.removeFromOrgMenu": "Remove from organization…";
+        readonly "orgs.removeAdmin": "Remove as admin";
+        readonly "orgs.removeFromOrg": "Remove";
+        readonly "orgs.removeAdminTitle": "Remove {{name}} as admin?";
+        readonly "orgs.removeAdminFromOrgTitle": "Remove {{name}} from the organization?";
+        readonly "orgs.removeAdminLead": "{{name}} stays a member. You sign a new admin list without them, so their signature stops counting on devices.";
+        readonly "orgs.removeAdminFromOrgLead": "{{name}} is an admin. You sign a new admin list without them and revoke their own project memberships.";
+        readonly "orgs.whatTheyAdded": "The project memberships {{name}} signed";
+        readonly "orgs.keepTheirMembers": "Keep them";
+        readonly "orgs.keepTheirMembersHint": "You sign them again with your account key, so those members keep their access and the channels they opened stay open.";
+        readonly "orgs.revokeTheirMembers": "Also revoke what they added";
+        readonly "orgs.revokeTheirMembersHint": "Everyone they added loses that project membership, and the channels they opened are revoked.";
+        readonly "orgs.resignTheirRevocations": {
+            readonly one: "You also sign again the {{count}} revocation they signed, so devices that do not have it yet still apply it.";
+            readonly other: "You also sign again the {{count}} revocations they signed, so devices that do not have them yet still apply them.";
+        };
+        readonly "orgs.removeMemberTitle": "Remove {{name}} from the organization?";
+        readonly "orgs.removeMemberBody": "You sign revocations that end {{name}}'s project memberships on every attached device.";
+        readonly "orgs.useNewKey": "Accept new key";
+        readonly "orgs.memberKeyChanged": "{{name}}'s account key changed, for example because they started their account over. Accept the new key before you add them to projects.";
+        readonly "orgs.invitations": "Invitations";
+        readonly "orgs.inviteLead": "An invitation reaches the account with this username or email, and they join by accepting it. The answer is the same whether such an account exists, so nobody learns who has one here.";
+        readonly "orgs.inviteWho": "Username or email";
+        readonly "orgs.invitePlaceholder": "username or email";
+        readonly "orgs.inviteAs": "Invite as";
+        readonly "orgs.invite": "Invite";
+        readonly "orgs.inviteSent": "Invitation sent to {{login}}, if that account exists. It waits in their Organizations.";
+        readonly "orgs.invitationSent": "Waiting for them to accept";
+        readonly "orgs.invitationAccepted": "Accepted, waiting for you";
+        readonly "orgs.approveLeadAdmin": "{{name}} accepted joining as an admin. Approving signs them onto the admin list.";
+        readonly "orgs.cancelInvitation": "Cancel invitation";
+        readonly "orgs.cancelInvitationFor": "Cancel the invitation of {{name}}";
+        readonly "orgs.cancelInvitationTitle": "Cancel the invitation of {{name}}?";
+        readonly "orgs.cancelInvitationBody": "They can no longer accept it. You can invite them again.";
+        readonly "orgs.leave": "Leave organization";
+        readonly "orgs.leaveTitle": "Leave {{org}}?";
+        readonly "orgs.leaveBody": "You leave every project of the organization. An admin must invite you again to come back.";
+        readonly "orgs.leaveBodyAdmin": "You sign a new admin list without yourself and leave every project. Memberships you signed stop counting until another admin signs them again.";
+        readonly "orgs.activityLead": "Who did what in this organization, newest first. Only admins see it.";
+        readonly "orgs.noActivity": "Nothing yet.";
+        readonly "orgs.loadMore": "Show older";
+        readonly "orgs.audit.org_created": "The relay operator created the organization";
+        readonly "orgs.audit.org_updated": "{{actor}} changed the organization's settings";
+        readonly "orgs.audit.org_disabled": "The relay operator disabled the organization";
+        readonly "orgs.audit.org_enabled": "The relay operator enabled the organization";
+        readonly "orgs.audit.org_closed": "{{actor}} closed the organization";
+        readonly "orgs.audit.roster_genesis": "{{actor}} signed the first admin list";
+        readonly "orgs.audit.roster_revision": "{{actor}} signed admin list revision {{revision}}";
+        readonly "orgs.audit.roster_added": "{{actor}} made {{added}} admin (revision {{revision}})";
+        readonly "orgs.audit.roster_removed": "{{actor}} removed {{removed}} as admin (revision {{revision}})";
+        readonly "orgs.audit.roster_changed": "{{actor}} made {{added}} admin and removed {{removed}} (revision {{revision}})";
+        readonly "orgs.audit.roster_fork": "{{actor}} sent a second admin list for revision {{revision}}: the organization is frozen";
+        readonly "orgs.audit.invitation_sent": "{{actor}} sent an invitation as {{role}}";
+        readonly "orgs.audit.invitation_accepted": "{{actor}} accepted an invitation";
+        readonly "orgs.audit.invitation_declined": "{{actor}} declined an invitation";
+        readonly "orgs.audit.invitation_cancelled": "{{actor}} cancelled an invitation";
+        readonly "orgs.audit.invitation_approved": "{{actor}} approved an invitation";
+        readonly "orgs.audit.member_added": "{{actor}} added {{subject}} to the organization";
+        readonly "orgs.audit.member_removed": "{{actor}} removed {{subject}} from the organization";
+        readonly "orgs.audit.member_left": "{{subject}} left the organization";
+        readonly "orgs.audit.member_key_confirmed": "{{actor}} confirmed {{subject}}'s new account key";
+        readonly "orgs.audit.project_created": "{{actor}} created {{subject}}";
+        readonly "orgs.audit.project_renamed": "{{actor}} renamed {{subject}}";
+        readonly "orgs.audit.project_closed": "{{actor}} closed {{subject}}";
+        readonly "orgs.audit.project_member_added": "{{actor}} added {{member}} to {{project}} as {{role}}";
+        readonly "orgs.audit.project_member_self": "{{actor}} added themselves to {{project}} as {{role}}";
+        readonly "orgs.audit.project_member_role_changed": "{{actor}} made {{member}} {{role}} in {{project}}";
+        readonly "orgs.audit.project_member_resigned": "{{actor}} signed {{member}}'s membership of {{project}} again";
+        readonly "orgs.audit.project_member_removed": "{{actor}} removed {{member}} from {{project}}";
+        readonly "orgs.audit.revocation_stored": "{{actor}} signed a revocation ({{kind}})";
+        readonly "orgs.audit.attachment_created": "{{actor}} attached a device to {{project}}";
+        readonly "orgs.audit.attachment_changed": "{{actor}} changed a device's attachment to {{project}}";
+        readonly "orgs.audit.attachment_detached": "{{actor}} detached a device from {{project}}";
+        readonly "orgs.audit.attachment_approved": "{{actor}} approved a member on their device in {{project}}";
+        readonly "orgs.audit.other": "{{actor}}: {{event}}";
+        readonly "orgs.error.failed": "That did not work. Try again.";
+        readonly "orgs.error.account_key_changed": "This account key changed since it was confirmed. Accept the new key first.";
+        readonly "orgs.error.admin_not_member": "Only a member whose key an admin confirmed can be an admin.";
+        readonly "orgs.error.already_member": "This person is already a member.";
+        readonly "orgs.error.genesis_signer_mismatch": "Only the first admin the relay operator named can sign the first admin list.";
+        readonly "orgs.error.invitation_limit": "Too many invitations are waiting. Cancel some first.";
+        readonly "orgs.error.last_admin": "The last admin cannot leave or step down. Make someone else admin first.";
+        readonly "orgs.error.member_unconfirmed": "Accept this member's account key first.";
+        readonly "orgs.error.not_an_admin": "That key is not one of the organization's admins.";
+        readonly "orgs.error.org_admin_required": "Only the organization's admins can do this.";
+        readonly "orgs.error.org_awaiting_genesis": "The first admin has not signed the admin list yet.";
+        readonly "orgs.error.org_closed": "This organization is closed.";
+        readonly "orgs.error.org_disabled": "The relay operator disabled this organization.";
+        readonly "orgs.error.org_fork": "Two admin lists were signed for the same revision. The organization is frozen.";
+        readonly "orgs.error.org_frozen": "The organization is frozen: this would need a new signed grant or admin list.";
+        readonly "orgs.error.project_closed": "This project is closed.";
+        readonly "orgs.error.project_limit": "This organization has the most projects it can have.";
+        readonly "orgs.error.project_name_taken": "Another project of this organization has that name.";
+        readonly "orgs.error.recipient_account_missing": "This account has no account key.";
+        readonly "orgs.error.revocation_limit": "This organization holds the most revocations a device accepts.";
+        readonly "orgs.error.roster_changed": "The organization's admins changed. Try again.";
+        readonly "orgs.error.roster_pin_mismatch": "The relay served an admin list that does not match the one you checked. Nothing was signed.";
+        readonly "orgs.error.roster_below_pin": "The relay served an admin list older than the one you checked. Nothing was signed.";
+        readonly "orgs.error.stale_certificate": "A newer membership is already stored. Reload and try again.";
+        readonly "orgs.error.org_signer_not_admin": "The signer is not an admin of the current admin list.";
+        readonly "orgs.error.org_bad_signature": "A signature does not verify.";
+        readonly "orgs.error.key_unverified": "The public key the relay sent does not match the confirmed account key. Nothing was signed.";
+        readonly "orgs.error.chain_invalid": "The admin list the relay sent does not verify in this browser. Nothing was pinned.";
+        readonly "orgs.error.not_admin_here": "Your account key is not an admin in the verified admin list.";
+        readonly "orgsAdmin.title": "Organizations";
+        readonly "orgsAdmin.subtitle": "Create organizations and name their first admin; disable one to stop the relay forwarding for it.";
+        readonly "orgsAdmin.search": "Search organizations";
+        readonly "orgsAdmin.create": "Create organization";
+        readonly "orgsAdmin.createTitle": "Create organization";
+        readonly "orgsAdmin.createLead": "Name the organization and its first admin. You sign nothing and do not become a member.";
+        readonly "orgsAdmin.name": "Name";
+        readonly "orgsAdmin.firstAdmin": "First admin";
+        readonly "orgsAdmin.firstAdminPlaceholder": "username or email";
+        readonly "orgsAdmin.firstAdminNote": "They need an account key. The organization waits until they sign its first admin list in their browser; until then only they see it.";
+        readonly "orgsAdmin.state": "State";
+        readonly "orgsAdmin.stateActive": "Active";
+        readonly "orgsAdmin.atRevision": "revision {{revision}}";
+        readonly "orgsAdmin.members": "Members";
+        readonly "orgsAdmin.admins": "Admins";
+        readonly "orgsAdmin.membersCell": "{{members}} members, {{admins}} admins";
+        readonly "orgsAdmin.projects": "Projects";
+        readonly "orgsAdmin.invitations": "Invitations";
+        readonly "orgsAdmin.revision": "Admin list";
+        readonly "orgsAdmin.lastActive": "Last active";
+        readonly "orgsAdmin.created": "Created";
+        readonly "orgsAdmin.empty": "No organizations.";
+        readonly "orgsAdmin.actionsFor": "Actions for {{org}}";
+        readonly "orgsAdmin.disable": "Disable";
+        readonly "orgsAdmin.enable": "Enable";
+        readonly "orgsAdmin.disableTitle": "Disable {{org}}?";
+        readonly "orgsAdmin.disableBody": "The relay stops forwarding for its projects at once and refuses its admins' changes. Protected devices keep the signed records they hold; this cannot remove them.";
+        readonly "orgsAdmin.enableTitle": "Enable {{org}}?";
+        readonly "orgsAdmin.enableBody": "Its projects work through the relay again.";
+        readonly "orgsAdmin.footnote": "Org admins and members manage everything else themselves, signed with their own account keys. The console never shows their projects' devices or content.";
+        readonly "orgs.channelsTitle": "Messaging between projects";
+        readonly "orgs.channelsLead": "Threads on devices in the same project can leave messages in each other's inboxes. Between two projects that takes a channel an admin opens here. Nothing else crosses: no tasks, files or reading each other's threads.";
+        readonly "orgs.channelsMemberLead": "Threads in your projects can also leave messages for threads in these projects.";
+        readonly "orgs.noChannels": "No channels: threads can message only threads of their own project.";
+        readonly "orgs.openChannel": "Open channel…";
+        readonly "orgs.openChannelTitle": "Open a channel between projects";
+        readonly "orgs.openChannelLead": "Threads on devices attached to one project can then leave messages in the inboxes of threads in the other. The receiving agent reads them when it checks its inbox; they never start a turn.";
+        readonly "orgs.channelProjectA": "Project";
+        readonly "orgs.channelProjectB": "Other project";
+        readonly "orgs.channelDirection": "Direction";
+        readonly "orgs.channelBoth": "Both ways";
+        readonly "orgs.channelOneWay": "Only {{a}} → {{b}}";
+        readonly "orgs.channelBothHint": "Threads of {{a}} and of {{b}} can write to each other, and answer.";
+        readonly "orgs.channelOneWayHint": "Threads of {{a}} can write to threads of {{b}}, but {{b}} cannot answer: a one-way channel carries no replies. Open it both ways for conversations.";
+        readonly "orgs.openChannelSigns": "You sign the channel with your account key. Each device checks that signature, and an owner's \"New members need my approval\" still keeps channel mail off their device.";
+        readonly "orgs.openChannelSign": "Sign and open";
+        readonly "orgs.channelSummaryBoth": "{{a}} ↔ {{b}}";
+        readonly "orgs.channelSummaryOneWay": "{{a}} → {{b}}";
+        readonly "orgs.channelBothShort": "Both ways";
+        readonly "orgs.channelOneWayShort": "One way, no replies from {{b}}";
+        readonly "orgs.channelRevoked": "Revoked";
+        readonly "orgs.channelClosed": "A project is closed";
+        readonly "orgs.channelNeedsTwo": "A channel needs two open projects.";
+        readonly "orgs.channelSignerNotCurrent": "Signed by someone who is no longer an admin, so devices no longer count it. Sign it again to keep it open.";
+        readonly "orgs.revokeChannelMenu": "Revoke channel…";
+        readonly "orgs.revokeChannelTitle": "Revoke the channel {{channel}}?";
+        readonly "orgs.revokeChannelBody": "Threads stop reaching each other across these projects at once. Messages already delivered stay in their inboxes. You sign a revocation with your account key.";
+        readonly "orgs.revokeChannel": "Revoke";
+        readonly "orgs.endedChannels": "Revoked and closed channels";
+        readonly "orgs.error.channel_exists": "This channel is already open.";
+        readonly "orgs.error.channel_limit": "This organization holds the most channels a device accepts (256, revoked ones included).";
+        readonly "orgs.error.channel_same_project": "Choose two different projects.";
+        readonly "orgs.adminInviteSent": "Admin invitation sent to {{name}}. They will become an admin after accepting it in their inbox.";
+        readonly "orgs.error.already_admin": "This member is already an admin.";
+        readonly "orgs.error.genesis_declined": "The named first admin already declined this organization.";
+        readonly "orgs.error.admin_invitation_required": "Invite the member to become an admin; they become one when they accept in their inbox.";
+        readonly "orgs.error.device_in_other_org": "This device already belongs to another organization.";
+        readonly "orgs.error.already_attached": "This device or workspace is already added to this organization.";
+        readonly "orgs.error.sandbox_device": "A sandbox is already managed by its organization.";
+        readonly "orgs.error.stale_policy": "A newer policy is already saved. Reload and try again.";
+        readonly "orgs.tabDevices": "Devices & Sandboxes";
+        readonly "orgs.tabSettings": "Settings";
+        readonly "orgs.stateActive": "Active";
+        readonly "orgs.deviceCount": {
+            readonly one: "{{count}} device";
+            readonly other: "{{count}} devices";
+        };
+        readonly "orgs.projectCount": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "orgs.kpiDevices": "Devices & sandboxes";
+        readonly "orgs.kpiDevicesSub": "{{online}} online";
+        readonly "orgs.kpiMembers": "Members";
+        readonly "orgs.kpiMembersSub": {
+            readonly one: "{{count}} admin";
+            readonly other: "{{count}} admins";
+        };
+        readonly "orgs.kpiProjects": "Projects";
+        readonly "orgs.kpiProjectsSub": {
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
+        };
+        readonly "orgs.kpiInvitations": "Pending invitations";
+        readonly "orgs.kpiInvitationsSub": {
+            readonly one: "{{count}} waiting for you";
+            readonly other: "{{count}} waiting for you";
+        };
+        readonly "orgs.noOrgsHint": "When an organization invites you or names you as first admin, it will appear here.";
+        readonly "orgs.openOrg": "Open organization";
+        readonly "orgs.devices.filterAll": "All";
+        readonly "orgs.devices.filterNormal": "Devices";
+        readonly "orgs.devices.filterSandbox": "Sandboxes";
+        readonly "orgs.devices.searchPlaceholder": "Search devices or sandboxes…";
+        readonly "orgs.devices.addDevice": "Add device";
+        readonly "orgs.devices.addTitle": "Add a device to {{org}}";
+        readonly "orgs.devices.editCeilingTitle": "Edit access ceiling for {{device}}";
+        readonly "orgs.devices.editCeilingMenu": "Edit ceiling…";
+        readonly "orgs.devices.configurePolicyMenu": "Visibility & permissions…";
+        readonly "orgs.devices.configurePolicyTitle": "Visibility & permissions — {{device}}";
+        readonly "orgs.devices.removeMenu": "Remove from organization…";
+        readonly "orgs.devices.removeTitle": "Remove {{device}} from {{org}}?";
+        readonly "orgs.devices.removeBodyOwner": "Organization members immediately lose access granted through this device. You can add it again later.";
+        readonly "orgs.devices.removeBodyAdmin": "You sign a revocation with your account key so members immediately lose access on every bound device. Only {{owner}} can add it again.";
+        readonly "orgs.devices.removeConfirm": "Remove";
+        readonly "orgs.devices.typeDevice": "Device";
+        readonly "orgs.devices.typeSandbox": "Sandbox";
+        readonly "orgs.devices.visAllMembers": "All members";
+        readonly "orgs.devices.visProjects": {
+            readonly one: "{{count}} project";
+            readonly other: "{{count}} projects";
+        };
+        readonly "orgs.devices.visMembers": {
+            readonly one: "{{count}} member";
+            readonly other: "{{count}} members";
+        };
+        readonly "orgs.devices.visAllLabel": "All org members";
+        readonly "orgs.devices.visProjectsLabel": "Specific projects";
+        readonly "orgs.devices.visMembersLabel": "Specific members";
+        readonly "orgs.devices.visAssigned": "Assigned: {{name}}";
+        readonly "orgs.devices.tagControl": "Threads: work";
+        readonly "orgs.devices.tagRead": "Threads: read";
+        readonly "orgs.devices.tagFilesRead": "Files: read";
+        readonly "orgs.devices.tagFilesWrite": "Files: write";
+        readonly "orgs.devices.tagCreateThreads": "New threads";
+        readonly "orgs.devices.tagTerminal": "Terminal";
+        readonly "orgs.devices.visUnconfigured": "Not configured · everyone reads";
+        readonly "orgs.devices.openDevice": "Open {{device}}";
+        readonly "orgs.devices.ownerYou": "Your device";
+        readonly "orgs.devices.ownerOther": "Owner {{owner}}";
+        readonly "orgs.devices.scopeLabel": "The organization may use";
+        readonly "orgs.devices.terminalWarning": "The terminal runs as the device owner's system account: it reads and writes every file on this device, whatever the workspace scope. Open it only to people you trust.";
+        readonly "orgs.kpiDevicesNone": "No devices yet";
+        readonly "orgs.kpiInvitationsNone": "Nothing waiting for you";
+        readonly "orgs.devices.allowTerminal": "Allow terminal";
+        readonly "orgs.devices.allowTerminalCeilingHint": "Lets admins open the terminal to members. Shares and projects never open it.";
+        readonly "orgs.devices.allowTerminalBlockedByCeiling": "The device owner's ceiling does not allow the terminal.";
+        readonly "orgs.devices.allowTerminalNeedsControl": "The terminal needs thread access “Work”.";
+        readonly "orgs.devices.createBlockedByCeiling": "The device owner's ceiling does not allow new threads.";
+        readonly "orgs.devices.selectDevice": "Device";
+        readonly "orgs.devices.chooseDevice": "Choose one of your devices";
+        readonly "orgs.devices.noOwnedDevices": "You have no eligible devices to add. Bind a regular device first.";
+        readonly "orgs.devices.ceilingHeading": "Owner access ceiling";
+        readonly "orgs.devices.ceilingHint": "Organization admins can grant permissions up to this ceiling, never above it.";
+        readonly "orgs.devices.initialVisibility": "Initial visibility";
+        readonly "orgs.devices.visibilityHeading": "Who can see and access this device";
+        readonly "orgs.devices.defaultPermissions": "Default permissions";
+        readonly "orgs.devices.ceilingSummary": "Owner ceiling: {{summary}}";
+        readonly "orgs.devices.selectProjects": "Projects";
+        readonly "orgs.devices.selectMembers": "Members";
+        readonly "orgs.devices.overridesHeading": "Per-member overrides";
+        readonly "orgs.devices.overridesHint": "Deny a specific member or give them custom permissions within the owner's ceiling.";
+        readonly "orgs.devices.addOverride": "Add override";
+        readonly "orgs.devices.overrideDeny": "Deny access";
+        readonly "orgs.devices.overrideCustom": "Custom permissions";
+        readonly "orgs.devices.savePolicy": "Sign & save policy";
+        readonly "orgs.devices.saveDevice": "Sign & add device";
+        readonly "orgs.devices.saveCeiling": "Sign & update ceiling";
+        readonly "orgs.devices.emptyTitle": "No devices or sandboxes yet";
+        readonly "orgs.devices.emptyHint": "Add one of your devices to share it with the organization, or create an org sandbox.";
+        readonly "orgs.devices.noMatches": "No devices match the current filter.";
+        readonly "orgs.devices.viaOrg": "via {{org}}";
+        readonly "orgs.devices.throughOrgs": "Through organizations";
+        readonly "orgs.devices.switcherViaOrg": "{{org}} · {{owner}}";
+        readonly "orgs.devices.signerNotCurrent": "Policy signer is no longer an admin. Save policy again to restore member access.";
+        readonly "orgs.members.searchPlaceholder": "Search members or invitations…";
+        readonly "orgs.members.filterAll": "All";
+        readonly "orgs.members.filterAdmins": "Admins";
+        readonly "orgs.members.filterMembers": "Members";
+        readonly "orgs.members.filterPending": "Pending";
+        readonly "orgs.members.inviteButton": "Invite member";
+        readonly "orgs.members.inviteTitle": "Invite a member to {{org}}";
+        readonly "orgs.members.noMatches": "No members match your filter.";
+        readonly "orgs.members.pendingEmpty": "No pending invitations.";
+        readonly "orgs.members.statusKeyChanged": "Key changed";
+        readonly "orgs.members.statusActive": "Verified";
+        readonly "orgs.members.adminInvitation": "Admin invitation";
+        readonly "orgs.projects.openPage": "Open project";
+        readonly "orgs.projects.manageMembers": "Manage members";
+        readonly "orgs.projects.hideMembers": "Hide members";
+        readonly "orgs.projects.channelCount": {
+            readonly one: "{{count}} channel";
+            readonly other: "{{count}} channels";
+        };
+        readonly "orgs.activity.filterAll": "All";
+        readonly "orgs.activity.filterMembers": "Members";
+        readonly "orgs.activity.filterDevices": "Devices";
+        readonly "orgs.activity.filterSandboxes": "Sandboxes";
+        readonly "orgs.activity.filterProjects": "Projects";
+        readonly "orgs.activity.noMatches": "No activity in this category yet.";
+        readonly "orgs.audit.org_device_added": "{{actor}} added a device to the organization";
+        readonly "orgs.audit.org_device_updated": "{{actor}} updated a device's organization access ceiling";
+        readonly "orgs.audit.org_device_policy_updated": "{{actor}} updated a device's visibility and permissions";
+        readonly "orgs.audit.org_device_removed": "{{actor}} removed a device from the organization";
+        readonly "orgs.audit.sandbox_created": "{{actor}} created a sandbox";
+        readonly "orgs.audit.sandbox_reassigned": "{{actor}} reassigned a sandbox";
+        readonly "orgs.audit.sandbox_closed": "{{actor}} closed a sandbox";
+        readonly "orgs.audit.sandbox_deleted": "{{actor}} deleted a sandbox";
+        readonly "orgs.audit.provisioner_designated": "{{actor}} designated a sandbox provisioner";
+        readonly "orgs.audit.provisioner_removed": "{{actor}} removed the sandbox provisioner";
+        readonly "orgs.audit.channel_opened": "{{actor}} opened a project messaging channel";
+        readonly "orgs.audit.channel_revoked": "{{actor}} revoked a project messaging channel";
+        readonly "orgs.settings.infoTitle": "Organization profile";
+        readonly "orgs.settings.infoLead": "Update the organization's display name.";
+        readonly "orgs.settings.nameLabel": "Organization name";
+        readonly "orgs.settings.saveName": "Save name";
+        readonly "orgs.settings.saved": "Saved";
+        readonly "orgs.settings.provisionerTitle": "Sandbox provisioner";
+        readonly "orgs.settings.provisionerLead": "A designated device connected to Dokploy deploys and manages sandboxes for this organization.";
+        readonly "orgs.settings.dangerTitle": "Danger zone";
+        readonly "orgs.settings.leaveDescription": "Leave this organization and give up membership in all of its projects.";
+        readonly "orgs.settings.leaveLastAdminHint": "You are the only admin. Promote another member to admin before leaving, or close the organization below.";
+        readonly "orgs.settings.closeOrg": "Close organization";
+        readonly "orgs.settings.closeOrgDescription": "Sign a final closing admin list. All projects and org devices immediately stop granting access; this cannot be undone.";
+        readonly "orgs.settings.closeOrgTitle": "Close {{org}} permanently?";
+        readonly "orgs.settings.closeOrgBody": "You will sign a closing roster revision with your account key. Every project and org device stops granting access immediately, and the organization cannot be reopened.";
+        readonly "plane.name": string;
+        readonly "plane.description": string;
+        readonly "plane.noDevice": string;
+        readonly "plane.loading": string;
+        readonly "plane.loadFailed": string;
+        readonly "plane.importOffer": string;
+        readonly "plane.importOfferRunning": string;
+        readonly "plane.importButton": string;
+        readonly "plane.importing": string;
+        readonly "plane.importFailed": string;
+        readonly "plane.importTitle": string;
+        readonly "plane.importDescription": string;
+        readonly "plane.import": string;
+        readonly "plane.imported": string;
+        readonly "plane.importedOff": string;
+        readonly "plane.importSkipped": string;
+        readonly "plane.sourceTitle": string;
+        readonly "plane.source.apiRecommended": string;
+        readonly "plane.source.api": string;
+        readonly "plane.source.bridge": string;
+        readonly "plane.source.apiHint": string;
+        readonly "plane.source.bridgeHint": string;
+        readonly "plane.connectionApi": string;
+        readonly "plane.connectionBridge": string;
+        readonly "plane.connectionUnavailable": string;
+        readonly "plane.connectionHint": string;
+        readonly "plane.workspace": string;
+        readonly "plane.workspaceHint": string;
+        readonly "plane.projects": string;
+        readonly "plane.loadProjects": string;
+        readonly "plane.loadingProjects": string;
+        readonly "plane.projectsFailed": string;
+        readonly "plane.projectsAll": string;
+        readonly "plane.projectsSome": string;
+        readonly "plane.apiPollSeconds": string;
+        readonly "plane.apiPollSecondsHint": string;
+        readonly "plane.apiRequestsPerMinute": string;
+        readonly "plane.apiRequestsPerMinuteHint": string;
+        readonly "plane.pollWaitSeconds": string;
+        readonly "plane.pollWaitSecondsHint": string;
+        readonly "plane.maxAttempts": string;
+        readonly "plane.maxAttemptsHint": string;
+        readonly "plane.rules": string;
+        readonly "plane.addRule": string;
+        readonly "plane.noRules": string;
+        readonly "plane.ruleEnabled": string;
+        readonly "plane.onceShort": string;
+        readonly "plane.ruleInvalid": string;
+        readonly "plane.editRule": string;
+        readonly "plane.removeRule": string;
+        readonly "plane.removeRuleTitle": string;
+        readonly "plane.removeRuleDescription": string;
+        readonly "plane.save": string;
+        readonly "plane.saving": string;
+        readonly "plane.saved": string;
+        readonly "plane.saveFailed": string;
+        readonly "plane.unsaved": string;
+        readonly "plane.fixRules": string;
+        readonly "plane.fixNumbers": string;
+        readonly "plane.connect": string;
+        readonly "plane.connectHint": string;
+        readonly "plane.startFrom": string;
+        readonly "plane.startFrom.keep": string;
+        readonly "plane.startFrom.now": string;
+        readonly "plane.startFrom.oldest": string;
+        readonly "plane.startFrom.oldestApi": string;
+        readonly "plane.connectButton": string;
+        readonly "plane.connecting": string;
+        readonly "plane.connectFailed": string;
+        readonly "plane.saveFirst": string;
+        readonly "plane.connected.now": string;
+        readonly "plane.connected.keep": string;
+        readonly "plane.connected.oldest": string;
+        readonly "plane.event.created": string;
+        readonly "plane.event.updated": string;
+        readonly "plane.event.commented": string;
+        readonly "plane.event.commentEdited": string;
+        readonly "plane.mode.inbox": string;
+        readonly "plane.mode.task": string;
+        readonly "plane.mode.inboxHint": string;
+        readonly "plane.mode.taskHint": string;
+        readonly "plane.kind.status": string;
+        readonly "plane.kind.result": string;
+        readonly "plane.kind.question": string;
+        readonly "plane.kind.task": string;
+        readonly "plane.priority.urgent": string;
+        readonly "plane.priority.high": string;
+        readonly "plane.priority.medium": string;
+        readonly "plane.priority.low": string;
+        readonly "plane.priority.none": string;
+        readonly "plane.stateGroup.backlog": string;
+        readonly "plane.stateGroup.unstarted": string;
+        readonly "plane.stateGroup.started": string;
+        readonly "plane.stateGroup.completed": string;
+        readonly "plane.stateGroup.cancelled": string;
+        readonly "plane.stateGroup.triage": string;
+        readonly "plane.origin.plane": string;
+        readonly "plane.origin.slack": string;
+        readonly "plane.origin.github": string;
+        readonly "plane.rule.addTitle": string;
+        readonly "plane.rule.editTitle": string;
+        readonly "plane.rule.name": string;
+        readonly "plane.rule.nameHint": string;
+        readonly "plane.rule.enabled": string;
+        readonly "plane.rule.events": string;
+        readonly "plane.rule.fields": string;
+        readonly "plane.rule.labelsAdded": string;
+        readonly "plane.rule.assigneesAdded": string;
+        readonly "plane.rule.conditions": string;
+        readonly "plane.rule.conditionsHint": string;
+        readonly "plane.rule.projects": string;
+        readonly "plane.rule.labelsAny": string;
+        readonly "plane.rule.labelsAll": string;
+        readonly "plane.rule.labelsNone": string;
+        readonly "plane.rule.priorities": string;
+        readonly "plane.rule.stateGroups": string;
+        readonly "plane.rule.assignees": string;
+        readonly "plane.rule.creators": string;
+        readonly "plane.rule.excludeActors": string;
+        readonly "plane.rule.origins": string;
+        readonly "plane.rule.originsHint": string;
+        readonly "plane.rule.title": string;
+        readonly "plane.rule.patternHint": string;
+        readonly "plane.rule.description": string;
+        readonly "plane.rule.comment": string;
+        readonly "plane.rule.delivery": string;
+        readonly "plane.rule.thread": string;
+        readonly "plane.rule.threadHint": string;
+        readonly "plane.rule.mode": string;
+        readonly "plane.rule.kind": string;
+        readonly "plane.rule.subject": string;
+        readonly "plane.rule.subjectHint": string;
+        readonly "plane.rule.body": string;
+        readonly "plane.rule.bodyHint": string;
+        readonly "plane.rule.once": string;
+        readonly "plane.rule.onceHint": string;
+        readonly "plane.rule.done": string;
+        readonly "plane.rule.fixProblems": string;
+        readonly "plane.cancel": string;
+        readonly "plane.error.name": string;
+        readonly "plane.error.duplicate": string;
+        readonly "plane.error.events": string;
+        readonly "plane.error.updatedNeedsEvent": string;
+        readonly "plane.error.pattern": string;
+        readonly "plane.error.patternLong": string;
+        readonly "plane.error.origin": string;
+        readonly "plane.error.thread": string;
+        readonly "plane.error.taskKind": string;
+        readonly "plane.error.templateLong": string;
+        readonly "plane.error.freeTextInBody": string;
+        readonly "plane.error.unknownPlaceholder": string;
+        readonly "plane.status": string;
+        readonly "plane.refresh": string;
+        readonly "plane.statusFailed": string;
+        readonly "plane.statusState": string;
+        readonly "plane.state.polling": string;
+        readonly "plane.state.backoff": string;
+        readonly "plane.state.needsReauth": string;
+        readonly "plane.state.notConfigured": string;
+        readonly "plane.state.error": string;
+        readonly "plane.state.off": string;
+        readonly "plane.retryAt": string;
+        readonly "plane.statusSource": string;
+        readonly "plane.statusLastPoll": string;
+        readonly "plane.lastPollFailed": string;
+        readonly "plane.never": string;
+        readonly "plane.statusCursor": string;
+        readonly "plane.head": string;
+        readonly "plane.retrying": string;
+        readonly "plane.statusLastEvent": string;
+        readonly "plane.noEvents": string;
+        readonly "plane.statusBudget": string;
+        readonly "plane.budget": string;
+        readonly "plane.nextPoll": string;
+        readonly "plane.rateLimited": string;
+        readonly "plane.statusRules": string;
+        readonly "plane.counts": string;
+        readonly "plane.ruleDisabled": string;
+        readonly "plane.ruleLastError": string;
+        readonly "plane.recentErrors": string;
+        readonly "plane.dryRun": string;
+        readonly "plane.dryRunHint": string;
+        readonly "plane.dryRunInput": string;
+        readonly "plane.dryRunItem": string;
+        readonly "plane.dryRunEvent": string;
+        readonly "plane.dryRunIdentifier": string;
+        readonly "plane.dryRunEventLabel": string;
+        readonly "plane.dryRunBadJson": string;
+        readonly "plane.dryRunBadIdentifier": string;
+        readonly "plane.dryRunGo": string;
+        readonly "plane.dryRunning": string;
+        readonly "plane.dryRunFailed": string;
+        readonly "plane.dryRunEventLine": string;
+        readonly "plane.dryRunSource.input": string;
+        readonly "plane.dryRunSource.cache": string;
+        readonly "plane.dryRunSource.bridge": string;
+        readonly "plane.dryRunSource.api": string;
+        readonly "plane.dryRunNoRules": string;
+        readonly "plane.dryRunWouldSend": string;
+        readonly "plane.dryRunSkip": string;
+        readonly "plane.dryRunNoMatch": string;
+        readonly "plane.dryRunSubject": string;
+        readonly "plane.dryRunCopy": string;
+        readonly "plane.sweeping": string;
+        readonly "plane.statusProjects": string;
+        readonly "plane.projectsUnreadable": string;
+        readonly "plane.queryTitle": string;
+        readonly "plane.agentQuery": string;
+        readonly "plane.agentQueryHint": string;
+        readonly "plane.agentQueryNeedsApi": string;
+        readonly "plane.indexReconcileMinutes": string;
+        readonly "plane.indexReconcileMinutesHint": string;
+        readonly "plane.statusIndex": string;
+        readonly "plane.indexSummary": string;
+        readonly "plane.indexBuilding": string;
+        readonly "plane.indexFailed": string;
+        readonly "plane.agentsCanQuery": string;
+        readonly "plane.statusMe": string;
+        readonly "plane.meUnknown": string;
+        readonly "plane.event.slack.report": string;
+        readonly "plane.rule.for": string;
+        readonly "plane.rule.forWorkItems": string;
+        readonly "plane.rule.forSlack": string;
+        readonly "plane.rule.forWorkItemsHint": string;
+        readonly "plane.rule.forSlackHint": string;
+        readonly "plane.rule.slackChannels": string;
+        readonly "plane.rule.slackChannelsHint": string;
+        readonly "plane.rule.triggers": string;
+        readonly "plane.rule.triggersHint": string;
+        readonly "plane.trigger.bug": string;
+        readonly "plane.trigger.feature": string;
+        readonly "plane.trigger.followup": string;
+        readonly "plane.trigger.bug_tag": string;
+        readonly "plane.trigger.mention": string;
+        readonly "plane.rule.slackBodyHint": string;
+        readonly "plane.error.slackAlone": string;
+        readonly "plane.error.channel": string;
+        readonly "plane.error.trigger": string;
+        readonly "plane.writeTitle": string;
+        readonly "plane.agentCreate": string;
+        readonly "plane.agentCreateHint": string;
+        readonly "plane.writesUnavailable": string;
+        readonly "plane.writeConnection": string;
+        readonly "plane.writeConnectionHint": string;
+        readonly "plane.rule.slackPrivate": string;
+        readonly "plane.rule.slackPrivateAny": string;
+        readonly "plane.rule.slackPrivateOnly": string;
+        readonly "plane.rule.slackPublicOnly": string;
+        readonly "plane.rule.slackPrivateHint": string;
+        readonly "vscode.tab": "VS Code";
+        readonly "vscode.tabDescription": "Open this device's folders in the official VS Code through Microsoft's Remote Tunnels.";
+        readonly "vscode.title": "Remote Tunnel";
+        readonly "vscode.securityNote": "The tunnel goes through Microsoft's relay. The GitHub or Microsoft account you sign in with gets full access to this device as the user the Supervisor runs as. People you share threads, workspaces or the device with get nothing from it.";
+        readonly "vscode.licenseIntro": "Pockymoe downloads Microsoft's VS Code CLI from Microsoft onto this device. Using it means accepting Microsoft's terms:";
+        readonly "vscode.licenseTerms": "Visual Studio Code Server License Terms";
+        readonly "vscode.privacyStatement": "Microsoft Privacy Statement";
+        readonly "vscode.acceptLicense": "I accept the Visual Studio Code Server License Terms and the Microsoft Privacy Statement";
+        readonly "vscode.licenseAccepted": "Terms accepted {{value1}}";
+        readonly "vscode.unsupported": "Microsoft publishes no VS Code CLI for this device's platform.";
+        readonly "vscode.olderDevice": "Update this device's Supervisor to use VS Code Remote Tunnels.";
+        readonly "vscode.install": "Install";
+        readonly "vscode.installing": "Downloading from Microsoft…";
+        readonly "vscode.installFailed": "Install failed";
+        readonly "vscode.update": "Update";
+        readonly "vscode.remove": "Remove…";
+        readonly "vscode.removeTitle": "Remove the VS Code CLI?";
+        readonly "vscode.removeDescription": "The tunnel stops and its registration is removed from your account. The CLI, its sign-in and the accepted terms are deleted from this device.";
+        readonly "vscode.removeConfirm": "Remove";
+        readonly "vscode.version": "Version";
+        readonly "vscode.checksum": "SHA-256";
+        readonly "vscode.checksumCopy": "Copy SHA-256";
+        readonly "vscode.checksumNote": "Matches the checksum Microsoft published for this build.";
+        readonly "vscode.stateNotInstalled": "Not installed";
+        readonly "vscode.stateSignedOut": "Not signed in";
+        readonly "vscode.stateStopped": "Stopped";
+        readonly "vscode.stateStarting": "Starting…";
+        readonly "vscode.stateRunning": "Running as {{value1}}";
+        readonly "vscode.stateError": "Stopped after an error";
+        readonly "vscode.signInGithub": "Sign in with GitHub";
+        readonly "vscode.signInMicrosoft": "Sign in with Microsoft";
+        readonly "vscode.signInName": "VS Code Remote Tunnels";
+        readonly "vscode.signInNoTerminal": "This device has no Web terminal. On the device, run {{value1}}.";
+        readonly "vscode.signedInWith": "Signed in with {{value1}}";
+        readonly "vscode.signedInAccount": "Signed in";
+        readonly "vscode.signOut": "Sign out";
+        readonly "vscode.start": "Start";
+        readonly "vscode.stop": "Stop";
+        readonly "vscode.startsWithSupervisor": "Starts again with the Supervisor until you stop it.";
+        readonly "vscode.openTunnel": "Open vscode.dev";
+        readonly "vscode.openInVsCode": "Open in VS Code";
+        readonly "vscode.openInVsCodeTitle": "Open {{value1}} in VS Code (vscode.dev, new tab)";
         readonly "workbench.gitOpen": "View Git changes";
         readonly "workbench.gitRefresh": "Refresh Git status";
-        readonly "workbench.gitWorkingCopy": "Working copy";
+        readonly "workbench.gitWorkingCopy": "Working directory";
         readonly "workbench.gitDetached": "Detached HEAD";
-        readonly "workbench.gitPrimary": "Primary working copy";
-        readonly "workbench.gitViewing": "Viewing this working copy";
+        readonly "workbench.gitPrimary": "Primary working directory";
+        readonly "workbench.gitViewing": "Viewing this working directory";
         readonly "workbench.gitSourceCreated": "Created by Pockymoe";
-        readonly "workbench.gitSourceAdopted": "Registered existing worktree";
+        readonly "workbench.gitSourceAdopted": "Registered existing working directory";
         readonly "workbench.gitSourceObserved": "Observed from tool activity";
         readonly "workbench.gitSourceConfigured": "Configured directory";
-        readonly "workbench.gitRecentOperation": "Recent operation outside the primary working copy";
-        readonly "workbench.gitViewOnly": "Selecting a working copy here only changes this view.";
-        readonly "workbench.gitNoRepository": "No Git working copy is associated with this thread.";
+        readonly "workbench.gitRecentOperation": "Recent operation outside the primary working directory";
+        readonly "workbench.gitViewOnly": "Selecting a working directory here only changes this view.";
+        readonly "workbench.gitNoRepository": "No Git working directory is associated with this thread.";
         readonly "workbench.gitScope": "Git view";
         readonly "workbench.gitChanges": "Changes";
         readonly "workbench.gitCommitShown": "Commit";
@@ -11640,15 +21354,15 @@ declare const resources: {
         readonly "workbench.gitUnstaged": "Unstaged";
         readonly "workbench.gitStaged": "Staged";
         readonly "workbench.gitCompare": "Compare";
-        readonly "workbench.gitBase": "Base revision";
+        readonly "workbench.gitBase": "Base branch";
         readonly "workbench.gitChangedFiles": "Changed files";
-        readonly "workbench.gitFileStatus": "Index and working tree status";
+        readonly "workbench.gitFileStatus": "Index and working directory status";
         readonly "workbench.gitAllFiles": "All files";
         readonly "workbench.gitCopyPatch": "Copy patch";
-        readonly "workbench.gitCopyCommit": "Copy commit ID";
+        readonly "workbench.gitCopyCommit": "Copy commit hash";
         readonly "workbench.gitCopyAbsolutePath": "Copy absolute path";
         readonly "workbench.gitNoDiff": "No diff in this scope. Untracked files are listed above.";
-        readonly "workbench.gitNoCommits": "No commits in this working copy.";
+        readonly "workbench.gitNoCommits": "No commits in this working directory.";
         readonly "workbench.gitTruncated": "Results were limited. Select a file or a narrower comparison.";
         readonly "workbench.gitPrevious": "Previous page";
         readonly "workbench.gitNext": "Next page";
@@ -11692,6 +21406,7 @@ declare const resources: {
         readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
         readonly "workbench.closeTab": "Close {{title}}";
         readonly "workbench.closeThisTab": "Close tab";
+        readonly "workbench.removeFromOpenThreads": "Remove from open threads";
         readonly "workbench.closeOtherTabs": "Close other tabs";
         readonly "workbench.closeTabsToTheRight": "Close tabs to the right";
         readonly "workbench.agentThreadsRunningShort": "Agent threads running";
@@ -12172,6 +21887,9 @@ declare const resources: {
         readonly "workbench.closeFiles": "Close files";
         readonly "workbench.closeInspector": "Close {{name}}";
         readonly "workbench.closeTools": "Close tools";
+        readonly "workbench.threadDock": "Thread panel";
+        readonly "workbench.threadDockWithViews": "Thread panel ({{views}})";
+        readonly "workbench.threadDockAttention": "Thread panel · {{reason}}";
         readonly "workbench.splitBack": "Back";
         readonly "workbench.splitClosePicker": "Close thread picker";
         readonly "workbench.splitChooseThread": "Choose a thread to open alongside this one";
@@ -12192,7 +21910,12 @@ declare const resources: {
         readonly "workbench.retryRunMode": "Retry run mode";
         readonly "workbench.openCreatedThread": "Open thread";
         readonly "workbench.deepseekHarness": "DeepSeek Harness";
-        readonly "workbench.deepseekHarnessPluginDescription": "Run modes, DSH plugins, profile settings, commands and the native DSH console for DeepSeek Harness threads.";
+        readonly "workbench.webPanelOpening": "Starting {{panel}}…";
+        readonly "workbench.webPanelUnavailable": "{{panel}} is not available";
+        readonly "workbench.webPanelNotInstalled": "{{panel}} is not installed on this device. Install it in Settings → Plugins.";
+        readonly "workbench.webPanelInstalling": "{{panel}} is still being installed on this device. Try again in a minute.";
+        readonly "workbench.webPanelDisabled": "{{panel}} is turned off for this thread.";
+        readonly "workbench.webPanelNeedsRelay": "{{panel}} opens through the Relay's preview gateway, which this device does not have.";
         readonly "workbench.deepseekHarnessNotRunning": "This thread's DSH session is not running yet.";
         readonly "workbench.terminalNew": "New terminal";
         readonly "workbench.terminalSplit": "Split terminal";
@@ -12227,6 +21950,27 @@ declare const resources: {
         readonly "workbench.terminalDisconnected": "Disconnected";
         readonly "workbench.terminalReconnect": "Reconnect";
         readonly "workbench.terminalStatusConnected": "Connected";
+        readonly "workbench.terminalDetails": "Details";
+        readonly "workbench.terminalDetailsTitle": "Terminal details";
+        readonly "workbench.terminalDetailsStatus": "Status";
+        readonly "workbench.terminalDetailsSize": "Size";
+        readonly "workbench.terminalDetailsCwd": "Working directory";
+        readonly "workbench.terminalDetailsShellId": "Session ID";
+        readonly "workbench.terminalDetailsCopyId": "Copy session ID";
+        readonly "workbench.terminalDetailsOutputHeading": "Output counters";
+        readonly "workbench.terminalDetailsCopyReport": "Copy details";
+        readonly "workbench.terminalDetailsPtyRead": "Read from PTY";
+        readonly "workbench.terminalDetailsDelivered": "Delivered to browser";
+        readonly "workbench.terminalDetailsDeliveredSplit": "Live {{value1}} · Replay {{value2}}";
+        readonly "workbench.terminalDetailsChunks": {
+            readonly one: "{{count}} chunk";
+            readonly other: "{{count}} chunks";
+        };
+        readonly "workbench.terminalDetailsReplayBuffer": "Replay buffer";
+        readonly "workbench.terminalDetailsTrimmed": "trimmed";
+        readonly "workbench.terminalDetailsLagged": "Dropped on lag";
+        readonly "workbench.terminalDetailsAttachments": "Connections";
+        readonly "workbench.terminalDetailsUnavailable": "Unavailable";
         readonly 'workbench.subagentCreated': "Created";
         readonly 'workbench.subagentUpdated': "Updated";
         readonly 'workbench.subagentLoadEarlier': "Load earlier activity";
@@ -12259,6 +22003,7 @@ declare const resources: {
         readonly "workbench.pinnedThreads": "Pinned conversations";
         readonly "workbench.shortcutMoved": "{{title}} moved to {{position}} of {{count}}";
         readonly "workbench.allWorkspaces": "All workspaces";
+        readonly "workbench.manageDevices": "Manage devices";
         readonly "workbench.threadMap": "Thread map";
         readonly "workbench.threadMapThisDevice": "This device";
         readonly "workbench.threadMapAll": "All devices";
@@ -12352,11 +22097,78 @@ declare const resources: {
         readonly "workbench.firstPrompt": "First prompt (optional)";
         readonly "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty";
         readonly "workbench.createAndSend": "Create and send";
+        readonly "workbench.openingThread": "Opening…";
+        readonly "workbench.openingThreadTitle": "Opening {{title}}…";
+        readonly "workbench.sideChat": "Side chat";
+        readonly "workbench.quickAsk": "Ask aside";
+        readonly "workbench.quickAskNote": "Answered from this thread’s context, not added to it";
+        readonly "workbench.quickAskPlaceholder": "Ask about this…";
+        readonly "workbench.quickAskFollowUp": "Ask a follow-up…";
+        readonly "workbench.quickAskSend": "Ask";
+        readonly "workbench.quickAskAnswering": "Answering…";
+        readonly "workbench.quickAskFailed": "No answer";
+        readonly "workbench.quickAskRetry": "Retry";
+        readonly "workbench.quickAskToSideChat": "Continue in side chat";
+        readonly "workbench.quickAskToSideChatHint": "Keep talking in a side chat; these questions and answers go with it";
+        readonly "workbench.quickAskClose": "Close Ask aside";
+        readonly "workbench.quickAskNoTools": "The model wanted to look something up, which an aside can’t do. Continue in a side chat to ask further.";
+        readonly "workbench.quickAskQuoted": "Quoted passage";
+        readonly "workbench.quickAskCopy": "Copy answer";
+        readonly "workbench.quickAskConversation": "Ask aside questions and answers";
+        readonly "workbench.quickAskConversations": "Asides";
+        readonly "workbench.quickAskNew": "New aside";
+        readonly "workbench.quickAskUntitled": "Aside {{count}}";
+        readonly "workbench.quickAskMenu": "Aside actions";
+        readonly "workbench.quickAskRename": "Rename…";
+        readonly "workbench.quickAskRenameLabel": "Aside name";
+        readonly "workbench.quickAskCloseConversation": "Close aside";
+        readonly "workbench.quickAskCloseTitle": "Close this aside?";
+        readonly "workbench.quickAskCloseBody": "The {{count}} questions and answers in “{{title}}” will be deleted. This can’t be undone.";
+        readonly "workbench.quickAskCloseConfirm": "Close and delete";
+        readonly "workbench.quickAskClearAll": "Clear all…";
+        readonly "workbench.quickAskClearTitle": "Clear every aside of this thread?";
+        readonly "workbench.quickAskClearBody": "{{count}} asides and all their questions and answers will be deleted. This can’t be undone.";
+        readonly "workbench.quickAskClear": "Clear all";
+        readonly "workbench.quickAskStop": "Stop";
+        readonly "workbench.quickAskStopped": "Stopped";
+        readonly "workbench.quickAskStarting": "Starting…";
+        readonly "workbench.quickAskThinking": "Thinking…";
+        readonly "workbench.quickAskUnfinished": "Not finished";
+        readonly "workbench.quickAskWait": "Wait for this answer, or stop it";
+        readonly "workbench.quickAskVia": "via {{upstream}}";
+        readonly "workbench.quickAskSeconds": "{{seconds}} s";
+        readonly "workbench.quickAskCached": "{{percent}}% cached";
+        readonly "workbench.quickAskUsage": "Prompt {{input}} tokens, {{cached}} cached · answer {{output}} tokens";
+        readonly "workbench.quickAskAnsweredBy": "Answered by {{who}}";
+        readonly "workbench.quickAskErrorModel": "The model service returned an error";
+        readonly "workbench.quickAskErrorTimeout": "No answer in time";
+        readonly "workbench.quickAskErrorInterrupted": "The device restarted before the answer finished";
+        readonly "workbench.quickAskErrorUnsupported": "This thread can’t take an aside right now";
+        readonly "workbench.quickAskErrorStart": "The harness did not start";
+        readonly "workbench.quickAskErrorExited": "The harness stopped before answering";
+        readonly "workbench.quickAskErrorOther": "No answer";
+        readonly "workbench.quickAskLoadFailed": "Asides could not be read";
+        readonly "workbench.quickAskOpen": "Open Ask aside";
+        readonly "workbench.quickAskCount": "Ask aside · {{count}}";
+        readonly "workbench.quickAskAnsweringNow": "Ask aside is answering";
+        readonly "workbench.quickAskNewAnswer": "Ask aside has a new answer";
+        readonly "workbench.quickAskFailedNow": "An aside failed";
+        readonly "workbench.sideChats": "Side chats";
+        readonly "workbench.sideChatsCount": "Side chats · {{count}}";
+        readonly "workbench.askInSideChat": "Ask in side chat";
+        readonly "workbench.sideChatForking": "Forking the conversation…";
+        readonly "workbench.sideChatHandoff": "This harness could not fork the conversation; the side chat continues from its text.";
+        readonly "workbench.sideChatUnavailable": "Side chat unavailable";
+        readonly "workbench.sideChatNotAsked": "Nothing asked yet";
+        readonly "workbench.sideChatDelete": "Delete side chat";
+        readonly "workbench.sideChatDeleteTitle": "Delete this side chat?";
+        readonly "workbench.sideChatDeleteBody": "“{{title}}” and its messages will be deleted. The thread is not affected.";
+        readonly "workbench.sideChatClose": "Close side chat";
+        readonly "workbench.newThreadNotAllowed": "This share does not allow new threads.";
+        readonly "workbench.noDeviceForNewThread": "None of your devices can take a new thread right now.";
+        readonly "workbench.chooseADevice": "Choose a device";
         readonly "sharing.stopSharingConfirm": "Stop sharing {{device}} with {{name}}? They will lose this access.";
         readonly "sharing.stopSharing": "Stop sharing";
-        readonly "sharing.codeDisagrees": "They do not match";
-        readonly "sharing.codeAgrees": "They match, confirm";
-        readonly "sharing.confirmCodeWith": "Confirm with {{name}} that the safety code they see matches this one.";
         readonly "sharing.open": "Open";
         readonly "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor offline — reconnect the device to open";
         readonly "sharing.supervisorStatusUnavailable": "Supervisor status unavailable";
@@ -12394,8 +22206,18 @@ declare const resources: {
         readonly "sharing.turn": "Turn";
         readonly "sharing.noPromptText": "No prompt text";
         readonly "sharing.keepUpdatedWithNewTurns": "Keep updated with new turns";
-        readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Also publishes future turns automatically, even after you close this page. Unselected earlier turns stay private.";
-        readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a fixed snapshot. Later messages will not appear in this link.";
+        readonly "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "Publishes future turns even after you close this page. Unselected earlier turns stay private. You can sync workspace images from replies manually after creation.";
+        readonly "sharing.syncImages": "Sync images";
+        readonly "sharing.checkingImages": "Checking images…";
+        readonly "sharing.syncImagesConfirm": "Share current copies of these files with everyone who has this link. This replaces earlier copies. Sync again to include new images.";
+        readonly "sharing.publishImages": "Share images";
+        readonly "sharing.noWorkspaceImages": "The shared replies contain no workspace images to sync.";
+        readonly "sharing.noImagesRead": "Could not read any images. Check the device connection, file locations and 10 MiB limit. The link is unchanged.";
+        readonly "sharing.imagesSynced": {
+            readonly one: "{{count}} image is now available at the same link.";
+            readonly other: "{{count}} images are now available at the same link.";
+        };
+        readonly "sharing.saveAFixedSnapshotLaterMessagesWill": "Save a snapshot including workspace images shown or linked in replies. Later messages will not appear in this link.";
         readonly "sharing.creatingLink": "Creating link…";
         readonly "sharing.createCopyLink": "Create & copy link";
         readonly "sharing.readOnlyLinkCopied": "Read-only link copied";
@@ -12410,6 +22232,10 @@ declare const resources: {
         readonly "sharing.theTranscriptIsTooLargeToShare": "The transcript is too large to share. Export selected turns instead.";
         readonly "sharing.oneOrMoreSelectedTurnsAreNo": "One or more selected turns are no longer available.";
         readonly "sharing.attachmentsExceedThe10MBPublicSnapshot": "Attachments exceed the 10 MB public snapshot limit.";
+        readonly "sharing.imagesLeftOut": {
+            readonly one: "{{count}} image was left out. Its description or file name is still shown.";
+            readonly other: "{{count}} images were left out. Their descriptions or file names are still shown.";
+        };
         readonly "sharing.anExportFontOrStyleResourceCould": "An export font or style resource could not be loaded.";
         readonly "sharing.thisShareLinkIsUnavailableOrHas": "This share link is unavailable or has been revoked.";
         readonly "sharing.unableToLoadThisSharedThread": "Unable to load this shared thread.";
@@ -12465,6 +22291,10 @@ declare const resources: {
         readonly "sharing.updated": " · Updated {{value1}}";
         readonly "sharing.theDeviceIsUnavailableShowingTheLast": "The device is unavailable. Showing the last published version.";
         readonly "sharing.turnSummary": "Turn summary";
+        readonly "sharing.notes": {
+            readonly one: "{{count}} note";
+            readonly other: "{{count}} notes";
+        };
         readonly "sharing.thread": "Thread";
         readonly "sharing.noTime": "No time";
         readonly "sharing.latest3": "Latest 3";
@@ -12514,10 +22344,9 @@ declare const resources: {
         readonly "sharing.recipientTofu": "Owner account key trusted on first use; device certificate verified with it. Compare an invite with the owner for stronger verification.";
         readonly "sharing.granteeConnectionPinned": "Encrypted shared connection · invited owner account verified";
         readonly "sharing.granteeConnectionTofu": "Encrypted shared connection · owner account trusted on first use";
-        readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}\nAccount key safety code: {{value6}}";
+        readonly "sharing.reviewGrant": "Review the exact device grant before signing. Device: {{value1}}\nScope and target: {{value2}}\nAccess: {{value3}}\nExpiry: {{value4}}\nRecipient: {{value5}}";
         readonly "sharing.noExpiry": "No expiry";
         readonly "sharing.signReviewed": "Confirm to sign these permissions.";
-        readonly "sharing.acknowledgeUnverified": "Recipient not verified. I understand that this account key may belong to someone else and still want to sign these permissions.";
         readonly "sharing.signCancelled": "Grant signing cancelled. No device permissions were changed.";
         readonly "sharing.rowAltered": "The relay returned permissions that differ from your choices. No device grant was signed.";
         readonly "sharing.confirmInviteHelp": "Compare this device and owner account key with the owner before accepting. The device certificate must verify with that account key. A verified certificate for your own account takes precedence over invite pins.";
@@ -12527,17 +22356,14 @@ declare const resources: {
         readonly "sharing.reviewGrantTitle": "Review device grant";
         readonly "sharing.protectedOnline": "A protected device must be online to create, update or revoke shared access. Reconnect the device and sign in to your account.";
         readonly "sharing.recipientNeedsAccount": "The recipient must secure their account before a protected device can honor this share.";
-        readonly "sharing.accountNotConfigured": "Secure your account to see its safety code.";
         readonly "sharing.inviteOwnerKey": "Owner account key: {{value1}}";
-        readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key or recipient safety code through another channel.";
+        readonly "sharing.accountKeyMismatch": "The account key does not match its public key or the identity saved in this browser. Compare the owner account key through another channel.";
         readonly "sharing.deviceCertificateInvalid": "The protected device certificate is missing or invalid. Reconnect the device and ask the owner to check its protection before continuing.";
         readonly "sharing.reviewDifference": "Before (current device grant): {{value1}}\nAfter (dialog permissions): {{value2}}";
         readonly "sharing.dialogIncomplete": "The edit dialog did not provide every permission and target. Reopen the dialog before signing.";
         readonly "sharing.reviewChanges": "Changed fields (before → after): {{value1}}";
         readonly "sharing.reviewLead": "Allow {{recipient}} to use {{device}}";
         readonly "sharing.reviewRecipient": "Recipient";
-        readonly "sharing.reviewVerified": "Verified";
-        readonly "sharing.reviewUnverified": "Not verified";
         readonly "sharing.reviewDevice": "Device";
         readonly "sharing.reviewScope": "Scope";
         readonly "sharing.scopeAllWorkspaces": "The whole device, all workspaces";
@@ -12553,8 +22379,6 @@ declare const resources: {
         readonly "sharing.allowed": "Allowed";
         readonly "sharing.notAllowed": "Not allowed";
         readonly "sharing.reviewExpiry": "Expires";
-        readonly "sharing.reviewSafetyCode": "Safety code";
-        readonly "sharing.reviewSafetyCodeHint": "Check that the recipient sees the same code.";
         readonly "sharing.reviewChangesTitle": "Changes";
         readonly "sharing.reviewTechnical": "Signed content (technical details)";
         readonly "sharing.signAndShare": "Sign and share";
@@ -12574,7 +22398,7 @@ declare const resources: {
         readonly "sharing.shareWorkspace": "Share workspace";
         readonly "sharing.shareThread": "Share thread";
         readonly "sharing.noTerminalForShares": "People you share with never get a terminal.";
-        readonly "sharing.pageTabs": "Devices and sharing";
+        readonly "sharing.pageTabs": "Devices, sharing, and organizations";
         readonly "sharing.tabSharing": "Sharing";
         readonly "sharing.toReview": "{{count}} to review";
         readonly "sharing.direction": "Direction";
@@ -12614,7 +22438,6 @@ declare const resources: {
         readonly "sharing.attentionMissing": "Can't open: not signed on device";
         readonly "sharing.attentionDifferent": "Old permissions on device";
         readonly "sharing.attentionChanged": "Recipient's key changed";
-        readonly "sharing.attentionUnverified": "Safety code not checked";
         readonly "sharing.sharedCountPeople": "{{count}} shares · {{people}} people";
         readonly "sharing.peopleWhoShared": "People who share with you";
         readonly "sharing.peopleIShareWith": "People you share with";
@@ -12629,57 +22452,30 @@ declare const resources: {
         readonly "sharing.leaveDescription": "You will no longer have access to “{{name}}” ({{scope}}), shared with you by {{owner}}. To use it again, {{owner}} has to share it again.";
         readonly "sharing.leaving": "Leaving…";
         readonly "sharing.unableToLeave": "Could not leave this share.";
-        readonly "sharing.attentionPending": "Waiting for safety code";
-        readonly "sharing.statePendingTitle": "Waiting for {{name}}'s safety code";
-        readonly "sharing.statePendingText": "{{name}} can't open this yet. When they open it, Pockymoe shows them their safety code. Compare it with the code below over a trusted channel before confirming.";
-        readonly "sharing.statePendingNoAccount": "{{name}} has not secured their account yet, so they have no safety code. Once they sign in and set a password, opening the share shows them their code.";
         readonly "sharing.stateMissingTitle": "{{name}} can't open this now";
         readonly "sharing.stateMissingText": "{{device}} is protected and only accepts shares you signed for it. This one has no signature on the device yet, for example because you shared it before protecting the device.";
         readonly "sharing.stateDifferentTitle": "{{device}} still has the old permissions";
         readonly "sharing.stateDifferentText": "{{name}} gets the permissions you signed before until you sign the current ones.";
         readonly "sharing.stateChangedTitle": "{{name}}'s account key changed";
-        readonly "sharing.stateChangedText": "{{name}} reset their account, or the relay replaced their key. {{device}} refuses them until you check their new safety code and sign again.";
-        readonly "sharing.stateUnverifiedTitle": "Safety code not checked";
-        readonly "sharing.stateUnverifiedText": "{{name}} can already open this. Compare the code below with the code they see over a trusted channel to confirm this is their account.";
-        readonly "sharing.stateVerified": "Safety code checked";
+        readonly "sharing.stateChangedText": "{{name}} started their account over, so {{device}} refuses them until you sign this share for their new key.";
         readonly "sharing.stateNoAccount": "{{name}} has not secured their account, so a protected device cannot accept this share yet.";
-        readonly "sharing.approveWithCode": "Check and approve";
-        readonly "sharing.checkCode": "Check code";
+        readonly "sharing.signFailed": "Could not sign this share.";
+        readonly "sharing.acceptedOpening": "Accepted. Opening…";
         readonly "sharing.signOntoDevice": "Sign onto device";
         readonly "sharing.signCurrentPermissions": "Sign current permissions";
-        readonly "sharing.approveWithoutCode": "Approve without a code";
-        readonly "sharing.codeMismatch": "This safety code does not match the one {{name}} sees. Their key may have been replaced: do not confirm, and stop sharing.";
-        readonly "sharing.codeChecked": "Code matches";
-        readonly "sharing.checkOffHint": "Turn this check off in Account settings.";
-        readonly "sharing.approveFailed": "Could not approve this share.";
-        readonly "sharing.incomingPending": "Waiting for {{name}} to confirm";
-        readonly "sharing.showMyCode": "Show my code";
-        readonly "sharing.incomingPendingText": "{{name}} must confirm your safety code before you can open this.";
-        readonly "sharing.pendingPageTitle": "Waiting for {{name}} to confirm";
         readonly "sharing.pendingWhatThread": "{{owner}} shared the thread “{{title}}” on {{device}} with you.";
         readonly "sharing.pendingWhatWorkspace": "{{owner}} shared the workspace “{{title}}” on {{device}} with you.";
         readonly "sharing.pendingWhatDevice": "{{owner}} shared the device {{device}} with you.";
-        readonly "sharing.pendingYourCode": "Your safety code";
-        readonly "sharing.pendingExplain": "Before you can open it, {{owner}} has to confirm this code. Send it to {{owner}} another way: a chat, an email or in person.";
-        readonly "sharing.pendingWaiting": "This page opens the share as soon as {{owner}} confirms.";
-        readonly "sharing.pendingShareCode": "Send code";
-        readonly "sharing.pendingShareText": "My Pockymoe safety code: {{code}}";
-        readonly "sharing.pendingConfirmed": "Confirmed. Opening…";
         readonly "sharing.pendingGone": "This share is no longer available. {{owner}} may have revoked it.";
-        readonly "sharing.pendingNoAccount": "You don't have a safety code yet. Secure your account in Account settings first.";
         readonly "sharing.pendingBack": "Back to Sharing";
         readonly "sharing.pendingSomeone": "The owner";
-        readonly "sharing.settingsTitle": "Sharing";
-        readonly "sharing.settingsDescription": "How people you share with get access.";
-        readonly "sharing.requireCodeLabel": "Require safety code check for people I share with";
-        readonly "sharing.requireCodeHint": "Before access starts, compare the displayed safety code with the recipient over a trusted channel and confirm they match.";
-        readonly "sharing.requireCodeOffHint": "Off: new shares start at once. Shares made with the check on keep waiting until you approve them.";
-        readonly "sharing.settingSaved": "Saved";
-        readonly "sharing.settingSaveFailed": "Could not save this setting.";
-        readonly "sharing.settingLoadFailed": "Could not load your sharing settings.";
-        readonly "sharing.yourSafetyCodeHint": "People who share with you ask for this code. It changes if you start over with a new account key.";
-        readonly "sharing.copyCode": "Copy safety code";
         readonly "sharing.orphanGrant": "The share with {{name}} has ended, but {{device}} still holds their signed grant.";
+        readonly "sharing.stateWaitingAcceptTitle": "Waiting for {{name}} to accept";
+        readonly "sharing.stateWaitingAcceptText": "{{name}} has not accepted this share invitation yet. Access stays inactive until they accept it in their inbox.";
+        readonly "sharing.attentionWaitingAccept": "Waiting for recipient to accept";
+        readonly "sharing.invitationPendingText": "{{name}} invited you. Accept the invitation to start this shared access.";
+        readonly "sharing.invitationPageTitle": "{{name}} invited you";
+        readonly "sharing.invitationExplain": "Nothing is shared with you until you accept. If you decline, the owner sees that you did.";
         readonly "settings.referencePricesAccount": "Official reference prices from LiteLLM. Your overrides apply to all your devices; historical estimates update with prices.";
         readonly "settings.referencePricesLocal": "Reference prices saved on this device. Historical estimates update with prices.";
         readonly "settings.pricesSyncedAt": "Prices last synced: {{value1}}";
@@ -12831,6 +22627,11 @@ declare const resources: {
         readonly 'settings.connProtocolOpenAIResponses': "OpenAI Responses";
         readonly 'settings.connProtocolAnthropic': "Anthropic Messages";
         readonly 'settings.connProtocolGemini': "Gemini";
+        readonly "settings.connProtocolPlaneApi": "Plane API";
+        readonly "settings.connProtocolPlaneFeed": "Plane bridge feed";
+        readonly "settings.connPlaneApiKey": "API key";
+        readonly "settings.connPlaneFeedToken": "Feed token";
+        readonly "settings.connPlaneHint": "For the Plane plugin: no model, never used by a harness or an agent.";
         readonly 'settings.connBaseUrl': "Base URL";
         readonly 'settings.connApiKey': "API key";
         readonly 'settings.connApiKeyKeep': "Leave empty to keep the saved key";
@@ -12840,6 +22641,12 @@ declare const resources: {
         readonly 'settings.connAuthBearer': "Bearer token";
         readonly 'settings.connModel': "Default model";
         readonly 'settings.connModelPlaceholder': "Model ID";
+        readonly 'settings.connModelAcceptsImages': "Accepts images";
+        readonly 'settings.connModelImagesFromCatalog': "Default from catalog";
+        readonly 'settings.connModelImagesCustom': "Custom override";
+        readonly 'settings.connModelImagesHint': "Enable when this model reads images and the upstream or catalog does not declare it.";
+        readonly 'settings.connModelCapabilitiesCount': "Model image support ({{count}})";
+        readonly 'settings.connModelFilterPlaceholder': "Filter models…";
         readonly 'settings.connFindModels': "Find models";
         readonly 'settings.connRefreshModels': "Refresh models";
         readonly 'settings.connChooseModel': "Choose a discovered model";
@@ -13082,9 +22889,17 @@ declare const resources: {
         readonly 'settings.dshCommandDone': "/{{value1}} finished.";
         readonly 'settings.dshThreadControl': "Thread control";
         readonly 'settings.dshInConsole': "In the native console";
-        readonly 'settings.dshConsole': "Native DSH console";
-        readonly 'settings.dshConsoleNotice': "Opens DSH's own Web UI from this thread's DSH process in a new tab, with interfaces added by DSH plugins and DSH's editors. Keep chatting here; prompts sent from the console are not recorded in this thread.";
+        readonly 'settings.dshConsole': "DeepSeek Harness console";
+        readonly 'settings.dshConsoleNotice': "Opens DSH's own Web UI inside Pockymoe, including plugin interfaces, settings and run-mode editors. Keep chatting here; prompts sent from the console are not recorded in this thread.";
         readonly 'settings.dshOpenConsole': "Open console";
+        readonly 'settings.dshConsoleTitle': "DeepSeek Harness console";
+        readonly 'settings.dshConsoleClose': "Close console";
+        readonly 'settings.dshConsoleReload': "Reload console";
+        readonly 'settings.dshConsoleOpenNewTab': "Open in new tab";
+        readonly 'settings.dshConsoleOpening': "Starting DeepSeek Harness console…";
+        readonly 'settings.dshConsoleUnavailable': "DeepSeek Harness console is unavailable.";
+        readonly 'settings.dshConsoleSettingsHint': "Open DSH's own console to configure plugins, settings and run modes.";
+        readonly 'settings.dshConsoleManageHint': "Manage plugins, bundles, model providers and profile settings in the DSH console above.";
         readonly 'settings.dshConsoleLoopbackOnly': "The DSH console listens on the device's loopback address. Open Pockymoe on the device itself (localhost) or through Pockymoe Relay.";
         readonly 'settings.dshFeedbackNotice': "Sends your text and this session's history to DeepSeek, unless DSH telemetry is turned off on this device (DSH_TELEMETRY_DISABLED).";
         readonly 'settings.dshFeedbackSend': "Send";
@@ -13125,6 +22940,19 @@ declare const resources: {
         readonly 'settings.upstreamsResponses': "Responses";
         readonly 'settings.dshRunModeBroken': "{{value1}} (unavailable: {{value2}})";
         readonly 'settings.dshRunModeBrokenUnknown': "DSH reports it cannot load";
+        readonly 'settings.dshVersionNewerShort': "DSH {{value1}} is newer than this bridge’s tested range.";
+        readonly 'settings.dshVersionNewer': "DSH {{value1}} is newer than the versions tested with this Pockymoe bridge ({{value2}}). Some DSH controls may be unavailable until Pockymoe is updated.";
+        readonly 'settings.dshVersionDetail': "Installed DSH {{value1}} · tested {{value2}} · gateway {{value3}}";
+        readonly 'settings.dshRunModesLoadFailed': "Run modes are unavailable right now.";
+        readonly 'settings.dshCommandsUnavailable': "Session commands are unavailable right now.";
+        readonly 'settings.dshPluginsUnavailable': "Plugin toggles are unavailable right now; showing loaded modules only.";
+        readonly 'settings.dshBundlesUnavailable': "Bundle list is unavailable right now.";
+        readonly 'settings.dshProvidersUnavailable': "Model provider list is unavailable right now.";
+        readonly 'settings.dshPermissionsUnavailable': "Permission presets are unavailable right now.";
+        readonly 'settings.dshBridgeErrorPeer': "DSH rejected the bridge request because its gateway contract changed. Update Pockymoe to match this DSH version.";
+        readonly 'settings.dshBridgeErrorDenied': "DSH refused permission for this bridge request.";
+        readonly 'settings.dshBridgeErrorUnavailable': "This DSH version or profile does not provide this service.";
+        readonly 'settings.dshBridgeErrorGeneric': "DSH could not answer this bridge request.";
         readonly 'settings.resourcesTab': "Resources";
         readonly 'settings.resourcesMemory': "Memory";
         readonly 'settings.resourcesDisk': "Disk";
@@ -13187,7 +23015,6 @@ declare const resources: {
         readonly 'settings.storageWhatTruncate': "command text past {{chars}} characters";
         readonly 'settings.storageWhatRemove': "command text";
         readonly 'settings.storageWhatDiffs': "file-change diffs";
-        readonly 'settings.storageWhatJoin': ", ";
         readonly 'settings.storageJobDedupe': "Removing duplicate copies of commands {{done}} / {{total}}…";
         readonly 'settings.storageThreadActions': "Clean up “{{title}}”";
         readonly 'settings.storageThreadOutput': "Clean up command output";
@@ -13236,6 +23063,30 @@ declare const resources: {
         readonly "settings.installedLoading": "Checking…";
         readonly "settings.installedStatusFailed": "Could not read the status";
         readonly "settings.installedReadOnly": "Shown for reference. The plugin manages its own connections.";
+        readonly "vscodeServer.name": "VS Code";
+        readonly "vscodeServer.description": "openvscode-server in a thread's dock, opened at its working directory. Desktop only.";
+        readonly "vscodeServer.state": "Status";
+        readonly "vscodeServer.state.notInstalled": "Not installed";
+        readonly "vscodeServer.state.installing": "Installing…";
+        readonly "vscodeServer.state.stopped": "Installed, not running";
+        readonly "vscodeServer.state.running": "Running";
+        readonly "vscodeServer.state.error": "Failed";
+        readonly "vscodeServer.stateFailed": "Could not read the status";
+        readonly "vscodeServer.version": "openvscode-server {{version}} (MIT). Extensions come from Open VSX.";
+        readonly "vscodeServer.install": "Install";
+        readonly "vscodeServer.retry": "Install again";
+        readonly "vscodeServer.remove": "Remove";
+        readonly "vscodeServer.removeTitle": "Remove VS Code from this device?";
+        readonly "vscodeServer.removeDescription": "This stops VS Code and deletes openvscode-server, its settings and extensions from this device. Your files are not touched.";
+        readonly "vscodeServer.actionFailed": "That did not work";
+        readonly "vscodeServer.idleMinutes": "Stop after idle (minutes)";
+        readonly "vscodeServer.idleMinutesHint": "VS Code stops when no panel has been open for this long, and starts again when one opens.";
+        readonly "vscodeServer.loadFailed": "Could not read the settings";
+        readonly "vscodeServer.save": "Save";
+        readonly "vscodeServer.saved": "Saved";
+        readonly "vscodeServer.saveFailed": "Could not save";
+        readonly "vscodeServer.resources": "Each open VS Code window uses about 0.5–1 GB of memory on this device.";
+        readonly "vscodeServer.access": "VS Code runs as this device's user and has a terminal. Only the device's owner gets the panel; people a thread is shared with do not, even with control.";
         readonly "settings.installedRuns": "Recent runs";
         readonly "settings.installedNoRuns": "No runs yet";
         readonly "settings.installedDetails": "Details";
@@ -13260,10 +23111,39 @@ declare const resources: {
         readonly "settings.deviceScope": "Device these settings apply to";
         readonly "settings.deviceScopeChoose": "These settings belong to one device. Choose the device to manage.";
         readonly "settings.deviceScopeNone": "No device to manage yet.";
+        readonly "settings.deviceSettingsTitle": "Device settings";
         readonly "settings.deviceSettingsLink": "Device settings · {{device}}";
-        readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins. A device's settings are on its own page.";
+        readonly "settings.openDevicePage": "Open device page";
+        readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
+        readonly "settings.outsideAgents.title": "Outside agents";
+        readonly "settings.outsideAgents.allow": "Allow";
+        readonly "settings.outsideAgents.deny": "Deny";
+        readonly "settings.outsideAgents.read": "Read only";
+        readonly "settings.outsideAgents.supervised": "Supervised";
+        readonly "settings.outsideAgents.full": "Full access";
+        readonly "settings.outsideAgents.workspaces": "Workspaces";
+        readonly "settings.outsideAgents.all": "All workspaces";
+        readonly "settings.outsideAgents.clients": "Connected clients";
+        readonly "settings.outsideAgents.calls": "Recent calls";
+        readonly "settings.outsideAgents.revoke": "Revoke";
+        readonly "settings.outsideAgents.refresh": "Refresh";
+        readonly "settings.outsideAgents.lastUse": "Last used";
+        readonly "settings.outsideAgents.setup": "Setup";
+        readonly "settings.outsideAgents.note": "Grants are saved on this device. Supervised access operates guarded threads.";
+        readonly "settings.outsideAgents.redirect": "Redirect URI";
+        readonly "settings.outsideAgents.access": "Access level";
+        readonly "settings.outsideAgents.copy": "Copy setup";
+        readonly "settings.outsideAgents.local": "This computer (stdio)";
+        readonly "settings.outsideAgents.http": "HTTP (OAuth sign-in)";
+        readonly "settings.outsideAgents.flags": "Supervised by default. Add --access read|full or --workspace WORKSPACE_ID.";
+        readonly "settings.outsideAgents.empty": "None";
+        readonly "settings.outsideAgents.loading": "Loading…";
+        readonly "settings.outsideAgents.revokeTitle": "Revoke {{name}}?";
+        readonly "settings.outsideAgents.revokeBody": "Its tokens stop working now; to use Pockymoe again it must sign in and get your consent.";
+        readonly "settings.outsideAgents.stdioClient": "Local stdio";
+        readonly "settings.outsideAgents.revokedClient": "Revoked client";
+        readonly "settings.outsideAgents.signIn": "Sign in to this device, then retry.";
         readonly "files.colorModeShowing": "Choose the color mode for this browser. Currently showing {{value1}}.";
-        readonly "files.pluginHarnessMissing": "Install DeepSeek Harness (dsh) on this device to use this plugin.";
         readonly "files.pluginUnsupportedPlatform": "Terminal is unavailable on this platform.";
         readonly "files.terminalPluginDescription": "Built-in durable terminal panel backed by the supervisor PTY host.";
         readonly "files.pluginsEnabledCount": "{{value1}}/{{value2}} enabled";
@@ -13606,6 +23486,9 @@ declare const resources: {
         readonly "files.openImagePreview_bdac35": "Open image preview: {{value1}}";
         readonly "files.diagramPreviewRequiresTheCompleteFileLoad": "Diagram preview requires the complete file. Load the remaining content or download this file.";
         readonly "files.drawIoPreview": "Draw.io preview: {{value1}}";
+        readonly "files.htmlPreview": "Static HTML preview: {{value1}}";
+        readonly "files.htmlNeedsCompleteFile": "Load the full file to preview HTML, or switch to source.";
+        readonly "files.htmlUnavailable": "Could not preview this HTML. Switch to source to read the file.";
         readonly "files.emptyGarbage": "Empty garbage?";
         readonly "files.permanentlyDeleteAllFilesInThe": "Permanently delete all files in the";
         readonly "files.folder": "folder.";
@@ -13781,7 +23664,15 @@ declare const resources: {
         readonly "files.backendDescriptorIsNotAvailable_f12b31": "Backend descriptor is not available.";
         readonly "files.backToWorkspaces": "Back to workspaces";
         readonly "files.notOpenedYet": "Not opened yet";
-        readonly "files.opened": "Opened {{value1}}";
+        readonly "files.workspaceAdded": "Added {{time}}";
+        readonly "files.workspaceLastOpened": "Last opened {{time}}";
+        readonly "files.justNow": "just now";
+        readonly "files.showExactTimes": "Show exact times";
+        readonly "files.workspaceSort": "Sort workspaces";
+        readonly "files.workspaceSortBy": "Sort workspaces: {{order}}";
+        readonly "files.sortLastOpened": "Last opened";
+        readonly "files.sortAdded": "Date added";
+        readonly "files.sortName": "Name";
         readonly "files.unableToLoadWorkspaces": "Unable to load workspaces.";
         readonly "files.unableToLoadSupervisorConfig": "Unable to load supervisor config.";
         readonly "files.unableToUpdateWorkspace": "Unable to update workspace.";
@@ -13946,6 +23837,8 @@ declare const resources: {
         readonly "files.removeWorkspaceTitle": "Remove workspace?";
         readonly "files.removeWorkspaceConfirm": "Remove workspace";
         readonly "files.removingWorkspace": "Removing…";
+        readonly "files.cloningStatus": "Cloning the repository. Large repositories can take a few minutes.";
+        readonly "files.workspaceDevice": "On {{device}}";
         readonly "devices.discardChangesTitle": "Discard unsaved changes?";
         readonly "devices.discardChangesDescription": "Your unsaved changes will be discarded.";
         readonly "devices.discardChanges": "Discard changes";
@@ -14083,6 +23976,44 @@ declare const resources: {
         readonly "devices.signedIn": "Signed in";
         readonly "devices.notSignedInYet": "Not signed in yet";
         readonly "devices.signInCheckFailed": "The sign-in could not be checked: {{value1}}";
+        readonly "devices.signInCardDescription": "Follow the steps below to sign in on this device. Closing the window ends a sign-in still in progress.";
+        readonly "devices.signInStepOpenTitle": "Open the sign-in page";
+        readonly "devices.signInOpenPage": "Open sign-in page";
+        readonly "devices.signInCopyLink": "Copy link";
+        readonly "devices.signInStepCodeTitle": "Enter this one-time code";
+        readonly "devices.signInCopyCode": "Copy code";
+        readonly "devices.signInExpiresIn": "Expires in {{time}}";
+        readonly "devices.signInCodeExpired": "Code expired. Retry to request a new code.";
+        readonly "devices.signInStepPasteTitle": "Paste the code from the browser";
+        readonly "devices.signInPastePlaceholderCode": "Paste authorization code";
+        readonly "devices.signInPastePlaceholderCodeOrUrl": "Paste authorization code or redirect URL";
+        readonly "devices.signInPastePlaceholderUrl": "Paste the redirect URL";
+        readonly "devices.signInPasteButton": "Paste";
+        readonly "devices.signInSubmitCode": "Submit";
+        readonly "devices.signInPastePermissionHint": "Clipboard access was blocked. Paste into the field directly.";
+        readonly "devices.signInSubmittedWaiting": "Code submitted. Waiting for sign-in to complete…";
+        readonly "devices.signInWaitingForLink": "Waiting for the sign-in link…";
+        readonly "devices.signInWaitingBrowser": "Waiting for you to finish signing in in your browser…";
+        readonly "devices.signInUnverifiedLinkHint": "This link could not be verified for {{value1}}. Inspect it in Details below before opening.";
+        readonly "devices.signInSuccessTitle": "Signed in to {{value1}}";
+        readonly "devices.signInSuccessBody": "Your account is ready on this device.";
+        readonly "devices.signInFailedTitle": "Sign-in did not finish";
+        readonly "devices.signInLastLines": "Last output";
+        readonly "devices.signInRetry": "Retry";
+        readonly "devices.signInDetails": "Details";
+        readonly "devices.signInDetailsEnded": "Command exited.";
+        readonly "devices.signInDone": "Done";
+        readonly "devices.antigravityFileSignInLabel": "Keep sign-in in a file (lets sandboxes mount it)";
+        readonly "devices.antigravityFileSignInTradeoff": "The file holds an OAuth token with broad Google Cloud access, stored with 0600 permissions in ~/.gemini/antigravity-cli/.";
+        readonly "devices.antigravitySignInLocationLabel": "Sign-in storage";
+        readonly "devices.antigravityLocationKeyring": "OS keyring";
+        readonly "devices.antigravityLocationFile": "File";
+        readonly "devices.antigravityLocationBoth": "OS keyring and file";
+        readonly "devices.antigravityLocationNone": "Not signed in";
+        readonly "devices.antigravityKeyringNeedsFileSignIn": "File mode cannot see your existing keyring sign-in. Sign in once to save credentials to the file.";
+        readonly "devices.antigravityFileModeNeedsSignIn": "No sign-in file found yet. Sign in once to save credentials to the file.";
+        readonly "devices.antigravityEnvVarIgnored": "Antigravity signed in without creating the token file. This version of agy may no longer honor AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true, so sandboxes cannot mount it.";
+        readonly "devices.antigravitySaved": "Saved";
         readonly "devices.harnessComponents": "{{value1}} components";
         readonly "devices.commandLineTool": "Command-line tool";
         readonly "devices.managedByPockymoe": "Managed by Pockymoe";
@@ -14413,6 +24344,11 @@ declare const resources: {
         readonly "devices.settingsGeneral": "General";
         readonly "devices.settingsName": "Name";
         readonly "devices.settingsGeneralDescription": "Its name, its connection to the relay and its isolation.";
+        readonly "devices.clockSkew.label": "Clock off by {{amount}}";
+        readonly "devices.clockSkew.title": "This device’s clock is off by {{amount}}";
+        readonly "devices.clockSkew.ahead": "It is {{amount}} ahead of the relay. ";
+        readonly "devices.clockSkew.behind": "It is {{amount}} behind the relay. ";
+        readonly "devices.clockSkew.detail": "The relay moves the times it reports onto its own clock, so its notifications still arrive. Turn on automatic date and time on the device to fix it.";
         readonly "common.language": "Language";
         readonly "common.languageDescription": "Choose the interface language for this browser.";
         readonly "common.errorTitle": "Something went wrong";
@@ -14423,6 +24359,7 @@ declare const resources: {
         readonly "common.whyFailed": "Why it failed";
         readonly "common.whyUnavailable": "Why it is unavailable";
         readonly "common.retry": "Retry";
+        readonly "common.listSeparator": ", ";
         readonly "common.showFullText": "Show the full text";
         readonly "common.help": "Help";
         readonly "common.helpTopics": "Help topics";
@@ -14501,15 +24438,34 @@ declare const resources: {
         readonly "chat.diagramInvalid": "Mermaid could not read this diagram.";
         readonly "chat.reloadPage": "Reload page";
         readonly "chat.quoteDetails": "Quote {{n}}";
-        readonly "chat.quoteSelection": "Quote";
+        readonly "chat.quoteSelection": "Add to chat";
         readonly "chat.quoteSelectionHint": "Quote the selected text in the prompt";
         readonly "chat.quoteFromAgent": "Agent";
         readonly "chat.quoteFromYou": "You";
         readonly "chat.quoteTurn": "turn {{turn}}";
-        readonly "chat.quotePreview": "Show where it was";
-        readonly "chat.quoteNotLoaded": "Its message is not loaded in this conversation now; only the quoted text is shown.";
-        readonly "chat.quoteLens": "Where the quote is from";
-        readonly "chat.quotes": "Quotes in this prompt";
+        readonly "chat.quoteNotLoaded": "Its message is not loaded in this conversation; only the quoted text is shown.";
+        readonly "chat.quoteAskSideChat": "Ask in side chat";
+        readonly "chat.quoteQuickAsk": "Ask aside";
+        readonly "chat.quoteQuickAskHint": "Ask about this passage: answered from the thread’s context, not added to it";
+        readonly "chat.quoteSelectionActions": "Selected text";
+        readonly "chat.quoteAnnotations": {
+            readonly one: "{{count}} annotation";
+            readonly other: "{{count}} annotations";
+        };
+        readonly "chat.quoteAnnotationsOpen": "Show annotations";
+        readonly "chat.quoteClearAll": "Remove all annotations";
+        readonly "chat.quoteClearAllTitle": "Remove all annotations?";
+        readonly "chat.quoteClearAllBody": "{{count}} quotes and their comments leave this prompt.";
+        readonly "chat.quoteClearAllConfirm": "Remove";
+        readonly "chat.quoteGoTo": "Go to quote {{n}}";
+        readonly "chat.quoteEditComment": "Comment on quote {{n}}";
+        readonly "chat.quoteRemove": "Remove quote";
+        readonly "chat.quoteCommentLabel": "Comment";
+        readonly "chat.quoteCommentPlaceholder": "Add an optional comment…";
+        readonly "chat.quoteCancel": "Cancel";
+        readonly "chat.quoteSave": "Save";
+        readonly "chat.quoteMarked": "Quote {{n}} is marked in its message";
+        readonly "chat.quotes": "Annotations in this prompt";
         readonly "chat.diagramUnavailable": "Unable to render diagram · Source preserved";
         readonly "chat.tokenSpeedUnits": "Output tokens per second";
         readonly "chat.unableToReadYourMessageShortcuts": "Unable to read your message shortcuts.";
@@ -14577,6 +24533,12 @@ declare const resources: {
         readonly "chat.updateHook": "Update Hook";
         readonly "chat.writeHook": "Write Hook";
         readonly "chat.edit": "Edit";
+        readonly "chat.editFromHere": "Edit from here";
+        readonly "chat.editFromHereTitle": "Edit from here?";
+        readonly "chat.editFromHereBody": "This message and everything after it leave the conversation, and the message goes back into the composer. Pushes, messages and delegates are not undone.";
+        readonly "chat.editFromHereReplacesDraft": "It replaces your current draft.";
+        readonly "chat.editFromHereDropsQueued": "Queued messages are discarded.";
+        readonly "chat.editFromHereBusy": "Rewinding…";
         readonly "chat.untrust": "Untrust";
         readonly "chat.trust": "Trust";
         readonly "chat.enabled": "Enabled";
@@ -14745,6 +24707,8 @@ declare const resources: {
         readonly "chat.imageSessionExpired": "Session expired";
         readonly "chat.imageFileMissing": "File not found";
         readonly "chat.imageDeviceOffline": "Device offline";
+        readonly "chat.imageDeviceBusy": "Device busy";
+        readonly "chat.imageTimedOut": "Request timed out";
         readonly "chat.imageAccessDenied": "Image access denied";
         readonly "chat.imageCannotDisplay": "Image could not be displayed";
         readonly "chat.turn_b09c73": "turn";
@@ -14807,6 +24771,7 @@ declare const resources: {
         readonly "chat.active": "Active";
         readonly "chat.full": "Full";
         readonly "chat.resetTimeUnavailable": "reset time unavailable";
+        readonly "chat.resetNotStarted": "Not started";
         readonly "chat.resets": "resets {{value1}}";
         readonly "chat.subscriptionUsageDetails": "Usage window details";
         readonly "chat.resetsInDays": "resets in {{days}}d {{hours}}h";
@@ -15212,9 +25177,10 @@ declare const resources: {
         readonly "chat.speedNoSplitYet": "No per-request timing yet.";
         readonly "chat.speedCombined": "Combined output speed";
         readonly "chat.speedCombinedBasis": "{{tokens}} output tokens over {{time}} of model time (tools and waits left out)";
+        readonly "chat.speedCombinedBasisExclSubagents": "{{tokens}} output tokens over {{time}} of model time (excluding tools, waits, and {{subagentTokens}} subagent tokens)";
         readonly "chat.speedFirstToken": "First token";
         readonly "chat.speedFirstTokenValue": {
-            readonly one: "{{time}} average · {{count}} request";
+            readonly one: "{{time}} · {{count}} request";
             readonly other: "{{time}} average · {{count}} requests";
         };
         readonly "chat.speedPrefill": "Prefill";
@@ -15231,9 +25197,10 @@ declare const resources: {
             readonly one: "{{count}} call";
             readonly other: "{{count}} calls";
         };
-        readonly "chat.speedNote": "Time to first token runs from sending a request to its first streamed output. It includes queueing, prefill and hidden thinking, so the prefill speed is a lower bound. When thinking streams (as with local models) decode times it with the answer; otherwise only the answer (text and tool calls).";
+        readonly "chat.speedNote": "Time to first token runs from sending a request to its first streamed output (queueing, prefill and hidden thinking), so prefill speed is a lower bound. Decode times streamed output only; thinking is included when streamed in full.";
         readonly "chat.speedNoSplit": "This turn has no per-request timing; only the combined speed is known.";
-        readonly "chat.speedAllBursts": "Every reply in this turn arrived in one piece (hidden thinking, then the tool call), so nothing streamed to time: first token, prefill and decode cannot be told apart.";
+        readonly "chat.speedTurnScopeOnly": "This harness reports usage only at the end of a turn, so prefill and decode cannot be split.";
+        readonly "chat.speedAllBursts": "Every reply in this turn arrived in a burst (hidden thinking, server-buffered output, or an unstreamed tool call), so first token, prefill and decode cannot be split.";
         readonly "chat.speedSomeBursts": {
             readonly one: "{{count}} request that arrived in one piece is left out.";
             readonly other: "{{count}} requests that arrived in one piece are left out.";
@@ -15246,6 +25213,10 @@ declare const resources: {
         readonly "chat.attachmentFileOf": "{{kind}} file";
         readonly "chat.attachmentFile": "File";
         readonly "chat.attachmentDetails": "{{name}}, show details";
+        readonly "chat.attachmentDetailsImageUnsupported": "{{name}}, not sent: this model does not read images";
+        readonly "chat.imageUnsupportedBadge": "Not sent";
+        readonly "chat.imageUnsupportedTitle": "Not sent: this model does not read images";
+        readonly "chat.imageUnsupportedFix": "Switch to a vision model, or mark this model as accepting images in Settings → Upstreams.";
         readonly "chat.attachmentView": "View full size";
         readonly "chat.attachmentOpenInFiles": "Open in files";
         readonly "chat.attachmentRemove": "Remove";
@@ -15264,6 +25235,9 @@ declare const resources: {
         readonly "chat.copyAgentReply": "Copy agent reply";
         readonly "chat.quietSeconds": "{{count}}s without new output";
         readonly "chat.quietMinutes": "{{count}} min without new output";
+        readonly "chat.refreshingThread": "Refreshing…";
+        readonly "chat.refreshingProgress": "Refreshing latest progress…";
+        readonly "chat.showEarlierTurnItems": "Show {{count}} earlier steps";
         readonly "chat.countSeparator": ", ";
         readonly "chat.errorRateLimit": "The model service reports its usage limit is reached; this turn did not run.";
         readonly "chat.errorModelNotFound": "The model is not available to this harness.";
@@ -15275,7 +25249,10 @@ declare const resources: {
         readonly "chat.rawError": "Original error";
         readonly "chat.earlierTurns": "{{count}} earlier turns";
         readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
-        readonly "chat.tableMoreColumns": "{{count}} more columns";
+        readonly 'chat.tableMoreColumns': {
+            readonly one: "{{count}} more column";
+            readonly other: "{{count}} more columns";
+        };
         readonly "chat.imageAltUnavailable": "{{alt}} · could not load";
         readonly "chat.quoteMoreLines": "{{count}} more lines · Show all";
         readonly "chat.latestShort": "Latest";
@@ -15356,6 +25333,7 @@ declare const resources: {
         readonly "chat.mcpNeedsAuth": "Sign-in needed";
         readonly "chat.mcpPending": "Starting";
         readonly "chat.mcpDisabled": "Off";
+        readonly "chat.envelopeProjectMail": "project mail from {{from}}";
         readonly "auth.ui.signInTitle": "Sign in";
         readonly "auth.ui.registerTitle": "Create your account";
         readonly "auth.ui.or": "or";
@@ -15407,6 +25385,9 @@ declare const resources: {
         readonly "auth.unlockAction.revoke": "remove a browser or device";
         readonly "auth.unlockAction.changePassword": "change your password";
         readonly "auth.unlockAction.recoveryCode": "create a new recovery code";
+        readonly "auth.unlockAction.orgSign": "sign a change to an organization";
+        readonly "auth.unlockAction.orgJoin": "join an organization and pin its admin list";
+        readonly "auth.unlockAction.projectAttach": "sign what a project may use on your device";
         readonly "auth.unlockCause.copy": "Copy details for support";
         readonly "auth.ui.unlockBodyOAuth": "Enter your password to connect to your devices.";
         readonly "auth.ui.unlockPasswordLabel": "Password";
@@ -15457,7 +25438,13 @@ declare const resources: {
         readonly "auth.useAPasskey": "Use a passkey";
         readonly "auth.recoveryCode": "Recovery code";
         readonly "auth.authenticatorCode": "Authenticator code";
-        readonly "auth.trustThisBrowserFor30Days": "Trust this browser for 30 days";
+        readonly "auth.trustThisBrowserFor30Days": "Trust this browser and stay signed in for 30 days";
+        readonly "auth.trustCodesOnly": "Skip verification codes on this browser for 30 days";
+        readonly "auth.renewalPolicy": "Using this browser in the final 7 days renews your session automatically, up to 90 days in total.";
+        readonly "auth.lastRenewed": "Last renewed";
+        readonly "auth.sessionExpired": "Your last session expired. Sign in again.";
+        readonly "auth.sessionUnavailable": "Your last session ended. Access may have been revoked or browser data cleared. Sign in again.";
+        readonly "auth.sessionCheckingFailed": "Unable to check your session. Reconnecting…";
         readonly "auth.verifying": "Verifying…";
         readonly "auth.verify": "Verify";
         readonly "auth.useAnotherMethod": "Use another method";
@@ -15504,7 +25491,7 @@ declare const resources: {
         readonly "auth.unusedNewCodesReplaceThePreviousSet": "unused · New codes replace the previous set.";
         readonly "auth.generateNewCodes": "Generate new codes";
         readonly "auth.trustedBrowsers": "Trusted browsers";
-        readonly "auth.noRepeatedCodesOnTrustedBrowsersFor": "No repeated codes on trusted browsers for 30 days.";
+        readonly "auth.noRepeatedCodesOnTrustedBrowsersFor": "Trusted browsers skip codes at sign-in. Sensitive actions still require verification.";
         readonly "auth.noTrustedBrowsersYet": "No trusted browsers yet.";
         readonly "auth.expires": "Expires";
         readonly "auth.revoke": "Revoke";
@@ -15656,7 +25643,6 @@ declare const resources: {
         readonly "auth.accountUsePassword": "Use your password";
         readonly "auth.accountUseRecovery": "Forgot password? Use your account recovery code";
         readonly "auth.accountDeviceSecurity": "Account key and browsers";
-        readonly "auth.accountSafetyCode": "Your safety code";
         readonly "auth.accountBrowsers": "Browsers with device access";
         readonly "auth.accountCreated": "Created {{value1}}";
         readonly "auth.accountLastSeen": "Last seen {{value1}}";
@@ -15800,6 +25786,270 @@ declare const resources: {
         readonly 'quality.polished': "Polished";
         readonly 'quality.original': "Original";
         readonly 'quality.replyVersion': "Reply version";
+        readonly "schedules.title": "Schedules";
+        readonly "schedules.subtitle": "Automations on all your devices. Each one belongs to a thread.";
+        readonly "schedules.subtitleLocal": "Automations on this device. Each one belongs to a thread.";
+        readonly "schedules.thisDevice": "This device";
+        readonly "schedules.new": "New schedule";
+        readonly "schedules.refresh": "Refresh";
+        readonly "schedules.pinned": "Pinned";
+        readonly "schedules.pin": "Pin";
+        readonly "schedules.unpin": "Unpin";
+        readonly "schedules.pinFor": "Pin {{value1}}";
+        readonly "schedules.unpinFor": "Unpin {{value1}}";
+        readonly "schedules.pinScopeAccount": "Pins are saved to your account.";
+        readonly "schedules.pinScopeBrowser": "Pins are saved in this browser.";
+        readonly "schedules.pinScopeInfo": "Where pins are saved";
+        readonly "schedules.pinFailed": "The pin could not be saved.";
+        readonly "schedules.filterLabel": "Filter schedules";
+        readonly "schedules.filterAll": "All";
+        readonly "schedules.filterEnabled": "Enabled";
+        readonly "schedules.filterPaused": "Paused";
+        readonly "schedules.filterAttention": "Needs attention";
+        readonly "schedules.searchLabel": "Search schedules";
+        readonly "schedules.searchPlaceholder": "Search name, thread, or rule…";
+        readonly "schedules.clearSearch": "Clear search";
+        readonly "schedules.noMatch": "No schedules match this filter.";
+        readonly "schedules.clearFilter": "Clear filters";
+        readonly "schedules.colName": "Name";
+        readonly "schedules.colNext": "Next run";
+        readonly "schedules.colLast": "Last run";
+        readonly "schedules.enableFor": "Enable {{value1}}";
+        readonly "schedules.errorFor": "{{value1}}: why this failed";
+        readonly "schedules.unavailableFor": "{{value1}}: why this is unavailable";
+        readonly "schedules.viewDetails": "View details";
+        readonly "schedules.hideDetails": "Hide details";
+        readonly "schedules.duplicate": "Duplicate as new schedule";
+        readonly "schedules.duplicateUnsupported": "Only prompt and inbox time schedules can be duplicated here.";
+        readonly "schedules.copySuffix": "copy";
+        readonly "schedules.actionUnavailableThreadDeleted": "Its thread was deleted.";
+        readonly "schedules.switchUnavailableThreadDeleted": "Its thread was deleted. You can only cancel this schedule.";
+        readonly "schedules.switchUnavailableThreadClosed": "Its thread is closed. Reopen the thread to resume, or cancel this schedule.";
+        readonly "schedules.cancelOrphanNeedsUpdate": "Update this device to cancel schedules whose thread was deleted.";
+        readonly "schedules.bulkNeedsUpdate": "Update this device to run bulk actions here.";
+        readonly "schedules.orphanBanner": {
+            readonly one: "{{count}} schedule's thread no longer exists";
+            readonly other: "{{count}} schedules' threads no longer exist";
+        };
+        readonly "schedules.orphanCancelAll": "Cancel all…";
+        readonly "schedules.select": "Select";
+        readonly "schedules.exitSelect": "Exit selection";
+        readonly "schedules.selectRowFor": "Select {{value1}}";
+        readonly "schedules.selectAll": "Select all";
+        readonly "schedules.deselectAll": "Deselect all";
+        readonly "schedules.selectAllOnDevice": "Select all on {{value1}}";
+        readonly "schedules.selectUnavailableOffline": "Offline or cached schedules cannot be selected.";
+        readonly "schedules.bulkToolbarLabel": "Bulk schedule actions";
+        readonly "schedules.selectedCount": {
+            readonly one: "{{count}} selected";
+            readonly other: "{{count}} selected";
+        };
+        readonly "schedules.bulkPause": "Pause";
+        readonly "schedules.bulkResume": "Resume";
+        readonly "schedules.bulkCancel": "Cancel schedules…";
+        readonly "schedules.bulkCancelTitle": {
+            readonly one: "Cancel {{count}} schedule?";
+            readonly other: "Cancel {{count}} schedules?";
+        };
+        readonly "schedules.bulkCancelBodyOneDevice": {
+            readonly one: "{{count}} schedule on {{value1}} will stop for good and its waiting runs will be removed. Work already running finishes. This cannot be undone.";
+            readonly other: "{{count}} schedules on {{value1}} will stop for good and their waiting runs will be removed. Work already running finishes. This cannot be undone.";
+        };
+        readonly "schedules.bulkCancelBodyManyDevices": "{{value1}} schedules across {{value2}} devices ({{value3}}) will stop for good and their waiting runs will be removed. Work already running finishes. This cannot be undone.";
+        readonly "schedules.bulkDeviceCount": "{{value1}}: {{count}}";
+        readonly "schedules.bulkCancelConfirm": {
+            readonly one: "Cancel {{count}} schedule";
+            readonly other: "Cancel {{count}} schedules";
+        };
+        readonly "schedules.bulkNoEnabledToPause": "None of the selected schedules are enabled.";
+        readonly "schedules.bulkNoResumable": "None of the selected schedules can be resumed.";
+        readonly "schedules.bulkAnnouncementDone": {
+            readonly one: "Updated {{count}} schedule.";
+            readonly other: "Updated {{count}} schedules.";
+        };
+        readonly "schedules.bulkAnnouncementPartial": "{{value1}} succeeded, {{value2}} failed.";
+        readonly "schedules.dueNow": "Due now";
+        readonly "schedules.inMinutes": {
+            readonly one: "in {{count}} min";
+            readonly other: "in {{count}} min";
+        };
+        readonly "schedules.inHours": {
+            readonly one: "in {{count}} hr";
+            readonly other: "in {{count}} hr";
+        };
+        readonly "schedules.inHoursMinutes": "in {{value1}} hr {{value2}} min";
+        readonly "schedules.todayAt": "Today {{value1}}";
+        readonly "schedules.tomorrowAt": "Tomorrow {{value1}}";
+        readonly "schedules.justNow": "Just now";
+        readonly "schedules.minutesAgo": {
+            readonly one: "{{count}} min ago";
+            readonly other: "{{count}} min ago";
+        };
+        readonly "schedules.hoursAgo": {
+            readonly one: "{{count}} hr ago";
+            readonly other: "{{count}} hr ago";
+        };
+        readonly "schedules.daysAgo": {
+            readonly one: "{{count}} d ago";
+            readonly other: "{{count}} d ago";
+        };
+        readonly "schedules.phoneNext": "Next ";
+        readonly "schedules.phoneLast": "Last ";
+        readonly "schedules.runRequestedInline": "Requested…";
+        readonly "schedules.alreadyPendingInline": "Already queued";
+        readonly "schedules.onceShort": "Once · {{value1}}";
+        readonly "schedules.detailWhat": "What it does";
+        readonly "schedules.detailRule": "Rule";
+        readonly "schedules.detailNextRuns": "Next runs";
+        readonly "schedules.detailRecentRuns": "Recent runs";
+        readonly "schedules.detailRunsFailed": "Could not load recent runs.";
+        readonly "schedules.detailCreated": "Created {{value1}}";
+        readonly "schedules.detailRunsCount": "Runs";
+        readonly "schedules.detailExecutedCount": "Executed actions";
+        readonly "schedules.detailCachedNote": "Device is unreachable. Showing only what this browser cached; prompt text and run history are not cached.";
+        readonly "schedules.copyPrompt": "Copy prompt";
+        readonly "schedules.copyNotice": "Copy notice";
+        readonly "schedules.copyAction": "Copy action";
+        readonly "schedules.scriptCwd": "Working dir: {{value1}}";
+        readonly "schedules.empty": "No schedules yet";
+        readonly "schedules.emptyHint": "Create one here, or ask the agent in a thread to schedule a task.";
+        readonly "schedules.noDevices": "No devices on this account yet.";
+        readonly "schedules.deviceEmpty": "No schedules on this device.";
+        readonly "schedules.deviceLoading": "Reading schedules…";
+        readonly "schedules.deviceOffline": "Offline. Its schedules cannot be read until it reconnects.";
+        readonly "schedules.deviceOfflineCached": "Offline. Showing what was seen {{value1}}; actions are unavailable.";
+        readonly "schedules.deviceFailed": "Could not read this device's schedules.";
+        readonly "schedules.deviceFailedCached": "Could not read this device's schedules. Showing what was seen {{value1}}.";
+        readonly "schedules.deviceUnsupported": "Update this device to list its schedules here.";
+        readonly "schedules.count": {
+            readonly one: "{{count}} schedule";
+            readonly other: "{{count}} schedules";
+        };
+        readonly "schedules.unavailable": "Unavailable";
+        readonly "schedules.pinnedUnavailable": "Pinned schedule on {{value1}}";
+        readonly "schedules.threadDeleted": "Thread deleted";
+        readonly "schedules.threadClosed": "{{value1}} (closed)";
+        readonly "schedules.untitledThread": "Untitled thread";
+        readonly "schedules.next": "Next {{value1}}";
+        readonly "schedules.then": "then {{value1}}";
+        readonly "schedules.noNext": "No upcoming run";
+        readonly "schedules.lastRun": "Last run: {{value1}}, {{value2}}";
+        readonly "schedules.neverRun": "Not run yet";
+        readonly "schedules.reason.targetUnavailable": "thread closed or deleted";
+        readonly "schedules.reason.sourceUnavailable": "source thread unavailable";
+        readonly "schedules.reason.userStop": "stopped in the thread";
+        readonly "schedules.reason.invalidTrigger": "rule no longer valid";
+        readonly "schedules.reason.pluginSettingsDisabled": "plugin setting disabled";
+        readonly "schedules.reason.pluginDisabled": "plugin disabled";
+        readonly "schedules.reason.pluginDisabledOrUnavailable": "plugin disabled or unavailable";
+        readonly "schedules.reason.maxLateness": "past its lateness limit";
+        readonly "schedules.reason.maxLatenessOrMissedRun": "missed its scheduled time";
+        readonly "schedules.reason.automationPaused": "schedule was paused";
+        readonly "schedules.reason.queueRemoved": "removed from the thread queue";
+        readonly "schedules.reason.threadDeleted": "thread was deleted";
+        readonly "schedules.reason.threadClosed": "thread is closed";
+        readonly "schedules.reason.nativeConflict": "conflicts with a native watch in this thread";
+        readonly "schedules.reason.alreadyCancelled": "already cancelled";
+        readonly "schedules.reason.notFound": "schedule no longer exists";
+        readonly "schedules.reason.resumeRefused": "cannot resume right now";
+        readonly "schedules.pausedBecause": "Paused: {{value1}}";
+        readonly "schedules.runNow": "Run now";
+        readonly "schedules.runRequested": "Run requested";
+        readonly "schedules.alreadyPending": "Already waiting to run";
+        readonly "schedules.runNowUnsupported": "Only schedules that run at set times can run now.";
+        readonly "schedules.runNowPaused": "Resume it first.";
+        readonly "schedules.actionUnavailableOffline": "The device is offline.";
+        readonly "schedules.openThread": "Open thread";
+        readonly "schedules.cancel": "Cancel schedule…";
+        readonly "schedules.cancelTitle": "Cancel “{{value1}}”?";
+        readonly "schedules.cancelBody": "It stops for good on {{value1}} and its waiting runs are removed. Work already running finishes. This cannot be undone.";
+        readonly "schedules.cancelConfirm": "Cancel schedule";
+        readonly "schedules.keep": "Keep";
+        readonly "schedules.actionFailed": "That did not work.";
+        readonly "schedules.onceAt": "Once at {{value1}}";
+        readonly "schedules.everyNDays": "Every {{value1}} days";
+        readonly "schedules.everyDay": "Every day";
+        readonly "schedules.cronEveryMinute": "Every minute";
+        readonly "schedules.cronEveryNMinutes": "Every {{value1}} minutes";
+        readonly "schedules.cronHourlyAt": "Every hour at :{{value1}}";
+        readonly "schedules.cronEveryNHoursAt": "Every {{value1}} hours at :{{value2}}";
+        readonly "schedules.cronDailyAt": "Every day at {{value1}}";
+        readonly "schedules.cronWeekdaysAt": "Weekdays at {{value1}}";
+        readonly "schedules.cronWeeklyAt": "Every {{value1}} at {{value2}}";
+        readonly "schedules.cronMonthlyAt": "Monthly on day {{value1}} at {{value2}}";
+        readonly "schedules.cronYearlyAt": "Yearly on Jan 1 at {{value1}}";
+        readonly "schedules.cronCustom": "Cron {{value1}}";
+        readonly "schedules.inZone": "{{value1}} ({{value2}})";
+        readonly "schedules.createTitle": "New schedule";
+        readonly "schedules.createDescription": "It runs on the device that holds its thread.";
+        readonly "schedules.device": "Device";
+        readonly "schedules.deviceOfflineOption": "{{value1}} (offline)";
+        readonly "schedules.thread": "Thread";
+        readonly "schedules.chooseThread": "Choose a thread";
+        readonly "schedules.noThreads": "No open threads on this device.";
+        readonly "schedules.loadingThreads": "Loading threads…";
+        readonly "schedules.threadsFailed": "Could not read this device's threads.";
+        readonly "schedules.name": "Name";
+        readonly "schedules.action": "Action";
+        readonly "schedules.actionPrompt": "Wake the thread";
+        readonly "schedules.actionInbox": "Inbox notice";
+        readonly "schedules.actionPromptHint": "Sends this prompt to the thread; it waits for a running turn to finish.";
+        readonly "schedules.actionInboxHint": "Leaves a notice in the thread's inbox without starting a turn.";
+        readonly "schedules.promptText": "Prompt";
+        readonly "schedules.inboxSubject": "Subject";
+        readonly "schedules.inboxText": "Message";
+        readonly "schedules.when": "When";
+        readonly "schedules.sectionWhat": "What to do";
+        readonly "schedules.sectionWhere": "Where";
+        readonly "schedules.sectionWhen": "When";
+        readonly "schedules.kindDaily": "Daily";
+        readonly "schedules.kindWeekly": "Weekly";
+        readonly "schedules.kindInterval": "Interval";
+        readonly "schedules.kindAt": "Once";
+        readonly "schedules.kindCron": "Cron";
+        readonly "schedules.time": "Time";
+        readonly "schedules.weekdaysOnly": "Weekdays only";
+        readonly "schedules.weekdaysLabel": "Days of week";
+        readonly "schedules.filterThreads": "Filter threads…";
+        readonly "schedules.noMatchingThreads": "No matching threads";
+        readonly "schedules.summaryTitle": "Summary";
+        readonly "schedules.summaryPrompt": "{{value1}} — wake “{{value2}}”";
+        readonly "schedules.summaryPromptNoThread": "{{value1}} — wake thread";
+        readonly "schedules.summaryInbox": "{{value1}} — notify “{{value2}}”";
+        readonly "schedules.summaryInboxNoThread": "{{value1}} — send inbox notice";
+        readonly "schedules.summaryWeekdaysAt": "Every weekday at {{value1}}";
+        readonly "schedules.every": "Every";
+        readonly "schedules.unitMinutes": "minutes";
+        readonly "schedules.unitHours": "hours";
+        readonly "schedules.unitDays": "days";
+        readonly "schedules.unit": "Unit";
+        readonly "schedules.atLabel": "Date and time";
+        readonly "schedules.cronExpression": "Cron expression";
+        readonly "schedules.cronHint": "Five fields: minute, hour, day of month, month, day of week. Example: 30 9 * * MON-FRI.";
+        readonly "schedules.timeZone": "Time zone";
+        readonly "schedules.nextRuns": "Next 5 runs";
+        readonly "schedules.previewing": "Checking…";
+        readonly "schedules.previewEmpty": "Choose a thread and fill in the rule to see its next runs.";
+        readonly "schedules.pinAfterCreate": "Pin after creating";
+        readonly "schedules.create": "Create";
+        readonly "schedules.creating": "Creating…";
+        readonly "schedules.cancelForm": "Cancel";
+        readonly "schedules.discardTitle": "Discard this schedule?";
+        readonly "schedules.discardBody": "What you entered is not saved.";
+        readonly "schedules.discardConfirm": "Discard";
+        readonly "schedules.keepEditing": "Keep editing";
+        readonly "schedules.scopeLabel": "Schedule scope";
+        readonly "schedules.scopeThisThread": "This thread";
+        readonly "schedules.scopeAllDevices": "All devices";
+        readonly "schedules.scopeAllLocal": "All threads";
+        readonly "schedules.threadEmpty": "No schedules for this thread yet";
+        readonly "schedules.threadEmptyHint": "New schedules target this thread by default, or view all {{count}} across your devices.";
+        readonly "schedules.threadEmptyHintLocal": "New schedules target this thread by default, or view all {{count}} on this device.";
+        readonly "schedules.viewAllDevices": "View all devices ({{count}})";
+        readonly "schedules.viewAllLocal": "View all threads ({{count}})";
+        readonly "schedules.menuAttention": "Schedules · needs attention";
+        readonly "schedules.menuFailed": "Schedules · run failed";
+        readonly "schedules.currentThreadTag": "This thread";
         readonly "automation.overview": "Plans and activity";
         readonly "automation.managed": "Agent managed";
         readonly "automation.activeCount": "Active";
@@ -15930,6 +26180,7 @@ declare const resources: {
         readonly "automation.historyHelp": "About execution history";
         readonly "automation.everyMinute": "Every minute";
         readonly "automation.everyHour": "Every hour";
+        readonly "automation.cron": "Cron schedule";
         readonly "admin.consoleTitle": "Relay admin";
         readonly "admin.sections": "Admin sections";
         readonly "admin.navOverview": "Overview";
@@ -16366,7 +26617,7 @@ declare const resources: {
         readonly "admin.eventPasskeyRemoved": "Removed a passkey";
         readonly "admin.eventShareCreated": "Shared";
         readonly "admin.eventShareRevoked": "Revoked a share";
-        readonly "admin.eventShareApproved": "Share approved with the safety code";
+        readonly "admin.eventShareApproved": "Share approved by its owner";
         readonly "admin.eventSharedAccessLeft": "Left a share";
         readonly "admin.eventRegistrationSubmitted": "Asked to register";
         readonly "admin.eventLoginKeyAdded": "Added password sign-in";
@@ -16969,6 +27220,391 @@ declare const resources: {
             one: string;
             other: string;
         };
+        "desktopDevices.readingDevices": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.loadingProgress": string;
+        "desktopDevices.updating": string;
+        "desktopDevices.readingPendingDevices": string;
+        "desktopDevices.cachedUpdatingNote": string;
+        "desktopDevices.emptyRangeHint": string;
+        "desktopDevices.equivalentCost": string;
+        "desktopDevices.succeededRate": string;
+        "desktopDevices.cacheHitRate": string;
+        "desktopDevices.cacheSavedEstimate": string;
+        "desktopDevices.avgTurn": string;
+        "desktopDevices.medianDuration": string;
+        "desktopDevices.outputSpeed": string;
+        "desktopDevices.parentAgentOnly": string;
+        "desktopDevices.tokPerSec": string;
+        "desktopDevices.vsYesterday": string;
+        "desktopDevices.vsPrior7d": string;
+        "desktopDevices.vsPrior30d": string;
+        "desktopDevices.deltaVsPeriod": string;
+        "desktopDevices.groupBy": string;
+        "desktopDevices.groupThread": string;
+        "desktopDevices.groupAgent": string;
+        "desktopDevices.groupFamily": string;
+        "desktopDevices.groupOrigin": string;
+        "desktopDevices.viewMode": string;
+        "desktopDevices.viewTable": string;
+        "desktopDevices.viewMap": string;
+        "desktopDevices.searchBreakdown": string;
+        "desktopDevices.compositionColumn": string;
+        "desktopDevices.lastActivityColumn": string;
+        "desktopDevices.compUncachedInput": string;
+        "desktopDevices.compCacheRead": string;
+        "desktopDevices.compCacheWrite": string;
+        "desktopDevices.compOutput": string;
+        "desktopDevices.compReasoning": string;
+        "desktopDevices.tableHint": string;
+        "desktopDevices.inclDelegates": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.selfUsage": string;
+        "desktopDevices.mainThread": string;
+        "desktopDevices.deletedThreads": string;
+        "desktopDevices.otherThreads": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.openThread": string;
+        "desktopDevices.expandDelegates": string;
+        "desktopDevices.collapseDelegates": string;
+        "desktopDevices.threadDetails": string;
+        "desktopDevices.byTimeBucket": string;
+        "desktopDevices.modelsUsed": string;
+        "desktopDevices.closeDetails": string;
+        "desktopDevices.familyGpt": string;
+        "desktopDevices.familyClaude": string;
+        "desktopDevices.familyGemini": string;
+        "desktopDevices.familyDeepseek": string;
+        "desktopDevices.familyGrok": string;
+        "desktopDevices.familyOther": string;
+        "desktopDevices.dimensionNeedsUpdate": string;
+        "desktopDevices.dimensionAllNeedUpdate": string;
+        "desktopDevices.mixedFleetNotice": string;
+        "desktopDevices.usageMap": string;
+        "desktopDevices.mapSubtitle": string;
+        "desktopDevices.topRanked": string;
+        "desktopDevices.mapHint": string;
+        "desktopDevices.otherCategory": string;
+        "desktopDevices.usageTrends": string;
+        "desktopDevices.trendHourlyTokens": string;
+        "desktopDevices.trendDailyTokens": string;
+        "desktopDevices.trendWeeklyTokens": string;
+        "desktopDevices.trendMonthlyTokens": string;
+        "desktopDevices.trendHourlyCost": string;
+        "desktopDevices.trendDailyCost": string;
+        "desktopDevices.trendWeeklyCost": string;
+        "desktopDevices.trendMonthlyCost": string;
+        "desktopDevices.stackBy": string;
+        "desktopDevices.stackedBy": string;
+        "desktopDevices.cacheHitTrend": string;
+        "desktopDevices.cacheHitFormula": string;
+        "desktopDevices.totalInput": string;
+        "desktopDevices.hitRateColumn": string;
+        "desktopDevices.deltaColumn": string;
+        "desktopDevices.noInput": string;
+        "desktopDevices.viewAsTable": string;
+        "desktopDevices.activeHours": string;
+        "desktopDevices.activeHoursSub": string;
+        "desktopDevices.weekday0": string;
+        "desktopDevices.weekday1": string;
+        "desktopDevices.weekday2": string;
+        "desktopDevices.weekday3": string;
+        "desktopDevices.weekday4": string;
+        "desktopDevices.weekday5": string;
+        "desktopDevices.weekday6": string;
+        "desktopDevices.heatmapLow": string;
+        "desktopDevices.heatmapHigh": string;
+        "desktopDevices.heatmapCellLabel": string;
+        "desktopDevices.efficiencyByModel": string;
+        "desktopDevices.efficiencyNote": string;
+        "desktopDevices.combinedOutputSpeed": string;
+        "desktopDevices.firstTokenTime": string;
+        "desktopDevices.speedSampleDetail": string;
+        "desktopDevices.ttftSampleDetail": string;
+        "desktopDevices.insufficientSpeedSamples": string;
+        "desktopDevices.noMatchingRows": string;
+        "desktopDevices.range1h": string;
+        "desktopDevices.range24h": string;
+        "desktopDevices.range7d": string;
+        "desktopDevices.range30d": string;
+        "desktopDevices.last1hFull": string;
+        "desktopDevices.last24hFull": string;
+        "desktopDevices.last7dFull": string;
+        "desktopDevices.last30dFull": string;
+        "desktopDevices.customRange": string;
+        "desktopDevices.customRangeTitle": string;
+        "desktopDevices.customRangeHint": string;
+        "desktopDevices.customDuration": string;
+        "desktopDevices.customUnit": string;
+        "desktopDevices.unitMinutes": string;
+        "desktopDevices.unitHours": string;
+        "desktopDevices.unitDays": string;
+        "desktopDevices.customLabelMinutes": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.customLabelHours": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.customLabelDays": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.customRangeInvalid": string;
+        "desktopDevices.apply": string;
+        "desktopDevices.cancel": string;
+        "desktopDevices.vsPrior1h": string;
+        "desktopDevices.vsPrior24h": string;
+        "desktopDevices.vsPriorPeriod": string;
+        "desktopDevices.trend5mTokens": string;
+        "desktopDevices.trend5mCost": string;
+        "desktopDevices.trend6hTokens": string;
+        "desktopDevices.trend6hCost": string;
+        "desktopDevices.nowLabel": string;
+        "desktopDevices.partialBucketTag": string;
+        "desktopDevices.partialBucketHint": string;
+        "desktopDevices.activityStripNote": string;
+        "desktopDevices.activityPeak": string;
+        "desktopDevices.activityStripLabel": string;
+        "desktopDevices.rangeFallbackNotice": string;
+        "desktopDevices.staleDevicesSummary": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.staleDevicesMerged": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.showDevices": string;
+        "desktopDevices.hideDevices": string;
+        "desktopDevices.updateDeviceLink": string;
+        "desktopDevices.staleReasonMissingBreakdown": string;
+        "desktopDevices.staleReasonFallback": string;
+        "desktopDevices.kpiNew": string;
+        "desktopDevices.kpiNewHint": string;
+        "desktopDevices.speedDetailsHeading": string;
+        "desktopDevices.tokenDetailsHeading": string;
+        "desktopDevices.prefillSpeed": string;
+        "desktopDevices.decodeSpeed": string;
+        "desktopDevices.notRecorded": string;
+        "desktopDevices.speedSamplesHeading": string;
+        "desktopDevices.speedMeasuredSummary": string;
+        "desktopDevices.speedMeasuredRequests": string;
+        "desktopDevices.speedExcludedSummary": string;
+        "desktopDevices.speedExcludedSubagent": string;
+        "desktopDevices.speedExcludedTools": string;
+        "desktopDevices.speedExcludedUntrusted": string;
+        "desktopDevices.speedExcludedNoSample": string;
+        "desktopDevices.speedBurstExcluded": string;
+        "desktopDevices.speedSubagentTokensExcluded": string;
+        "desktopDevices.speedMethodLabel": string;
+        "desktopDevices.speedMethodParentStreamed": string;
+        "desktopDevices.speedOutputTokensLabel": string;
+        "desktopDevices.expandRowDetails": string;
+        "desktopDevices.collapseRowDetails": string;
+        "desktopDevices.turnOutcomes": string;
+        "desktopDevices.chartLegend": string;
+        "desktopDevices.showAllSeries": string;
+        "desktopDevices.allSeriesHidden": string;
+        "desktopDevices.legendItemToggleHint": string;
+        "desktopDevices.otherContains": string;
+        "desktopDevices.otherContainsMore": string;
+        "desktopDevices.lowSampleTag": string;
+        "desktopDevices.lowSampleHint": string;
+        "desktopDevices.activityBandZero": string;
+        "desktopDevices.activityBandRange": string;
+        "desktopDevices.activityBandSingle": string;
+        "desktopDevices.activityLevelsLegend": string;
+        "desktopDevices.updateAllCount": string;
+        "desktopDevices.updateAll": string;
+        "desktopDevices.updateAllChecking": string;
+        "desktopDevices.updateAllRunning": string;
+        "desktopDevices.updateAllUnavailableNoOnline": string;
+        "desktopDevices.updateAllUnavailableUpToDate": string;
+        "desktopDevices.updateAllUnavailableNoneEligible": string;
+        "desktopDevices.updateAllUnavailableCheckFailed": string;
+        "desktopDevices.updateAllCheckAgain": string;
+        "desktopDevices.updateAllDialogTitle": string;
+        "desktopDevices.updateAllDialogDescription": string;
+        "desktopDevices.updateAllCheckingLatest": string;
+        "desktopDevices.updateAllReadyHeading": string;
+        "desktopDevices.updateAllSelectAll": string;
+        "desktopDevices.updateAllDeselectAll": string;
+        "desktopDevices.updateAllRunningTurns": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.updateAllRunsLast": string;
+        "desktopDevices.updateAllNativeMigration": string;
+        "desktopDevices.updateAllNoneReady": string;
+        "desktopDevices.updateAllCannotUpdateHeading": string;
+        "desktopDevices.updateAllReasonOffline": string;
+        "desktopDevices.updateAllReasonShared": string;
+        "desktopDevices.updateAllReasonProject": string;
+        "desktopDevices.updateAllReasonProjectPlain": string;
+        "desktopDevices.updateAllReasonUpToDate": string;
+        "desktopDevices.updateAllReasonAlreadyUpdating": string;
+        "desktopDevices.updateAllReasonUnmanaged": string;
+        "desktopDevices.updateAllReasonCheckFailed": string;
+        "desktopDevices.updateAllConfirm": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.updateAllPhaseChecking": string;
+        "desktopDevices.updateAllPhaseQueued": string;
+        "desktopDevices.updateAllPhaseQueuedLast": string;
+        "desktopDevices.updateAllPhaseDownloading": string;
+        "desktopDevices.updateAllPhaseDownloadingPlain": string;
+        "desktopDevices.updateAllPhaseRestarting": string;
+        "desktopDevices.updateAllPhaseVerifying": string;
+        "desktopDevices.updateAllPhaseDone": string;
+        "desktopDevices.updateAllPhaseFailed": string;
+        "desktopDevices.updateAllSummaryActive": string;
+        "desktopDevices.updateAllSummaryInProgress": string;
+        "desktopDevices.updateAllSummaryFailedCount": string;
+        "desktopDevices.updateAllSummaryComplete": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.updateAllSummaryPartial": string;
+        "desktopDevices.updateAllRetryFailed": string;
+        "desktopDevices.updateAllDismiss": string;
+        "desktopDevices.updateAllWrongVersion": string;
+        "desktopDevices.updateAllTimeout": string;
+        "desktopDevices.updateAllConcurrencyNote": string;
+        "desktopDevices.speedPartialDeviceCoverage": string;
+        "desktopDevices.speedDeviceCoverage": string;
+        "desktopDevices.speedTurnCoverage": string;
+        "desktopDevices.speedNoDeviceSamplesOlder": string;
+        "desktopDevices.speedDeviceRowMeasured": string;
+        "desktopDevices.speedDeviceRowOlder": string;
+        "desktopDevices.speedDeviceRowNone": string;
+        "desktopDevices.speedDevicesLabel": string;
+        "desktopDevices.priceCoverageDevicesSummary": string;
+        "desktopDevices.pricePartialDevicesSummary": string;
+        "desktopDevices.priceUnpricedTokensInline": string;
+        "desktopDevices.priceReasonOlderDevice": string;
+        "desktopDevices.priceReasonNoCatalog": string;
+        "desktopDevices.priceReasonUnknownModel": string;
+        "desktopDevices.priceReasonPartialUsage": string;
+        "desktopDevices.priceFixHintUpdate": string;
+        "desktopDevices.byDeviceHeading": string;
+        "desktopDevices.byDeviceCount": {
+            one: string;
+            other: string;
+        };
+        "inbox.title": string;
+        "inbox.open": string;
+        "inbox.openWithUnread": {
+            one: string;
+            other: string;
+        };
+        "inbox.chipLabel": {
+            one: string;
+            other: string;
+        };
+        "inbox.close": string;
+        "inbox.refresh": string;
+        "inbox.loadFailed": string;
+        "inbox.actionFailed": string;
+        "inbox.tabActionable": string;
+        "inbox.tabHistory": string;
+        "inbox.emptyActionableTitle": string;
+        "inbox.emptyActionableBody": string;
+        "inbox.emptyHistoryTitle": string;
+        "inbox.emptyHistoryBody": string;
+        "inbox.accept": string;
+        "inbox.decline": string;
+        "inbox.approve": string;
+        "inbox.accepting": string;
+        "inbox.declining": string;
+        "inbox.approving": string;
+        "inbox.finishSetup": string;
+        "inbox.finishingSetup": string;
+        "inbox.signGenesis": string;
+        "inbox.signingGenesis": string;
+        "inbox.openOrg": string;
+        "inbox.openSandbox": string;
+        "inbox.openDevices": string;
+        "inbox.kind.share_invite": string;
+        "inbox.kind.grant_invite": string;
+        "inbox.kind.share_confirm": string;
+        "inbox.kind.org_invite": string;
+        "inbox.kind.org_invite_approve": string;
+        "inbox.kind.org_genesis": string;
+        "inbox.kind.org_admin_invite": string;
+        "inbox.kind.sandbox_invite": string;
+        "inbox.kind.project_approval": string;
+        "inbox.status.pending": string;
+        "inbox.status.accepted": string;
+        "inbox.status.accepted_waiting_approval": string;
+        "inbox.status.approved": string;
+        "inbox.status.enrolled": string;
+        "inbox.status.declined": string;
+        "inbox.status.cancelled": string;
+        "inbox.status.revoked": string;
+        "inbox.status.joined": string;
+        "inbox.orgJoined": string;
+        "inbox.later": string;
+        "inbox.closeNotice": string;
+        "inbox.moreWaiting": {
+            one: string;
+            other: string;
+        };
+        "inbox.status.expired": string;
+        "inbox.status.closed": string;
+        "inbox.shareInviteFrom": string;
+        "inbox.orgInviteFrom": string;
+        "inbox.orgInviteNoActor": string;
+        "inbox.orgInviteAdminFrom": string;
+        "inbox.orgInviteAdminNoActor": string;
+        "inbox.orgInviteApproveFor": string;
+        "inbox.orgInviteApproveAdminFor": string;
+        "inbox.orgGenesisTitle": string;
+        "inbox.orgGenesisBody": string;
+        "inbox.orgAdminInviteFrom": string;
+        "inbox.orgAdminInviteNoActor": string;
+        "inbox.orgAdminInviteBody": string;
+        "inbox.sandboxInviteTitle": string;
+        "inbox.sandboxInviteFrom": string;
+        "inbox.sandboxDeclineTitle": string;
+        "inbox.sandboxDeclineBody": string;
+        "inbox.sandboxProvisionerOffline": string;
+        "inbox.sandboxDeviceOffline": string;
+        "inbox.kind.sandbox_offer": string;
+        "inbox.sandboxOfferTitle": string;
+        "inbox.sandboxOfferBody": string;
+        "inbox.sandboxOfferSize": string;
+        "inbox.sandboxOfferMounts": string;
+        "inbox.sandboxOfferHostOffline": string;
+        "inbox.sandboxOfferFrom": string;
+        "inbox.sandboxOfferAcceptedBy": string;
+        "inbox.sandboxOfferDeclinedBy": string;
+        "inbox.sandboxOfferDeclineTitle": string;
+        "inbox.sandboxOfferDeclineBody": string;
+        "inbox.openDevice": string;
+        "inbox.projectApprovalTitle": string;
+        "inbox.projectApprovalDeclined": string;
+        "inbox.projectApprovalMeta": string;
+        "inbox.projectDeclineConfirmTitle": string;
+        "inbox.projectDeclineConfirmBody": string;
+        "inbox.fromActor": string;
+        "inbox.onDevice": string;
+        "inbox.waitingAdminApproval": string;
+        "inbox.unlockAccountHint": string;
+        "inbox.shareStartedTitle": string;
+        "inbox.shareAcceptedBy": string;
+        "inbox.shareDeclinedBy": string;
+        "inbox.orgAdminInviteAnswered": string;
+        "inbox.accessRead": string;
+        "inbox.accessControl": string;
         "tour.devices.relayWorkspaces.prereq": "工作区属于某台设备，请先打开一台在线设备。";
         "tour.openWorkspaces": "前往工作区";
         "tour.openDevices": "前往设备管理";
@@ -17031,7 +27667,7 @@ declare const resources: {
         "tour.devices.list.title": "打开工作区";
         "tour.devices.list.body": "工作区是 Agent 读写文件、运行命令的项目目录。点击进入它的对话；⋯ 可固定、重命名或从列表移除。";
         "tour.devices.add.title": "添加工作区";
-        "tour.devices.add.body": "点击 + 打开创建页。";
+        "tour.devices.add.body": "点击 + 打开添加工作区窗口。";
         "tour.devices.source.title": "选择来源";
         "tour.devices.source.body": "在默认根目录下新建文件夹、登记已有路径，或克隆 Git 仓库。";
         "tour.devices.form.title": "提交后才会创建";
@@ -17061,8 +27697,8 @@ declare const resources: {
         "tour.threads.stop.body": "Agent 工作时，这个按钮停止当前回合，已生成的内容会保留。运行中再发消息会插入当前回合。";
         "tour.threads.stop.prereq": "先发送一条消息：Agent 运行时，它会出现在「发送」的位置。";
         "tour.threads.quote.title": "引用回复";
-        "tour.threads.quote.body": "选中回复里的一段文字，会出现「引用」，点它把这段带进输入框，Agent 会知道你指的是哪句。";
-        "tour.threads.quotePill.body": "点「引用」：这段文字会作为引用加到输入框末尾，可以继续补充你的问题。";
+        "tour.threads.quote.body": "选中回复里的一段文字，会出现「添加到对话」，把这段带进输入框，Agent 会知道你指的是哪句。";
+        "tour.threads.quotePill.body": "点「添加到对话」：这段文字会作为引用插到输入框里光标所在处，可以给它写批注，再补充你的问题。";
         "tour.threads.search.title": "查找历史消息";
         "tour.threads.search.body": "在当前对话的历史中搜索，向上滚动查看完整记录。";
         "tour.terminal.open.title": "打开终端";
@@ -17142,11 +27778,11 @@ declare const resources: {
         "tour.sharing.access.title": "给什么权限";
         "tour.sharing.access.body": "「只读」只能看；「协作者」可以发消息、停止回合。文件可以不给、只读或读写。共享出去的权限都不包含终端。";
         "tour.sharing.submit.title": "确认共享";
-        "tour.sharing.submit.body": "在样例里提交只会记在这个页面。真实共享要等你核对对方的安全码后才生效，之后可随时修改或撤销。";
+        "tour.sharing.submit.body": "在示例中，提交只停留在这个页面。真正的共享在对方接受后立即生效；你随时可以修改或撤销。";
         "tour.sharing.elsewhere.title": "其他共享方式";
         "tour.sharing.elsewhere.body": "链接按钮生成只读网页，不需要对方有账号；工作区列表的 ⋯ 可共享整个工作区，设备页可共享整台设备，别人共享给你的在设备页的「共享」里。共享需要 Relay 模式。";
         "tour.more.automation.title": "自动化（只读）";
-        "tour.more.automation.body": "查看 Agent 通过 CLI 创建的计划与触发器（例如每晚跑测试）及其用量。自动化由 Agent 管理，这里只显示状态。";
+        "tour.more.automation.body": "查看 Agent 通过 CLI 创建的计划与触发器（例如每晚跑测试）及其用量。需要新建、暂停或管理定时任务时，可从右侧线程侧栏切到「定时任务」。";
         "tour.more.subagents.title": "子智能体";
         "tour.more.subagents.body": "Harness 自带的子智能体（例如 Codex、Claude 的后台任务）列在这里，可查看它们做了什么。";
         "tour.more.subagents.prereq": "Agent 启动子智能体后会出现在这里。";
@@ -17154,6 +27790,42 @@ declare const resources: {
         "tour.more.notifications.body": "Agent 完成、出错或等你回复时，这里会提醒；在 设置 里可以开启系统通知。";
         "tour.more.finish.title": "教程结束";
         "tour.more.finish.body": "关闭教程会回到你原来的页面，样例设备的改动随之丢弃。随时可以从「使用教程」重看任意一章。";
+        "tour.sample.mainTitle": "重构登录流程";
+        "tour.sample.helperTitle": "补充单元测试";
+        "tour.sample.docsTitle": "更新文档首页";
+        "tour.sample.helperReport": "已在 tests/login.test.ts 补充 2 个用例：服务端 500 会重试一次；401 不重试直接报错。vitest 全部通过（3 passed）。";
+        "tour.sample.mainPrompt": "登录接口偶尔返回 500。帮我重构 src/auth/login.ts，让它遇到服务端错误时重试；再开一个 Agent 去补单元测试，测完告诉我结果。";
+        "tour.sample.helperTask": "为 src/auth/login.ts 的重试逻辑补单元测试：500 重试一次，4xx 不重试。完成后汇报。";
+        "tour.sample.readCurrentCode": "先看现在的登录实现。";
+        "tour.sample.handedOff": "已把测试交给「补充单元测试」线程，它结束时会唤醒我。";
+        "tour.sample.checkReport": "先自己跑一遍测试核实报告。";
+        "tour.sample.mainFinal": "完成了：\n\n- **重构**：`src/auth/login.ts` 遇到 5xx 最多重试 2 次，4xx 直接报错。\n- **测试**：「补充单元测试」线程加了 2 个用例，我核实过，`npm test` 3 项全部通过。\n\n下次可以直接让我“开一个 Agent 去做 X”，它们之间会通过 `pockymoe thread send` 互相发消息。";
+        "tour.sample.helperTaskTitle": "补充登录单元测试";
+        "tour.sample.docsPrompt": "首页加一段“快速开始”。";
+        "tour.sample.docsFinal": "已新增 guide/getting-started.md，并在首页链接过去。";
+        "tour.sample.nightlyTests": "每晚跑测试";
+        "tour.sample.nightlyPrompt": "跑一遍 npm test，失败就修。";
+        "tour.sample.subagentPrompt": "找出所有调用 login() 的地方。";
+        "tour.sample.subagentActivity": "找到 1 处调用：src/app.ts";
+        "tour.sample.agentCommentary": "收到，我先看一下工作区。";
+        "tour.sample.agentReply": "这是教程里的样例 Agent，回复是预先写好的，不会调用真实模型。\n\n你刚才说：「{{prompt}}」。在你自己的设备上，Agent 会在这个工作区里读写文件、运行命令，并像这样边做边汇报。";
+        "tour.sample.unsupported": "教程的样例设备不支持这个操作；在你自己的设备上可以正常使用。";
+        "tour.sample.thatFileAlreadyExists": "文件已存在";
+        "tour.sample.agentBusy": "样例 Agent 还在回复，请等它说完或先停止。";
+        "tour.sample.attachmentsOnly": "（带附件的消息）";
+        "tour.sample.sampleModel": "样例模型";
+        "tour.sample.fasterModel": "更快的样例模型";
+        "tour.sample.sampleHarness": "样例 Harness";
+        "tour.sample.sampleDevice": "样例设备";
+        "tour.sample.importedSession": "导入的会话";
+        "tour.sample.importTitle": "在终端里和 Codex 聊过的会话";
+        "tour.sample.importPreview": "帮我看看为什么构建失败";
+        "tour.sample.terminalWelcome": "这是教程的样例终端，输入 help 查看可用命令。";
+        "tour.sample.terminalHelp": "可用命令：ls, cd, cat, pwd, echo, clear, git status, npm test, pockymoe thread list";
+        "tour.sample.terminalOnlyGitStatus": "样例终端只支持 git status";
+        "tour.sample.terminalOnlyNpmTest": "样例终端只支持 npm test";
+        "tour.sample.terminalOnlyThreadList": "样例终端只支持 pockymoe thread list；Agent 在你的设备上用完整的 pockymoe CLI 互相发消息。";
+        "tour.sample.terminalUnknown": "样例终端里没有这个命令（输入 help 查看）";
         'search.trigger': "搜索线程";
         'search.input': "搜索消息";
         'search.close': "关闭搜索";
@@ -17180,38 +27852,4407 @@ declare const resources: {
         'search.assistant': "助手";
         'search.title': "标题";
         'search.localDevice': "本地设备";
-        "workbench.gitOpen": "查看 Git 更改";
+        "environments.dokploy.heading": "Dokploy";
+        "environments.dokploy.stateNotInstalled": "未安装";
+        "environments.dokploy.stateStopped": "已停止";
+        "environments.dokploy.stateRunning": "运行中";
+        "environments.dokploy.stateUnsupported": "版本不兼容";
+        "environments.dokploy.connected": "已连接";
+        "environments.dokploy.notConnected": "未连接";
+        "environments.dokploy.version": "版本 {{value1}}";
+        "environments.dokploy.versionRange": "已验证版本范围：{{value1}}";
+        "environments.dokploy.detectedAt": "本机地址 {{value1}}";
+        "environments.dokploy.dockerUnavailable": "本机 Docker 不可用";
+        "environments.dokploy.dockerReady": "本机 Docker 可用";
+        "environments.dokploy.connectAction": "一键连接";
+        "environments.dokploy.installAction": "安装 Dokploy";
+        "environments.dokploy.updateAction": "更新到 {{value1}}";
+        "environments.dokploy.updateAvailable": "有可用更新（{{value1}}）";
+        "environments.dokploy.notInstalledHint": "未在此设备上检测到 Dokploy。可在 Linux 上一键安装，或在「高级设置」中连接远程实例。";
+        "environments.dokploy.stoppedHint": "此设备已安装 Dokploy，但当前未运行。启动 Dokploy 服务后刷新。";
+        "environments.dokploy.unsupportedHint": "检测到的 Dokploy {{value1}} 不在已验证范围（{{value2}}）内。请先更新至 {{value3}} 再连接。";
+        "environments.dokploy.runningUnconnectedHint": "本机 Dokploy 正在运行。粘贴一次 API 密钥即可自动创建 Pockymoe 专用项目并开始创建持久沙盒。";
+        "environments.dokploy.installTitle": "在此 Linux 设备上安装 Dokploy？";
+        "environments.dokploy.installBody": "将在本机运行官方 Dokploy 安装脚本并在下方显示日志。需要本机 Docker 权限。";
+        "environments.dokploy.installConfirm": "安装 Dokploy";
+        "environments.dokploy.updateTitle": "将本机 Dokploy 更新到 {{value1}}？";
+        "environments.dokploy.updateBody": "将更新本机 Dokploy Swarm 服务至已验证镜像。更新期间，运行中的 Dokploy 服务可能会重启。";
+        "environments.dokploy.updateConfirm": "更新 Dokploy";
+        "environments.dokploy.commandLabel": "执行命令";
+        "environments.dokploy.jobRunning": "正在执行{{value1}}…";
+        "environments.dokploy.jobSucceeded": "{{value1}}已完成。";
+        "environments.dokploy.jobFailed": "{{value1}}失败";
+        "environments.dokploy.jobActionInstall": "安装 Dokploy";
+        "environments.dokploy.jobActionUpdate": "更新 Dokploy";
+        "environments.dokploy.jobActionPullImage": "拉取镜像";
+        "environments.dokploy.jobLogs": "查看日志";
+        "environments.connect.title": "一键连接本机 Dokploy";
+        "environments.connect.subtitle": "检测到地址：{{value1}}";
+        "environments.connect.description": "粘贴一次 Dokploy API 密钥。Pockymoe 会自动查找或创建专用的 Pockymoe 项目，并填入合理的默认设置。";
+        "environments.connect.apiKeyLabel": "Dokploy API 密钥";
+        "environments.connect.apiKeyPlaceholder": "粘贴 API 密钥";
+        "environments.connect.apiKeyHint": "仅写入。不会再次显示，也不会保存在浏览器中。";
+        "environments.connect.createKeyLink": "去 Dokploy 创建";
+        "environments.connect.submit": "连接";
+        "environments.connect.connecting": "连接中…";
+        "environments.advanced.heading": "高级设置";
+        "environments.advanced.summary": "远程 Dokploy 地址、沙盒镜像、允许挂载根目录与设备资源预算。";
+        "environments.advanced.imageLabel": "沙盒镜像";
+        "environments.advanced.imagePulled": "本地已拉取";
+        "environments.advanced.imageNotPulled": "本地未拉取";
+        "environments.advanced.pullImage": "拉取";
+        "environments.advanced.pulling": "拉取中…";
+        "environments.advanced.pullTitle": "拉取沙盒镜像？";
+        "environments.advanced.pullBody": "将使用本机 Docker 拉取 {{value1}}。";
+        "environments.advanced.addManual": "手动添加连接";
+        "environments.create.nameLabel": "名称（可选）";
+        "environments.create.cpuLabel": "CPU（核）";
+        "environments.create.memoryLabel": "内存（GiB）";
+        "environments.create.defaultPlaceholder": "默认 {{value1}}";
+        "environments.create.limitsInvalid": "CPU 和内存请填正数，或留空使用默认值。";
+        "environments.create.mountsLabel": "映射目录";
+        "environments.create.addDirectory": "添加目录";
+        "environments.create.directoryPlaceholder": "/绝对路径/目录";
+        "environments.create.removeDirectory": "移除目录";
+        "environments.create.mountReadOnly": "只读";
+        "environments.create.mountReadWrite": "读写";
+        "environments.create.mountModeLabel": "{{value1}} 的读写模式";
+        "environments.create.pathChecking": "正在校验目录…";
+        "environments.create.pathExists": "目录存在且允许挂载。";
+        "environments.create.pathNotFound": "此设备上不存在该目录。";
+        "environments.create.pathNotDirectory": "该路径不是目录。";
+        "environments.create.pathForbidden": "受保护路径，不能挂载到沙盒。";
+        "environments.create.pathInvalid": "请输入绝对目录路径。";
+        "environments.create.pathOutsideRoots": "不在允许挂载的根目录内。";
+        "environments.create.allowRootAction": "允许此目录";
+        "environments.create.allowRootTitle": "允许挂载此目录？";
+        "environments.create.allowRootBody": "将把 {{value1}} 加入此连接的允许挂载根目录，之后此设备上的沙盒可以挂载其下的目录。";
+        "environments.create.allowRootConfirm": "允许此目录";
+        "environments.create.signInLabel": "登录状态映射（可选）";
+        "environments.create.signInHint": "仅显示本机已安装的工具。直接绑定挂载原登录文件，不复制密钥内容。";
+        "environments.create.signInEmpty": "未在此设备上检测到已安装的工具登录状态。";
+        "environments.create.signInNotSignedIn": "已安装，未检测到登录文件";
+        "environments.create.signInKeyring": "使用系统钥匙串存储登录态，不支持目录映射";
+        "environments.create.signInAntigravityKeyring": "使用系统钥匙串存储登录态。在「设置 → Harness → Google Antigravity」开启文件存储后即可挂载。";
+        "environments.create.signInNotInImage": "未预装在默认镜像中";
+        "environments.create.signInReadOnlyTag": "只读";
+        "environments.create.signInReadWriteTag": "读写";
+        "environments.create.signInDefaultRo": "默认只读（会话写入容器内）";
+        "environments.create.signInDefaultRw": "默认读写（工具会在此目录写入会话）";
+        "environments.create.signInSshTitle": "Git 用的 SSH 密钥";
+        "environments.create.signInSshNote": "沙盒里的智能体可以读取并复制这把密钥，建议使用专用的部署密钥。Git 只用这把密钥，新主机记在沙盒内。带口令的密钥会被拒绝。";
+        "environments.create.signInSshMissing": "~/.ssh 中没有 SSH 密钥";
+        "environments.create.signInSshUnusable": "~/.ssh 中没有可用的 SSH 密钥";
+        "environments.create.signInSshUnusableKey": "{{value1}} 无法挂载";
+        "environments.create.signInSshKeyLabel": "SSH 密钥";
+        "environments.create.submit": "创建";
+        "environments.create.creating": "创建中…";
+        "environments.card.signInBadge": "挂载了 {{value1}} 登录";
+        "environments.card.extraMounts": "附加映射目录";
+        "environments.card.signInMounts": "挂载的登录态";
+        "environments.sandbox.heading": "持久沙盒";
+        "environments.sandbox.newAction": "新建持久沙盒";
+        "environments.sandbox.empty": "还没有持久沙盒。可在此新建独立 Linux 沙盒，或运行 pockymoe sandbox create。";
+        "environments.sandbox.createTitle": "新建持久沙盒";
+        "environments.sandbox.createSubtitle": "由 Dokploy 管理的持久独立 Linux 容器，内置独立 Pockymoe 实例。宿主机 Supervisor 重启或升级不会中断或重建。";
+        "environments.sandbox.connectionLabel": "Dokploy 连接";
+        "environments.sandbox.namePlaceholder": "例如 dev-box";
+        "environments.sandbox.sizeLabel": "规格";
+        "environments.sandbox.sizeCustom": "自定义";
+        "environments.sandbox.profileLabel": "权限配置";
+        "environments.sandbox.profileStandard": "标准开发 · 允许 sudo";
+        "environments.sandbox.profileStandardHint": "默认以 UID 1000 运行，容器内可无限制使用 sudo 并持久安装软件包（不使用 --privileged）。";
+        "environments.sandbox.profileLocked": "锁定 · 只读";
+        "environments.sandbox.profileLockedHint": "只读根文件系统并启用 no-new-privileges（自动禁用 sudo）。";
+        "environments.sandbox.allowTunLabel": "允许虚拟网卡（TUN / Tailscale）";
+        "environments.sandbox.allowTunHint": "添加 NET_ADMIN 与 /dev/net/tun（不使用 --privileged），支持原生 Tailscale 或 WireGuard。仅标准开发配置可用。";
+        "environments.sandbox.relaySectionLabel": "Relay 设备注册（可选）";
+        "environments.sandbox.relaySectionHint": "粘贴「设备 → 添加设备」显示的命令（你的或朋友的账号都可以），沙盒启动后作为该账号的设备接入 Relay。";
+        "environments.sandbox.relayCommandLabel": "添加设备命令";
+        "environments.sandbox.relayCommandPlaceholder": "粘贴「添加设备」显示的命令…";
+        "environments.sandbox.startImmediately": "创建后启动";
+        "environments.sandbox.remoteMountsDisabled": "宿主机目录与登录态挂载仅支持本机 Dokploy 连接。";
+        "environments.sandbox.badgeStandard": "标准开发 · sudo";
+        "environments.sandbox.badgeLocked": "锁定";
+        "environments.sandbox.badgeTun": "TUN";
+        "environments.sandbox.badgeOrg": "组织沙盒";
+        "environments.sandbox.badgeStandalone": "独立沙盒";
+        "environments.sandbox.badgeRelay": "已配置 Relay";
+        "environments.sandbox.badgeLocal": "仅本地";
+        "environments.sandbox.deleteTitle": "删除持久沙盒 {{value1}}？";
+        "environments.sandbox.deleteBody": "将停止并移除 Dokploy 容器以及状态卷和工作卷（不会删除宿主机挂载目录）。此操作无法撤销。";
+        "environments.sandbox.deleteConfirm": "删除沙盒";
+        "environments.sandbox.rebuildTitle": "重建持久沙盒 {{value1}}？";
+        "environments.sandbox.rebuildBody": "将按镜像重新创建容器，同时保留状态卷和工作卷；容器内正在运行的进程会停止。";
+        "environments.sandbox.rebuildConfirm": "重建";
+        "environments.sandbox.volumesLabel": "持久卷";
+        "environments.sandbox.persistentNote": "独立持久容器，宿主机 Supervisor 重启不会中断。";
+        "environments.sandbox.sizeLine": "{{cpu}} 核 · {{memory}} GiB";
+        "environments.sandbox.diskNote": "持久卷没有磁盘硬配额，使用 Dokploy 主机的可用空间。";
+        "environments.sandbox.mountsHint": "挂载到沙盒内相同的绝对路径，只能来自此连接允许的根目录。";
+        "environments.sandbox.relayParsed": "将作为设备接入 {{value1}}";
+        "environments.sandbox.relayParsedBound": "将作为设备接入 {{value1}}，并绑定账号密钥";
+        "environments.sandbox.relayCommandInvalid": "无法识别。请粘贴「添加设备」显示的完整命令。";
+        "environments.join.label": "接入账号";
+        "environments.join.mine": "我的账号";
+        "environments.join.friend": "朋友的账号";
+        "environments.join.none": "不接入";
+        "environments.join.mineNote": "首次启动后出现在你的设备里。";
+        "environments.join.noneNote": "接入账号前，谁都打不开它。";
+        "environments.join.pasteToggle": "改为粘贴「添加设备」命令";
+        "environments.join.friendLabel": "朋友的用户名";
+        "environments.join.friendPlaceholder": "用户名";
+        "environments.join.friendChecking": "正在查找…";
+        "environments.join.friendFound": "将成为 {{value1}} 的设备";
+        "environments.join.friendHost": "沙盒运行在这台电脑（{{value1}}）上，由你启动、停止和删除。{{value2}} 会在收件箱里看到这些并接受，接受后它才启动。";
+        "environments.join.someone": "朋友";
+        "environments.join.friendMounts": "朋友的智能体能读取你在这里加入的登录和目录。默认都不勾选，只加你确实要共享的。";
+        "environments.join.startsOnAccept": "对方接受后启动。";
+        "environments.join.offering": "正在发送邀请…";
+        "environments.friend.waiting": "等待 {{value1}} 接受";
+        "environments.friend.declined": "{{value1}} 已拒绝";
+        "environments.friend.accepted": "{{value1}} 的设备";
+        "environments.friend.cancelled": "邀请已撤回";
+        "environments.friend.withdraw": "撤回邀请";
+        "environments.friend.withdrawTitle": "撤回给 {{value1}} 的邀请？";
+        "environments.friend.withdrawBody": "沙盒留在这里，停止且仅本机可用；之后可以在本机启动或删除。";
+        "environments.friend.error.account_not_found": "没有这个用户名的账号。";
+        "environments.friend.error.account_key_missing": "该账号还没有设置账号密钥。";
+        "environments.friend.error.account_is_self": "这是你自己，请选「我的账号」。";
+        "environments.friend.error.sandbox_offer_exists": "这个沙盒已经发出过邀请。";
+        "environments.friend.error.sandbox_offer_limit": "等待中的邀请太多，请先撤回一些。";
+        "environments.friend.error.sandbox_offer_closed": "这个邀请已经回复或撤回。";
+        "environments.friend.error.sandbox_offer_not_found": "这个邀请已不存在。";
+        "environments.friend.error.sandbox_offer_account_mismatch": "沙盒等的是另一个账号密钥，请对方重新邀请。";
+        "environments.friend.error.sandbox_offer_unavailable": "这个沙盒已经运行过，不能再接入账号。";
+        "environments.friend.error.sandbox_waiting_for_friend": "朋友接受后才会启动。";
+        "projects.title": string | {
+            one: string;
+            other: string;
+        };
+        "projects.pageTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.addToProject": string | {
+            one: string;
+            other: string;
+        };
+        "projects.attachTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.changeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.project": string | {
+            one: string;
+            other: string;
+        };
+        "projects.chooseProject": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noProjects": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scope": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeWorkspaces": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeWorkspace": string | {
+            one: string;
+            other: string;
+        };
+        "projects.scopeOneWorkspace": string | {
+            one: string;
+            other: string;
+        };
+        "projects.workspacesHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noWorkspaces": string | {
+            one: string;
+            other: string;
+        };
+        "projects.workspacesOffline": string | {
+            one: string;
+            other: string;
+        };
+        "projects.ceiling": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadAccess": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadControl": string | {
+            one: string;
+            other: string;
+        };
+        "projects.workspaceAccess": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesWrite": string | {
+            one: string;
+            other: string;
+        };
+        "projects.filesPart": string | {
+            one: string;
+            other: string;
+        };
+        "projects.canCreateThreads": string | {
+            one: string;
+            other: string;
+        };
+        "projects.canCreateShort": string | {
+            one: string;
+            other: string;
+        };
+        "projects.canCreateNeedsControl": string | {
+            one: string;
+            other: string;
+        };
+        "projects.requireApproval": string | {
+            one: string;
+            other: string;
+        };
+        "projects.requireApprovalHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiry": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiryNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiryKeep": string | {
+            one: string;
+            other: string;
+        };
+        "projects.expiryDays": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review": string | {
+            one: string;
+            other: string;
+        };
+        "projects.reviewTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.back": string | {
+            one: string;
+            other: string;
+        };
+        "projects.signAndAttach": string | {
+            one: string;
+            other: string;
+        };
+        "projects.signAndSave": string | {
+            one: string;
+            other: string;
+        };
+        "projects.openDeviceSettings": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.who": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whoCount": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whatRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whatControl": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whatCreate": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.whereDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.filesNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.filesRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.filesWrite": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.trust": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.noAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.approvalOn": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.approvalOff": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.rules": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.control": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.oneOrg": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.expiry": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.noExpiry": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.unbound": string | {
+            one: string;
+            other: string;
+        };
+        "projects.review.reapprove": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.membersOf": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noMembersYet": string | {
+            one: string;
+            other: string;
+        };
+        "projects.approvalRequired": string | {
+            one: string;
+            other: string;
+        };
+        "projects.endsAt": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.owner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.live": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.pending": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.signer": string | {
+            one: string;
+            other: string;
+        };
+        "projects.memberState.none": string | {
+            one: string;
+            other: string;
+        };
+        "projects.approve": string | {
+            one: string;
+            other: string;
+        };
+        "projects.approveAll": string | {
+            one: string;
+            other: string;
+        };
+        "projects.cannotApprove": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.live": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.revoked": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.expired": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.closed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.status.disabled": string | {
+            one: string;
+            other: string;
+        };
+        "projects.ended": string | {
+            one: string;
+            other: string;
+        };
+        "projects.openProject": string | {
+            one: string;
+            other: string;
+        };
+        "projects.changeMenu": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detachMenu": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detach": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detachTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.detachBody": string | {
+            one: string;
+            other: string;
+        };
+        "projects.adminDetachTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.adminDetachBody": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceMissing": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceDifferent": string | {
+            one: string;
+            other: string;
+        };
+        "projects.deviceLeftover": string | {
+            one: string;
+            other: string;
+        };
+        "projects.install": string | {
+            one: string;
+            other: string;
+        };
+        "projects.removeFromDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkText": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkBranchRelay": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkBranchOther": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkSignedByFormer": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkFollow": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkFollowTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkFollowBody": string | {
+            one: string;
+            other: string;
+        };
+        "projects.forkNoEvidence": string | {
+            one: string;
+            other: string;
+        };
+        "projects.switcherVia": string | {
+            one: string;
+            other: string;
+        };
+        "projects.switcherProjects": string | {
+            one: string;
+            other: string;
+        };
+        "projects.switcherProjectsCount": string | {
+            one: string;
+            other: string;
+        };
+        "projects.throughProjects": string | {
+            one: string;
+            other: string;
+        };
+        "projects.via": string | {
+            one: string;
+            other: string;
+        };
+        "projects.ownedBy": string | {
+            one: string;
+            other: string;
+        };
+        "projects.yourDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.yourAccess": string | {
+            one: string;
+            other: string;
+        };
+        "projects.waitingForOwner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.pageLead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.devices": string | {
+            one: string;
+            other: string;
+        };
+        "projects.devicesHidden": string | {
+            one: string;
+            other: string;
+        };
+        "projects.noDevices": string | {
+            one: string;
+            other: string;
+        };
+        "projects.attachHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.manageOnDevice": string | {
+            one: string;
+            other: string;
+        };
+        "projects.manageMembers": string | {
+            one: string;
+            other: string;
+        };
+        "projects.projectMissing": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadBadgeMember": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadBadgeOwner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.notifyAdded": string | {
+            one: string;
+            other: string;
+        };
+        "projects.notifySelf": string | {
+            one: string;
+            other: string;
+        };
+        "projects.notifyApproval": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_update_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_in_other_org": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_fork": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_frozen": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.already_attached": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_limit": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_exists": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_revoked": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_wrong_owner": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_wrong_device": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.attachment_expired": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.roster_pin_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.roster_below_pin": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.owner_approval_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.certificate_unknown": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.certificate_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_offline": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.device_refused": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.deviceRefusedRolledBack": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.chain_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_closed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.project_closed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.project_member_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.browser_registration_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.owner_required": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.owner_key_changed": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.org_not_member": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.nothing_to_approve": string | {
+            one: string;
+            other: string;
+        };
+        "projects.error.nothing_to_attach": string | {
+            one: string;
+            other: string;
+        };
+        "projects.messaging": string | {
+            one: string;
+            other: string;
+        };
+        "projects.messagingLead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelsNone": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelBoth": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelSends": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelReceives": string | {
+            one: string;
+            other: string;
+        };
+        "projects.channelNoReplies": string | {
+            one: string;
+            other: string;
+        };
+        "projects.threadsHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.manageChannels": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailTitle": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailLead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailBadge": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailShort": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailFrom": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailVerified": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailUnverified": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailUnverifiedHint": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailUnread": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailRead": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailHandled": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailQuestion": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailResult": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailStatus": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailInReplyTo": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailReplyTo": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailCopyReplyTo": string | {
+            one: string;
+            other: string;
+        };
+        "projects.mailClose": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareOption": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareOptionHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareUnprotected": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareUpdateDevice": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareChecking": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareDetail": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.shareDetailYes": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.reviewOwnProfile": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.reviewYes": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.reviewNo": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.securityBoundary": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.stateActive": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.stateDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.stateKeyMismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.keyMismatchHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.created": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.lastUsed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.neverUsed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.conversations": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signIns": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInsNone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.homeGithubCli": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.homeSsh": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.size": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMenu": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteBody": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteBodyLive": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.delete": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleted": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.loadFailed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetup": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupLead": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupLinux": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupNone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.mySetupOffline": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMine": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMineTitle": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMineBody": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deleteMineConfirm": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.deletedMine": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInGemini": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInUnsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.signInUnavailable": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.unavailableTag": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.sshHint": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.githubTokenNote": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ghNotInstalled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.replaceKeyBody": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.statusUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipYours": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipNamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipSomeone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipTitleYours": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipTitleNamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.chipTitleSomeone": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerNotice": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.holderOnOwnerNotice": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDeleted": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyMismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.ownerNoticeUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDisabledUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyDeletedUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyMismatchUnnamed": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.readOnlyMineDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_launch_unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_harness_unsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_key_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_busy": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_enabled": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_not_found": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_required": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_host_unsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_connection_refused": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.profile_sign_in_unsupported": string | {
+            one: string;
+            other: string;
+        };
+        "profiles.error.device_unprotected": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.tab": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deviceTab": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sandbox": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deviceLabel": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.backToSandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.new": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.newTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.emptyAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.emptyMember": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.endedSection": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colName": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colState": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colSize": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.colProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.openMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.unassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupPending": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerOwner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerLineOnline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerLineOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noProvisionerShort": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noProvisionerAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noProvisionerMember": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.yourDevices": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.theProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisionerMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisionerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisionerBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.localAuthority": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateCreating": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateStopped": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateStarting": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateRunning": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateStopping": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateError": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateClosed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateDeleted": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stateTokenPending": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.preset.small": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.preset.medium": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.preset.large": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sizeLabel": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sizeNone": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionState": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionAssignment": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionSignIns": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sectionGit": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.start": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.starting": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stop": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.stopping": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuildMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuild": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuildTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.rebuildBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.delete": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closeMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.close": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closeBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.closedDataKept": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteDataMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteData": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteDataTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.deleteDataBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerOfflineAction": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.awaitingTokenAction": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.redeliverToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.provisionerLater": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.missingOnProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sendToProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.openDevicePage": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.assignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.newAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.createdBy": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.revision": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffs": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffsFrozen": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassignMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.activity": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.auditSystem": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.created": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.record": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.reassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.handoff_fork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.token_delivered": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.token_redelivered": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.deleted": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.enrolled": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.start": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.stop": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.rebuild": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.update": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.delete": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.state": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.audit.failed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signedIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signInNeeded": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signInUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noHarnesses": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.statusUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signInsAdminHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.needsSetupFirst": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sandboxOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubCli": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentity": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentitySet": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentityMissing": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitCredentials": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitNoCredentials": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repositoryCount": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credGithubCli": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credSsh": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credHelper": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.credSavedToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitName": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitEmail": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.gitIdentityInvalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.save": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.saved": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghActive": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghInactive": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghNone": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghSignIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.ghNotInstalled": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubTokenToggle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubHost": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.githubTokenNote": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.saveToken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sshTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sshNone": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.generateKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKeyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKeyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.replaceKeyBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.copyPublicKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.sshHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyLabel": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyFile": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyNote": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importingKey": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.keyImported": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyTooLarge": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyUnreadable": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importKeyUpdateDevice": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importReplaceBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importReplaceBodyUnknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscardTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscardBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.importDiscard": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repositoriesTruncated": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoUnreadable": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoNoUpstream": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoAheadBehind": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repoDirty": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupBanner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.awaitingSetup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.finishSetup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.finishingSetup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupProvisionerOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.setupSandboxOffline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reinstallTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reinstallBody": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reinstallConfirm": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.name": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.chooseAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.needsConfirmation": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.assigneeHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.size": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.projects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noOpenProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.accessIn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.accessView": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.accessWork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.canCreateThreads": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.canCreateNeedsWork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.requireApproval": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.image": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageInvalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndCreate": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.progress.relay": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.progress.sign": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.progress.provisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.createdWaiting": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.createdProvisionerLater": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.done": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassignTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.handOffHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.keepRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.keepRepositoriesWarning": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndReassign": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndHandOff": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.reassignedProvisionerLater": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.who": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.noProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectView": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectWork": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectWorkCreate": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.projectApproval": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.size": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.image": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.admins": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.setup": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.reassignWho": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.fresh": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.dropRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.keepRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.reassignAccess": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.handOffAccess": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designateWho": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designateAlwaysOn": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designatePurpose": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.designateReplaces": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.useForOrg": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.useForSandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.designateTitle": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.organization": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.alreadyProvisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.signAndDesignate": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.thisDevice": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.purposeTag": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.name_taken": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.assignee_unconfirmed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.reauthentication_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.signer_not_caller": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_device_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.attachment_exists": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_assignee_not_member": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_record_stale": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_record_conflict": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_handoffs_frozen": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_handoff_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_history_full": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.org_revoked": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_unassigned": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.device_update_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.device_in_other_org": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_stale": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.revocation_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_not_found": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_inactive": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_awaiting_token": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_provider_error": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_provider_error_detail": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_forbidden": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.enrollment_missing": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.connection_not_found": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.connection_not_for_sandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_in_use": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_device": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_exists": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_revocation_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.no_provisioner": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_untrusted": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.provisioner_offline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.not_assignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.handoff_target_unknown": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.encryption_required": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.ssh_key_exists": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.ssh_key_passphrase": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.enrollment_failed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_offline": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.account_missing": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.noShares": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.removeThroughSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.projectsHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.repositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.startFresh": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.startFreshHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageRepositories": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageRepositoriesHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.imageRepositoriesInvalid": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_image_not_allowed": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.rate_limited": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_image_not_in_record": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.error.sandbox_container": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.connectionManaged": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.cappedByConnection": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.workspaceInherited": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.previousAssignee": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.baseUnverified": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.baseNoProjects": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.baseSize": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profile": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileStandard": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileLocked": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileStandardHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.profileLockedHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.allowTun": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.allowTunHint": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.badgeStandard": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.badgeLocked": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.badgeTun": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.profileStandard": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.profileStandardTun": string | {
+            one: string;
+            other: string;
+        };
+        "sandboxes.review.profileLocked": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.title": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.lead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.waitingForYou": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.waitingCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.yourOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.allOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.orgPage": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.unavailable": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.roleAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.roleMember": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.viewer": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.contributor": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.you": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.someone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.aProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateFrozen": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateClosed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateDisabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateAwaitingGenesis": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabActivity": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.signing": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.signAgain": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revoke": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.genesisTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.genesisText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.genesisSign": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationTo": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitedBy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitedByAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationToAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.adminInviteConsent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.acceptedWaiting": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.decline": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.declineTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.declineBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenMember": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenOwners": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenLearnMore": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenNoGrants": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.frozenNoRoster": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pinMismatchTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pinRollbackText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pinMismatchText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.chainInvalidTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.chainInvalidText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closedTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closedText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.disabledTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.disabledText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pendingRevocationsTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.pendingRevocationsText": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.newProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.newProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.renameProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectName": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.create": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.rename": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.renameMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProjectMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closeProjectBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectClosed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.closedProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noProjectsAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.memberCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectMembersHidden": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectEmpty": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.roleIn": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.chooseMember": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.addMemberWho": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.newMemberRole": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.addToProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProjectMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProject": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProjectTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromProjectBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revocationPending": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.signerNotCurrent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.makeAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromOrgMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeFromOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminFromOrgTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeAdminFromOrgLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.whatTheyAdded": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.keepTheirMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.keepTheirMembersHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeTheirMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeTheirMembersHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.resignTheirRevocations": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeMemberTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.removeMemberBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.useNewKey": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.memberKeyChanged": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitations": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteWho": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitePlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteAs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invite": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.inviteSent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationSent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.invitationAccepted": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.approveLeadAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitation": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitationFor": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitationTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.cancelInvitationBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leave": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leaveTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leaveBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.leaveBodyAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activityLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noActivity": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.loadMore": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_enabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_genesis": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_revision": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.roster_fork": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_sent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_accepted": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_declined": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_cancelled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.invitation_approved": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_left": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.member_key_confirmed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_renamed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_self": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_role_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_resigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.project_member_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.revocation_stored": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_detached": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.attachment_approved": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.other": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.failed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.account_key_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.admin_not_member": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_member": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.genesis_signer_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.invitation_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.last_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.member_unconfirmed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.not_an_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_admin_required": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_awaiting_genesis": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_disabled": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_fork": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_frozen": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.project_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.project_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.project_name_taken": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.recipient_account_missing": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.revocation_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.roster_changed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.roster_pin_mismatch": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.roster_below_pin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.stale_certificate": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_signer_not_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.org_bad_signature": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.key_unverified": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.chain_invalid": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.not_admin_here": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.title": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.subtitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.search": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.create": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.createTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.createLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.name": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.firstAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.firstAdminPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.firstAdminNote": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.state": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.stateActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.atRevision": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.members": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.admins": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.membersCell": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.projects": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.invitations": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.revision": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.lastActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.created": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.empty": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.actionsFor": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.disable": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.enable": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.disableTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.disableBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.enableTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.enableBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgsAdmin.footnote": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelsTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelsLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelsMemberLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noChannels": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelProjectA": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelProjectB": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelDirection": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelBoth": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelOneWay": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelBothHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelOneWayHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelSigns": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openChannelSign": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelSummaryBoth": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelSummaryOneWay": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelBothShort": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelOneWayShort": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelRevoked": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelClosed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelNeedsTwo": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.channelSignerNotCurrent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannelMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannelTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannelBody": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.revokeChannel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.endedChannels": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.channel_exists": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.channel_limit": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.channel_same_project": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.adminInviteSent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_admin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.genesis_declined": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.admin_invitation_required": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.device_in_other_org": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.already_attached": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.sandbox_device": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.error.stale_policy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.tabSettings": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.stateActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.deviceCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projectCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevicesSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiMembersSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiProjectsSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitations": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitationsSub": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.noOrgsHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.openOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterNormal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.filterSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.searchPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.editCeilingTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.editCeilingMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.configurePolicyMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.configurePolicyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeMenu": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeBodyOwner": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeBodyAdmin": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.removeConfirm": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.typeDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.typeSandbox": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAllMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAllLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visProjectsLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visMembersLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visAssigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagControl": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagRead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagFilesRead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagFilesWrite": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagCreateThreads": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.tagTerminal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visUnconfigured": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.openDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerYou": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ownerOther": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.scopeLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.terminalWarning": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiDevicesNone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.kpiInvitationsNone": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminal": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalCeilingHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalBlockedByCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.allowTerminalNeedsControl": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.createBlockedByCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.chooseDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.noOwnedDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.initialVisibility": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.visibilityHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.defaultPermissions": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.ceilingSummary": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.selectMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overridesHeading": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overridesHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.addOverride": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overrideDeny": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.overrideCustom": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.savePolicy": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.saveDevice": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.saveCeiling": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.emptyTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.emptyHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.viaOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.throughOrgs": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.switcherViaOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.devices.signerNotCurrent": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.searchPlaceholder": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterAdmins": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.filterPending": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.inviteButton": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.inviteTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.pendingEmpty": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.statusKeyChanged": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.statusActive": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.members.adminInvitation": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.openPage": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.manageMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.hideMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.projects.channelCount": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterAll": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterMembers": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterDevices": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterSandboxes": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.filterProjects": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.activity.noMatches": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_added": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_policy_updated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.org_device_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_created": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_reassigned": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_closed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.sandbox_deleted": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.provisioner_designated": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.provisioner_removed": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.channel_opened": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.audit.channel_revoked": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.infoTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.infoLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.nameLabel": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.saveName": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.saved": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.provisionerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.provisionerLead": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.dangerTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.leaveDescription": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.leaveLastAdminHint": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrg": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgDescription": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgTitle": string | {
+            one: string;
+            other: string;
+        };
+        "orgs.settings.closeOrgBody": string | {
+            one: string;
+            other: string;
+        };
+        "plane.name": string;
+        "plane.description": string;
+        "plane.noDevice": string;
+        "plane.loading": string;
+        "plane.loadFailed": string;
+        "plane.importOffer": string;
+        "plane.importOfferRunning": string;
+        "plane.importButton": string;
+        "plane.importing": string;
+        "plane.importFailed": string;
+        "plane.importTitle": string;
+        "plane.importDescription": string;
+        "plane.import": string;
+        "plane.imported": string;
+        "plane.importedOff": string;
+        "plane.importSkipped": string;
+        "plane.sourceTitle": string;
+        "plane.source.apiRecommended": string;
+        "plane.source.api": string;
+        "plane.source.bridge": string;
+        "plane.source.apiHint": string;
+        "plane.source.bridgeHint": string;
+        "plane.connectionApi": string;
+        "plane.connectionBridge": string;
+        "plane.connectionUnavailable": string;
+        "plane.connectionHint": string;
+        "plane.workspace": string;
+        "plane.workspaceHint": string;
+        "plane.projects": string;
+        "plane.loadProjects": string;
+        "plane.loadingProjects": string;
+        "plane.projectsFailed": string;
+        "plane.projectsAll": string;
+        "plane.projectsSome": string;
+        "plane.apiPollSeconds": string;
+        "plane.apiPollSecondsHint": string;
+        "plane.apiRequestsPerMinute": string;
+        "plane.apiRequestsPerMinuteHint": string;
+        "plane.pollWaitSeconds": string;
+        "plane.pollWaitSecondsHint": string;
+        "plane.maxAttempts": string;
+        "plane.maxAttemptsHint": string;
+        "plane.rules": string;
+        "plane.addRule": string;
+        "plane.noRules": string;
+        "plane.ruleEnabled": string;
+        "plane.onceShort": string;
+        "plane.ruleInvalid": string;
+        "plane.editRule": string;
+        "plane.removeRule": string;
+        "plane.removeRuleTitle": string;
+        "plane.removeRuleDescription": string;
+        "plane.save": string;
+        "plane.saving": string;
+        "plane.saved": string;
+        "plane.saveFailed": string;
+        "plane.unsaved": string;
+        "plane.fixRules": string;
+        "plane.fixNumbers": string;
+        "plane.connect": string;
+        "plane.connectHint": string;
+        "plane.startFrom": string;
+        "plane.startFrom.keep": string;
+        "plane.startFrom.now": string;
+        "plane.startFrom.oldest": string;
+        "plane.startFrom.oldestApi": string;
+        "plane.connectButton": string;
+        "plane.connecting": string;
+        "plane.connectFailed": string;
+        "plane.saveFirst": string;
+        "plane.connected.now": string;
+        "plane.connected.keep": string;
+        "plane.connected.oldest": string;
+        "plane.event.created": string;
+        "plane.event.updated": string;
+        "plane.event.commented": string;
+        "plane.event.commentEdited": string;
+        "plane.mode.inbox": string;
+        "plane.mode.task": string;
+        "plane.mode.inboxHint": string;
+        "plane.mode.taskHint": string;
+        "plane.kind.status": string;
+        "plane.kind.result": string;
+        "plane.kind.question": string;
+        "plane.kind.task": string;
+        "plane.priority.urgent": string;
+        "plane.priority.high": string;
+        "plane.priority.medium": string;
+        "plane.priority.low": string;
+        "plane.priority.none": string;
+        "plane.stateGroup.backlog": string;
+        "plane.stateGroup.unstarted": string;
+        "plane.stateGroup.started": string;
+        "plane.stateGroup.completed": string;
+        "plane.stateGroup.cancelled": string;
+        "plane.stateGroup.triage": string;
+        "plane.origin.plane": string;
+        "plane.origin.slack": string;
+        "plane.origin.github": string;
+        "plane.rule.addTitle": string;
+        "plane.rule.editTitle": string;
+        "plane.rule.name": string;
+        "plane.rule.nameHint": string;
+        "plane.rule.enabled": string;
+        "plane.rule.events": string;
+        "plane.rule.fields": string;
+        "plane.rule.labelsAdded": string;
+        "plane.rule.assigneesAdded": string;
+        "plane.rule.conditions": string;
+        "plane.rule.conditionsHint": string;
+        "plane.rule.projects": string;
+        "plane.rule.labelsAny": string;
+        "plane.rule.labelsAll": string;
+        "plane.rule.labelsNone": string;
+        "plane.rule.priorities": string;
+        "plane.rule.stateGroups": string;
+        "plane.rule.assignees": string;
+        "plane.rule.creators": string;
+        "plane.rule.excludeActors": string;
+        "plane.rule.origins": string;
+        "plane.rule.originsHint": string;
+        "plane.rule.title": string;
+        "plane.rule.patternHint": string;
+        "plane.rule.description": string;
+        "plane.rule.comment": string;
+        "plane.rule.delivery": string;
+        "plane.rule.thread": string;
+        "plane.rule.threadHint": string;
+        "plane.rule.mode": string;
+        "plane.rule.kind": string;
+        "plane.rule.subject": string;
+        "plane.rule.subjectHint": string;
+        "plane.rule.body": string;
+        "plane.rule.bodyHint": string;
+        "plane.rule.once": string;
+        "plane.rule.onceHint": string;
+        "plane.rule.done": string;
+        "plane.rule.fixProblems": string;
+        "plane.cancel": string;
+        "plane.error.name": string;
+        "plane.error.duplicate": string;
+        "plane.error.events": string;
+        "plane.error.updatedNeedsEvent": string;
+        "plane.error.pattern": string;
+        "plane.error.patternLong": string;
+        "plane.error.origin": string;
+        "plane.error.thread": string;
+        "plane.error.taskKind": string;
+        "plane.error.templateLong": string;
+        "plane.error.freeTextInBody": string;
+        "plane.error.unknownPlaceholder": string;
+        "plane.status": string;
+        "plane.refresh": string;
+        "plane.statusFailed": string;
+        "plane.statusState": string;
+        "plane.state.polling": string;
+        "plane.state.backoff": string;
+        "plane.state.needsReauth": string;
+        "plane.state.notConfigured": string;
+        "plane.state.error": string;
+        "plane.state.off": string;
+        "plane.retryAt": string;
+        "plane.statusSource": string;
+        "plane.statusLastPoll": string;
+        "plane.lastPollFailed": string;
+        "plane.never": string;
+        "plane.statusCursor": string;
+        "plane.head": string;
+        "plane.retrying": string;
+        "plane.statusLastEvent": string;
+        "plane.noEvents": string;
+        "plane.statusBudget": string;
+        "plane.budget": string;
+        "plane.nextPoll": string;
+        "plane.rateLimited": string;
+        "plane.statusRules": string;
+        "plane.counts": string;
+        "plane.ruleDisabled": string;
+        "plane.ruleLastError": string;
+        "plane.recentErrors": string;
+        "plane.dryRun": string;
+        "plane.dryRunHint": string;
+        "plane.dryRunInput": string;
+        "plane.dryRunItem": string;
+        "plane.dryRunEvent": string;
+        "plane.dryRunIdentifier": string;
+        "plane.dryRunEventLabel": string;
+        "plane.dryRunBadJson": string;
+        "plane.dryRunBadIdentifier": string;
+        "plane.dryRunGo": string;
+        "plane.dryRunning": string;
+        "plane.dryRunFailed": string;
+        "plane.dryRunEventLine": string;
+        "plane.dryRunSource.input": string;
+        "plane.dryRunSource.cache": string;
+        "plane.dryRunSource.bridge": string;
+        "plane.dryRunSource.api": string;
+        "plane.dryRunNoRules": string;
+        "plane.dryRunWouldSend": string;
+        "plane.dryRunSkip": string;
+        "plane.dryRunNoMatch": string;
+        "plane.dryRunSubject": string;
+        "plane.dryRunCopy": string;
+        "plane.sweeping": string;
+        "plane.statusProjects": string;
+        "plane.projectsUnreadable": string;
+        "plane.queryTitle": string;
+        "plane.agentQuery": string;
+        "plane.agentQueryHint": string;
+        "plane.agentQueryNeedsApi": string;
+        "plane.indexReconcileMinutes": string;
+        "plane.indexReconcileMinutesHint": string;
+        "plane.statusIndex": string;
+        "plane.indexSummary": string;
+        "plane.indexBuilding": string;
+        "plane.indexFailed": string;
+        "plane.agentsCanQuery": string;
+        "plane.statusMe": string;
+        "plane.meUnknown": string;
+        "plane.event.slack.report": string;
+        "plane.rule.for": string;
+        "plane.rule.forWorkItems": string;
+        "plane.rule.forSlack": string;
+        "plane.rule.forWorkItemsHint": string;
+        "plane.rule.forSlackHint": string;
+        "plane.rule.slackChannels": string;
+        "plane.rule.slackChannelsHint": string;
+        "plane.rule.triggers": string;
+        "plane.rule.triggersHint": string;
+        "plane.trigger.bug": string;
+        "plane.trigger.feature": string;
+        "plane.trigger.followup": string;
+        "plane.trigger.bug_tag": string;
+        "plane.trigger.mention": string;
+        "plane.rule.slackBodyHint": string;
+        "plane.error.slackAlone": string;
+        "plane.error.channel": string;
+        "plane.error.trigger": string;
+        "plane.writeTitle": string;
+        "plane.agentCreate": string;
+        "plane.agentCreateHint": string;
+        "plane.writesUnavailable": string;
+        "plane.writeConnection": string;
+        "plane.writeConnectionHint": string;
+        "plane.rule.slackPrivate": string;
+        "plane.rule.slackPrivateAny": string;
+        "plane.rule.slackPrivateOnly": string;
+        "plane.rule.slackPublicOnly": string;
+        "plane.rule.slackPrivateHint": string;
+        "vscode.tab": string;
+        "vscode.tabDescription": string;
+        "vscode.title": string;
+        "vscode.securityNote": string;
+        "vscode.licenseIntro": string;
+        "vscode.licenseTerms": string;
+        "vscode.privacyStatement": string;
+        "vscode.acceptLicense": string;
+        "vscode.licenseAccepted": string;
+        "vscode.unsupported": string;
+        "vscode.olderDevice": string;
+        "vscode.install": string;
+        "vscode.installing": string;
+        "vscode.installFailed": string;
+        "vscode.update": string;
+        "vscode.remove": string;
+        "vscode.removeTitle": string;
+        "vscode.removeDescription": string;
+        "vscode.removeConfirm": string;
+        "vscode.version": string;
+        "vscode.checksum": string;
+        "vscode.checksumCopy": string;
+        "vscode.checksumNote": string;
+        "vscode.stateNotInstalled": string;
+        "vscode.stateSignedOut": string;
+        "vscode.stateStopped": string;
+        "vscode.stateStarting": string;
+        "vscode.stateRunning": string;
+        "vscode.stateError": string;
+        "vscode.signInGithub": string;
+        "vscode.signInMicrosoft": string;
+        "vscode.signInName": string;
+        "vscode.signInNoTerminal": string;
+        "vscode.signedInWith": string;
+        "vscode.signedInAccount": string;
+        "vscode.signOut": string;
+        "vscode.start": string;
+        "vscode.stop": string;
+        "vscode.startsWithSupervisor": string;
+        "vscode.openTunnel": string;
+        "vscode.openInVsCode": string;
+        "vscode.openInVsCodeTitle": string;
+        "workbench.gitOpen": "查看 Git 改动";
         "workbench.gitRefresh": "刷新 Git 状态";
-        "workbench.gitWorkingCopy": "工作副本";
-        "workbench.gitDetached": "分离的 HEAD";
-        "workbench.gitPrimary": "主工作副本";
-        "workbench.gitViewing": "正在查看此工作副本";
+        "workbench.gitWorkingCopy": "工作目录";
+        "workbench.gitDetached": "游离 HEAD";
+        "workbench.gitPrimary": "主工作目录";
+        "workbench.gitViewing": "正在查看此工作目录";
         "workbench.gitSourceCreated": "Pockymoe 创建";
-        "workbench.gitSourceAdopted": "已登记的现有 worktree";
+        "workbench.gitSourceAdopted": "已登记的现有工作目录";
         "workbench.gitSourceObserved": "从工具操作观测";
         "workbench.gitSourceConfigured": "配置的目录";
-        "workbench.gitRecentOperation": "最近操作位于主工作副本之外";
-        "workbench.gitViewOnly": "在此选择工作副本只会改变查看范围。";
-        "workbench.gitNoRepository": "此线程尚未关联 Git 工作副本。";
+        "workbench.gitRecentOperation": "最近操作位于主工作目录之外";
+        "workbench.gitViewOnly": "在此选择工作目录只会改变查看范围。";
+        "workbench.gitNoRepository": "此线程尚未关联 Git 工作目录。";
         "workbench.gitScope": "Git 查看范围";
-        "workbench.gitChanges": "更改";
+        "workbench.gitChanges": "改动";
         "workbench.gitCommitShown": "提交";
-        "workbench.gitLeaveCommit": "返回未暂存的更改";
-        "workbench.gitOpenCommit": "查看提交「{{subject}}」的更改";
+        "workbench.gitLeaveCommit": "返回未暂存的改动";
+        "workbench.gitOpenCommit": "查看提交「{{subject}}」的改动";
         "workbench.gitCommits": "提交";
         "workbench.gitDiffScope": "差异范围";
         "workbench.gitUnstaged": "未暂存";
         "workbench.gitStaged": "已暂存";
         "workbench.gitCompare": "比较";
-        "workbench.gitBase": "基准版本";
-        "workbench.gitChangedFiles": "更改的文件";
+        "workbench.gitBase": "基准分支";
+        "workbench.gitChangedFiles": "改动的文件";
         "workbench.gitFileStatus": "暂存区与工作目录状态";
         "workbench.gitAllFiles": "全部文件";
         "workbench.gitCopyPatch": "复制补丁";
-        "workbench.gitCopyCommit": "复制提交 ID";
+        "workbench.gitCopyCommit": "复制提交哈希";
         "workbench.gitCopyAbsolutePath": "复制绝对路径";
         "workbench.gitNoDiff": "此范围没有差异，未跟踪文件列在上方。";
-        "workbench.gitNoCommits": "此工作副本没有提交。";
+        "workbench.gitNoCommits": "此工作目录没有提交。";
         "workbench.gitTruncated": "结果已截断，可选择单个文件或缩小比较范围。";
         "workbench.gitPrevious": "上一页";
         "workbench.gitNext": "下一页";
@@ -17255,6 +32296,7 @@ declare const resources: {
         "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
         "workbench.closeTab": "关闭 {{title}}";
         "workbench.closeThisTab": "关闭标签";
+        "workbench.removeFromOpenThreads": "移出打开的线程";
         "workbench.closeOtherTabs": "关闭其他标签";
         "workbench.closeTabsToTheRight": "关闭右侧标签";
         "workbench.agentThreadsRunningShort": "智能体线程运行中";
@@ -17735,6 +32777,9 @@ declare const resources: {
         "workbench.closeFiles": "关闭文件";
         "workbench.closeInspector": "关闭{{name}}";
         "workbench.closeTools": "关闭工具";
+        "workbench.threadDock": "线程侧栏";
+        "workbench.threadDockWithViews": "线程侧栏（{{views}}）";
+        "workbench.threadDockAttention": "线程侧栏 · {{reason}}";
         "workbench.splitBack": "返回上一级";
         "workbench.splitClosePicker": "关闭线程选择器";
         "workbench.splitChooseThread": "选择并排显示的线程";
@@ -17755,7 +32800,12 @@ declare const resources: {
         "workbench.retryRunMode": "重试运行模式";
         "workbench.openCreatedThread": "打开线程";
         "workbench.deepseekHarness": "DeepSeek Harness";
-        "workbench.deepseekHarnessPluginDescription": "为 DeepSeek Harness 线程提供运行模式、DSH 插件、配置项、命令和 DSH 原生控制台。";
+        "workbench.webPanelOpening": "正在启动 {{panel}}…";
+        "workbench.webPanelUnavailable": "{{panel}} 不可用";
+        "workbench.webPanelNotInstalled": "这台设备还没有安装 {{panel}}。请在「设置 → 插件」里安装。";
+        "workbench.webPanelInstalling": "这台设备正在安装 {{panel}}，请稍后再试。";
+        "workbench.webPanelDisabled": "这个线程关闭了 {{panel}}。";
+        "workbench.webPanelNeedsRelay": "{{panel}} 要经 Relay 的预览网关打开，这台设备没有。";
         "workbench.deepseekHarnessNotRunning": "本线程的 DSH 会话尚未运行。";
         "workbench.terminalNew": "新建终端";
         "workbench.terminalSplit": "拆分终端";
@@ -17790,6 +32840,27 @@ declare const resources: {
         "workbench.terminalDisconnected": "已断开";
         "workbench.terminalReconnect": "重新连接";
         "workbench.terminalStatusConnected": "已连接";
+        "workbench.terminalDetails": "详情";
+        "workbench.terminalDetailsTitle": "终端详情";
+        "workbench.terminalDetailsStatus": "状态";
+        "workbench.terminalDetailsSize": "尺寸";
+        "workbench.terminalDetailsCwd": "工作目录";
+        "workbench.terminalDetailsShellId": "会话 ID";
+        "workbench.terminalDetailsCopyId": "复制会话 ID";
+        "workbench.terminalDetailsOutputHeading": "输出计数";
+        "workbench.terminalDetailsCopyReport": "复制详情";
+        "workbench.terminalDetailsPtyRead": "PTY 读取";
+        "workbench.terminalDetailsDelivered": "已送达浏览器";
+        "workbench.terminalDetailsDeliveredSplit": "实时 {{value1}} · 回放 {{value2}}";
+        "workbench.terminalDetailsChunks": {
+            readonly one: "{{count}} 块";
+            readonly other: "{{count}} 块";
+        };
+        "workbench.terminalDetailsReplayBuffer": "回放缓冲";
+        "workbench.terminalDetailsTrimmed": "已截断";
+        "workbench.terminalDetailsLagged": "积压丢弃";
+        "workbench.terminalDetailsAttachments": "连接次数";
+        "workbench.terminalDetailsUnavailable": "不可用";
         'workbench.subagentCreated': "创建于";
         'workbench.subagentUpdated': "更新于";
         'workbench.subagentLoadEarlier': "加载更早记录";
@@ -17822,6 +32893,7 @@ declare const resources: {
         "workbench.pinnedThreads": "固定的对话";
         "workbench.shortcutMoved": "{{title}} 已移到第 {{position}} 位，共 {{count}} 个";
         "workbench.allWorkspaces": "所有工作区";
+        "workbench.manageDevices": "设备管理";
         "workbench.threadMap": "线程地图";
         "workbench.threadMapThisDevice": "本机";
         "workbench.threadMapAll": "所有设备";
@@ -17915,11 +32987,78 @@ declare const resources: {
         "workbench.firstPrompt": "首条提示词（可选）";
         "workbench.firstPromptPlaceholder": "写下第一条提示词，创建后立即发送；也可以留空";
         "workbench.createAndSend": "创建并发送";
+        "workbench.openingThread": "正在打开…";
+        "workbench.openingThreadTitle": "正在打开 {{title}}…";
+        "workbench.sideChat": "侧边对话";
+        "workbench.quickAsk": "顺便问";
+        "workbench.quickAskNote": "用这个线程的上下文回答，不加入对话";
+        "workbench.quickAskPlaceholder": "就这段问点什么…";
+        "workbench.quickAskFollowUp": "接着问…";
+        "workbench.quickAskSend": "发送";
+        "workbench.quickAskAnswering": "正在回答…";
+        "workbench.quickAskFailed": "没有回答";
+        "workbench.quickAskRetry": "重试";
+        "workbench.quickAskToSideChat": "转成侧边对话";
+        "workbench.quickAskToSideChatHint": "在侧边对话里接着聊，这些问答会带过去";
+        "workbench.quickAskClose": "关闭顺便问";
+        "workbench.quickAskNoTools": "模型想用工具查一下，但顺便问不能用工具。可以转成侧边对话接着问。";
+        "workbench.quickAskQuoted": "引用的内容";
+        "workbench.quickAskCopy": "复制回答";
+        "workbench.quickAskConversation": "顺便问的问答";
+        "workbench.quickAskConversations": "问答";
+        "workbench.quickAskNew": "新建问答";
+        "workbench.quickAskUntitled": "问答 {{count}}";
+        "workbench.quickAskMenu": "问答操作";
+        "workbench.quickAskRename": "重命名…";
+        "workbench.quickAskRenameLabel": "问答名称";
+        "workbench.quickAskCloseConversation": "关闭问答";
+        "workbench.quickAskCloseTitle": "关闭这个问答？";
+        "workbench.quickAskCloseBody": "「{{title}}」里的 {{count}} 组问答会被删除，无法恢复。";
+        "workbench.quickAskCloseConfirm": "关闭并删除";
+        "workbench.quickAskClearAll": "全部清除…";
+        "workbench.quickAskClearTitle": "清除这个线程的所有顺便问？";
+        "workbench.quickAskClearBody": "{{count}} 个问答及其中的问题和回答都会被删除，无法恢复。";
+        "workbench.quickAskClear": "全部清除";
+        "workbench.quickAskStop": "停止";
+        "workbench.quickAskStopped": "已停止";
+        "workbench.quickAskStarting": "正在启动…";
+        "workbench.quickAskThinking": "正在思考…";
+        "workbench.quickAskUnfinished": "没有答完";
+        "workbench.quickAskWait": "等这个回答结束，或先停止它";
+        "workbench.quickAskVia": "经 {{upstream}}";
+        "workbench.quickAskSeconds": "{{seconds}} 秒";
+        "workbench.quickAskCached": "缓存 {{percent}}%";
+        "workbench.quickAskUsage": "提示 {{input}} tokens，其中缓存 {{cached}} · 回答 {{output}} tokens";
+        "workbench.quickAskAnsweredBy": "回答来自 {{who}}";
+        "workbench.quickAskErrorModel": "模型服务返回了错误";
+        "workbench.quickAskErrorTimeout": "超时没有回答";
+        "workbench.quickAskErrorInterrupted": "设备重启，回答中断";
+        "workbench.quickAskErrorUnsupported": "这个线程现在不能顺便问";
+        "workbench.quickAskErrorStart": "Harness 没能启动";
+        "workbench.quickAskErrorExited": "Harness 没答完就退出了";
+        "workbench.quickAskErrorOther": "没有回答";
+        "workbench.quickAskLoadFailed": "顺便问读取失败";
+        "workbench.quickAskOpen": "打开顺便问";
+        "workbench.quickAskCount": "顺便问 · {{count}}";
+        "workbench.quickAskAnsweringNow": "顺便问正在回答";
+        "workbench.quickAskNewAnswer": "顺便问有新回答";
+        "workbench.quickAskFailedNow": "有个顺便问失败了";
+        "workbench.sideChats": "侧边对话";
+        "workbench.sideChatsCount": "侧边对话 · {{count}}";
+        "workbench.askInSideChat": "在侧边对话中提问";
+        "workbench.sideChatForking": "正在分叉对话…";
+        "workbench.sideChatHandoff": "这个 harness 无法分叉原对话，侧边对话从对话文本接着聊。";
+        "workbench.sideChatUnavailable": "侧边对话不可用";
+        "workbench.sideChatNotAsked": "还没有提问";
+        "workbench.sideChatDelete": "删除侧边对话";
+        "workbench.sideChatDeleteTitle": "删除这个侧边对话？";
+        "workbench.sideChatDeleteBody": "将删除「{{title}}」及其消息，主线程不受影响。";
+        "workbench.sideChatClose": "关闭侧边对话";
+        "workbench.newThreadNotAllowed": "此共享不允许新建线程。";
+        "workbench.noDeviceForNewThread": "目前没有可以新建线程的设备。";
+        "workbench.chooseADevice": "选择设备";
         "sharing.stopSharingConfirm": "停止与 {{name}} 共享 {{device}}？对方将失去这项访问权限。";
         "sharing.stopSharing": "停止共享";
-        "sharing.codeDisagrees": "不一致";
-        "sharing.codeAgrees": "一致，确认";
-        "sharing.confirmCodeWith": "请和 {{name}} 确认，对方看到的安全码与这里一致";
         "sharing.open": "打开";
         "sharing.supervisorOfflineReconnectTheDeviceToOpen": "Supervisor 离线，请重新连接设备后打开";
         "sharing.supervisorStatusUnavailable": "Supervisor 状态不可用";
@@ -17957,8 +33096,18 @@ declare const resources: {
         "sharing.turn": "轮次";
         "sharing.noPromptText": "无提示词文字";
         "sharing.keepUpdatedWithNewTurns": "随新轮次更新";
-        "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "未来轮次也会自动发布，即使关闭此页面。未选择的早期轮次仍保持私密。";
-        "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，后续消息不会出现在此链接中。";
+        "sharing.alsoPublishesFutureTurnsAutomaticallyEvenAfter": "关闭页面后仍会自动发布未来轮次，未选的早期轮次保持私密。创建后，可手动同步回答里的工作区图片。";
+        "sharing.syncImages": "同步图片";
+        "sharing.checkingImages": "正在检查图片…";
+        "sharing.syncImagesConfirm": "将以下文件的当前副本分享给所有持有此链接的人，并替换之前的图片副本。新图片需再次同步。";
+        "sharing.publishImages": "分享图片";
+        "sharing.noWorkspaceImages": "当前分享的回答中没有可同步的工作区图片。";
+        "sharing.noImagesRead": "未能读取图片。请检查设备连接、文件位置和 10 MiB 大小限制。原链接未变。";
+        "sharing.imagesSynced": {
+            readonly one: "已同步 {{count}} 张图片，原链接可直接查看。";
+            readonly other: "已同步 {{count}} 张图片，原链接可直接查看。";
+        };
+        "sharing.saveAFixedSnapshotLaterMessagesWill": "保存固定快照，包含回答里展示和链接的工作区图片。后续消息不会出现在此链接中。";
         "sharing.creatingLink": "正在创建链接…";
         "sharing.createCopyLink": "创建并复制链接";
         "sharing.readOnlyLinkCopied": "已复制只读链接";
@@ -17973,6 +33122,10 @@ declare const resources: {
         "sharing.theTranscriptIsTooLargeToShare": "对话记录过大，无法共享。请导出所选轮次。";
         "sharing.oneOrMoreSelectedTurnsAreNo": "一个或多个所选轮次已不可用。";
         "sharing.attachmentsExceedThe10MBPublicSnapshot": "附件超过公开快照 10 MB 的限制。";
+        "sharing.imagesLeftOut": {
+            readonly one: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
+            readonly other: "{{count}} 张图片未能加入，仅保留文字说明或文件名。";
+        };
         "sharing.anExportFontOrStyleResourceCould": "无法加载导出字体或样式资源。";
         "sharing.thisShareLinkIsUnavailableOrHas": "此共享链接不可用或已被撤销。";
         "sharing.unableToLoadThisSharedThread": "无法加载此共享线程。";
@@ -18028,6 +33181,10 @@ declare const resources: {
         "sharing.updated": " · 更新于 {{value1}}";
         "sharing.theDeviceIsUnavailableShowingTheLast": "设备不可用，显示上次发布的版本。";
         "sharing.turnSummary": "轮次摘要";
+        "sharing.notes": {
+            readonly one: "{{count}} 条说明";
+            readonly other: "{{count}} 条说明";
+        };
         "sharing.thread": "线程";
         "sharing.noTime": "无时间";
         "sharing.latest3": "最近 3 个";
@@ -18077,10 +33234,9 @@ declare const resources: {
         "sharing.recipientTofu": "所有者账户密钥按首次使用信任，设备证书已通过该密钥验证。请与所有者核对邀请以获得更强的验证。";
         "sharing.granteeConnectionPinned": "加密共享连接 · 邀请的所有者账户已验证";
         "sharing.granteeConnectionTofu": "加密共享连接 · 所有者账户按首次使用信任";
-        "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}\n账户密钥安全码：{{value6}}";
+        "sharing.reviewGrant": "签名前请核对将授权的完整信息。设备：{{value1}}\n范围与目标：{{value2}}\n访问权限：{{value3}}\n到期时间：{{value4}}\n接收人：{{value5}}";
         "sharing.noExpiry": "永不过期";
         "sharing.signReviewed": "确认后将签署以上权限。";
-        "sharing.acknowledgeUnverified": "接收人尚未验证。我理解此账户密钥可能属于他人，并仍希望签署以上权限。";
         "sharing.signCancelled": "已取消授权签名，设备权限未变更。";
         "sharing.rowAltered": "中继返回的权限与你的选择不符，未签署设备授权。";
         "sharing.confirmInviteHelp": "接受前，请与所有者核对设备和所有者账户密钥。设备证书必须通过该账户密钥验证。已验证的本账户设备证书优先于邀请固定的密钥。";
@@ -18090,17 +33246,14 @@ declare const resources: {
         "sharing.reviewGrantTitle": "核对设备授权";
         "sharing.protectedOnline": "受保护设备必须在线才能创建、更新或撤销共享访问。请重新连接设备并登录账户。";
         "sharing.recipientNeedsAccount": "接收人必须先完成账户安全设置，受保护设备才能接受此共享。";
-        "sharing.accountNotConfigured": "完成账户安全设置后即可查看安全码。";
         "sharing.inviteOwnerKey": "所有者账户密钥：{{value1}}";
-        "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥或接收人的安全码。";
+        "sharing.accountKeyMismatch": "账户密钥与其公钥或此浏览器保存的身份不符。请通过其他渠道核对所有者账户密钥。";
         "sharing.deviceCertificateInvalid": "受保护设备的证书缺失或无效。请重新连接设备，并联系所有者检查设备保护后再继续。";
         "sharing.reviewDifference": "修改前（设备当前授权）：{{value1}}\n修改后（对话框中的权限）：{{value2}}";
         "sharing.dialogIncomplete": "编辑对话框未提供完整的权限和目标。请重新打开对话框后再签名。";
         "sharing.reviewChanges": "变更字段（修改前 → 修改后）：{{value1}}";
         "sharing.reviewLead": "允许 {{recipient}} 使用 {{device}}";
         "sharing.reviewRecipient": "接收人";
-        "sharing.reviewVerified": "已验证";
-        "sharing.reviewUnverified": "未验证";
         "sharing.reviewDevice": "设备";
         "sharing.reviewScope": "范围";
         "sharing.scopeAllWorkspaces": "整台设备，所有工作区";
@@ -18116,8 +33269,6 @@ declare const resources: {
         "sharing.allowed": "允许";
         "sharing.notAllowed": "不允许";
         "sharing.reviewExpiry": "到期";
-        "sharing.reviewSafetyCode": "安全码";
-        "sharing.reviewSafetyCodeHint": "确认接收人看到的安全码与此一致。";
         "sharing.reviewChangesTitle": "变更";
         "sharing.reviewTechnical": "签名内容（技术详情）";
         "sharing.signAndShare": "签署并共享";
@@ -18137,7 +33288,7 @@ declare const resources: {
         "sharing.shareWorkspace": "共享工作区";
         "sharing.shareThread": "共享线程";
         "sharing.noTerminalForShares": "共享对象无法使用终端。";
-        "sharing.pageTabs": "设备与共享";
+        "sharing.pageTabs": "设备、共享与组织";
         "sharing.tabSharing": "共享";
         "sharing.toReview": "{{count}} 待处理";
         "sharing.direction": "方向";
@@ -18177,7 +33328,6 @@ declare const resources: {
         "sharing.attentionMissing": "无法打开：设备上未签名";
         "sharing.attentionDifferent": "设备上仍是旧权限";
         "sharing.attentionChanged": "对方账号密钥已更换";
-        "sharing.attentionUnverified": "安全码未核对";
         "sharing.sharedCountPeople": "{{count}} 项 · {{people}} 人";
         "sharing.peopleWhoShared": "与你共享的人";
         "sharing.peopleIShareWith": "你共享给的人";
@@ -18192,57 +33342,30 @@ declare const resources: {
         "sharing.leaveDescription": "你将不再能访问 {{owner}} 共享给你的{{scope}}「{{name}}」。之后如需再次访问，需要 {{owner}} 重新共享。";
         "sharing.leaving": "正在放弃…";
         "sharing.unableToLeave": "无法放弃这项共享。";
-        "sharing.attentionPending": "等待安全码";
-        "sharing.statePendingTitle": "等待 {{name}} 的安全码";
-        "sharing.statePendingText": "{{name}} 现在还打不开。对方打开时，Pockymoe 会显示对方的安全码。请通过可信渠道核对下面的代码，再确认一致。";
-        "sharing.statePendingNoAccount": "{{name}} 还没有完成账号安全设置，所以还没有安全码。对方登录并设置密码后，打开这个共享就能看到安全码。";
         "sharing.stateMissingTitle": "{{name}} 现在打不开";
         "sharing.stateMissingText": "{{device}} 受保护，只接受你为它签名的共享。这个共享在设备上还没有签名，例如它是在设备受保护之前共享的。";
         "sharing.stateDifferentTitle": "{{device}} 上仍是旧权限";
         "sharing.stateDifferentText": "在你签名当前权限之前，{{name}} 仍按你之前签名的权限访问。";
         "sharing.stateChangedTitle": "{{name}} 的账号密钥已更换";
-        "sharing.stateChangedText": "{{name}} 重置了账号，或者 relay 替换了他的密钥。核对他的新安全码并重新签名之前，{{device}} 会拒绝他。";
-        "sharing.stateUnverifiedTitle": "安全码未核对";
-        "sharing.stateUnverifiedText": "{{name}} 已经可以打开。请通过可信渠道核对下面的代码与对方看到的一致，确认这个账号确实是对方的。";
-        "sharing.stateVerified": "安全码已核对";
+        "sharing.stateChangedText": "{{name}} 重新开始了账号。你为新密钥签名之前，{{device}} 会拒绝对方。";
         "sharing.stateNoAccount": "{{name}} 还没有完成账号安全设置，受保护的设备暂时无法接受这个共享。";
-        "sharing.approveWithCode": "核对并批准";
-        "sharing.checkCode": "核对安全码";
+        "sharing.signFailed": "无法为这个共享签名。";
+        "sharing.acceptedOpening": "已接受，正在打开…";
         "sharing.signOntoDevice": "签名到设备";
         "sharing.signCurrentPermissions": "签名当前权限";
-        "sharing.approveWithoutCode": "不核对直接批准";
-        "sharing.codeMismatch": "这个安全码与 {{name}} 看到的不一致。对方的密钥可能被替换了：不要确认，并停止共享。";
-        "sharing.codeChecked": "安全码一致";
-        "sharing.checkOffHint": "可以在账号设置里关闭这项核对。";
-        "sharing.approveFailed": "无法批准这个共享。";
-        "sharing.incomingPending": "等待 {{name}} 确认";
-        "sharing.showMyCode": "查看我的安全码";
-        "sharing.incomingPendingText": "{{name}} 确认你的安全码之后，你才能打开。";
-        "sharing.pendingPageTitle": "等待 {{name}} 确认";
         "sharing.pendingWhatThread": "{{owner}} 把 {{device}} 上的线程“{{title}}”共享给了你。";
         "sharing.pendingWhatWorkspace": "{{owner}} 把 {{device}} 上的工作区“{{title}}”共享给了你。";
         "sharing.pendingWhatDevice": "{{owner}} 把设备 {{device}} 共享给了你。";
-        "sharing.pendingYourCode": "你的安全码";
-        "sharing.pendingExplain": "打开之前，{{owner}} 需要确认这个安全码。请通过其他方式发给 {{owner}}：聊天、邮件或当面告诉他。";
-        "sharing.pendingWaiting": "{{owner}} 确认后，这个页面会自动打开共享。";
-        "sharing.pendingShareCode": "发送安全码";
-        "sharing.pendingShareText": "我的 Pockymoe 安全码：{{code}}";
-        "sharing.pendingConfirmed": "已确认，正在打开…";
         "sharing.pendingGone": "这个共享已不可用，{{owner}} 可能已撤销。";
-        "sharing.pendingNoAccount": "你还没有安全码。请先在账号设置里完成账号安全设置。";
         "sharing.pendingBack": "返回共享";
         "sharing.pendingSomeone": "所有者";
-        "sharing.settingsTitle": "共享";
-        "sharing.settingsDescription": "你共享的人如何获得访问权限。";
-        "sharing.requireCodeLabel": "共享给他人时要求核对安全码";
-        "sharing.requireCodeHint": "共享生效前，请通过可信渠道和对方核对显示的安全码，并确认一致。";
-        "sharing.requireCodeOffHint": "关闭后，新的共享立即生效。开启时创建、仍在等待的共享，要等你批准后才生效。";
-        "sharing.settingSaved": "已保存";
-        "sharing.settingSaveFailed": "无法保存这项设置。";
-        "sharing.settingLoadFailed": "无法读取你的共享设置。";
-        "sharing.yourSafetyCodeHint": "别人共享给你时会向你要这个安全码。如果你用新的账号密钥重新开始，安全码会改变。";
-        "sharing.copyCode": "复制安全码";
         "sharing.orphanGrant": "与 {{name}} 的共享已结束，但 {{device}} 上仍保留他的签名授权。";
+        "sharing.stateWaitingAcceptTitle": "等待 {{name}} 接受";
+        "sharing.stateWaitingAcceptText": "{{name}} 尚未接受此共享邀请。在对方于收件箱接受之前，访问权限不会生效。";
+        "sharing.attentionWaitingAccept": "等待对方接受";
+        "sharing.invitationPendingText": "{{name}} 邀请了你。接受邀请后，这项共享才会开始。";
+        "sharing.invitationPageTitle": "{{name}} 邀请了你";
+        "sharing.invitationExplain": "接受之前不会向你共享任何内容。拒绝后，对方会看到你已拒绝。";
         "settings.referencePricesAccount": "使用 LiteLLM 官方参考价。自定义价格适用于账号下所有设备，历史估算随价格更新。";
         "settings.referencePricesLocal": "参考价格保存在当前设备，历史估算随价格更新。";
         "settings.pricesSyncedAt": "价格上次同步：{{value1}}";
@@ -18394,6 +33517,11 @@ declare const resources: {
         'settings.connProtocolOpenAIResponses': "OpenAI Responses";
         'settings.connProtocolAnthropic': "Anthropic Messages";
         'settings.connProtocolGemini': "Gemini";
+        "settings.connProtocolPlaneApi": "Plane API";
+        "settings.connProtocolPlaneFeed": "Plane bridge feed";
+        "settings.connPlaneApiKey": "API 密钥";
+        "settings.connPlaneFeedToken": "Feed 令牌";
+        "settings.connPlaneHint": "供 Plane 插件使用：没有模型，不会被 Harness 或智能体使用。";
         'settings.connBaseUrl': "Base URL";
         'settings.connApiKey': "API 密钥";
         'settings.connApiKeyKeep': "留空则保留已保存的密钥";
@@ -18403,6 +33531,12 @@ declare const resources: {
         'settings.connAuthBearer': "Bearer 令牌";
         'settings.connModel': "默认模型";
         'settings.connModelPlaceholder': "模型 ID";
+        'settings.connModelAcceptsImages': "支持图片输入";
+        'settings.connModelImagesFromCatalog': "默认来自目录";
+        'settings.connModelImagesCustom': "已手动设置";
+        'settings.connModelImagesHint': "当该模型支持图片但上游或模型目录未标明时开启。";
+        'settings.connModelCapabilitiesCount': "各模型图片支持（{{count}}）";
+        'settings.connModelFilterPlaceholder': "筛选模型…";
         'settings.connFindModels': "查找模型";
         'settings.connRefreshModels': "刷新模型";
         'settings.connChooseModel': "选择已发现的模型";
@@ -18645,9 +33779,17 @@ declare const resources: {
         'settings.dshCommandDone': "/{{value1}} 已完成。";
         'settings.dshThreadControl': "由线程控件管理";
         'settings.dshInConsole': "在原生控制台中使用";
-        'settings.dshConsole': "DSH 原生控制台";
-        'settings.dshConsoleNotice': "在新标签页打开本线程 DSH 进程自带的 Web 界面，包含 DSH 插件提供的界面和 DSH 自己的编辑器。对话请继续在这里进行；从控制台发出的消息不会记录到本线程。";
+        'settings.dshConsole': "DeepSeek Harness 控制台";
+        'settings.dshConsoleNotice': "在 Pockymoe 内直接打开 DSH 自带的 Web 控制台，可使用插件自带界面、插件设置与运行模式编辑器。对话请继续在这里进行；从控制台发出的消息不会记录到本线程。";
         'settings.dshOpenConsole': "打开控制台";
+        'settings.dshConsoleTitle': "DeepSeek Harness 控制台";
+        'settings.dshConsoleClose': "关闭控制台";
+        'settings.dshConsoleReload': "重新加载控制台";
+        'settings.dshConsoleOpenNewTab': "在新标签页打开";
+        'settings.dshConsoleOpening': "正在启动 DeepSeek Harness 控制台…";
+        'settings.dshConsoleUnavailable': "DeepSeek Harness 控制台不可用。";
+        'settings.dshConsoleSettingsHint': "打开 DSH 自带控制台以配置插件、详细设置和运行模式。";
+        'settings.dshConsoleManageHint': "请在上方 DSH 控制台中管理插件、功能包、模型提供方与详细设置。";
         'settings.dshConsoleLoopbackOnly': "DSH 控制台只监听设备的回环地址。请在设备本机（localhost）或通过 Pockymoe Relay 打开 Pockymoe。";
         'settings.dshFeedbackNotice': "会把你的文字和本会话的历史发送给 DeepSeek，除非本设备关闭了 DSH 遥测（DSH_TELEMETRY_DISABLED）。";
         'settings.dshFeedbackSend': "发送";
@@ -18688,6 +33830,19 @@ declare const resources: {
         'settings.upstreamsResponses': "Responses";
         'settings.dshRunModeBroken': "{{value1}}（不可用：{{value2}}）";
         'settings.dshRunModeBrokenUnknown': "DSH 报告无法加载";
+        'settings.dshVersionNewerShort': "当前 DSH {{value1}} 高于此桥接已验证的版本范围。";
+        'settings.dshVersionNewer': "当前 DSH {{value1}} 高于此 Pockymoe 桥接已验证的版本范围（{{value2}}）。更新 Pockymoe 前，部分 DSH 控件可能不可用。";
+        'settings.dshVersionDetail': "已安装 DSH {{value1}} · 已验证 {{value2}} · 网关协议 {{value3}}";
+        'settings.dshRunModesLoadFailed': "运行模式当前不可用。";
+        'settings.dshCommandsUnavailable': "会话命令当前不可用。";
+        'settings.dshPluginsUnavailable': "插件开关当前不可用；下面仅显示已加载的模块。";
+        'settings.dshBundlesUnavailable': "功能包列表当前不可用。";
+        'settings.dshProvidersUnavailable': "模型提供方列表当前不可用。";
+        'settings.dshPermissionsUnavailable': "权限预设当前不可用。";
+        'settings.dshBridgeErrorPeer': "DSH 拒绝了桥接请求，因为其网关接口约定已变化。请更新 Pockymoe 以适配当前 DSH 版本。";
+        'settings.dshBridgeErrorDenied': "DSH 拒绝了此桥接请求的权限。";
+        'settings.dshBridgeErrorUnavailable': "当前 DSH 版本或配置未提供此服务。";
+        'settings.dshBridgeErrorGeneric': "DSH 未能响应该桥接请求。";
         'settings.resourcesTab': "资源";
         'settings.resourcesMemory': "运行内存";
         'settings.resourcesDisk': "磁盘";
@@ -18750,7 +33905,6 @@ declare const resources: {
         'settings.storageWhatTruncate': "命令超出前 {{chars}} 字符的部分";
         'settings.storageWhatRemove': "命令本身";
         'settings.storageWhatDiffs': "修改 diff";
-        'settings.storageWhatJoin': "、";
         'settings.storageJobDedupe': "正在去掉重复存储的命令 {{done}} / {{total}}…";
         'settings.storageThreadActions': "清理「{{title}}」";
         'settings.storageThreadOutput': "清除命令输出";
@@ -18799,6 +33953,30 @@ declare const resources: {
         "settings.installedLoading": "正在检查…";
         "settings.installedStatusFailed": "读取状态失败";
         "settings.installedReadOnly": "这里只显示状态，连接由插件自己管理。";
+        "vscodeServer.name": "VS Code";
+        "vscodeServer.description": "在线程的停靠栏里打开 openvscode-server，定位到线程的工作目录。仅电脑。";
+        "vscodeServer.state": "状态";
+        "vscodeServer.state.notInstalled": "未安装";
+        "vscodeServer.state.installing": "正在安装…";
+        "vscodeServer.state.stopped": "已安装，未运行";
+        "vscodeServer.state.running": "运行中";
+        "vscodeServer.state.error": "失败";
+        "vscodeServer.stateFailed": "读不到状态";
+        "vscodeServer.version": "openvscode-server {{version}}（MIT），扩展来自 Open VSX。";
+        "vscodeServer.install": "安装";
+        "vscodeServer.retry": "重新安装";
+        "vscodeServer.remove": "移除";
+        "vscodeServer.removeTitle": "从这台设备移除 VS Code？";
+        "vscodeServer.removeDescription": "会停止 VS Code，并从这台设备删除 openvscode-server 及其设置和扩展。你的文件不受影响。";
+        "vscodeServer.actionFailed": "操作没有成功";
+        "vscodeServer.idleMinutes": "空闲多久后停止（分钟）";
+        "vscodeServer.idleMinutesHint": "没有打开的面板超过这么久，VS Code 就会停止；再打开面板时重新启动。";
+        "vscodeServer.loadFailed": "读不到设置";
+        "vscodeServer.save": "保存";
+        "vscodeServer.saved": "已保存";
+        "vscodeServer.saveFailed": "没有保存";
+        "vscodeServer.resources": "每个打开的 VS Code 窗口在这台设备上约占 0.5–1 GB 内存。";
+        "vscodeServer.access": "VS Code 以这台设备的用户身份运行，带终端。只有设备的主人能打开这个面板；线程共享的对象即使有控制权也打不开。";
         "settings.installedRuns": "最近运行";
         "settings.installedNoRuns": "还没有运行记录";
         "settings.installedDetails": "详情";
@@ -18823,10 +34001,39 @@ declare const resources: {
         "settings.deviceScope": "这些设置作用的设备";
         "settings.deviceScopeChoose": "这些设置属于某一台设备。请选择要管理的设备。";
         "settings.deviceScopeNone": "还没有可管理的设备。";
+        "settings.deviceSettingsTitle": "设备设置";
         "settings.deviceSettingsLink": "设备设置 · {{device}}";
-        "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。设备的设置在它的设备页。";
+        "settings.openDevicePage": "在设备页打开";
+        "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
+        "settings.outsideAgents.title": "外部智能体";
+        "settings.outsideAgents.allow": "允许";
+        "settings.outsideAgents.deny": "拒绝";
+        "settings.outsideAgents.read": "只读";
+        "settings.outsideAgents.supervised": "需审批";
+        "settings.outsideAgents.full": "完整访问";
+        "settings.outsideAgents.workspaces": "工作区";
+        "settings.outsideAgents.all": "所有工作区";
+        "settings.outsideAgents.clients": "已连接的客户端";
+        "settings.outsideAgents.calls": "最近调用";
+        "settings.outsideAgents.revoke": "撤销";
+        "settings.outsideAgents.refresh": "刷新";
+        "settings.outsideAgents.lastUse": "最后使用";
+        "settings.outsideAgents.setup": "连接设置";
+        "settings.outsideAgents.note": "此设备保存授权。需审批访问只能操作受保护线程。";
+        "settings.outsideAgents.redirect": "返回地址";
+        "settings.outsideAgents.access": "访问级别";
+        "settings.outsideAgents.copy": "复制设置";
+        "settings.outsideAgents.local": "本机（stdio）";
+        "settings.outsideAgents.http": "HTTP（OAuth 登录）";
+        "settings.outsideAgents.flags": "默认需审批。可加 --access read|full、--workspace 工作区ID。";
+        "settings.outsideAgents.empty": "暂无";
+        "settings.outsideAgents.loading": "加载中…";
+        "settings.outsideAgents.revokeTitle": "撤销 {{name}}？";
+        "settings.outsideAgents.revokeBody": "它的令牌立即失效；要再次使用，需要重新登录并获得你的同意。";
+        "settings.outsideAgents.stdioClient": "本机 stdio";
+        "settings.outsideAgents.revokedClient": "已撤销的客户端";
+        "settings.outsideAgents.signIn": "请先在此设备登录，然后重试。";
         "files.colorModeShowing": "选择此浏览器的颜色模式。当前显示为{{value1}}。";
-        "files.pluginHarnessMissing": "在这台设备上安装 DeepSeek Harness（dsh）后才能使用此插件。";
         "files.pluginUnsupportedPlatform": "此平台不支持终端。";
         "files.terminalPluginDescription": "内置的持久终端面板，由 Supervisor 的 PTY 主机提供。";
         "files.pluginsEnabledCount": "已启用 {{value1}}/{{value2}}";
@@ -19169,6 +34376,9 @@ declare const resources: {
         "files.openImagePreview_bdac35": "打开图片预览：{{value1}}";
         "files.diagramPreviewRequiresTheCompleteFileLoad": "图表预览需要完整文件。请加载剩余内容或下载文件。";
         "files.drawIoPreview": "Draw.io 预览：{{value1}}";
+        "files.htmlPreview": "HTML 静态预览：{{value1}}";
+        "files.htmlNeedsCompleteFile": "请加载完整文件后预览 HTML，或切换到源码。";
+        "files.htmlUnavailable": "无法预览此 HTML 文件，请切换到源码查看。";
         "files.emptyGarbage": "清空垃圾文件夹？";
         "files.permanentlyDeleteAllFilesInThe": "永久删除以下文件夹中的所有文件：";
         "files.folder": "文件夹。";
@@ -19344,7 +34554,15 @@ declare const resources: {
         "files.backendDescriptorIsNotAvailable_f12b31": "Harness 描述不可用。";
         "files.backToWorkspaces": "返回工作区";
         "files.notOpenedYet": "尚未打开";
-        "files.opened": "打开于 {{value1}}";
+        "files.workspaceAdded": "添加于 {{time}}";
+        "files.workspaceLastOpened": "上次打开 {{time}}";
+        "files.justNow": "刚刚";
+        "files.showExactTimes": "显示确切时间";
+        "files.workspaceSort": "工作区排序";
+        "files.workspaceSortBy": "工作区排序：{{order}}";
+        "files.sortLastOpened": "最近打开";
+        "files.sortAdded": "添加时间";
+        "files.sortName": "名称";
         "files.unableToLoadWorkspaces": "无法加载工作区。";
         "files.unableToLoadSupervisorConfig": "无法加载 Supervisor 配置。";
         "files.unableToUpdateWorkspace": "无法更新工作区。";
@@ -19509,6 +34727,8 @@ declare const resources: {
         "files.removeWorkspaceTitle": "移除工作区？";
         "files.removeWorkspaceConfirm": "移除工作区";
         "files.removingWorkspace": "正在移除…";
+        "files.cloningStatus": "正在克隆仓库，大型仓库可能需要几分钟。";
+        "files.workspaceDevice": "位于 {{device}}";
         "devices.discardChangesTitle": "放弃未保存的更改？";
         "devices.discardChangesDescription": "未保存的更改将被丢弃。";
         "devices.discardChanges": "放弃更改";
@@ -19646,6 +34866,44 @@ declare const resources: {
         "devices.signedIn": "已登录";
         "devices.notSignedInYet": "尚未登录";
         "devices.signInCheckFailed": "无法检查登录状态：{{value1}}";
+        "devices.signInCardDescription": "按以下步骤在这台设备上完成登录。关闭窗口会结束尚未完成的登录。";
+        "devices.signInStepOpenTitle": "打开登录页";
+        "devices.signInOpenPage": "打开登录页";
+        "devices.signInCopyLink": "复制链接";
+        "devices.signInStepCodeTitle": "输入一次性验证码";
+        "devices.signInCopyCode": "复制验证码";
+        "devices.signInExpiresIn": "{{time}} 后过期";
+        "devices.signInCodeExpired": "验证码已过期，请重试获取新验证码。";
+        "devices.signInStepPasteTitle": "粘贴浏览器中的授权码";
+        "devices.signInPastePlaceholderCode": "粘贴授权码";
+        "devices.signInPastePlaceholderCodeOrUrl": "粘贴授权码或跳转后的完整链接";
+        "devices.signInPastePlaceholderUrl": "粘贴跳转后的完整链接";
+        "devices.signInPasteButton": "粘贴";
+        "devices.signInSubmitCode": "提交";
+        "devices.signInPastePermissionHint": "浏览器未授予剪贴板权限，请直接在输入框内粘贴。";
+        "devices.signInSubmittedWaiting": "已提交，正在等待登录完成…";
+        "devices.signInWaitingForLink": "正在等待登录链接…";
+        "devices.signInWaitingBrowser": "等待你在浏览器中完成登录…";
+        "devices.signInUnverifiedLinkHint": "无法验证此链接属于 {{value1}}。请在下方「详细信息」中核对后再打开。";
+        "devices.signInSuccessTitle": "已登录 {{value1}}";
+        "devices.signInSuccessBody": "账号已在这台设备上就绪。";
+        "devices.signInFailedTitle": "登录未完成";
+        "devices.signInLastLines": "最后输出";
+        "devices.signInRetry": "重试";
+        "devices.signInDetails": "详细信息";
+        "devices.signInDetailsEnded": "命令已结束。";
+        "devices.signInDone": "完成";
+        "devices.antigravityFileSignInLabel": "将登录保存在文件中（供沙盒挂载）";
+        "devices.antigravityFileSignInTradeoff": "该文件保存具有较广 Google Cloud 访问权限的 OAuth 令牌，以 0600 权限存放在 ~/.gemini/antigravity-cli/ 中。";
+        "devices.antigravitySignInLocationLabel": "登录存储位置";
+        "devices.antigravityLocationKeyring": "系统密钥环";
+        "devices.antigravityLocationFile": "文件";
+        "devices.antigravityLocationBoth": "系统密钥环与文件";
+        "devices.antigravityLocationNone": "未登录";
+        "devices.antigravityKeyringNeedsFileSignIn": "文件模式无法读取系统密钥环中的现有登录。请重新登录一次，将凭据保存到文件。";
+        "devices.antigravityFileModeNeedsSignIn": "尚未检测到登录文件。请登录一次以将凭据保存到文件。";
+        "devices.antigravityEnvVarIgnored": "Antigravity 已完成登录但未生成令牌文件。当前版本的 agy 可能已不再支持 AGY_CLI_FORCE_FILE_TOKEN_STORAGE=true，沙盒将无法挂载该登录。";
+        "devices.antigravitySaved": "已保存";
         "devices.harnessComponents": "{{value1}} 组件";
         "devices.commandLineTool": "命令行工具";
         "devices.managedByPockymoe": "由 Pockymoe 管理";
@@ -19976,6 +35234,11 @@ declare const resources: {
         "devices.settingsGeneral": "通用";
         "devices.settingsName": "名称";
         "devices.settingsGeneralDescription": "名称、与 Relay 的连接，以及隔离。";
+        "devices.clockSkew.label": "时钟偏差 {{amount}}";
+        "devices.clockSkew.title": "这台设备的时钟偏差 {{amount}}";
+        "devices.clockSkew.ahead": "它比 Relay 快 {{amount}}。";
+        "devices.clockSkew.behind": "它比 Relay 慢 {{amount}}。";
+        "devices.clockSkew.detail": "Relay 会把它报告的时间换算到自己的时钟上，通知照常送达。在这台设备上打开自动设置日期和时间即可修正。";
         "common.language": "语言";
         "common.languageDescription": "选择此浏览器的界面语言。";
         "common.errorTitle": "页面出错了";
@@ -19986,6 +35249,7 @@ declare const resources: {
         "common.whyFailed": "查看失败原因";
         "common.whyUnavailable": "查看不可用原因";
         "common.retry": "重试";
+        "common.listSeparator": "、";
         "common.showFullText": "展开全文";
         "common.help": "帮助";
         "common.helpTopics": "帮助主题";
@@ -20064,15 +35328,34 @@ declare const resources: {
         "chat.diagramInvalid": "Mermaid 无法解析这个图表。";
         "chat.reloadPage": "重新加载页面";
         "chat.quoteDetails": "引用 {{n}}";
-        "chat.quoteSelection": "引用";
+        "chat.quoteSelection": "添加到对话";
         "chat.quoteSelectionHint": "把选中的文字作为引用放进输入框";
         "chat.quoteFromAgent": "智能体";
         "chat.quoteFromYou": "你";
         "chat.quoteTurn": "第 {{turn}} 轮";
-        "chat.quotePreview": "预览原处";
-        "chat.quoteNotLoaded": "原消息当前没有加载在对话里，这里只显示引用的文字。";
-        "chat.quoteLens": "引用的出处";
-        "chat.quotes": "这条提问里的引用";
+        "chat.quoteNotLoaded": "原消息没有加载在对话里，这里只显示引用的文字。";
+        "chat.quoteAskSideChat": "在侧边对话中提问";
+        "chat.quoteQuickAsk": "顺便问";
+        "chat.quoteQuickAskHint": "就这段问一句：用这个线程的上下文回答，不加入对话";
+        "chat.quoteSelectionActions": "选中的文字";
+        "chat.quoteAnnotations": {
+            readonly one: "{{count}} 条批注";
+            readonly other: "{{count}} 条批注";
+        };
+        "chat.quoteAnnotationsOpen": "查看批注";
+        "chat.quoteClearAll": "移除全部批注";
+        "chat.quoteClearAllTitle": "移除全部批注？";
+        "chat.quoteClearAllBody": "{{count}} 段引用和它们的批注会从这条提问里移除。";
+        "chat.quoteClearAllConfirm": "移除";
+        "chat.quoteGoTo": "转到引用 {{n}}";
+        "chat.quoteEditComment": "给引用 {{n}} 写批注";
+        "chat.quoteRemove": "移除引用";
+        "chat.quoteCommentLabel": "批注";
+        "chat.quoteCommentPlaceholder": "添加可选批注…";
+        "chat.quoteCancel": "取消";
+        "chat.quoteSave": "保存";
+        "chat.quoteMarked": "引用 {{n}} 已在原消息中标出";
+        "chat.quotes": "这条提问里的批注";
         "chat.diagramUnavailable": "图表暂无法渲染 · 已保留源码";
         "chat.tokenSpeedUnits": "每秒输出 token 数";
         "chat.unableToReadYourMessageShortcuts": "无法读取消息快捷键。";
@@ -20140,6 +35423,12 @@ declare const resources: {
         "chat.updateHook": "更新 Hook";
         "chat.writeHook": "写入 Hook";
         "chat.edit": "编辑";
+        "chat.editFromHere": "从这里编辑";
+        "chat.editFromHereTitle": "从这里编辑？";
+        "chat.editFromHereBody": "这条消息及之后的对话会被移除，消息放回输入框；推送、消息和委派等外部操作不会撤销。";
+        "chat.editFromHereReplacesDraft": "当前草稿会被替换。";
+        "chat.editFromHereDropsQueued": "排队的消息会被丢弃。";
+        "chat.editFromHereBusy": "正在回退…";
         "chat.untrust": "取消信任";
         "chat.trust": "信任";
         "chat.enabled": "已启用";
@@ -20308,6 +35597,8 @@ declare const resources: {
         "chat.imageSessionExpired": "会话已过期";
         "chat.imageFileMissing": "文件不存在";
         "chat.imageDeviceOffline": "设备离线";
+        "chat.imageDeviceBusy": "设备繁忙";
+        "chat.imageTimedOut": "请求超时";
         "chat.imageAccessDenied": "无权读取图片";
         "chat.imageCannotDisplay": "图片无法显示";
         "chat.turn_b09c73": "轮次";
@@ -20370,6 +35661,7 @@ declare const resources: {
         "chat.active": "活跃";
         "chat.full": "完整";
         "chat.resetTimeUnavailable": "重置时间不可用";
+        "chat.resetNotStarted": "未开始计时";
         "chat.resets": "重置于 {{value1}}";
         "chat.subscriptionUsageDetails": "用量窗口详情";
         "chat.resetsInDays": "{{days}} 天 {{hours}} 小时后重置";
@@ -20775,9 +36067,10 @@ declare const resources: {
         "chat.speedNoSplitYet": "还没有可拆分的请求计时。";
         "chat.speedCombined": "综合输出速度";
         "chat.speedCombinedBasis": "{{time}} 模型时间内输出 {{tokens}} token（不含工具和等待）";
+        "chat.speedCombinedBasisExclSubagents": "{{time}} 模型时间内输出 {{tokens}} token（不含工具、等待及子智能体的 {{subagentTokens}} token）";
         "chat.speedFirstToken": "首字时间";
         "chat.speedFirstTokenValue": {
-            readonly one: "平均 {{time}} · {{count}} 次请求";
+            readonly one: "{{time}} · {{count}} 次请求";
             readonly other: "平均 {{time}} · {{count}} 次请求";
         };
         "chat.speedPrefill": "预填充";
@@ -20794,9 +36087,10 @@ declare const resources: {
             readonly one: "{{count}} 次";
             readonly other: "{{count}} 次";
         };
-        "chat.speedNote": "首字时间从发出请求算到第一段流式输出，含排队、预填充和不显示的思考，所以预填充速度是下限。思考逐字流出时（如本地模型）解码连同思考一起计时，否则只算回答（文字和工具调用）。";
+        "chat.speedNote": "首字时间从发出请求算到第一段流式输出，含排队、预填充和不显示的思考，所以预填充速度是下限。思考完整流式输出时（如本地模型）解码连同思考一起计时，否则只算流式回答（文字和工具参数）。";
         "chat.speedNoSplit": "这一轮没有分请求的计时，只有综合速度。";
-        "chat.speedAllBursts": "这一轮的回复都是整段到达的（思考不显示，工具调用一次给出），没有可计时的流式输出，拆不出首字、预填充和解码。";
+        "chat.speedTurnScopeOnly": "此渠道只在回合结束时上报用量，无法拆分预填充和解码。";
+        "chat.speedAllBursts": "这一轮的回复都是整段到达的（隐藏思考、服务端缓冲或非流式工具调用），无法拆分首字、预填充和解码。";
         "chat.speedSomeBursts": {
             readonly one: "另有 {{count}} 次整段到达的请求未计入。";
             readonly other: "另有 {{count}} 次整段到达的请求未计入。";
@@ -20809,6 +36103,10 @@ declare const resources: {
         "chat.attachmentFileOf": "{{kind}} 文件";
         "chat.attachmentFile": "文件";
         "chat.attachmentDetails": "{{name}}，查看详情";
+        "chat.attachmentDetailsImageUnsupported": "{{name}}，不会发送：当前模型不支持读取图片";
+        "chat.imageUnsupportedBadge": "不会发送";
+        "chat.imageUnsupportedTitle": "不会发送：当前模型不支持读取图片";
+        "chat.imageUnsupportedFix": "请切换到支持图片的模型，或在「设置 → 上游」中将该模型标记为支持图片。";
         "chat.attachmentView": "查看大图";
         "chat.attachmentOpenInFiles": "在文件中打开";
         "chat.attachmentRemove": "移除";
@@ -20827,6 +36125,9 @@ declare const resources: {
         "chat.copyAgentReply": "复制智能体回复";
         "chat.quietSeconds": "{{count}} 秒无新输出";
         "chat.quietMinutes": "{{count}} 分钟无新输出";
+        "chat.refreshingThread": "正在刷新…";
+        "chat.refreshingProgress": "正在刷新最新进度…";
+        "chat.showEarlierTurnItems": "展开更早的 {{count}} 步";
         "chat.countSeparator": "，";
         "chat.errorRateLimit": "模型服务提示已达到用量上限，这一轮没有运行。";
         "chat.errorModelNotFound": "这个 Harness 用不了所选的模型。";
@@ -20838,7 +36139,10 @@ declare const resources: {
         "chat.rawError": "原始错误";
         "chat.earlierTurns": "更早的 {{count}} 轮";
         "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
-        "chat.tableMoreColumns": "还有 {{count}} 列";
+        'chat.tableMoreColumns': {
+            readonly one: "还有 {{count}} 列";
+            readonly other: "还有 {{count}} 列";
+        };
         "chat.imageAltUnavailable": "{{alt}} · 无法加载";
         "chat.quoteMoreLines": "还有 {{count}} 行 · 展开全文";
         "chat.latestShort": "最新";
@@ -20919,6 +36223,7 @@ declare const resources: {
         "chat.mcpNeedsAuth": "需登录";
         "chat.mcpPending": "启动中";
         "chat.mcpDisabled": "已关闭";
+        "chat.envelopeProjectMail": "来自 {{from}} 的项目消息";
         "auth.ui.signInTitle": "登录";
         "auth.ui.registerTitle": "创建账号";
         "auth.ui.or": "或";
@@ -20970,6 +36275,9 @@ declare const resources: {
         "auth.unlockAction.revoke": "移除浏览器或设备";
         "auth.unlockAction.changePassword": "修改密码";
         "auth.unlockAction.recoveryCode": "生成新的恢复码";
+        "auth.unlockAction.orgSign": "签署组织的变更";
+        "auth.unlockAction.orgJoin": "加入组织并固定其管理员名单";
+        "auth.unlockAction.projectAttach": "签署项目能在你的设备上使用的内容";
         "auth.unlockCause.copy": "复制诊断信息";
         "auth.ui.unlockBodyOAuth": "输入密码以连接你的设备。";
         "auth.ui.unlockPasswordLabel": "密码";
@@ -21020,7 +36328,13 @@ declare const resources: {
         "auth.useAPasskey": "使用通行密钥";
         "auth.recoveryCode": "恢复码";
         "auth.authenticatorCode": "身份验证器验证码";
-        "auth.trustThisBrowserFor30Days": "信任此浏览器 30 天";
+        "auth.trustThisBrowserFor30Days": "信任此浏览器并保持登录 30 天";
+        "auth.trustCodesOnly": "此浏览器 30 天内免输验证码";
+        "auth.renewalPolicy": "在此浏览器上继续使用时，到期前 7 天内会自动续期。最长连续登录 90 天。";
+        "auth.lastRenewed": "上次续期";
+        "auth.sessionExpired": "上次登录已到期，请重新登录。";
+        "auth.sessionUnavailable": "上次登录已失效，可能已被撤销或浏览器数据已清除。请重新登录。";
+        "auth.sessionCheckingFailed": "暂时无法确认登录状态，正在重新连接。";
         "auth.verifying": "正在验证…";
         "auth.verify": "验证";
         "auth.useAnotherMethod": "使用其他方式";
@@ -21067,7 +36381,7 @@ declare const resources: {
         "auth.unusedNewCodesReplaceThePreviousSet": "个未使用 · 新恢复码会替换旧恢复码。";
         "auth.generateNewCodes": "生成新恢复码";
         "auth.trustedBrowsers": "受信任的浏览器";
-        "auth.noRepeatedCodesOnTrustedBrowsersFor": "受信任的浏览器 30 天内无需重复输入验证码。";
+        "auth.noRepeatedCodesOnTrustedBrowsersFor": "信任期间，常规登录无需重复输入验证码。敏感操作仍需验证。";
         "auth.noTrustedBrowsersYet": "尚无受信任的浏览器。";
         "auth.expires": "过期时间";
         "auth.revoke": "撤销";
@@ -21219,7 +36533,6 @@ declare const resources: {
         "auth.accountUsePassword": "使用密码";
         "auth.accountUseRecovery": "忘记密码？使用账户恢复码";
         "auth.accountDeviceSecurity": "账户密钥与浏览器";
-        "auth.accountSafetyCode": "你的安全码";
         "auth.accountBrowsers": "可访问设备的浏览器";
         "auth.accountCreated": "创建于 {{value1}}";
         "auth.accountLastSeen": "上次在线 {{value1}}";
@@ -21363,6 +36676,270 @@ declare const resources: {
         'quality.polished': "润色后";
         'quality.original': "原文";
         'quality.replyVersion': "回复版本";
+        "schedules.title": string;
+        "schedules.subtitle": string;
+        "schedules.subtitleLocal": string;
+        "schedules.thisDevice": string;
+        "schedules.new": string;
+        "schedules.refresh": string;
+        "schedules.pinned": string;
+        "schedules.pin": string;
+        "schedules.unpin": string;
+        "schedules.pinFor": string;
+        "schedules.unpinFor": string;
+        "schedules.pinScopeAccount": string;
+        "schedules.pinScopeBrowser": string;
+        "schedules.pinScopeInfo": string;
+        "schedules.pinFailed": string;
+        "schedules.filterLabel": string;
+        "schedules.filterAll": string;
+        "schedules.filterEnabled": string;
+        "schedules.filterPaused": string;
+        "schedules.filterAttention": string;
+        "schedules.searchLabel": string;
+        "schedules.searchPlaceholder": string;
+        "schedules.clearSearch": string;
+        "schedules.noMatch": string;
+        "schedules.clearFilter": string;
+        "schedules.colName": string;
+        "schedules.colNext": string;
+        "schedules.colLast": string;
+        "schedules.enableFor": string;
+        "schedules.errorFor": string;
+        "schedules.unavailableFor": string;
+        "schedules.viewDetails": string;
+        "schedules.hideDetails": string;
+        "schedules.duplicate": string;
+        "schedules.duplicateUnsupported": string;
+        "schedules.copySuffix": string;
+        "schedules.actionUnavailableThreadDeleted": string;
+        "schedules.switchUnavailableThreadDeleted": string;
+        "schedules.switchUnavailableThreadClosed": string;
+        "schedules.cancelOrphanNeedsUpdate": string;
+        "schedules.bulkNeedsUpdate": string;
+        "schedules.orphanBanner": {
+            one: string;
+            other: string;
+        };
+        "schedules.orphanCancelAll": string;
+        "schedules.select": string;
+        "schedules.exitSelect": string;
+        "schedules.selectRowFor": string;
+        "schedules.selectAll": string;
+        "schedules.deselectAll": string;
+        "schedules.selectAllOnDevice": string;
+        "schedules.selectUnavailableOffline": string;
+        "schedules.bulkToolbarLabel": string;
+        "schedules.selectedCount": {
+            one: string;
+            other: string;
+        };
+        "schedules.bulkPause": string;
+        "schedules.bulkResume": string;
+        "schedules.bulkCancel": string;
+        "schedules.bulkCancelTitle": {
+            one: string;
+            other: string;
+        };
+        "schedules.bulkCancelBodyOneDevice": {
+            one: string;
+            other: string;
+        };
+        "schedules.bulkCancelBodyManyDevices": string;
+        "schedules.bulkDeviceCount": string;
+        "schedules.bulkCancelConfirm": {
+            one: string;
+            other: string;
+        };
+        "schedules.bulkNoEnabledToPause": string;
+        "schedules.bulkNoResumable": string;
+        "schedules.bulkAnnouncementDone": {
+            one: string;
+            other: string;
+        };
+        "schedules.bulkAnnouncementPartial": string;
+        "schedules.dueNow": string;
+        "schedules.inMinutes": {
+            one: string;
+            other: string;
+        };
+        "schedules.inHours": {
+            one: string;
+            other: string;
+        };
+        "schedules.inHoursMinutes": string;
+        "schedules.todayAt": string;
+        "schedules.tomorrowAt": string;
+        "schedules.justNow": string;
+        "schedules.minutesAgo": {
+            one: string;
+            other: string;
+        };
+        "schedules.hoursAgo": {
+            one: string;
+            other: string;
+        };
+        "schedules.daysAgo": {
+            one: string;
+            other: string;
+        };
+        "schedules.phoneNext": string;
+        "schedules.phoneLast": string;
+        "schedules.runRequestedInline": string;
+        "schedules.alreadyPendingInline": string;
+        "schedules.onceShort": string;
+        "schedules.detailWhat": string;
+        "schedules.detailRule": string;
+        "schedules.detailNextRuns": string;
+        "schedules.detailRecentRuns": string;
+        "schedules.detailRunsFailed": string;
+        "schedules.detailCreated": string;
+        "schedules.detailRunsCount": string;
+        "schedules.detailExecutedCount": string;
+        "schedules.detailCachedNote": string;
+        "schedules.copyPrompt": string;
+        "schedules.copyNotice": string;
+        "schedules.copyAction": string;
+        "schedules.scriptCwd": string;
+        "schedules.empty": string;
+        "schedules.emptyHint": string;
+        "schedules.noDevices": string;
+        "schedules.deviceEmpty": string;
+        "schedules.deviceLoading": string;
+        "schedules.deviceOffline": string;
+        "schedules.deviceOfflineCached": string;
+        "schedules.deviceFailed": string;
+        "schedules.deviceFailedCached": string;
+        "schedules.deviceUnsupported": string;
+        "schedules.count": {
+            one: string;
+            other: string;
+        };
+        "schedules.unavailable": string;
+        "schedules.pinnedUnavailable": string;
+        "schedules.threadDeleted": string;
+        "schedules.threadClosed": string;
+        "schedules.untitledThread": string;
+        "schedules.next": string;
+        "schedules.then": string;
+        "schedules.noNext": string;
+        "schedules.lastRun": string;
+        "schedules.neverRun": string;
+        "schedules.reason.targetUnavailable": string;
+        "schedules.reason.sourceUnavailable": string;
+        "schedules.reason.userStop": string;
+        "schedules.reason.invalidTrigger": string;
+        "schedules.reason.pluginSettingsDisabled": string;
+        "schedules.reason.pluginDisabled": string;
+        "schedules.reason.pluginDisabledOrUnavailable": string;
+        "schedules.reason.maxLateness": string;
+        "schedules.reason.maxLatenessOrMissedRun": string;
+        "schedules.reason.automationPaused": string;
+        "schedules.reason.queueRemoved": string;
+        "schedules.reason.threadDeleted": string;
+        "schedules.reason.threadClosed": string;
+        "schedules.reason.nativeConflict": string;
+        "schedules.reason.alreadyCancelled": string;
+        "schedules.reason.notFound": string;
+        "schedules.reason.resumeRefused": string;
+        "schedules.pausedBecause": string;
+        "schedules.runNow": string;
+        "schedules.runRequested": string;
+        "schedules.alreadyPending": string;
+        "schedules.runNowUnsupported": string;
+        "schedules.runNowPaused": string;
+        "schedules.actionUnavailableOffline": string;
+        "schedules.openThread": string;
+        "schedules.cancel": string;
+        "schedules.cancelTitle": string;
+        "schedules.cancelBody": string;
+        "schedules.cancelConfirm": string;
+        "schedules.keep": string;
+        "schedules.actionFailed": string;
+        "schedules.onceAt": string;
+        "schedules.everyNDays": string;
+        "schedules.everyDay": string;
+        "schedules.cronEveryMinute": string;
+        "schedules.cronEveryNMinutes": string;
+        "schedules.cronHourlyAt": string;
+        "schedules.cronEveryNHoursAt": string;
+        "schedules.cronDailyAt": string;
+        "schedules.cronWeekdaysAt": string;
+        "schedules.cronWeeklyAt": string;
+        "schedules.cronMonthlyAt": string;
+        "schedules.cronYearlyAt": string;
+        "schedules.cronCustom": string;
+        "schedules.inZone": string;
+        "schedules.createTitle": string;
+        "schedules.createDescription": string;
+        "schedules.device": string;
+        "schedules.deviceOfflineOption": string;
+        "schedules.thread": string;
+        "schedules.chooseThread": string;
+        "schedules.noThreads": string;
+        "schedules.loadingThreads": string;
+        "schedules.threadsFailed": string;
+        "schedules.name": string;
+        "schedules.action": string;
+        "schedules.actionPrompt": string;
+        "schedules.actionInbox": string;
+        "schedules.actionPromptHint": string;
+        "schedules.actionInboxHint": string;
+        "schedules.promptText": string;
+        "schedules.inboxSubject": string;
+        "schedules.inboxText": string;
+        "schedules.when": string;
+        "schedules.sectionWhat": string;
+        "schedules.sectionWhere": string;
+        "schedules.sectionWhen": string;
+        "schedules.kindDaily": string;
+        "schedules.kindWeekly": string;
+        "schedules.kindInterval": string;
+        "schedules.kindAt": string;
+        "schedules.kindCron": string;
+        "schedules.time": string;
+        "schedules.weekdaysOnly": string;
+        "schedules.weekdaysLabel": string;
+        "schedules.filterThreads": string;
+        "schedules.noMatchingThreads": string;
+        "schedules.summaryTitle": string;
+        "schedules.summaryPrompt": string;
+        "schedules.summaryPromptNoThread": string;
+        "schedules.summaryInbox": string;
+        "schedules.summaryInboxNoThread": string;
+        "schedules.summaryWeekdaysAt": string;
+        "schedules.every": string;
+        "schedules.unitMinutes": string;
+        "schedules.unitHours": string;
+        "schedules.unitDays": string;
+        "schedules.unit": string;
+        "schedules.atLabel": string;
+        "schedules.cronExpression": string;
+        "schedules.cronHint": string;
+        "schedules.timeZone": string;
+        "schedules.nextRuns": string;
+        "schedules.previewing": string;
+        "schedules.previewEmpty": string;
+        "schedules.pinAfterCreate": string;
+        "schedules.create": string;
+        "schedules.creating": string;
+        "schedules.cancelForm": string;
+        "schedules.discardTitle": string;
+        "schedules.discardBody": string;
+        "schedules.discardConfirm": string;
+        "schedules.keepEditing": string;
+        "schedules.scopeLabel": string;
+        "schedules.scopeThisThread": string;
+        "schedules.scopeAllDevices": string;
+        "schedules.scopeAllLocal": string;
+        "schedules.threadEmpty": string;
+        "schedules.threadEmptyHint": string;
+        "schedules.threadEmptyHintLocal": string;
+        "schedules.viewAllDevices": string;
+        "schedules.viewAllLocal": string;
+        "schedules.menuAttention": string;
+        "schedules.menuFailed": string;
+        "schedules.currentThreadTag": string;
         "automation.overview": "计划与执行概览";
         "automation.managed": "Agent 管理";
         "automation.activeCount": "生效中";
@@ -21493,6 +37070,7 @@ declare const resources: {
         "automation.historyHelp": "关于执行历史";
         "automation.everyMinute": "每分钟";
         "automation.everyHour": "每小时";
+        "automation.cron": "Cron 定时";
         "admin.consoleTitle": "Relay 管理";
         "admin.sections": "管理分区";
         "admin.navOverview": "总览";
@@ -21929,7 +37507,7 @@ declare const resources: {
         "admin.eventPasskeyRemoved": "移除通行密钥";
         "admin.eventShareCreated": "创建共享";
         "admin.eventShareRevoked": "撤销共享";
-        "admin.eventShareApproved": "以安全码批准共享";
+        "admin.eventShareApproved": "共享由所有者批准";
         "admin.eventSharedAccessLeft": "退出共享";
         "admin.eventRegistrationSubmitted": "提交注册";
         "admin.eventLoginKeyAdded": "开启密码登录";
@@ -22297,8 +37875,9 @@ declare function useI18n(): {
     formatDate: typeof formatDate;
     formatNumber: typeof formatNumber;
 };
-declare function LanguageSwitcher({ className }: {
+declare function LanguageSwitcher({ className, hideLabel }: {
     className?: string;
+    hideLabel?: boolean;
 }): react.JSX.Element;
 
 export { DEFAULT_LOCALE, I18nProvider, LOCALE_OPTIONS, LOCALE_STORAGE_KEY, LanguageSwitcher, type Locale, SUPPORTED_LOCALES, type TranslationKey, type TranslationValues, detectLocale, en, formatDate, formatNumber, getLocale, initializeI18n, normalizeLocale, resolveTranslation, resources, setLocale, t, translate, useI18n, zhCN };

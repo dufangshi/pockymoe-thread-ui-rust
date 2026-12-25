@@ -164,6 +164,14 @@ export function segmentCounts(segment: ThreadTurnActivitySegmentDto): ActivityCo
   return counts;
 }
 
+/** A stretch holds all of its turn's work: the turn's line already gives these
+    counts, so the stretch's line does not repeat them. File totals differ in
+    how they count paths, so the edit count compares by edits and lines. */
+export function sameCounts(stretch: ActivityCounts, turn: ActivityCounts): boolean {
+  return (Object.keys(EMPTY) as Array<keyof ActivityCounts>)
+    .every((key) => key === 'fileCount' || key === 'changedFiles' || stretch[key] === turn[key]);
+}
+
 /** A folded turn can be told as narration between runs without loading its
     operations when its summary carries the narration every stretch precedes. */
 export function storySegments(turn: {
@@ -218,6 +226,44 @@ export function stretchFromItems(items: readonly ThreadHistoryItemDto[], beforeI
   const times = items.flatMap((item) => [item.createdAt, item.updatedAt]).filter((time): time is string => Boolean(time)).sort();
   if (times.length) { merged.startedAt = times[0]!; merged.endedAt = times.at(-1)!; }
   return merged;
+}
+
+/** Build the work-line file summary parts ("edited N files", "+a", "−b"). */
+export function fileSummaryParts(
+  fileCount: number,
+  addedLines: number,
+  removedLines: number,
+  { lines = true }: { lines?: boolean } = {},
+): ActivityPart[] {
+  if (fileCount <= 0) return [];
+  const parts: ActivityPart[] = [{ key: 'edits', text: translate('chat.logEdits', { count: fileCount }) }];
+  if (lines && addedLines) parts.push({ key: 'added', text: `+${addedLines}`, tone: 'add' });
+  if (lines && removedLines) parts.push({ key: 'removed', text: `−${removedLines}`, tone: 'remove' });
+  return parts;
+}
+
+export interface ResolvedTurnFileSummary {
+  source: 'harness' | 'none';
+  fileParts: ActivityPart[];
+  compactCount: number;
+  canExpand: boolean;
+}
+
+/** A turn's file-change line, from the harness's `fileChange` items. */
+export function resolveTurnFileSummary(input: {
+  harnessFileParts: ActivityPart[];
+  harnessFiles: readonly ThreadTurnChangedFileDto[];
+}): ResolvedTurnFileSummary {
+  const { harnessFileParts, harnessFiles } = input;
+  if (harnessFileParts.length > 0) {
+    return {
+      source: 'harness',
+      fileParts: harnessFileParts,
+      compactCount: harnessFiles.length,
+      canExpand: harnessFiles.length > 0,
+    };
+  }
+  return { source: 'none', fileParts: [], compactCount: 0, canExpand: false };
 }
 
 /** Elapsed time of one stretch of work, when the Supervisor reported it. */

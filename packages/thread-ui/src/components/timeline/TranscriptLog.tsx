@@ -2,6 +2,7 @@ import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRe
 import { BellRing, ChevronRight, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
 import { ErrorMark } from '../copy/ErrorMark';
+import { usePersistedBoolean, usePersistedChoice } from './readingStateContext';
 
 import type { ThreadHistoryItemDetailDto, ThreadHistoryItemDto, ThreadTurnActivitySegmentDto, ThreadTurnChangedFileDto } from '@pockymoe/shared';
 
@@ -63,11 +64,11 @@ const wakeFailed = (item: ThreadHistoryItemDto) => ['failed', 'failure', 'error'
 function WakeRow({ item }: { item: ThreadHistoryItemDto }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean('logItemChoices', `wake:${item.id}`, false);
   const failed = wakeFailed(item);
   const label = translate(failed ? 'chat.backgroundTaskFailed' : 'chat.backgroundAwakened');
   return (
-    <div className="tlog-row" data-kind="wake" data-status={failed ? 'failed' : 'done'} data-open={open || undefined}>
+    <div className="tlog-row" data-kind="wake" data-log-item-id={item.id} data-status={failed ? 'failed' : 'done'} data-open={open || undefined}>
       <div className="tlog-row-line">
         <button type="button" className="tlog-row-head" aria-expanded={open} onClick={(event) => { actions?.anchor?.(event.currentTarget); setOpen(!open); }} title={item.text}>
           <ChevronRight className="tlog-chev tlog-row-chev" aria-hidden="true" />
@@ -89,7 +90,11 @@ function WakeRow({ item }: { item: ThreadHistoryItemDto }) {
 /** Wakes in a row are one line, "Woken 3 times"; opened, it lists each. */
 function WakeBatch({ items }: { items: ThreadHistoryItemDto[] }) {
   const actions = useContext(TranscriptLogContext);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean(
+    'logItemChoices',
+    items[0]?.id ? `wakes:${items[0].id}` : undefined,
+    false,
+  );
   const failed = items.filter(wakeFailed).length;
   return (
     <div className="tlog-row" data-kind="wake" data-batch="true" data-open={open || undefined}>
@@ -367,24 +372,24 @@ function CopyCommand({ text }: { text: string }) {
   return <CopyButton value={text} label={translate('chat.logCopyCommand')} className="tlog-copy" />;
 }
 
-export const LogRow = memo(function LogRow({ item, defaultOpen = false, path }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string }) {
+export const LogRow = memo(function LogRow({ item, defaultOpen = false, path, trailing }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string; trailing?: ReactNode }) {
   if (isWakeItem(item)) return <WakeRow item={item} />;
-  return <OperationRow item={item} defaultOpen={defaultOpen} {...(path ? { path } : {})} />;
+  return <OperationRow item={item} defaultOpen={defaultOpen} {...(path ? { path } : {})} {...(trailing ? { trailing } : {})} />;
 });
 
-function OperationRow({ item, defaultOpen = false, path }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string }) {
+function OperationRow({ item, defaultOpen = false, path, trailing }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string; trailing?: ReactNode }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
   // An edit the turn is making shows open and folds once the turn moves on,
   // unless the reader has opened or closed it.
-  const [chosen, setChosen] = useState<boolean | null>(null);
+  const [chosen, setChosen] = usePersistedChoice('logItemChoices', `op:${item.id}`);
   const open = chosen ?? defaultOpen;
   const status = rowStatus(item);
   const title = rowTitle(item, actions?.workspaceRoot);
   const titleRef = useRef<HTMLSpanElement | null>(null);
   const [titleClipped, setTitleClipped] = useState(false);
   return (
-    <div className="tlog-row" data-kind={item.kind} data-status={status} data-open={open || undefined}>
+    <div className="tlog-row" data-kind={item.kind} data-log-item-id={item.id} data-status={status} data-open={open || undefined}>
       <div className="tlog-row-line">
         <button type="button" className="tlog-row-head" aria-expanded={open} onClick={(event) => {
           actions?.anchor?.(event.currentTarget);
@@ -399,6 +404,7 @@ function OperationRow({ item, defaultOpen = false, path }: { item: ThreadHistory
           {statusTag(status)}
         </button>
         {item.kind === 'commandExecution' && title.full ? <CopyCommand text={title.full} /> : null}
+        {trailing}
       </div>
       <Collapse open={open}><RowDetail item={item} title={title} titleClipped={titleClipped} {...(path ? { path } : {})} /></Collapse>
     </div>
@@ -418,7 +424,11 @@ function DeltaBadges({ added, removed }: { added?: number | null | undefined; re
 /** Three or more reads in a row are one line; opened, it lists the files. */
 function ReadBatch({ items }: { items: ThreadHistoryItemDto[] }) {
   const actions = useContext(TranscriptLogContext);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean(
+    'logItemChoices',
+    items[0]?.id ? `reads:${items[0].id}` : undefined,
+    false,
+  );
   return (
     <div className="tlog-row" data-kind="fileRead" data-batch="true" data-open={open || undefined}>
       <div className="tlog-row-line">
@@ -538,7 +548,7 @@ export const LogRun = memo(function LogRun({
   const blocks = useMemo(() => rowBlocks(items, live), [items, live]);
   // Only the run being worked on shows its edits; finished runs keep them folded.
   const openDiffs = useMemo(() => new Set(live ? items.filter(opensDiff).slice(0, OPEN_DIFFS).map((item) => item.id) : []), [items, live]);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = usePersistedBoolean('logRunRevealed', items[0]?.id, false);
   const limit = live ? LIVE_ROWS : INITIAL_ROWS;
   const hidden = revealed ? 0 : Math.max(0, blocks.length - limit);
   const shown = hidden ? (live ? blocks.slice(-limit) : blocks.slice(0, limit)) : blocks;
@@ -579,7 +589,13 @@ export const LogRun = memo(function LogRun({
 
 /** The files a turn changed, opened from its work line without opening the work:
     one row each, the first few small edits showing their diff. */
-export function ChangedFiles({ files, total }: { files: ThreadTurnChangedFileDto[]; total?: number }) {
+export function ChangedFiles({
+  files,
+  total,
+}: {
+  files: ThreadTurnChangedFileDto[];
+  total?: number;
+}) {
   useI18n();
   if (!files.length) return null;
   const small = new Set(files.filter((file) => opensDiff({ id: file.itemId, kind: 'fileChange', text: file.path, addedLines: file.addedLines ?? null, removedLines: file.removedLines ?? null }))
@@ -599,29 +615,38 @@ export function ChangedFiles({ files, total }: { files: ThreadTurnChangedFileDto
 }
 
 /** A run of a folded turn whose operations are not loaded yet: its summary line
-    only. Opening it loads the turn and opens the matching run in place. */
-export function RunPlaceholder({ segment, loading, onOpen, open = false }: {
+    only. Opening it loads the turn and opens the matching run in place. Without
+    `onOpen` it is a plain summary line (a read-only share has nothing behind it). */
+export function RunPlaceholder({ segment, loading = false, onOpen, open = false, note, countsShown = false }: {
   segment: ThreadTurnActivitySegmentDto;
-  loading: boolean;
-  onOpen: () => void;
+  loading?: boolean;
+  onOpen?: () => void;
   /** Its work is shown under it (a folded turn's stretch opened in place). */
   open?: boolean;
+  /** One more part before the time, such as "6 notes" in a read-only share. */
+  note?: ReactNode;
+  /** The turn's line above gives the same counts: show only the note and time. */
+  countsShown?: boolean;
 }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
-  const parts = activityParts(segmentCounts(segment));
+  const parts = countsShown ? [] : activityParts(segmentCounts(segment));
   const duration = segmentDuration(segment);
+  const summary = <>
+    {onOpen ? <ChevronRight className="tlog-chev" aria-hidden="true" /> : null}
+    <span className="tlog-summary">
+      {parts.length ? <Parts parts={parts} /> : note ? null : translate('chat.logActivity')}
+      {note ? <span className="tlog-part is-note">{parts.length ? <span className="tlog-sep" aria-hidden="true">·</span> : null}{note}</span> : null}
+      {duration ? <span className="tlog-part is-time"><span className="tlog-sep" aria-hidden="true">·</span>{compactDuration(duration)}</span> : null}
+    </span>
+    {loading ? <span className="tlog-spinner" role="img" aria-label={translate('chat.logLoading')} /> : null}
+    <span className="tlog-rule" aria-hidden="true" />
+  </>;
   return (
     <section className="tlog-run" data-placeholder="true" data-open={open || undefined}>
-      <button type="button" className="tlog-run-head" aria-expanded={open} aria-busy={loading} disabled={loading} onClick={(event) => { actions?.anchor?.(event.currentTarget); onOpen(); }}>
-        <ChevronRight className="tlog-chev" aria-hidden="true" />
-        <span className="tlog-summary">
-          {parts.length ? <Parts parts={parts} /> : translate('chat.logActivity')}
-          {duration ? <span className="tlog-part is-time"><span className="tlog-sep" aria-hidden="true">·</span>{compactDuration(duration)}</span> : null}
-        </span>
-        {loading ? <span className="tlog-spinner" role="img" aria-label={translate('chat.logLoading')} /> : null}
-        <span className="tlog-rule" aria-hidden="true" />
-      </button>
+      {onOpen
+        ? <button type="button" className="tlog-run-head" aria-expanded={open} aria-busy={loading} disabled={loading} onClick={(event) => { actions?.anchor?.(event.currentTarget); onOpen(); }}>{summary}</button>
+        : <div className="tlog-run-head">{summary}</div>}
     </section>
   );
 }

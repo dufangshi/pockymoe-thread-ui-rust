@@ -1,9 +1,10 @@
 import { translate, useI18n } from '../../i18n';
-import { useTabScrollEdges } from '../useTabScrollEdges';
+import { useRevealSelectedTab, useTabScrollEdges } from '../useTabScrollEdges';
+import { useTabCloseFocus } from '../useTabCloseFocus';
 import { TabScrollButtons } from '../TabScrollButtons';
 import { ConfirmDialog } from '../ConfirmDialog';
 import { Circle, FileCode2, X } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { MiddleName } from '../copy/MiddleName';
 
 export interface WorkspaceFileTab {
@@ -36,18 +37,9 @@ export function WorkspaceFileTabs({
   useI18n();
   const tabsRef = useRef<HTMLDivElement>(null);
   const scrollEdges = useTabScrollEdges(tabsRef);
-  // The open file's tab, with its ×, is always whole in view.
-  useEffect(() => {
-    const strip = tabsRef.current;
-    const tab = strip?.querySelector<HTMLElement>('.thread-graph-editor-tab.is-active');
-    if (!strip || !tab) return;
-    const left = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
-    const right = left + tab.offsetWidth;
-    if (left < strip.scrollLeft) strip.scrollLeft = left;
-    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
-    // Paging buttons take room when the strip overflows: check again then.
-  }, [activePath, tabs.length, scrollEdges['data-overflow-start'], scrollEdges['data-overflow-end']]);
-  useEffect(() => { tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); }, [activePath, tabs.length]);
+  // The open file's tab, with its ×, is always whole in view; paging away from it stays.
+  useRevealSelectedTab(tabsRef, scrollEdges, '.thread-graph-editor-tab', '.thread-graph-editor-tab.is-active', `${activePath}:${tabs.length}`);
+  const closeFocus = useTabCloseFocus(tabsRef, '.thread-graph-editor-tab', '[role="tab"]', tabs.length);
   const [pendingClosePath, setPendingClosePath] = useState<string | null>(null);
   const [savingClose, setSavingClose] = useState(false);
   const pendingTab = tabs.find((tab) => tab.path === pendingClosePath) ?? null;
@@ -57,6 +49,7 @@ export function WorkspaceFileTabs({
   }
 
   function requestClose(path: string) {
+    closeFocus.remember();
     if (dirtyPaths.has(path)) {
       setPendingClosePath(path);
       return;
@@ -133,7 +126,7 @@ export function WorkspaceFileTabs({
           secondaryLabel: translate('files.safeSaveClose'),
           onSecondary: async () => { setSavingClose(true); try { await onSaveAndClose(pendingTab.path); } finally { setSavingClose(false); setPendingClosePath(null); } },
         } : {})}
-        onCancel={() => setPendingClosePath(null)}
+        onCancel={() => { closeFocus.forget(); setPendingClosePath(null); }}
         onConfirm={() => {
           if (!pendingTab || blockedClosePaths.has(pendingTab.path)) return;
           setPendingClosePath(null);

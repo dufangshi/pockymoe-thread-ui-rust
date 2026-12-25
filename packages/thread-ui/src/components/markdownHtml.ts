@@ -22,3 +22,8 @@ const schema: Options = {
 };
 
 export const markdownHtmlPlugins: PluggableList = [rehypeRaw, [rehypeSanitize, schema]];
+
+export const transcriptHtmlPlugins: PluggableList = [rehypeRaw, [rehypeSanitize, {
+  ...schema,
+  protocols: { ...schema.protocols, src: [...(schema.protocols?.src ?? []), 'file'] },
+}]];

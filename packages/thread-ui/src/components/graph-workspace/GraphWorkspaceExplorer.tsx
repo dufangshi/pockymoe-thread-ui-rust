@@ -12,6 +12,7 @@ import type {
   ThreadDetailDto,
 } from '@pockymoe/shared';
 import type { ThreadWorkspaceAdapter } from '../../adapters';
+import type { ThreadGraphWorkspacePanelProps } from '../ThreadGraphWorkspacePanel';
 import type { PluginContextValue } from '../../plugins/plugin-context';
 import { type WorkspaceTreeNode } from './workspaceTree';
 import { useWorkspaceExplorerController } from './explorer/useWorkspaceExplorerController';
@@ -42,15 +43,17 @@ export function GraphWorkspaceExplorer({
   focusPathRequest,
   workspaceAdapter,
   onActiveFileChange,
+  renderPreview,
 }: {
   activeView: 'chat' | 'shell';
   detail: ThreadDetailDto;
   artifacts: ThreadArtifactDto[];
   plugins: PluginContextValue;
   status: AgentRuntimeStatusDto | null;
-  focusPathRequest?: { path: string; line?: number; requestId: number } | null;
+  focusPathRequest?: ThreadGraphWorkspacePanelProps['focusPathRequest'];
   workspaceAdapter?: ThreadWorkspaceAdapter | null;
   onActiveFileChange?: (relativePath: string | null) => void;
+  renderPreview?: ThreadGraphWorkspacePanelProps['renderPreview'];
 }) {
   useI18n();
   const {
@@ -99,6 +102,10 @@ export function GraphWorkspaceExplorer({
   const [focusedLine, setFocusedLine] = useState<number | null>(null);
   const [fileTabs, setFileTabs] = useState<WorkspaceFileTab[]>([]);
   const documents = useWorkspaceDocuments(workspaceAdapter, workspaceIdentity);
+  const readHtmlAsset = useMemo(() => {
+    if (!workspaceAdapter?.readRawFile) return undefined;
+    return (path: string, signal: AbortSignal) => workspaceAdapter.readRawFile!({ ...workspaceIdentity, path, signal });
+  }, [workspaceAdapter, workspaceIdentity]);
   const readingPositions = useMemo(() => new Map<string, number>(), [documents.source]);
   const [navigation, setNavigation] = useState<{ scope: string; paths: string[]; index: number }>({ scope: documents.source, paths: [], index: -1 });
   const selectedFilePath = activeNode?.kind === 'file' ? activeNode.path : null;
@@ -211,6 +218,9 @@ export function GraphWorkspaceExplorer({
     return () => { ++scrollRestoreGenerationRef.current; };
   }, [focusPathRequest]);
   const pendingExplorerScrollRestoreRef = useRef<number | null>(null);
+  const request = focusPathRequest && selectedFilePath &&
+    (relativeWorkspacePath(focusPathRequest.path, detail.workspace.absPath) ?? focusPathRequest.path) === selectedFilePath
+    ? focusPathRequest : null;
   const {
     downloadOnly,
     downloadReason,
@@ -221,6 +231,7 @@ export function GraphWorkspaceExplorer({
     previewFile,
     previewLoading,
   } = useWorkspaceFilePreview({
+    revision: request?.refresh ? request.requestId : 0,
     activeNode,
     adapter: workspaceAdapter,
     identity: workspaceIdentity,
@@ -514,6 +525,8 @@ export function GraphWorkspaceExplorer({
 
   const viewerPanel = (
     <GraphWorkspacePreviewPane
+      sourceRequest={request?.source ? request.requestId : 0}
+      renderPreview={renderPreview}
       mobileNavigation={isMobileViewport}
       readingPositions={readingPositions}
       {...(navigation.index > 0 ? { onNavigateBack: () => navigatePreview(-1), previousFilePath: navigation.paths[navigation.index - 1] } : {})}
@@ -560,6 +573,7 @@ export function GraphWorkspaceExplorer({
           })}
       pdfUrl={pdfUrl}
       previewFile={currentPreviewFile}
+      readHtmlAsset={readHtmlAsset}
       previewLoading={previewLoading}
       plugins={plugins}
       {...(workspaceAdapter?.getRawFileUrl
@@ -591,7 +605,7 @@ export function GraphWorkspaceExplorer({
     );
   }
 
-  if (collapsedPanel === 'explorer' || (isMobileViewport && collapsedPanel === null && activeNode?.kind === 'file')) {
+  if (renderPreview || collapsedPanel === 'explorer' || (isMobileViewport && collapsedPanel === null && activeNode?.kind === 'file')) {
     return (
       <div
         data-testid="workspace-panel"

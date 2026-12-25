@@ -22,7 +22,7 @@ export function TerminalSettings() {
   const toggle = (key: 'copyOnSelect' | 'pasteWarning' | 'allowProgramClipboard', label: string, hint: string) => (
     <label className="terminal-settings-toggle">
       <span><b>{label}</b><small>{hint}</small></span>
-      <input type="checkbox" checked={preferences[key]} onChange={event => setTerminalPreferences({ [key]: event.target.checked })} />
+      <input type="checkbox" data-switch="" checked={preferences[key]} onChange={event => setTerminalPreferences({ [key]: event.target.checked })} />
     </label>
   );
   return (

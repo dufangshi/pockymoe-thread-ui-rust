@@ -174,7 +174,15 @@
 .thread-export-dialog-box, .thread-export-dialog-box-header { border-radius: 8px; }
 
 .public-transcript { min-height:100vh; background:var(--theme-bg); color:var(--theme-fg); font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif); }
-.public-transcript-content { max-width: 56rem; margin:0 auto; padding:24px 20px 48px; }
+.public-transcript-content { width:100%; max-width: 56rem; margin:0 auto; padding:24px 20px 48px; }
+/* A prose share's run lines and worked row wrap on a phone instead of widening the page. */
+.public-transcript .thread-graph-worked-summary, .public-transcript .thread-worked-toggle { flex-wrap:wrap; row-gap:4px; }
+.public-transcript .tlog-run-head { min-width:0; max-width:100%; }
+.public-transcript .tlog-summary { min-width:0; flex-wrap:wrap; white-space:normal; }
+/* The thread's turn navigation, at the bottom right of the reading column. */
+.public-transcript-navigation { position:fixed; inset-inline:0; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:20; height:0; pointer-events:none; }
+.public-transcript-navigation-anchor { position:relative; height:0; max-width:56rem; margin:0 auto; padding:0 16px; }
+.public-transcript:has(> .public-transcript-navigation) .public-transcript-content { padding-bottom:88px; }
 .public-transcript-header { padding-bottom:20px; margin-bottom:20px; border-bottom:1px solid var(--theme-border); }
 .public-transcript-header h1 { font-size:20px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
 .public-transcript-header p { margin-top:6px; color:var(--theme-fg-muted); font-size:11px; }
@@ -185,11 +193,20 @@
 .public-transcript .thread-graph-code-block { overflow-wrap:anywhere; }
 .public-transcript .thread-graph-code-block pre { white-space:pre-wrap; }
 @media(max-width:639px) { .public-transcript-content { padding:16px 12px 32px; } }
+/* On a phone the work counts take their own row under "Worked for …", lined up
+   with it, instead of wrapping there whenever they did not fit and opening the
+   new row with the separator ("· Edited 3 files"). */
+@media(max-width:639px) {
+  .public-transcript .thread-graph-worked-summary .tlog-summary { flex-basis:100%; }
+  .public-transcript .thread-graph-worked-summary .tlog-sep.is-lead { display:none; }
+  .public-transcript .thread-worked-toggle > .tlog-summary { padding-left:24px; }
+}
 @media print {
   @page { size:A4; margin:12mm 10mm; }
   html, body { height:auto!important; overflow:visible!important; }
   .public-transcript { min-height:0; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   .public-transcript-content { max-width:none; padding:0; }
+  .public-transcript-navigation { display:none; }
   .public-transcript-turn, .public-transcript .thread-graph-message, .public-transcript .thread-graph-message-bubble { break-inside:auto; }
   .public-transcript .thread-graph-worked-summary, .public-transcript .thread-graph-message-time-row, .public-transcript h1, .public-transcript h2, .public-transcript h3 { break-after:avoid; }
   .public-transcript p, .public-transcript li { orphans:3; widows:3; }
@@ -232,7 +249,7 @@
 .thread-export-dialog-root.matter-actions-dialog .thread-export-dialog-panel { background: var(--export-panel); color: var(--export-fg); }
 .thread-export-dialog-root.matter-actions-dialog :is(.thread-export-dialog-box, .thread-export-dialog-box-header, .thread-export-dialog-secondary-button) { background: var(--export-surface); border-color: var(--export-border); color: var(--export-fg); }
 .matter-share-scope { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--export-border); font-size: 13px; }
-.matter-share-scope input { margin-top: 3px; width: 16px; height: 16px; }
+.matter-share-scope :is(input[type='checkbox'], input[type='radio']) { margin-top: 3px; width: 16px; height: 16px; }
 .matter-share-scope small { display: block; margin-top: 4px; color: var(--export-fg-soft); line-height: 1.5; }
 /* Thread, workspace or whole device; new threads only for the wider two. */
 .matter-share-scopes { min-width: 0; margin: 0; padding: 0; border: 0; }

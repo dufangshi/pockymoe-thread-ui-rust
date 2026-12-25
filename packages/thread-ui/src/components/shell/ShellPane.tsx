@@ -53,6 +53,11 @@ import {
   type ShellPaneRuntimeState,
 } from './shellState';
 import { useShellSocketLifecycle } from './useShellSocketLifecycle';
+import {
+  createShellDiagnostics,
+  mergeServerShellDiagnostics,
+  type ShellRuntimeDiagnostics,
+} from './shellDiagnostics';
 import { useDocumentThemeRevision } from '../themeHooks';
 import { TerminalMenu } from './TerminalMenu';
 import { TerminalSelection } from './TerminalSelection';
@@ -82,6 +87,7 @@ export interface ShellPaneHandle {
   /** Show the terminal's text for the phone's own selection and copy. */
   startSelection: () => void;
   focus: () => void;
+  getDiagnostics: () => ShellRuntimeDiagnostics;
   refreshLayout: (options?: {
     focus?: boolean;
     syncBackendSize?: boolean;
@@ -159,6 +165,10 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
     const intentionalDisconnectRef = useRef(false);
     const userDisconnectedShellIdRef = useRef<string | null>(null);
     const shellSnapshotRef = useRef('');
+    const diagnosticsShellIdRef = useRef<string | null>(shell?.id ?? null);
+    const diagnosticsRef = useRef<ShellRuntimeDiagnostics>(
+      createShellDiagnostics(shell),
+    );
     const pendingCommandRef = useRef<{
       command: string;
       beforeSnapshot: string;
@@ -274,7 +284,16 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
 
     useEffect(() => {
       shellIdRef.current = shell?.id ?? null;
-    }, [shell?.id]);
+      if (diagnosticsShellIdRef.current !== (shell?.id ?? null)) {
+        diagnosticsShellIdRef.current = shell?.id ?? null;
+        diagnosticsRef.current = createShellDiagnostics(shell);
+      } else if (shell?.diagnostics) {
+        diagnosticsRef.current = mergeServerShellDiagnostics(
+          diagnosticsRef.current,
+          shell.diagnostics,
+        );
+      }
+    }, [shell]);
 
     const sendShellInput = useCallback((data: string) => {
       const socket = socketRef.current;
@@ -836,6 +855,7 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
       intentionalDisconnectRef,
       userDisconnectedShellIdRef,
       shellSnapshotRef,
+      diagnosticsRef,
       pendingCommandRef,
       lastCommandOutputRef,
       snapshotCursorRef,
@@ -1012,6 +1032,14 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         focus() {
           terminalRef.current?.focus();
         },
+        getDiagnostics() {
+          const terminal = terminalRef.current;
+          return {
+            ...diagnosticsRef.current,
+            cols: terminal?.cols ?? diagnosticsRef.current.cols ?? shell?.cols ?? null,
+            rows: terminal?.rows ?? diagnosticsRef.current.rows ?? shell?.rows ?? null,
+          };
+        },
         refreshLayout(options) {
           refreshTerminalLayout(options);
         },
@@ -1026,6 +1054,8 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         sendShellInput,
         setViewerId,
         settleAttachPromise,
+        shell?.cols,
+        shell?.rows,
         terminalHostNode,
         terminalReady,
         workspacePathMissing,

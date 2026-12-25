@@ -7,6 +7,7 @@ import { plainSearchText } from '../ConversationSearchControls';
 import { GraphChatAgentMessageBody, MessagePreviewContext } from '../graph-chat/GraphChatMessageBody';
 import { TokenUsageCost } from './TokenUsageCost';
 import { delegateWakeMessages, wakeState } from './delegateWake';
+import { usePersistedBoolean } from './readingStateContext';
 
 /** A report's first line as plain words, for its one-line row. */
 function firstLine(text: string | null | undefined) {
@@ -23,7 +24,7 @@ const noMessageFold = () => Number.POSITIVE_INFINITY;
 function WakeReply({ reply, scrollRootRef }: { reply: ThreadHistoryItemDto; scrollRootRef: RefObject<HTMLDivElement | null> }) {
   useI18n();
   const ref = useRef<HTMLDivElement | null>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = usePersistedBoolean('peerDisclosureOpen', `wakeReply:${reply.id}`, false);
   const [clipped, setClipped] = useState(false);
   useLayoutEffect(() => {
     const node = ref.current;
@@ -58,7 +59,7 @@ function PeerReport({ message, source, scrollRootRef }: {
   message: ReturnType<typeof delegateWakeMessages>[number]; source: string; scrollRootRef: RefObject<HTMLDivElement | null>;
 }) {
   const question = message.kind === 'question';
-  const [open, setOpen] = useState(question);
+  const [open, setOpen] = usePersistedBoolean('peerDisclosureOpen', `peerReport:${message.id}`, question);
   const name = message.name ?? message.fromThreadId?.slice(0, 8) ?? source;
   const state = question ? translate('chat.peerQuestion') : wakeState(message.state);
   const text = message.text ?? (question ? message.subject ?? '' : null);
@@ -114,7 +115,7 @@ export function PeerWorkGroup({ turn, context, expanded, loading, error, onToggl
   const first = messages[0]!;
   const source = first.name ?? first.fromThreadId?.slice(0, 8) ?? translate('chat.peerAgent');
   const wake = messages.every(message => message.kind === 'result');
-  const sources = messages.map(message => message.name ?? message.fromThreadId?.slice(0, 8) ?? source).join('、');
+  const sources = messages.map(message => message.name ?? message.fromThreadId?.slice(0, 8) ?? source).join(translate('common.listSeparator'));
   const label = translate(wake ? 'chat.peerRegisteredWake' : 'chat.peerQuestion');
   const title = `${label} · ${sources}${!wake && first.subject ? ` · ${first.subject}` : ''}`;
   return <section className="thread-peer-work" data-turn-id={turn.id}>

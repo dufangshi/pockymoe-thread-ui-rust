@@ -25,9 +25,9 @@ import {
 } from '../ThreadTimeline';
 import { TranscriptAgentProvider, transcriptAgentFor } from './TranscriptAgent';
 import { ThreadRelationBar } from './ThreadRelationBar';
-import { QuoteScopeContext, type QuoteScope } from '../quotes/QuoteScope';
+import { QuoteScopeContext, quoteHasSource, type QuoteAnnotation, type QuoteScope } from '../quotes/QuoteScope';
 import { QuoteSelectionPill } from '../quotes/QuoteSelectionPill';
-import { QuoteLens } from '../quotes/QuoteLens';
+import { QuoteFallbackCard, QuoteMark } from '../quotes/QuoteReveal';
 import type { PromptQuote } from '../composer/promptQuotes';
 
 export interface GraphChatThreadUsageSummary {
@@ -41,7 +41,7 @@ export interface GraphChatThreadUsageSummary {
 }
 
 interface GraphChatThreadChatPanelProps {
-  detail: ThreadDetailDto;
+  detail: ThreadDetailDto | null;
   adapter: ThreadDetailUiAdapter;
   timelineAdapter: ThreadTimelineAdapter;
   TimelineComponent?: ComponentType<ThreadTimelineProps>;
@@ -89,7 +89,7 @@ export function GraphChatThreadChatPanel({
   // The keyboard covers that space first; only the rest overlaps this chat.
   const [panelBottomGap, setPanelBottomGap] = useState(0);
   const timelineTailVisibilityChange = timelineProps?.onTailVisibilityChange;
-  const hasPendingRequests = detail.pendingRequests.length > 0;
+  const hasPendingRequests = (detail?.pendingRequests.length ?? 0) > 0;
   // Queued is what waits for the running turn to end. A prompt being sent shows
   // once, where it is going: a prompt starting a turn as that turn, a steer in
   // the conversation, a queued prompt here; never here for the moment its row
@@ -97,7 +97,7 @@ export function GraphChatThreadChatPanel({
   const sendingRequestId = timelineProps?.optimisticTurn?.clientRequestId ?? null;
   const optimisticSteers = timelineProps?.optimisticSteers;
   const queuedPrompts = useMemo(() => {
-    const rows = detail.pendingSteers ?? [];
+    const rows = detail?.pendingSteers ?? [];
     const elsewhere = new Set(
       (optimisticSteers ?? [])
         .filter((prompt) => prompt.delivery !== "continuation")
@@ -121,13 +121,13 @@ export function GraphChatThreadChatPanel({
         .filter((prompt) => prompt.delivery === "continuation" && !held.has(prompt.clientRequestId))
         .map((prompt) => ({ id: prompt.id, prompt: prompt.prompt, optimistic: true })),
     ];
-  }, [detail.pendingSteers, optimisticSteers, sendingRequestId]);
+  }, [detail?.pendingSteers, optimisticSteers, sendingRequestId]);
   const steeredPrompts = useMemo(
     () =>
-      (detail.pendingSteers ?? []).filter(
+      (detail?.pendingSteers ?? []).filter(
         (prompt) => prompt.delivery === "steer",
       ),
-    [detail.pendingSteers],
+    [detail?.pendingSteers],
   );
   const resolvedComposerProps = useMemo(
     () =>
@@ -135,8 +135,9 @@ export function GraphChatThreadChatPanel({
         ? {
             ...composerProps,
             pendingPrompts: queuedPrompts,
-            pendingWakes: detail.pendingWakes ?? [],
-            ...(adapter.steerPendingPrompt &&
+            pendingWakes: detail?.pendingWakes ?? [],
+            ...(detail &&
+            adapter.steerPendingPrompt &&
             composerProps.capabilities?.turns.steer
               ? {
                   onSteerPendingPrompt: (pendingPromptId: string) =>
@@ -146,7 +147,7 @@ export function GraphChatThreadChatPanel({
                     ),
                 }
               : {}),
-            ...(adapter.cancelPendingSteer
+            ...(detail && adapter.cancelPendingSteer
               ? {
                   onCancelPendingPrompt: (pendingPromptId: string) =>
                     adapter.cancelPendingSteer?.(
@@ -161,7 +162,7 @@ export function GraphChatThreadChatPanel({
       adapter.cancelPendingSteer,
       adapter.steerPendingPrompt,
       composerProps,
-      detail.thread.id,
+      detail,
       queuedPrompts,
     ],
   );
@@ -364,13 +365,6 @@ export function GraphChatThreadChatPanel({
   const chatScrollBottomSpacer = isMobileViewport
     ? effectiveMobileComposerOverlap + 12
     : floatingDesktopComposer ? mobileComposerOverlap + 12 : 0;
-  const panelStyle: CSSProperties | undefined =
-    chatScrollBottomSpacer > 0
-      ? ({
-          '--thread-graph-chat-scroll-bottom-spacer': `${chatScrollBottomSpacer}px`,
-          '--thread-composer-keyboard-inset': `${mobileComposerBottomOffset}px`,
-        } as CSSProperties)
-      : undefined;
   const floatingComposerStyle: CSSProperties | undefined =
     useFloatingMobileComposer && isMobileViewport
       ? {
@@ -382,11 +376,70 @@ export function GraphChatThreadChatPanel({
         }
       : undefined;
   const transcriptAgent = useMemo(
-    () => transcriptAgentFor(detail.thread),
-    [detail.thread],
+    () => (detail ? transcriptAgentFor(detail.thread) : null),
+    [detail],
   );
-  const parentThreadId = detail.thread.parentThreadId;
+  const parentThreadId = detail?.thread.parentThreadId ?? null;
+
+  // Quoting in this pane: its composer takes quotes in, and a quote goes to where
+  // it came from (the timeline opens its turn and lands on the message, then the
+  // passage is marked there), or shows its card when that message is not here.
+  type Reveal = { quote: PromptQuote; n: number | string; from: HTMLElement | null; annotation?: QuoteAnnotation | undefined };
+  const quoteSink = useRef<((quote: PromptQuote) => void) | null>(null);
+  const [quoteTarget, setQuoteTarget] = useState<NonNullable<ThreadTimelineProps['searchTarget']> | null>(null);
+  const [quoteMark, setQuoteMark] = useState<(Reveal & { message: HTMLElement; key: number }) | null>(null);
+  const [quoteCard, setQuoteCard] = useState<(Reveal & { from: HTMLElement; missing: boolean; key: number }) | null>(null);
+  const detailRef = useRef(detail);
+  detailRef.current = detail;
+  const revealTurn = adapter.revealTurn;
+  // The host's side chat, read when asked, so a new adapter does not remake the scope.
+  const askInSideChat = useRef(adapter.askInSideChat);
+  askInSideChat.current = adapter.askInSideChat;
+  const offersSideChat = Boolean(adapter.askInSideChat);
+  const quickAsk = useRef(adapter.quickAsk);
+  quickAsk.current = adapter.quickAsk;
+  const offersQuickAsk = Boolean(adapter.quickAsk);
+  const quoteScope = useMemo<QuoteScope>(() => {
+    const card = (reveal: Reveal, missing: boolean) => {
+      setQuoteMark(null);
+      const from = reveal.from?.isConnected ? reveal.from : null;
+      if (from) setQuoteCard({ ...reveal, from, missing, key: Date.now() });
+    };
+    return {
+      connect: (insert) => { quoteSink.current = insert; return () => { if (quoteSink.current === insert) quoteSink.current = null; }; },
+      insert: (quote) => { if (!quoteSink.current) return false; quoteSink.current(quote); return true; },
+      reveal: (quote, n, from, annotation) => {
+        const reveal = { quote, n, from, annotation };
+        setQuoteCard(null);
+        if (!quoteHasSource(quote)) { card(reveal, false); return; }
+        const turnId = quote.turnId!, itemId = quote.itemId!;
+        const land = () => setQuoteTarget({
+          turnId, itemId, key: Date.now(),
+          onLand: (message) => {
+            if (!message) { card(reveal, true); return; }
+            setQuoteMark({ ...reveal, message, key: Date.now() });
+          },
+        });
+        // Already shown: marked at once, the passage brought into view.
+        const shown = [...(panelRootRef.current?.querySelectorAll<HTMLElement>('.thread-timeline-surface [data-turn-id] [data-message-id]') ?? [])]
+          .find((node) => node.dataset.messageId === itemId && node.closest<HTMLElement>('[data-turn-id]')?.dataset.turnId === turnId && node.getClientRects().length > 0);
+        if (shown) setQuoteMark({ ...reveal, message: shown, key: Date.now() });
+        else if (detailRef.current?.turns.some((turn) => turn.id === turnId)) land();
+        // Older history: load the source turn first when the host can.
+        else if (revealTurn) void Promise.resolve(revealTurn(turnId)).then(land, () => card(reveal, true));
+        else card(reveal, true);
+      },
+      ...(offersSideChat ? { onAskInSideChat: (quote) => askInSideChat.current?.(quote) } : {}),
+      ...(offersQuickAsk ? { onQuickAsk: (quote) => quickAsk.current?.(quote) } : {}),
+    };
+  }, [revealTurn, offersSideChat, offersQuickAsk]);
+  useEffect(() => { adapter.onQuoteScope?.(quoteScope); return () => adapter.onQuoteScope?.(null); }, [adapter.onQuoteScope, quoteScope]);
+  // The newer of a search hit from the host and a quote's source.
+  const hostSearchTarget = timelineProps?.searchTarget;
+  const searchTarget = quoteTarget && (!hostSearchTarget || quoteTarget.key > hostSearchTarget.key) ? quoteTarget : hostSearchTarget;
+
   const timelineElement = useMemo(() => {
+    if (!detail) return null;
     const threadRunning =
       detail.thread.status === 'running' || detail.thread.activeTurnId !== null;
 
@@ -402,22 +455,21 @@ export function GraphChatThreadChatPanel({
         liveOutput={liveOutput}
         className="thread-timeline-surface min-h-0 flex-1"
         {...timelineProps}
+        contentBottomSpacer={chatScrollBottomSpacer}
         pendingSteers={steeredPrompts}
         optimisticSteers={[]}
         adapter={timelineAdapter}
         onOpenThread={timelineProps?.onOpenThread ?? adapter.openThread}
         onTailVisibilityChange={handleTailVisibilityChange}
+        {...(searchTarget ? { searchTarget } : {})}
       />
     );
   }, [
+    searchTarget,
     TimelineComponent,
+    chatScrollBottomSpacer,
     adapter.openThread,
-    detail.pendingRequests,
-    detail.thread.activeTurnId,
-    detail.thread.id,
-    detail.thread.status,
-    detail.totalTurnCount,
-    detail.turns,
+    detail,
     handleTailVisibilityChange,
     liveOutput,
     timelineAdapter,
@@ -425,19 +477,12 @@ export function GraphChatThreadChatPanel({
     steeredPrompts,
   ]);
 
-  // Quoting in this pane: its composer takes quotes in; a quote shows where it came from.
-  const quoteSink = useRef<((quote: PromptQuote) => void) | null>(null);
-  const [lensQuote, setLensQuote] = useState<PromptQuote | null>(null);
-  const quoteScope = useMemo<QuoteScope>(() => ({
-    connect: (insert) => { quoteSink.current = insert; return () => { if (quoteSink.current === insert) quoteSink.current = null; }; },
-    insert: (quote) => { if (!quoteSink.current) return false; quoteSink.current(quote); return true; },
-    preview: (quote) => setLensQuote(quote),
-  }), []);
-  useEffect(() => { adapter.onQuoteScope?.(quoteScope); return () => adapter.onQuoteScope?.(null); }, [adapter.onQuoteScope, quoteScope]);
   const turnsRef = useRef(detail);
   turnsRef.current = detail;
   const turnNumber = useCallback((turnId: string) => {
-    const { turns, totalTurnCount } = turnsRef.current;
+    const current = turnsRef.current;
+    if (!current) return null;
+    const { turns, totalTurnCount } = current;
     const index = turns.findIndex((turn) => turn.id === turnId);
     return index < 0 ? null : (totalTurnCount ?? turns.length) - turns.length + index + 1;
   }, []);
@@ -448,10 +493,9 @@ export function GraphChatThreadChatPanel({
       ref={panelRootRef}
       data-testid="chat-panel"
       className="thread-graph-chat-panel relative flex h-full min-h-0 flex-col"
-      style={panelStyle}
     >
       {/* A sub-thread names the thread that started it, pinned above its conversation. */}
-      {!timelinePending && parentThreadId && adapter.describeThread ? (
+      {!timelinePending && detail && parentThreadId && adapter.describeThread ? (
         <ThreadRelationBar
           parentThreadId={parentThreadId}
           parent={adapter.describeThread(parentThreadId)}
@@ -461,16 +505,16 @@ export function GraphChatThreadChatPanel({
         />
       ) : null}
       {beforeTimelineContent}
-      {timelinePending ? (
+      {timelinePending || !detail ? (
         <div className="thread-timeline-surface thread-timeline-pending flex min-h-0 flex-1 flex-col">{timelinePending}</div>
       ) : (
-        <TranscriptAgentProvider agent={transcriptAgent}>
+        <TranscriptAgentProvider agent={transcriptAgent!}>
           {timelineElement}
         </TranscriptAgentProvider>
       )}
-      <div className={`thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending ? '' : 'sm:flex'}`}>
+      <div className={`thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending || !detail ? '' : 'sm:flex'}`}>
         <span className="min-w-0">
-          {detail.turns.length} {translate("chat.turn_b09c73")}{detail.turns.length !== 1 ? translate("chat.s") : ''}
+          {detail?.turns.length ?? 0} {translate("chat.turn_b09c73")}{(detail?.turns.length ?? 0) !== 1 ? translate("chat.s") : ''}
           <span className="mx-1 text-[var(--theme-border-contrast)]">|</span>
           {transcriptItemCount} {translate("chat.item")}{transcriptItemCount !== 1 ? translate("chat.s") : ''}
         </span>
@@ -499,6 +543,7 @@ export function GraphChatThreadChatPanel({
           <div
             ref={setComposerHostRefs}
             className="thread-graph-composer-host shrink-0"
+            style={{ '--thread-composer-keyboard-inset': `${mobileComposerBottomOffset}px` } as CSSProperties}
           >
             <ThreadComposer
               {...resolvedComposerProps}
@@ -508,11 +553,18 @@ export function GraphChatThreadChatPanel({
           </div>
         )
       ) : null}
-      {resolvedComposerProps && !timelinePending ? (
+      {resolvedComposerProps && !timelinePending && detail ? (
         <QuoteSelectionPill root={panelRootRef} composerRef={internalComposerHostRef} turnNumber={turnNumber}
           onQuote={(quote) => { quoteScope.insert(quote); }} />
       ) : null}
-      {lensQuote ? <QuoteLens quote={lensQuote} root={panelRootRef} onClose={() => setLensQuote(null)} /> : null}
+      {quoteMark?.message.isConnected ? (
+        <QuoteMark key={quoteMark.key} message={quoteMark.message} quote={quoteMark.quote} n={quoteMark.n} from={quoteMark.from}
+          annotation={quoteMark.annotation} dock={internalComposerHostRef} onClose={() => setQuoteMark(null)} />
+      ) : null}
+      {quoteCard ? (
+        <QuoteFallbackCard key={quoteCard.key} quote={quoteCard.quote} n={quoteCard.n} anchor={quoteCard.from}
+          annotation={quoteCard.annotation} missing={quoteCard.missing} onClose={() => setQuoteCard(null)} />
+      ) : null}
     </div>
     </QuoteScopeContext.Provider>
   );

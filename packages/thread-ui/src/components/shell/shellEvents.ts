@@ -545,16 +545,20 @@ export function normalizeShellOutputEvent(
   };
 }
 
+export const SHELL_SNAPSHOT_MAX_CHARS = 256 * 1024;
+
 export function updateShellSnapshotFromOutput({
   currentSnapshot,
   data,
   replace,
+  replay = false,
   isCommandRunning,
   pendingCommand,
 }: {
   currentSnapshot: string;
   data: string;
   replace: boolean;
+  replay?: boolean;
   isCommandRunning: boolean;
   pendingCommand: PendingShellCommand | null;
 }): ShellSnapshotUpdate {
@@ -566,9 +570,23 @@ export function updateShellSnapshotFromOutput({
     };
   }
 
-  const nextSnapshot = replace
-    ? normalizeShellSnapshot(data)
-    : normalizeShellSnapshot(`${currentSnapshot}${data}`);
+  const normalizedChunk = normalizeShellSnapshot(data);
+  let combined: string;
+  if (replace || replay) {
+    combined = normalizedChunk;
+  } else {
+    const normalizedCurrent = currentSnapshot.includes('\r\n')
+      ? normalizeShellSnapshot(currentSnapshot)
+      : currentSnapshot;
+    combined =
+      normalizedCurrent.endsWith('\r') && normalizedChunk.startsWith('\n')
+        ? `${normalizedCurrent.slice(0, -1)}${normalizedChunk}`
+        : `${normalizedCurrent}${normalizedChunk}`;
+  }
+  const nextSnapshot =
+    combined.length > SHELL_SNAPSHOT_MAX_CHARS
+      ? combined.slice(combined.length - SHELL_SNAPSHOT_MAX_CHARS)
+      : combined;
 
   if (!replace || isCommandRunning || !pendingCommand) {
     return {

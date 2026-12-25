@@ -51,6 +51,15 @@ describe('send key hint', () => {
     expect(hint('enter', true)).toBe(', Enter to queue · Ctrl+Enter to steer');
   });
 
+  it('names no key on a touch keyboard, where only the button sends', () => {
+    setHostPlatform('linux');
+    const touch = buildComposerControlState({
+      goalComposeMode: false, goalBusy: false, threadConnected: true, busy: false, isShellView: false,
+      settingsBusy: false, supportedEffortCount: 0, fastMode: false, sendShortcut: 'enter', touchKeyboard: true, turnRunning: false,
+    }).promptPlaceholderHint;
+    expect(touch).toBe('');
+  });
+
   it('names ⌘ on a Mac', () => {
     setHostPlatform('darwin');
     expect(hint('ctrlEnter')).toBe(' · ⌘Enter to send');

@@ -77,6 +77,93 @@ const tap = (target: Element) => {
 };
 
 describe("composer interaction scope", () => {
+  it("reserves scroll space until composition input arrives and releases it on user navigation", async () => {
+    const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
+    Object.defineProperties(editor, {
+      clientHeight: { value: 101 },
+      scrollHeight: { value: 408 },
+    });
+    editor.style.lineHeight = "24px";
+    await settle(() => editor.focus());
+    editor.dataset.imeComposing = "true";
+    const reserved = () => editor.style.getPropertyValue("--prompt-edit-height");
+    for (const event of ["input", "compositionend", "touchstart", "wheel"]) {
+      editor.scrollTop = 307;
+      await settle(() => editor.dispatchEvent(new Event("compositionupdate")));
+      expect(reserved()).toBe("408px");
+      await settle(() => editor.dispatchEvent(new Event(event)));
+      expect(reserved()).toBe("");
+    }
+    editor.scrollTop = 120;
+    await settle(() => editor.dispatchEvent(new Event("beforeinput")));
+    expect(reserved()).toBe("");
+    editor.scrollTop = 307;
+    await settle(() => editor.dispatchEvent(new Event("compositionstart")));
+    await settle(() => editor.blur());
+    expect(reserved()).toBe("");
+  });
+
+  it("keeps the last line steady across keyboard replacements and releases it on real height changes and touches", async () => {
+    const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
+    let height = 408;
+    Object.defineProperties(editor, {
+      clientHeight: { value: 101 },
+      scrollHeight: { get: () => height },
+    });
+    editor.style.lineHeight = "24px";
+    await settle(() => editor.focus());
+    const selection = window.getSelection()!;
+    selection.collapse(editor.firstChild, editor.firstChild!.textContent!.length);
+    const replace = (event: string, nextHeight: number, touch = false) => settle(() => {
+      editor.scrollTop = 307;
+      editor.dispatchEvent(new Event(event, { bubbles: true }));
+      editor.scrollTop = 283;
+      height = nextHeight;
+      editor.dispatchEvent(new Event("input", { bubbles: true }));
+      if (touch) editor.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    });
+    await replace("beforeinput", 408);
+    expect(editor.scrollTop).toBe(307);
+    await replace("compositionupdate", 408);
+    expect(editor.scrollTop).toBe(307);
+    await replace("beforeinput", 408, true);
+    expect(editor.scrollTop).toBe(283);
+    selection.collapse(editor.firstChild, 2);
+    await replace("beforeinput", 408);
+    expect(editor.scrollTop).toBe(283);
+    selection.collapse(editor.firstChild, editor.firstChild!.textContent!.length);
+    await replace("beforeinput", 384);
+    expect(editor.scrollTop).toBe(283);
+  });
+
+  it("follows the last line across delayed dictation scrolls until navigation or a move to earlier text", async () => {
+    const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
+    Object.defineProperties(editor, {
+      clientHeight: { value: 101 },
+      scrollHeight: { value: 408 },
+    });
+    await settle(() => editor.focus());
+    const selection = window.getSelection()!;
+    const lateScroll = () => {
+      editor.scrollTop = 259;
+      editor.dispatchEvent(new Event("scroll"));
+    };
+    for (const event of [new Event("touchstart"), new Event("wheel"), new KeyboardEvent("keydown", { key: "ArrowUp" })]) {
+      editor.scrollTop = 307;
+      selection.collapse(editor.firstChild, 7);
+      await settle(() => editor.dispatchEvent(new InputEvent("input", { inputType: "insertReplacementText" })));
+      lateScroll();
+      expect(editor.scrollTop).toBe(307);
+      selection.collapse(editor.firstChild, 1);
+      lateScroll();
+      expect(editor.scrollTop).toBe(259);
+      selection.collapse(editor.firstChild, 7);
+      editor.dispatchEvent(event);
+      lateScroll();
+      expect(editor.scrollTop).toBe(259);
+    }
+  });
+
   it("opens with focus on overflowing text and stays open through other controls, outside focus and outside presses", async () => {
     const editor = host.querySelector<HTMLDivElement>('[role="textbox"]')!;
     const form = host.querySelector("form")!;

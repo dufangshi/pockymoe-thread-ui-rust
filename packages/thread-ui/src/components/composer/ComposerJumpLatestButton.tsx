@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowDown, ChevronDown, ChevronUp } from 'lucide-react';
 
 import { translate, useI18n } from '../../i18n';
@@ -11,6 +12,9 @@ type JumpLatestProps = {
   onJumpToPreviousTurn?: (() => void) | undefined;
   canJumpToNextTurn?: boolean | undefined;
   onJumpToNextTurn?: (() => void) | undefined;
+  /** A small control the host keeps beside the turn navigation, on its left
+      (the Web's Ask aside chip). It takes its own width, so nothing overlaps. */
+  extra?: ReactNode;
 };
 
 export function ComposerJumpLatestButton({
@@ -34,6 +38,7 @@ function JumpLatestStrip({
   onJumpToPreviousTurn,
   canJumpToNextTurn,
   onJumpToNextTurn,
+  extra,
 }: JumpLatestProps) {
   useI18n();
   const split = useWorkbenchPaneSwitch();
@@ -46,6 +51,7 @@ function JumpLatestStrip({
           <WorkbenchPaneSwitchButton target="primary" value={paneSwitch} />
           <WorkbenchPaneSwitchButton target="reference" value={paneSwitch} />
         </div>}
+        {extra ? <div className="thread-jump-extra">{extra}</div> : null}
         {/* thread-jump-latest-badge: the old name, kept for imported theme packs. */}
         <div role="group" aria-label={translate("chat.timelineNavigation")} className="thread-jump-nav thread-jump-latest-badge" data-following={followTail || undefined}>
           <button

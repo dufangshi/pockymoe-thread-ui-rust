@@ -40,6 +40,7 @@ export function buildComposerControlState({
   supportedEffortCount,
   fastMode,
   sendShortcut = 'ctrlEnter',
+  touchKeyboard = false,
   turnRunning = false,
 }: {
   goalComposeMode: boolean;
@@ -52,6 +53,8 @@ export function buildComposerControlState({
   supportedEffortCount: number;
   fastMode: boolean;
   sendShortcut?: 'ctrlEnter' | 'enter';
+  /** On-screen keyboard: sending is the button only, so no key hint. */
+  touchKeyboard?: boolean;
   /** A turn is running: sending now queues, and the steer shortcut delivers now. */
   turnRunning?: boolean;
 }) {
@@ -66,7 +69,7 @@ export function buildComposerControlState({
   // Keyboards only: how to send, from the current shortcut setting. While a
   // turn runs that key queues, and the steer key is named too (§12: the
   // placeholder and the send key say the same thing).
-  const promptPlaceholderHint = goalComposeMode || disabledPlaceholder || isShellView
+  const promptPlaceholderHint = goalComposeMode || disabledPlaceholder || isShellView || touchKeyboard
     ? ''
     : turnRunning
       ? sendShortcut === 'enter'

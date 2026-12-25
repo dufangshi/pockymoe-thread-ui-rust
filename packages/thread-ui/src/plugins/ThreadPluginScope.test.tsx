@@ -559,3 +559,38 @@ it('hides a plugin the person never uses here, such as the terminal for a share 
   expect(document.querySelector('input[aria-label="Use the global setting"]')).toBeNull();
   expect(document.body.textContent).not.toContain(demo.manifest.name);
 });
+
+it('ignores the retired DeepSeek Harness plugin that a device not yet updated still reports', async () => {
+  const backend = fakeBackend();
+  const dsh = {
+    id: 'remote-codex.deepseek-harness', name: 'DeepSeek Harness', version: '1', description: 'dsh', remoteCodex: '*', enabled: true, available: true,
+    capabilities: { artifactTypes: [], timelineRenderers: [], threadPanels: [{ id: 'deepseek-harness', label: 'DeepSeek Harness', kind: 'harness:deepseek', artifactTypes: [] }], scopes: ['device', 'thread'] },
+  };
+  const fetchThread = backend.adapter.fetchPlugins;
+  backend.adapter.fetchPlugins = async (thread) => [...(await fetchThread(thread)),
+    { ...dsh, globalEnabled: true, defaultEnabled: true, enabledOverride: null, settingsOverridden: false }];
+  let device: string[] = [];
+  function DeviceIds() {
+    device = usePlugins().plugins.map(plugin => plugin.id);
+    return null;
+  }
+  await act(async () =>
+    root.render(
+      <PluginProvider builtinPlugins={[demo]} adapter={{
+        fetchPlugins: () => [{ ...demo.manifest, enabled: true, available: true }, dsh],
+        threads: backend.adapter,
+      }}>
+        <DeviceIds />
+        <ThreadPluginScope threadId="a">
+          <Probe name="probe-a" />
+          <ThreadPluginsControl />
+        </ThreadPluginScope>
+      </PluginProvider>,
+    ),
+  );
+  expect(device).toEqual([ID]);
+  expect(q('[data-testid="probe-a"]').textContent).toContain('panels:1');
+  await openPanel();
+  expect(document.body.textContent).toContain(demo.manifest.name);
+  expect(document.body.textContent).not.toContain('DeepSeek Harness');
+});

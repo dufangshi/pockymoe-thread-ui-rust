@@ -137,7 +137,8 @@ export function WorkspaceExplorerRow({
         selected ? 'is-selected' : ''
       } ${focused ? 'is-focused' : ''}`}
       style={{ paddingLeft }}
-      onFocus={onFocus}
+      onFocus={(event) => { onFocus(); nameBubble.rowFocus.onFocus(event); }}
+      onBlur={nameBubble.rowFocus.onBlur}
       onKeyDown={(event) => {
         // The menu key and Shift+F10 open the row's menu, as a right click does.
         if ((event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) && openRowMenu(event.currentTarget)) { event.preventDefault(); return; }

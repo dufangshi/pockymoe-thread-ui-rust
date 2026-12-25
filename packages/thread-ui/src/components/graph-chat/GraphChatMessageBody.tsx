@@ -16,6 +16,7 @@ import {
 } from 'react';
 
 import { useMessageExpansion } from './MessageExpansionScope';
+import { useIsSavedAnchorMessage } from '../timeline/readingStateContext';
 import { ScrollAnchorContext } from '../timeline/scrollAnchor';
 import { MessageAttachment } from '../attachments/AttachmentTile';
 import type { ThreadTimelineAdapter } from '../../adapters';
@@ -224,6 +225,7 @@ export const GraphChatMarkdownAwareBody = memo(
     workspaceRootPath,
     resolveWorkspacePath,
     resolveHref,
+    resolveHrefPending,
   }: {
     messageId?: string | undefined;
     text: string;
@@ -237,21 +239,25 @@ export const GraphChatMarkdownAwareBody = memo(
     workspaceRootPath?: string | undefined;
     resolveWorkspacePath?: ThreadTimelineAdapter['resolveWorkspacePath'] | undefined;
     resolveHref?: ThreadTimelineAdapter['resolveHref'] | undefined;
+    resolveHrefPending?: boolean | undefined;
   }) {
   const { locale: i18nLocale } = useI18n();
     const messageRef = useRef<HTMLDivElement | null>(null);
     const toggleRef = useRef<HTMLButtonElement | null>(null);
     const scrollAnchorRef = useRef<ScrollAnchor | null>(null);
     const [expanded, setExpanded] = useMessageExpansion(messageId, text, streaming);
+    const isAnchorMessage = useIsSavedAnchorMessage(messageId);
     const shouldRenderMarkdown = hasLikelyMarkdownSyntax(text) || Boolean(resolveWorkspacePath && hasWorkspacePathSyntax(text));
     const previewChars = useContext(MessagePreviewContext)(messageId) ?? LARGE_MESSAGE_PREVIEW_CHARS;
-    const isLargeText = !streaming && text.length > previewChars;
+    const isLargeText = text.length > previewChars;
     const displayText =
-      isLargeText && !expanded
+      isLargeText && !streaming && !expanded
         ? foldReply(text, previewChars)
         : text;
+    // Activate Markdown immediately on frame 1 for expanded or restored anchor
+    // messages so tab return never flashes plain text and shifts height.
     const [isActivated, setIsActivated] = useState(
-      streaming || typeof IntersectionObserver === 'undefined',
+      streaming || typeof IntersectionObserver === 'undefined' || expanded || isAnchorMessage,
     );
 
     const toggleExpanded = useCallback(() => {
@@ -325,6 +331,7 @@ export const GraphChatMarkdownAwareBody = memo(
             resolveWorkspacePath={resolveWorkspacePath}
             onOpenWorkspaceFile={onOpenWorkspaceFile}
             resolveHref={resolveHref}
+            resolveHrefPending={resolveHrefPending}
           />
         ) : (
           <p className={plainTextClassName}>
@@ -335,8 +342,10 @@ export const GraphChatMarkdownAwareBody = memo(
           <button
             ref={toggleRef}
             type="button"
+            disabled={streaming}
+            style={streaming ? { visibility: 'hidden' } : undefined}
             onClick={event => { event.stopPropagation(); toggleExpanded(); }}
-            aria-expanded={expanded}
+            aria-expanded={streaming || expanded}
             className="thread-graph-show-more timeline-meta-text mt-1 inline-flex w-fit items-center gap-1 rounded px-1 text-xs transition"
           >
             {expanded ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
@@ -359,6 +368,7 @@ export const GraphChatAgentMessageBody = memo(
     workspaceRootPath,
     resolveWorkspacePath,
     resolveHref,
+    resolveHrefPending,
   }: {
     messageId?: string | undefined;
     text: string;
@@ -369,6 +379,7 @@ export const GraphChatAgentMessageBody = memo(
     workspaceRootPath?: string | undefined;
     resolveWorkspacePath?: ThreadTimelineAdapter['resolveWorkspacePath'] | undefined;
     resolveHref?: ThreadTimelineAdapter['resolveHref'] | undefined;
+    resolveHrefPending?: boolean | undefined;
   }) {
   const { locale: i18nLocale } = useI18n();
     return (
@@ -383,6 +394,7 @@ export const GraphChatAgentMessageBody = memo(
             resolveWorkspacePath={resolveWorkspacePath}
         {...(onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {})}
         {...(resolveHref ? { resolveHref } : {})}
+        {...(resolveHrefPending ? { resolveHrefPending } : {})}
       />
     );
   },

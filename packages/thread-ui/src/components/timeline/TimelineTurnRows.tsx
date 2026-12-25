@@ -1,6 +1,8 @@
 import { translate, useI18n } from '../../i18n';
 import { formatDurationSeconds } from './durationFormatting';
 import {
+  Component,
+  createRef,
   Fragment,
   memo,
   useCallback,
@@ -9,6 +11,7 @@ import {
   useMemo,
   useState,
   type RefCallback,
+  type ContextType,
   type ReactNode,
   type RefObject,
 } from 'react';
@@ -66,10 +69,17 @@ import { ErrorMark } from '../copy/ErrorMark';
 import { isWakeEnvelope } from './peerWork';
 import { describeTurnError } from './turnErrors';
 import { TurnFailureNote } from './TurnFailureNote';
-import { activityParts, hasActivity, logStatus, storySegments, stretchBetween, stretchFromItems, turnActivity, turnChangedFiles } from './activity';
+import { activityParts, hasActivity, logStatus, resolveTurnFileSummary, sameCounts, segmentCounts, storySegments, stretchBetween, stretchFromItems, turnActivity, turnChangedFiles } from './activity';
 import { MessagePreviewContext } from '../graph-chat/GraphChatMessageBody';
+import { ScrollAnchorContext } from './scrollAnchor';
 import { ActivitySummary, ChangedFiles, isLogItem, LogRow, LogRun, opensDiff, Parts, RunPlaceholder } from './TranscriptLog';
 import { useAppShellNav } from '../../app-shell/AppShellNavContext';
+import { updateThreadReadingState } from './readingState';
+import {
+  readTurnReadingState,
+  usePersistedBoolean,
+  useThreadReadingStateKey,
+} from './readingStateContext';
 
 const FILE_PARTS = new Set(['edits', 'added', 'removed']);
 /** A finished turn's narration before its answer opens on about this much. */
@@ -430,6 +440,12 @@ interface ThreadTurnRowProps {
   onToggleCollapse: (turn: TimelineTurn, currentCollapsed: boolean, loadDetails?: boolean) => void;
   /** Loads a folded turn's operations without opening the turn. */
   onLoadTurnItems?: (turn: TimelineTurn) => void;
+  /** Loads all earlier items omitted from a tail-sliced running turn detail. */
+  onLoadFullTurnItems?: (turn: TimelineTurn) => void;
+  /** True while loading the full turn after the reader clicked "Show earlier steps". */
+  loadingFullTurnItems?: boolean;
+  /** True while showing a cached thread snapshot before fresh detail arrives. */
+  detailRefreshing?: boolean;
   /** Completed turns open as their narration (auto-collapse is off). */
   narrationMode?: boolean;
   deferredItemsLoading?: boolean;
@@ -513,6 +529,36 @@ import { TimelineTimeToggle } from './TimelineTimeToggle';
 
 
 
+type TurnBodyProps = {
+  settled: boolean;
+  collapsed: boolean;
+  scrollRootRef: RefObject<HTMLDivElement | null>;
+  children: ReactNode;
+};
+
+class TurnBody extends Component<TurnBodyProps> {
+  static contextType = ScrollAnchorContext;
+  declare context: ContextType<typeof ScrollAnchorContext>;
+  private body = createRef<HTMLDivElement>();
+
+  getSnapshotBeforeUpdate(previous: TurnBodyProps) {
+    if (!(this.props.settled && !previous.settled) && !(this.props.collapsed && !previous.collapsed)) return null;
+    const viewport = this.props.scrollRootRef.current?.getBoundingClientRect();
+    const reply = this.body.current?.querySelector(':scope > [data-role="assistant"]');
+    if (!viewport || !reply) return null;
+    const { top, bottom } = reply.getBoundingClientRect();
+    return top <= viewport.top && bottom > viewport.top ? { reply, top } : null;
+  }
+
+  componentDidUpdate(_previous: TurnBodyProps, _state: unknown, snapshot: { reply: Element; top: number } | null) {
+    if (snapshot) this.context.holdReply?.(snapshot.reply, snapshot.top);
+  }
+
+  render() {
+    return <div ref={this.body} className="thread-graph-turn-collapsed-summary space-y-2">{this.props.children}</div>;
+  }
+}
+
 function collapsedSummaryMessages(entries: TimelineHistoryEntry[], active: boolean) {
   const itemEntries = entries.filter(
     (entry): entry is TimelineHistoryEntry & { kind: 'item' } =>
@@ -585,6 +631,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   renderTurnNotification,
   onToggleCollapse,
   onLoadTurnItems,
+  onLoadFullTurnItems,
+  loadingFullTurnItems = false,
+  detailRefreshing = false,
   narrationMode = false,
   deferredItemsLoading = false,
   deferredItemsError,
@@ -670,15 +719,65 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     () => parseHookPromptText(visibleLiveOutput),
     [visibleLiveOutput, i18nLocale],
   );
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(
-    {},
+  const readingStateKey = useThreadReadingStateKey();
+  const [expandedGroups, setExpandedGroupsState] = useState<Record<string, boolean>>(
+    () => readTurnReadingState(readingStateKey, 'expandedGroups')?.[turn.id] ?? {},
+  );
+  const setExpandedGroups = useCallback(
+    (update: Record<string, boolean> | ((current: Record<string, boolean>) => Record<string, boolean>)) => {
+      setExpandedGroupsState((current) => {
+        const next = typeof update === 'function' ? update(current) : update;
+        if (readingStateKey) {
+          updateThreadReadingState(readingStateKey, (state) => ({
+            ...state,
+            expandedGroups: { ...state.expandedGroups, [turn.id]: next },
+          }));
+        }
+        return next;
+      });
+    },
+    [readingStateKey, turn.id],
   );
   // The run a reader opened from a folded turn's narration; null is the last run.
-  const [openRunBefore, setOpenRunBefore] = useState<string | null | undefined>(undefined);
+  const [openRunBefore, setOpenRunBeforeState] = useState<string | null | undefined>(
+    () => readTurnReadingState(readingStateKey, 'openRunBefore')?.[turn.id],
+  );
+  const setOpenRunBefore = useCallback(
+    (next: string | null | undefined) => {
+      setOpenRunBeforeState(next);
+      if (!readingStateKey) return;
+      updateThreadReadingState(readingStateKey, (state) => {
+        const nextMap = { ...state.openRunBefore };
+        if (next === undefined) delete nextMap[turn.id];
+        else nextMap[turn.id] = next;
+        return { ...state, openRunBefore: nextMap };
+      });
+    },
+    [readingStateKey, turn.id],
+  );
   // The reader unfolded the turn from its work line: work that is one run opens with it.
-  const [openSoleRun, setOpenSoleRun] = useState(false);
+  const [openSoleRun, setOpenSoleRun] = usePersistedBoolean('openSoleRun', turn.id, false);
   // Stretches of work opened in a folded turn, by the answer they precede ('end' for the last).
-  const [openStretches, setOpenStretches] = useState<Set<string>>(() => new Set());
+  const [openStretches, setOpenStretchesState] = useState<Set<string>>(
+    () => new Set(readTurnReadingState(readingStateKey, 'openStretches')?.[turn.id] ?? []),
+  );
+  const setOpenStretches = useCallback(
+    (update: Set<string> | ((current: Set<string>) => Set<string>)) => {
+      setOpenStretchesState((current) => {
+        const next = typeof update === 'function' ? update(current) : update;
+        if (readingStateKey) {
+          updateThreadReadingState(readingStateKey, (state) => {
+            const nextMap = { ...state.openStretches };
+            if (next.size === 0) delete nextMap[turn.id];
+            else nextMap[turn.id] = [...next];
+            return { ...state, openStretches: nextMap };
+          });
+        }
+        return next;
+      });
+    },
+    [readingStateKey, turn.id],
+  );
   const revealedSearch = useRef<number | null>(null);
   useEffect(() => {
     if (!revealTarget || revealedSearch.current === revealTarget.key) return;
@@ -777,6 +876,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
         {...(onBeforeMessageResize ? { onBeforeMessageResize } : {})}
       />
     ) : null;
+  const suppressStallLabel = Boolean(
+    detailRefreshing && !liveActivityAt && !hasLiveActivity,
+  );
   const footerNode = activeForRendering ? (
     <TurnStatusBar
       turn={activeFooterTurn}
@@ -785,6 +887,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       lastActivityAt={lastActivityAt}
       backgroundAgentCount={backgroundAgentCount}
       waitingForWake={peerWaitingForWake ?? mergedItems.some(item => item.origin === 'nativeBackgroundWait' && item.status === 'waiting')}
+      refreshing={suppressStallLabel}
     />
   ) : null;
   const collapsedSummary = useMemo(
@@ -807,7 +910,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
         {translate("chat.interrupted")}</span>
     ) : null;
   const hasCollapsedHiddenItems =
-    collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(peerWorkChildren);
+    collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(turn.earlierItemCount && turn.earlierItemCount > 0) || Boolean(peerWorkChildren);
   const effectiveCollapsed = isCollapsed && hasCollapsedHiddenItems;
   const visibleSummaryAgent = collapsedSummary.summaryAgent;
   // Once the turn is done its answer is what the reader came for: the narration
@@ -824,16 +927,44 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       ? groupAnswerSections(groupedItems.filter(entry => entry.kind !== 'item' || entry.item.kind !== 'userMessage'), visibleSummaryAgent?.id) : null,
     [groupedItems, visibleSummaryAgent?.id]);
 
-  const canToggleWorkedSummary =
-    hasCollapsedHiddenItems;
   const activityCounts = useMemo(() => turnActivity(turn, mergedItems), [turn, mergedItems]);
   const summaryParts = hasActivity(activityCounts) ? activityParts(activityCounts) : [];
+  // A stretch that holds all of the turn's work does not repeat the line's counts.
+  const repeatsTurn = (segment: ThreadTurnActivitySegmentDto) => hasActivity(activityCounts) && sameCounts(segmentCounts(segment), activityCounts);
   // The edit counts open the changed files on their own, without opening the work.
-  const fileParts = summaryParts.filter(part => FILE_PARTS.has(part.key));
+  const harnessFileParts = summaryParts.filter(part => FILE_PARTS.has(part.key));
   const workParts = summaryParts.filter(part => !FILE_PARTS.has(part.key));
-  const [filesOpen, setFilesOpen] = useState(false);
-  const [earlierOpen, setEarlierOpen] = useState(false);
+  const [filesOpen, setFilesOpen] = usePersistedBoolean('turnFilesOpen', turn.id, false);
+  const [earlierOpen, setEarlierOpen] = usePersistedBoolean('turnEarlierAnswersOpen', turn.id, false);
   const changedFiles = useMemo(() => turnChangedFiles(turn, mergedItems), [turn, mergedItems]);
+  const resolvedFiles = useMemo(
+    () => resolveTurnFileSummary({ harnessFileParts, harnessFiles: changedFiles }),
+    [harnessFileParts, changedFiles],
+  );
+  const fileParts = resolvedFiles.fileParts;
+  const fileToggleNode = fileParts.length && resolvedFiles.canExpand ? (
+    <button
+      type="button"
+      className="tlog-files-toggle"
+      aria-expanded={filesOpen}
+      title={translate('chat.logShowFiles')}
+      aria-label={fileParts.map(part => part.text).join(' ')}
+      onClick={(event) => { onBeforeMessageResize?.(event.currentTarget); setFilesOpen(value => !value); }}
+    >
+      <span className="tlog-sep tlog-files-lead-sep" aria-hidden="true">·</span>
+      <ChevronRight className="tlog-files-chev" aria-hidden="true" />
+      <span className="tlog-files-full"><Parts parts={fileParts} /></span>
+      {/* A phone keeps the line to one row: the edits shrink to "±N" like the other counts. */}
+      <span className="tlog-files-compact" aria-hidden="true">±{resolvedFiles.compactCount}</span>
+    </button>
+  ) : fileParts.length ? (
+    <span className="tlog-summary"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
+  ) : null;
+  const changedFilesNode = (
+    <Collapse open={filesOpen}>
+      <ChangedFiles files={changedFiles} total={activityCounts?.fileCount} />
+    </Collapse>
+  );
   // Only a finished turn is told from its summary; a working one loads as it streams.
   const story = effectiveCollapsed || !narrationMode || !isTerminalTurnStatus(turn.status) ? null : storySegments(turn);
   // When the turn started, its model and usage open the turn, above its prompt.
@@ -843,9 +974,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   );
   // A turn that ended without recording anything (it was cut off before any
   // output reached the Supervisor) still opens: to say so, and why.
-  const recordedNothing = isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems
+  const recordedNothing = isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems && !fileParts.length
     && !groupedItems.some(entry => entry.kind !== 'item' || entry.item.kind !== 'userMessage');
-  const [emptyOpen, setEmptyOpen] = useState(false);
+  const [emptyOpen, setEmptyOpen] = usePersistedBoolean('turnEmptyOpen', turn.id, false);
   // Retry resends what the reader typed; a wake or delegate envelope is not theirs to resend.
   const retryablePrompt = groupedItems.find((entry): entry is TimelineHistoryEntry & { kind: 'item' } =>
     entry.kind === 'item' && entry.item.kind === 'userMessage' && (!entry.item.origin || entry.item.origin === 'user'))?.item.text ?? null;
@@ -878,30 +1009,36 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     ) : (
       // Nothing ran: a quiet note of the time, without the dashed rule that
       // makes a line look like work that opens (ui-principles §5).
-      <div className="thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm" data-plain={summaryParts.length ? undefined : true}>
-        <TranscriptAgentByline />
-        <span className="thread-graph-worked-label shrink-0">
-          {workedLabel}
-        </span>
-        {interruptedLabel}
-        {interruptedMark}
-        <ActivitySummary parts={summaryParts} />
-        {summaryParts.length ? (
-          <span
-            className="thread-graph-worked-rule h-px min-w-0 flex-1"
-            aria-hidden="true"
-          />
-        ) : null}
-      </div>
+      <>
+        <div className="thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm" data-plain={workParts.length || fileParts.length ? undefined : true}>
+          <TranscriptAgentByline />
+          <span className="thread-graph-worked-label shrink-0">
+            {workedLabel}
+          </span>
+          {interruptedLabel}
+          {interruptedMark}
+          <ActivitySummary parts={workParts} />
+          {fileToggleNode}
+          {(workParts.length || fileParts.length) ? (
+            <span
+              className="thread-graph-worked-rule h-px min-w-0 flex-1"
+              aria-hidden="true"
+            />
+          ) : null}
+        </div>
+        {changedFilesNode}
+      </>
     ) : null;
   const leadingUserCount = groupedItems.findIndex(
     (entry) => !(entry.kind === 'item' && entry.item.kind === 'userMessage'),
   );
   const renderSummaryAgent = (item: ThreadHistoryItemDto & { kind: 'agentMessage' }) => (
     <CompactMessageItem
+      key={item.id}
       threadId={threadId}
       item={item}
-      streaming={activeForRendering && isRunningHistoryStatus(item.status)}
+      streaming={activeForRendering && !isTerminalTurnStatus(turn.status) && (isRunningHistoryStatus(item.status) ||
+        (!item.status && liveItems?.some(live => live.id === item.id) === true))}
       scrollRootRef={scrollRootRef}
       timeTitle={item.createdAt ? formatLongTimestamp(item.createdAt) : turnTimeTitle}
       {...(onBeforeMessageResize ? { onBeforeMessageResize } : {})}
@@ -927,10 +1064,13 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   const logEntries = leadingUserCount < 0 ? [] : groupedItems.slice(leadingUserCount);
   // A finished turn's answer has one place, below its work, folded or open: it
   // never moves into the opening work (where it would vanish for a moment).
-  const finalAnswer = isTerminalTurnStatus(turn.status) && visibleSummaryAgent ? visibleSummaryAgent : null;
   const lastLogEntry = logEntries.at(-1);
-  const answerInLog = Boolean(finalAnswer && lastLogEntry?.kind === 'item' && lastLogEntry.item.id === finalAnswer.id);
+  const answerInLog = lastLogEntry?.kind === 'item' && lastLogEntry.item.id === visibleSummaryAgent?.id;
+  const finalAnswer = answerInLog || isTerminalTurnStatus(turn.status) ? visibleSummaryAgent : undefined;
   const processEntries = answerInLog ? logEntries.slice(0, -1) : logEntries;
+  const showOutside = finalAnswer
+    ? effectiveCollapsed || answerInLog || !mergedItems.some(item => item.id === finalAnswer.id)
+    : effectiveCollapsed && !answerSections?.some(entry => entry.kind === 'item' && entry.item.id === visibleSummaryAgent?.id);
   // Prompts that started the turn sit above its work line; prompts added while it
   // worked sit below it when folded, so opening or folding the turn never moves
   // what is above the line.
@@ -946,9 +1086,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       {...(adapter ? { adapter } : {})}
     />
   );
-  const collapsedSummaryNode =
+  const workNode =
     hasCollapsedHiddenItems ? (
-      <div className="thread-graph-turn-collapsed-summary space-y-2">
+      <>
         {collapsedSummary.users.slice(0, leadingPrompts).map(renderPrompt)}
         <div className="thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm">
           <TranscriptAgentByline />
@@ -979,15 +1119,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
               : fileParts.length ? null : <span className="thread-execution-step-count">{stepCount + peerWorkSteps} {translate("chat.steps")}</span>}
           </button>
           {interruptedMark}
-          {fileParts.length && changedFiles.length ? (
-            <button type="button" className="tlog-files-toggle" aria-expanded={filesOpen} title={translate('chat.logShowFiles')}
-              aria-label={fileParts.map(part => part.text).join(' ')}
-              onClick={(event) => { onBeforeMessageResize?.(event.currentTarget); setFilesOpen(value => !value); }}>
-              <span className="tlog-files-full"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span>
-              {/* A phone keeps the line to one row: the edits shrink to "±N" like the other counts. */}
-              <span className="tlog-files-compact" aria-hidden="true">±{changedFiles.length}</span>
-            </button>
-          ) : fileParts.length ? <span className="tlog-summary"><span className="tlog-sep" aria-hidden="true">·</span><Parts parts={fileParts} /></span> : null}
+          {fileToggleNode}
           {/* The turn's full history did not load: the line keeps its summary and
               a mark says why; the line, or the mark's Retry, loads it again. */}
           {deferredItemsError ? (
@@ -998,20 +1130,37 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             aria-hidden="true"
           />
         </div>
-        <Collapse open={filesOpen}><ChangedFiles files={changedFiles} total={activityCounts?.fileCount} /></Collapse>
+        {changedFilesNode}
         {effectiveCollapsed ? [...collapsedSummary.users.slice(leadingPrompts), ...(peerWorkPrompts ?? [])].map(renderPrompt) : null}
         {/* The work: folded into the line above when the turn ends, unfolded on request. */}
         <Collapse open={!effectiveCollapsed}>
           {story ? (
             <div className="thread-execution-timeline is-story">
               {storyBlocks(processEntries, story, answerInLog ? finalAnswer!.id : null).map((block) => block.kind === 'run'
-                ? <RunPlaceholder key={`run:${block.segment.before ?? 'end'}`} segment={block.segment} loading={deferredItemsLoading}
+                ? <RunPlaceholder key={`run:${block.segment.before ?? 'end'}`} segment={block.segment} loading={deferredItemsLoading} countsShown={repeatsTurn(block.segment)}
                     onOpen={() => { setOpenRunBefore(block.segment.before); onToggleCollapse(turn, true, true); }} />
                 : <Fragment key={block.entry.key}>{renderHistoryEntries([block.entry])}</Fragment>)}
               {peerWorkChildren}
             </div>
           ) : (
             <div className="thread-execution-timeline">
+              {turn.earlierItemCount && turn.earlierItemCount > 0 && onLoadFullTurnItems ? (
+                <button
+                  type="button"
+                  className="thread-earlier-answers thread-earlier-turn-items"
+                  disabled={loadingFullTurnItems}
+                  aria-busy={loadingFullTurnItems}
+                  data-testid="thread-earlier-turn-items"
+                  onClick={(event) => {
+                    onBeforeMessageResize?.(event.currentTarget);
+                    onLoadFullTurnItems(turn);
+                  }}
+                >
+                  <ChevronRight className="tlog-chev" aria-hidden="true" />
+                  <span>{translate('chat.showEarlierTurnItems', { count: turn.earlierItemCount })}</span>
+                  <span className="tlog-rule" aria-hidden="true" />
+                </button>
+              ) : null}
               {renderHistoryEntries(processEntries)}
               {peerWorkChildren}
             </div>
@@ -1052,7 +1201,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             const open = openStretches.has(key);
             return (
               <div className="thread-execution-timeline" key={`gap:${key}`}>
-                <RunPlaceholder segment={block.stretch} loading={open && deferredItemsLoading} open={open && block.work.length > 0}
+                <RunPlaceholder segment={block.stretch} loading={open && deferredItemsLoading} open={open && block.work.length > 0} countsShown={repeatsTurn(block.stretch)}
                   onOpen={() => {
                     setOpenStretches(current => { const next = new Set(current); if (!next.delete(key)) next.add(key); return next; });
                     if (!open && turn.hasDeferredItems) onLoadTurnItems?.(turn);
@@ -1064,11 +1213,18 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             </>;
           })()}
         </div> : null}
-        {/* A finished turn's answer stays below its work, folded or not. */}
-        {finalAnswer && (effectiveCollapsed || answerInLog || !mergedItems.some(item => item.id === finalAnswer.id))
-          ? renderSummaryAgent(finalAnswer) : null}
-        {effectiveCollapsed && !finalAnswer && visibleSummaryAgent && !answerSections?.some(entry => entry.kind === 'item' && entry.item.id === visibleSummaryAgent.id)
-          ? renderSummaryAgent(visibleSummaryAgent) : null}
+      </>
+    ) : (
+      <>
+        {renderHistoryEntries(groupedItems.slice(0, leadingPrompts))}
+        {terminalWorkedNode}
+        {renderHistoryEntries(processEntries)}
+      </>
+    );
+  const turnBody = (
+      <TurnBody settled={isTerminalTurnStatus(turn.status)} collapsed={effectiveCollapsed} scrollRootRef={scrollRootRef}>
+        {workNode}
+        {showOutside && visibleSummaryAgent ? renderSummaryAgent(visibleSummaryAgent) : null}
         {effectiveCollapsed && latestThought ? <div className="tlog-current is-thought"><LogRow key={latestThought.id} item={latestThought} /></div>
           : effectiveCollapsed && currentOperation ? <div className="tlog-current"><LogRow key={currentOperation.id} item={currentOperation} /></div> : null}
         {/* The plan and status leave with the work when the turn ends. */}
@@ -1081,30 +1237,10 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             livePlan={displayedLivePlan}
           />
         </Collapse>
-      </div>
-    ) : null;
-  // Prompt, what the agent did, then its answer and the receipt.
-  const terminalHistoryNode =
-    terminalWorkedNode && leadingUserCount > 0 ? (
-      <>
-        {renderHistoryEntries(groupedItems.slice(0, leadingUserCount))}
-        {terminalWorkedNode}
-        {renderHistoryEntries(groupedItems.slice(leadingUserCount))}
-      </>
-    ) : (
-      <>{historyNode}{terminalWorkedNode}</>
-    );
-  const turnBody = (
-    <GraphChatTurnBody
-      footer={footerNode}
-      history={terminalHistoryNode}
-      liveHookPrompt={liveHookPromptNode}
-      liveOutput={liveOutputNode}
-      livePlan={displayedLivePlan}
-    />
+      </TurnBody>
   );
 
-  if (nestedPeerWork) return <MessageExpansionScope key={`${threadId ?? ''}:${turn.id}`}>
+  if (nestedPeerWork) return <MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <div className="thread-peer-execution">{historyNode}{liveHookPromptNode}{liveOutputNode}
       {turn.error ? <ErrorMark message={describeTurnError(turn.error).message} detail={describeTurnError(turn.error).detail ?? undefined} announce={false} /> : null}
     </div>
@@ -1112,13 +1248,13 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
 
   return (
     <MessagePreviewContext.Provider value={narrationPreview}>
-    <MessageExpansionScope key={`${threadId ?? ''}:${turn.id}`}>
+    <MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <TurnPromptContext.Provider value={promptContext}>
     <GraphChatTurnFrame
       absoluteIndex={absoluteIndex}
-      body={canToggleWorkedSummary ? collapsedSummaryNode : turnBody}
+      body={turnBody}
       collapsed={effectiveCollapsed}
-      collapsedBody={collapsedSummaryNode}
+      collapsedBody={turnBody}
       error={(failedWith && firstPromptId && !nestedPeerWork) || recordedNothing || interruptedMark || !turn.error ? null : describeTurnError(turn.error).message}
       errorDetail={turn.error ? describeTurnError(turn.error).detail : null}
       head={headNode}

@@ -15,6 +15,7 @@ import type {
   PluginActionOutputContext,
   ThreadPanelContribution,
   ThreadPluginDto,
+  WebPanelContribution,
   ThreadPluginSettingsInput,
   ThreadPluginSettingsSnapshot,
 } from './plugin-types';
@@ -34,6 +35,8 @@ export interface PluginContextValue {
   renderInlineCode: (context: InlineCodeRenderContext) => ReactNode | null;
   hasRendererForArtifact: (artifact: ThreadArtifactDto) => boolean;
   getThreadPanels: () => ThreadPanelContribution[];
+  /** Web panels of the plugins enabled in this scope (in a conversation: there). */
+  getWebPanels: () => WebPanelContribution[];
   /** Sections are ids `plugin:<pluginId>:<sectionId>`; pass a plugin id for one plugin's sections. */
   getSettingsSections: (pluginId?: string) => SettingsSection[];
   presentMessage: (
@@ -90,6 +93,7 @@ type PluginCapabilities = Pick<
   | 'renderInlineCode'
   | 'hasRendererForArtifact'
   | 'getThreadPanels'
+  | 'getWebPanels'
   | 'presentMessage'
   | 'renderActionOutput'
 >;
@@ -139,6 +143,18 @@ export function pluginCapabilities(
       Boolean(artifactModule(artifact.type)),
     getThreadPanels: () =>
       enabledModules.flatMap((module) => module.threadPanels ?? []),
+    // From the device's descriptors: a panel needs no Web module of its own.
+    getWebPanels: () =>
+      plugins
+        .filter((plugin) => enabledIds.has(plugin.id))
+        .flatMap((plugin) =>
+          (plugin.capabilities?.webPanels ?? []).map((panel) => ({
+            pluginId: plugin.id,
+            id: panel.id,
+            label: panel.label,
+            icon: panel.icon,
+          })),
+        ),
     presentMessage: (context) => {
       for (const module of modules) {
         const presentation = module.presentMessage?.(context);
@@ -153,10 +169,28 @@ export function pluginCapabilities(
   };
 }
 
+/**
+ * Built-in plugins devices no longer ship. A device that has not updated yet
+ * still lists them; they are dropped so they never show a switch that does
+ * nothing. `remote-codex.deepseek-harness`: a DeepSeek Harness thread shows its
+ * panel because it is one, so the plugin's per-conversation switch did nothing.
+ */
+const RETIRED_PLUGIN_IDS: ReadonlySet<string> = new Set([
+  'remote-codex.deepseek-harness',
+]);
+
+/** A device's plugin list without the built-ins it no longer ships. */
+export function withoutRetiredPlugins<T extends { id: string }>(
+  plugins: readonly T[],
+): T[] {
+  return plugins.filter((plugin) => !RETIRED_PLUGIN_IDS.has(plugin.id));
+}
+
 export function mergePluginState(
   modules: FrontendPluginModule[],
-  serverPlugins: PluginDto[],
+  reported: PluginDto[],
 ): PluginDto[] {
+  const serverPlugins = withoutRetiredPlugins(reported);
   const byId = new Map(serverPlugins.map((plugin) => [plugin.id, plugin]));
   const merged: PluginDto[] = modules.map((module) => ({
     // Keep the device's availability report (for example a missing harness).

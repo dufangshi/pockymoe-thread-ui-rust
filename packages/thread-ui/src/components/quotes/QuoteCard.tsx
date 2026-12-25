@@ -1,13 +1,13 @@
 import { Quote } from 'lucide-react';
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { translate, useI18n } from '../../i18n';
 import type { PromptQuote } from '../composer/promptQuotes';
 import { quoteSource } from './QuoteScope';
 
-/** A quote's card: its number, who said it and in which turn, the passage, and actions.
+/** A quote's card: its number, who said it and in which turn, the passage and its comment.
     A passage taller than the card fades out and says how many lines are left;
     "Show all" opens it in place. */
-export function QuoteCard({ quote, n, actions }: { quote: PromptQuote; n: number | string; actions?: ReactNode }) {
+export function QuoteCard({ quote, n }: { quote: PromptQuote; n: number | string }) {
   useI18n();
   const textRef = useRef<HTMLQuoteElement | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -33,7 +33,6 @@ export function QuoteCard({ quote, n, actions }: { quote: PromptQuote; n: number
         </button>
       ) : null}
       {quote.comment && <p className="quote-card-comment">{quote.comment}</p>}
-      {actions ? <div className="attachment-card-actions quote-card-actions">{actions}</div> : null}
     </div>
   );
 }

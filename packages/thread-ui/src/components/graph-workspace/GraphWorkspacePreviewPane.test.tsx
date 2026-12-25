@@ -410,6 +410,85 @@ it('resolves Windows Markdown resources with case-insensitive roots and browser 
   }
 });
 
+describe('HTML file preview', () => {
+  const node: WorkspaceTreeNode = { id: 'html', name: 'report.HTM', path: 'docs/report.HTM', kind: 'file', children: [] };
+  function preview(content: string, truncated = false, readHtmlAsset?: (path: string, signal: AbortSignal) => Promise<Blob>) {
+    return <GraphWorkspacePreviewPane plugins={createDefaultPluginContextValue()}
+      selectedTarget={{ kind: 'workspace-file', node }} readHtmlAsset={readHtmlAsset}
+      previewFile={{ path: node.path, name: node.name, content, language: 'text', size: 100, truncated, nextOffset: 80 }} />;
+  }
+
+  it('uses the same sandbox in the host preview and never presents a different file under the selected name', async () => {
+    const props = preview('<p>Report</p><script>unsafe()</script>').props;
+    const renderPreview = (content: React.ReactNode, path: string | null) => <section data-path={path}>{content}</section>;
+    const element = render(<GraphWorkspacePreviewPane {...props} renderPreview={renderPreview} />);
+    await vi.waitFor(() => expect(element.querySelector('section iframe')?.getAttribute('sandbox')).toBe(''));
+    expect(element.querySelector('section')?.dataset.path).toBe(node.path);
+    expect(element.querySelector('iframe')!.srcdoc).not.toContain('unsafe()');
+    const changed = render(<GraphWorkspacePreviewPane {...props} renderPreview={renderPreview}
+      selectedTarget={{ kind: 'workspace-file', node: { ...node, path: 'next.html' } }} />);
+    expect(changed.querySelector('iframe')).toBeNull();
+  });
+
+  it('isolates static HTML, keeps styles, and switches back to the untouched source', async () => {
+    const content = `<!doctype html><html lang="zh"><head><style>body{color:green}</style>
+      <meta http-equiv="refresh" content="0;url=/outside"><base href="https://example.org/"></head>
+      <body onload="alert(1)"><h1>Report</h1><script>alert(2)</script><iframe src="/app"></iframe>
+      <a href="/elsewhere">Link</a><img src="data:image/png;base64,YQ=="></body></html>`;
+    const element = render(preview(content));
+    await act(async () => {});
+    const frame = element.querySelector('iframe')!;
+    expect(frame.getAttribute('sandbox')).toBe('');
+    expect(frame.getAttribute('referrerpolicy')).toBe('no-referrer');
+    expect(frame.title).toBe('Static HTML preview: report.HTM');
+    expect(frame.srcdoc).toContain("default-src 'none'");
+    expect(frame.srcdoc).toContain('<style>body{color:green}</style>');
+    expect(frame.srcdoc).toContain('<h1>Report</h1>');
+    expect(frame.srcdoc).toContain('data:image/png;base64,YQ==');
+    expect(frame.srcdoc).not.toMatch(/alert|refresh|<base|<iframe|href=/i);
+    act(() => element.querySelector<HTMLButtonElement>('[aria-label="File actions"]')!.click());
+    act(() => element.querySelector<HTMLButtonElement>('[aria-label="HTML source"]')!.click());
+    expect(element.querySelector('iframe')).toBeNull();
+    expect(element.querySelector('[aria-label="Source code"]')?.textContent).toContain('<script>alert(2)</script>');
+    await act(async () => element.querySelector<HTMLButtonElement>('[aria-label="HTML preview"]')!.click());
+    expect(element.querySelector('iframe')?.srcdoc).toContain('<h1>Report</h1>');
+  });
+
+  it('embeds only in-workspace relative images and stylesheets, once per file', async () => {
+    const read = vi.fn(async (path: string) => new Blob([path.endsWith('.css') ? 'body{color:red}/* </STYLE><img src="bad.png"> */' : path]));
+    const element = render(preview(`<link rel="stylesheet" media="screen" href="report.css"><link rel="preload" href="bad.css">
+      <img src="../images/a.png"><img src="../images/a.png"><img src="../../secret.png">
+      <img src="https://elsewhere.test/a.png"><img src="file:///private/a.png"><img src="../secrets.txt">`, false, read));
+    await vi.waitFor(() => expect(element.querySelector('iframe')).not.toBeNull());
+    expect(read.mock.calls.map(([path]) => path)).toEqual(['docs/report.css', 'images/a.png']);
+    const html = element.querySelector('iframe')!.srcdoc;
+    expect(html).toContain('<style media="screen">body{color:red}');
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    expect(parsed.querySelector('img[src="bad.png"]')).toBeNull();
+    expect(html.match(/data:image\/png;base64,/g)).toHaveLength(2);
+    expect(html).not.toMatch(/elsewhere|secret|private|preload/);
+  });
+
+  it.each(['/workspace', undefined])('does not resolve assets from a linked host file with root %s', async workspaceRootPath => {
+    const read = vi.fn();
+    const linked = { ...node, path: '/outside/report.htm' };
+    const element = render(<GraphWorkspacePreviewPane plugins={createDefaultPluginContextValue()}
+      selectedTarget={{ kind: 'workspace-file', node: linked }} readHtmlAsset={read} workspaceRootPath={workspaceRootPath}
+      previewFile={{ path: linked.path, name: linked.name, content: '<p>Report</p><img src="image.png">', language: 'html', size: 35, truncated: false, nextOffset: 35 }} />);
+    await act(async () => {});
+    expect(element.querySelector('iframe')?.srcdoc).toContain('<p>Report</p>');
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it('does not render partial markup or read its assets', () => {
+    const read = vi.fn();
+    const element = render(preview('<img src="partial.png">', true, read));
+    expect(element.querySelector('iframe')).toBeNull();
+    expect(element.textContent).toContain('Load the full file');
+    expect(read).not.toHaveBeenCalled();
+  });
+});
+
 it('renders draw.io in a sandbox by default and preserves source/preview switching', () => {
   const node: WorkspaceTreeNode = {id:'diagram',name:'architecture.drawio',path:'docs/architecture.drawio',kind:'file',children:[]};
   const element = render(<GraphWorkspacePreviewPane plugins={createDefaultPluginContextValue()}

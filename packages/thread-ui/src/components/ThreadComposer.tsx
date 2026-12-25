@@ -7,6 +7,7 @@ import {
   KeyboardEvent,
   useCallback,
   useEffect,
+  type ReactNode,
   type SetStateAction,
   useMemo,
   useRef,
@@ -48,6 +49,9 @@ import {
   buildComposerSubmitInput,
   buildQuoteInsertionDraft,
   isQuoteDraft,
+  removeAllQuotesFromDraft,
+  removeQuoteFromDraft,
+  setQuoteComment,
   type ComposerQuoteDraft,
   derivePromptDropAction,
   derivePromptFileDragAction,
@@ -57,6 +61,7 @@ import {
   composerAgentKey,
   hasTransferFiles,
   normalizePromptText,
+  resolveModelSupportsImages,
   tokenizePrompt,
   type ComposerAttachmentDraft,
   type ComposerSendShortcut,
@@ -97,6 +102,7 @@ import { useComposerPromptDomSync } from './composer/useComposerPromptDomSync';
 import { useComposerPromptSlots } from './composer/useComposerPromptSlots';
 import { useComposerSettingsActions } from './composer/useComposerSettingsActions';
 import { useComposerToolbarProps } from './composer/useComposerToolbarProps';
+import { useTouchKeyboard } from './composer/ComposerSheet';
 
 export type ThreadComposerAttachmentPicker = (input: {
   kind: PromptAttachmentKindDto;
@@ -128,6 +134,8 @@ export interface ThreadComposerProps {
   /** Reads the thread's context analysis for the context panel. Without it the panel shows the total alone. */
   contextInspector?: ThreadContextInspector | null | undefined;
   capabilities?: AgentProviderCapabilitiesDto | null | undefined;
+  /** Session-negotiated image prompt support (used when model metadata does not declare modalities). */
+  negotiatedImageCapable?: boolean | null | undefined;
   toolboxItems?: AgentBackendToolboxItemSchemaDto[] | null | undefined;
   hookCommandTemplates?:
     | AgentBackendHookCommandTemplateDto[]
@@ -145,6 +153,9 @@ export interface ThreadComposerProps {
   /** Why sending cannot work right now (the device's connection dropped): the
       send key greys out and says so, while the draft stays editable. */
   sendUnavailableReason?: string | null | undefined;
+  /** One muted standing line above the composer, such as whose sign-ins the
+      thread runs with when someone else drives it (docs/device-profiles.md). */
+  notice?: ReactNode;
   shellControlState?: ThreadShellControlState | null;
   draftPrompt?: string | undefined;
   draftAttachments?: PromptAttachmentUpload[] | undefined;
@@ -225,6 +236,9 @@ export interface ThreadComposerProps {
   onSteerPendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
   onCancelPendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
   pendingWakes?: ThreadPendingWakeDto[];
+  /** A small control beside the turn navigation above the composer (the
+      Web's Ask aside chip); chat view only. */
+  navSlot?: ReactNode;
 }
 
 export function ThreadComposer({
@@ -246,6 +260,7 @@ export function ThreadComposer({
   contextUsage = null,
   contextInspector,
   capabilities = null,
+  negotiatedImageCapable = null,
   toolboxItems = null,
   hookCommandTemplates = null,
   mcpConfigFormat = 'none',
@@ -255,6 +270,7 @@ export function ThreadComposer({
   disabled = false,
   disabledPlaceholder,
   sendUnavailableReason = null,
+  notice = null,
   shellControlState = null,
   draftPrompt,
   draftAttachments,
@@ -322,8 +338,9 @@ export function ThreadComposer({
   onSteerPendingPrompt,
   onCancelPendingPrompt,
   pendingWakes = [],
+  navSlot,
 }: ThreadComposerProps) {
-  useI18n();
+  const { locale: composerLocale } = useI18n();
   const [openMenu, setOpenMenu] = useState<SettingsMenu>(null);
   const [slashPanelView, setSlashPanelView] = useState<SlashPanelView>('root');
   // A `/` typed into an empty prompt stays in the prompt and filters the toolbox
@@ -395,6 +412,7 @@ export function ThreadComposer({
   );
   const renderedPreviewSignatureRef = useRef('');
   const isShellView = activeView === 'shell';
+  const touchKeyboard = useTouchKeyboard();
   const canToggleShellView = shellAvailable || isShellView;
   const isMobileShell = Boolean(
     isShellView && shellControlState?.isMobileShell,
@@ -558,6 +576,29 @@ export function ThreadComposer({
     () => modelOptions.find((entry) => entry.model === model) ?? null,
     [model, modelOptions],
   );
+  const effectiveModelOption = useMemo(
+    () =>
+      currentModel ??
+      (!model || model === 'default'
+        ? modelOptions.find((entry) => entry.isDefault) ?? null
+        : null),
+    [currentModel, model, modelOptions],
+  );
+  const modelSupportsImages = resolveModelSupportsImages(
+    effectiveModelOption,
+    negotiatedImageCapable,
+  );
+  const hasUnsupportedImage =
+    !isShellView &&
+    !modelSupportsImages &&
+    attachments.some(
+      (attachment) =>
+        attachment.kind === 'photo' && prompt.includes(attachment.placeholder),
+    );
+  const subscriptionUsageModel = useMemo(
+    () => (model || currentModel?.displayName ? { id: model, displayName: currentModel?.displayName ?? null } : null),
+    [model, currentModel?.displayName],
+  );
   const agent = composerAgentKey(agentLabel);
   const supportedEfforts = currentModel?.supportedReasoningEfforts ?? [];
   const promptSegments = useMemo(
@@ -566,11 +607,11 @@ export function ThreadComposer({
   );
   const previewSignature = useMemo(
     () =>
-      Object.entries(attachmentPreviewUrls)
+      `${modelSupportsImages ? 'img:1' : `img:0:${composerLocale}`}|${Object.entries(attachmentPreviewUrls)
         .sort(([leftId], [rightId]) => leftId.localeCompare(rightId))
         .map(([clientId, previewUrl]) => `${clientId}:${previewUrl}`)
-        .join('|'),
-    [attachmentPreviewUrls],
+        .join('|')}`,
+    [attachmentPreviewUrls, composerLocale, modelSupportsImages],
   );
 
   function handleToolboxItemClick(
@@ -676,13 +717,27 @@ export function ThreadComposer({
     [appendAttachments, dismissPromptFocus, onPickAttachment],
   );
 
-  // A quote from this pane's conversation joins the end of the draft, folded or
-  // not, focused or not. With a keyboard the caret follows it; a phone keeps its
-  // keyboard down, so more passages can be picked first.
+  // Where the caret last was in the prompt. Selecting a passage takes the
+  // selection (and focus) away from the prompt, so it is kept as it moves.
+  const quoteCaretRef = useRef<{ start: number; end: number } | null>(null);
+  useEffect(() => {
+    const record = () => {
+      const editor = promptRef.current;
+      const selection = editor ? snapshotEditorSelection(editor) : null;
+      if (selection) quoteCaretRef.current = selection;
+    };
+    document.addEventListener('selectionchange', record);
+    return () => document.removeEventListener('selectionchange', record);
+  }, []);
+  // A quote from this pane's conversation goes where the caret last was in the
+  // prompt (at the end when it never had it), folded or not, focused or not.
+  // With a keyboard the caret follows it; a phone keeps its keyboard down, so
+  // more passages can be picked first.
   useQuoteSink((quote) => {
     if (isShellView) return;
     const clientId = `quote-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId);
+    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId, quoteCaretRef.current);
+    quoteCaretRef.current = { start: next.caret, end: next.caret };
     updateDraft(() => next.draft);
     if (!(window.matchMedia?.('(pointer: coarse)').matches ?? false)) {
       pendingSelectionRef.current = { start: next.caret, end: next.caret };
@@ -714,11 +769,12 @@ export function ThreadComposer({
       return;
     }
 
+    const livePrompt = serializeEditorPrompt();
     const selection = snapshotSelection() ?? selectionSnapshotRef.current;
-    const start = selection?.start ?? prompt.length;
+    const start = selection?.start ?? livePrompt.length;
     const end = selection?.end ?? start;
     const normalizedText = normalizePromptText(text);
-    const nextPrompt = `${prompt.slice(0, start)}${normalizedText}${prompt.slice(end)}`;
+    const nextPrompt = `${livePrompt.slice(0, start)}${normalizedText}${livePrompt.slice(end)}`;
 
     updateDraft((current) => ({
       prompt: nextPrompt,
@@ -741,8 +797,12 @@ export function ThreadComposer({
   const editorTextRef = useRef<string | null>(null);
   const handlePromptInputRef = useRef<() => void>(() => {});
   const adoptEditorText = useCallback(() => {
-    requestAnimationFrame(() => handlePromptInputRef.current());
-  }, []);
+    const editor = promptRef.current;
+    const frame = requestAnimationFrame(() => {
+      if (editor && promptRef.current === editor && serializePromptEditor(editor) !== prompt) handlePromptInputRef.current();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [prompt]);
   useComposerPromptDomSync({
     promptRef,
     isShellView,
@@ -750,6 +810,7 @@ export function ThreadComposer({
     promptSegments,
     attachmentPreviewUrls,
     previewSignature,
+    imageSupported: modelSupportsImages,
     pendingSelectionRef,
     pendingInsertedAttachmentIdsRef,
     selectionSnapshotRef,
@@ -905,7 +966,7 @@ export function ThreadComposer({
 
   function handlePromptDragEnter(event: DragEvent<HTMLElement>) {
     const dragAction = derivePromptFileDragAction(
-      hasTransferFiles(event.dataTransfer?.items, event.dataTransfer?.files),
+      hasTransferFiles(event.dataTransfer),
     );
 
     if (dragAction.preventDefault) {
@@ -918,7 +979,7 @@ export function ThreadComposer({
 
   function handlePromptDragOver(event: DragEvent<HTMLElement>) {
     const dragAction = derivePromptFileDragAction(
-      hasTransferFiles(event.dataTransfer?.items, event.dataTransfer?.files),
+      hasTransferFiles(event.dataTransfer),
     );
 
     if (dragAction.preventDefault) {
@@ -945,12 +1006,12 @@ export function ThreadComposer({
       event.dataTransfer?.files,
     );
     const dropAction = derivePromptDropAction(files);
+    setIsDragTargetActive(false);
 
     if (dropAction.preventDefault) {
       event.preventDefault();
     }
     if (dropAction.type === 'accept-files') {
-      setIsDragTargetActive(false);
       appendDroppedAttachments(dropAction.files ?? []);
     }
   }
@@ -1010,7 +1071,7 @@ export function ThreadComposer({
       ctrlKey: event.ctrlKey,
       shiftKey: event.shiftKey,
       altKey: event.altKey,
-      sendShortcut: isShellView ? 'ctrlEnter' : sendShortcut,
+      sendShortcut: isShellView || touchKeyboard ? 'ctrlEnter' : sendShortcut,
       busy,
       disabled,
     });
@@ -1042,7 +1103,8 @@ export function ThreadComposer({
     settingsBusy,
     supportedEffortCount: supportedEfforts.length,
     fastMode,
-    sendShortcut,
+    sendShortcut: touchKeyboard ? 'ctrlEnter' : sendShortcut,
+    touchKeyboard,
     turnRunning: canInterrupt,
   });
   const {
@@ -1218,6 +1280,11 @@ export function ThreadComposer({
     promptRef,
     prompt,
     quotes: promptQuotes,
+    onQuoteComment: (clientId, comment) => updateDraft((current) => setQuoteComment(current, clientId, comment)),
+    onRemoveQuote: (clientId) => updateDraft((current) => removeQuoteFromDraft(current, clientId)),
+    onClearQuotes: () => updateDraft((current) => removeAllQuotesFromDraft(current)),
+    hasUnsupportedImage,
+    imageSupported: modelSupportsImages,
     disabled,
     promptPlaceholder,
     promptPlaceholderHint,
@@ -1288,12 +1355,15 @@ export function ThreadComposer({
       canJumpToNextTurn={canJumpToNextTurn}
       onJumpToNextTurn={onJumpToNextTurn}
       subscriptionUsage={subscriptionUsage}
+      subscriptionUsageModel={subscriptionUsageModel}
       onSubmit={handleSubmit}
       formRef={menuRef}
       promptSlot={promptSlot}
       cornerSlot={!isShellView && pendingWakes.length > 0 ? <ComposerPendingWakes wakes={pendingWakes} /> : null}
+      navSlot={isShellView ? null : navSlot}
       pendingQueueSlot={
         <>
+          {notice && !isShellView ? <p className="thread-composer-notice" role="note" data-testid="composer-notice">{notice}</p> : null}
           {uploadProgress ? <ComposerUploadProgress progress={uploadProgress} onCancel={onCancelUpload} /> : null}
           {!isShellView && pendingPrompts.length > 0 ? (
             <ComposerPendingQueue

@@ -79,13 +79,17 @@ export function useI18n() {
   const locale = useSyncExternalStore(subscribe, getLocale, () => DEFAULT_LOCALE);
   return useMemo(() => ({ locale, setLocale, t: translate, formatDate, formatNumber }), [locale]);
 }
-export function LanguageSwitcher({ className }: { className?: string }) {
+export function LanguageSwitcher({ className, hideLabel = false }: { className?: string; hideLabel?: boolean }) {
   const { locale, setLocale, t } = useI18n();
-  return <label className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-    <span>{t('common.language')}</span>
+  const select = (
     <Select aria-label={t('common.language')} value={locale} onValueChange={selectedValue => setLocale(selectedValue)}
       style={{ background: 'var(--theme-panel)', color: 'var(--theme-fg)', border: '1px solid var(--theme-border)', borderRadius: 6, padding: '8px 10px', minHeight: 40 }}>
       <option value="en">English</option><option value="zh-CN">简体中文</option>
     </Select>
+  );
+  if (hideLabel) return <span className={className}>{select}</span>;
+  return <label className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+    <span>{t('common.language')}</span>
+    {select}
   </label>;
 }

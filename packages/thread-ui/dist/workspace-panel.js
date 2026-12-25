@@ -1,12 +1,10 @@
 import {
   Button,
-  ConfirmDialog,
-  CopyButton,
   Dialog,
   DialogClose,
   DialogContent,
   DialogTitle,
-  ErrorMark,
+  GraphHtmlPreview,
   IMAGE_EXTENSIONS,
   MOLECULAR_EXTENSIONS,
   MarkdownImageLinkContext,
@@ -30,8 +28,6 @@ import {
   collectAncestorPaths,
   collectArtifacts,
   collectWorkspaceItems,
-  confirmAsync,
-  copyText,
   documentListeners,
   documentStores,
   downloadDraft,
@@ -52,30 +48,35 @@ import {
   settleSave,
   syntaxThemeFor,
   useFilePanel,
+  useRevealSelectedTab,
+  useTabCloseFocus,
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-GULJ7OZS.js";
+} from "./chunk-LT7IFZC5.js";
 import {
-  shellThemeProps,
-  surfaceBehind,
-  useThemeFeature
-} from "./chunk-JIPNJR2N.js";
-import {
+  ConfirmDialog,
+  CopyButton,
+  confirmAsync,
+  copyText,
   matchesModKey
-} from "./chunk-5ZKJOMAI.js";
+} from "./chunk-4PU5O77J.js";
 import {
+  ErrorMark,
   Select,
   en,
   getLocale,
+  shellThemeProps,
+  surfaceBehind,
   translate,
   useI18n,
-  useMenuKeyboard
-} from "./chunk-2CNDVE2I.js";
+  useMenuKeyboard,
+  useThemeFeature
+} from "./chunk-LAO3PP4Q.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
-import { lazy as lazy2, memo as memo2, Suspense as Suspense2, useEffect as useEffect12, useMemo as useMemo10, useState as useState13 } from "react";
+import { lazy as lazy2, memo as memo2, Suspense as Suspense2, useEffect as useEffect11, useMemo as useMemo10, useState as useState13 } from "react";
 import {
   GitBranch,
   Paperclip,
@@ -118,16 +119,20 @@ function useWorkspaceDocuments(adapter, identity) {
     };
   }, []);
   const load = useCallback(
-    async (path, signal) => {
+    async (path, signal, refresh = false) => {
       if (!adapter?.readDocument) return null;
       const existing = documents.get(path);
-      if (existing) return existing.snapshot;
+      if (existing && (!refresh || isProtected(existing) || existing.editing)) return existing.snapshot;
       const snapshot = await adapter.readDocument({
         ...identity,
         path,
         signal
       });
       if (signal?.aborted) return null;
+      if (existing && existing === documents.get(path) && !existing.editing && !isProtected(existing)) {
+        documents.delete(path);
+        window.dispatchEvent(new CustomEvent("workspace-model-release", { detail: existing.key }));
+      }
       if (!documents.has(path)) {
         const all = [...documentStores.values()].flatMap(
           (store2) => [...store2].map(([path2, doc]) => ({ store: store2, path: path2, doc }))
@@ -331,7 +336,7 @@ function useWorkspaceDocuments(adapter, identity) {
 }
 
 // src/components/graph-workspace/GraphWorkspaceExplorer.tsx
-import { useEffect as useEffect11, useLayoutEffect as useLayoutEffect3, useMemo as useMemo9, useRef as useRef11, useState as useState12 } from "react";
+import { useEffect as useEffect10, useLayoutEffect as useLayoutEffect3, useMemo as useMemo9, useRef as useRef11, useState as useState12 } from "react";
 
 // src/components/graph-workspace/explorer/useWorkspaceExplorerController.ts
 import { useCallback as useCallback2, useEffect as useEffect2, useMemo as useMemo2, useRef, useState } from "react";
@@ -945,6 +950,22 @@ function useWorkspaceExplorerController({
           if (!restored) return;
           nextModel = restored;
         }
+        if (!firstLoad && !hasWorkspaceExplorerPath(nextModel, targetPath)) {
+          for (const directoryPath of ["", ...ancestors]) {
+            const reloaded = workspaceTreeNodeToGraphNode(
+              await workspaceAdapter.listTree({ ...workspaceIdentity, path: directoryPath })
+            );
+            if (!isCurrent()) return;
+            nextModel = mergeWorkspaceExplorerSubtree(nextModel, reloaded);
+          }
+          const reloadedTarget = findWorkspaceExplorerNodeByPath(nextModel, targetPath);
+          if (reloadedTarget?.kind === "directory") {
+            const loadedNode = workspaceTreeNodeToGraphNode(await workspaceAdapter.listTree({ ...workspaceIdentity, path: targetPath }));
+            if (!isCurrent()) return;
+            nextModel = mergeWorkspaceExplorerSubtree(nextModel, loadedNode);
+            setExpandedPaths((current) => new Set(current).add(targetPath));
+          }
+        }
         adapterModelRef.current = nextModel;
         setAdapterModel(nextModel);
         if (!hasWorkspaceExplorerPath(nextModel, targetPath)) {
@@ -1278,6 +1299,9 @@ var DRAWIO_MAX_BYTES = 8 * 1024 * 1024;
 function isDrawioPath(path) {
   return ["drawio", "dio"].includes(extensionOf(path));
 }
+function isHtmlPath(path) {
+  return /\.html?$/i.test(path);
+}
 var DOWNLOAD_EXTENSIONS = /* @__PURE__ */ new Set([
   "zip",
   "7z",
@@ -1357,12 +1381,14 @@ function isBinaryPreview(content) {
 
 // src/components/graph-workspace/explorer/useWorkspaceFilePreview.ts
 var PREVIEW_CHUNK_BYTES = 24e3;
+var HTML_AUTOLOAD_BYTES = 8 * 1024 * 1024;
 function useWorkspaceFilePreview({
   activeNode,
   adapter,
   identity,
   onError,
-  documents
+  documents,
+  revision = 0
 }) {
   useI18n();
   const [previewFile, setPreviewFile] = useState3(null);
@@ -1408,6 +1434,13 @@ function useWorkspaceFilePreview({
           ...identity,
           path: currentPath
         });
+        if (revision && IMAGE_EXTENSIONS.has(extension) && currentAdapter.readRawFile) {
+          const blob = await currentAdapter.readRawFile({ ...identity, path: currentPath, signal: abort.signal });
+          if (cancelled) return;
+          objectUrl = URL.createObjectURL(blob);
+          setImageUrl(objectUrl);
+          return;
+        }
         if (rawUrl && IMAGE_EXTENSIONS.has(extension)) {
           if (!cancelled) {
             setImageUrl(rawUrl);
@@ -1427,16 +1460,20 @@ function useWorkspaceFilePreview({
           }
           return;
         }
-        const safe = !currentPath.startsWith("/") && !/^[a-z]:[\\/]/i.test(currentPath) && !isDrawioPath(currentPath) ? await documents.load(currentPath, abort.signal) : null;
+        const safe = !currentPath.startsWith("/") && !/^[a-z]:[\\/]/i.test(currentPath) && !isDrawioPath(currentPath) ? await documents.load(currentPath, abort.signal, Boolean(revision)) : null;
         if (safe && safe.content == null && !["fileTooLarge", "safeUnavailable"].includes(safe.readOnlyReason ?? "")) {
           if (!cancelled) setDownloadOnly(true);
           return;
         }
-        const file = safe?.content != null ? { ...safe, content: safe.content, nextOffset: safe.size } : await currentAdapter.readFile({
+        let file = safe?.content != null ? { ...safe, content: safe.content, nextOffset: safe.size } : await currentAdapter.readFile({
           ...identity,
           path: currentPath,
           limit: isDrawioPath(currentPath) ? DRAWIO_MAX_BYTES : PREVIEW_CHUNK_BYTES
         });
+        if (!cancelled && file.truncated && isHtmlPath(currentPath) && file.size <= HTML_AUTOLOAD_BYTES && currentAdapter.readRawFile) {
+          const complete = await currentAdapter.readRawFile({ ...identity, path: currentPath, signal: abort.signal }).then(async (blob) => cancelled || blob.size > HTML_AUTOLOAD_BYTES ? null : { content: await blob.text(), size: blob.size }).catch(() => null);
+          if (complete) file = { ...file, ...complete, nextOffset: complete.size, truncated: false };
+        }
         if (!cancelled) {
           if (isBinaryPreview(file.content)) {
             setDownloadOnly(true);
@@ -1471,7 +1508,8 @@ function useWorkspaceFilePreview({
     adapter,
     identity,
     onError,
-    documents.load
+    documents.load,
+    revision
   ]);
   async function loadMore() {
     if (!adapter?.textRangeRead || !previewFile?.truncated) {
@@ -2078,6 +2116,8 @@ import { jsx as jsx3 } from "react/jsx-runtime";
 var HOVER_DELAY_MS = 400;
 var PRESS_DELAY_MS = 400;
 var MOVE_SLOP_PX = 10;
+var hideShown = null;
+var cancelWaiting = null;
 function useExplorerNameBubble(name) {
   const label = useRef4(null);
   const timer = useRef4(void 0);
@@ -2090,6 +2130,8 @@ function useExplorerNameBubble(name) {
     press.current = null;
     shown.current = false;
     setPlace(null);
+    if (hideShown === hide) hideShown = null;
+    if (cancelWaiting === hide) cancelWaiting = null;
   }, []);
   const held = useRef4(void 0);
   const release = useCallback3(() => {
@@ -2105,15 +2147,21 @@ function useExplorerNameBubble(name) {
   useEffect4(() => hide, [hide]);
   const show = () => {
     const element = label.current;
-    if (!element || !truncated(element)) return;
+    if (!element) return;
     const row = element.closest('[role="treeitem"]');
+    const menu = row?.querySelector(".thread-graph-tree-actions") ?? null;
+    if (!truncated(element) && !underMenu(element, menu)) return;
     const rowBox = (row ?? element).getBoundingClientRect();
     const start = element.getBoundingClientRect().left;
-    const actions = row?.querySelector(".thread-graph-tree-actions")?.getBoundingClientRect();
+    const actions = menu?.getBoundingClientRect();
     const end = Math.min(actions && actions.width > 0 ? actions.left : rowBox.right, window.innerWidth) - 6;
     const left = Math.max(6, Math.min(start - 6, end - 160));
     const above = rowBox.top > 64;
     const ink = getComputedStyle(element).color;
+    if (hideShown && hideShown !== hide) hideShown();
+    if (cancelWaiting && cancelWaiting !== hide) cancelWaiting();
+    hideShown = hide;
+    cancelWaiting = null;
     shown.current = true;
     setPlace({
       theme: shellThemeProps(element),
@@ -2133,6 +2181,7 @@ function useExplorerNameBubble(name) {
     onMouseEnter: () => {
       clear();
       timer.current = window.setTimeout(show, HOVER_DELAY_MS);
+      cancelWaiting = hide;
     },
     onMouseLeave: hide,
     onTouchStart: (event) => {
@@ -2143,6 +2192,7 @@ function useExplorerNameBubble(name) {
       timer.current = window.setTimeout(() => {
         if (press.current) show();
       }, PRESS_DELAY_MS);
+      cancelWaiting = hide;
     },
     onTouchMove: (event) => {
       const touch = event.touches[0];
@@ -2162,6 +2212,17 @@ function useExplorerNameBubble(name) {
       if (press.current) event.preventDefault();
     }
   };
+  const rowFocus = {
+    onFocus: (event) => {
+      if (event.target === event.currentTarget && focusVisible(event.currentTarget)) {
+        clear();
+        show();
+      }
+    },
+    onBlur: (event) => {
+      if (event.target === event.currentTarget) hide();
+    }
+  };
   const bubble = place ? createPortal2(
     /* @__PURE__ */ jsx3(
       "div",
@@ -2175,10 +2236,39 @@ function useExplorerNameBubble(name) {
     ),
     document.body
   ) : null;
-  return { label, handlers, bubble };
+  return { label, handlers, rowFocus, bubble };
+}
+function focusVisible(element) {
+  try {
+    return element.matches(":focus-visible");
+  } catch {
+    return false;
+  }
+}
+function underMenu(label, menu) {
+  if (!menu) return false;
+  const box = menu.getBoundingClientRect();
+  if (box.width <= 0) return false;
+  let last = null;
+  const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.length) last = node;
+  if (!last) return false;
+  const range = document.createRange();
+  if (typeof range.getBoundingClientRect !== "function") return false;
+  range.setStart(last, Math.max(0, last.length - (/[\udc00-\udfff]/.test(last.data[last.length - 1] ?? "") ? 2 : 1)));
+  range.setEnd(last, last.length);
+  const solid = box.left + (parseFloat(getComputedStyle(menu).paddingLeft) || 0);
+  return range.getBoundingClientRect().right > solid + 0.5;
 }
 function truncated(element) {
-  return [element, ...element.querySelectorAll("*")].some((node) => node.scrollWidth > node.clientWidth + 1);
+  return [element, ...element.querySelectorAll("*")].some((node) => {
+    if (node.scrollWidth > node.clientWidth) return true;
+    if (!/^(?:hidden|clip|auto|scroll)$/.test(getComputedStyle(node).overflowX)) return false;
+    const range = document.createRange();
+    if (typeof range.getBoundingClientRect !== "function") return false;
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect().width > node.getBoundingClientRect().width + 0.01;
+  });
 }
 
 // src/components/graph-workspace/explorer/WorkspaceExplorerRow.tsx
@@ -2266,7 +2356,11 @@ function WorkspaceExplorerRow({
       "data-explorer-path": node.path,
       className: `thread-graph-tree-row group relative flex min-w-0 items-center text-sm transition ${selected ? "is-selected" : ""} ${focused ? "is-focused" : ""}`,
       style: { paddingLeft },
-      onFocus,
+      onFocus: (event) => {
+        onFocus();
+        nameBubble.rowFocus.onFocus(event);
+      },
+      onBlur: nameBubble.rowFocus.onBlur,
       onKeyDown: (event) => {
         if ((event.key === "ContextMenu" || event.key === "F10" && event.shiftKey) && openRowMenu(event.currentTarget)) {
           event.preventDefault();
@@ -2732,8 +2826,8 @@ function WorkspaceExplorerPanel({
   }
   return /* @__PURE__ */ jsxs4("aside", { className: "thread-graph-explorer flex h-full min-h-0 flex-col overflow-hidden rounded-md", children: [
     /* @__PURE__ */ jsxs4("div", { title: filePanel?.label, className: "thread-graph-explorer-header flex h-9 shrink-0 items-center justify-between border-b px-2", children: [
-      /* @__PURE__ */ jsx6("h2", { className: "text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300", children: translate("files.explorer") }),
-      /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-toolbar flex items-center gap-1", children: [
+      /* @__PURE__ */ jsx6("h2", { className: "min-w-0 truncate text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300", title: translate("files.explorer"), children: translate("files.explorer") }),
+      /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-toolbar flex shrink-0 items-center gap-1", children: [
         onCreateFile && /* @__PURE__ */ jsx6(
           "button",
           {
@@ -3039,7 +3133,7 @@ import {
   memo,
   Suspense,
   useCallback as useCallback7,
-  useEffect as useEffect10,
+  useEffect as useEffect9,
   useLayoutEffect as useLayoutEffect2,
   useMemo as useMemo8,
   useRef as useRef10,
@@ -4211,7 +4305,7 @@ function GraphDrawioPreview({ content, name, truncated: truncated2 }) {
 
 // src/components/graph-workspace/WorkspaceFileTabs.tsx
 import { Circle, FileCode2 as FileCode23, X as X3 } from "lucide-react";
-import { useEffect as useEffect9, useRef as useRef9, useState as useState10 } from "react";
+import { useRef as useRef9, useState as useState10 } from "react";
 import { jsx as jsx17, jsxs as jsxs12 } from "react/jsx-runtime";
 function WorkspaceFileTabs({
   activePath,
@@ -4227,18 +4321,8 @@ function WorkspaceFileTabs({
   useI18n();
   const tabsRef = useRef9(null);
   const scrollEdges = useTabScrollEdges(tabsRef);
-  useEffect9(() => {
-    const strip = tabsRef.current;
-    const tab = strip?.querySelector(".thread-graph-editor-tab.is-active");
-    if (!strip || !tab) return;
-    const left = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
-    const right = left + tab.offsetWidth;
-    if (left < strip.scrollLeft) strip.scrollLeft = left;
-    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
-  }, [activePath, tabs.length, scrollEdges["data-overflow-start"], scrollEdges["data-overflow-end"]]);
-  useEffect9(() => {
-    tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
-  }, [activePath, tabs.length]);
+  useRevealSelectedTab(tabsRef, scrollEdges, ".thread-graph-editor-tab", ".thread-graph-editor-tab.is-active", `${activePath}:${tabs.length}`);
+  const closeFocus = useTabCloseFocus(tabsRef, ".thread-graph-editor-tab", '[role="tab"]', tabs.length);
   const [pendingClosePath, setPendingClosePath] = useState10(null);
   const [savingClose, setSavingClose] = useState10(false);
   const pendingTab = tabs.find((tab) => tab.path === pendingClosePath) ?? null;
@@ -4246,6 +4330,7 @@ function WorkspaceFileTabs({
     return null;
   }
   function requestClose(path) {
+    closeFocus.remember();
     if (dirtyPaths.has(path)) {
       setPendingClosePath(path);
       return;
@@ -4330,7 +4415,10 @@ function WorkspaceFileTabs({
             }
           }
         } : {},
-        onCancel: () => setPendingClosePath(null),
+        onCancel: () => {
+          closeFocus.forget();
+          setPendingClosePath(null);
+        },
         onConfirm: () => {
           if (!pendingTab || blockedClosePaths.has(pendingTab.path)) return;
           setPendingClosePath(null);
@@ -4344,7 +4432,7 @@ function WorkspaceFileTabs({
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
 import { Fragment as Fragment5, jsx as jsx18, jsxs as jsxs13 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-63EDX22I.js")
+  () => import("./GraphWorkspaceMonacoEditor-VS55BU4L.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -4473,7 +4561,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-EXYVKEHP.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-B57HVDPH.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -4556,7 +4644,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
   const rootRef = useRef10(null);
   const [highlighter, setHighlighter] = useState11(null);
   const [dark, setDark] = useState11(false);
-  useEffect10(() => {
+  useEffect9(() => {
     let alive = true;
     getGraphChatHighlighter().then((loadedHighlighter) => {
       if (alive) {
@@ -4567,7 +4655,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
       alive = false;
     };
   }, []);
-  useEffect10(() => {
+  useEffect9(() => {
     const shell = rootRef.current?.closest(".thread-ui-shell");
     const readDark = () => shell ? shell.getAttribute("data-theme-effective") === "dark" || shell.classList.contains("dark") || shell.classList.contains("thread-ui-theme-dark") : document.documentElement.classList.contains("dark");
     setDark(readDark());
@@ -4605,7 +4693,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
       );
     }
   }, [content, highlighter, language, syntaxTheme]);
-  useEffect10(() => {
+  useEffect9(() => {
     const root = rootRef.current;
     root?.querySelectorAll(".is-focused-line").forEach((element) => element.classList.remove("is-focused-line"));
     if (!root || !focusLine || focusLine < 1) {
@@ -4757,6 +4845,8 @@ function MissingLinkedFile({ path }) {
   ] });
 }
 function GraphWorkspacePreviewPane({
+  renderPreview,
+  sourceRequest = 0,
   activeFilePath,
   dirtyFilePaths = /* @__PURE__ */ new Set(),
   error,
@@ -4789,6 +4879,7 @@ function GraphWorkspacePreviewPane({
   previewFile,
   previewLoading,
   plugins,
+  readHtmlAsset,
   resolveWorkspaceFileUrl,
   selectedTarget,
   workspaceRootPath
@@ -4801,8 +4892,8 @@ function GraphWorkspacePreviewPane({
   const draftContent = document2?.content ?? previewFile?.content ?? "";
   const saving = document2?.phase === "saving";
   const saveError = document2?.error;
-  const setDraftContent = (content) => {
-    if (previewFile) documents?.change(previewFile.path, content);
+  const setDraftContent = (content2) => {
+    if (previewFile) documents?.change(previewFile.path, content2);
   };
   const setEditing = (value) => {
     if (previewFile) documents?.setEditing(previewFile.path, value);
@@ -4811,9 +4902,7 @@ function GraphWorkspacePreviewPane({
   const [actionsOpen, setActionsOpen] = useState11(false);
   const [showConflict, setShowConflict] = useState11(true);
   const [diffMode, setDiffMode] = useState11("draftDisk");
-  const [markdownView, setMarkdownView] = useState11(
-    "preview"
-  );
+  const [fileView, setFileView] = useState11("preview");
   const [compactViewer, setCompactViewer] = useState11(
     () => typeof window === "undefined" || typeof window.matchMedia !== "function" || window.matchMedia("(max-width: 639px)").matches
   );
@@ -4825,17 +4914,21 @@ function GraphWorkspacePreviewPane({
     onToggleExpanded: () => void 0
   }) : null;
   const moleculeSnapshot = buildMoleculePreviewSnapshot(previewFile ?? null);
-  const fileLanguage = previewFile?.language || languageForPath(previewFile?.path ?? "");
+  const isHtmlFile = isHtmlPath(previewFile?.path ?? "");
+  const htmlPath = isHtmlFile && previewFile && (workspaceRootPath || !isHostFilePath(normalizeFileSystemPath(previewFile.path))) ? relativeWorkspacePath(previewFile.path, workspaceRootPath ?? "") : null;
+  const fileLanguage = isHtmlFile ? "html" : previewFile?.language || languageForPath(previewFile?.path ?? "");
   const extension = previewFile ? extensionOf(previewFile.path) : "";
   const isMarkdownFile = MARKDOWN_EXTENSIONS.has(extension);
   const isDrawioFile = isDrawioPath(previewFile?.path ?? "");
-  const renderedViewLabel = isDrawioFile ? translate("files.diagram") : "Markdown";
+  const renderedViewLabel = isDrawioFile ? translate("files.diagram") : isHtmlFile ? "HTML" : isMarkdownFile ? "Markdown" : null;
+  const showPreview = fileView === "preview" && !editing;
+  const toggleLabel = translate(showPreview ? "files.source" : "files.preview", { value1: renderedViewLabel ?? "" });
   const title = previewTargetTitle(selectedTarget);
   const canEditFile = Boolean(previewFile && canSaveDocument && document2 && !document2.snapshot.readOnlyReason && document2.snapshot.contentHash) && !(previewFile && MOLECULAR_EXTENSIONS.has(extension)) && isSmallEditableTextFile(previewFile);
   const isLiveArtifactPreview = selectedTarget?.kind === "live-molecule";
   const isArtifactPreview = Boolean(activeNode?.artifact && renderedArtifact);
   const isMoleculePreview = Boolean(moleculeSnapshot) || isArtifactPreview;
-  useEffect10(() => {
+  useEffect9(() => {
     if (typeof window.matchMedia !== "function") {
       return;
     }
@@ -4845,7 +4938,7 @@ function GraphWorkspacePreviewPane({
     mediaQuery.addEventListener?.("change", update);
     return () => mediaQuery.removeEventListener?.("change", update);
   }, []);
-  useEffect10(() => {
+  useEffect9(() => {
     const shell = surfaceRef.current?.closest(".thread-ui-shell");
     const update = () => setDark(
       shell?.getAttribute("data-theme-effective") === "dark" || shell?.classList.contains("dark") || shell?.classList.contains("thread-ui-theme-dark") || false
@@ -4861,13 +4954,13 @@ function GraphWorkspacePreviewPane({
     });
     return () => observer.disconnect();
   }, []);
-  useEffect10(() => {
-    setMarkdownView("preview");
+  useEffect9(() => {
+    setFileView(sourceRequest ? "source" : "preview");
     setShowConflict(true);
     setDiffMode("draftDisk");
     setActionsOpen(false);
-  }, [activeNode?.path]);
-  useEffect10(() => {
+  }, [activeNode?.path, sourceRequest]);
+  useEffect9(() => {
     if (!actionsOpen) return;
     const escape = (event) => {
       if (event.key !== "Escape" || event.target instanceof HTMLElement && event.target.closest(".monaco-editor")) return;
@@ -4882,7 +4975,7 @@ function GraphWorkspacePreviewPane({
   const [savedFlash, setSavedFlash] = useState11(false);
   const [readOnlyHint, setReadOnlyHint] = useState11(false);
   const previousPhase = useRef10(document2?.phase);
-  useEffect10(() => {
+  useEffect9(() => {
     const before = previousPhase.current;
     previousPhase.current = document2?.phase;
     if (before !== "saving" || document2?.phase !== "clean") return;
@@ -4896,15 +4989,15 @@ function GraphWorkspacePreviewPane({
     window.clearTimeout(hintTimer.current);
     hintTimer.current = window.setTimeout(() => setReadOnlyHint(false), 2500);
   }, []);
-  useEffect10(() => () => window.clearTimeout(hintTimer.current), []);
-  useEffect10(() => {
+  useEffect9(() => () => window.clearTimeout(hintTimer.current), []);
+  useEffect9(() => {
     if (editing) setReadOnlyHint(false);
   }, [editing]);
   async function handleSaveFile() {
     if (previewFile) await documents?.save(previewFile.path);
   }
-  const fileToolbar = previewFile && (isMarkdownFile || isDrawioFile || canEditFile) ? /* @__PURE__ */ jsxs13("div", { className: "flex shrink-0 items-center gap-1", children: [
-    (isMarkdownFile || isDrawioFile) && !editing ? /* @__PURE__ */ jsx18("button", { type: "button", className: "thread-graph-editor-toolbar-button workspace-mobile-view-toggle", "aria-label": translate(markdownView === "preview" ? "files.source" : "files.preview", { value1: renderedViewLabel }), title: translate(markdownView === "preview" ? "files.source" : "files.preview", { value1: renderedViewLabel }), onClick: () => setMarkdownView((view) => view === "preview" ? "source" : "preview"), children: markdownView === "preview" ? /* @__PURE__ */ jsx18(Code2, { "data-icon": "source", size: 16 }) : /* @__PURE__ */ jsx18(BookOpen, { "data-icon": "preview", size: 16 }) }) : null,
+  const fileToolbar = previewFile && (renderedViewLabel || canEditFile) ? /* @__PURE__ */ jsxs13("div", { className: "flex shrink-0 items-center gap-1", children: [
+    renderedViewLabel && !editing ? /* @__PURE__ */ jsx18("button", { type: "button", className: "thread-graph-editor-toolbar-button workspace-mobile-view-toggle", "aria-label": toggleLabel, title: toggleLabel, onClick: () => setFileView(showPreview ? "source" : "preview"), children: showPreview ? /* @__PURE__ */ jsx18(Code2, { "data-icon": "source", size: 16 }) : /* @__PURE__ */ jsx18(BookOpen, { "data-icon": "preview", size: 16 }) }) : null,
     canEditFile ? /* @__PURE__ */ jsx18("div", { className: "flex shrink-0 items-center gap-0.5", children: editing ? /* @__PURE__ */ jsxs13(Fragment5, { children: [
       /* @__PURE__ */ jsx18(
         "button",
@@ -4939,7 +5032,7 @@ function GraphWorkspacePreviewPane({
       {
         type: "button",
         onClick: () => {
-          setMarkdownView("source");
+          setFileView("source");
           setEditing(true);
         },
         className: "thread-graph-editor-toolbar-button flex h-6 w-6 items-center justify-center rounded transition",
@@ -5008,6 +5101,45 @@ function GraphWorkspacePreviewPane({
     saveError && saveError !== error ? /* @__PURE__ */ jsx18(ErrorMark, { message: saveError }) : null,
     error && onDownloadFile && selectedTarget?.kind === "workspace-file" ? /* @__PURE__ */ jsx18(AlertDownloadButton, { name: selectedTarget.node.name, onDownload: onDownloadFile }) : null
   ] }) : null;
+  const content = renderPreview ? draftContent : previewFile?.content ?? "";
+  const renderedDocument = !previewFile ? null : isHtmlFile ? /* @__PURE__ */ jsx18(
+    GraphHtmlPreview,
+    {
+      content,
+      name: previewFile.name,
+      path: htmlPath,
+      truncated: previewFile.truncated,
+      readAsset: readHtmlAsset
+    },
+    previewFile.path
+  ) : isDrawioFile ? /* @__PURE__ */ jsx18(GraphDrawioPreview, { content, name: previewFile.name, truncated: previewFile.truncated }) : isMarkdownFile ? /* @__PURE__ */ jsx18(
+    GraphWorkspaceMarkdownPreview,
+    {
+      content,
+      markdownPath: previewFile.path,
+      ...readingPositions ? { readingPositions } : {},
+      ...onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {},
+      ...resolveWorkspaceFileUrl ? { resolveWorkspaceFileUrl } : {},
+      ...workspaceRootPath ? { workspaceRootPath } : {}
+    },
+    previewFile.path
+  ) : null;
+  if (renderPreview) {
+    const node = selectedTarget?.kind === "workspace-file" ? selectedTarget.node : null;
+    const visual = !node || missingPath ? null : previewLoading ? /* @__PURE__ */ jsx18("p", { role: "status", children: translate("files.loadingFilePreview") }) : imageUrl ? /* @__PURE__ */ jsx18(WorkspaceImagePreview, { src: imageUrl, alt: node.path || node.name }, imageUrl) : pdfUrl ? /* @__PURE__ */ jsx18(WorkspacePdfPreview, { src: pdfUrl, node }, pdfUrl) : previewFile?.path === node.path ? renderedDocument : null;
+    const html = isHtmlFile && previewFile && !previewFile.truncated && previewFile.path === node?.path && !previewLoading ? {
+      source: content,
+      ...canEditFile && document2?.phase === "clean" ? { edit: (text) => {
+        if (documents?.documents.get(previewFile.path) !== document2) return;
+        setDraftContent(text);
+        setEditing(true);
+      } } : {}
+    } : void 0;
+    return /* @__PURE__ */ jsxs13(Fragment5, { children: [
+      failureMarks,
+      renderPreview(visual, node?.path ?? null, html)
+    ] });
+  }
   const fileHeaderShown = fileTabs.length === 0 || Boolean(onCloseFileTab && onSelectFileTab);
   const editEntry = previewFile && canEditFile ? editing ? /* @__PURE__ */ jsxs13(
     "button",
@@ -5022,7 +5154,7 @@ function GraphWorkspacePreviewPane({
       ]
     }
   ) : /* @__PURE__ */ jsxs13("button", { type: "button", className: "workspace-edit-entry", onClick: () => {
-    setMarkdownView("source");
+    setFileView("source");
     setEditing(true);
   }, children: [
     /* @__PURE__ */ jsx18(Pencil2, { "aria-hidden": "true", size: 13 }),
@@ -5135,18 +5267,7 @@ function GraphWorkspacePreviewPane({
                 "aria-label": translate("files.workspaceFileEditor"),
                 className: "thread-graph-file-editor min-h-0 flex-1 resize-none border-0 bg-transparent p-4 font-mono text-[12px] leading-5 text-slate-900 outline-none dark:text-slate-100"
               }
-            ) : isDrawioFile && markdownView === "preview" && !editing ? /* @__PURE__ */ jsx18(GraphDrawioPreview, { content: previewFile.content, name: previewFile.name, truncated: previewFile.truncated }) : isMarkdownFile && markdownView === "preview" && !editing ? /* @__PURE__ */ jsx18(
-              GraphWorkspaceMarkdownPreview,
-              {
-                content: previewFile.content,
-                markdownPath: previewFile.path,
-                ...readingPositions ? { readingPositions } : {},
-                ...onOpenWorkspaceFile ? { onOpenWorkspaceFile } : {},
-                ...resolveWorkspaceFileUrl ? { resolveWorkspaceFileUrl } : {},
-                ...workspaceRootPath ? { workspaceRootPath } : {}
-              },
-              previewFile.path
-            ) : compactViewer ? /* @__PURE__ */ jsx18(
+            ) : renderedDocument && showPreview ? renderedDocument : compactViewer ? /* @__PURE__ */ jsx18(
               GraphWorkspaceCodePreview,
               {
                 content: previewFile.content,
@@ -5273,7 +5394,8 @@ function GraphWorkspaceExplorer({
   status,
   focusPathRequest,
   workspaceAdapter,
-  onActiveFileChange
+  onActiveFileChange,
+  renderPreview
 }) {
   useI18n();
   const {
@@ -5316,6 +5438,10 @@ function GraphWorkspaceExplorer({
   const [focusedLine, setFocusedLine] = useState12(null);
   const [fileTabs, setFileTabs] = useState12([]);
   const documents = useWorkspaceDocuments(workspaceAdapter, workspaceIdentity);
+  const readHtmlAsset = useMemo9(() => {
+    if (!workspaceAdapter?.readRawFile) return void 0;
+    return (path, signal) => workspaceAdapter.readRawFile({ ...workspaceIdentity, path, signal });
+  }, [workspaceAdapter, workspaceIdentity]);
   const readingPositions = useMemo9(() => /* @__PURE__ */ new Map(), [documents.source]);
   const [navigation, setNavigation] = useState12({ scope: documents.source, paths: [], index: -1 });
   const selectedFilePath = activeNode?.kind === "file" ? activeNode.path : null;
@@ -5329,10 +5455,10 @@ function GraphWorkspaceExplorer({
   }, []);
   const activeFileChange = useRef11(onActiveFileChange);
   activeFileChange.current = onActiveFileChange;
-  useEffect11(() => {
+  useEffect10(() => {
     activeFileChange.current?.(selectedFilePath ? relativeWorkspacePath(selectedFilePath, detail.workspace.absPath) : null);
   }, [selectedFilePath, detail.workspace.absPath]);
-  useEffect11(() => () => activeFileChange.current?.(null), []);
+  useEffect10(() => () => activeFileChange.current?.(null), []);
   useLayoutEffect3(() => {
     setNavigation((current) => {
       if (current.scope !== documents.source) return { scope: documents.source, paths: selectedFilePath ? [selectedFilePath] : [], index: selectedFilePath ? 0 : -1 };
@@ -5356,7 +5482,7 @@ function GraphWorkspaceExplorer({
   const createSource = JSON.stringify([workspaceAdapter?.resourceScopeKey, workspaceIdentity.workspaceId, workspaceIdentity.threadId]);
   const createOwnerRef = useRef11({ source: createSource, busy: false });
   if (createOwnerRef.current.source !== createSource) createOwnerRef.current = { source: createSource, busy: false };
-  useEffect11(() => {
+  useEffect10(() => {
     setNewFilePath(null);
     setCreateError(null);
     setCreatingFile(false);
@@ -5433,7 +5559,7 @@ function GraphWorkspaceExplorer({
   );
   const dirtyFilePaths = new Set([...documents.documents].filter(([, doc]) => isProtected(doc)).map(([path]) => path));
   const dirtyKey = [...dirtyFilePaths].join("\0");
-  useEffect11(() => {
+  useEffect10(() => {
     setFileTabs((tabs) => tabs.map((tab) => dirtyFilePaths.has(tab.path) ? { ...tab, pinned: true } : tab));
   }, [dirtyKey]);
   const [isMobileViewport, setIsMobileViewport] = useState12(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 639px)").matches);
@@ -5448,6 +5574,7 @@ function GraphWorkspaceExplorer({
     };
   }, [focusPathRequest]);
   const pendingExplorerScrollRestoreRef = useRef11(null);
+  const request = focusPathRequest && selectedFilePath && (relativeWorkspacePath(focusPathRequest.path, detail.workspace.absPath) ?? focusPathRequest.path) === selectedFilePath ? focusPathRequest : null;
   const {
     downloadOnly,
     downloadReason,
@@ -5458,6 +5585,7 @@ function GraphWorkspaceExplorer({
     previewFile,
     previewLoading
   } = useWorkspaceFilePreview({
+    revision: request?.refresh ? request.requestId : 0,
     activeNode,
     adapter: workspaceAdapter,
     identity: workspaceIdentity,
@@ -5486,12 +5614,12 @@ function GraphWorkspaceExplorer({
     refreshTree: refreshWorkspaceTree,
     workspaceRootPath: detail.workspace.absPath
   });
-  useEffect11(() => {
+  useEffect10(() => {
     explorerScrollTopRef.current = 0;
     pendingExplorerScrollRestoreRef.current = null;
     setFileTabs([]);
   }, [workspaceIdentity.threadId, workspaceIdentity.workspaceId]);
-  useEffect11(() => {
+  useEffect10(() => {
     if (activeNode?.kind !== "file" || !activeNode.path) {
       return;
     }
@@ -5505,13 +5633,13 @@ function GraphWorkspaceExplorer({
   const filePanel = useFilePanel();
   const minimized = Boolean(filePanel?.minimized);
   const pathWhenMinimized = useRef11(null);
-  useEffect11(() => {
+  useEffect10(() => {
     if (minimized) pathWhenMinimized.current = activeNode?.path ?? null;
   }, [minimized]);
-  useEffect11(() => {
+  useEffect10(() => {
     if (minimized && activeNode?.kind === "file" && activeNode.path !== pathWhenMinimized.current) filePanel?.setMinimized?.(false);
   }, [activeNode?.path]);
-  useEffect11(() => {
+  useEffect10(() => {
     if (focusPathRequest) {
       setFocusedLine(focusPathRequest.line ?? null);
       setCollapsedPanel(isMobileViewport && activeNode?.kind !== "directory" ? "explorer" : null);
@@ -5580,7 +5708,7 @@ function GraphWorkspaceExplorer({
       restoredRevealRef.current = focusPathRequest.requestId;
     }
   }, [focusPathRequest, loadingTree, activeNode]);
-  useEffect11(() => {
+  useEffect10(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return;
     }
@@ -5724,6 +5852,8 @@ function GraphWorkspaceExplorer({
   const viewerPanel = /* @__PURE__ */ jsx20(
     GraphWorkspacePreviewPane,
     {
+      sourceRequest: request?.source ? request.requestId : 0,
+      renderPreview,
       mobileNavigation: isMobileViewport,
       readingPositions,
       ...navigation.index > 0 ? { onNavigateBack: () => navigatePreview(-1), previousFilePath: navigation.paths[navigation.index - 1] } : {},
@@ -5772,6 +5902,7 @@ function GraphWorkspaceExplorer({
       },
       pdfUrl,
       previewFile: currentPreviewFile,
+      readHtmlAsset,
       previewLoading,
       plugins,
       ...workspaceAdapter?.getRawFileUrl ? {
@@ -5795,7 +5926,7 @@ function GraphWorkspaceExplorer({
       overlays
     ] });
   }
-  if (collapsedPanel === "explorer" || isMobileViewport && collapsedPanel === null && activeNode?.kind === "file") {
+  if (renderPreview || collapsedPanel === "explorer" || isMobileViewport && collapsedPanel === null && activeNode?.kind === "file") {
     return /* @__PURE__ */ jsxs15(
       "div",
       {
@@ -5848,7 +5979,7 @@ function GraphWorkspaceExplorer({
 
 // src/components/ThreadGraphWorkspacePanel.tsx
 import { jsx as jsx21, jsxs as jsxs16 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-IXANVK4X.js").then((module) => ({ default: module.GraphVisualization })));
+var GraphVisualization = lazy2(() => import("./GraphVisualization-BYRRPXGM.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,
@@ -6058,7 +6189,8 @@ function ThreadGraphWorkspacePanel({
   activeView = "chat",
   features: featureConfig,
   focusPathRequest = null,
-  onActiveFileChange
+  onActiveFileChange,
+  renderPreview
 }) {
   const { locale: i18nLocale } = useI18n();
   const features = useMemo10(
@@ -6091,12 +6223,12 @@ function ThreadGraphWorkspacePanel({
     }
     return tabs;
   }, [features.extensions, features.threadGraph, i18nLocale]);
-  useEffect12(() => {
+  useEffect11(() => {
     if (!activeTab || !isWorkspaceTabEnabled(features, activeTab)) {
       setActiveTab(firstEnabledWorkspaceTab(features, featureConfig?.defaultTab));
     }
   }, [activeTab, featureConfig?.defaultTab, features]);
-  useEffect12(() => {
+  useEffect11(() => {
     if (focusPathRequest && features.workspace) {
       setActiveTab("workspace");
     }
@@ -6156,6 +6288,7 @@ function ThreadGraphWorkspacePanel({
           status,
           focusPathRequest,
           workspaceAdapter: workspaceAdapter ?? null,
+          renderPreview,
           ...onActiveFileChange ? { onActiveFileChange } : {}
         }
       ) : null,

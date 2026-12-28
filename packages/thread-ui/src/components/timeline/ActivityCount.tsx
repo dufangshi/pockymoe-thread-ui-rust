@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { createPortal } from 'react-dom';
-import { BellRing, Bot, Check, FileText, Lightbulb, Search, SquareTerminal, Wrench, X } from 'lucide-react';
+import { BellRing, Bot, FileText, Lightbulb, Search, SquareTerminal, Wrench, X } from 'lucide-react';
 
 import { translate, useI18n } from '../../i18n';
 import type { ActivityPart } from './activity';
@@ -10,7 +10,8 @@ const HINT_DELAY_MS = 400;
 type HintKey = 'commands' | 'failed' | 'reads' | 'searches' | 'agents' | 'tools' | 'reasoning' | 'wakes';
 
 const ICONS: Record<HintKey, ComponentType<{ className?: string; 'aria-hidden'?: boolean }>> = {
-  commands: Check,
+  // Not a tick: the count includes failed commands and those still waiting.
+  commands: SquareTerminal,
   failed: X,
   reads: FileText,
   searches: Search,
@@ -83,8 +84,6 @@ export function ActivityCount({ part }: { part: ActivityPart & { key: HintKey; c
         event.stopPropagation();
         if (hint) cancel(); else show();
       }}>
-      {/* Ticks alone do not say what ran: a terminal marks them as commands. */}
-      {part.key === 'commands' ? <SquareTerminal className="tlog-count-icon is-kind" aria-hidden /> : null}
       <Icon className="tlog-count-icon" aria-hidden />
       <span aria-hidden="true">{part.count}</span>
       {hint ? createPortal(

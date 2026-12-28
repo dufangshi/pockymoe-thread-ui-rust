@@ -18,6 +18,9 @@ import type {
   ThreadDetailUiAdapter,
   ThreadTimelineAdapter,
 } from '../../adapters';
+import { AwaitingReaderContext, NOT_AWAITING, type AwaitingReader } from '../requests/awaitingReader';
+import { permissionModeOf } from '../permission/permissionMode';
+import { RequestDock } from '../requests/RequestDock';
 import { ThreadComposer, type ThreadComposerProps } from '../ThreadComposer';
 import {
   ThreadTimeline,
@@ -60,6 +63,9 @@ interface GraphChatThreadChatPanelProps {
       panel and its composer stay mounted (no flash, the draft keeps its focus). */
   timelinePending?: ReactNode;
 }
+
+/** Requests are answered in the dock above the composer, not in the timeline. */
+const NO_REQUESTS: ThreadDetailDto['pendingRequests'] = [];
 
 export function GraphChatThreadChatPanel({
   detail,
@@ -449,7 +455,7 @@ export function GraphChatThreadChatPanel({
         harnessSwitches={detail.harnessSwitches}
         turns={detail.turns}
         totalTurnCount={detail.totalTurnCount ?? detail.turns.length}
-        pendingRequests={detail.pendingRequests}
+        pendingRequests={NO_REQUESTS}
         activeTurnId={detail.thread.activeTurnId}
         threadRunning={threadRunning}
         liveOutput={liveOutput}
@@ -487,7 +493,26 @@ export function GraphChatThreadChatPanel({
     return index < 0 ? null : (totalTurnCount ?? turns.length) - turns.length + index + 1;
   }, []);
 
+  const liveItems = timelineProps?.liveItems;
+  const requestItems = useMemo(
+    () => hasPendingRequests
+      ? [...(liveItems?.items ?? []), ...(detail?.turns.slice(-3).flatMap((turn) => turn.items) ?? [])]
+      : undefined,
+    [hasPendingRequests, liveItems, detail?.turns],
+  );
+  const asksFirst = Boolean(detail && permissionModeOf(detail.thread) !== 'full');
+  const awaitingReader = useMemo<AwaitingReader>(() => {
+    const items = (detail?.pendingRequests ?? []).flatMap((request) => request.itemId ? [request.itemId] : []);
+    return hasPendingRequests || asksFirst ? { waiting: hasPendingRequests, asksFirst, items } : NOT_AWAITING;
+  }, [asksFirst, hasPendingRequests, detail?.pendingRequests]);
+  const requestDock = detail && !timelinePending ? (
+    <RequestDock requests={detail.pendingRequests} items={requestItems}
+      respondingRequestId={timelineProps?.respondingRequestId} onRespond={timelineProps?.onRespondToRequest}
+      loadItemDetail={adapter.loadHistoryItemDetail} />
+  ) : null;
+
   return (
+    <AwaitingReaderContext.Provider value={awaitingReader}>
     <QuoteScopeContext.Provider value={quoteScope}>
     <div
       ref={panelRootRef}
@@ -534,6 +559,7 @@ export function GraphChatThreadChatPanel({
           >
             <ThreadComposer
               {...resolvedComposerProps}
+              requestSlot={requestDock}
               activeView="chat"
               edgeToEdgeMobile
               onSubmit={adapter.sendPrompt}
@@ -547,12 +573,13 @@ export function GraphChatThreadChatPanel({
           >
             <ThreadComposer
               {...resolvedComposerProps}
+              requestSlot={requestDock}
               activeView="chat"
               onSubmit={adapter.sendPrompt}
             />
           </div>
         )
-      ) : null}
+      ) : requestDock ? <div className="request-dock-host">{requestDock}</div> : null}
       {resolvedComposerProps && !timelinePending && detail ? (
         <QuoteSelectionPill root={panelRootRef} composerRef={internalComposerHostRef} turnNumber={turnNumber}
           onQuote={(quote) => { quoteScope.insert(quote); }} />
@@ -567,5 +594,6 @@ export function GraphChatThreadChatPanel({
       ) : null}
     </div>
     </QuoteScopeContext.Provider>
+    </AwaitingReaderContext.Provider>
   );
 }

@@ -179,7 +179,7 @@ describe('WorkspaceExplorerTree', () => {
     expect(onToggle).toHaveBeenCalledWith('src');
   });
 
-  it('separates directory selection from disclosure expansion', () => {
+  it('opens a folder with one click on its row or its arrow, and a double click does not close it again', () => {
     const onSelect = vi.fn();
     const onToggle = vi.fn();
     act(() => {
@@ -197,22 +197,25 @@ describe('WorkspaceExplorerTree', () => {
       );
     });
 
-    act(() => {
-      [...(host?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
-        .find((button) => button.textContent === 'src')
-        ?.click();
-    });
+    const folder = [...(host?.querySelectorAll<HTMLButtonElement>('button') ?? [])].find((button) => button.textContent === 'src')!;
+    act(() => { folder.click(); });
     expect(onSelect).toHaveBeenCalledWith(
       expect.objectContaining({ path: 'src', kind: 'directory' }),
     );
-    expect(onToggle).not.toHaveBeenCalled();
+    expect(onToggle).toHaveBeenCalledTimes(1);
+    act(() => {
+      folder.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 2 }));
+      folder.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, detail: 2 }));
+    });
+    expect(onToggle).toHaveBeenCalledTimes(1);
 
     act(() =>
       host
         ?.querySelector<HTMLButtonElement>('[aria-label="Expand src"]')
         ?.click(),
     );
-    expect(onToggle).toHaveBeenCalledWith('src');
+    expect(onToggle).toHaveBeenCalledTimes(2);
+    expect(onToggle).toHaveBeenLastCalledWith('src');
   });
 
   it('reveals a requested target at index minus one and uses auto for ordinary selection', () => {

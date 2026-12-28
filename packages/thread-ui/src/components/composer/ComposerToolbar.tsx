@@ -13,6 +13,7 @@ import {
   WrenchScrewdriverIcon,
 } from './composerPresentation';
 import { ComposerAttachmentMenu } from './ComposerAttachmentMenu';
+import { ComposerPermissionMenu } from './ComposerPermissionMenu';
 import { ComposerSettingsToolbar } from './ComposerSettingsToolbar';
 import { ComposerShellToolsPanel } from './ComposerShellToolsPanel';
 import { ComposerSlashToolboxMenu } from './ComposerSlashToolboxMenu';
@@ -23,6 +24,9 @@ export type ComposerSlashToolboxProps = ComponentProps<
 >;
 export type ComposerAttachmentMenuProps = ComponentProps<
   typeof ComposerAttachmentMenu
+>;
+export type ComposerPermissionMenuProps = ComponentProps<
+  typeof ComposerPermissionMenu
 >;
 export type ComposerSettingsToolbarProps = ComponentProps<
   typeof ComposerSettingsToolbar
@@ -46,6 +50,7 @@ export interface ComposerToolbarProps {
   iconButtonClassName: string;
   slashToolboxProps: ComposerSlashToolboxProps | null;
   attachmentMenuProps: ComposerAttachmentMenuProps | null;
+  permissionMenuProps?: ComposerPermissionMenuProps | null;
   settingsToolbarProps: ComposerSettingsToolbarProps | null;
   shellToolsPanelProps: ComposerShellToolsPanelProps | null;
   shellControlState: ThreadShellControlState | null;
@@ -68,6 +73,7 @@ export function ComposerToolbar({
   iconButtonClassName,
   slashToolboxProps,
   attachmentMenuProps,
+  permissionMenuProps = null,
   settingsToolbarProps,
   shellToolsPanelProps,
   onToggleView,
@@ -87,6 +93,10 @@ export function ComposerToolbar({
 
         {!isShellView && attachmentMenuProps ? (
           <ComposerAttachmentMenu {...attachmentMenuProps} />
+        ) : null}
+
+        {!isShellView && permissionMenuProps ? (
+          <ComposerPermissionMenu {...permissionMenuProps} />
         ) : null}
 
         {canToggleShellView && (

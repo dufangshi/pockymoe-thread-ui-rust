@@ -6,7 +6,6 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MessageSquare } from 'lucide-react';
 
 import type {
-  RespondThreadActionRequestInput,
   ThreadActionRequestDto,
   ThreadActivityNoteDto,
   ThreadAnsweredRequestNoteDto,
@@ -40,6 +39,7 @@ import {
   RequestEntrySection,
   RequestEntrySectionForTurn,
 } from './timeline/TimelineRequestCards';
+import type { RespondToRequest } from './requests/PendingRequestCard';
 import {
   HistoryItemRow,
   ThreadTurnRow,
@@ -92,10 +92,7 @@ export interface ThreadTimelineProps {
     updatedAt?: string | null;
   } | null;
   respondingRequestId?: string | null;
-  onRespondToRequest?: (
-    requestId: string,
-    input: RespondThreadActionRequestInput,
-  ) => Promise<void> | void;
+  onRespondToRequest?: RespondToRequest;
   liveOutput: string;
   scrollRequestKey?: number;
   /** `query` is marked in the message the search landed on. */

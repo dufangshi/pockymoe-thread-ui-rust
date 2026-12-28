@@ -506,6 +506,30 @@ describe('one-handed phone dock', () => {
     expect([...panel.querySelectorAll(':scope > a')].map(item => item.textContent?.slice(0, 10))).toEqual(['Other done']);
   });
 
+  it('counts and lists what waits for the reader, on the chip and above the bell\'s notices', () => {
+    options = { ...baseOptions, threads: [thread('a', 'waiting'), thread('b', 'running'), thread('c')],
+      activeThreads: [{ ...thread('w', 'waiting'), rootKey: 'c', parentKey: 'c' }], notifications: [
+        { id: 'n1', title: 'A asks', href: '/threads/a', occurredAt: '2026-10-16T10:00:00Z', threadKey: 'a', status: 'waiting' },
+        { id: 'n2', title: 'C done', href: '/threads/c', occurredAt: '2026-10-16T09:00:00Z', threadKey: 'c', status: 'unread' },
+      ] };
+    render();
+    const chip = topbar().querySelector<HTMLButtonElement>('.matter-running-chip')!;
+    // A conversation is either waiting or working, never counted twice.
+    expect(chip.getAttribute('data-waiting')).toBe('true');
+    expect([...chip.querySelectorAll('.matter-status-dot')].map(mark => mark.getAttribute('data-status'))).toEqual(['waiting', 'running']);
+    act(() => button('Notifications')!.click());
+    const panel = host.querySelector('.matter-notifications')!;
+    const rows = [...panel.querySelectorAll('a:not(.matter-notification-root)')].map(row => row.textContent);
+    // The request's own notice would only repeat what is listed as it stands.
+    expect(rows.slice(0, 2)).toEqual(['AWaiting for you', 'WWaiting for you']);
+    expect(rows).toHaveLength(3);
+    expect(rows[2]).toContain('C done');
+    expect(panel.querySelector('.matter-notification-root')!.textContent).toBe('C');
+    options = { ...baseOptions, threads: [thread('a')] };
+    render();
+    expect(host.querySelector('.matter-notifications')!.textContent).toContain('All caught up');
+  });
+
   it('keeps notifications on the bell, out of the thread sheet', () => {
     options = { ...baseOptions, unreadCount: 1, notifications: [{ id: 'n1', title: 'Build finished', href: '/threads/x', occurredAt: '2026-10-16T10:00:00Z' }] };
     render();

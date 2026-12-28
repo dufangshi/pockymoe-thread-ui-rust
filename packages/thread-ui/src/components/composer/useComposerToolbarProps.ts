@@ -22,8 +22,10 @@ import {
   toolboxItemDisabled,
   toolboxItemStatus,
 } from './composerToolbox';
+import { PERMISSION_SANDBOX, type PermissionMode } from '../permission/permissionMode';
 import type {
   ComposerAttachmentMenuProps,
+  ComposerPermissionMenuProps,
   ComposerSettingsToolbarProps,
   ComposerShellToolsPanelProps,
   ComposerSlashToolboxProps,
@@ -93,6 +95,10 @@ export interface UseComposerToolbarPropsInput {
   reasoningEffort: ReasoningEffortDto | null | undefined;
   supportedEfforts: ModelOptionDto['supportedReasoningEfforts'];
   displayedCollaborationMode: CollaborationModeDto;
+  /** What the agent may do without asking; null when it cannot be changed here. */
+  permissionMode?: PermissionMode | null;
+  /** A turn is running: some agents take a stricter permission only from the next one. */
+  turnRunning?: boolean;
   sendButtonLabel: string;
   sendButtonClassName: string;
   modelControlsDisabled: boolean;
@@ -211,6 +217,8 @@ export function useComposerToolbarProps({
   reasoningEffort,
   supportedEfforts,
   displayedCollaborationMode,
+  permissionMode = null,
+  turnRunning = false,
   sendButtonLabel,
   sendButtonClassName,
   modelControlsDisabled,
@@ -412,6 +420,25 @@ export function useComposerToolbarProps({
         onPickFile,
       };
 
+  const permissionMenuProps: ComposerPermissionMenuProps | null = isShellView || !permissionMode
+    ? null
+    : {
+        value: permissionMode,
+        agent,
+        turnRunning,
+        open: openMenu === 'permission',
+        busy: settingsBusy,
+        iconButtonClassName,
+        menuClassName,
+        menuItemClassName,
+        onToggle: () =>
+          onSetOpenMenu((current) =>
+            current === 'permission' ? null : 'permission',
+          ),
+        onClose: () => onSetOpenMenu(() => null),
+        onChange: (mode) => onUpdateSettings({ sandboxMode: PERMISSION_SANDBOX[mode] }),
+      };
+
   const settingsToolbarProps: ComposerSettingsToolbarProps | null = isShellView
     ? null
     : {
@@ -474,6 +501,7 @@ export function useComposerToolbarProps({
     iconButtonClassName,
     slashToolboxProps,
     attachmentMenuProps,
+    permissionMenuProps,
     settingsToolbarProps,
     shellToolsPanelProps,
     shellControlState,

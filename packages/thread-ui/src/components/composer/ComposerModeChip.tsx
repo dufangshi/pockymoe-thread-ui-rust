@@ -1,4 +1,4 @@
-import { Pause, Target, X, Zap } from 'lucide-react';
+import { Eye, Hand, Pause, Target, X, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { translate, useI18n } from '../../i18n';
 
@@ -6,7 +6,7 @@ import { translate, useI18n } from '../../i18n';
     own way out (docs/ui-principles.md §12: a current mode is always visible in
     the composer, not only in a menu). */
 function ModeChip({ mode, icon, label, detail, busy, exitLabel, exitIcon, onExit, onOpen }: {
-  mode: 'plan' | 'fast' | 'goal';
+  mode: 'plan' | 'fast' | 'goal' | 'permission';
   icon?: ReactNode;
   label: string;
   detail?: string | undefined;
@@ -49,15 +49,17 @@ function ModeChip({ mode, icon, label, detail, busy, exitLabel, exitIcon, onExit
   );
 }
 
-/** The modes in force: an active goal, plan mode and fast mode, in one row. */
-export function ComposerModeChips({ busy, plan, fast, goal }: {
+/** The modes in force: an active goal, plan mode, fast mode and a permission
+    below full access, in one row. */
+export function ComposerModeChips({ busy, plan, fast, goal, permission }: {
   busy: boolean;
   plan?: { onExit: () => void } | null;
   fast?: { onExit: () => void } | null;
+  permission?: { mode: 'ask' | 'read'; onExit: () => void } | null;
   goal?: { objective: string; onPause: () => void; onOpen?: () => void } | null;
 }) {
   useI18n();
-  if (!plan && !fast && !goal) return null;
+  if (!plan && !fast && !goal && !permission) return null;
   return (
     <div className="composer-mode-chips mb-1.5 flex min-w-0 flex-wrap items-center gap-1.5" role="group" aria-label={translate('chat.composerModes')}>
       {goal ? (
@@ -84,6 +86,18 @@ export function ComposerModeChips({ busy, plan, fast, goal }: {
           busy={busy}
           exitLabel={translate('chat.exitFastMode')}
           onExit={fast.onExit}
+        />
+      ) : null}
+      {permission ? (
+        <ModeChip
+          mode="permission"
+          icon={permission.mode === 'read'
+            ? <Eye aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            : <Hand aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
+          label={translate(permission.mode === 'read' ? 'chat.permissionRead' : 'chat.permissionAsk')}
+          busy={busy}
+          exitLabel={translate('chat.permissionRestoreFull')}
+          onExit={permission.onExit}
         />
       ) : null}
     </div>

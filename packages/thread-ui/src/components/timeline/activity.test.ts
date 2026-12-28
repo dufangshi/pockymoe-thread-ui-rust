@@ -42,10 +42,24 @@ describe('transcript activity', () => {
       item('fileChange', { text: 'src/a.ts', changedFiles: 2, addedLines: 2 }),
       item('fileChange', { text: 'src/failed.ts', status: 'failed' }),
     ]);
-    expect(counts).toMatchObject({ fileCount: 2, changedFiles: 6, fileChanges: 3, addedLines: 3 });
+    expect(counts).toMatchObject({ fileCount: 2, changedFiles: 6, fileChanges: 2, addedLines: 3, failed: 1 });
     expect(activityParts(counts)[0]?.text).toBe('edited 2 files');
     expect(turnActivity({ hasDeferredItems: false, activity: { fileCount: 5 } }, [item('fileChange', { text: 'src/a.ts' })])?.fileCount).toBe(5);
     expect(turnActivity({ hasDeferredItems: true, activity: { fileCount: 1 } }, [item('fileChange', { text: 'src/a.ts, src/b.ts' })])?.fileCount).toBe(2);
+  });
+
+  it('does not count an edit that was refused, stopped or still waits for approval', () => {
+    const refused = item('fileChange', { text: 'src/a.ts', status: 'failed', addedLines: 3 });
+    const waiting = item('fileChange', { text: 'src/b.ts', status: 'running', addedLines: 2 });
+    for (const status of ['failed', 'declined', 'interrupted', 'cancelled']) {
+      expect(activityFromItems([{ ...refused, status }])).toMatchObject({ fileChanges: 0, fileCount: 0, addedLines: 0 });
+    }
+    expect(turnActivity({ status: 'inProgress' }, [refused, waiting])).toMatchObject({ fileChanges: 0, fileCount: 0, addedLines: 0, failed: 1 });
+    expect(turnChangedFiles({ status: 'inProgress' }, [refused, waiting])).toEqual([]);
+    // A finished turn's edit counts even where its harness never closed it.
+    expect(turnActivity({ status: 'completed' }, [waiting])).toMatchObject({ fileChanges: 1, fileCount: 1, addedLines: 2 });
+    // A turn whose only work was refused still has a line that says so.
+    expect(activityParts(activityFromItems([refused])).map(part => part.key)).toEqual(['failed']);
   });
 
   it('orders summary parts with edit and failure tones', () => {

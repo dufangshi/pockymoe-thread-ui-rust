@@ -145,13 +145,7 @@ export function WorkspaceExplorerRow({
         onKeyDown(event);
       }}
       onContextMenu={(event) => { if (openRowMenu(event.currentTarget)) event.preventDefault(); }}
-      onDoubleClick={() => {
-        if (isDirectory && node.path) {
-          onToggle(node.path);
-        } else if (!isDirectory) {
-          onPin?.(node);
-        }
-      }}
+      onDoubleClick={() => { if (!isDirectory) onPin?.(node); }}
     >
       {row.depth > 0 ? (
         <span
@@ -194,7 +188,12 @@ export function WorkspaceExplorerRow({
         type="button"
         tabIndex={-1}
         className="flex min-h-11 min-w-0 flex-1 items-center gap-2 py-2 pr-2 text-left sm:min-h-7 sm:py-1"
-        onClick={() => { onSelect(node); if (canToggleDirectory && window.matchMedia?.('(max-width: 639px)').matches) onToggle(node.path); }}
+        onClick={(event) => {
+          onSelect(node);
+          // One click opens a folder at every width. The second click of a double
+          // click is not another one: it would close the folder again.
+          if (canToggleDirectory && event.detail < 2) onToggle(node.path);
+        }}
       >
         {linkedDirectory
           ? <FolderSymlink data-icon="folder-link" className="workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />

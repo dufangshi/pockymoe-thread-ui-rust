@@ -11,6 +11,7 @@ export type HooksPanelMode = 'list' | 'add' | 'edit';
 export type HookScope = CreateThreadHookInput['scope'];
 export type SettingsMenu =
   | 'attachments'
+  | 'permission'
   | 'slash'
   | 'model'
   | 'context'

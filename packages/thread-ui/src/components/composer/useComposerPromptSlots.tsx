@@ -7,6 +7,7 @@ import type {
 
 import { ComposerGoalComposeCard } from './ComposerGoalComposeCard';
 import { ComposerModeChips } from './ComposerModeChip';
+import type { PermissionMode } from '../permission/permissionMode';
 import { ComposerPromptEditor } from './ComposerPromptEditor';
 import { ComposerShellPromptInput } from './ComposerShellPromptInput';
 import type { ComposerQuoteDraft } from './composerUtils';
@@ -35,6 +36,8 @@ export interface UseComposerPromptSlotsInput {
   goalComposeMode: boolean;
   /** Plan mode is on: a chip above the prompt says so and turns it off. */
   planMode?: boolean;
+  permissionMode?: PermissionMode | null;
+  onRestoreFullAccess?: () => void;
   settingsBusy?: boolean;
   onExitPlanMode?: () => void;
   /** Fast mode is on: a chip says so and turns it off. */
@@ -86,6 +89,8 @@ export function useComposerPromptSlots({
   promptInputClassName,
   goalComposeMode,
   planMode = false,
+  permissionMode = null,
+  onRestoreFullAccess,
   settingsBusy = false,
   onExitPlanMode,
   fastMode = false,
@@ -156,6 +161,7 @@ export function useComposerPromptSlots({
       <ComposerModeChips
         busy={settingsBusy || goalBusy}
         plan={planMode && onExitPlanMode ? { onExit: onExitPlanMode } : null}
+        permission={permissionMode && permissionMode !== 'full' && onRestoreFullAccess ? { mode: permissionMode, onExit: onRestoreFullAccess } : null}
         fast={fastMode && onExitFastMode ? { onExit: onExitFastMode } : null}
         goal={activeGoal && onPauseGoal ? { objective: activeGoal.objective, onPause: onPauseGoal, ...(onOpenGoals ? { onOpen: onOpenGoals } : {}) } : null}
       />

@@ -53,14 +53,14 @@ import {
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-LT7IFZC5.js";
+} from "./chunk-YHD37AQI.js";
 import {
   ConfirmDialog,
   CopyButton,
   confirmAsync,
   copyText,
   matchesModKey
-} from "./chunk-4PU5O77J.js";
+} from "./chunk-LEROFFZZ.js";
 import {
   ErrorMark,
   Select,
@@ -72,7 +72,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-LAO3PP4Q.js";
+} from "./chunk-NYIQ4RQI.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
@@ -2372,11 +2372,7 @@ function WorkspaceExplorerRow({
         if (openRowMenu(event.currentTarget)) event.preventDefault();
       },
       onDoubleClick: () => {
-        if (isDirectory && node.path) {
-          onToggle(node.path);
-        } else if (!isDirectory) {
-          onPin?.(node);
-        }
+        if (!isDirectory) onPin?.(node);
       },
       children: [
         row.depth > 0 ? /* @__PURE__ */ jsx4(
@@ -2415,9 +2411,9 @@ function WorkspaceExplorerRow({
             type: "button",
             tabIndex: -1,
             className: "flex min-h-11 min-w-0 flex-1 items-center gap-2 py-2 pr-2 text-left sm:min-h-7 sm:py-1",
-            onClick: () => {
+            onClick: (event) => {
               onSelect(node);
-              if (canToggleDirectory && window.matchMedia?.("(max-width: 639px)").matches) onToggle(node.path);
+              if (canToggleDirectory && event.detail < 2) onToggle(node.path);
             },
             children: [
               linkedDirectory ? /* @__PURE__ */ jsx4(FolderSymlink, { "data-icon": "folder-link", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400", "aria-hidden": "true" }) : iconForNode(node, expanded),
@@ -4432,7 +4428,7 @@ function WorkspaceFileTabs({
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
 import { Fragment as Fragment5, jsx as jsx18, jsxs as jsxs13 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-VS55BU4L.js")
+  () => import("./GraphWorkspaceMonacoEditor-HP2BBJOC.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -4561,7 +4557,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-B57HVDPH.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-NOOMCOBU.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -5979,7 +5975,7 @@ function GraphWorkspaceExplorer({
 
 // src/components/ThreadGraphWorkspacePanel.tsx
 import { jsx as jsx21, jsxs as jsxs16 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-BYRRPXGM.js").then((module) => ({ default: module.GraphVisualization })));
+var GraphVisualization = lazy2(() => import("./GraphVisualization-D3UAU3CW.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,

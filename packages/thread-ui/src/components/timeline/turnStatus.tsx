@@ -14,6 +14,8 @@ import {
   formatLongTimestamp,
   turnStatusLabel,
 } from '../threadPresentation';
+import { StatusMark } from '../StatusMark';
+import { useAwaitingReader } from '../requests/awaitingReader';
 import { TranscriptAgentByline } from '../graph-chat/TranscriptAgent';
 
 /** Three still dots. Their colours come from the theme (styles/transcript-log.css),
@@ -221,6 +223,7 @@ export function TurnStatusBar({
   refreshing?: boolean;
 }) {
   useI18n();
+  const awaiting = useAwaitingReader().waiting;
   const label = turnStatusLabel(turn.status);
   const runtimeSummary = formatTurnRuntimeSummary(turn);
   const active = isActiveTurnStatus(turn.status);
@@ -242,7 +245,9 @@ export function TurnStatusBar({
         <div className="thread-graph-turn-footer-runtime flex min-w-0 flex-wrap items-center gap-2">
           {active && turn.status !== 'recovering' ? <TranscriptAgentByline size="small" /> : null}
           {/* Waiting and background agents read as small static marks, not phrases. */}
-          {active && turn.status !== 'recovering' && waitingForWake ? (
+          {active && turn.status !== 'recovering' && awaiting ? (
+            <span className="thread-wait-mark" title={translate('workbench.waitingForYou')}><StatusMark status="waiting" /></span>
+          ) : active && turn.status !== 'recovering' && waitingForWake ? (
             <span className="thread-wait-mark" role="status" aria-label={translate('chat.waitingForWake')} title={translate('chat.waitingForWake')}>
               <Hourglass aria-hidden="true" />
             </span>

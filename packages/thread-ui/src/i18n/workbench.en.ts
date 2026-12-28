@@ -80,6 +80,8 @@ export const workbenchEn = {
   "workbench.closeOtherTabs": "Close other tabs",
   "workbench.closeTabsToTheRight": "Close tabs to the right",
   "workbench.agentThreadsRunningShort": "Agent threads running",
+  "workbench.agentThreadsWaiting": { one: "{{label}} · {{count}} agent thread is waiting for you", other: "{{label}} · {{count}} agent threads are waiting for you" },
+  "workbench.waitingChip": { one: "{{count}} waiting for you", other: "{{count}} waiting for you" },
   "workbench.uninstallPluginTitle": "Uninstall {{value1}}?",
   "workbench.uninstallPluginBody": "The plugin and its settings are removed from this device.",
   "workbench.uninstallPlugin": "Uninstall",

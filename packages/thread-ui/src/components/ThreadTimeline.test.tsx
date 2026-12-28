@@ -394,7 +394,7 @@ describe('ThreadTimeline', () => {
     expect(element.textContent).not.toContain('Hidden');
   });
 
-  it('keeps a peer round human approval accessible while the whole task remains folded', () => {
+  it('keeps a peer round human approval accessible while the whole task remains folded', async () => {
     const task = {...completedTurn([{id:'user',kind:'userMessage',text:'Task'}]),id:'task'} as ThreadTurnDto;
     const peer: ThreadTurnDto = {...completedTurn([{id:'wake:user',kind:'userMessage',text:'Wake envelope',peerWork:{taskTurnId:'task',messages:[{id:'q',kind:'question',name:'Reviewer',subject:'Scope?'}]}}]),id:'wake',status:'inProgress',hasDeferredItems:true};
     const respond=vi.fn();
@@ -406,10 +406,10 @@ describe('ThreadTimeline', () => {
     flushSync(() => el.querySelector<HTMLButtonElement>('.thread-worked-toggle')!.click());
     expect(el.querySelector('.thread-peer-work-toggle')).toBeNull();
     expect(el.textContent).toContain('Allow verification?');
-    const allow=[...el.querySelectorAll('button')].find(button=>button.textContent?.trim()==='Allow')!;
+    const allow=[...el.querySelectorAll('button')].find(button=>button.textContent?.trim()==='Allow once')!;
     expect(allow).toBeDefined();
     flushSync(()=>allow.click());
-    expect(respond).toHaveBeenCalled();
+    await vi.waitFor(() => expect(respond).toHaveBeenCalled());
   });
 
   it('nests peer questions in task steps and loads only the selected question round', async () => {

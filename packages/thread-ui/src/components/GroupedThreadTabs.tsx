@@ -9,8 +9,15 @@ const statusLabels: Record<string, string> = new Proxy({}, { get: (_, status) =>
 
 // This is a navigation indicator. The parent's own execution state stays intact.
 export function threadGroupActivity(root: WorkbenchThread, children: WorkbenchThread[] = []) {
-  const running = children.filter(child => !child.closedAt && child.status === 'running').length;
+  const open = children.filter(child => !child.closedAt);
+  const waiting = open.filter(child => child.status === 'waiting').length;
+  const running = open.filter(child => child.status === 'running').length;
   const label = statusLabels[root.status] ?? root.status;
+  // Someone has to answer before the work goes on: that outranks everything
+  // else the conversation does, also when only one of its agents asks.
+  if (waiting && root.status !== 'waiting') {
+    return { status: 'waiting', label: translate('workbench.agentThreadsWaiting', { label, count: waiting }) };
+  }
   if (running && (root.status === 'idle' || root.status === 'unread')) {
     return {
       status: 'agents-running',
@@ -26,7 +33,7 @@ export function threadGroupActivity(root: WorkbenchThread, children: WorkbenchTh
  * same numbers in the sidebar, the tabs and the thread map.
  */
 export function agentThreadCounts(children: readonly Pick<WorkbenchThread, 'status' | 'closedAt'>[]) {
-  return { total: children.length, running: children.filter(child => !child.closedAt && child.status === 'running').length };
+  return { total: children.length, running: children.filter(child => !child.closedAt && (child.status === 'running' || child.status === 'waiting')).length };
 }
 /** The badge's name: the conversation, its agent threads and how many run. */
 export function agentThreadsLabel(title: string, counts: { total: number; running: number }) {

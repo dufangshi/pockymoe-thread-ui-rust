@@ -1,0 +1,212 @@
+/* What the agent waits for: one approval or question at a time, docked right
+   above the composer. The card takes the composer's width and surface, so the
+   two read as one place to answer. */
+.request-dock { --request-edge: color-mix(in srgb, #b77915 46%, var(--theme-border)); position: relative; width: 100%; margin-bottom: 8px; pointer-events: none; }
+.request-dock > :not(.sr-only) { pointer-events: auto; }
+/* A conversation without a composer still shows what is waited for. */
+.request-dock-host { flex: none; width: 100%; max-width: var(--matter-reading-width, 52rem); box-sizing: border-box; margin: 0 auto; padding: 8px 28px; }
+
+.request-card {
+  /* Room for the page's bar, the composer and some transcript above the card;
+     the content scrolls inside, the buttons always stay in view. */
+  --request-body-max: clamp(96px, calc(100dvh - var(--thread-composer-keyboard-inset, 0px) - 380px), 420px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--request-edge, var(--theme-border));
+  border-radius: var(--request-radius, 16px);
+  background: var(--request-surface, var(--theme-panel));
+  box-shadow: var(--matter-composer-shadow, 0 8px 24px rgb(0 0 0 / 12%));
+  color: var(--theme-fg);
+  font-size: 13px;
+  line-height: 1.5;
+}
+:root[data-theme-effective='dark'] .request-dock { --request-edge: color-mix(in srgb, #edb75d 40%, var(--theme-border)); }
+.request-card-head { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 5px 6px 0 14px; }
+.request-card-title { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.request-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: var(--request-body-max);
+  padding: 4px 14px 10px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.request-card-body > * { flex: none; margin: 0; }
+.request-card-command {
+  max-height: 11.5rem;
+  padding: 8px 10px;
+  overflow: auto;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-surface);
+  color: var(--theme-fg);
+  font-size: 12px;
+  line-height: 1.55;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.request-card-command code { font: inherit; font-family: var(--theme-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); }
+.request-card-subject { font-weight: 500; overflow-wrap: anywhere; white-space: pre-wrap; }
+.request-card[data-topic='edit'] .request-card-subject,
+.request-card[data-topic='read'] .request-card-subject { font-family: var(--theme-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: 12px; }
+.request-card-diff { max-height: 15rem; overflow: auto; border: 1px solid var(--theme-border); border-radius: 8px; overscroll-behavior: contain; }
+.request-card-diff .thread-diff { margin: 0; border: 0; border-radius: 0; }
+.request-card-reason { color: var(--theme-fg-soft); overflow-wrap: anywhere; white-space: pre-wrap; }
+.request-card-plan { overflow-wrap: anywhere; }
+.request-card-plan > * { font-size: 13px; line-height: 1.6; }
+
+/* A question and its answers. */
+.request-card-question { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.request-card-question + .request-card-question { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--theme-border); }
+.request-card-question > legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; float: left; width: 100%; margin: 0 0 4px; padding: 0; }
+.request-card-question > legend + * { clear: both; }
+.request-card-topic { flex: none; padding: 0 6px; border-radius: 5px; background: var(--theme-surface-strong, var(--theme-surface)); color: var(--theme-fg-muted); font-size: 11px; line-height: 18px; }
+.request-card-ask { min-width: 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
+.request-card-question > legend > small { color: var(--theme-fg-muted); font-size: 11px; }
+.request-card-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 16px;
+  align-items: start;
+  gap: 10px;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.request-card-check { width: 15px; height: 15px; margin: 2px 0 0; accent-color: var(--theme-accent-solid); }
+.request-card-option > span { min-width: 0; overflow-wrap: anywhere; }
+.request-card-option b { display: block; font-weight: 500; }
+.request-card-option em { margin-left: 6px; color: var(--theme-accent-strong); font-size: 11px; font-style: normal; font-weight: 500; }
+.request-card-option small { display: block; color: var(--theme-fg-muted); font-size: 12px; line-height: 1.45; }
+.request-card-option > [data-icon] { width: 15px; height: 15px; margin-top: 2px; color: var(--theme-accent-strong); opacity: 0; }
+.request-card-option[data-checked] { border-color: var(--theme-accent-border); background: var(--theme-accent-soft); }
+.request-card-option[data-checked] > [data-icon] { opacity: 1; }
+.request-card-option:has(:focus-visible) { outline: 2px solid var(--theme-accent-solid); outline-offset: 1px; }
+.request-card-question:disabled .request-card-option { cursor: default; opacity: .6; }
+.request-card-own { position: relative; display: block; }
+.request-card-field {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 9px;
+  background: var(--theme-surface);
+  color: var(--theme-fg);
+  font: inherit;
+}
+.request-card-field:focus-visible { border-color: var(--theme-accent-border); outline: 2px solid var(--theme-accent-solid); outline-offset: -1px; }
+.request-card-own[data-filled] > .request-card-field { padding-right: 32px; border-color: var(--theme-accent-border); }
+.request-card-own > [data-icon] { position: absolute; top: 50%; right: 10px; width: 14px; height: 14px; color: var(--theme-fg-muted); transform: translateY(-50%); pointer-events: none; }
+.request-card-words { padding: 0 14px; }
+.request-card-words > .request-card-field { max-height: 9rem; resize: none; field-sizing: content; }
+.request-card-words > .request-card-actions { padding-inline: 0; }
+
+/* An answer that did not get through. */
+.request-card-failed { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 14px 4px; color: var(--status-danger-fg, #d76363); font-size: 12px; }
+.request-card-failed .request-card-button { min-height: 26px; padding: 2px 10px; font-size: 12px; }
+
+/* The ways to answer: never scrolled away, never cut. */
+.request-card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; padding: 8px 14px 12px; }
+.request-card-actions.is-choices { justify-content: flex-start; }
+.request-card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 5px 13px;
+  border: 1px solid var(--theme-border-strong, var(--theme-border));
+  border-radius: 9px;
+  background: var(--theme-surface);
+  color: var(--theme-fg);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+.request-card-button.is-once,
+.request-card-button.is-primary { border-color: var(--theme-accent-solid); background: var(--theme-accent-solid); color: var(--theme-accent-solid-fg); }
+.request-card-button.is-words { border-color: transparent; background: transparent; color: var(--theme-fg-soft); }
+.request-card-button > small { opacity: .8; font-size: 11px; font-variant-numeric: tabular-nums; }
+.request-card-button:active { background: var(--theme-hover); }
+.request-card-button.is-once:active,
+.request-card-button.is-primary:active { background: var(--theme-accent-solid-hover); }
+.request-card-button:focus-visible,
+.request-dock-controls button:focus-visible,
+.request-dock-folded:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 2px; }
+.request-card-button:disabled { cursor: default; opacity: .5; }
+@media (hover: hover) {
+  .request-card-button:not(:disabled):hover { border-color: var(--theme-border-contrast, var(--theme-border-strong)); background: var(--theme-hover); color: var(--theme-fg); }
+  .request-card-button.is-once:not(:disabled):hover,
+  .request-card-button.is-primary:not(:disabled):hover { border-color: var(--theme-accent-solid-hover); background: var(--theme-accent-solid-hover); color: var(--theme-accent-solid-fg); }
+  .request-card-option:not([data-checked]):hover { background: var(--theme-hover); }
+  .request-card-question:disabled .request-card-option:hover { background: transparent; }
+}
+
+/* Which one of several, and folding out of the way. */
+.request-dock-controls { display: inline-flex; flex: none; align-items: center; color: var(--theme-fg-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.request-dock-controls button { position: relative; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+.request-dock-controls svg { width: 16px; height: 16px; }
+.request-dock-folded {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 5px 12px;
+  border: 1px solid var(--request-edge);
+  border-radius: 12px;
+  background: var(--request-surface, var(--theme-panel));
+  color: var(--theme-fg);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.request-dock-folded > b { flex: none; font-weight: 600; }
+.request-dock-folded > span:not(.matter-status-dot) { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--theme-fg-muted); text-overflow: ellipsis; white-space: nowrap; }
+.request-dock-folded > small { flex: none; min-width: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--theme-surface-strong, var(--theme-surface)); font-size: 11px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.request-dock-folded > svg { flex: none; width: 16px; height: 16px; color: var(--theme-fg-muted); }
+.request-dock-note { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 auto 6px; padding: 5px 12px; border: 1px solid var(--theme-border); border-radius: 10px; background: var(--theme-panel); color: var(--theme-fg-soft); font-size: 12px; }
+@media (hover: hover) {
+  .request-dock-controls button:hover { background: var(--theme-hover); color: var(--theme-fg); }
+  .request-dock-folded:hover { background: var(--theme-hover); }
+}
+
+@media (max-width: 639px) {
+  .request-dock { margin-bottom: 6px; }
+  .request-dock-host { padding: 6px 9px calc(6px + env(safe-area-inset-bottom)); }
+  .request-card { --request-body-max: clamp(88px, calc(100dvh - var(--thread-composer-keyboard-inset, 0px) - 400px), 46dvh); }
+  .request-card-head { padding-left: 12px; }
+  /* One number column is enough at this width. */
+  .request-card-diff .thread-diff-number:first-child:has(+ .thread-diff-number) { display: none; }
+  .request-card-body { padding-inline: 12px; }
+  .request-card-words { padding-inline: 12px; }
+  .request-card-failed { padding-inline: 12px; }
+  .request-card-failed .request-card-button { flex: none; min-height: 36px; }
+  .request-card-actions { gap: 8px; padding: 8px 12px 12px; }
+  /* Short answers share a row, a long one takes its own: always a thumb's height. */
+  .request-card-actions .request-card-button { flex: 1 1 auto; min-width: 5.5rem; min-height: 44px; }
+  .request-card-option { min-height: 44px; padding-block: 10px; }
+  /* 16px, or iOS zooms the page when the field takes the focus. */
+  .request-card-field { min-height: 44px; font-size: 16px; }
+  .request-dock-controls button { width: 36px; height: 36px; }
+  .request-dock-folded { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .request-card-option, .request-card-button { transition: none; }
+}

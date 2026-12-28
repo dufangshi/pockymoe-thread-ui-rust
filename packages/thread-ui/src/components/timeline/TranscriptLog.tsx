@@ -1,3 +1,5 @@
+import { StatusMark } from '../StatusMark';
+import { isAwaited, useAwaitingReader } from '../requests/awaitingReader';
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BellRing, ChevronRight, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
@@ -383,8 +385,10 @@ function OperationRow({ item, defaultOpen = false, path, trailing }: { item: Thr
   // An edit the turn is making shows open and folds once the turn moves on,
   // unless the reader has opened or closed it.
   const [chosen, setChosen] = usePersistedChoice('logItemChoices', `op:${item.id}`);
-  const open = chosen ?? defaultOpen;
   const status = rowStatus(item);
+  const awaiting = useAwaitingReader();
+  const waits = status === 'running' && isAwaited(awaiting, item.id);
+  const open = chosen ?? (defaultOpen && !(awaiting.asksFirst && item.kind === 'fileChange' && status === 'running'));
   const title = rowTitle(item, actions?.workspaceRoot);
   const titleRef = useRef<HTMLSpanElement | null>(null);
   const [titleClipped, setTitleClipped] = useState(false);
@@ -401,7 +405,7 @@ function OperationRow({ item, defaultOpen = false, path, trailing }: { item: Thr
           <span className="tlog-glyph" aria-hidden="true">{GLYPH[item.kind] ?? '·'}</span>
           <span ref={titleRef} className={`tlog-title${title.mono ? ' is-mono' : ''}`}>{title.text}</span>
           {item.kind === 'fileChange' ? <DeltaBadges added={item.addedLines} removed={item.removedLines} /> : null}
-          {statusTag(status)}
+          {waits ? <StatusMark status="waiting" /> : statusTag(status)}
         </button>
         {item.kind === 'commandExecution' && title.full ? <CopyCommand text={title.full} /> : null}
         {trailing}
@@ -539,7 +543,7 @@ export const LogRun = memo(function LogRun({
 }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
-  const counts = useMemo(() => activityFromItems(items), [items]);
+  const counts = useMemo(() => activityFromItems(items, live), [items, live]);
   const wakes = useMemo(() => items.filter(isWakeItem).length, [items]);
   const parts = [...activityParts(counts),
     ...(wakes ? [{ key: 'wakes', count: wakes, text: translate('chat.logWakes', { count: wakes }) }] : [])];

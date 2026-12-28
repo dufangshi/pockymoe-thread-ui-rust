@@ -237,6 +237,7 @@ export {
   type ThemedToken,
 } from './components/graph-chat/graphChatShiki';
 export { languageForPath } from './components/graph-workspace/workspaceTree';
+export { PERMISSION_LABEL, permissionHint, permissionModeOf, type PermissionMode } from './components/permission/permissionMode';
 export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThreadChatPanel';
 
 export { THEME_FEATURES, isThemeFeature, useThemeFeature, documentThemeFeatures, type ThemeFeature } from './components/themeHooks';
@@ -246,6 +247,7 @@ export { ThreadOpeningBar, ThreadOpeningSkeleton, ThreadRefreshingBanner, type T
 
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';
 import './styles/notifications.css';
+import './styles/requests.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 
 export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } from './components/RecoverableImage';

@@ -80,6 +80,8 @@ export const workbenchZhCN = {
   "workbench.closeOtherTabs": "关闭其他标签",
   "workbench.closeTabsToTheRight": "关闭右侧标签",
   "workbench.agentThreadsRunningShort": "智能体线程运行中",
+  "workbench.agentThreadsWaiting": { one: "{{label}} · {{count}} 个智能体线程在等你", other: "{{label}} · {{count}} 个智能体线程在等你" },
+  "workbench.waitingChip": { one: "{{count}} 个在等你", other: "{{count}} 个在等你" },
   "workbench.uninstallPluginTitle": "卸载 {{value1}}？",
   "workbench.uninstallPluginBody": "插件和它的设置会从这台设备移除。",
   "workbench.uninstallPlugin": "卸载",

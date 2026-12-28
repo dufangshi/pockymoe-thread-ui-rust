@@ -81,6 +81,7 @@ import {
   snapshotEditorSelection,
   textFromClipboardHtml,
 } from './composer/contentEditablePrompt';
+import type { PermissionMode } from './permission/permissionMode';
 import { ComposerFrame } from './composer/ComposerFrame';
 import { ComposerPendingQueue } from './composer/ComposerPendingQueue';
 import { ComposerUploadProgress, type ComposerUploadProgressState } from './composer/ComposerUploadProgress';
@@ -129,6 +130,9 @@ export interface ThreadComposerProps {
   reasoningEffort?: ReasoningEffortDto | null;
   fastMode?: boolean;
   collaborationMode?: CollaborationModeDto;
+  /** What the agent may do without asking (`permissionModeOf`). Shown only with
+      a way to change it (`onUpdateSettings`). */
+  permissionMode?: PermissionMode | null;
   modelOptions?: ModelOptionDto[];
   contextUsage?: ThreadContextUsageDto | null | undefined;
   /** Reads the thread's context analysis for the context panel. Without it the panel shows the total alone. */
@@ -156,6 +160,8 @@ export interface ThreadComposerProps {
   /** One muted standing line above the composer, such as whose sign-ins the
       thread runs with when someone else drives it (docs/device-profiles.md). */
   notice?: ReactNode;
+  /** What the agent waits for, docked right above the composer (RequestDock). */
+  requestSlot?: ReactNode;
   shellControlState?: ThreadShellControlState | null;
   draftPrompt?: string | undefined;
   draftAttachments?: PromptAttachmentUpload[] | undefined;
@@ -256,6 +262,7 @@ export function ThreadComposer({
   reasoningEffort = null,
   fastMode = false,
   collaborationMode = 'default',
+  permissionMode = null,
   modelOptions = [],
   contextUsage = null,
   contextInspector,
@@ -271,6 +278,7 @@ export function ThreadComposer({
   disabledPlaceholder,
   sendUnavailableReason = null,
   notice = null,
+  requestSlot = null,
   shellControlState = null,
   draftPrompt,
   draftAttachments,
@@ -1176,6 +1184,8 @@ export function ThreadComposer({
     reasoningEffort,
     supportedEfforts,
     displayedCollaborationMode,
+    permissionMode: onUpdateSettings ? permissionMode : null,
+    turnRunning: canInterrupt,
     sendButtonLabel,
     sendButtonClassName,
     modelControlsDisabled,
@@ -1294,6 +1304,8 @@ export function ThreadComposer({
     promptInputClassName,
     goalComposeMode,
     planMode: displayedCollaborationMode === 'plan',
+    permissionMode: onUpdateSettings ? permissionMode : null,
+    onRestoreFullAccess: () => { void handleUpdateSettings({ sandboxMode: 'danger-full-access' }); },
     settingsBusy,
     onExitPlanMode: () => { void handleUpdateSettings({ collaborationMode: 'default' }); },
     fastMode: slashCapabilities.fast && fastMode,
@@ -1358,6 +1370,7 @@ export function ThreadComposer({
       navSlot={isShellView ? null : navSlot}
       pendingQueueSlot={
         <>
+          {isShellView ? null : requestSlot}
           {notice && !isShellView ? <p className="thread-composer-notice" role="note" data-testid="composer-notice">{notice}</p> : null}
           {uploadProgress ? <ComposerUploadProgress progress={uploadProgress} onCancel={onCancelUpload} /> : null}
           {!isShellView && pendingPrompts.length > 0 ? (

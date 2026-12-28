@@ -1,3 +1,4 @@
+import { useAwaitingReader } from '../requests/awaitingReader';
 import { translate, useI18n } from '../../i18n';
 import { formatDurationSeconds } from './durationFormatting';
 import {
@@ -900,9 +901,10 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     },
     [groupedItems, activeForRendering, summaryAgentOverride],
   );
+  const awaitingReader = useAwaitingReader().waiting;
   const workedLabel = useMemo(
-    () => turn.status === 'recovering' ? translate("chat.confirmingStatus") : activeForRendering ? translate("chat.working") : formatWorkedDuration(turn.startedAt, turn.completedAt, mergedItems),
-    [activeForRendering, mergedItems, turn.completedAt, turn.startedAt, turn.status, i18nLocale],
+    () => turn.status === 'recovering' ? translate("chat.confirmingStatus") : activeForRendering ? translate(awaitingReader ? "workbench.waitingForYou" : "chat.working") : formatWorkedDuration(turn.startedAt, turn.completedAt, mergedItems),
+    [activeForRendering, awaitingReader, mergedItems, turn.completedAt, turn.startedAt, turn.status, i18nLocale],
   );
   const interruptedLabel =
     turn.status === 'interrupted' ? (

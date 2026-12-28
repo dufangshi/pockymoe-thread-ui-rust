@@ -137,7 +137,7 @@ export interface WorkbenchNotification {
   rootTitle?: string;
   rootHref?: string;
   /** How the turn ended: a completed one is marked like an unread thread. */
-  status?: 'unread' | 'failed' | 'interrupted';
+  status?: 'waiting' | 'unread' | 'failed' | 'interrupted';
   /** Not about a thread, so no thread status mark: someone joined a project one of your devices is attached to
       (`projectMember`), or an org assigned you a sandbox whose setup you finish (`sandboxSetup`). */
   kind?: 'projectMember' | 'sandboxSetup';
@@ -771,7 +771,7 @@ export function MatterWorkbench({
   // The account's running threads, then finished ones not read yet: what the
   // running count in the status bar counts and opens.
   const accountThreads = [...knownThreads, ...(o.activeThreads ?? []).filter(thread => !knownThreads.some(known => known.key === thread.key))];
-  const runningThreads = accountThreads.filter(thread => thread.status === 'running');
+  const runningThreads = accountThreads.filter(thread => thread.status === 'running' || thread.status === 'waiting');
   const threadByKey = new Map(accountThreads.map(thread => [thread.key, thread]));
   // An agent thread is never listed alone: its conversation's root comes first.
   const inConversations = (list: WorkbenchThread[]) => {
@@ -785,7 +785,19 @@ export function MatterWorkbench({
     return shown;
   };
   const runningConversations = inConversations(runningThreads);
-  const runningCount = groupThreads(runningConversations).length;
+  const runningGroups = groupThreads(runningConversations);
+  const runningCount = runningGroups.length;
+  // One conversation is counted once: as waiting for the reader, or as working.
+  const waitingCount = runningGroups.filter(group => threadGroupActivity(group.root, group.children).status === 'waiting').length;
+  const busyCount = runningCount - waitingCount;
+  // What waits for the reader is no past event, so the bell lists it as it stands,
+  // above the notices; a notice of the same request would only repeat it.
+  const waitingNotices: WorkbenchNotification[] = runningThreads.filter(thread => thread.status === 'waiting').map(thread => {
+    const root = thread.rootKey && thread.rootKey !== thread.key ? threadByKey.get(thread.rootKey) : undefined;
+    return { id: `waiting:${thread.key}`, title: thread.title, href: thread.href, occurredAt: '', status: 'waiting', threadKey: thread.key,
+      ...(root ? { rootKey: root.key, rootTitle: root.title, rootHref: root.href } : {}) };
+  });
+  const pastNotices = o.notifications.filter(n => !(n.status === 'waiting' && waitingNotices.some(notice => notice.threadKey === n.threadKey)));
   // A host that names the unread threads knows which were read before; without
   // it, the listed threads stand in.
   const unreadThreads = inConversations((o.activeThreads ?? o.threads).filter(thread => thread.status === 'unread' && thread.key !== o.currentKey));
@@ -809,7 +821,7 @@ export function MatterWorkbench({
   const workspacePlace = workspaceThreads.length && workspaceThreads.every(thread => thread.subtitle === workspaceThreads[0]!.subtitle)
     ? workspaceThreads[0]!.subtitle || undefined : undefined;
   const recentThreads = o.threads.filter(thread => !workspaceThreads.some(tab => tab.key === thread.key));
-  const attention = (thread: WorkbenchThread) => thread.status === 'running' ? 0 : thread.status === 'unread' || thread.status === 'failed' ? 1 : 2;
+  const attention = (thread: WorkbenchThread) => thread.status === 'waiting' ? -1 : thread.status === 'running' ? 0 : thread.status === 'unread' || thread.status === 'failed' ? 1 : 2;
   // The thread sheet lists the current thread's group first, then by attention.
   const currentRootKey = tabs.find(thread => thread.key === o.currentKey)?.rootKey ?? o.currentKey;
   const inCurrentGroup = (thread: WorkbenchThread) => thread.key === o.currentKey || thread.key === currentRootKey || thread.rootKey === currentRootKey;
@@ -897,7 +909,7 @@ export function MatterWorkbench({
       <span>
         {n.title}
         {n.summary && <p className="matter-notification-summary">{n.summary}</p>}
-        <small>{new Date(n.occurredAt).toLocaleString(getLocale())}</small>
+        <small>{n.occurredAt ? new Date(n.occurredAt).toLocaleString(getLocale()) : translate('workbench.waitingForYou')}</small>
       </span>
     </a>
     );
@@ -1003,21 +1015,20 @@ export function MatterWorkbench({
     navigationHost!.publish({ options: o, title, homeHref, settings, newThread, actions, threadMenu, connection, deviceMonitor, explorer: null, revealExplorer: 0,
       navigationActions: { showChat, toggleExplorer: () => setExplorerOpen(open => !open), explorerOpen, chatPressed: o.panels ? !chatCovered : o.activeView === 'chat' } });
   });
-  const notificationList = o.notifications.length ? (
-              notificationGroups(o.notifications).map(group => group.title
-                ? <div key={group.key} className="matter-notification-group">
-                  <a className="matter-notification-root" href={group.href}
-                    data-opening={o.openingKey === group.key || undefined}
-                    aria-busy={o.openingKey === group.key || undefined}
-                    onClick={(e) => { e.preventDefault(); if (o.openingKey === group.key) return; navigate(group.href!); }}>
-                    {o.openingKey === group.key ? <span className="thread-opening-ring" aria-hidden="true" /> : <MessagesSquare aria-hidden="true" />}<span>{group.title}</span>
-                  </a>
-                  {group.items.map(renderNotification)}
-                </div>
-                : group.items.map(renderNotification))
-            ) : (
-              <p>{translate("workbench.allCaughtUpCompletedThreadsWillAppear")}</p>
-            );
+  const renderNotificationGroups = (notices: WorkbenchNotification[]) => notificationGroups(notices).map(group => group.title
+    ? <div key={group.key} className="matter-notification-group">
+      <a className="matter-notification-root" href={group.href}
+        data-opening={o.openingKey === group.key || undefined}
+        aria-busy={o.openingKey === group.key || undefined}
+        onClick={(e) => { e.preventDefault(); if (o.openingKey === group.key) return; navigate(group.href!); }}>
+        {o.openingKey === group.key ? <span className="thread-opening-ring" aria-hidden="true" /> : <MessagesSquare aria-hidden="true" />}<span>{group.title}</span>
+      </a>
+      {group.items.map(renderNotification)}
+    </div>
+    : group.items.map(renderNotification));
+  const notificationList = waitingNotices.length || pastNotices.length
+    ? <>{renderNotificationGroups(waitingNotices)}{renderNotificationGroups(pastNotices)}</>
+    : <p>{translate("workbench.allCaughtUpCompletedThreadsWillAppear")}</p>;
 
   return (
     <div
@@ -1090,11 +1101,14 @@ export function MatterWorkbench({
         {/* Usage windows are read, rarely touched: they live in the status bar. */}
         {visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && <div className="matter-topbar-usage"><ComposerSubscriptionUsage usage={o.subscriptionUsage} model={o.subscriptionUsageModel} /></div>}
         {runningCount > 0 && <button className="matter-running-chip" aria-expanded={runningOpen}
-          aria-label={translate('workbench.runningChip', { count: runningCount })} title={translate('workbench.runningChip', { count: runningCount })}
+          {...(() => { const name = [...(waitingCount ? [translate('workbench.waitingChip', { count: waitingCount })] : []), ...(busyCount ? [translate('workbench.runningChip', { count: busyCount })] : [])].join(' · '); return { 'aria-label': name, title: name }; })()}
+          data-waiting={waitingCount > 0 || undefined}
           onClick={() => { setThreadsOpen(false); setMoreOpen(false); setRunningOpen(true); }}>
-          {/* The running mark itself (UI §6), not a chat bubble, which reads as "waiting for you". */}
-          <span className="matter-running-icon" aria-hidden="true"><StatusMark status="running" /></span>
-          <span>{runningCount}</span><span className="matter-running-label">{translate('workbench.running')}</span>
+          {/* The marks themselves (UI §6): what waits for the reader comes first. */}
+          {waitingCount > 0 && <><span className="matter-running-icon" aria-hidden="true"><StatusMark status="waiting" /></span>
+            <span>{waitingCount}</span><span className="matter-running-label">{translate('workbench.waitingForYou')}</span></>}
+          {busyCount > 0 && <><span className="matter-running-icon" aria-hidden="true"><StatusMark status="running" /></span>
+            <span>{busyCount}</span><span className="matter-running-label">{translate('workbench.running')}</span></>}
         </button>}
         <div className="matter-connection">{connection}</div>
         {o.inboxSlot ? <div className="matter-inbox-slot">{o.inboxSlot}</div> : null}

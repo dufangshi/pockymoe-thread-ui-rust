@@ -31,17 +31,25 @@ export function logStatus(status: string | null | undefined): LogStatus {
   return 'done';
 }
 
+/** Whether an edit changed its file, as far as its harness reported. In a
+    working turn an open one has not yet: it may still wait for an approval. */
+const editApplied = (status: LogStatus, working: boolean) => status !== 'failed' && status !== 'interrupted' && !(working && status === 'running');
+const isWorking = (turn: { status?: string }) => logStatus(turn.status) === 'running';
+
 /** Same counts as the Supervisor's summary of a folded turn (runtime service.rs). */
-export function activityFromItems(items: readonly ThreadHistoryItemDto[]): ActivityCounts {
+export function activityFromItems(items: readonly ThreadHistoryItemDto[], working = false): ActivityCounts {
   const counts = { ...EMPTY };
   const paths = new Set<string>();
   for (const item of items) {
     const key = KEY_BY_KIND[item.kind];
     if (!key) continue;
+    const status = logStatus(item.status);
+    if (status === 'failed') counts.failed += 1;
+    // A refused, failed or stopped edit left the file as it was.
+    if (item.kind === 'fileChange' && !editApplied(status, working)) continue;
     counts[key] += 1;
-    if (logStatus(item.status) === 'failed') counts.failed += 1;
     if (item.kind === 'fileChange') {
-      if (logStatus(item.status) !== 'failed') item.text.split(/,\s+/).filter(Boolean).forEach((path) => paths.add(path));
+      item.text.split(/,\s+/).filter(Boolean).forEach((path) => paths.add(path));
       counts.changedFiles += item.changedFiles ?? 0;
       counts.addedLines += item.addedLines ?? 0;
       counts.removedLines += item.removedLines ?? 0;
@@ -54,10 +62,10 @@ export function activityFromItems(items: readonly ThreadHistoryItemDto[]): Activ
 /** A folded turn reports the Supervisor's counts. Items streamed since then can
     only add to them, so each count is the larger of the two. */
 export function turnActivity(
-  turn: { hasDeferredItems?: boolean | null; activity?: ThreadTurnActivityDto | null },
+  turn: { status?: string; hasDeferredItems?: boolean | null; activity?: ThreadTurnActivityDto | null },
   items: readonly ThreadHistoryItemDto[],
 ): ActivityCounts | null {
-  const loaded = activityFromItems(items);
+  const loaded = activityFromItems(items, isWorking(turn));
   // Items loaded while a turn worked can be behind its summary, so the
   // Supervisor's counts win wherever they are larger.
   if (!turn.activity) return turn.hasDeferredItems && !hasActivity(loaded) ? null : loaded;
@@ -68,7 +76,7 @@ export function turnActivity(
 }
 
 export function hasActivity(counts: ActivityCounts | null): counts is ActivityCounts {
-  return Boolean(counts && (counts.commands || counts.fileChanges || counts.reads || counts.searches || counts.tools || counts.agents || counts.reasoning));
+  return Boolean(counts && (counts.commands || counts.fileChanges || counts.reads || counts.searches || counts.tools || counts.agents || counts.reasoning || counts.failed));
 }
 
 export interface ActivityPart {
@@ -89,7 +97,7 @@ export function activityParts(counts: ActivityCounts, { lines = true }: { lines?
     if (lines && counts.removedLines) parts.push({ key: 'removed', text: `−${counts.removedLines}`, tone: 'remove' });
   }
   if (counts.commands) parts.push({ key: 'commands', count: counts.commands, text: translate('chat.commandCount', { count: counts.commands }) });
-  // Failures read with the commands they mostly are: ">_ ✓69 ✕9".
+  // Failures read with the commands they mostly are: ">_ 69 ✕9".
   if (counts.failed && counts.commands) parts.push({ key: 'failed', count: counts.failed, text: translate('chat.logFailed', { count: counts.failed }), tone: 'failed' });
   if (counts.reads) parts.push({ key: 'reads', count: counts.reads, text: translate('chat.readFileCount', { count: counts.reads }) });
   if (counts.searches) parts.push({ key: 'searches', count: counts.searches, text: translate('chat.logSearches', { count: counts.searches }) });
@@ -134,13 +142,13 @@ export function toolResultText(detail: string): string {
 
 /** Files a turn changed: the Supervisor's list for a folded turn, else the loaded edits. */
 export function turnChangedFiles(
-  turn: { hasDeferredItems?: boolean | null; activity?: ThreadTurnActivityDto | null },
+  turn: { status?: string; hasDeferredItems?: boolean | null; activity?: ThreadTurnActivityDto | null },
   items: readonly ThreadHistoryItemDto[],
 ): ThreadTurnChangedFileDto[] {
   if (turn.hasDeferredItems || turn.activity?.files) return turn.activity?.files ?? [];
   const files: ThreadTurnChangedFileDto[] = [];
   for (const item of items) {
-    if (item.kind !== 'fileChange' || logStatus(item.status) === 'failed') continue;
+    if (item.kind !== 'fileChange' || !editApplied(logStatus(item.status), isWorking(turn))) continue;
     item.text.split(/,\s+/).filter(Boolean).forEach((path, index) => {
       const added = index === 0 ? item.addedLines ?? 0 : 0;
       const removed = index === 0 ? item.removedLines ?? 0 : 0;

@@ -257,6 +257,14 @@ button.thread-subscription-usage-detail-reset { cursor: pointer; }
 .thread-ui-shell .composer-mode-chips .composer-mode-chip[data-mode='goal'] { flex: 1 1 14rem; }
 .thread-ui-shell .composer-mode-chip-detail { color: var(--theme-fg-soft); }
 
+/* What the agent may do without asking: each choice with what it means. */
+.composer-permission-menu { width: min(20rem, calc(100vw - 16px)); box-sizing: border-box; padding: 6px; }
+.composer-permission-option { display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px; align-items: start; gap: 10px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 8px 10px; border: 0; border-radius: 10px; font-size: 13px; line-height: 1.4; text-align: left; }
+.composer-permission-option > svg { width: 16px; height: 16px; margin-top: 1px; }
+.composer-permission-option b { display: block; font-weight: 500; }
+.composer-permission-option small { display: block; color: var(--theme-fg-muted); font-size: 12px; text-wrap: pretty; }
+[data-composer-layout] .composer-tools button[data-permission]:not([data-permission='full']) { color: var(--theme-accent-strong); }
+
 /* Two layers (docs/ui-principles.md §12). Folded it is one line with only stop
    and send beside the text; the tools and the model wait for editing. Open, the
    text takes the whole width and the tools a row along the foot, flush with the

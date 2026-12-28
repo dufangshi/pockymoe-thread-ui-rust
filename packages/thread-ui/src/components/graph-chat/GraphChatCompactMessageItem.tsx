@@ -58,7 +58,7 @@ function GraphChatRunningDots({ tone = 'amber' }: { tone?: 'amber' | 'sky' }) {
   const dotClassName = tone === 'sky' ? 'bg-sky-300/90' : 'bg-amber-200/90';
 
   return (
-    <span className="ml-1.5 inline-flex items-center gap-1" aria-hidden="true">
+    <span className="status-dots ml-1.5 inline-flex items-center gap-1" aria-hidden="true">
       {[0, 1, 2].map((index) => (
         <span
           key={index}

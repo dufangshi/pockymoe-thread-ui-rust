@@ -267,6 +267,8 @@ export { useVisibleClock } from './visibleClock';
 export { createSubagentDirectory, SubagentDirectoryContext, type SubagentDirectory, type SubagentInfo } from './components/timeline/subagents';
 
 import './styles/request-animations.css';
+import './styles/status-motion.css';
+export { installStatusMotion } from './statusMotion';
 
 export type { PromptQuote } from './components/composer/promptQuotes';
 export type { ComposerFileMatch, ComposerFileSearch } from './components/composer/fileMentions';

@@ -457,7 +457,7 @@ export function ComposerContextControl({
       {compactError ? <ErrorMark message={compactError} onRetry={() => void compact()} /> : null}
       <button type="button" className="thread-context-action" disabled={!onCompact || compactPending || compactDisabled} aria-busy={compactPending || undefined}
         onClick={() => void compact()}>
-        {compactPending ? <Loader2 aria-hidden="true" className="static-status-arc" /> : null}
+        {compactPending ? <Loader2 aria-hidden="true" className="status-arc" /> : null}
         {translate(compactPending ? 'chat.compactingContext' : 'chat.contextCompact')}
       </button>
     </>

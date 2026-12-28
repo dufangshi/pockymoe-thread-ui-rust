@@ -209,7 +209,7 @@ function RunningDots({
         : 'bg-amber-200/90';
 
   return (
-    <span className="ml-1.5 inline-flex items-center gap-1" aria-hidden="true">
+    <span className="status-dots ml-1.5 inline-flex items-center gap-1" aria-hidden="true">
       {[0, 1, 2].map((index) => (
         <span
           key={index}
@@ -297,7 +297,7 @@ function graphHistoryStatusConfig(status?: string | null) {
   if (isRunningHistoryStatus(status)) {
     return {
       className: 'is-pending',
-      icon: <Loader2 className="h-3.5 w-3.5" />,
+      icon: <Loader2 className="status-arc h-3.5 w-3.5" />,
       label: status?.trim() || translate("chat.running"),
     };
   }

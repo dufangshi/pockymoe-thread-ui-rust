@@ -96,7 +96,7 @@
 .thread-ui-shell .thread-turn-head[data-active] .thread-turn-head-dot {
   opacity: 1;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--turn-head-dot, #2fb37a) 20%, transparent);
-  animation: none;
+  animation: var(--status-motion-breathe);
 }
 /* The head's mark speaks the status language (ui-principles §6) by shape, not
    only colour: failed is a red diamond, interrupted the amber stop square. */
@@ -144,9 +144,8 @@
 .thread-ui-shell .thread-turn-head-added { display: inline-flex; align-items: center; gap: 3px; }
 .thread-ui-shell .thread-added-prompt-icon { flex: none; width: 13px; height: 13px; }
 
-/* Live marks on the working line instead of phrases: an hourglass that switches orientation
-   while waiting for a wake, a bot and its count that switches brightness while background
-   agents run. Their full wording is in the label and title. */
+/* Live marks on the working line instead of phrases: an hourglass that turns over
+   now and then while waiting for a wake, a bot that breathes while background agents run. Their full wording is in the label and title. */
 .thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) {
   display: inline-flex;
   flex: none;
@@ -157,15 +156,11 @@
   font-variant-numeric: tabular-nums;
 }
 .thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) svg { width: 14px; height: 14px; }
-.thread-ui-shell .thread-wait-mark svg { animation: none; }
-.thread-ui-shell .thread-background-agent-status svg { color: var(--theme-accent-strong, var(--theme-accent-solid)); animation: none; }
+.thread-ui-shell .thread-wait-mark svg { animation: var(--status-motion-flip); }
+.thread-ui-shell .thread-background-agent-status svg { color: var(--theme-accent-strong, var(--theme-accent-solid)); animation: var(--status-motion-breathe); }
 .thread-ui-shell .thread-background-agent-status b { font-weight: 600; }
 
 
-
-@media (prefers-reduced-motion: reduce) {
-  .thread-ui-shell :is(.thread-turn-head-dot, .thread-wait-mark svg, .thread-background-agent-status svg) { animation: none; }
-}
 /* A prompt added while the turn worked carries the merge mark and its own time. */
 .thread-ui-shell .thread-graph-message-kicker { margin: 0 4px 3px; color: var(--theme-fg-muted); font-size: 11px; line-height: 14px; }
 .thread-ui-shell .thread-graph-message-kicker .thread-added-prompt { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
@@ -327,10 +322,8 @@
   border: 1.5px solid var(--theme-accent-solid);
   border-top-color: transparent;
   border-radius: 50%;
-  animation: none;
+  animation: var(--status-motion-turn);
 }
-
-@media (prefers-reduced-motion: reduce) { .tlog-spinner { animation: none; } }
 
 .tlog-batch { padding-left: 14px; }
 .tlog-more {
@@ -959,6 +952,7 @@
 .thread-ui-shell .thread-progress-indicator:is([data-progress-freshness='stale'], [data-progress-freshness='unknown']) .thread-live-progress-dot {
   background: transparent;
   box-shadow: inset 0 0 0 1.25px var(--theme-fg-muted);
+  animation: none;
 }
 .thread-ui-shell .thread-progress-quiet { margin-left: 6px; font-size: 11px; color: var(--theme-fg-muted); white-space: nowrap; }
 @media (max-width: 639px) {

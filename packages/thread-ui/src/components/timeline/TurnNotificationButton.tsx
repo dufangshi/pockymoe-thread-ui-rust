@@ -16,7 +16,7 @@ export function TurnNotificationButton({ subscribed, busy = false, error, onTogg
       aria-label={t(subscribed ? 'chat.turnNotificationOn' : 'chat.turnNotificationOff')}
       title={t(subscribed ? 'chat.turnNotificationOn' : 'chat.turnNotificationOff')}
       disabled={busy} onClick={onToggle}>
-      {busy ? <Loader2 size={15} className="is-spinning" aria-hidden="true" /> : <Bell size={15} fill={subscribed ? 'currentColor' : 'none'} aria-hidden="true" />}
+      {busy ? <Loader2 size={15} className="request-spin" aria-hidden="true" /> : <Bell size={15} fill={subscribed ? 'currentColor' : 'none'} aria-hidden="true" />}
     </button>
     <span className="turn-notification-feedback" role="status">{subscribed ? t('chat.turnNotificationOn') : ''}</span>
     {error && <ErrorMark message={error} onRetry={onRetry} retryLabel={t('settings.retry')} />}

@@ -13,7 +13,7 @@ type GraphChatMessageKind = 'userMessage' | 'agentMessage';
 function GraphChatRunningDots() {
   const { locale: i18nLocale } = useI18n();
   return (
-    <span className="ml-1.5 inline-flex items-center gap-1" aria-hidden="true">
+    <span className="status-dots ml-1.5 inline-flex items-center gap-1" aria-hidden="true">
       {[0, 1, 2].map((index) => (
         <span
           key={index}
@@ -55,7 +55,7 @@ export function GraphChatMessageStatusBadge({
         ? 'ui-status-success'
         : 'ui-status-neutral';
   const icon = isRunning ? (
-    <Loader2 className="h-3.5 w-3.5" />
+    <Loader2 className="status-arc h-3.5 w-3.5" />
   ) : isFailed ? (
     <XCircle className="h-3.5 w-3.5" />
   ) : isCompleted ? (

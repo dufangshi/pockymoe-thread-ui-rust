@@ -11,7 +11,7 @@ const allowed = new Map([
   ['layout-workspace.css', ['thread-graph-download-sweep']],
   ['matter-workbench.css', ['workbench-picker-spin']],
 ]);
-it('reserves infinite CSS animations for request/loading indicators', () => {
+it('reserves other infinite CSS animations for request/loading indicators', () => {
   const root = fileURLToPath(new URL('./styles/', import.meta.url));
   const unexpected: string[] = [];
   for (const file of readdirSync(root).filter(file => file.endsWith('.css'))) {
@@ -22,6 +22,26 @@ it('reserves infinite CSS animations for request/loading indicators', () => {
     }
   }
   expect(unexpected).toEqual([]);
+});
+
+it('plays long-lived status motion from the compositor, in counted frames', () => {
+  const source = readFileSync(fileURLToPath(new URL('./styles/status-motion.css', import.meta.url)), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const names = ['turn', 'breathe', 'flip', 'blink'];
+  const keyframes = [...source.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)];
+  expect(keyframes.map(match => match[1])).toEqual(names.map(name => `status-${name}`));
+  for (const [, name, body] of keyframes) {
+    const properties = new Set([...body!.matchAll(/([\w-]+)\s*:/g)].map(match => match[1]));
+    properties.delete('animation-timing-function');
+    // Anything else (a shadow, a colour, a size) is repainted on the main thread for every frame.
+    expect([...properties].filter(property => property !== 'transform' && property !== 'opacity'), name).toEqual([]);
+  }
+  // Every moving interval counts its frames; an eased or linear one draws at the display's rate.
+  expect(source).not.toMatch(/\b(?:linear|ease|ease-in|ease-out|ease-in-out|cubic-bezier)\b/);
+  expect(source).toMatch(/--status-motion-turn: status-turn 1\.8s infinite;/);
+  for (const name of names.slice(1)) expect(source).toMatch(new RegExp(`--status-motion-${name}: status-${name} [\\d.]+s steps\\(\\d+\\) infinite`));
+  for (const gate of [/:root\[data-pockymoe-rendering='paused'\] \{([^}]*)\}/, /prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/]) {
+    for (const name of names) expect(gate.exec(source)?.[1]).toContain(`--status-motion-${name}: none;`);
+  }
 });
 
 it('ships every sheet listed in styles.css through an injected import', () => {
@@ -49,5 +69,5 @@ it('keeps request animation classes in the reviewed request-only files', () => {
     else if (/\.tsx$/.test(file) && !/\.test\./.test(file) && /request-(?:spin|pulse)/.test(readFileSync(file, 'utf8'))) uses.push(path.relative(root, file).split(path.sep).join('/'));
   } };
   walk(root);
-  expect(uses.sort()).toEqual(["components/ThreadGraphWorkspacePanelLazy.tsx", "components/composer/ComposerContextControl.tsx", "components/composer/ComposerGoalsPanel.tsx", "components/composer/ComposerPendingQueue.tsx", "components/composer/ComposerSettingsToolbar.tsx", "components/composer/modelPicker/ComposerModelPicker.tsx", "components/graph-chat/ForkTurnButton.tsx", "components/graph-workspace/WorkspaceFileMenu.tsx", "components/graph-workspace/explorer/WorkspaceExplorerPanel.tsx", "components/graph-workspace/explorer/WorkspaceExplorerRow.tsx", "components/threadMap/ThreadMap.tsx", "components/timeline/PeerWorkGroup.tsx"]);
+  expect(uses.sort()).toEqual(["components/ThreadGraphWorkspacePanelLazy.tsx", "components/composer/ComposerContextControl.tsx", "components/composer/ComposerGoalsPanel.tsx", "components/composer/ComposerPendingQueue.tsx", "components/composer/ComposerSettingsToolbar.tsx", "components/composer/modelPicker/ComposerModelPicker.tsx", "components/graph-chat/ForkTurnButton.tsx", "components/graph-workspace/WorkspaceFileMenu.tsx", "components/graph-workspace/explorer/WorkspaceExplorerPanel.tsx", "components/graph-workspace/explorer/WorkspaceExplorerRow.tsx", "components/threadMap/ThreadMap.tsx", "components/timeline/PeerWorkGroup.tsx", "components/timeline/TurnNotificationButton.tsx"]);
 });

@@ -606,7 +606,7 @@
   border-width: 2.5px;
   border-color: oklch(0.48 0.19 255);
   border-top-color: transparent;
-  animation: none;
+  animation: var(--status-motion-turn);
 }
 .thread-ui-shell[data-theme-effective='dark'] .matter-status-dot[data-status='running'] {
   border-color: oklch(0.8 0.12 245);
@@ -617,7 +617,7 @@
   height: 10px;
   border-color: #8066cd;
   background: radial-gradient(circle, #8066cd 0 2px, transparent 2.5px);
-  animation: none;
+  animation: var(--status-motion-breathe);
 }
 .thread-ui-shell[data-theme-effective='dark'] .matter-status-dot[data-status='agents-running'] {
   border-color: #b39af2;
@@ -644,8 +644,6 @@
 :is(.matter-thread-row, .matter-agent-threads-item) > .matter-status-dot:is([data-status='running'], [data-status='waiting']) { margin-inline: 0; }
 :is(.matter-thread-row, .matter-agent-threads-item) > .matter-status-dot[data-status='agents-running'] { margin-inline: 1px; }
 
-
-@media (prefers-reduced-motion: reduce) { .matter-status-dot:is([data-status='running'], [data-status='agents-running']) { animation: none; } }
 /* Built-in harness tiles for tabs and thread lists; theme packs restyle or replace the art. */
 .matter-thread-avatar {
   display: inline-block;
@@ -840,27 +838,23 @@
   .thread-ui-shell .matter-workbench .matter-thread-group > .matter-group-toggle.is-badge:is(:hover, [aria-expanded='true']) { background: var(--theme-hover); color: var(--theme-fg); }
 }
 .matter-thread-group > .matter-group-toggle.is-badge > svg { width: 12px; height: 12px; }
-/* Agents at work: the robot slowly brightens into the running colour and fades back. */
-.matter-thread-group > .matter-group-toggle.is-badge[data-running] > svg { animation: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .matter-thread-group > .matter-group-toggle.is-badge[data-running] > svg { animation: none; color: var(--matter-agents-glow, #20bc87); }
-}
 .matter-thread-group[data-avatar] > .matter-group-tab > .matter-thread-avatar + .matter-status-dot {
   position: absolute; left: var(--tab-icon-right); top: var(--tab-icon-bottom); translate: -65% -65%;
   width: 7px; height: 7px; margin: 0; box-shadow: 0 0 0 2px var(--tab-bg, var(--theme-surface));
 }
 .matter-thread-group[data-avatar] > .matter-group-tab[aria-current='page'] > .matter-thread-avatar + .matter-status-dot { box-shadow: 0 0 0 2px var(--theme-bg); }
-.matter-thread-group[data-avatar] > .matter-group-tab > .matter-thread-avatar + .matter-status-dot:is([data-status='idle'], [data-status='running'], [data-status='agents-running']) { visibility: hidden; }
+.matter-thread-group[data-avatar] > .matter-group-tab > .matter-thread-avatar + .matter-status-dot:is([data-status='idle'], [data-status='running'], [data-status='agents-running']) { visibility: hidden; animation: none; }
 /* With an icon, working shows as a ring around it: the accent while the thread
    itself runs, pink-violet while only its agent threads do. */
 .matter-thread-group[data-avatar] > .matter-group-tab { --tab-agents-ring: #b65bd3; }
 .thread-ui-shell[data-theme-effective='dark'] .matter-thread-group[data-avatar] > .matter-group-tab { --tab-agents-ring: #d99cf3; }
-.matter-thread-group[data-avatar] > .matter-group-tab:has(> .matter-status-dot[data-status='running']) > .matter-thread-avatar { --tab-ring: var(--theme-accent-solid); box-shadow: 0 0 0 2px var(--tab-ring), 0 0 0 4.5px color-mix(in srgb, var(--tab-ring) 28%, transparent); }
-.matter-thread-group[data-avatar] > .matter-group-tab:has(> .matter-status-dot[data-status='agents-running']) > .matter-thread-avatar { --tab-ring: var(--tab-agents-ring); box-shadow: 0 0 0 2px var(--tab-ring), 0 0 0 4.5px color-mix(in srgb, var(--tab-ring) 28%, transparent); }
-
-@media (prefers-reduced-motion: reduce) {
-  .matter-thread-group[data-avatar] > .matter-group-tab:has(> .matter-status-dot:is([data-status='running'], [data-status='agents-running'])) > .matter-thread-avatar { animation: none; box-shadow: 0 0 0 2px var(--tab-ring), 0 0 0 4.5px color-mix(in srgb, var(--tab-ring) 28%, transparent); }
+.matter-thread-group[data-avatar] > .matter-group-tab:has(> .matter-status-dot[data-status='running']) > .matter-thread-avatar { --tab-ring: var(--theme-accent-solid); position: relative; box-shadow: 0 0 0 2px var(--tab-ring); }
+.matter-thread-group[data-avatar] > .matter-group-tab:has(> .matter-status-dot[data-status='agents-running']) > .matter-thread-avatar { --tab-ring: var(--tab-agents-ring); position: relative; box-shadow: 0 0 0 2px var(--tab-ring); }
+/* The halo is its own layer, so it breathes by opacity instead of repainting a shadow. */
+.matter-thread-group[data-avatar] > .matter-group-tab:has(> .matter-status-dot:is([data-status='running'], [data-status='agents-running'])) > .matter-thread-avatar::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 6px; pointer-events: none;
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--tab-ring) 40%, transparent);
+  animation: var(--status-motion-breathe);
 }
 
 /* Desktop tabs are open conversations, closed with a ✕. The open tab keeps its ✕
@@ -1281,8 +1275,8 @@
 .thread-ui-shell .matter-workbench .matter-agent-toggle > span { margin-left: 1px; }
 .thread-ui-shell .matter-workbench .matter-agent-toggle > .matter-agent-toggle-chevron { width: 10px; height: 10px; transition: transform 140ms ease; }
 .thread-ui-shell .matter-workbench .matter-agent-toggle[aria-expanded='true'] > .matter-agent-toggle-chevron { transform: rotate(90deg); }
-/* Agents still running: the robot takes the running colour. */
-.thread-ui-shell .matter-workbench .matter-agent-toggle[data-running] > svg:first-child { color: #20bc87; }
+/* Agents still running: the robot takes the running colour and breathes. */
+.thread-ui-shell .matter-workbench .matter-agent-toggle[data-running] > svg:first-child { color: #20bc87; animation: var(--status-motion-breathe); }
 .matter-agent-children { position: relative; margin: 0 0 4px 22px; padding-left: 6px; }
 .matter-agent-children::before { content: ''; position: absolute; top: 2px; bottom: 6px; left: 0; width: 1px; background: var(--theme-border); }
 @media (prefers-reduced-motion: reduce) { .thread-ui-shell .matter-workbench .matter-agent-toggle > .matter-agent-toggle-chevron { transition: none; } }
@@ -2070,7 +2064,7 @@
   position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 14px; height: 14px;
   border-radius: 50%; background: var(--theme-panel); pointer-events: none;
 }
-.thread-ui-shell .tool-attention-mark > .matter-status-dot { transform: scale(.85); }
+.thread-ui-shell .tool-attention-mark > .matter-status-dot { scale: .85; }
 
 /* Waiting is a solid speech bubble with a lower-right tail; never animated. */
 .matter-status-dot[data-status='waiting'] {
@@ -2123,8 +2117,8 @@
    fits beside it; below that it covers the conversation like Files. */
 .workbench-panels.is-compact .workbench-inspector[data-docked] { position: relative; inset: auto; z-index: auto; width: min(var(--workbench-tool-width, 560px), calc(100% - 280px)); }
 
-/* A running agent badge stays lit in every motion preference. */
-.matter-group-toggle.is-badge[data-running] > svg { color: var(--matter-agents-glow, #20bc87); }
+/* Agents at work: the badge's robot is lit in the running colour and breathes. */
+.matter-group-toggle.is-badge[data-running] > svg { color: var(--matter-agents-glow, #20bc87); animation: var(--status-motion-breathe); }
 
 /* A prompt written in a thread and not sent: a pencil on its tab and the draft's
    start in its sidebar row (docs/ui-principles.md §4, unsaved input is visible). */

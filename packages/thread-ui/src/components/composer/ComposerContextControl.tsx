@@ -270,7 +270,7 @@ function ContextNote({ state, inspector, hasSnapshot, hasReading, onRetry }: {
     : null;
 }
 
-function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, footer, expandableItems, layoutKey, children }: {
+function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, footer, empty, expandableItems, layoutKey, children }: {
   phone: boolean;
   label: string;
   subtitle?: string | null | undefined;
@@ -279,6 +279,8 @@ function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, f
   trigger: HTMLElement | null;
   onClose: () => void;
   footer: ReactNode;
+  /** Nothing is recorded yet: every view is a sentence and needs no tall window. */
+  empty: boolean;
   /** How many listed items its rows can open. */
   expandableItems: number;
   /** Changes when what the panel shows does. */
@@ -303,10 +305,10 @@ function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, f
     const natural = node.scrollHeight;
     if (natural <= 0) return;
     let height = expandableItems > 0 ? natural + Math.min(expandableItems * (phone ? 36 : 22), phone ? 288 : 176) : natural;
-    if (hasTabs) height = Math.max(height, held.current, phone ? Math.round(window.innerHeight * 0.5) : 420);
+    if (hasTabs) height = Math.max(height, held.current, empty ? 220 : phone ? Math.round(window.innerHeight * 0.5) : 420);
     held.current = height;
     if (height > natural || expandableItems > 0) node.style.height = `${height}px`;
-  }, [expandableItems, layoutKey, phone, hasTabs]);
+  }, [empty, expandableItems, layoutKey, phone, hasTabs]);
   const panel = (
     <div ref={root} className="thread-context-panel thread-context-palette" tabIndex={-1}>
       <header className="thread-context-header">
@@ -489,6 +491,7 @@ export function ComposerContextControl({
               { value: 'stats', label: translate('chat.contextTabStats') },
             ]} />
           ) : null}
+          empty={!reading && !snapshot}
           expandableItems={view === 'current' && snapshot ? (snapshot.groups ?? []).reduce((sum, group) => sum + (group.items?.length ?? 0), 0) : 0}
           layoutKey={[view, state.status, state.response?.availability, snapshot?.source, snapshot?.categories.length, steps.data?.steps.length].join('|')}>
           {view !== 'current' ? (

@@ -11741,7 +11741,7 @@ function ContextNote({ state, inspector, hasSnapshot, hasReading, onRetry }) {
     reason
   ] }) : null;
 }
-function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, footer, expandableItems, layoutKey, children: children2 }) {
+function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, footer, empty, expandableItems, layoutKey, children: children2 }) {
   useI18n();
   const root = useRef18(null);
   useModalFocus(root, true, onClose);
@@ -11754,10 +11754,10 @@ function ContextPanelSurface({ phone, label, subtitle, tabs, trigger, onClose, f
     const natural = node.scrollHeight;
     if (natural <= 0) return;
     let height = expandableItems > 0 ? natural + Math.min(expandableItems * (phone ? 36 : 22), phone ? 288 : 176) : natural;
-    if (hasTabs) height = Math.max(height, held.current, phone ? Math.round(window.innerHeight * 0.5) : 420);
+    if (hasTabs) height = Math.max(height, held.current, empty ? 220 : phone ? Math.round(window.innerHeight * 0.5) : 420);
     held.current = height;
     if (height > natural || expandableItems > 0) node.style.height = `${height}px`;
-  }, [expandableItems, layoutKey, phone, hasTabs]);
+  }, [empty, expandableItems, layoutKey, phone, hasTabs]);
   const panel = /* @__PURE__ */ jsxs31("div", { ref: root, className: "thread-context-panel thread-context-palette", tabIndex: -1, children: [
     /* @__PURE__ */ jsxs31("header", { className: "thread-context-header", children: [
       /* @__PURE__ */ jsxs31("span", { className: "thread-context-title-block", children: [
@@ -11910,6 +11910,7 @@ function ComposerContextControl({
           { value: "trend", label: translate("chat.contextTabTrend") },
           { value: "stats", label: translate("chat.contextTabStats") }
         ] }) : null,
+        empty: !reading && !snapshot,
         expandableItems: view === "current" && snapshot ? (snapshot.groups ?? []).reduce((sum2, group) => sum2 + (group.items?.length ?? 0), 0) : 0,
         layoutKey: [view, state.status, state.response?.availability, snapshot?.source, snapshot?.categories.length, steps2.data?.steps.length].join("|"),
         children: view !== "current" ? steps2.data ? view === "trend" ? /* @__PURE__ */ jsx37(ContextTrend, { data: steps2.data }) : /* @__PURE__ */ jsx37(

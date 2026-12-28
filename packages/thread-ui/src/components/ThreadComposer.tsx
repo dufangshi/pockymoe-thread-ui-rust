@@ -431,6 +431,7 @@ export function ThreadComposer({
       hookTrust: capabilities?.management.hookTrust ?? false,
       planMode: capabilities?.controls.planMode ?? false,
       liveModelSwitch: capabilities?.controls.liveModelSwitch ?? false,
+      autoApproval: capabilities?.controls.autoApproval ?? false,
     }),
     [
       capabilities,
@@ -1329,6 +1330,7 @@ export function ThreadComposer({
       planMode: slashCapabilities.planMode,
       forkFromTurn: slashCapabilities.forkFromTurn,
       liveModelSwitch: slashCapabilities.liveModelSwitch,
+      autoApproval: slashCapabilities.autoApproval,
     },
     shellControlState,
     onToggleView,

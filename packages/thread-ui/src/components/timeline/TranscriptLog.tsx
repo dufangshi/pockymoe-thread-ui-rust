@@ -2,6 +2,7 @@ import { StatusMark } from '../StatusMark';
 import { isAwaited, useAwaitingReader } from '../requests/awaitingReader';
 import { AnsweredRequest } from '../requests/AnsweredRequest';
 import { useItemApprovals } from '../requests/answeredRequests';
+import { AutoReviewMark, AutoReviewNote } from '../requests/AutoReview';
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BellRing, Bot, ChevronRight, GitBranch, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
@@ -271,7 +272,9 @@ function rowStatus(item: ThreadHistoryItemDto) {
   return item.kind === 'reasoning' && status === 'running' ? 'done' : status;
 }
 
-function statusTag(status: ReturnType<typeof logStatus>) {
+function statusTag(status: ReturnType<typeof logStatus>, review?: ThreadHistoryItemDto['autoReview']) {
+  // Stopped before it ran, which is not a command that failed.
+  if (review && review.status !== 'approved' && status !== 'running') return <span className="tlog-tag is-interrupted">{translate('chat.reviewNotRun')}</span>;
   if (status === 'failed') return <span className="tlog-tag is-failed">{translate('chat.logFailedTag')}</span>;
   if (status === 'interrupted') return <span className="tlog-tag is-interrupted">{translate('chat.logInterrupted')}</span>;
   if (status === 'running') return <span className="tlog-spinner" role="img" aria-label={translate('chat.logRunning')} />;
@@ -415,11 +418,13 @@ function OperationRow({ item, defaultOpen = false, path, trailing }: { item: Thr
           <span className="tlog-glyph" aria-hidden="true">{GLYPH[item.kind] ?? '·'}</span>
           <span ref={titleRef} className={`tlog-title${title.mono ? ' is-mono' : ''}`}>{title.text}</span>
           {item.kind === 'fileChange' ? <DeltaBadges added={item.addedLines} removed={item.removedLines} /> : null}
-          {waits ? <StatusMark status="waiting" /> : statusTag(status)}
+          <AutoReviewMark review={item.autoReview} />
+          {waits ? <StatusMark status="waiting" /> : statusTag(status, item.autoReview)}
         </button>
         {item.kind === 'commandExecution' && title.full ? <CopyCommand text={title.full} /> : null}
         {trailing}
       </div>
+      <AutoReviewNote item={item} operation={title.full || title.text} />
       {approvals.map((record) => <AnsweredRequest key={record.id} record={record} />)}
       <Collapse open={open}><RowDetail item={item} title={title} titleClipped={titleClipped} {...(path ? { path } : {})} /></Collapse>
     </div>

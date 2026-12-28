@@ -209,6 +209,7 @@
 
 @media (max-width: 639px) {
   .request-dock { margin-bottom: 6px; }
+  .auto-review-note button { display: flex; align-items: center; min-height: 40px; margin-left: 0; }
   .request-dock-host { padding: 6px 9px calc(6px + env(safe-area-inset-bottom)); }
   .request-card { --request-body-max: clamp(88px, calc(100dvh - var(--thread-composer-keyboard-inset, 0px) - 400px), 46dvh); }
   .request-card-head { padding-left: 12px; }
@@ -246,6 +247,15 @@
 .answered-request > span { min-width: 0; overflow-wrap: anywhere; }
 .answered-request code { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--theme-fg-soft); font-family: var(--theme-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: 11.5px; }
 .tlog-row > .answered-request { padding: 0 0 4px 26px; }
+/* What the agent's automatic review said about a row: a quiet mark on it, or a line under it. */
+.auto-review-mark { display: inline-flex; flex: none; color: var(--theme-fg-muted); }
+.auto-review-mark > svg { width: 13px; height: 13px; }
+.auto-review-note { display: flex; gap: 6px; min-width: 0; padding: 0 0 4px 26px; color: var(--theme-fg-soft); font-size: 12px; line-height: 1.5; }
+.auto-review-note > svg { flex: none; width: 13px; height: 13px; margin-top: 2.5px; }
+.auto-review-note[data-review='denied'] > svg { color: var(--tlog-failed, var(--theme-danger-fg)); }
+.auto-review-note > span { min-width: 0; overflow-wrap: anywhere; }
+.auto-review-note button { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--theme-fg); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.auto-review-note button:disabled { color: var(--theme-fg-muted); text-decoration: none; cursor: default; }
 .answered-request.is-question { display: block; margin: 6px 0; padding: 2px 0 2px 12px; border-left: 2px solid var(--theme-border-strong, var(--theme-border)); font-size: 13px; }
 .answered-request.is-question dl { display: grid; gap: 6px; margin: 0; }
 .answered-request.is-question dt { color: var(--theme-fg-muted); font-size: 12px; overflow-wrap: anywhere; }

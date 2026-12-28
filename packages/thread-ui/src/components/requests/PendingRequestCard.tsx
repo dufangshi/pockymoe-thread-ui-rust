@@ -9,6 +9,7 @@ import { GraphChatMessageContent } from '../graph-chat/GraphChatMessageContent';
 import { confirmAsync } from '../menu/confirmAsync';
 import { ComposerMenuSurface } from '../composer/ComposerMenuSurface';
 import { commandDanger, DANGER_TEXT } from './dangerousCommand';
+import { allowReviewed, isReviewRequest } from './reviewRequests';
 import { forgetRequestDraft, useRequestDraft } from './requestDrafts';
 import {
   asksForWords, optionTone, permissionOptionLabel, requestReason, requestSubject, requestTitle, requestTopic, type RequestOption,
@@ -122,7 +123,8 @@ export function PendingRequestCard({ request, busy = false, onRespond, item, con
       title: translate('chat.requestCommand'), description: `${translate(DANGER_TEXT[danger])}\n\n${subject}`, confirmLabel: text, tone: 'danger',
     })) return;
     if (!alive.current) return;
-    if (option) respond(option.label, { answers: { [question!.id]: { answers: [option.label] } } });
+    if (option && isReviewRequest(request)) respond(option.label, allowReviewed(subject));
+    else if (option) respond(option.label, { answers: { [question!.id]: { answers: [option.label] } } });
     else respond('allow', { allow: true });
   };
   const label = (key: string, text: string) => sent === key ? translate('chat.submitting') : text;
@@ -210,6 +212,7 @@ export function PendingRequestCard({ request, busy = false, onRespond, item, con
                   {wholeDiff ? translate('chat.showLess') : translate('chat.requestDiffMore', { count: cut.hidden })}</button> : null}
               </div>
             ) : null}
+            {isReviewRequest(request) ? <p className="request-card-reason">{translate('chat.reviewNoVerdict')}</p> : null}
             {reason && topic === 'plan' ? <div className="request-card-plan"><GraphChatMessageContent content={reason} readOnly /></div>
               : reason ? <p className="request-card-reason">{reason}</p> : null}
           </>

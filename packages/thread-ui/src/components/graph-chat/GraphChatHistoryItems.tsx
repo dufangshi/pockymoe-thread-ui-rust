@@ -624,17 +624,19 @@ export const GraphChatGenericHistoryItem = memo(
     // A harness notice (a warning, a model fallback): its title, then its detail.
     if (item.origin === 'sessionNotice') {
       const alert = item.severity === 'warning' || item.severity === 'error';
+      // The Supervisor's own notice, not the harness's words.
+      const ours = item.text === 'Automatic approval is not available';
       return (
         <GraphChatHistoryEventFrame
           className={`thread-graph-event-generic thread-graph-session-notice${alert ? ` is-${item.severity}` : ''}`}
           icon={alert ? <TriangleAlert className="h-4 w-4" /> : <Info className="h-4 w-4" />}
           item={item}
           timeMeta={timeMeta}
-          title={item.text}
+          title={ours ? translate('chat.autoApprovalUnavailable') : item.text}
           tone="generic"
           expandableTitle
         >
-          {item.detailText ? <div className="thread-graph-history-event-note"><GraphChatLinkifiedPlainText text={item.detailText} /></div> : null}
+          {item.detailText && !ours ? <div className="thread-graph-history-event-note"><GraphChatLinkifiedPlainText text={item.detailText} /></div> : null}
         </GraphChatHistoryEventFrame>
       );
     }

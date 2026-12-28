@@ -1,15 +1,18 @@
-import { Check, ChevronDown, Eye, Hand, LockOpen } from 'lucide-react';
+import { Check, ChevronDown, LockOpen } from 'lucide-react';
 import { translate, useI18n } from '../../i18n';
 import { InputGroupButton } from '../graph-ui/InputGroup';
 import { appliesNextTurn, PERMISSION_LABEL, permissionHint, type PermissionMode } from '../permission/permissionMode';
+import { PERMISSION_ICON } from './ComposerModeChip';
 import { ComposerMenuSurface } from './ComposerMenuSurface';
 
-const ICONS = { full: LockOpen, ask: Hand, read: Eye } as const;
+const ICONS = { full: LockOpen, ...PERMISSION_ICON } as const;
 
 /** Each choice with what it means for this agent. */
-export function ComposerPermissionOptions({ value, agent, turnRunning = false, busy, menuItemClassName = '', role = 'menuitemradio', onChange, onKeep }: {
+export function ComposerPermissionOptions({ value, agent, autoApproval = false, turnRunning = false, busy, menuItemClassName = '', role = 'menuitemradio', onChange, onKeep }: {
   value: PermissionMode;
   agent: string | null | undefined;
+  /** The agent can review approvals itself (`offersAutoApproval`). */
+  autoApproval?: boolean;
   turnRunning?: boolean;
   busy: boolean;
   menuItemClassName?: string;
@@ -21,7 +24,7 @@ export function ComposerPermissionOptions({ value, agent, turnRunning = false, b
 }) {
   useI18n();
   // Read-only can only be set through the API; it is listed while it is in force.
-  const modes: PermissionMode[] = value === 'read' ? ['full', 'ask', 'read'] : ['full', 'ask'];
+  const modes: PermissionMode[] = ['full', ...(autoApproval || value === 'auto' ? ['auto' as const] : []), 'ask', ...(value === 'read' ? ['read' as const] : [])];
   return modes.map((mode) => {
     const ModeIcon = ICONS[mode];
     return (
@@ -38,10 +41,11 @@ export function ComposerPermissionOptions({ value, agent, turnRunning = false, b
 }
 
 /** What the agent may do without asking, and changing it. */
-export function ComposerPermissionMenu({ value, agent, turnRunning = false, open, busy, iconButtonClassName, menuClassName, menuItemClassName, showValue = false, onToggle, onClose, onChange }: {
+export function ComposerPermissionMenu({ value, agent, autoApproval = false, turnRunning = false, open, busy, iconButtonClassName, menuClassName, menuItemClassName, showValue = false, onToggle, onClose, onChange }: {
   value: PermissionMode;
   /** The thread's agent: what "ask first" covers differs per agent. */
   agent: string | null | undefined;
+  autoApproval?: boolean;
   turnRunning?: boolean;
   open: boolean;
   busy: boolean;
@@ -68,7 +72,7 @@ export function ComposerPermissionMenu({ value, agent, turnRunning = false, open
       {open ? (
         <ComposerMenuSurface align="start" menu={{ onClose }} aria-label={translate('chat.permission')}
           className={`${menuClassName} composer-permission-menu rounded-2xl border bg-stone-900/72 shadow-2xl shadow-stone-950/20`}>
-          <ComposerPermissionOptions value={value} agent={agent} turnRunning={turnRunning} busy={busy}
+          <ComposerPermissionOptions value={value} agent={agent} autoApproval={autoApproval} turnRunning={turnRunning} busy={busy}
             menuItemClassName={menuItemClassName} onChange={onChange} onKeep={onClose} />
         </ComposerMenuSurface>
       ) : null}

@@ -242,7 +242,7 @@ export {
   type ThemedToken,
 } from './components/graph-chat/graphChatShiki';
 export { languageForPath } from './components/graph-workspace/workspaceTree';
-export { PERMISSION_LABEL, permissionHint, permissionModeOf, type PermissionMode } from './components/permission/permissionMode';
+export { offersAutoApproval, PERMISSION_LABEL, permissionHint, permissionModeOf, type PermissionMode } from './components/permission/permissionMode';
 export { GraphChatThreadChatPanel } from './components/graph-chat/GraphChatThreadChatPanel';
 
 export { THEME_FEATURES, isThemeFeature, useThemeFeature, documentThemeFeatures, type ThemeFeature } from './components/themeHooks';

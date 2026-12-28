@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import type { ModelOptionDto } from '@pockymoe/shared';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLocale } from '../../i18n';
 import { ComposerModeChips } from '../composer/ComposerModeChip';
 import { ComposerPermissionMenu } from '../composer/ComposerPermissionMenu';
-import { permissionModeOf, type PermissionMode } from './permissionMode';
+import { offersAutoApproval, permissionModeOf, permissionSettings, type PermissionMode } from './permissionMode';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 let root: Root;
@@ -14,9 +15,19 @@ beforeEach(() => { setLocale('en', false); host = document.body.appendChild(docu
 afterEach(() => { act(() => root.unmount()); host.remove(); });
 
 it.each([
-  ['yolo', null, 'full'], ['guarded', 'danger-full-access', 'full'], ['guarded', 'workspace-write', 'ask'], ['guarded', null, 'ask'], ['yolo', 'read-only', 'read'],
+  ['yolo', null, 'full'], ['guarded', 'danger-full-access', 'full'], ['guarded', 'workspace-write', 'ask'], ['guarded', null, 'ask'], ['yolo', 'read-only', 'read'], ['auto', 'workspace-write', 'auto'],
 ] as const)('approval %s in sandbox %s is %s', (approvalMode, sandboxMode, mode) => {
   expect(permissionModeOf({ approvalMode, sandboxMode })).toBe(mode);
+});
+
+it('offers automatic approval only where the device says so, the model before the agent', () => {
+  const models = [{ model: 'opus', autoApproval: true }, { model: 'old', autoApproval: false }, { model: 'any' }] as ModelOptionDto[];
+  const offers = (agent: boolean | undefined) => ['opus', 'old', 'any', 'unknown'].map((model) => offersAutoApproval(agent, models, model));
+  expect(offers(true)).toEqual([true, false, true, true]);
+  expect(offers(undefined)).toEqual([true, false, false, false]);
+  // Older Supervisors choose by the sandbox alone.
+  expect(permissionSettings('ask')).toEqual({ sandboxMode: 'workspace-write' });
+  expect(permissionSettings('auto')).toEqual({ approvalMode: 'auto' });
 });
 
 describe('the composer\'s permission menu', () => {
@@ -48,6 +59,17 @@ describe('the composer\'s permission menu', () => {
     expect(menu('full', 'codex', false)).toEqual([false, false]);
     expect(menu('full', 'claude', true)).toEqual([false, false]);
     expect(menu('ask', 'codex', true)).toEqual([false, false]);
+  });
+
+  it('lists automatic approval between the two where it is offered, or while it is in force', () => {
+    const names = () => items().map((item) => item.querySelector('b')!.textContent);
+    const menu = (value: PermissionMode, autoApproval: boolean) => act(() => root.render(<ComposerPermissionMenu value={value} agent="codex" autoApproval={autoApproval} open busy={false} iconButtonClassName="" menuClassName="" menuItemClassName="" onToggle={() => {}} onClose={() => {}} onChange={() => {}} />));
+    menu('full', true);
+    expect(names()).toEqual(['Full access', 'Auto-approve', 'Ask first']);
+    menu('full', false);
+    expect(names()).toEqual(['Full access', 'Ask first']);
+    menu('auto', false);
+    expect(names()).toEqual(['Full access', 'Auto-approve', 'Ask first']);
   });
 
   it('lists read-only only while it is in force, and choosing the current mode just closes', () => {

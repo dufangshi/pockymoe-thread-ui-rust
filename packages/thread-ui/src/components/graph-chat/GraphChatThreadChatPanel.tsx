@@ -20,6 +20,7 @@ import type {
 } from '../../adapters';
 import { AwaitingReaderContext, NOT_AWAITING, type AwaitingReader } from '../requests/awaitingReader';
 import { permissionModeOf } from '../permission/permissionMode';
+import { ReviewRequestsContext, type ReviewRequests } from '../requests/reviewRequests';
 import { RequestDock } from '../requests/RequestDock';
 import { ThreadComposer, type ThreadComposerProps } from '../ThreadComposer';
 import {
@@ -600,6 +601,10 @@ export function GraphChatThreadChatPanel({
     const items = (detail?.pendingRequests ?? []).flatMap((request) => request.itemId ? [request.itemId] : []);
     return hasPendingRequests || asksFirst ? { waiting: hasPendingRequests, asksFirst, items } : NOT_AWAITING;
   }, [asksFirst, hasPendingRequests, detail?.pendingRequests]);
+  const respondToRequest = timelineProps?.onRespondToRequest;
+  const reviewRequests = useMemo<ReviewRequests>(() => ({
+    respond: respondToRequest, pending: (detail?.pendingRequests ?? []).map((request) => request.id),
+  }), [respondToRequest, detail?.pendingRequests]);
   const requestDock = detail && !timelinePending ? (
     <RequestDock requests={detail.pendingRequests} items={requestItems}
       respondingRequestId={timelineProps?.respondingRequestId} onRespond={timelineProps?.onRespondToRequest}
@@ -608,6 +613,7 @@ export function GraphChatThreadChatPanel({
 
   return (
     <AwaitingReaderContext.Provider value={awaitingReader}>
+    <ReviewRequestsContext.Provider value={reviewRequests}>
     <QuoteScopeContext.Provider value={quoteScope}>
     <TurnOutlineContext.Provider value={outlineControl}>
     <div
@@ -695,6 +701,7 @@ export function GraphChatThreadChatPanel({
     </div>
     </TurnOutlineContext.Provider>
     </QuoteScopeContext.Provider>
+    </ReviewRequestsContext.Provider>
     </AwaitingReaderContext.Provider>
   );
 }

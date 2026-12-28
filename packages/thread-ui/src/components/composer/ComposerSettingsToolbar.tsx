@@ -112,7 +112,7 @@ export function ComposerSettingsToolbar({
   onSetOpenMenu: (updater: (current: SettingsMenu) => SettingsMenu) => void;
   onUpdateSettings: (input: UpdateThreadSettingsInput) => void;
   /** The permission modes a phone's model sheet lists at its foot. */
-  permission?: { value: PermissionMode; onChange: (mode: PermissionMode) => void } | null;
+  permission?: { value: PermissionMode; autoApproval?: boolean; onChange: (mode: PermissionMode) => void } | null;
 }) {
   useI18n();
   // Theme flags: the harness avatar and a chevron on the model chip, and a

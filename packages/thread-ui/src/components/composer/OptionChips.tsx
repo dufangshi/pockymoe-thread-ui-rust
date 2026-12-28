@@ -80,16 +80,17 @@ export function ModelChip({ model, models, effort, facts, disabled = false, plac
 }
 
 /** What the agent may do without asking, chosen before the thread exists. */
-export function PermissionChip({ value, agent, disabled = false, onChange }: {
+export function PermissionChip({ value, agent, autoApproval = false, disabled = false, onChange }: {
   value: PermissionMode;
   agent: string | null | undefined;
+  autoApproval?: boolean;
   disabled?: boolean;
   onChange: (mode: PermissionMode) => void;
 }) {
   const menu = useChipMenu();
   return (
     <div ref={menu.host} className="thread-ui-shell option-chip-menu">
-      <ComposerPermissionMenu value={value} agent={agent} open={menu.open} busy={disabled} showValue
+      <ComposerPermissionMenu value={value} agent={agent} autoApproval={autoApproval} open={menu.open} busy={disabled} showValue
         iconButtonClassName="option-chip" menuClassName="thread-graph-composer-menu" menuItemClassName="thread-graph-composer-menu-item"
         onToggle={menu.toggle} onClose={menu.close}
         onChange={(mode) => { onChange(mode); menu.close(); }} />

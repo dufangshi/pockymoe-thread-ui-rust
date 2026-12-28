@@ -22,7 +22,7 @@ import {
   toolboxItemStatus,
   type ComposerToolboxItem,
 } from './composerToolbox';
-import { PERMISSION_SANDBOX, type PermissionMode } from '../permission/permissionMode';
+import { offersAutoApproval, permissionSettings, type PermissionMode } from '../permission/permissionMode';
 import type {
   ComposerAttachmentMenuProps,
   ComposerPermissionMenuProps,
@@ -49,6 +49,7 @@ export interface ComposerToolbarCapabilities {
   forkFromTurn: boolean;
   /** A model chosen mid-turn applies from the turn's next model call. */
   liveModelSwitch?: boolean;
+  autoApproval?: boolean;
 }
 
 export interface UseComposerToolbarPropsInput {
@@ -425,11 +426,13 @@ export function useComposerToolbarProps({
         onPickFile,
       };
 
+  const autoApproval = offersAutoApproval(capabilities.autoApproval, modelOptions, model);
   const permissionMenuProps: ComposerPermissionMenuProps | null = isShellView || !permissionMode
     ? null
     : {
         value: permissionMode,
         agent,
+        autoApproval,
         turnRunning,
         open: openMenu === 'permission',
         busy: settingsBusy,
@@ -441,7 +444,7 @@ export function useComposerToolbarProps({
             current === 'permission' ? null : 'permission',
           ),
         onClose: () => onSetOpenMenu(() => null),
-        onChange: (mode) => onUpdateSettings({ sandboxMode: PERMISSION_SANDBOX[mode] }),
+        onChange: (mode) => onUpdateSettings(permissionSettings(mode)),
       };
 
   const settingsToolbarProps: ComposerSettingsToolbarProps | null = isShellView
@@ -482,7 +485,7 @@ export function useComposerToolbarProps({
         sendButtonBaseClassName,
         onSetOpenMenu,
         onUpdateSettings,
-        permission: permissionMode ? { value: permissionMode, onChange: (mode) => onUpdateSettings({ sandboxMode: PERMISSION_SANDBOX[mode] }) } : null,
+        permission: permissionMode ? { value: permissionMode, autoApproval, onChange: (mode) => onUpdateSettings(permissionSettings(mode)) } : null,
       };
 
   const shellToolsPanelProps: ComposerShellToolsPanelProps | null =

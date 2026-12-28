@@ -121,6 +121,8 @@ export interface AgentProviderCapabilitiesDto {
     goals: boolean;
     /** A model or effort changed during a turn applies from its next model call; otherwise from the next turn. */
     liveModelSwitch?: boolean;
+    /** The agent can review approvals itself, unless its model says otherwise. */
+    autoApproval?: boolean;
   };
   management: {
     models: boolean;
@@ -215,6 +217,8 @@ export interface ModelOptionDto {
   defaultReasoningEffort: ReasoningEffortDto | null;
   /** Input modalities accepted by the model (`text`, `image`, `audio`, `pdf`); absent means unknown. */
   input?: string[];
+  /** Whether the agent reviews approvals itself with this model; absent means it does not depend on the model. */
+  autoApproval?: boolean;
 }
 
 export interface VersionDto {
@@ -323,7 +327,8 @@ export interface WorkspaceTreeDto {
   nodes: WorkspaceTreeNodeDto[];
 }
 
-export type ApprovalMode = 'yolo' | 'guarded';
+/** `auto`: the agent's own reviewer answers approvals (docs/auto-approval.md). */
+export type ApprovalMode = 'yolo' | 'guarded' | 'auto';
 export type ReasoningEffortDto =
   | 'none'
   | 'minimal'
@@ -540,6 +545,7 @@ export interface ThreadHistoryItemDto {
   /** An answer the timeline places among a turn's items (`kind: 'answeredRequest'`); never sent by a device. */
   answeredRequest?: ThreadAnsweredRequestDto;
   afterTurnId?: string | null;
+  autoReview?: AutoReviewDto | null;
   harnessSwitch?: { fromAgentId?: string; fromModel?: string; fromHarnessProtocol?: HarnessProtocolDto; agentId?: string; model?: string; harnessProtocol?: HarnessProtocolDto; turns: number };
   /** Set when storage cleanup removed this command's output or this edit's diff. */
   outputPrunedAt?: string | null;
@@ -1430,6 +1436,21 @@ export interface UpdateThreadSettingsInput {
   fastMode?: boolean;
   collaborationMode?: CollaborationModeDto;
   sandboxMode?: SandboxModeDto | null;
+  /** Without it the Supervisor derives the approval mode from `sandboxMode`. */
+  approvalMode?: ApprovalMode;
+}
+
+/** What an agent's automatic review said about one operation. */
+export interface AutoReviewDto {
+  /** `unchecked`: the review ended without a verdict. */
+  status: 'approved' | 'denied' | 'unchecked';
+  reason?: string;
+  /** The agent's own word for it. */
+  risk?: string;
+  /** The request to answer to allow it after all; only with `allow`. */
+  requestId?: string;
+  /** For the Supervisor. */
+  allow?: unknown;
 }
 
 export interface UpdateThreadInput {
@@ -1486,6 +1507,8 @@ export interface ThreadEventPayloadMap {
     status?: ThreadStatusDto | string | null;
     title?: string | null;
     reason?: string;
+    /** The agent no longer reviews approvals itself, so the thread asks first. */
+    autoApprovalUnavailable?: boolean;
     turnId?: string;
     model?: string | null;
     reasoningEffort?: ReasoningEffortDto | string | null;

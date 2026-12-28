@@ -54,7 +54,7 @@ export interface ComposerModelPickerProps {
   /** `/effort`: open with the effort slider focused. */
   startAtEffort?: boolean;
   /** On a phone the sheet ends with what the agent may do without asking. */
-  permission?: { value: PermissionMode; agent: string | null; onChange: (mode: PermissionMode) => void } | null;
+  permission?: { value: PermissionMode; agent: string | null; autoApproval?: boolean; onChange: (mode: PermissionMode) => void } | null;
   onUpdateSettings: (input: UpdateThreadSettingsInput) => void;
   onOpenHarness?: (() => void) | undefined;
   onClose: () => void;
@@ -448,7 +448,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     <section className="model-picker-permission">
       <h4 id={permissionLabel}>{translate('chat.permission')}</h4>
       <div role="radiogroup" aria-labelledby={permissionLabel}>
-        <ComposerPermissionOptions role="radio" value={props.permission.value} agent={props.permission.agent} turnRunning={props.running}
+        <ComposerPermissionOptions role="radio" value={props.permission.value} agent={props.permission.agent} autoApproval={props.permission.autoApproval ?? false} turnRunning={props.running}
           busy={props.modelDisabled} onChange={props.permission.onChange} />
       </div>
     </section>

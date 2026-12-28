@@ -1,8 +1,12 @@
-import { Eye, Hand, Pause, Target, X, Zap } from 'lucide-react';
+import { Eye, Hand, Pause, ShieldCheck, Target, X, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { translate, useI18n } from '../../i18n';
 import type { GraphChatLivePlan } from '../graph-chat/GraphChatTurnBody';
+import { PERMISSION_LABEL, type PermissionMode } from '../permission/permissionMode';
 import { ComposerPlanChip, planProgress } from './ComposerPlanChip';
+
+/** The permissions below full access, on the chip as in the menu. */
+export const PERMISSION_ICON = { auto: ShieldCheck, ask: Hand, read: Eye } as const;
 
 /** One mode the next prompts run in, shown where the goal card sits, with its
     own way out (docs/ui-principles.md §12: a current mode is always visible in
@@ -58,12 +62,13 @@ export function ComposerModeChips({ busy, livePlan, plan, fast, goal, permission
   livePlan?: GraphChatLivePlan | null;
   plan?: { onExit: () => void } | null;
   fast?: { onExit: () => void } | null;
-  permission?: { mode: 'ask' | 'read'; onExit: () => void } | null;
+  permission?: { mode: Exclude<PermissionMode, 'full'>; onExit: () => void } | null;
   goal?: { objective: string; onPause: () => void; onOpen?: () => void } | null;
 }) {
   useI18n();
   const steps = livePlan && planProgress(livePlan.plan) ? livePlan : null;
   if (!plan && !fast && !goal && !permission && !steps) return null;
+  const PermissionIcon = permission ? PERMISSION_ICON[permission.mode] : null;
   return (
     <div className="composer-mode-chips mb-1.5 flex min-w-0 flex-wrap items-center gap-1.5" role="group" aria-label={translate('chat.composerModes')}>
       {steps ? <ComposerPlanChip livePlan={steps} /> : null}
@@ -93,13 +98,11 @@ export function ComposerModeChips({ busy, livePlan, plan, fast, goal, permission
           onExit={fast.onExit}
         />
       ) : null}
-      {permission ? (
+      {permission && PermissionIcon ? (
         <ModeChip
           mode="permission"
-          icon={permission.mode === 'read'
-            ? <Eye aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-            : <Hand aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
-          label={translate(permission.mode === 'read' ? 'chat.permissionRead' : 'chat.permissionAsk')}
+          icon={<PermissionIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
+          label={translate(PERMISSION_LABEL[permission.mode])}
           busy={busy}
           exitLabel={translate('chat.permissionRestoreFull')}
           onExit={permission.onExit}

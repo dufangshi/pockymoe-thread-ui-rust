@@ -3,7 +3,7 @@ import { isAwaited, useAwaitingReader } from '../requests/awaitingReader';
 import { AnsweredRequest } from '../requests/AnsweredRequest';
 import { useItemApprovals } from '../requests/answeredRequests';
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { BellRing, ChevronRight, Maximize2 } from 'lucide-react';
+import { BellRing, Bot, ChevronRight, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
 import { ErrorMark } from '../copy/ErrorMark';
 import { usePersistedBoolean, usePersistedChoice } from './readingStateContext';
@@ -27,6 +27,8 @@ import {
 } from './activity';
 import { Collapse } from './Collapse';
 import { ActivityCount, countedPart } from './ActivityCount';
+import { handlesSubagent, SubagentWorkContext, useSubagent, useSubagentWork, withSubagentWork, type SubagentInfo, type SubagentWork } from './subagents';
+import { useVisibleClock } from '../../visibleClock';
 
 /* The transcript log: a run of agent operations folds into one summary line
    ("6 commands · edited 2 files +64 −3 · 38s"); opened, each operation is one
@@ -378,6 +380,7 @@ function CopyCommand({ text }: { text: string }) {
 
 export const LogRow = memo(function LogRow({ item, defaultOpen = false, path, trailing }: { item: ThreadHistoryItemDto; defaultOpen?: boolean; path?: string; trailing?: ReactNode }) {
   if (isWakeItem(item)) return <WakeRow item={item} />;
+  if (item.kind === 'agentToolCall') return <SubagentRow item={item} />;
   return <OperationRow item={item} defaultOpen={defaultOpen} {...(path ? { path } : {})} {...(trailing ? { trailing } : {})} />;
 });
 
@@ -415,6 +418,75 @@ function OperationRow({ item, defaultOpen = false, path, trailing }: { item: Thr
       </div>
       {approvals.map((record) => <AnsweredRequest key={record.id} record={record} />)}
       <Collapse open={open}><RowDetail item={item} title={title} titleClipped={titleClipped} {...(path ? { path } : {})} /></Collapse>
+    </div>
+  );
+}
+
+/** The time an agent has worked: its own ticking readout, so only it redraws. */
+function SubagentTime({ item, info, work, running }: { item: ThreadHistoryItemDto; info: SubagentInfo | undefined; work: readonly ThreadHistoryItemDto[]; running: boolean }) {
+  const [element, setElement] = useState<HTMLSpanElement | null>(null);
+  const now = useVisibleClock(running, 1000, element);
+  const start = Date.parse(info?.startedAt ?? item.createdAt ?? '');
+  const end = running ? now : Math.max(...[info?.completedAt ?? item.updatedAt, work.at(-1)?.updatedAt].map((time) => Date.parse(time ?? '')).filter(Number.isFinite));
+  const time = Number.isFinite(start) && Number.isFinite(end) && end - start >= 1000 ? compactDuration(end - start) : null;
+  return <span ref={setElement} className="tlog-agent-time">{time}</span>;
+}
+
+const OVER = (item: ThreadHistoryItemDto) => rowStatus(item) !== 'running';
+
+/** One native sub-agent: who it is, what it does now (once done, what it did)
+    and for how long. What it ran is inside; its name opens its own window. */
+function SubagentRow({ item }: { item: ThreadHistoryItemDto }) {
+  useI18n();
+  const actions = useContext(TranscriptLogContext);
+  const work = useSubagentWork(item.id);
+  const allWork = useContext(SubagentWorkContext);
+  const { info, open: openWindow } = useSubagent(item.id);
+  const awaiting = useAwaitingReader();
+  const [chosen, setChosen] = usePersistedChoice('logItemChoices', `op:${item.id}`);
+  const [revealed, setRevealed] = usePersistedBoolean('logRunRevealed', `agent:${item.id}`, false);
+  if (!info && !work.length && handlesSubagent(item)) return <OperationRow item={item} />;
+
+  // A background agent's call ends at once while the agent works on.
+  const own = rowStatus(item);
+  const status = own === 'done' && info ? logStatus(info.status) : own;
+  const running = status === 'running';
+  const waits = running && work.some((child) => isAwaited(awaiting, child.id));
+  const open = chosen ?? false;
+  const title = rowTitle(item, actions?.workspaceRoot);
+  // Its task names it; Codex's call has only the tool's name, the same for all.
+  const name = (/^(spawn_?agent|task|agent|subagent)$/i.test(title.text) ? info?.name?.trim() : '') || title.text;
+  const current = running ? work.findLast((child) => !OVER(child)) ?? work.at(-1) : undefined;
+  const doing = current ? rowTitle(current, actions?.workspaceRoot) : running && info?.latestActivity ? { text: firstLine(info.latestActivity).line, mono: false } : null;
+  const parts = running ? [] : activityParts(activityFromItems(withSubagentWork(work, allWork)));
+  const blocks = open ? rowBlocks(work, running) : [];
+  const hidden = revealed ? 0 : Math.max(0, blocks.length - INITIAL_ROWS);
+  const shown = hidden ? blocks.slice(-INITIAL_ROWS) : blocks;
+  return (
+    <div className="tlog-row" data-kind="agentToolCall" data-agent="true" data-log-item-id={item.id} data-status={status} data-open={open || undefined}>
+      <div className="tlog-row-line">
+        <button type="button" className="tlog-row-head tlog-agent-head" aria-expanded={open}
+          aria-label={[name, doing?.text ?? parts.map((part) => part.text).join(' · ')].filter(Boolean).join(': ')}
+          onClick={(event) => { actions?.anchor?.(event.currentTarget); setChosen(!open); }}>
+          <ChevronRight className="tlog-chev tlog-row-chev" aria-hidden="true" />
+          <Bot className="tlog-glyph tlog-agent-icon" aria-hidden="true" />
+          {openWindow ? null : <span className="tlog-agent-name" title={title.full}>{name}</span>}
+        </button>
+        {openWindow ? <button type="button" className="tlog-agent-name is-link" title={translate('chat.logOpenAgent', { name })} aria-label={translate('chat.logOpenAgent', { name })} onClick={openWindow}>{name}</button> : null}
+        {/* The rest of the line opens the row too; the button before it says so to assistive technology. */}
+        <span className="tlog-agent-rest" aria-hidden="true" onClick={(event) => { actions?.anchor?.(event.currentTarget); setChosen(!open); }}>
+          <span className={`tlog-agent-doing${doing?.mono ? ' is-mono' : ''}`}>{doing ? doing.text : <Parts parts={parts} />}</span>
+          <SubagentTime item={item} info={info} work={work} running={running} />
+        </span>
+        <span className="tlog-agent-mark">{waits ? <StatusMark status="waiting" /> : statusTag(status)}</span>
+      </div>
+      <Collapse open={open}>
+        <div className="tlog-batch">
+          {hidden ? <button type="button" className="tlog-more" onClick={() => setRevealed(true)}>{translate('chat.logShowAll', { count: hidden })}</button> : null}
+          <LogBlocks blocks={shown} />
+          {running && work.length ? null : <RowDetail item={item} title={title} />}
+        </div>
+      </Collapse>
     </div>
   );
 }
@@ -457,9 +529,17 @@ type RowBlock =
   | { kind: 'reads'; items: ThreadHistoryItemDto[] }
   | { kind: 'wakes'; items: ThreadHistoryItemDto[] };
 
+function LogBlocks({ blocks, openDiffs }: { blocks: RowBlock[]; openDiffs?: ReadonlySet<string> }) {
+  return <>{blocks.map((block) => block.kind === 'reads'
+    ? <ReadBatch key={block.items[0]!.id} items={block.items} />
+    : block.kind === 'wakes'
+      ? <WakeBatch key={block.items[0]!.id} items={block.items} />
+      : <LogRow key={block.item.id} item={block.item} defaultOpen={openDiffs?.has(block.item.id) ?? false} />)}</>;
+}
+
 /** Rows of a run. A live run never merges rows: a read or wake that finished
     would fold the rows above it into one, and the transcript would jump. */
-function rowBlocks(items: ThreadHistoryItemDto[], live = false): RowBlock[] {
+function rowBlocks(items: readonly ThreadHistoryItemDto[], live = false): RowBlock[] {
   if (live) return items.map((item) => ({ kind: 'item', item }));
   const blocks: RowBlock[] = [];
   let index = 0;
@@ -547,19 +627,25 @@ export const LogRun = memo(function LogRun({
 }) {
   useI18n();
   const actions = useContext(TranscriptLogContext);
-  const counts = useMemo(() => activityFromItems(items, live), [items, live]);
+  const work: SubagentWork = useContext(SubagentWorkContext);
+  // A sub-agent's operations are inside its row and count with the run's.
+  const all = useMemo(() => withSubagentWork(items, work), [items, work]);
+  const counts = useMemo(() => activityFromItems(all, live), [all, live]);
   const wakes = useMemo(() => items.filter(isWakeItem).length, [items]);
   const parts = [...activityParts(counts),
     ...(wakes ? [{ key: 'wakes', count: wakes, text: translate('chat.logWakes', { count: wakes }) }] : [])];
   const running = items.some((item) => rowStatus(item) === 'running');
-  const duration = itemsDuration(items);
+  const duration = itemsDuration(all);
   const blocks = useMemo(() => rowBlocks(items, live), [items, live]);
   // Only the run being worked on shows its edits; finished runs keep them folded.
   const openDiffs = useMemo(() => new Set(live ? items.filter(opensDiff).slice(0, OPEN_DIFFS).map((item) => item.id) : []), [items, live]);
   const [revealed, setRevealed] = usePersistedBoolean('logRunRevealed', items[0]?.id, false);
   const limit = live ? LIVE_ROWS : INITIAL_ROWS;
-  const hidden = revealed ? 0 : Math.max(0, blocks.length - limit);
-  const shown = hidden ? (live ? blocks.slice(-limit) : blocks.slice(0, limit)) : blocks;
+  // An agent works on while the run goes past it: its row stays in sight.
+  const working = (block: RowBlock) => live && block.kind === 'item' && block.item.kind === 'agentToolCall' && rowStatus(block.item) === 'running';
+  const shown = revealed || blocks.length <= limit ? blocks
+    : live ? blocks.filter((block, index) => index >= blocks.length - limit || working(block)) : blocks.slice(0, limit);
+  const hidden = blocks.length - shown.length;
   const more = hidden ? (
     <button type="button" className="tlog-more" onClick={() => setRevealed(true)}>{translate('chat.logShowAll', { count: hidden })}</button>
   ) : null;
@@ -583,11 +669,7 @@ export const LogRun = memo(function LogRun({
       <Collapse open={expanded}>
         <div className="tlog-run-body">
           {live ? more : null}
-          {shown.map((block) => block.kind === 'reads'
-            ? <ReadBatch key={block.items[0]!.id} items={block.items} />
-            : block.kind === 'wakes'
-              ? <WakeBatch key={block.items[0]!.id} items={block.items} />
-            : <LogRow key={block.item.id} item={block.item} defaultOpen={openDiffs.has(block.item.id)} />)}
+          <LogBlocks blocks={shown} openDiffs={openDiffs} />
           {live ? null : more}
         </div>
       </Collapse>

@@ -6269,6 +6269,7 @@ declare const en: {
     readonly 'chat.logDetailFailed': "Couldn't load the details: {{reason}}";
     readonly 'chat.retry': "Retry";
     readonly 'chat.logRunning': "running";
+    readonly 'chat.logOpenAgent': "Open subagent: {{name}}";
     readonly 'chat.logFailedTag': "failed";
     readonly 'chat.logInterrupted': "interrupted";
     readonly 'chat.logActivity': "Activity";
@@ -17288,6 +17289,7 @@ declare const zhCN: {
     'chat.logDetailFailed': "无法加载详情：{{reason}}";
     'chat.retry': "重试";
     'chat.logRunning': "运行中";
+    'chat.logOpenAgent': "打开子代理：{{name}}";
     'chat.logFailedTag': "失败";
     'chat.logInterrupted': "已中断";
     'chat.logActivity': "操作";
@@ -25464,6 +25466,7 @@ declare const resources: {
         readonly 'chat.logDetailFailed': "Couldn't load the details: {{reason}}";
         readonly 'chat.retry': "Retry";
         readonly 'chat.logRunning': "running";
+        readonly 'chat.logOpenAgent': "Open subagent: {{name}}";
         readonly 'chat.logFailedTag': "failed";
         readonly 'chat.logInterrupted': "interrupted";
         readonly 'chat.logActivity': "Activity";
@@ -36482,6 +36485,7 @@ declare const resources: {
         'chat.logDetailFailed': "无法加载详情：{{reason}}";
         'chat.retry': "重试";
         'chat.logRunning': "运行中";
+        'chat.logOpenAgent': "打开子代理：{{name}}";
         'chat.logFailedTag': "失败";
         'chat.logInterrupted': "已中断";
         'chat.logActivity': "操作";

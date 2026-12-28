@@ -750,6 +750,7 @@ export const chatEn = {
   'chat.logDetailFailed': "Couldn't load the details: {{reason}}",
   'chat.retry': 'Retry',
   'chat.logRunning': 'running',
+  'chat.logOpenAgent': 'Open subagent: {{name}}',
   'chat.logFailedTag': 'failed',
   'chat.logInterrupted': 'interrupted',
   'chat.logActivity': 'Activity',

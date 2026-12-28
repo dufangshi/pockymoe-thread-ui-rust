@@ -254,6 +254,7 @@ export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } 
 
 export { PersistentWorkbenchNavigation } from "./components/MatterWorkbench";
 export { useVisibleClock } from './visibleClock';
+export { createSubagentDirectory, SubagentDirectoryContext, type SubagentDirectory, type SubagentInfo } from './components/timeline/subagents';
 
 import './styles/request-animations.css';
 

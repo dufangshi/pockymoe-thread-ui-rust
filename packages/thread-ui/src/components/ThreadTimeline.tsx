@@ -955,8 +955,11 @@ function ThreadTimelineComponent({
   }, [scrollContainerRef]);
   const updateNavigationAvailability = useCallback(() => {
     onPreviousTurnAvailabilityChange?.(!loadingEarlier && (Boolean(findTurn(-1)) || hiddenCount > 0));
-    onNextTurnAvailabilityChange?.(Boolean(findTurn(1)));
-  }, [findTurn, hiddenCount, loadingEarlier, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange]);
+    const container = scrollContainerRef.current;
+    // Everything below is in view already: there is nowhere to jump to.
+    const atEnd = Boolean(container?.clientHeight) && container!.scrollHeight - container!.scrollTop - container!.clientHeight <= 1;
+    onNextTurnAvailabilityChange?.(Boolean(findTurn(1)) && (!atEnd || Boolean(navigationTargetRef.current)));
+  }, [findTurn, hiddenCount, loadingEarlier, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange, scrollContainerRef]);
   const resetNavigation = useCallback(() => {
     navigationTargetRef.current = null;
     pendingPreviousNavigationRef.current = false;

@@ -1,4 +1,5 @@
 import { useAwaitingReader } from '../requests/awaitingReader';
+import { handlesSubagent, splitSubagentWork, SubagentWorkContext } from './subagents';
 import { AnsweredRequest } from '../requests/AnsweredRequest';
 import { AnsweredRequestsContext, answerItems, isOperationApproval, withAnsweredRequests } from '../requests/answeredRequests';
 import { translate, useI18n } from '../../i18n';
@@ -85,6 +86,7 @@ import {
   useThreadReadingStateKey,
 } from './readingStateContext';
 
+const NO_ITEMS: ThreadHistoryItemDto[] = [];
 const NO_ANSWERS: NonNullable<TimelineTurn['answeredRequests']> = [];
 const FILE_PARTS = new Set(['edits', 'added', 'removed']);
 /** A finished turn's narration before its answer opens on about this much. */
@@ -749,10 +751,11 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       : null,
     [failedWith, firstPromptId, forkReplyId, turn.id],
   );
-  const groupedItems = useMemo(
-    () => groupTimelineHistoryItems(withAnsweredRequests(preparedItems, turn.answeredRequests, { allLoaded: !turn.hasDeferredItems && !turn.earlierItemCount, ended: isTerminalTurnStatus(turn.status) })),
+  const { items: ownItems, work: subagentWork } = useMemo(
+    () => splitSubagentWork(withAnsweredRequests(preparedItems, turn.answeredRequests, { allLoaded: !turn.hasDeferredItems && !turn.earlierItemCount, ended: isTerminalTurnStatus(turn.status) })),
     [preparedItems, turn.answeredRequests, turn.hasDeferredItems, turn.earlierItemCount, turn.status],
   );
+  const groupedItems = useMemo(() => groupTimelineHistoryItems(ownItems), [ownItems]);
   const autoOpenLatestToolDetails =
     activeForRendering;
   const turnTimeLabel = formatShortTimestamp(turn.startedAt);
@@ -1085,13 +1088,17 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       {...(adapter ? { adapter } : {})}
     />
   );
-  // While a folded turn works, the operation after its latest narration says what it is doing now.
-  const currentOperation = useMemo(() => {
-    if (!activeForRendering) return null;
+  // While a folded turn works, the operation after its latest narration says what it is doing now;
+  // with sub-agents at work, each of them does. A sub-agent's operation is on its agent's line.
+  const currentOperations = useMemo(() => {
+    if (!activeForRendering) return NO_ITEMS;
+    const agents = ownItems.filter(item => item.kind === 'agentToolCall' && isRunningHistoryStatus(item.status) && !handlesSubagent(item));
+    if (agents.length) return agents;
     const narration = visibleSummaryAgent ? mergedItems.findIndex(item => item.id === visibleSummaryAgent.id) : -1;
-    const index = mergedItems.findLastIndex(item => isLogItem(item) && item.kind !== 'reasoning');
-    return index > narration ? mergedItems[index]! : null;
-  }, [activeForRendering, mergedItems, visibleSummaryAgent]);
+    const ownIds = new Set(ownItems.map(item => item.id));
+    const index = mergedItems.findLastIndex(item => isLogItem(item) && item.kind !== 'reasoning' && ownIds.has(item.id));
+    return index > narration ? [mergedItems[index]!] : NO_ITEMS;
+  }, [activeForRendering, mergedItems, ownItems, visibleSummaryAgent]);
   // With thinking summaries shown, the latest one says what the working turn is
   // about now: below the folded work line, in the place of the running
   // operation, and only while the work is folded (open, it is in the list).
@@ -1267,7 +1274,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
         {workNode}
         {showOutside && visibleSummaryAgent ? renderSummaryAgent(visibleSummaryAgent) : null}
         {effectiveCollapsed && latestThought ? <div className="tlog-current is-thought"><LogRow key={latestThought.id} item={latestThought} /></div>
-          : effectiveCollapsed && currentOperation ? <div className="tlog-current"><LogRow key={currentOperation.id} item={currentOperation} /></div> : null}
+          : effectiveCollapsed && currentOperations.length ? <div className="tlog-current">{currentOperations.map(item => <LogRow key={item.id} item={item} />)}</div> : null}
         {/* The plan and status leave with the work when the turn ends. */}
         <Collapse open={activeForRendering}>
           <GraphChatTurnBody
@@ -1281,14 +1288,14 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       </TurnBody>
   );
 
-  if (nestedPeerWork) return <AnsweredRequestsContext.Provider value={turn.answeredRequests ?? NO_ANSWERS}><MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
+  if (nestedPeerWork) return <AnsweredRequestsContext.Provider value={turn.answeredRequests ?? NO_ANSWERS}><SubagentWorkContext.Provider value={subagentWork}><MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <div className="thread-peer-execution">{historyNode}{liveHookPromptNode}{liveOutputNode}
       {turn.error ? <ErrorMark message={describeTurnError(turn.error).message} detail={describeTurnError(turn.error).detail ?? undefined} announce={false} /> : null}
     </div>
-  </MessageExpansionScope></AnsweredRequestsContext.Provider>;
+  </MessageExpansionScope></SubagentWorkContext.Provider></AnsweredRequestsContext.Provider>;
 
   return (
-    <AnsweredRequestsContext.Provider value={turn.answeredRequests ?? NO_ANSWERS}>
+    <AnsweredRequestsContext.Provider value={turn.answeredRequests ?? NO_ANSWERS}><SubagentWorkContext.Provider value={subagentWork}>
     <MessagePreviewContext.Provider value={narrationPreview}>
     <MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <TurnPromptContext.Provider value={promptContext}>
@@ -1312,7 +1319,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     </TurnPromptContext.Provider>
     </MessageExpansionScope>
     </MessagePreviewContext.Provider>
-    </AnsweredRequestsContext.Provider>
+    </SubagentWorkContext.Provider></AnsweredRequestsContext.Provider>
   );
 });
 

@@ -750,6 +750,7 @@ export const chatZhCN = {
   'chat.logDetailFailed': '无法加载详情：{{reason}}',
   'chat.retry': '重试',
   'chat.logRunning': '运行中',
+  'chat.logOpenAgent': '打开子代理：{{name}}',
   'chat.logFailedTag': '失败',
   'chat.logInterrupted': '已中断',
   'chat.logActivity': '操作',

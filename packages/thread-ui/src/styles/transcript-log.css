@@ -942,3 +942,12 @@
   .thread-ui-shell .thread-progress-quiet { display: none; }
 }
 .thread-ui-shell .thread-graph-worked-summary[data-plain] .thread-graph-worked-label { color: var(--theme-fg-muted); font-size: 12px; }
+
+/* Words of an answer being written come in softly (useStreamingFade): painted
+   lighter for a moment, one step after the other, never moved. currentColor keeps
+   links and code in their own colour; Chrome applies the share twice (50% shows
+   as 25%), other browsers once, so the steps are chosen to read well as both. */
+::highlight(stream-fade-1) { color: color-mix(in srgb, currentColor 50%, transparent); }
+::highlight(stream-fade-2) { color: color-mix(in srgb, currentColor 70%, transparent); }
+::highlight(stream-fade-3) { color: color-mix(in srgb, currentColor 84%, transparent); }
+::highlight(stream-fade-4) { color: color-mix(in srgb, currentColor 94%, transparent); }

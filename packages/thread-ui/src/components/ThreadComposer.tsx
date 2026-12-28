@@ -669,6 +669,12 @@ export function ThreadComposer({
     return editor ? snapshotEditorSelection(editor) : null;
   }
 
+  const rememberSelection = useCallback(() => {
+    const editor = promptRef.current;
+    const selection = editor && snapshotEditorSelection(editor);
+    if (selection) selectionSnapshotRef.current = selection;
+  }, []);
+
   const restoreSelection = useCallback(
     (selection: { start: number; end: number } | null) => {
       const editor = promptRef.current;
@@ -702,6 +708,7 @@ export function ThreadComposer({
       kind: PromptAttachmentKindDto,
       inputRef: typeof photoInputRef | typeof fileInputRef,
     ) => {
+      rememberSelection();
       dismissPromptFocus();
       if (onPickAttachment) {
         onPickAttachment({
@@ -714,21 +721,15 @@ export function ThreadComposer({
       }
       inputRef.current?.click();
     },
-    [appendAttachments, dismissPromptFocus, onPickAttachment],
+    [appendAttachments, dismissPromptFocus, onPickAttachment, rememberSelection],
   );
 
   // Where the caret last was in the prompt. Selecting a passage takes the
   // selection (and focus) away from the prompt, so it is kept as it moves.
-  const quoteCaretRef = useRef<{ start: number; end: number } | null>(null);
   useEffect(() => {
-    const record = () => {
-      const editor = promptRef.current;
-      const selection = editor ? snapshotEditorSelection(editor) : null;
-      if (selection) quoteCaretRef.current = selection;
-    };
-    document.addEventListener('selectionchange', record);
-    return () => document.removeEventListener('selectionchange', record);
-  }, []);
+    document.addEventListener('selectionchange', rememberSelection);
+    return () => document.removeEventListener('selectionchange', rememberSelection);
+  }, [rememberSelection]);
   // A quote from this pane's conversation goes where the caret last was in the
   // prompt (at the end when it never had it), folded or not, focused or not.
   // With a keyboard the caret follows it; a phone keeps its keyboard down, so
@@ -736,12 +737,11 @@ export function ThreadComposer({
   useQuoteSink((quote) => {
     if (isShellView) return;
     const clientId = `quote-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId, quoteCaretRef.current);
-    quoteCaretRef.current = { start: next.caret, end: next.caret };
+    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId, selectionSnapshotRef.current);
+    selectionSnapshotRef.current = { start: next.caret, end: next.caret };
     updateDraft(() => next.draft);
     if (!(window.matchMedia?.('(pointer: coarse)').matches ?? false)) {
-      pendingSelectionRef.current = { start: next.caret, end: next.caret };
-      selectionSnapshotRef.current = { start: next.caret, end: next.caret };
+      pendingSelectionRef.current = selectionSnapshotRef.current;
       promptRef.current?.focus({ preventScroll: true });
     }
   });
@@ -928,8 +928,7 @@ export function ThreadComposer({
       if (query === null || slashCommands(query).length === 0) closeSlashQuery();
       else { setSlashQuery(query); setSlashActive(0); }
     }
-    const nextSelection = snapshotSelection();
-    selectionSnapshotRef.current = nextSelection;
+    rememberSelection();
     editorTextRef.current = nextPrompt;
     updateDraft((current) => ({
       prompt: nextPrompt,
@@ -1312,14 +1311,10 @@ export function ThreadComposer({
     onPromptInput: handlePromptInput,
     onPromptPaste: handlePromptPaste,
     onPromptKeyDown: handlePromptKeyDown,
-    onPromptKeyUp: () => {
-      selectionSnapshotRef.current = snapshotSelection();
-    },
-    onPromptMouseUp: () => {
-      selectionSnapshotRef.current = snapshotSelection();
-    },
+    onPromptKeyUp: rememberSelection,
+    onPromptMouseUp: rememberSelection,
     onPromptBlur: () => {
-      selectionSnapshotRef.current = snapshotSelection();
+      rememberSelection();
       setIsDragTargetActive(false);
       if (isDraftControlled) {
         flushControlledDraftToHost();

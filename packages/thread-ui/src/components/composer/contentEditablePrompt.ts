@@ -82,6 +82,16 @@ export function measureSelectionOffset(
   container: Node,
   offset: number,
 ) {
+  if (container === root || (container.parentNode === root && container.nodeType === Node.TEXT_NODE)) {
+    let prefix = '';
+    for (let index = 0; index < root.childNodes.length; index++) {
+      const child = root.childNodes[index]!;
+      if (container === root && index === offset) return prefix.length;
+      if (child === container) return prefix.length + Math.min(offset, child.textContent?.length ?? 0);
+      prefix = serializePromptNode(child, prefix);
+    }
+    return prefix.length;
+  }
   // Native dictation/IME can wrap or split text nodes. Measure the serialized
   // prefix, including block line breaks and attachment placeholders, rather
   // than assuming the selection lives in a direct child of the editor.
@@ -111,14 +121,8 @@ export function snapshotEditorSelection(editor: HTMLDivElement) {
     return null;
   }
 
-  return {
-    start: measureSelectionOffset(
-      editor,
-      range.startContainer,
-      range.startOffset,
-    ),
-    end: measureSelectionOffset(editor, range.endContainer, range.endOffset),
-  };
+  const start = measureSelectionOffset(editor, range.startContainer, range.startOffset);
+  return { start, end: range.collapsed ? start : measureSelectionOffset(editor, range.endContainer, range.endOffset) };
 }
 
 export function resolveOffsetToDomPosition(

@@ -506,6 +506,15 @@ describe('composer utilities', () => {
     expect(result.insertedAttachmentIds).toEqual(['new-1']);
   });
 
+  it.each([{ start: 5, end: 5 }, { start: 0, end: 5 }, { start: 99, end: 99 }])('keeps a stale selection from splitting a quote: %o', selection => {
+    const result = buildAttachmentInsertionDraft({
+      prompt: '前文 [QUOTE 1]', attachments: [], selection,
+      files: [file('notes.txt', 'text/plain')], kindForFile: () => 'file', buildClientId: () => 'new',
+    });
+    expect(result.draft.prompt).toBe('前文 [QUOTE 1] [FILE notes.txt] ');
+    expect(result.selection.start).toBe(result.draft.prompt.trimEnd().length);
+  });
+
   it('builds dropped attachment drafts with ordered photos before files', () => {
     let nextId = 0;
     const droppedFiles = [

@@ -6,6 +6,7 @@ import { GraphWorkspaceImageLightbox } from '../ZoomableImage';
 import { AlertTriangle, X } from 'lucide-react';
 import type { ComposerQuoteDraft } from './composerUtils';
 import { removeEditorAttachment } from './contentEditablePrompt';
+import { guardPromptRewrites } from './promptRewrite';
 import type { PromptQuote } from './promptQuotes';
 import { ComposerQuoteStack } from '../quotes/ComposerQuoteStack';
 import { QuoteFallbackCard } from '../quotes/QuoteReveal';
@@ -125,6 +126,7 @@ export function ComposerPromptEditor({
   // Off unless the page was opened with ?inputtrace=1: see inputTrace.ts.
   const tracing = inputTraceEnabled();
   const traced = useSyncExternalStore(subscribeInputTrace, inputTraceCount, () => 0);
+  useEffect(() => promptRef.current ? guardPromptRewrites(promptRef.current) : undefined, [promptRef]);
   useEffect(() => (tracing && promptRef.current ? attachInputTrace(promptRef.current) : undefined), [promptRef, tracing]);
   // A quote, wherever it is pressed (the annotations list or its tile in the
   // text), goes to its passage in the conversation, which offers its comment.

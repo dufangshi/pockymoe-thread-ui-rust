@@ -1,4 +1,4 @@
-import { useCallback, type MutableRefObject } from 'react';
+import { useCallback, useLayoutEffect, useRef, type MutableRefObject } from 'react';
 
 import type { PromptAttachmentKindDto } from '@pockymoe/shared';
 
@@ -53,18 +53,28 @@ export function useComposerAttachments({
   onInserted,
   buildClientId = defaultBuildClientId,
 }: UseComposerAttachmentsInput) {
+  const latest = useRef({ prompt, attachments, updateDraft, active: false });
+  useLayoutEffect(() => {
+    if (latest.current.updateDraft !== updateDraft) {
+      pendingInsertedAttachmentIdsRef.current = [];
+      pendingSelectionRef.current = null;
+      selectionSnapshotRef.current = null;
+    }
+    latest.current = { prompt, attachments, updateDraft, active: true };
+    return () => { latest.current.active = false; };
+  }, [prompt, attachments, updateDraft, pendingInsertedAttachmentIdsRef, pendingSelectionRef, selectionSnapshotRef]);
   const applyFiles = useCallback(
     (
       files: File[],
       kindForFile: (file: File) => PromptAttachmentKindDto,
     ) => {
-      if (files.length === 0) {
+      if (files.length === 0 || !latest.current.active || latest.current.updateDraft !== updateDraft) {
         return false;
       }
 
       const insertion = buildAttachmentInsertionDraft({
-        prompt,
-        attachments,
+        prompt: latest.current.prompt,
+        attachments: latest.current.attachments,
         files,
         selection: getSelection() ?? selectionSnapshotRef.current,
         kindForFile,
@@ -80,13 +90,11 @@ export function useComposerAttachments({
       return true;
     },
     [
-      attachments,
       buildClientId,
       getSelection,
       onInserted,
       pendingInsertedAttachmentIdsRef,
       pendingSelectionRef,
-      prompt,
       selectionSnapshotRef,
       updateDraft,
     ],

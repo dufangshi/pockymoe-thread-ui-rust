@@ -4319,6 +4319,15 @@ function buildComposerAttachmentDrafts({
     };
   });
 }
+function snapPastTile(prompt, offset) {
+  const point = Math.max(0, Math.min(offset, prompt.length));
+  for (const match of prompt.matchAll(/\[(?:QUOTE \d+|PHOTO [^\]]+|FILE [^\]]+)\]/g)) {
+    if (match.index >= point) break;
+    const end = match.index + match[0].length;
+    if (point < end) return end;
+  }
+  return point;
+}
 function buildAttachmentInsertionDraft({
   prompt,
   attachments,
@@ -4336,7 +4345,9 @@ function buildAttachmentInsertionDraft({
     usedPlaceholders,
     buildClientId
   });
-  const insertionPoint = selection ? { start: selection.start, end: selection.end } : { start: prompt.length, end: prompt.length };
+  const start = selection ? snapPastTile(prompt, selection.start) : prompt.length;
+  const end = selection && selection.end > start ? snapPastTile(prompt, selection.end) : start;
+  const insertionPoint = selection && start === selection.start && end === selection.end ? selection : { start: end, end };
   const insertionText = buildAttachmentInsertionText(
     prompt,
     insertionPoint,
@@ -4389,9 +4400,7 @@ function buildQuoteInsertionDraft(draft, quote, clientId, selection = null) {
   const placeholder = quotePlaceholder(n);
   const attachment = { clientId, kind: "quote", originalName: `\u275D${n}`, placeholder, quote: { ...quote, text: clipQuote(quote.text) } };
   const attachments = [...draft.attachments, attachment];
-  const at = selection ? Math.min(Math.max(selection.start, selection.end), draft.prompt.length) : null;
-  const inside2 = at === null ? null : [...draft.prompt.matchAll(/\[(?:QUOTE \d+|PHOTO [^\]]+|FILE [^\]]+)\]/g)].find((match) => match.index < at && at < match.index + match[0].length);
-  const point = inside2 ? inside2.index + inside2[0].length : at;
+  const point = selection ? snapPastTile(draft.prompt, Math.max(selection.start, selection.end)) : null;
   if (point === null || point >= draft.prompt.replace(/[ \t]+$/, "").length) {
     const text = draft.prompt.replace(/[ \t]+$/, "");
     const prefix2 = text && !/\s$/.test(text) ? " " : "";
@@ -5489,7 +5498,7 @@ import {
   useCallback as useCallback16,
   useEffect as useEffect31,
   useMemo as useMemo7,
-  useRef as useRef29,
+  useRef as useRef30,
   useState as useState38
 } from "react";
 
@@ -6001,6 +6010,16 @@ function serializeEditorPrompt(editor) {
   return serializePromptContent(editor);
 }
 function measureSelectionOffset(root, container, offset) {
+  if (container === root || container.parentNode === root && container.nodeType === Node.TEXT_NODE) {
+    let prefix2 = "";
+    for (let index = 0; index < root.childNodes.length; index++) {
+      const child = root.childNodes[index];
+      if (container === root && index === offset) return prefix2.length;
+      if (child === container) return prefix2.length + Math.min(offset, child.textContent?.length ?? 0);
+      prefix2 = serializePromptNode(child, prefix2);
+    }
+    return prefix2.length;
+  }
   const range = document.createRange();
   range.selectNodeContents(root);
   try {
@@ -6021,14 +6040,8 @@ function snapshotEditorSelection(editor) {
   if (!editor.contains(range.startContainer) || !editor.contains(range.endContainer)) {
     return null;
   }
-  return {
-    start: measureSelectionOffset(
-      editor,
-      range.startContainer,
-      range.startOffset
-    ),
-    end: measureSelectionOffset(editor, range.endContainer, range.endOffset)
-  };
+  const start = measureSelectionOffset(editor, range.startContainer, range.startOffset);
+  return { start, end: range.collapsed ? start : measureSelectionOffset(editor, range.endContainer, range.endOffset) };
 }
 function resolveOffsetToDomPosition(root, targetOffset) {
   const target = Math.max(0, targetOffset);
@@ -6078,12 +6091,12 @@ function restoreEditorSelection(editor, selection) {
 }
 function removeEditorAttachment(editor, tile) {
   if (!editor.contains(tile)) return;
-  const caret = document.createRange();
-  caret.setStartBefore(tile);
-  caret.collapse(true);
+  const caret2 = document.createRange();
+  caret2.setStartBefore(tile);
+  caret2.collapse(true);
   tile.remove();
   editor.focus({ preventScroll: true });
-  window.getSelection()?.collapse(caret.startContainer, caret.startOffset);
+  window.getSelection()?.collapse(caret2.startContainer, caret2.startOffset);
 }
 function restoreSelectionAfterInsertedAttachments(editor, insertedClientIds) {
   if (insertedClientIds.length === 0) {
@@ -6265,11 +6278,11 @@ function useCompactComposer(formRef, enabled) {
       if (bottom <= 0 || bottom - editor.scrollTop <= 1) return;
       const selection = window.getSelection();
       if (!selection?.isCollapsed || !selection.rangeCount || !editor.contains(selection.focusNode)) return;
-      const caret = selection.getRangeAt(0);
-      const tail = caret.cloneRange();
+      const caret2 = selection.getRangeAt(0);
+      const tail = caret2.cloneRange();
       tail.setEnd(editor, editor.childNodes.length);
       if (tail.toString()) {
-        const rect = caret.getBoundingClientRect?.();
+        const rect = caret2.getBoundingClientRect?.();
         if (!rect?.height) return;
         const line = Number.parseFloat(getComputedStyle(editor).lineHeight);
         const offset = (rect.bottom - editor.getBoundingClientRect().top) / editorScale(editor);
@@ -13795,7 +13808,7 @@ function ComposerToolbar({
 }
 
 // src/components/composer/useComposerAttachments.ts
-import { useCallback as useCallback8 } from "react";
+import { useCallback as useCallback8, useLayoutEffect as useLayoutEffect12, useRef as useRef21 } from "react";
 function defaultBuildClientId() {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
@@ -13819,14 +13832,26 @@ function useComposerAttachments({
   onInserted,
   buildClientId = defaultBuildClientId
 }) {
+  const latest = useRef21({ prompt, attachments, updateDraft, active: false });
+  useLayoutEffect12(() => {
+    if (latest.current.updateDraft !== updateDraft) {
+      pendingInsertedAttachmentIdsRef.current = [];
+      pendingSelectionRef.current = null;
+      selectionSnapshotRef.current = null;
+    }
+    latest.current = { prompt, attachments, updateDraft, active: true };
+    return () => {
+      latest.current.active = false;
+    };
+  }, [prompt, attachments, updateDraft, pendingInsertedAttachmentIdsRef, pendingSelectionRef, selectionSnapshotRef]);
   const applyFiles = useCallback8(
     (files, kindForFile) => {
-      if (files.length === 0) {
+      if (files.length === 0 || !latest.current.active || latest.current.updateDraft !== updateDraft) {
         return false;
       }
       const insertion = buildAttachmentInsertionDraft({
-        prompt,
-        attachments,
+        prompt: latest.current.prompt,
+        attachments: latest.current.attachments,
         files,
         selection: getSelection() ?? selectionSnapshotRef.current,
         kindForFile,
@@ -13840,13 +13865,11 @@ function useComposerAttachments({
       return true;
     },
     [
-      attachments,
       buildClientId,
       getSelection,
       onInserted,
       pendingInsertedAttachmentIdsRef,
       pendingSelectionRef,
-      prompt,
       selectionSnapshotRef,
       updateDraft
     ]
@@ -13871,7 +13894,7 @@ function useComposerAttachments({
 }
 
 // src/components/composer/useAttachmentPreviewUrls.ts
-import { useEffect as useEffect22, useRef as useRef21, useState as useState26 } from "react";
+import { useEffect as useEffect22, useRef as useRef22, useState as useState26 } from "react";
 function revokeCachedPreviewUrls(previewUrlCache) {
   for (const previewUrl of previewUrlCache.values()) {
     URL.revokeObjectURL(previewUrl);
@@ -13882,7 +13905,7 @@ function useAttachmentPreviewUrls({
   attachments,
   isShellView
 }) {
-  const previewUrlCacheRef = useRef21(/* @__PURE__ */ new Map());
+  const previewUrlCacheRef = useRef22(/* @__PURE__ */ new Map());
   const [attachmentPreviewUrls, setAttachmentPreviewUrls] = useState26({});
   useEffect22(() => {
     const previewUrlCache = previewUrlCacheRef.current;
@@ -13927,8 +13950,8 @@ function useAttachmentPreviewUrls({
 import {
   useCallback as useCallback9,
   useEffect as useEffect23,
-  useLayoutEffect as useLayoutEffect12,
-  useRef as useRef22,
+  useLayoutEffect as useLayoutEffect13,
+  useRef as useRef23,
   useState as useState27
 } from "react";
 var DRAFT_SYNC_DELAY_MS = 180;
@@ -13949,17 +13972,17 @@ function useComposerDraft({
     attachments: []
   });
   const [localControlledDraft, setLocalControlledDraft] = useState27(() => toComposerDraft(draftPrompt, draftAttachments));
-  const submittedClearRef = useRef22(null);
-  const draftSyncTimerRef = useRef22(null);
-  const latestLocalDraftRef = useRef22(localControlledDraft);
-  const lastSentDraftSignatureRef = useRef22(draftSignature(localControlledDraft));
-  const pendingHostEchoesRef = useRef22(/* @__PURE__ */ new Set());
+  const submittedClearRef = useRef23(null);
+  const draftSyncTimerRef = useRef23(null);
+  const latestLocalDraftRef = useRef23(localControlledDraft);
+  const lastSentDraftSignatureRef = useRef23(draftSignature(localControlledDraft));
+  const pendingHostEchoesRef = useRef23(/* @__PURE__ */ new Set());
   const isDraftControlled = !isShellView && draftPrompt !== void 0 && draftAttachments !== void 0 && typeof onDraftChange === "function";
   const controlledPropsSignature = isDraftControlled ? draftSignature(toComposerDraft(draftPrompt, draftAttachments)) : "";
-  const lastRenderedControlledPropsSignatureRef = useRef22(
+  const lastRenderedControlledPropsSignatureRef = useRef23(
     controlledPropsSignature
   );
-  useLayoutEffect12(() => {
+  useLayoutEffect13(() => {
     if (!isDraftControlled) {
       lastRenderedControlledPropsSignatureRef.current = "";
       pendingHostEchoesRef.current.clear();
@@ -14074,7 +14097,7 @@ function useComposerDraft({
 }
 
 // src/components/composer/useComposerForkActions.ts
-import { useCallback as useCallback10, useEffect as useEffect24, useRef as useRef23, useState as useState28 } from "react";
+import { useCallback as useCallback10, useEffect as useEffect24, useRef as useRef24, useState as useState28 } from "react";
 function useComposerForkActions({
   slashPanelView,
   onForkLatest,
@@ -14086,7 +14109,7 @@ function useComposerForkActions({
   useI18n();
   const [forkBusy, setForkBusy] = useState28(false);
   const [forkError, setForkError] = useState28(null);
-  const inFlight = useRef23(false);
+  const inFlight = useRef24(false);
   const crossFork = switching?.fork && switching.agents.length > 1 ? switching : void 0;
   const currentAgentId = crossFork?.currentAgentId ?? null;
   const fallbackAgent = crossFork ? nativeFork ? crossFork.currentAgentId : crossFork.agents.find((agent) => agent.id !== crossFork.currentAgentId)?.id ?? null : null;
@@ -14761,8 +14784,8 @@ function useComposerMenuLifecycle({
 
 // src/components/composer/useComposerPromptDomSync.ts
 import {
-  useLayoutEffect as useLayoutEffect13,
-  useRef as useRef24
+  useLayoutEffect as useLayoutEffect14,
+  useRef as useRef25
 } from "react";
 
 // src/components/composer/inputTrace.ts
@@ -14977,8 +15000,8 @@ function useComposerPromptDomSync({
   adoptEditorText
 }) {
   useI18n();
-  const lastSync = useRef24(null);
-  useLayoutEffect13(() => {
+  const lastSync = useRef25(null);
+  useLayoutEffect14(() => {
     const editor = promptRef.current;
     if (!editor || isShellView) {
       lastSync.current = null;
@@ -15152,28 +15175,164 @@ function ComposerModeChips({ busy, plan, fast, goal }) {
 }
 
 // src/components/composer/ComposerPromptEditor.tsx
-import { useEffect as useEffect29, useRef as useRef28, useState as useState36, useSyncExternalStore as useSyncExternalStore2 } from "react";
+import { useEffect as useEffect29, useRef as useRef29, useState as useState36, useSyncExternalStore as useSyncExternalStore2 } from "react";
 import { AlertTriangle as AlertTriangle2, X as X7 } from "lucide-react";
+
+// src/components/composer/promptRewrite.ts
+var DELETE_BATCH_GAP_MS = 100;
+var REPLACEMENT_WINDOW_MS = 1e3;
+function caret(editor) {
+  const selection = snapshotEditorSelection(editor);
+  return selection && selection.start === selection.end ? selection.start : null;
+}
+function attachmentBoundary(editor, start, end) {
+  const prompt = serializeEditorPrompt(editor);
+  if (!prompt.slice(Math.max(0, start - 2), end).includes("]")) return 0;
+  const range = document.createRange();
+  const tiles = editor.querySelectorAll('[data-segment-type="attachment"]');
+  for (let index = tiles.length - 1; index >= 0; index--) {
+    range.setStartAfter(tiles[index]);
+    const offset = measureSelectionOffset(editor, range.startContainer, range.startOffset);
+    if (offset <= end) return offset < end && prompt[offset] === " " ? offset + 1 : offset;
+  }
+  return 0;
+}
+function deleteRange(editor, from, to) {
+  const start = resolveOffsetToDomPosition(editor, from);
+  const stop = resolveOffsetToDomPosition(editor, to);
+  const range = document.createRange();
+  range.setStart(start.node, start.offset);
+  range.setEnd(stop.node, stop.offset);
+  range.deleteContents();
+}
+function guardPromptRewrites(editor) {
+  let origin = null;
+  let boundary = null;
+  let pendingKey = "";
+  let overlap = null;
+  let replay = null;
+  function reset() {
+    origin = boundary = overlap = replay = null;
+    pendingKey = "";
+  }
+  function keydown(event) {
+    boundary = null;
+    if (event.isComposing || event.ctrlKey || event.metaKey || /^(Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown|Delete|Escape|Tab)$/.test(event.key)) {
+      reset();
+      return;
+    }
+    if (event.key === "Backspace") {
+      const offset = pendingKey ? caret(editor) : null;
+      overlap = offset === null ? null : { pending: pendingKey, prefix: serializeEditorPrompt(editor).slice(0, offset) };
+      if (offset !== null) rememberBoundary(offset, event.timeStamp);
+      pendingKey = "";
+      replay = null;
+    } else {
+      pendingKey = event.key.length > 1 && !/^(Shift|Alt|Enter|CapsLock|Process|Unidentified|Dead)$/.test(event.key) ? event.key : "";
+    }
+  }
+  function keyup(event) {
+    if (event.key === "Backspace") boundary = overlap = null;
+    if (event.key === pendingKey) pendingKey = "";
+  }
+  function beforeInput(event) {
+    if (event.isComposing || !window.getSelection()?.isCollapsed) return reset();
+    if (event.inputType === "insertText") {
+      if (origin === null) origin = caret(editor);
+    } else if (event.inputType === "deleteContentBackward") {
+      if (!boundary) {
+        const target = event.getTargetRanges?.()[0];
+        if (!target || !editor.contains(target.startContainer) || !editor.contains(target.endContainer)) return;
+        const start = measureSelectionOffset(editor, target.startContainer, target.startOffset);
+        const end = measureSelectionOffset(editor, target.endContainer, target.endOffset);
+        if (end - start <= 1 || end !== caret(editor)) return;
+        const offset = Math.max(origin !== null && origin < end ? origin : 0, attachmentBoundary(editor, start, end));
+        if (start < offset && offset < end) {
+          const copy = editor.cloneNode(true);
+          deleteRange(copy, offset, end);
+          boundary = { offset, copy, time: event.timeStamp };
+        }
+        return;
+      }
+      if (event.timeStamp - boundary.time > DELETE_BATCH_GAP_MS || caret(editor) !== boundary.offset) return reset();
+      boundary.time = event.timeStamp;
+      event.preventDefault();
+    } else if (!["insertLineBreak", "insertParagraph"].includes(event.inputType)) reset();
+  }
+  function rememberBoundary(offset, time2) {
+    if (offset === origin || offset > 0 && attachmentBoundary(editor, offset, offset) === offset) {
+      boundary = { offset, copy: editor.cloneNode(true), time: time2 };
+    }
+  }
+  function deletion(time2) {
+    const offset = caret(editor);
+    if (boundary && time2 - boundary.time <= DELETE_BATCH_GAP_MS && (offset === null || offset < boundary.offset)) {
+      const copy = boundary.copy.cloneNode(true);
+      editor.replaceChildren(...copy.childNodes);
+      restoreEditorSelection(editor, { start: boundary.offset, end: boundary.offset });
+      boundary.time = time2;
+      return;
+    }
+    boundary = null;
+    if (offset !== null) rememberBoundary(offset, time2);
+  }
+  function insertion(data, time2) {
+    const echo = replay;
+    replay = null;
+    if (echo && time2 - echo.time < REPLACEMENT_WINDOW_MS && data === echo.text) {
+      const end = echo.start + data.length + echo.previous.length;
+      if (caret(editor) === end && serializeEditorPrompt(editor).slice(echo.start, end) === echo.previous + data) {
+        deleteRange(editor, echo.start, echo.start + echo.previous.length);
+        const offset = echo.start + data.length;
+        restoreEditorSelection(editor, { start: offset, end: offset });
+      }
+    }
+    if (overlap && boundary && data === overlap.pending) {
+      const start = boundary.offset;
+      const removed = overlap.prefix.slice(start);
+      if (removed && caret(editor) === start + data.length && serializeEditorPrompt(editor).startsWith(overlap.prefix.slice(0, start) + data)) {
+        replay = { text: removed + data, start, previous: data, time: time2 };
+      }
+    }
+  }
+  function input(event) {
+    const { inputType, data, isComposing } = event;
+    if (isComposing) return reset();
+    pendingKey = "";
+    if (inputType === "deleteContentBackward") return deletion(event.timeStamp);
+    if (inputType === "insertText" && data) insertion(data, event.timeStamp);
+    else replay = null;
+    boundary = overlap = null;
+  }
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+  editor.addEventListener("keydown", keydown, options);
+  editor.addEventListener("keyup", keyup, options);
+  editor.addEventListener("beforeinput", beforeInput, options);
+  editor.addEventListener("input", input, options);
+  for (const name of ["pointerdown", "blur", "compositionstart"]) editor.addEventListener(name, reset, options);
+  return () => controller.abort();
+}
 
 // src/components/quotes/ComposerQuoteStack.tsx
 import { Pencil as Pencil2, Quote as Quote3, Trash2 as Trash22, X as X6 } from "lucide-react";
-import { useEffect as useEffect27, useRef as useRef26, useState as useState34 } from "react";
+import { useEffect as useEffect27, useRef as useRef27, useState as useState34 } from "react";
 
 // src/components/quotes/QuoteCommentEditor.tsx
 import { Trash2 } from "lucide-react";
-import { useLayoutEffect as useLayoutEffect14, useRef as useRef25, useState as useState33 } from "react";
+import { useLayoutEffect as useLayoutEffect15, useRef as useRef26, useState as useState33 } from "react";
 import { jsx as jsx48, jsxs as jsxs42 } from "react/jsx-runtime";
 function QuoteCommentEditor({ comment, autoFocus, onSave, onCancel, onRemove }) {
   useI18n();
   const [value, setValue] = useState33(comment);
-  const input = useRef25(null);
-  useLayoutEffect14(() => {
+  const input = useRef26(null);
+  useLayoutEffect15(() => {
     const node = input.current;
     if (!node) return;
     node.style.height = "auto";
     node.style.height = `${Math.min(node.scrollHeight, 120)}px`;
   }, [value]);
-  useLayoutEffect14(() => {
+  useLayoutEffect15(() => {
     if (!autoFocus) return;
     const node = input.current;
     node?.focus({ preventScroll: true });
@@ -15220,10 +15379,10 @@ var HOVER_OPEN_MS = 180;
 var HOVER_CLOSE_MS = 260;
 function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRemove, onClearAll }) {
   useI18n();
-  const chip = useRef26(null);
+  const chip = useRef27(null);
   const [open, setOpen] = useState34(null);
   const [editing, setEditing] = useState34(null);
-  const timer = useRef26(0);
+  const timer = useRef27(0);
   useEffect27(() => () => window.clearTimeout(timer.current), []);
   useEffect27(() => {
     if (quotes.length === 0) {
@@ -15380,7 +15539,7 @@ function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRe
 
 // src/components/quotes/QuoteReveal.tsx
 import { Quote as Quote4 } from "lucide-react";
-import { useEffect as useEffect28, useLayoutEffect as useLayoutEffect15, useRef as useRef27, useState as useState35 } from "react";
+import { useEffect as useEffect28, useLayoutEffect as useLayoutEffect16, useRef as useRef28, useState as useState35 } from "react";
 import { createPortal as createPortal3 } from "react-dom";
 import { jsx as jsx50, jsxs as jsxs44 } from "react/jsx-runtime";
 var HIGHLIGHT = "pockymoe-quote";
@@ -15421,16 +15580,16 @@ var dockHost = (dock) => {
 };
 function QuoteMark({ message: message2, quote, n, from, annotation, dock, onClose }) {
   useI18n();
-  const card = useRef27(null);
+  const card = useRef28(null);
   const [place, setPlace] = useState35(null);
-  const close = useRef27(onClose);
+  const close = useRef28(onClose);
   close.current = onClose;
   const hasCard = Boolean(annotation || quote.comment);
   const finish = () => {
     close.current();
     if (from?.isConnected) from.focus({ preventScroll: true });
   };
-  useLayoutEffect15(() => {
+  useLayoutEffect16(() => {
     const range = passageRange(message2, quote.text);
     const registry = typeof CSS !== "undefined" ? CSS.highlights : void 0;
     if (range && registry && typeof Highlight !== "undefined") registry.set(HIGHLIGHT, new Highlight(range));
@@ -15645,10 +15804,10 @@ function ComposerPromptEditor({
   onDrop
 }) {
   useI18n();
-  const previewTrigger = useRef28(null);
+  const previewTrigger = useRef29(null);
   const [preview, setPreview] = useState36(null);
   const [details, setDetails] = useState36(null);
-  const seenQuoteIdsRef = useRef28(new Set(quotes.map((item) => item.clientId)));
+  const seenQuoteIdsRef = useRef29(new Set(quotes.map((item) => item.clientId)));
   const [arrivedQuote, setArrivedQuote] = useState36(null);
   useEffect29(() => {
     const seen = seenQuoteIdsRef.current;
@@ -15664,6 +15823,7 @@ function ComposerPromptEditor({
   const quoteScope = useQuoteScope();
   const tracing = inputTraceEnabled();
   const traced = useSyncExternalStore2(subscribeInputTrace, inputTraceCount, () => 0);
+  useEffect29(() => promptRef.current ? guardPromptRewrites(promptRef.current) : void 0, [promptRef]);
   useEffect29(() => tracing && promptRef.current ? attachInputTrace(promptRef.current) : void 0, [promptRef, tracing]);
   const [cardQuote, setCardQuote] = useState36(null);
   const annotationFor = (item) => ({
@@ -16488,12 +16648,12 @@ function ThreadComposer({
   useEffect31(() => {
     if (openMenu !== "slash" && slashQuery !== null) setSlashQuery(null);
   }, [openMenu, slashQuery]);
-  const modelMenuOpened = useRef29(onModelMenuOpen);
+  const modelMenuOpened = useRef30(onModelMenuOpen);
   modelMenuOpened.current = onModelMenuOpen;
   useEffect31(() => {
     if (openMenu === "model") modelMenuOpened.current?.();
   }, [openMenu]);
-  const submitInFlightRef = useRef29(false);
+  const submitInFlightRef = useRef30(false);
   const [sendFailure, setSendFailure] = useState38(null);
   useEffect31(() => {
     if (!error) setSendFailure(null);
@@ -16533,18 +16693,18 @@ function ThreadComposer({
     () => filterToolboxItemsForCapabilities(toolboxItems, slashCapabilities),
     [slashCapabilities, toolboxItems]
   );
-  const menuRef = useRef29(null);
-  const promptRef = useRef29(null);
-  const photoInputRef = useRef29(null);
-  const fileInputRef = useRef29(null);
-  const pendingSelectionRef = useRef29(
+  const menuRef = useRef30(null);
+  const promptRef = useRef30(null);
+  const photoInputRef = useRef30(null);
+  const fileInputRef = useRef30(null);
+  const pendingSelectionRef = useRef30(
     null
   );
-  const pendingInsertedAttachmentIdsRef = useRef29([]);
-  const selectionSnapshotRef = useRef29(
+  const pendingInsertedAttachmentIdsRef = useRef30([]);
+  const selectionSnapshotRef = useRef30(
     null
   );
-  const renderedPreviewSignatureRef = useRef29("");
+  const renderedPreviewSignatureRef = useRef30("");
   const isShellView = activeView === "shell";
   const touchKeyboard = useTouchKeyboard();
   const canToggleShellView = shellAvailable || isShellView;
@@ -16772,6 +16932,11 @@ function ThreadComposer({
     const editor = promptRef.current;
     return editor ? snapshotEditorSelection(editor) : null;
   }
+  const rememberSelection = useCallback16(() => {
+    const editor = promptRef.current;
+    const selection = editor && snapshotEditorSelection(editor);
+    if (selection) selectionSnapshotRef.current = selection;
+  }, []);
   const restoreSelection = useCallback16(
     (selection) => {
       const editor = promptRef.current;
@@ -16798,6 +16963,7 @@ function ThreadComposer({
   });
   const pickAttachment = useCallback16(
     (kind, inputRef) => {
+      rememberSelection();
       dismissPromptFocus();
       if (onPickAttachment) {
         onPickAttachment({
@@ -16809,27 +16975,20 @@ function ThreadComposer({
       }
       inputRef.current?.click();
     },
-    [appendAttachments, dismissPromptFocus, onPickAttachment]
+    [appendAttachments, dismissPromptFocus, onPickAttachment, rememberSelection]
   );
-  const quoteCaretRef = useRef29(null);
   useEffect31(() => {
-    const record = () => {
-      const editor = promptRef.current;
-      const selection = editor ? snapshotEditorSelection(editor) : null;
-      if (selection) quoteCaretRef.current = selection;
-    };
-    document.addEventListener("selectionchange", record);
-    return () => document.removeEventListener("selectionchange", record);
-  }, []);
+    document.addEventListener("selectionchange", rememberSelection);
+    return () => document.removeEventListener("selectionchange", rememberSelection);
+  }, [rememberSelection]);
   useQuoteSink((quote) => {
     if (isShellView) return;
     const clientId = `quote-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId, quoteCaretRef.current);
-    quoteCaretRef.current = { start: next.caret, end: next.caret };
+    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId, selectionSnapshotRef.current);
+    selectionSnapshotRef.current = { start: next.caret, end: next.caret };
     updateDraft(() => next.draft);
     if (!(window.matchMedia?.("(pointer: coarse)").matches ?? false)) {
-      pendingSelectionRef.current = { start: next.caret, end: next.caret };
-      selectionSnapshotRef.current = { start: next.caret, end: next.caret };
+      pendingSelectionRef.current = selectionSnapshotRef.current;
       promptRef.current?.focus({ preventScroll: true });
     }
   });
@@ -16872,8 +17031,8 @@ ${current.prompt}` : text,
       end: nextCaret
     };
   }
-  const editorTextRef = useRef29(null);
-  const handlePromptInputRef = useRef29(() => {
+  const editorTextRef = useRef30(null);
+  const handlePromptInputRef = useRef30(() => {
   });
   const adoptEditorText = useCallback16(() => {
     const editor = promptRef.current;
@@ -16991,8 +17150,7 @@ ${current.prompt}` : text,
         setSlashActive(0);
       }
     }
-    const nextSelection = snapshotSelection();
-    selectionSnapshotRef.current = nextSelection;
+    rememberSelection();
     editorTextRef.current = nextPrompt;
     updateDraft((current) => ({
       prompt: nextPrompt,
@@ -17358,14 +17516,10 @@ ${current.prompt}` : text,
     onPromptInput: handlePromptInput,
     onPromptPaste: handlePromptPaste,
     onPromptKeyDown: handlePromptKeyDown,
-    onPromptKeyUp: () => {
-      selectionSnapshotRef.current = snapshotSelection();
-    },
-    onPromptMouseUp: () => {
-      selectionSnapshotRef.current = snapshotSelection();
-    },
+    onPromptKeyUp: rememberSelection,
+    onPromptMouseUp: rememberSelection,
     onPromptBlur: () => {
-      selectionSnapshotRef.current = snapshotSelection();
+      rememberSelection();
       setIsDragTargetActive(false);
       if (isDraftControlled) {
         flushControlledDraftToHost();
@@ -17457,11 +17611,11 @@ ${current.prompt}` : text,
 }
 
 // src/components/SettingsDialog.tsx
-import { useEffect as useEffect32, useRef as useRef31 } from "react";
+import { useEffect as useEffect32, useRef as useRef32 } from "react";
 
 // src/components/SettingsPanels.tsx
 import { UserRound } from "lucide-react";
-import { useId as useId5, useLayoutEffect as useLayoutEffect16, useRef as useRef30, useState as useState39 } from "react";
+import { useId as useId5, useLayoutEffect as useLayoutEffect17, useRef as useRef31, useState as useState39 } from "react";
 import { jsx as jsx55, jsxs as jsxs48 } from "react/jsx-runtime";
 function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, scroll }) {
   useI18n();
@@ -17472,15 +17626,15 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
     setOwnSelected(id);
     onSelect?.(id);
   };
-  const panel = useRef30(null);
-  useLayoutEffect16(() => {
+  const panel = useRef31(null);
+  useLayoutEffect17(() => {
     if (scroll?.current && panel.current) panel.current.scrollTop = scroll.current;
   }, [scroll]);
   const scope = useId5();
   const active = sections.find((section) => section.id === selected) ?? sections[0];
-  const nav = useRef30(null);
+  const nav = useRef31(null);
   const [overflow, setOverflow] = useState39({ before: false, after: 0, middle: 0 });
-  useLayoutEffect16(() => {
+  useLayoutEffect17(() => {
     const element = nav.current;
     if (!element) return;
     const measure = () => {
@@ -17503,7 +17657,7 @@ function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, s
       observer?.disconnect();
     };
   }, [sections.length]);
-  useLayoutEffect16(() => {
+  useLayoutEffect17(() => {
     const element = nav.current;
     if (!element || element.scrollWidth <= element.clientWidth + 1) return;
     const tab = element.querySelector('[aria-selected="true"]');
@@ -17601,9 +17755,9 @@ function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, extraCon
   const open = rootProps.open !== false;
   const hasTabs = body === void 0 && sections.length > 0;
   const sheet = useSheetViewport(open);
-  const dialogRef = useRef31(null);
-  const wasOpenRef = useRef31(false);
-  const needsInitialFocusRef = useRef31(false);
+  const dialogRef = useRef32(null);
+  const wasOpenRef = useRef32(false);
+  const needsInitialFocusRef = useRef32(false);
   if (open && !wasOpenRef.current) {
     needsInitialFocusRef.current = true;
   }
@@ -17665,7 +17819,7 @@ function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, extraCon
 }
 
 // src/components/ThreadWorkspaceLayout.tsx
-import { useEffect as useEffect40, useId as useId7, useMemo as useMemo10, useRef as useRef42, useState as useState51 } from "react";
+import { useEffect as useEffect40, useId as useId7, useMemo as useMemo10, useRef as useRef43, useState as useState51 } from "react";
 import {
   ArrowLeft as ArrowLeft3,
   ChevronsLeft,
@@ -17900,13 +18054,13 @@ import {
   useEffect as useEffect35,
   useId as useId6,
   useMemo as useMemo8,
-  useRef as useRef34,
+  useRef as useRef35,
   useState as useState43
 } from "react";
 import { ChevronLeft, FolderOpen as FolderOpen2, Maximize2 as Maximize23, Minus, X as X8 } from "lucide-react";
 
 // src/components/ThreadOpeningIndicator.tsx
-import { useRef as useRef32 } from "react";
+import { useRef as useRef33 } from "react";
 import { jsx as jsx57, jsxs as jsxs50 } from "react/jsx-runtime";
 function ThreadOpeningBar({
   active,
@@ -17977,7 +18131,7 @@ function ThreadOpeningSkeleton({
   label
 }) {
   useI18n();
-  const rootRef = useRef32(null);
+  const rootRef = useRef33(null);
   useAgentArt(rootRef, [meta?.agent]);
   const title = meta?.title?.trim() ? displayThreadTitle(meta.title) : null;
   const agentDisplay = meta?.agentName?.trim() || (meta?.agent ? themeAgentName(meta.agent) : null);
@@ -18047,7 +18201,7 @@ function ThreadOpeningSkeleton({
 }
 
 // src/components/workbench/presentation.ts
-import { useCallback as useCallback17, useEffect as useEffect33, useRef as useRef33, useState as useState40 } from "react";
+import { useCallback as useCallback17, useEffect as useEffect33, useRef as useRef34, useState as useState40 } from "react";
 var defaultPresentation = {
   referenceId: null,
   mode: "focus",
@@ -18117,7 +18271,7 @@ function write(scope, value, patch) {
   }
 }
 function useWorkbenchPresentation(scope, contextKey = null) {
-  const owner = useRef33({ scope, contextKey });
+  const owner = useRef34({ scope, contextKey });
   if (owner.current.scope !== scope || owner.current.contextKey !== contextKey)
     owner.current = { scope, contextKey };
   const generation = owner.current;
@@ -18268,12 +18422,12 @@ function WorkbenchPanels({
   const ownToolPanel = useWorkbenchToolPanel();
   const toolPanel = sharedToolPanel ?? ownToolPanel;
   const { mode, referenceId, ratio } = o.presentation;
-  const root = useRef34(null);
+  const root = useRef35(null);
   const [compact, setCompact] = useState43(() => window.innerWidth < 1e3);
   const [mobileView, setMobileView] = useState43(
     "primary"
   );
-  const previousMode = useRef34(mode);
+  const previousMode = useRef35(mode);
   useEffect35(() => {
     if (previousMode.current !== mode) {
       const before = previousMode.current;
@@ -18293,10 +18447,10 @@ function WorkbenchPanels({
   useEffect35(() => {
     if (toolsOpen) setToolsVisited(true);
   }, [toolsOpen]);
-  const mainColumn = useRef34(null);
+  const mainColumn = useRef35(null);
   const [columnHeight, setColumnHeight] = useState43(0);
-  const panelDrag = useRef34(null);
-  const drag = useRef34(null);
+  const panelDrag = useRef35(null);
+  const drag = useRef35(null);
   const [drawerWidth, setDrawerWidth] = useState43(() => {
     try {
       const saved = Number(localStorage.getItem("remote-codex.explorer-width"));
@@ -18306,7 +18460,7 @@ function WorkbenchPanels({
     }
   });
   const [rootWidth, setRootWidth] = useState43(window.innerWidth);
-  const drawerDrag = useRef34(null);
+  const drawerDrag = useRef35(null);
   const conversationMin = splitShown(o.presentation) ? 725 : 280;
   const drawerMax = Math.max(360, rootWidth - conversationMin);
   const visibleDrawerWidth = Math.min(drawerWidth, drawerMax);
@@ -18460,10 +18614,10 @@ function WorkbenchPanels({
   const inspectorShown = inspector?.id ?? null;
   const inspectorDocked = rootWidth >= 640;
   const inspectorCovers = Boolean(inspector) && !inspectorDocked;
-  const inspectorRef = useRef34(null);
-  const inspectorOpener = useRef34(null);
+  const inspectorRef = useRef35(null);
+  const inspectorOpener = useRef35(null);
   const inspectorTitleId = useId6();
-  const shownBefore = useRef34(inspectorShown);
+  const shownBefore = useRef35(inspectorShown);
   useEffect35(() => {
     const before = shownBefore.current;
     shownBefore.current = inspectorShown;
@@ -18509,7 +18663,7 @@ function WorkbenchPanels({
     /* @__PURE__ */ jsx58(WorkbenchPaneSwitchButton, { target: "primary", value: paneSwitches[pane] }),
     /* @__PURE__ */ jsx58(WorkbenchPaneSwitchButton, { target: "reference", value: paneSwitches[pane] })
   ] });
-  const historyHandlers = useRef34({
+  const historyHandlers = useRef35({
     presentation: o.presentation,
     onFocusPane: o.onFocusPane,
     onPresentationChange: o.onPresentationChange,
@@ -18871,7 +19025,7 @@ function WorkbenchPanels({
 }
 
 // src/components/MatterWorkbench.tsx
-import { Fragment as Fragment25, createContext as createContext12, useContext as useContext11, useSyncExternalStore as useSyncExternalStore3, useEffect as useEffect39, useLayoutEffect as useLayoutEffect20, useMemo as useMemo9, useState as useState50, useRef as useRef41 } from "react";
+import { Fragment as Fragment25, createContext as createContext12, useContext as useContext11, useSyncExternalStore as useSyncExternalStore3, useEffect as useEffect39, useLayoutEffect as useLayoutEffect21, useMemo as useMemo9, useState as useState50, useRef as useRef42 } from "react";
 import {
   ArrowLeft as ArrowLeft2,
   ArrowRight,
@@ -18901,30 +19055,30 @@ import { createContext as createContext11 } from "react";
 var WorkbenchContext = createContext11(false);
 
 // src/components/WorkbenchPath.tsx
-import { useLayoutEffect as useLayoutEffect17, useRef as useRef35, useState as useState44 } from "react";
+import { useLayoutEffect as useLayoutEffect18, useRef as useRef36, useState as useState44 } from "react";
 import { jsx as jsx59, jsxs as jsxs52 } from "react/jsx-runtime";
 function homeRelativePath(path) {
   return path.replace(/\\/g, "/").replace(/^(?:\/home\/[^/]+|\/Users\/[^/]+|[A-Za-z]:\/Users\/[^/]+|\/root)(?=\/|$)/, "~");
 }
 
 // src/components/workbench/ThreadToolsMenu.tsx
-import { useLayoutEffect as useLayoutEffect18, useRef as useRef36, useState as useState45 } from "react";
+import { useLayoutEffect as useLayoutEffect19, useRef as useRef37, useState as useState45 } from "react";
 import { createPortal as createPortal4 } from "react-dom";
 import { Folder, Star } from "lucide-react";
 import { Fragment as Fragment22, jsx as jsx60, jsxs as jsxs53 } from "react/jsx-runtime";
 function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteBusy, onToggleFavorite, onClose, children: children2, panels }) {
   useI18n();
-  const menuRef = useRef36(null);
-  const scopeRef = useRef36(null);
+  const menuRef = useRef37(null);
+  const scopeRef = useRef37(null);
   const [place, setPlace] = useState45(null);
   const [host, setHost] = useState45(null);
-  useLayoutEffect18(() => {
+  useLayoutEffect19(() => {
     setHost(scopeRef.current?.closest(".thread-ui-shell") ?? document.body);
   }, [anchorRef]);
-  const close = useRef36(onClose);
+  const close = useRef37(onClose);
   close.current = onClose;
   useMenuKeyboard(menuRef, open && place !== null, (restore) => close.current(restore), "button:not([disabled]), a[href]");
-  useLayoutEffect18(() => {
+  useLayoutEffect19(() => {
     if (!open) return;
     const update = () => {
       const anchor = anchorRef.current?.getBoundingClientRect();
@@ -19001,7 +19155,7 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
 }
 
 // src/components/GroupedThreadTabs.tsx
-import { useEffect as useEffect36, useLayoutEffect as useLayoutEffect19, useRef as useRef37, useState as useState46 } from "react";
+import { useEffect as useEffect36, useLayoutEffect as useLayoutEffect20, useRef as useRef38, useState as useState46 } from "react";
 import { createPortal as createPortal5 } from "react-dom";
 import { Bot, PencilLine, X as X9 } from "lucide-react";
 import { Fragment as Fragment23, jsx as jsx61, jsxs as jsxs54 } from "react/jsx-runtime";
@@ -19034,8 +19188,8 @@ function groupThreads(threads) {
 function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClose, onThreadMenu, onPrefetch }) {
   useI18n();
   const [menu, setMenu] = useState46(null);
-  const trigger = useRef37(null);
-  const popup = useRef37(null);
+  const trigger = useRef38(null);
+  const popup = useRef38(null);
   useEffect36(() => {
     setMenu(null);
   }, [currentKey]);
@@ -19063,8 +19217,8 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
   }, [menu]);
   const groups = groupThreads(threads);
   const activeMenu = groups.find((group) => group.root.key === menu?.key);
-  const groupNodes = useRef37(/* @__PURE__ */ new Map());
-  useLayoutEffect19(() => {
+  const groupNodes = useRef38(/* @__PURE__ */ new Map());
+  useLayoutEffect20(() => {
     const measure = () => {
       for (const group of groupNodes.current.values()) {
         const tab = group.querySelector(":scope > .matter-group-tab");
@@ -19243,7 +19397,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
 }
 
 // src/components/workbench/PhoneDock.tsx
-import { useEffect as useEffect37, useRef as useRef38 } from "react";
+import { useEffect as useEffect37, useRef as useRef39 } from "react";
 import { ChevronsUpDown, Ellipsis, FolderOpen as FolderOpen3, MessageSquare, Terminal, X as X10 } from "lucide-react";
 import { Fragment as Fragment24, jsx as jsx62, jsxs as jsxs55 } from "react/jsx-runtime";
 function PhoneDock({
@@ -19324,8 +19478,8 @@ function PinnedThreads({ value, threadsOpen, onOpenThreads }) {
 }
 function PhoneSheet({ open, label, title, onClose, children: children2, footer }) {
   useI18n();
-  const sheet = useRef38(null);
-  const close = useRef38(onClose);
+  const sheet = useRef39(null);
+  const close = useRef39(onClose);
   close.current = onClose;
   useExclusiveSecondary(sheet, open, () => close.current(), "sheet");
   useEffect37(() => {
@@ -19428,10 +19582,10 @@ function PhoneSheet({ open, label, title, onClose, children: children2, footer }
 }
 
 // src/components/workbench/ShortcutList.tsx
-import { useRef as useRef40, useState as useState49 } from "react";
+import { useRef as useRef41, useState as useState49 } from "react";
 
 // src/components/workbench/useDragReorder.ts
-import { useEffect as useEffect38, useRef as useRef39, useState as useState48 } from "react";
+import { useEffect as useEffect38, useRef as useRef40, useState as useState48 } from "react";
 var REORDER_LONG_PRESS_MS = 700;
 function inOrder(items, keyOf, order) {
   if (!order?.length) return items;
@@ -19453,9 +19607,9 @@ function usePendingOrder(keys) {
   return [shown, setPending];
 }
 function useDragReorder(listRef, { axis, itemSelector, enabled, onCommit, scrollRef, outside }) {
-  const commit = useRef39(onCommit);
+  const commit = useRef40(onCommit);
   commit.current = onCommit;
-  const away = useRef39(outside);
+  const away = useRef40(outside);
   away.current = outside;
   const detachable = Boolean(outside);
   useEffect38(() => {
@@ -19675,9 +19829,9 @@ function ShortcutList({ threads, renderRow, onReorder }) {
   const ordered = orderShortcuts(threads);
   const [shownKeys, setPending] = usePendingOrder(ordered.map((thread) => thread.key));
   const shown = shownKeys.map((key) => ordered.find((thread) => thread.key === key)).filter(Boolean);
-  const list = useRef40(null);
+  const list = useRef41(null);
   const [announcement, setAnnouncement] = useState49("");
-  const onReorderRef = useRef40(onReorder);
+  const onReorderRef = useRef41(onReorder);
   onReorderRef.current = onReorder;
   const commit = (keys, moved) => {
     if (keys.join("\n") === shown.map((thread) => thread.key).join("\n")) return;
@@ -19813,13 +19967,13 @@ function MatterWorkbench({
   const [workspaceOrder, setPendingWorkspaceOrder] = usePendingOrder(groupThreads(listedTabs).map((group) => group.root.key));
   const tabs = inOrder(listedTabs, rootOfTab, workspaceOrder);
   const reorderable = Boolean(o.onReorderWorkspaceThreads && o.workspaceThreads);
-  const reorderWorkspace = useRef41(() => void 0);
+  const reorderWorkspace = useRef42(() => void 0);
   reorderWorkspace.current = (keys) => {
     setPendingWorkspaceOrder(keys);
     o.onReorderWorkspaceThreads?.(keys);
   };
   const commitWorkspaceOrder = useMemo9(() => (keys) => reorderWorkspace.current(keys), []);
-  const tabsRef = useRef41(null);
+  const tabsRef = useRef42(null);
   useEffect39(() => {
     const strip = tabsRef.current;
     if (!strip) return;
@@ -19841,19 +19995,19 @@ function MatterWorkbench({
   const openKeys = groupThreads(editorTabs ?? []).map((group) => group.root.key);
   const [openOrder, setPendingOpenOrder] = usePendingOrder(openKeys);
   const tabStrip = editorTabs ? inOrder(editorTabs, rootOfOpen, openOrder) : tabs;
-  const reorderOpen = useRef41(() => void 0);
+  const reorderOpen = useRef42(() => void 0);
   reorderOpen.current = (keys) => {
     setPendingOpenOrder(keys);
     o.onReorderOpenTabs?.(keys);
   };
   const commitTabOrder = useMemo9(() => (keys) => (editorTabsRef.current ? reorderOpen.current : reorderWorkspace.current)(keys), []);
-  const editorTabsRef = useRef41(Boolean(editorTabs));
+  const editorTabsRef = useRef42(Boolean(editorTabs));
   editorTabsRef.current = Boolean(editorTabs);
   const [splitDrop, setSplitDrop] = useState50(null);
   const splitThread = o.panels?.onSplitThread;
   const currentTabKey = groupThreads(tabStrip).find((group) => group.root.key === o.currentKey || group.children.some((child) => child.key === o.currentKey))?.root.key;
   const splitDropSide = (x, y, box) => y < box.top + 8 || y > box.top + box.height || x < box.left || x > box.left + box.width ? null : x < box.left + box.width / 2 ? "left" : "right";
-  const splitOutside = useRef41(null);
+  const splitOutside = useRef42(null);
   splitOutside.current = {
     move: (key, x, y) => {
       if (key === currentTabKey) return;
@@ -19914,7 +20068,7 @@ function MatterWorkbench({
   const [moreOpen, setMoreOpen] = useState50(false);
   const [runningOpen, setRunningOpen] = useState50(false);
   const [typing, setTyping] = useState50(false);
-  const rootRef = useRef41(null);
+  const rootRef = useRef42(null);
   useEffect39(() => {
     if (!dock) {
       setTyping(false);
@@ -19953,8 +20107,8 @@ function MatterWorkbench({
       document.removeEventListener("focusout", focusOut);
     };
   }, [dock]);
-  const sidebarRef = useRef41(null);
-  const scrimRef = useRef41(null);
+  const sidebarRef = useRef42(null);
+  const scrimRef = useRef42(null);
   useEffect39(() => {
     const root = rootRef.current, drawer = sidebarRef.current;
     if (!mobile || !root || !drawer) return;
@@ -20085,7 +20239,7 @@ function MatterWorkbench({
       if (chatCovered) toolPanel.update({ maximized: false });
     } else o.onViewChange("chat");
   };
-  const viewChange = useRef41(o.onViewChange);
+  const viewChange = useRef42(o.onViewChange);
   viewChange.current = o.onViewChange;
   useEffect39(() => {
     if (navigationFrame || !o.terminalEnabled) return;
@@ -20098,7 +20252,7 @@ function MatterWorkbench({
     window.addEventListener("keydown", toggle, true);
     return () => window.removeEventListener("keydown", toggle, true);
   }, [o.terminalEnabled, navigationFrame]);
-  const searchKey = useRef41({ open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) });
+  const searchKey = useRef42({ open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) });
   searchKey.current = { open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) };
   useEffect39(() => {
     if (navigationFrame) return;
@@ -20160,7 +20314,7 @@ function MatterWorkbench({
       return null;
     }
   });
-  const sidebarDrag = useRef41(null);
+  const sidebarDrag = useRef42(null);
   const resizeSidebar = (width) => {
     const next = width === null ? null : clampSidebar(width);
     setSidebarWidth(next);
@@ -20170,8 +20324,8 @@ function MatterWorkbench({
     } catch {
     }
   };
-  const workspaceListRef = useRef41(null);
-  const sheetListRef = useRef41(null);
+  const workspaceListRef = useRef42(null);
+  const sheetListRef = useRef42(null);
   const workspaceScroll = useMemo9(() => ({ get current() {
     return workspaceListRef.current?.closest(".matter-sidebar-scroll") ?? null;
   } }), []);
@@ -20182,7 +20336,7 @@ function MatterWorkbench({
   useDragReorder(sheetListRef, { axis: "y", itemSelector: ".matter-thread-group-entry", enabled: reorderable && sheetWorkspaceOpen && threadsOpen && tabs.length > 1, onCommit: commitWorkspaceOrder, scrollRef: sheetScroll });
   const [bellOpen, setBellOpen] = useState50(false);
   const [toolbarOpen, setToolbarOpen] = useState50(false);
-  const toolbarToggleRef = useRef41(null);
+  const toolbarToggleRef = useRef42(null);
   const [legacyExplorerOpen, setLegacyExplorerOpen] = useState50(false);
   const workspaceControlsEnabled = o.workspaceControlsEnabled !== false;
   const explorerOpen = workspaceControlsEnabled && (o.panels ? o.panels.presentation.mode === "files" : legacyExplorerOpen);
@@ -20208,8 +20362,8 @@ function MatterWorkbench({
       return 360;
     }
   });
-  const contentRef = useRef41(null);
-  const resizeOrigin = useRef41(null);
+  const contentRef = useRef42(null);
+  const resizeOrigin = useRef42(null);
   const resizeExplorer = (width) => {
     const max = Math.max(260, (contentRef.current?.clientWidth ?? 1e3) - 320);
     const next = Math.round(Math.max(260, Math.min(max, width)));
@@ -20227,12 +20381,12 @@ function MatterWorkbench({
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
   }, [sidebarOpen]);
-  const searchWasOpen = useRef41(o.searchOpen);
+  const searchWasOpen = useRef42(o.searchOpen);
   useEffect39(() => {
     if (dock && searchWasOpen.current && !o.searchOpen) rootRef.current?.querySelector(".matter-phone-more")?.focus({ preventScroll: true });
     searchWasOpen.current = o.searchOpen;
   }, [dock, o.searchOpen]);
-  useLayoutEffect20(() => {
+  useLayoutEffect21(() => {
     const sidebar = sidebarRef.current;
     if (!sidebar || mobile && !sidebarOpen) return;
     const row = ["workspace-threads", "shortcuts", "recent-chats"].map((list) => sidebar.querySelector(`[data-testid="${list}"] [aria-current="page"]`)).find(Boolean);
@@ -20419,8 +20573,8 @@ function MatterWorkbench({
     );
   };
   const [agentsOpen, setAgentsOpen] = useState50({});
-  const agentToggle = useRef41(null);
-  useLayoutEffect20(() => {
+  const agentToggle = useRef42(null);
+  useLayoutEffect21(() => {
     const held = agentToggle.current;
     agentToggle.current = null;
     if (!held?.row.isConnected) return;
@@ -20533,7 +20687,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
       children3.length > 0 && open && /* @__PURE__ */ jsx64("div", { className: "matter-agent-children", role: "group", "aria-label": translate("workbench.agentThreads_187f89", { value1: root.title }), children: children3.map((child) => renderThread(child, void 0, void 0, void 0, place)) })
     ] }, root.key);
   });
-  useLayoutEffect20(() => {
+  useLayoutEffect21(() => {
     if (!hostedNavigation) return;
     navigationHost.publish({
       options: o,
@@ -21348,7 +21502,7 @@ function ThreadCard({
   const [copyState, setCopyState] = useState51(
     "idle"
   );
-  const resetTimerRef = useRef42(null);
+  const resetTimerRef = useRef43(null);
   const workspaceLabel = workspaceLabels[thread.workspaceId];
   const roomMetaLabel = workspaceLabel && !currentWorkspaceId ? workspaceLabel : null;
   const isCurrentThread = currentThreadId === thread.id;
@@ -21615,7 +21769,7 @@ function ThreadWorkspaceLayout({
   const [mobileRoomsOpen, setMobileRoomsOpen] = useState51(false);
   const [ownSettingsOpen, setOwnSettingsOpen] = useState51(false);
   const [settingsSection, setSettingsSection] = useState51();
-  const settingsScroll = useRef42(0);
+  const settingsScroll = useRef43(0);
   const settingsOpen = settingsDialogOpen ?? ownSettingsOpen;
   const changeSettingsOpen = (open) => {
     if (settingsDialogOpen === void 0) setOwnSettingsOpen(open);
@@ -21647,7 +21801,7 @@ function ThreadWorkspaceLayout({
   const [renamingThreadId, setRenamingThreadId] = useState51(null);
   const [createThreadDialogOpen, setCreateThreadDialogOpen] = useState51(false);
   const createThreadDialogId = useId7();
-  const createThreadTrigger = useRef42(null);
+  const createThreadTrigger = useRef43(null);
   const [newThreadTitleDraft, setNewThreadTitleDraft] = useState51("");
   const [creatingThread, setCreatingThread] = useState51(false);
   const [topbarDetailsOpen, setTopbarDetailsOpen] = useState51(false);
@@ -22401,13 +22555,13 @@ function ThreadWorkspaceLayout({
 }
 
 // src/components/timeline/HarnessSwitchDivider.tsx
-import { useRef as useRef43, useState as useState52 } from "react";
+import { useRef as useRef44, useState as useState52 } from "react";
 import { Info } from "lucide-react";
 import { jsx as jsx67, jsxs as jsxs59 } from "react/jsx-runtime";
 function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
   useI18n();
   const [open, setOpen] = useState52(false);
-  const openAtPointerDown = useRef43(false);
+  const openAtPointerDown = useRef44(false);
   const change = entry?.harnessSwitch ?? turn.items.find((item) => item.harnessSwitch)?.harnessSwitch;
   const fromId = change?.fromAgentId ?? previous?.agentId;
   const toId = change?.agentId ?? turn.agentId;
@@ -22494,7 +22648,7 @@ function TranscriptAgentByline({ size = "regular" }) {
 
 // src/components/ThreadTimeline.tsx
 import { mergeThreadHistoryItem as mergeThreadHistoryItem2 } from "@pockymoe/shared";
-import { memo as memo8, useCallback as useCallback24, useEffect as useEffect51, useMemo as useMemo15, useRef as useRef56, useState as useState73 } from "react";
+import { memo as memo8, useCallback as useCallback24, useEffect as useEffect51, useMemo as useMemo15, useRef as useRef57, useState as useState73 } from "react";
 import { MessageSquare as MessageSquare4 } from "lucide-react";
 
 // src/components/LongTextDialog.tsx
@@ -22597,18 +22751,18 @@ function LongTextDialog({
 }
 
 // src/components/timeline/PeerWorkGroup.tsx
-import { useLayoutEffect as useLayoutEffect21, useRef as useRef45, useState as useState55 } from "react";
+import { useLayoutEffect as useLayoutEffect22, useRef as useRef46, useState as useState55 } from "react";
 import { BellRing as BellRing3, ChevronRight as ChevronRight6, ChevronUp as ChevronUp3, MessageCircle, LoaderCircle as LoaderCircle2 } from "lucide-react";
 
 // src/components/ConversationSearchControls.tsx
-import { useEffect as useEffect42, useRef as useRef44, useState as useState54 } from "react";
+import { useEffect as useEffect42, useRef as useRef45, useState as useState54 } from "react";
 import { Check as Check3, ChevronDown as ChevronDown4 } from "lucide-react";
 import { jsx as jsx71, jsxs as jsxs63 } from "react/jsx-runtime";
 function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal }) {
   const [open, setOpen] = useState54(false);
-  const root = useRef44(null);
-  const trigger = useRef44(null);
-  const menu = useRef44(null);
+  const root = useRef45(null);
+  const trigger = useRef45(null);
+  const menu = useRef45(null);
   const scopes = allowGlobal ? ["thread", "workspace", "device"] : ["thread"];
   const name = (scope) => labels[scope];
   useMenuKeyboard(menu, open, (restore) => {
@@ -22701,10 +22855,10 @@ function firstLine(text) {
 var noMessageFold = () => Number.POSITIVE_INFINITY;
 function WakeReply({ reply, scrollRootRef }) {
   useI18n();
-  const ref = useRef45(null);
+  const ref = useRef46(null);
   const [open, setOpen] = usePersistedBoolean("peerDisclosureOpen", `wakeReply:${reply.id}`, false);
   const [clipped, setClipped] = useState55(false);
-  useLayoutEffect21(() => {
+  useLayoutEffect22(() => {
     const node = ref.current;
     if (!node || open) return;
     const measure = () => setClipped(node.scrollHeight > node.clientHeight + 2);
@@ -22968,7 +23122,7 @@ function useMessagePresentation(context) {
 }
 
 // src/components/graph-chat/GraphChatMessageFrame.tsx
-import { useRef as useRef47, useState as useState59 } from "react";
+import { useRef as useRef48, useState as useState59 } from "react";
 import { CheckCircle2 as CheckCircle22, Circle, Loader2 as Loader26, XCircle as XCircle2 } from "lucide-react";
 
 // src/components/graph-chat/turnPrompts.ts
@@ -23007,7 +23161,7 @@ function useEditTurn(itemId) {
 }
 
 // src/components/graph-chat/MessageSenderMark.tsx
-import { useEffect as useEffect44, useLayoutEffect as useLayoutEffect22, useRef as useRef46, useState as useState58 } from "react";
+import { useEffect as useEffect44, useLayoutEffect as useLayoutEffect23, useRef as useRef47, useState as useState58 } from "react";
 import { createPortal as createPortal6 } from "react-dom";
 import { Fragment as Fragment28, jsx as jsx74, jsxs as jsxs66 } from "react/jsx-runtime";
 function displayName(sender) {
@@ -23025,10 +23179,10 @@ function MessageSenderMark({ sender }) {
   const initial = [...name][0]?.toUpperCase() ?? "?";
   const [open, setOpen] = useState58(false);
   const [position, setPosition] = useState58(null);
-  const button = useRef46(null);
-  const card = useRef46(null);
+  const button = useRef47(null);
+  const card = useRef47(null);
   const style = { "--sender-hue": String(senderHue(sender.userId)) };
-  useLayoutEffect22(() => {
+  useLayoutEffect23(() => {
     if (!open || !button.current) return;
     const rect = button.current.getBoundingClientRect();
     const height = card.current?.offsetHeight ?? 72;
@@ -23163,7 +23317,7 @@ function GraphChatMessageFrame({
   const isUser = kind === "userMessage";
   const [touchActionsVisible, setTouchActionsVisible] = useState59(false);
   const [actionsBeside, setActionsBeside] = useState59(false);
-  const bubbleRef = useRef47(null);
+  const bubbleRef = useRef48(null);
   const placeActions = () => {
     const bubble = bubbleRef.current;
     if (!isUser || !bubble) return;
@@ -24445,7 +24599,7 @@ import {
   memo as memo7,
   useCallback as useCallback21,
   useEffect as useEffect48,
-  useRef as useRef53,
+  useRef as useRef54,
   useMemo as useMemo14,
   useState as useState70
 } from "react";
@@ -25435,7 +25589,7 @@ function GraphChatTurnFrame({
 import { useState as useState65, useSyncExternalStore as useSyncExternalStore4 } from "react";
 
 // src/components/timeline/Collapse.tsx
-import { useEffect as useEffect45, useRef as useRef48, useState as useState62 } from "react";
+import { useEffect as useEffect45, useRef as useRef49, useState as useState62 } from "react";
 import { jsx as jsx83 } from "react/jsx-runtime";
 var DURATION = 260;
 function animates() {
@@ -25443,8 +25597,8 @@ function animates() {
 }
 function Collapse({ open, children: children2 }) {
   const [phase, setPhase] = useState62(open ? "open" : "closed");
-  const previous = useRef48(open);
-  const last = useRef48(children2);
+  const previous = useRef49(open);
+  const last = useRef49(children2);
   if (open) last.current = children2;
   useEffect45(() => {
     if (previous.current === open) return;
@@ -25484,7 +25638,7 @@ function Collapse({ open, children: children2 }) {
 }
 
 // src/components/timeline/TokenSpeedDetails.tsx
-import { useRef as useRef49, useState as useState63 } from "react";
+import { useRef as useRef50, useState as useState63 } from "react";
 import { ArrowDownToLine as ArrowDownToLine2, ArrowUpFromLine as ArrowUpFromLine2, Gauge, Repeat as Repeat2, Timer } from "lucide-react";
 import { jsx as jsx84, jsxs as jsxs74 } from "react/jsx-runtime";
 var rate = (value) => translate("chat.turnHeadSpeed", {
@@ -25495,7 +25649,7 @@ var known = (value) => value != null && Number.isFinite(value) && value > 0;
 function TokenSpeedDetails({ speed, value, live = false }) {
   useI18n();
   const [open, setOpen] = useState63(false);
-  const openAtPointerDown = useRef49(false);
+  const openAtPointerDown = useRef50(false);
   const modelMs = speed.outputTimeMs || speed.llmTimeMs;
   const measured = speed.splitMethod === "parentStreamedRequests";
   const hasSplit = measured && (known(speed.firstTokenMs) || known(speed.prefillTokensPerSecond) || known(speed.decodeTokensPerSecond));
@@ -25587,14 +25741,14 @@ function TokenSpeedDetails({ speed, value, live = false }) {
 
 // src/components/timeline/turnStatus.tsx
 import { Bot as Bot4, Hourglass as Hourglass2 } from "lucide-react";
-import { useRef as useRef50, useState as useState64 } from "react";
+import { useRef as useRef51, useState as useState64 } from "react";
 import { jsx as jsx85, jsxs as jsxs75 } from "react/jsx-runtime";
 function RunningDots2() {
   return /* @__PURE__ */ jsx85("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx85("span", { className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot" }, index)) });
 }
 function ProgressIndicator({ age, at, refreshing = false }) {
   const [open, setOpen] = useState64(false);
-  const openAtPointerDown = useRef50(false);
+  const openAtPointerDown = useRef51(false);
   const validAge = !refreshing && age !== null && Number.isFinite(age);
   const freshness = !validAge ? "unknown" : age <= 5 ? "recent" : age <= 20 ? "quiet" : "stale";
   const quietFor = freshness === "stale" && validAge ? age < 60 ? translate("chat.quietSeconds", { count: age }) : translate("chat.quietMinutes", { count: Math.floor(age / 60) }) : null;
@@ -25942,7 +26096,7 @@ import { useContext as useContext16, useState as useState68 } from "react";
 import { ChevronRight as ChevronRight9, RotateCcw } from "lucide-react";
 
 // src/components/timeline/TranscriptLog.tsx
-import { createContext as createContext15, memo as memo6, useCallback as useCallback20, useContext as useContext15, useEffect as useEffect47, useMemo as useMemo13, useRef as useRef52, useState as useState67 } from "react";
+import { createContext as createContext15, memo as memo6, useCallback as useCallback20, useContext as useContext15, useEffect as useEffect47, useMemo as useMemo13, useRef as useRef53, useState as useState67 } from "react";
 import { BellRing as BellRing6, ChevronRight as ChevronRight8, Maximize2 as Maximize24 } from "lucide-react";
 
 // src/components/timeline/activity.ts
@@ -26142,7 +26296,7 @@ function segmentDuration(segment) {
 }
 
 // src/components/timeline/ActivityCount.tsx
-import { useEffect as useEffect46, useRef as useRef51, useState as useState66 } from "react";
+import { useEffect as useEffect46, useRef as useRef52, useState as useState66 } from "react";
 import { createPortal as createPortal7 } from "react-dom";
 import { BellRing as BellRing5, Bot as Bot5, Check as Check5, FileText as FileText3, Lightbulb, Search as Search4, SquareTerminal, Wrench as Wrench3, X as X14 } from "lucide-react";
 import { jsx as jsx87, jsxs as jsxs77 } from "react/jsx-runtime";
@@ -26163,10 +26317,10 @@ function countedPart(part) {
 function ActivityCount({ part }) {
   useI18n();
   const Icon = ICONS[part.key];
-  const ref = useRef51(null);
-  const timer = useRef51(null);
+  const ref = useRef52(null);
+  const timer = useRef52(null);
   const [hint, setHint] = useState66(null);
-  const touchRef = useRef51(false);
+  const touchRef = useRef52(false);
   const cancel = () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = null;
@@ -26544,7 +26698,7 @@ function OperationRow({ item, defaultOpen = false, path, trailing }) {
   const open = chosen ?? defaultOpen;
   const status3 = rowStatus(item);
   const title = rowTitle(item, actions?.workspaceRoot);
-  const titleRef = useRef52(null);
+  const titleRef = useRef53(null);
   const [titleClipped, setTitleClipped] = useState67(false);
   return /* @__PURE__ */ jsxs78("div", { className: "tlog-row", "data-kind": item.kind, "data-log-item-id": item.id, "data-status": status3, "data-open": open || void 0, children: [
     /* @__PURE__ */ jsxs78("div", { className: "tlog-row-line", children: [
@@ -27294,7 +27448,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     },
     [readingStateKey, turn.id]
   );
-  const revealedSearch = useRef53(null);
+  const revealedSearch = useRef54(null);
   useEffect48(() => {
     if (!revealTarget || revealedSearch.current === revealTarget.key) return;
     const keys = [];
@@ -27973,7 +28127,7 @@ function buildSyntheticLiveTurn(turnId, items) {
 }
 
 // src/components/timeline/useDeferredHistoryDetail.ts
-import { useCallback as useCallback22, useEffect as useEffect49, useRef as useRef54, useState as useState71 } from "react";
+import { useCallback as useCallback22, useEffect as useEffect49, useRef as useRef55, useState as useState71 } from "react";
 function inlineDetail(item, title, text) {
   return {
     id: item.id,
@@ -27987,8 +28141,8 @@ function useDeferredHistoryDetail({
   onSelectHistoryItemDetail
 }) {
   useI18n();
-  const requestIdRef = useRef54(0);
-  const detailCacheRef = useRef54(
+  const requestIdRef = useRef55(0);
+  const detailCacheRef = useRef55(
     /* @__PURE__ */ new Map()
   );
   const [expandedText, setExpandedText] = useState71(
@@ -28125,8 +28279,8 @@ function useDeferredHistoryDetail({
 import {
   useCallback as useCallback23,
   useEffect as useEffect50,
-  useLayoutEffect as useLayoutEffect23,
-  useRef as useRef55,
+  useLayoutEffect as useLayoutEffect24,
+  useRef as useRef56,
   useState as useState72
 } from "react";
 
@@ -28229,8 +28383,8 @@ var RESTORE_MAX_WAIT_MS = 4e3;
 var RESTORE_STABILIZE_MS = 1200;
 var MAX_RESTORE_EARLIER_PAGES = 10;
 function useChangeRevision(inputs) {
-  const previousInputsRef = useRef55(null);
-  const revisionRef = useRef55(0);
+  const previousInputsRef = useRef56(null);
+  const revisionRef = useRef56(0);
   const previousInputs = previousInputsRef.current;
   const changed = previousInputs === null || previousInputs.length !== inputs.length || inputs.some((input, index) => !Object.is(input, previousInputs[index]));
   if (changed) {
@@ -28255,37 +28409,37 @@ function useTimelineScroll({
 }) {
   const effectiveStateKey = stateKey ?? threadReadingStateKey(threadId);
   const initialFollowingTail = effectiveStateKey ? peekThreadReadingState(effectiveStateKey)?.followingTail ?? true : true;
-  const scrollContainerRef = useRef55(null);
-  const scrollContentRef = useRef55(null);
-  const lastHandledScrollRequestKeyRef = useRef55(scrollRequestKey);
-  const previousContentRevisionRef = useRef55(null);
-  const previousBottomSpacerRef = useRef55(bottomSpacer);
-  const lastObservedScrollHeightRef = useRef55(0);
-  const lastScrollTopRef = useRef55(0);
-  const scrollIntentRevisionRef = useRef55(0);
-  const pendingPrependScrollRef = useRef55(null);
-  const tailSentinelRef = useRef55(null);
-  const topSentinelRef = useRef55(null);
-  const isTailVisibleRef = useRef55(initialFollowingTail);
-  const shouldStickToBottomRef = useRef55(initialFollowingTail);
-  const userScrolledAwayFromTailRef = useRef55(!initialFollowingTail);
-  const userScrolledHistoryRef = useRef55(false);
-  const autoLoadedEarlierRef = useRef55(false);
-  const topLoadArmedRef = useRef55(false);
-  const lastTouchYRef = useRef55(null);
-  const touchStartYRef = useRef55(null);
-  const anchorRef = useRef55(null);
-  const pendingRestoreRef = useRef55(null);
-  const restoreFrameRef = useRef55(null);
-  const postResizeSaveFrameRef = useRef55(null);
-  const programmaticScrollTopRef = useRef55(null);
-  const effectiveStateKeyRef = useRef55(effectiveStateKey);
+  const scrollContainerRef = useRef56(null);
+  const scrollContentRef = useRef56(null);
+  const lastHandledScrollRequestKeyRef = useRef56(scrollRequestKey);
+  const previousContentRevisionRef = useRef56(null);
+  const previousBottomSpacerRef = useRef56(bottomSpacer);
+  const lastObservedScrollHeightRef = useRef56(0);
+  const lastScrollTopRef = useRef56(0);
+  const scrollIntentRevisionRef = useRef56(0);
+  const pendingPrependScrollRef = useRef56(null);
+  const tailSentinelRef = useRef56(null);
+  const topSentinelRef = useRef56(null);
+  const isTailVisibleRef = useRef56(initialFollowingTail);
+  const shouldStickToBottomRef = useRef56(initialFollowingTail);
+  const userScrolledAwayFromTailRef = useRef56(!initialFollowingTail);
+  const userScrolledHistoryRef = useRef56(false);
+  const autoLoadedEarlierRef = useRef56(false);
+  const topLoadArmedRef = useRef56(false);
+  const lastTouchYRef = useRef56(null);
+  const touchStartYRef = useRef56(null);
+  const anchorRef = useRef56(null);
+  const pendingRestoreRef = useRef56(null);
+  const restoreFrameRef = useRef56(null);
+  const postResizeSaveFrameRef = useRef56(null);
+  const programmaticScrollTopRef = useRef56(null);
+  const effectiveStateKeyRef = useRef56(effectiveStateKey);
   effectiveStateKeyRef.current = effectiveStateKey;
-  const hasPendingSearchTargetRef = useRef55(hasPendingSearchTarget);
+  const hasPendingSearchTargetRef = useRef56(hasPendingSearchTarget);
   hasPendingSearchTargetRef.current = hasPendingSearchTarget;
-  const loadingTurnDetailIdsRef = useRef55(loadingTurnDetailIds);
+  const loadingTurnDetailIdsRef = useRef56(loadingTurnDetailIds);
   loadingTurnDetailIdsRef.current = loadingTurnDetailIds;
-  const touchPullDistanceRef = useRef55(0);
+  const touchPullDistanceRef = useRef56(0);
   const [visibleCount, setVisibleCount] = useState72(INITIAL_VISIBLE_TURNS);
   const [loadMoreClicks, setLoadMoreClicks] = useState72(0);
   const [isTailVisible, setIsTailVisible] = useState72(initialFollowingTail);
@@ -28686,9 +28840,9 @@ function useTimelineScroll({
   const handleLoadAllClick = useCallback23(() => {
     setVisibleCount(turnsLength);
   }, [turnsLength]);
-  const applyPendingRestoreRef = useRef55(applyPendingRestore);
+  const applyPendingRestoreRef = useRef56(applyPendingRestore);
   applyPendingRestoreRef.current = applyPendingRestore;
-  useLayoutEffect23(() => {
+  useLayoutEffect24(() => {
     const containerAtMount = scrollContainerRef.current;
     cancelPendingRestore();
     stopAnchor();
@@ -28748,7 +28902,7 @@ function useTimelineScroll({
       cancelPendingRestore();
     };
   }, [effectiveStateKey, cancelPendingRestore, saveCurrentReadingPosition, scrollToBottom, stopAnchor]);
-  useLayoutEffect23(() => {
+  useLayoutEffect24(() => {
     if (!pendingRestoreRef.current) return;
     applyPendingRestore({ allowAutoLoad: true });
   }, [applyPendingRestore, contentRevision, loadingEarlier, loadingTurnDetailIds, turnsLength, visibleCount]);
@@ -28773,7 +28927,7 @@ function useTimelineScroll({
       autoLoadedEarlierRef.current = false;
     }
   }, [loadingEarlier, turnsLength]);
-  useLayoutEffect23(() => {
+  useLayoutEffect24(() => {
     const anchor = pendingPrependScrollRef.current;
     const container = scrollContainerRef.current;
     if (!anchor || !container || loadingEarlier) {
@@ -28828,7 +28982,7 @@ function useTimelineScroll({
     }
     recomputeTailVisibility();
   }, [contentRevision, recomputeTailVisibility, visibleCount]);
-  useLayoutEffect23(() => {
+  useLayoutEffect24(() => {
     const shouldForceScroll = scrollRequestKey !== lastHandledScrollRequestKeyRef.current;
     const contentChanged = previousContentRevisionRef.current !== contentRevision;
     previousContentRevisionRef.current = contentRevision;
@@ -29159,7 +29313,7 @@ function ThreadTimelineComponent({
     key: effectiveStateKey,
     choices: peekThreadReadingState(effectiveStateKey)?.collapsedTurns ?? {}
   }));
-  const foldKeyRef = useRef56(effectiveStateKey);
+  const foldKeyRef = useRef57(effectiveStateKey);
   foldKeyRef.current = effectiveStateKey;
   const collapsedTurnOverrides = useMemo15(
     () => folds.key === effectiveStateKey ? folds.choices : peekThreadReadingState(effectiveStateKey)?.collapsedTurns ?? {},
@@ -29182,20 +29336,20 @@ function ThreadTimelineComponent({
   const [cancelingSteerIds, setCancelingSteerIds] = useState73(
     () => /* @__PURE__ */ new Set()
   );
-  const navigationTargetRef = useRef56(null);
-  const pendingPreviousNavigationRef = useRef56(false);
-  const navigationResetRef = useRef56({ key: effectiveStateKey, scrollRequestKey, searchKey: searchTarget?.key });
-  const handledNavigationRef = useRef56({ previous: previousTurnScrollRequestKey, next: nextTurnScrollRequestKey });
-  const lastSearchKeyRef = useRef56(null);
+  const navigationTargetRef = useRef57(null);
+  const pendingPreviousNavigationRef = useRef57(false);
+  const navigationResetRef = useRef57({ key: effectiveStateKey, scrollRequestKey, searchKey: searchTarget?.key });
+  const handledNavigationRef = useRef57({ previous: previousTurnScrollRequestKey, next: nextTurnScrollRequestKey });
+  const lastSearchKeyRef = useRef57(null);
   const loadHistoryItemDetail = adapter?.onLoadHistoryItemDetail ?? onLoadHistoryItemDetail;
   const loadTurnDetail = adapter?.onLoadTurnDetail ?? onLoadTurnDetail;
   const [loadedTurnDetails, setLoadedTurnDetails] = useState73({});
   const [loadingTurnDetailIds, setLoadingTurnDetailIds] = useState73(
     () => /* @__PURE__ */ new Set()
   );
-  const turnDetailRequestedAtRef = useRef56({});
+  const turnDetailRequestedAtRef = useRef57({});
   const initialFullTurns = peekThreadReadingState(effectiveStateKey)?.fullTurnRequested ?? [];
-  const fullTurnRequestedRef = useRef56(new Set(initialFullTurns));
+  const fullTurnRequestedRef = useRef57(new Set(initialFullTurns));
   const [fullTurnRequestedIds, setFullTurnRequestedIds] = useState73(
     () => new Set(initialFullTurns)
   );
@@ -29205,7 +29359,7 @@ function ThreadTimelineComponent({
   }
   const [turnDetailErrors, setTurnDetailErrors] = useState73({});
   const openLinkedThread = adapter?.onOpenLinkedThread;
-  const openedSearchKeyRef = useRef56(null);
+  const openedSearchKeyRef = useRef57(null);
   useEffect51(() => {
     if (!searchTarget || openedSearchKeyRef.current === searchTarget.key || !turns.some((turn) => turn.id === searchTarget.turnId)) return;
     openedSearchKeyRef.current = searchTarget.key;
@@ -30217,7 +30371,7 @@ import {
   useEffect as useEffect57,
   useImperativeHandle as useImperativeHandle2,
   useMemo as useMemo18,
-  useRef as useRef62,
+  useRef as useRef63,
   useState as useState78
 } from "react";
 
@@ -30228,7 +30382,7 @@ import {
   useEffect as useEffect55,
   useImperativeHandle,
   useMemo as useMemo17,
-  useRef as useRef59,
+  useRef as useRef60,
   useState as useState76
 } from "react";
 import "xterm/css/xterm.css";
@@ -31701,7 +31855,7 @@ function useShellSocketLifecycle({
 }
 
 // src/components/shell/TerminalMenu.tsx
-import { useEffect as useEffect53, useLayoutEffect as useLayoutEffect24, useRef as useRef57, useState as useState74 } from "react";
+import { useEffect as useEffect53, useLayoutEffect as useLayoutEffect25, useRef as useRef58, useState as useState74 } from "react";
 import { jsx as jsx93 } from "react/jsx-runtime";
 function TerminalMenu({
   anchor,
@@ -31709,11 +31863,11 @@ function TerminalMenu({
   onClose,
   children: children2
 }) {
-  const ref = useRef57(null);
+  const ref = useRef58(null);
   const [position, setPosition] = useState74(null);
-  const close = useRef57(onClose);
+  const close = useRef58(onClose);
   close.current = onClose;
-  useLayoutEffect24(() => {
+  useLayoutEffect25(() => {
     const menu = ref.current;
     if (!menu) return;
     const { width, height } = menu.getBoundingClientRect();
@@ -31766,7 +31920,7 @@ function TerminalMenu({
 }
 
 // src/components/shell/TerminalSelection.tsx
-import { useEffect as useEffect54, useLayoutEffect as useLayoutEffect25, useMemo as useMemo16, useRef as useRef58, useState as useState75 } from "react";
+import { useEffect as useEffect54, useLayoutEffect as useLayoutEffect26, useMemo as useMemo16, useRef as useRef59, useState as useState75 } from "react";
 import { jsx as jsx94, jsxs as jsxs82 } from "react/jsx-runtime";
 function bufferText(terminal) {
   const buffer = terminal.buffer.active;
@@ -31792,9 +31946,9 @@ function TerminalSelection({ terminal, host, point, onCopy, onClose }) {
     if (!frame || !row || !row.height) return null;
     return { rowHeight: row.height, top: Math.max(0, row.top - frame.top), left: Math.max(0, row.left - frame.left) };
   }, [host]);
-  const body = useRef58(null);
+  const body = useRef59(null);
   const [selected, setSelected] = useState75("");
-  useLayoutEffect25(() => {
+  useLayoutEffect26(() => {
     const node = body.current;
     const top = node?.children[topLine];
     if (node && top) node.scrollTop = top.offsetTop - (metrics?.top ?? 0);
@@ -32029,49 +32183,49 @@ var ShellPane = forwardRef(
   }, ref) {
     useI18n();
     const themeRevision = useDocumentThemeRevision();
-    const transformRef = useRef59(inputTransform);
-    const touchInputRef = useRef59(null);
+    const transformRef = useRef60(inputTransform);
+    const touchInputRef = useRef60(null);
     transformRef.current = inputTransform;
-    const terminalRef = useRef59(null);
-    const oscClipboardRef = useRef59(null);
+    const terminalRef = useRef60(null);
+    const oscClipboardRef = useRef60(null);
     const preferences = useTerminalPreferences();
     useEffect55(() => {
       if (!preferences.allowProgramClipboard) oscClipboardRef.current?.clear();
     }, [preferences.allowProgramClipboard]);
-    const fitAddonRef = useRef59(null);
-    const socketRef = useRef59(null);
-    const viewerIdRef = useRef59(null);
-    const shellIdRef = useRef59(null);
-    const reconnectTimerRef = useRef59(null);
-    const attachTimeoutRef = useRef59(null);
-    const attachRetryTimerRef = useRef59(null);
-    const intentionalDisconnectRef = useRef59(false);
-    const userDisconnectedShellIdRef = useRef59(null);
-    const shellSnapshotRef = useRef59("");
-    const diagnosticsShellIdRef = useRef59(shell?.id ?? null);
-    const diagnosticsRef = useRef59(
+    const fitAddonRef = useRef60(null);
+    const socketRef = useRef60(null);
+    const viewerIdRef = useRef60(null);
+    const shellIdRef = useRef60(null);
+    const reconnectTimerRef = useRef60(null);
+    const attachTimeoutRef = useRef60(null);
+    const attachRetryTimerRef = useRef60(null);
+    const intentionalDisconnectRef = useRef60(false);
+    const userDisconnectedShellIdRef = useRef60(null);
+    const shellSnapshotRef = useRef60("");
+    const diagnosticsShellIdRef = useRef60(shell?.id ?? null);
+    const diagnosticsRef = useRef60(
       createShellDiagnostics(shell)
     );
-    const pendingCommandRef = useRef59(null);
-    const lastCommandOutputRef = useRef59("");
-    const resizeObserverRef = useRef59(null);
-    const lastSentSizeRef = useRef59(null);
-    const backendResizeTimerRef = useRef59(null);
-    const snapshotCursorRef = useRef59({
+    const pendingCommandRef = useRef60(null);
+    const lastCommandOutputRef = useRef60("");
+    const resizeObserverRef = useRef60(null);
+    const lastSentSizeRef = useRef60(null);
+    const backendResizeTimerRef = useRef60(null);
+    const snapshotCursorRef = useRef60({
       cursorX: void 0,
       cursorY: void 0,
       paneHeight: void 0
     });
-    const terminalInitializingRef = useRef59(false);
-    const terminalCursorSubscriptionRef = useRef59(null);
-    const terminalInputSubscriptionRef = useRef59(null);
-    const isVisibleRef = useRef59(isVisible);
-    const isMobileShellRef = useRef59(isMobileShell);
-    const sendShellInputRef = useRef59(() => false);
-    const syncTerminalSizeRef = useRef59(() => null);
-    const refreshTerminalLayoutRef = useRef59(() => {
+    const terminalInitializingRef = useRef60(false);
+    const terminalCursorSubscriptionRef = useRef60(null);
+    const terminalInputSubscriptionRef = useRef60(null);
+    const isVisibleRef = useRef60(isVisible);
+    const isMobileShellRef = useRef60(isMobileShell);
+    const sendShellInputRef = useRef60(() => false);
+    const syncTerminalSizeRef = useRef60(() => null);
+    const refreshTerminalLayoutRef = useRef60(() => {
     });
-    const attachPromiseControllerRef = useRef59(
+    const attachPromiseControllerRef = useRef60(
       createShellAttachPromiseController({
         clearTimeout: window.clearTimeout
       })
@@ -32081,7 +32235,7 @@ var ShellPane = forwardRef(
     const [selecting, setSelecting] = useState76(null);
     const [pendingPaste, setPendingPaste] = useState76(null);
     const [pasteField, setPasteField] = useState76(false);
-    const onFeedbackRef = useRef59(onFeedback);
+    const onFeedbackRef = useRef60(onFeedback);
     onFeedbackRef.current = onFeedback;
     const copyFeedback = useCallback25(async (text) => {
       const copied = await copyText(text);
@@ -32114,7 +32268,7 @@ var ShellPane = forwardRef(
       }
       pasteText(text);
     }, [pasteText]);
-    const clipboardRef = useRef59({ copySelection, pasteFromClipboard });
+    const clipboardRef = useRef60({ copySelection, pasteFromClipboard });
     clipboardRef.current = { copySelection, pasteFromClipboard };
     const [terminalReady, setTerminalReady] = useState76(false);
     const [viewerId, setViewerIdState] = useState76(null);
@@ -32978,12 +33132,12 @@ function ShellTouchControls({ enabled, ctrl, onCtrl, onInput, onFocus, onPaste, 
 // src/components/shell/TerminalDetailsDialog.tsx
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { RotateCw, X as X15 } from "lucide-react";
-import { useEffect as useEffect56, useRef as useRef61, useState as useState77 } from "react";
+import { useEffect as useEffect56, useRef as useRef62, useState as useState77 } from "react";
 import { createPortal as createPortal8 } from "react-dom";
 
 // src/components/shell/TerminalTabs.tsx
 import { SquareSplitHorizontal, SquareTerminal as SquareTerminal2, Trash2 as Trash24 } from "lucide-react";
-import { useRef as useRef60 } from "react";
+import { useRef as useRef61 } from "react";
 import { jsx as jsx97, jsxs as jsxs85 } from "react/jsx-runtime";
 var TERMINAL_TABS_NARROW = 46;
 var TERMINAL_TABS_DEFAULT = 148;
@@ -33015,7 +33169,7 @@ function TerminalTabs({
   onContextMenu,
   canSplit
 }) {
-  const list = useRef60(null);
+  const list = useRef61(null);
   const hasText = width >= TERMINAL_TABS_MIDPOINT;
   const order = layout.groups.flatMap((group) => group.shellIds);
   const moveFocus = (id, direction) => {
@@ -33161,12 +33315,12 @@ function TerminalDetailsDialog({
   onClose
 }) {
   useI18n();
-  const windowRef = useRef61(null);
+  const windowRef = useRef62(null);
   useModalFocus(windowRef, open, onClose, "[data-initial-focus]");
   const [diagnostics, setDiagnostics] = useState77(
     () => getDiagnostics() ?? createShellDiagnostics(shell)
   );
-  const getDiagnosticsRef = useRef61(getDiagnostics);
+  const getDiagnosticsRef = useRef62(getDiagnostics);
   getDiagnosticsRef.current = getDiagnostics;
   useEffect56(() => {
     if (!open || !shell) return;
@@ -33536,7 +33690,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
   const [storedLayout, setStoredLayout] = useState78(() => loadTerminalLayout(layoutKey));
   const [runtime, setRuntime] = useState78({});
   const [renamingId, setRenamingId] = useState78(null);
-  const renamingRef = useRef62(null);
+  const renamingRef = useRef63(null);
   const [renameDraft, setRenameDraft] = useState78("");
   const [menu, setMenu] = useState78(null);
   const [detailsShellId, setDetailsShellId] = useState78(null);
@@ -33545,19 +33699,19 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
   const [focusArmed, setFocusArmed] = useState78(false);
   const [isMobileShell, setIsMobileShell] = useState78(false);
   const [feedback, setFeedback] = useState78(null);
-  const groupsRef = useRef62(null);
-  const paneRefs = useRef62(/* @__PURE__ */ new Map());
-  const createInFlight = useRef62(false);
-  const handledOpenRequest = useRef62(void 0);
-  const pendingAutoCreate = useRef62(openRequest === void 0);
-  const hadLiveShells = useRef62(false);
-  const feedbackTimer = useRef62(null);
+  const groupsRef = useRef63(null);
+  const paneRefs = useRef63(/* @__PURE__ */ new Map());
+  const createInFlight = useRef63(false);
+  const handledOpenRequest = useRef63(void 0);
+  const pendingAutoCreate = useRef63(openRequest === void 0);
+  const hadLiveShells = useRef63(false);
+  const feedbackTimer = useRef63(null);
   const compact = panelControls?.compact ?? isMobileShell;
   const collapsed = panelControls?.collapsed ?? false;
   const panelVisible = isVisible && !collapsed;
-  const panelRef = useRef62(null);
+  const panelRef = useRef63(null);
   const [ctrlPressed, setCtrlPressed] = useState78(false);
-  const ctrlRef = useRef62(false);
+  const ctrlRef = useRef63(false);
   const transformInput = useCallback26((data) => {
     if (!ctrlRef.current) return data;
     ctrlRef.current = false;
@@ -33570,7 +33724,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
   );
   const liveShells = useMemo18(() => shells.filter(isLiveShell), [shells]);
   const liveIds = useMemo18(() => liveShells.map((shell) => shell.id), [liveShells]);
-  const liveIdsRef = useRef62(liveIds);
+  const liveIdsRef = useRef63(liveIds);
   liveIdsRef.current = liveIds;
   const layout = useMemo18(
     () => shellState ? reconcileTerminalLayout(storedLayout, liveIds) : storedLayout,
@@ -33608,9 +33762,9 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     if (detailsShellId && !detailsShell) setDetailsShellId(null);
   }, [detailsShell, detailsShellId]);
   const activeLabel = activeShell ? labels.get(activeShell.id) ?? null : null;
-  const runtimeRef = useRef62(runtime);
+  const runtimeRef = useRef63(runtime);
   runtimeRef.current = runtime;
-  const labelsRef = useRef62(labels);
+  const labelsRef = useRef63(labels);
   labelsRef.current = labels;
   useEffect57(() => {
     if (shellState) saveTerminalLayout(layoutKey, layout);
@@ -33657,7 +33811,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     },
     [loadShellState]
   );
-  const runtimeHandlers = useRef62(/* @__PURE__ */ new Map());
+  const runtimeHandlers = useRef63(/* @__PURE__ */ new Map());
   const runtimeHandler = useCallback26((shellId) => {
     let handler = runtimeHandlers.current.get(shellId);
     if (!handler) {
@@ -33666,7 +33820,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     }
     return handler;
   }, []);
-  const paneRefHandlers = useRef62(/* @__PURE__ */ new Map());
+  const paneRefHandlers = useRef63(/* @__PURE__ */ new Map());
   const paneRef = useCallback26((shellId) => {
     let handler = paneRefHandlers.current.get(shellId);
     if (!handler) {
@@ -34283,7 +34437,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
 
 // src/components/shell/SingleShellTerminal.tsx
 import { RotateCw as RotateCw3 } from "lucide-react";
-import { useCallback as useCallback27, useEffect as useEffect58, useRef as useRef63, useState as useState79 } from "react";
+import { useCallback as useCallback27, useEffect as useEffect58, useRef as useRef64, useState as useState79 } from "react";
 import { jsx as jsx100, jsxs as jsxs88 } from "react/jsx-runtime";
 function SingleShellTerminal({
   shell: initialShell,
@@ -34296,12 +34450,12 @@ function SingleShellTerminal({
   const [runtime, setRuntime] = useState79(EMPTY_SHELL_PANE_RUNTIME_STATE);
   const [isMobileShell, setIsMobileShell] = useState79(false);
   const [ctrlPressed, setCtrlPressed] = useState79(false);
-  const ctrlRef = useRef63(false);
-  const pane = useRef63(null);
-  const exited = useRef63(false);
-  const onExitRef = useRef63(onExit);
+  const ctrlRef = useRef64(false);
+  const pane = useRef64(null);
+  const exited = useRef64(false);
+  const onExitRef = useRef64(onExit);
   onExitRef.current = onExit;
-  const adapter = useRef63({
+  const adapter = useRef64({
     connectSocket: (handlers) => shellAdapter.connectSocket(handlers),
     fetchState: () => Promise.reject(new Error("unsupported")),
     createShell: () => Promise.reject(new Error("unsupported")),
@@ -34469,7 +34623,7 @@ var MemoizedThreadGraphWorkspacePanel = memo9(
 
 // src/components/ExportTranscriptDialog.tsx
 import { Users, Link2, FileCode, Pencil as Pencil5 } from "lucide-react";
-import { useEffect as useEffect59, useMemo as useMemo19, useRef as useRef64, useState as useState80 } from "react";
+import { useEffect as useEffect59, useMemo as useMemo19, useRef as useRef65, useState as useState80 } from "react";
 import { createPortal as createPortal9 } from "react-dom";
 import { Fragment as Fragment39, jsx as jsx103, jsxs as jsxs91 } from "react/jsx-runtime";
 function shareScopePrefix(share) {
@@ -34610,7 +34764,7 @@ function ThreadActionsDialog({
       setSelectedTurnIds(new Set(turns.slice(0, 10).map((turn) => turn.turnId)));
     }
   }, [open, turns]);
-  const windowRef = useRef64(null);
+  const windowRef = useRef65(null);
   useModalFocus(windowRef, open, busy ? void 0 : onCancel);
   useEffect59(() => {
     if (!open) {
@@ -35063,16 +35217,16 @@ var ExportTranscriptDialog = ThreadActionsDialog;
 // src/ThreadDetailSurface.tsx
 import {
   useMemo as useMemo21,
-  useRef as useRef67
+  useRef as useRef68
 } from "react";
 
 // src/components/graph-chat/GraphChatThreadChatPanel.tsx
 import {
   useCallback as useCallback28,
   useEffect as useEffect61,
-  useLayoutEffect as useLayoutEffect26,
+  useLayoutEffect as useLayoutEffect27,
   useMemo as useMemo20,
-  useRef as useRef66,
+  useRef as useRef67,
   useState as useState82
 } from "react";
 
@@ -35122,7 +35276,7 @@ function ThreadRelationBar({ parentThreadId, parent, currentWorkspaceId, href, o
 
 // src/components/quotes/QuoteSelectionPill.tsx
 import { MessageCircleQuestion, MessageSquareText, Quote as Quote5 } from "lucide-react";
-import { useEffect as useEffect60, useRef as useRef65, useState as useState81 } from "react";
+import { useEffect as useEffect60, useRef as useRef66, useState as useState81 } from "react";
 import { createPortal as createPortal10 } from "react-dom";
 import { Fragment as Fragment41, jsx as jsx105, jsxs as jsxs93 } from "react/jsx-runtime";
 var MESSAGE = '[data-testid="chat-message"]';
@@ -35156,10 +35310,10 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
   const askInSideChat = scope?.onAskInSideChat;
   const quickAsk = scope?.onQuickAsk;
   const [offer, setOffer] = useState81(null);
-  const pill = useRef65(null);
-  const pressing = useRef65(false);
-  const dismissed = useRef65(null);
-  const number2 = useRef65(turnNumber);
+  const pill = useRef66(null);
+  const pressing = useRef66(false);
+  const dismissed = useRef66(null);
+  const number2 = useRef66(turnNumber);
   number2.current = turnNumber;
   useEffect60(() => {
     let frame = 0;
@@ -35310,8 +35464,8 @@ function GraphChatThreadChatPanel({
   const [mobileComposerOverlap, setMobileComposerOverlap] = useState82(0);
   const [mobileKeyboardInset, setMobileKeyboardInset] = useState82(0);
   const [mobilePromptFocused, setMobilePromptFocused] = useState82(false);
-  const internalComposerHostRef = useRef66(null);
-  const panelRootRef = useRef66(null);
+  const internalComposerHostRef = useRef67(null);
+  const panelRootRef = useRef67(null);
   const [panelBottomGap, setPanelBottomGap] = useState82(0);
   const timelineTailVisibilityChange = timelineProps?.onTailVisibilityChange;
   const hasPendingRequests = (detail?.pendingRequests.length ?? 0) > 0;
@@ -35410,7 +35564,7 @@ function GraphChatThreadChatPanel({
       window.removeEventListener("resize", updateKeyboardInset);
     };
   }, []);
-  useLayoutEffect26(() => {
+  useLayoutEffect27(() => {
     const node = internalComposerHostRef.current;
     if (!node || !isMobileViewport && !floatingDesktopComposer) {
       setMobileComposerHeight(0);
@@ -35429,7 +35583,7 @@ function GraphChatThreadChatPanel({
       observer.disconnect();
     };
   }, [isMobileViewport, floatingDesktopComposer, composerProps, hasPendingRequests]);
-  useLayoutEffect26(() => {
+  useLayoutEffect27(() => {
     const node = internalComposerHostRef.current;
     if (!node || !isMobileViewport && !floatingDesktopComposer) {
       setMobileComposerOverlap(0);
@@ -35524,17 +35678,17 @@ function GraphChatThreadChatPanel({
     [detail]
   );
   const parentThreadId = detail?.thread.parentThreadId ?? null;
-  const quoteSink = useRef66(null);
+  const quoteSink = useRef67(null);
   const [quoteTarget, setQuoteTarget] = useState82(null);
   const [quoteMark, setQuoteMark] = useState82(null);
   const [quoteCard, setQuoteCard] = useState82(null);
-  const detailRef = useRef66(detail);
+  const detailRef = useRef67(detail);
   detailRef.current = detail;
   const revealTurn = adapter.revealTurn;
-  const askInSideChat = useRef66(adapter.askInSideChat);
+  const askInSideChat = useRef67(adapter.askInSideChat);
   askInSideChat.current = adapter.askInSideChat;
   const offersSideChat = Boolean(adapter.askInSideChat);
-  const quickAsk = useRef66(adapter.quickAsk);
+  const quickAsk = useRef67(adapter.quickAsk);
   quickAsk.current = adapter.quickAsk;
   const offersQuickAsk = Boolean(adapter.quickAsk);
   const quoteScope = useMemo20(() => {
@@ -35628,7 +35782,7 @@ function GraphChatThreadChatPanel({
     timelineProps,
     steeredPrompts
   ]);
-  const turnsRef = useRef66(detail);
+  const turnsRef = useRef67(detail);
   turnsRef.current = detail;
   const turnNumber = useCallback28((turnId) => {
     const current = turnsRef.current;
@@ -35899,7 +36053,7 @@ function ThreadDetailSurface({
     openThread,
     cancelPendingSteer
   } = adapter;
-  const workspaceAdapterRef = useRef67(adapter.workspace);
+  const workspaceAdapterRef = useRef68(adapter.workspace);
   workspaceAdapterRef.current = adapter.workspace;
   const hasWorkspaceAdapter = Boolean(adapter.workspace);
   const resolveWorkspacePath = useMemo21(
@@ -36134,14 +36288,14 @@ import {
   useCallback as useCallback29,
   useEffect as useEffect62,
   useMemo as useMemo22,
-  useRef as useRef68,
+  useRef as useRef69,
   useState as useState83
 } from "react";
 import { jsx as jsx108 } from "react/jsx-runtime";
 var DEFAULT_PLUGIN_PROVIDER_ADAPTER = {};
 var DEFAULT_BUILTIN_PLUGINS = [];
 function PluginSettingsSection({ section, pluginId, plugin, adapter, onSaved }) {
-  const current = useRef68(plugin);
+  const current = useRef69(plugin);
   current.current = plugin;
   const context = useMemo22(() => ({
     pluginId,
@@ -36172,8 +36326,8 @@ function PluginProvider({
   const [settingsPluginIds, setSettingsPluginIds] = useState83(
     () => new Set((initialPlugins ?? []).filter((plugin) => plugin.available !== false).map((plugin) => plugin.id))
   );
-  const known3 = useRef68(/* @__PURE__ */ new Map());
-  const current = useRef68({ scope, adapter });
+  const known3 = useRef69(/* @__PURE__ */ new Map());
+  const current = useRef69({ scope, adapter });
   current.current = { scope, adapter };
   const [settingsVersion, setSettingsVersion] = useState83(0);
   const settingsSaved = useCallback29(() => setSettingsVersion((value2) => value2 + 1), []);
@@ -36381,7 +36535,7 @@ function PluginActionOutput({
 
 // src/plugins/PluginSettingsButton.tsx
 import { Settings as Settings2 } from "lucide-react";
-import { useRef as useRef69, useState as useState85 } from "react";
+import { useRef as useRef70, useState as useState85 } from "react";
 
 // src/plugins/InstalledPluginPanel.tsx
 import { CircleAlert as CircleAlert2, CircleCheck, CircleDashed, RefreshCw, TriangleAlert as TriangleAlert4 } from "lucide-react";
@@ -36519,8 +36673,8 @@ import { jsx as jsx111, jsxs as jsxs98 } from "react/jsx-runtime";
 function PluginSettingsButton({ plugin, className }) {
   const { t: t2 } = useI18n();
   const plugins = useDevicePlugins();
-  const trigger = useRef69(null);
-  const content = useRef69(null);
+  const trigger = useRef70(null);
+  const content = useRef70(null);
   const [open, setOpen] = useState85(false);
   const [theme, setTheme] = useState85({});
   const sections = plugins.getSettingsSections(plugin.id);
@@ -36574,7 +36728,7 @@ function PluginSettingsButton({ plugin, className }) {
 
 // src/plugins/ThreadPluginsControl.tsx
 import { Puzzle, RotateCcw as RotateCcw2, Settings as Settings3 } from "lucide-react";
-import { useEffect as useEffect64, useId as useId8, useMemo as useMemo23, useRef as useRef70, useState as useState86 } from "react";
+import { useEffect as useEffect64, useId as useId8, useMemo as useMemo23, useRef as useRef71, useState as useState86 } from "react";
 import { Fragment as Fragment44, jsx as jsx112, jsxs as jsxs99 } from "react/jsx-runtime";
 var choiceOf = (plugin) => plugin.enabledOverride === null ? "inherit" : plugin.enabledOverride ? "on" : "off";
 var overrideOf = (choice) => choice === "inherit" ? null : choice === "on";
@@ -36592,8 +36746,8 @@ function ThreadPluginsControl({
   const device = useDevicePlugins();
   const nav = useAppShellNav();
   const openGlobal = onOpenGlobalSettings ?? (nav?.openSettingsSection ? () => nav.openSettingsSection("plugins") : void 0);
-  const trigger = useRef70(null);
-  const title = useRef70(null);
+  const trigger = useRef71(null);
+  const title = useRef71(null);
   const [open, setOpen] = useState86(false);
   const [editing, setEditing] = useState86(null);
   const hidden = hiddenPluginIds?.join("\n") ?? "";
@@ -36855,10 +37009,10 @@ function ThreadPluginSettingsDialog({
   const { t: t2 } = useI18n();
   const device = useDevicePlugins();
   const [generation, setGeneration] = useState86(0);
-  const enabled = useRef70(null);
-  const descriptor = useRef70(plugin);
+  const enabled = useRef71(null);
+  const descriptor = useRef71(plugin);
   descriptor.current = plugin;
-  const overridden = useRef70(plugin.settingsOverridden);
+  const overridden = useRef71(plugin.settingsOverridden);
   useEffect64(() => {
     if (overridden.current && !plugin.settingsOverridden)
       setGeneration((value) => value + 1);
@@ -36954,7 +37108,7 @@ function PhoneHandChoice({ hand, onChange }) {
 }
 
 // src/app-shell/AppShellNavigation.tsx
-import { useEffect as useEffect65, useRef as useRef71, useState as useState87 } from "react";
+import { useEffect as useEffect65, useRef as useRef72, useState as useState87 } from "react";
 import { jsx as jsx114, jsxs as jsxs101 } from "react/jsx-runtime";
 function MenuIcon() {
   const { locale: i18nLocale } = useI18n();
@@ -37023,7 +37177,7 @@ function AppShellNavigationMenu({
 }) {
   const { locale: i18nLocale } = useI18n();
   const shellNav = useAppShellNav();
-  const menuRef = useRef71(null);
+  const menuRef = useRef72(null);
   useEffect65(() => {
     if (!shellNav?.navOpen) {
       return;
@@ -37403,7 +37557,7 @@ function AppShellSettingsDialog({
 }
 
 // src/components/threadMap/ThreadMap.tsx
-import { useCallback as useCallback31, useEffect as useEffect70, useLayoutEffect as useLayoutEffect29, useMemo as useMemo24, useRef as useRef79, useState as useState94 } from "react";
+import { useCallback as useCallback31, useEffect as useEffect70, useLayoutEffect as useLayoutEffect30, useMemo as useMemo24, useRef as useRef80, useState as useState94 } from "react";
 import { ArrowLeft as ArrowLeft5, ArrowUpRight as ArrowUpRight2, ChevronRight as ChevronRight12, ChevronUp as ChevronUp5, Folder as Folder6, List, Monitor as Monitor4, Network as Network2, RotateCw as RotateCw4, Layers as Layers4, Activity as Activity2, DollarSign as DollarSign4, X as X17 } from "lucide-react";
 
 // src/components/threadMap/model.ts
@@ -37894,12 +38048,12 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
 var ThreadTile = memo10(ThreadTileContent, (a, b) => a.node.thread === b.node.thread && a.node.parent?.label === b.node.parent?.label && a.node.running === b.node.running && a.box.x === b.box.x && a.box.y === b.box.y && a.box.width === b.box.width && a.box.height === b.box.height && a.phone === b.phone && a.readable === b.readable && a.hours === b.hours && a.current === b.current && a.opening === b.opening && a.dimmed === b.dimmed && a.onQuickLook === b.onQuickLook && Boolean(a.onShowChildren) === Boolean(b.onShowChildren));
 
 // src/components/threadMap/MapScrollList.tsx
-import { useEffect as useEffect66, useRef as useRef72, useState as useState88 } from "react";
+import { useEffect as useEffect66, useRef as useRef73, useState as useState88 } from "react";
 import { jsx as jsx116, jsxs as jsxs103 } from "react/jsx-runtime";
 function MapScrollList({ children: children2, label }) {
-  const viewport = useRef72(null), track = useRef72(null);
+  const viewport = useRef73(null), track = useRef73(null);
   const [thumb, setThumb] = useState88({ height: 0, top: 0 });
-  const frame = useRef72(null);
+  const frame = useRef73(null);
   const measure = () => {
     if (frame.current !== null) return;
     frame.current = requestAnimationFrame(() => {
@@ -37952,13 +38106,13 @@ function MapScrollList({ children: children2, label }) {
 }
 
 // src/components/threadMap/PhoneMapMenu.tsx
-import { useRef as useRef73, useState as useState89 } from "react";
+import { useRef as useRef74, useState as useState89 } from "react";
 import { createPortal as createPortal11 } from "react-dom";
 import { MoreHorizontal } from "lucide-react";
 import { Fragment as Fragment46, jsx as jsx117, jsxs as jsxs104 } from "react/jsx-runtime";
 function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinations, onGoTo }) {
   const [open, setOpen] = useState89(false), [goTo, setGoTo] = useState89(false);
-  const menu = useRef73(null), trigger = useRef73(null);
+  const menu = useRef74(null), trigger = useRef74(null);
   const close = (restore = true) => {
     setOpen(false);
     setGoTo(false);
@@ -38005,8 +38159,8 @@ function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinat
 import {
   useEffect as useEffect68,
   useId as useId9,
-  useLayoutEffect as useLayoutEffect27,
-  useRef as useRef75,
+  useLayoutEffect as useLayoutEffect28,
+  useRef as useRef76,
   useState as useState91
 } from "react";
 import { createPortal as createPortal13 } from "react-dom";
@@ -38021,7 +38175,7 @@ import {
 } from "lucide-react";
 
 // src/components/threadMap/MapChrome.tsx
-import { useEffect as useEffect67, useRef as useRef74, useState as useState90 } from "react";
+import { useEffect as useEffect67, useRef as useRef75, useState as useState90 } from "react";
 import { createPortal as createPortal12 } from "react-dom";
 import { Ellipsis as Ellipsis3, Info as Info4 } from "lucide-react";
 import { Fragment as Fragment47, jsx as jsx118, jsxs as jsxs105 } from "react/jsx-runtime";
@@ -38043,7 +38197,7 @@ function relativeCache(at) {
   return new Intl.RelativeTimeFormat(getLocale(), { numeric: "auto", style: "short" }).format(Math.round(ms / (unit === "day" ? 864e5 : unit === "hour" ? 36e5 : 6e4)), unit);
 }
 function DeviceMenu({ device, items }) {
-  const trigger = useRef74(null), menu = useRef74(null);
+  const trigger = useRef75(null), menu = useRef75(null);
   const [anchor, setAnchor] = useState90(null);
   const close = (restore) => {
     setAnchor(null);
@@ -38142,7 +38296,7 @@ function DeviceReadings({ extra }) {
   ] });
 }
 function MapLegend({ compact, inline = false, children: children2 }) {
-  const trigger = useRef74(null), dialog = useRef74(null);
+  const trigger = useRef75(null), dialog = useRef75(null);
   const [anchor, setAnchor] = useState90(null);
   const close = () => setAnchor(null);
   useModalFocus(dialog, Boolean(anchor), close);
@@ -38574,7 +38728,7 @@ function MapTooltip({
   onLeave
 }) {
   useI18n();
-  const element = useRef75(null), close = useRef75(onClose);
+  const element = useRef76(null), close = useRef76(onClose);
   close.current = onClose;
   const id = useId9();
   const [effectiveTheme, setEffectiveTheme] = useState91(
@@ -38587,7 +38741,7 @@ function MapTooltip({
     () => window.visualViewport?.width ?? innerWidth
   );
   const data = node ? mapTipData(node, hours, extra) : null;
-  useLayoutEffect27(() => {
+  useLayoutEffect28(() => {
     const described = trigger.getAttribute("aria-describedby")?.split(/\s+/).filter(Boolean) ?? [];
     trigger.setAttribute(
       "aria-describedby",
@@ -38600,7 +38754,7 @@ function MapTooltip({
       else trigger.removeAttribute("aria-describedby");
     };
   }, [trigger, id]);
-  useLayoutEffect27(() => {
+  useLayoutEffect28(() => {
     const update = () => {
       if (!anchor.isConnected || !anchor.getClientRects().length || !element.current) {
         close.current();
@@ -38713,7 +38867,7 @@ import { createPortal as createPortal14 } from "react-dom";
 import {
   Fragment as Fragment50,
   memo as memo12,
-  useRef as useRef77,
+  useRef as useRef78,
   useState as useState93,
   useEffect as useEffect69
 } from "react";
@@ -39049,7 +39203,7 @@ var DenseLayout = class {
 };
 
 // src/components/threadMap/ReadableMap.tsx
-import { memo as memo11, useRef as useRef76, useState as useState92 } from "react";
+import { memo as memo11, useRef as useRef77, useState as useState92 } from "react";
 import { ArrowUpRight, ChevronRight as ChevronRight11, Folder as Folder4, Layers as Layers2, Monitor as Monitor3 } from "lucide-react";
 import { Fragment as Fragment49, jsx as jsx120, jsxs as jsxs107 } from "react/jsx-runtime";
 var inset = (r) => ({ x: r.x + 3, y: r.y + 3, width: Math.max(0, r.width - 6), height: Math.max(0, r.height - 6) });
@@ -39111,20 +39265,20 @@ var ThreadRow = memo11(function ThreadRow2({ node, dimmed, current, opening, onO
 function ReadableMap(props) {
   useI18n();
   const { current, bounds, hours, currentKey, openingKey, frozen, version, query, matches, extras, cached, navigate, expand, onOpen, onQuickLook, hover } = props;
-  const cache = useRef76(new ReadableSelection());
-  const previousVersion = useRef76(version);
+  const cache = useRef77(new ReadableSelection());
+  const previousVersion = useRef77(version);
   if (previousVersion.current !== version) {
     cache.current.clear();
     previousVersion.current = version;
   }
   const [listFor, setListFor] = useState92(null);
-  const listRef = useRef76(null);
+  const listRef = useRef77(null);
   useAgentArt(listRef, [listFor, current.id, version]);
   const targets = [];
   const addTarget = (id, rect, offset) => targets.push({ id, rect: { ...rect, x: rect.x + offset.x, y: rect.y + offset.y } });
-  const currentRef = useRef76(props);
+  const currentRef = useRef77(props);
   currentRef.current = props;
-  const rowOpen = useRef76((thread) => (event) => currentRef.current.onOpen(thread)(event));
+  const rowOpen = useRef77((thread) => (event) => currentRef.current.onOpen(thread)(event));
   const dim = (node) => Boolean(query.trim()) && !matches(node);
   const list = (node, rect, offset) => {
     const items = cache.current.ordered(`${version}:${node.id}`, node.children.filter((child) => child.kind !== "compressed"));
@@ -39499,7 +39653,7 @@ function OverflowCell({
   navigate,
   hover
 }) {
-  const trigger = useRef77(null), menu = useRef77(null);
+  const trigger = useRef78(null), menu = useRef78(null);
   const [anchor, setAnchor] = useState93(
     null
   );
@@ -39618,7 +39772,7 @@ function OverflowCell({
 }
 function DenseMap(props) {
   useI18n();
-  const cache = useRef77(new DenseLayout());
+  const cache = useRef78(new DenseLayout());
   const {
     current,
     bounds,
@@ -39743,12 +39897,12 @@ function DenseMap(props) {
 }
 
 // src/components/threadMap/useMapMotion.ts
-import { useLayoutEffect as useLayoutEffect28, useRef as useRef78 } from "react";
+import { useLayoutEffect as useLayoutEffect29, useRef as useRef79 } from "react";
 var reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function useMapMotion(stage, enabled, revision, tree, size, groups) {
-  const previous = useRef78(/* @__PURE__ */ new Map());
-  const level = useRef78(revision);
-  useLayoutEffect28(() => {
+  const previous = useRef79(/* @__PURE__ */ new Map());
+  const level = useRef79(revision);
+  useLayoutEffect29(() => {
     if (!enabled || !stage.current) return;
     const next = /* @__PURE__ */ new Map();
     for (const element of stage.current.querySelectorAll("[data-map-id]")) {
@@ -39916,15 +40070,15 @@ function ThreadMap({
   const scope = page && controlledScope === "week" ? "all" : controlledScope ?? localScope;
   const [localFilter, setLocalFilter] = useState94("");
   const query = filterText ?? localFilter;
-  const filter = useRef79(null);
+  const filter = useRef80(null);
   const [expandedWorkspaces, setExpandedWorkspaces] = useState94(() => /* @__PURE__ */ new Set());
   const [expandedDevices, setExpandedDevices] = useState94(() => /* @__PURE__ */ new Set());
   const [cachedDevices, setCachedDevices] = useState94(() => /* @__PURE__ */ new Set());
   const [focusId, setFocusId] = useState94(null);
   const [layoutRevision, setLayoutRevision] = useState94(0);
   const [frozen, setFrozen] = useState94(false);
-  const pointerInside = useRef79(false), focusInside = useRef79(false);
-  const freezeTimer = useRef79(void 0);
+  const pointerInside = useRef80(false), focusInside = useRef80(false);
+  const freezeTimer = useRef80(void 0);
   const freeze = () => {
     clearTimeout(freezeTimer.current);
     setFrozen(true);
@@ -39936,9 +40090,9 @@ function ThreadMap({
     }, 800);
   };
   useEffect70(() => () => clearTimeout(freezeTimer.current), []);
-  const orders = useRef79(new StableMapOrder()), layouts = useRef79(new MapLayoutCache());
-  const priorScope = useRef79(scope);
-  const priorLayoutRevision = useRef79(layoutRevision);
+  const orders = useRef80(new StableMapOrder()), layouts = useRef80(new MapLayoutCache());
+  const priorScope = useRef80(scope);
+  const priorLayoutRevision = useRef80(layoutRevision);
   const phoneQuery = phone ? query : "";
   const allLabel = translate("workbench.threadMapAll");
   const root = useMemo24(() => {
@@ -39965,7 +40119,7 @@ function ThreadMap({
     return stableLayout ? orders.current.apply(tree, frozen) : tree;
   }, [devices, allLabel, enhanced, page, scope, expandedWorkspaces, expandedDevices, cachedDevices, stableLayout, frozen, layoutRevision, focusId, phone, phoneQuery]);
   const nodes = useMemo24(() => indexMap(root), [root]);
-  const latest = useRef79({ onOpen, onQuickLook, openingKey });
+  const latest = useRef80({ onOpen, onQuickLook, openingKey });
   latest.current = { onOpen, onQuickLook, openingKey };
   const quickLook = useCallback31((key) => latest.current.onQuickLook?.(key), []);
   const setScope = (next) => {
@@ -40022,14 +40176,14 @@ function ThreadMap({
     const node = nodes.get(`thread:${child.key}`);
     return node ? [node] : [];
   }) } : focused;
-  const canvas = useRef79(null);
-  const stage = useRef79(null);
-  const crumbs = useRef79(null);
-  const zoomPlan = useRef79(null);
+  const canvas = useRef80(null);
+  const stage = useRef80(null);
+  const crumbs = useRef80(null);
+  const zoomPlan = useRef80(null);
   const [size, setSize] = useState94({ width: 0, height: 0 });
   const [tip, setTip] = useState94(null);
-  const tipDismissed = useRef79(false);
-  const tipCloseTimer = useRef79(void 0);
+  const tipDismissed = useRef80(false);
+  const tipCloseTimer = useRef80(void 0);
   const holdTip = useCallback31(() => clearTimeout(tipCloseTimer.current), []);
   const dismissTip = useCallback31(() => {
     holdTip();
@@ -40061,7 +40215,7 @@ function ThreadMap({
       thaw();
     }
   }, [root, current.id, stableLayout]);
-  const spatial = useRef79([]);
+  const spatial = useRef80([]);
   const keyboard = (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing) return;
     const target = event.target;
@@ -40112,7 +40266,7 @@ function ThreadMap({
       }
     }
   };
-  const outsideKey = useRef79(() => {
+  const outsideKey = useRef80(() => {
   });
   outsideKey.current = (event) => {
     if (!page || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
@@ -40133,16 +40287,16 @@ function ThreadMap({
     return () => window.removeEventListener("keydown", key);
   }, []);
   useMapMotion(stage, stableLayout, current.id, root, size, openGroups);
-  const pendingReveal = useRef79(null);
-  const pendingRevealTarget = useRef79(null);
-  const pendingPulses = useRef79(/* @__PURE__ */ new Set());
-  const previousPulses = useRef79(/* @__PURE__ */ new Set());
+  const pendingReveal = useRef80(null);
+  const pendingRevealTarget = useRef80(null);
+  const pendingPulses = useRef80(/* @__PURE__ */ new Set());
+  const previousPulses = useRef80(/* @__PURE__ */ new Set());
   useEffect70(() => {
     const keys = new Set(pulseKeys ?? []);
     for (const key of keys) if (!previousPulses.current.has(key)) pendingPulses.current.add(key);
     previousPulses.current = keys;
   }, [pulseKeys]);
-  const lastRevealed = useRef79(null);
+  const lastRevealed = useRef80(null);
   useEffect70(() => {
     if (!revealKey) {
       lastRevealed.current = null;
@@ -40224,7 +40378,7 @@ function ThreadMap({
     setTip(null);
     crumbs.current?.focus({ preventScroll: true });
   };
-  useLayoutEffect29(() => {
+  useLayoutEffect30(() => {
     const plan = zoomPlan.current;
     zoomPlan.current = null;
     const element = stage.current, box = canvas.current;
@@ -40247,7 +40401,7 @@ function ThreadMap({
       { duration: 280, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
     );
   }, [current.id]);
-  const gesture = useRef79({ navigate, current, root, nodes, onDismiss });
+  const gesture = useRef80({ navigate, current, root, nodes, onDismiss });
   gesture.current = { navigate, current, root, nodes, onDismiss: page ? void 0 : onDismiss };
   useEffect70(() => {
     const node = canvas.current;
@@ -40951,7 +41105,7 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
 
 // src/components/PublicTranscript.tsx
 import { ChevronRight as ChevronRight13 } from "lucide-react";
-import { Fragment as Fragment53, useCallback as useCallback32, useEffect as useEffect71, useLayoutEffect as useLayoutEffect30, useMemo as useMemo25, useRef as useRef80, useState as useState95 } from "react";
+import { Fragment as Fragment53, useCallback as useCallback32, useEffect as useEffect71, useLayoutEffect as useLayoutEffect31, useMemo as useMemo25, useRef as useRef81, useState as useState95 } from "react";
 import { Fragment as Fragment54, jsx as jsx124, jsxs as jsxs111 } from "react/jsx-runtime";
 var WORK_KEYS = ["commands", "fileChanges", "changedFiles", "addedLines", "removedLines", "reads", "searches", "tools", "agents", "failed"];
 function publicWork(items) {
@@ -41130,9 +41284,9 @@ function ProseTurn({ turn, turnKey, render, worked }) {
   ] });
 }
 function PublicTranscriptNavigation({ contentKey }) {
-  const target = useRef80(null);
-  const following = useRef80(false);
-  const seeking = useRef80(false);
+  const target = useRef81(null);
+  const following = useRef81(false);
+  const seeking = useRef81(false);
   const [state, setState] = useState95({ atEnd: true, previous: false, next: false });
   const turns = () => Array.from(document.querySelectorAll(".public-transcript [data-timeline-turn]"));
   const atEnd = () => isNearBottom({ scrollHeight: document.documentElement.scrollHeight, scrollTop: window.scrollY, clientHeight: window.innerHeight });
@@ -41164,7 +41318,7 @@ function PublicTranscriptNavigation({ contentKey }) {
       for (const type of ["wheel", "touchstart", "keydown"]) window.removeEventListener(type, takeOver);
     };
   }, [update]);
-  useLayoutEffect30(() => {
+  useLayoutEffect31(() => {
     if (following.current) toEnd("auto");
     update();
   }, [contentKey, update]);
@@ -41197,7 +41351,7 @@ function PublicTranscriptNavigation({ contentKey }) {
 }
 function PublicTranscript({ snapshot, navigation = false }) {
   useI18n();
-  const scrollRoot = useRef80(null);
+  const scrollRoot = useRef81(null);
   const prose = snapshot.projection === "prose";
   const message2 = (item, index, id) => /* @__PURE__ */ jsx124(
     GraphChatMessageFrame,

@@ -208,6 +208,16 @@ export function buildComposerAttachmentDrafts({
   });
 }
 
+function snapPastTile(prompt: string, offset: number) {
+  const point = Math.max(0, Math.min(offset, prompt.length));
+  for (const match of prompt.matchAll(/\[(?:QUOTE \d+|PHOTO [^\]]+|FILE [^\]]+)\]/g)) {
+    if (match.index >= point) break;
+    const end = match.index + match[0].length;
+    if (point < end) return end;
+  }
+  return point;
+}
+
 export function buildAttachmentInsertionDraft({
   prompt,
   attachments,
@@ -232,9 +242,10 @@ export function buildAttachmentInsertionDraft({
     usedPlaceholders,
     buildClientId,
   });
-  const insertionPoint = selection
-    ? { start: selection.start, end: selection.end }
-    : { start: prompt.length, end: prompt.length };
+  const start = selection ? snapPastTile(prompt, selection.start) : prompt.length;
+  const end = selection && selection.end > start ? snapPastTile(prompt, selection.end) : start;
+  const insertionPoint = selection && start === selection.start && end === selection.end
+    ? selection : { start: end, end };
   const insertionText = buildAttachmentInsertionText(
     prompt,
     insertionPoint,
@@ -304,11 +315,7 @@ export function buildQuoteInsertionDraft(draft: ComposerDraft, quote: PromptQuot
   const placeholder = quotePlaceholder(n);
   const attachment: ComposerQuoteDraft = { clientId, kind: 'quote', originalName: `❝${n}`, placeholder, quote: { ...quote, text: clipQuote(quote.text) } };
   const attachments = [...draft.attachments, attachment];
-  const at = selection ? Math.min(Math.max(selection.start, selection.end), draft.prompt.length) : null;
-  // Never inside another tile's text: a caret that lands in one goes after it.
-  const inside = at === null ? null : [...draft.prompt.matchAll(/\[(?:QUOTE \d+|PHOTO [^\]]+|FILE [^\]]+)\]/g)]
-    .find((match) => match.index! < at && at < match.index! + match[0].length);
-  const point = inside ? inside.index! + inside[0].length : at;
+  const point = selection ? snapPastTile(draft.prompt, Math.max(selection.start, selection.end)) : null;
   if (point === null || point >= draft.prompt.replace(/[ \t]+$/, '').length) {
     const text = draft.prompt.replace(/[ \t]+$/, '');
     const prefix = text && !/\s$/.test(text) ? ' ' : '';

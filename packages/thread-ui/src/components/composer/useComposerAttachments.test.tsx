@@ -113,6 +113,31 @@ describe('useComposerAttachments', () => {
     ]);
   });
 
+  it('uses the current draft when the picker returns after dictation, not a different draft owner', () => {
+    let draft: ComposerDraft = { prompt: 'before', attachments: [] };
+    const props = {
+      ...draft, getSelection: () => null, selectionSnapshotRef: makeSelectionRef(null),
+      pendingSelectionRef: makeSelectionRef(null), pendingInsertedAttachmentIdsRef: makeStringArrayRef([]),
+      updateDraft: (update: (current: ComposerDraft) => ComposerDraft) => { draft = update(draft); },
+    };
+    const harness = renderHookHarness(props);
+    const picker = latestResult!.appendAttachments;
+    draft = { prompt: 'before [FILE old.txt] dictated', attachments: [attachment('old', '[FILE old.txt]')] };
+    harness.rerender({ ...props, ...draft });
+    const files = makeFileList([file('new.png', 'image/png')]);
+    expect(picker(files, 'photo')).toBe(true);
+    expect(draft.prompt).toBe('before [FILE old.txt] dictated [PHOTO new.png] ');
+    expect(draft.attachments).toHaveLength(2);
+    harness.rerender({ ...props, updateDraft: vi.fn() });
+    expect(picker(files, 'photo')).toBe(false);
+    expect(props.selectionSnapshotRef.current).toBeNull();
+    expect(props.pendingSelectionRef.current).toBeNull();
+    expect(props.pendingInsertedAttachmentIdsRef.current).toEqual([]);
+    const secondPicker = latestResult!.appendAttachments;
+    harness.unmount();
+    expect(secondPicker(files, 'photo')).toBe(false);
+  });
+
   it('appends picker files and updates draft plus selection refs', () => {
     let draft: ComposerDraft = {
       prompt: 'attach here',

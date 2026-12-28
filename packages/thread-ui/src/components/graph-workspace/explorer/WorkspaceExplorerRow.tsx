@@ -89,6 +89,7 @@ export function WorkspaceExplorerRow({
   onPin,
   onRetry,
   onDownload,
+  onOpenInTab,
   onCopyPath,
   onRename,
   onDelete,
@@ -234,7 +235,7 @@ export function WorkspaceExplorerRow({
         <span className="workspace-node-change change-dot" title={changeLabel} aria-hidden="true" />
       ) : null}
       {!linkedDirectory && node.path ? <WorkspaceNodeActions node={node}
-        {...(onDownload ? {onDownload} : {})} {...(onCopyPath ? {onCopyPath} : {})}
+        {...(onDownload ? {onDownload} : {})} {...(onOpenInTab ? {onOpenInTab} : {})} {...(onCopyPath ? {onCopyPath} : {})}
         {...(onRename && !node.path.startsWith('/') && !/^[a-z]:/i.test(node.path) ? {onRename} : {})}
         {...(onDelete && !node.path.startsWith('/') && !/^[a-z]:/i.test(node.path) ? {onDelete} : {})} /> : null}
       {nameBubble.bubble}

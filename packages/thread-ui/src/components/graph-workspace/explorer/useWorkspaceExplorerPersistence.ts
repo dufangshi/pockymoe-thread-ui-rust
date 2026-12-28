@@ -97,15 +97,18 @@ export function writeWorkspaceExplorerState(
 
 export function useWorkspaceExplorerPersistence(
   identity: WorkspaceExplorerIdentity,
+  /** False for a view that shows one file only: it neither takes nor changes the tree's saved state. */
+  enabled = true,
 ) {
   useI18n();
   return useMemo(
     () => ({
       key: storageKey(identity),
-      read: () => readWorkspaceExplorerState(identity),
-      write: (state: Omit<PersistedWorkspaceExplorerState, 'version'>) =>
-        writeWorkspaceExplorerState(identity, state),
+      read: (): PersistedWorkspaceExplorerState => enabled ? readWorkspaceExplorerState(identity) : { version: 2, expandedPaths: [] },
+      write: (state: Omit<PersistedWorkspaceExplorerState, 'version'>) => {
+        if (enabled) writeWorkspaceExplorerState(identity, state);
+      },
     }),
-    [identity],
+    [identity, enabled],
   );
 }

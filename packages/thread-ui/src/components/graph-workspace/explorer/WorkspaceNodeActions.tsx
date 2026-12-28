@@ -1,5 +1,6 @@
 import { translate, useI18n } from '../../../i18n';
 import {
+  AppWindow,
   Copy,
   Check,
   Download,
@@ -19,6 +20,8 @@ import { shellThemeProps } from '../../themeHooks';
 import { useMenuKeyboard } from '../../menu/useMenuKeyboard';
 
 export interface WorkspaceNodeActionProps {
+  /** Opens a file as a tab beside the thread's own, over the conversation. */
+  onOpenInTab?: (node: WorkspaceTreeNode) => void;
   /** Resolves whether the path was copied, for the menu's feedback. */
   onCopyPath?: (
     node: WorkspaceTreeNode,
@@ -31,6 +34,7 @@ export interface WorkspaceNodeActionProps {
 
 export function WorkspaceNodeActions({
   node,
+  onOpenInTab,
   onCopyPath,
   onDownload,
   onRename,
@@ -142,7 +146,7 @@ export function WorkspaceNodeActions({
                     ),
                     top: Math.max(
                       8,
-                      Math.min(box.bottom + 4, window.innerHeight - 260),
+                      Math.min(box.bottom + 4, window.innerHeight - 296),
                     ),
                   },
             );
@@ -179,6 +183,7 @@ export function WorkspaceNodeActions({
             }}
           >
             {/* Short one-line labels; the node's name stays in each accessible name. */}
+            {onOpenInTab && node.kind === 'file' && <button role="menuitem" type="button" onClick={() => { close(); onOpenInTab(node); }}><AppWindow data-icon="open-in-tab" size={14} />{translate('files.openInTab')}</button>}
             {onDownload && <button role="menuitem" type="button" onClick={() => { onDownload(node); close(); }}><Download data-icon="download" size={14} />{translate('files.downloadFile')}</button>}
             {onCopyPath && <>
               {(['relative', 'absolute'] as const).map(kind => (

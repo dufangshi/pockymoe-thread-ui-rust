@@ -501,6 +501,7 @@ export const filesZhCN = {
   "files.copyAbsolutePathFor": "复制 {{value1}} 的绝对路径",
   "files.copyRelativePath": "复制相对路径",
   "files.copyAbsolutePath": "复制绝对路径",
+  "files.openInTab": "在标签中打开",
   "files.delete": "删除",
   "files.name": "名称",
   "files.delete_c93ae0": "删除 {{value1}}？",

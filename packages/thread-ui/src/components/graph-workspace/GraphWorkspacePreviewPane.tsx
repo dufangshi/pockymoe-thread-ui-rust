@@ -851,7 +851,13 @@ export function GraphWorkspacePreviewPane({
     </button>
   ) : null;
 
-  const previewNavigation = (onNavigateBack || onReturnToFiles || onExpandExplorer) && <button type="button" className="workspace-preview-back" onClick={onNavigateBack ?? onReturnToFiles ?? onExpandExplorer} aria-label={onNavigateBack ? backLabel : translate('files.backToFiles')} title={onNavigateBack ? backLabel : translate('files.backToFiles')} data-testid="expand-explorer"><ArrowLeft data-icon="back" size={18}/></button>;
+  // A folded tree has its own button to come back beside the file; following
+  // links adds the way back to the document before it.
+  const treeButton = onExpandExplorer && !mobileNavigation && !onReturnToFiles;
+  const previewNavigation = (onNavigateBack || onReturnToFiles || onExpandExplorer) && <>
+    {treeButton ? <button type="button" className="workspace-preview-back" onClick={onExpandExplorer} aria-label={translate('files.showExplorer')} title={translate('files.showExplorer')} data-testid="expand-explorer"><PanelLeftOpen data-icon="expand-explorer" size={16}/></button> : null}
+    {onNavigateBack || !treeButton ? <button type="button" className="workspace-preview-back" onClick={onNavigateBack ?? onReturnToFiles ?? onExpandExplorer} aria-label={onNavigateBack ? backLabel : translate('files.backToFiles')} title={onNavigateBack ? backLabel : translate('files.backToFiles')} {...(treeButton ? {} : { 'data-testid': 'expand-explorer' })}><ArrowLeft data-icon="back" size={18}/></button> : null}
+  </>;
   // A failure (opening, reading or saving the file, or a workspace action) is a
   // mark beside the file's actions, not a banner over it. A file that cannot be
   // shown keeps its download one tap away beside the mark.

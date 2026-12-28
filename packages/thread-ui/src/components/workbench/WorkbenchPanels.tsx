@@ -69,6 +69,9 @@ export interface WorkbenchPanelsOptions {
       isolation). It takes the files drawer's place, width and resize handle;
       Files replaces it while open. Not modal: the conversation stays usable. */
   inspector?: WorkbenchInspector | null | undefined;
+  /** Files open as tabs of their own. The shown one covers the conversations,
+      which stay mounted under it with their scroll and drafts; `shown` names it. */
+  fileView?: { shown: string | null; content: ReactNode } | undefined;
   /** True while another thread is opening, so the top progress bar appears. */
   openingActive?: boolean;
 }
@@ -134,6 +137,7 @@ export function WorkbenchPanels({
   const keyboardInset = useTerminalKeyboardInset(root, compact && toolsOpen);
   const [toolsVisited, setToolsVisited] = useState(toolsOpen);
   useEffect(() => { if (toolsOpen) setToolsVisited(true); }, [toolsOpen]);
+  const fileShown = o.fileView?.shown ?? null;
   const mainColumn = useRef<HTMLDivElement>(null);
   const [columnHeight, setColumnHeight] = useState(0);
   const panelDrag = useRef<{ y: number; height: number; next: number } | null>(null);
@@ -295,6 +299,16 @@ export function WorkbenchPanels({
   const showThread = splitShown(o.presentation);
   const showReference = showThread || mode === 'collaboration';
   const closeFiles = () => o.onPresentationChange(closeFilesPatch(o.presentation));
+  // Going to a file's tab shows it: a maximized terminal, or files over a narrow
+  // window, give way. One the page opens with changes nothing.
+  const fileBefore = useRef(fileShown);
+  useEffect(() => {
+    if (fileBefore.current === fileShown) return;
+    fileBefore.current = fileShown;
+    if (!fileShown) return;
+    if (toolPanel.maximized) toolPanel.update({ maximized: false });
+    if (compact && mode === 'files') closeFiles();
+  }, [fileShown]);
   const inspector = mode === 'files' ? null : o.inspector ?? null;
   const inspectorShown = inspector?.id ?? null;
   // The inspector stays beside the conversation while both fit (a 280px
@@ -452,11 +466,12 @@ export function WorkbenchPanels({
       )}
       <div className="workbench-content">
       <div ref={mainColumn} className={`workbench-main-column ${o.toolsOpen && panelFills ? 'has-maximized-panel' : ''}`}>
+      <div className={`workbench-stage ${fileShown ? 'has-file' : ''}`}>
       <div
         className={`workbench-pane-grid ${showReference ? 'has-reference' : ''}`}
-        // A maximized terminal covers the conversations without unmounting
-        // them (scroll and drafts survive); keep them out of the tab order.
-        inert={o.toolsOpen && panelFills ? true : undefined}
+        // A maximized terminal or a file's tab covers the conversations without
+        // unmounting them (scroll and drafts survive); keep them out of the tab order.
+        inert={fileShown || (o.toolsOpen && panelFills) ? true : undefined}
       >
         <section
           className="workbench-primary matter-chat"
@@ -598,6 +613,9 @@ export function WorkbenchPanels({
             {o.collaborationContent}
           </div>
         </section>
+      </div>
+      {o.fileView && <div className="workbench-file-view" data-testid="workbench-file-view" hidden={!fileShown}
+        inert={o.toolsOpen && panelFills ? true : undefined}>{o.fileView.content}</div>}
       </div>
       {toolsVisited && o.toolContent && (
         <section

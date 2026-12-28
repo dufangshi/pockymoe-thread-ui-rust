@@ -2466,6 +2466,7 @@ declare const en: {
     readonly "workbench.resizeSidebar": "Resize sidebar";
     readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
     readonly "workbench.closeTab": "Close {{title}}";
+    readonly "workbench.closeTabUnsaved": "Close {{title}} (unsaved edits)";
     readonly "workbench.closeThisTab": "Close tab";
     readonly "workbench.removeFromOpenThreads": "Remove from open threads";
     readonly "workbench.closeOtherTabs": "Close other tabs";
@@ -4721,6 +4722,7 @@ declare const en: {
     readonly "files.copyAbsolutePathFor": "Copy absolute path for {{value1}}";
     readonly "files.copyRelativePath": "Copy relative path";
     readonly "files.copyAbsolutePath": "Copy absolute path";
+    readonly "files.openInTab": "Open in tab";
     readonly "files.delete": "Delete";
     readonly "files.name": "Name";
     readonly "files.delete_c93ae0": "Delete {{value1}}?";
@@ -13460,6 +13462,7 @@ declare const zhCN: {
     "workbench.resizeSidebar": "调整侧栏宽度";
     "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
     "workbench.closeTab": "关闭 {{title}}";
+    "workbench.closeTabUnsaved": "关闭 {{title}}（有未保存的编辑）";
     "workbench.closeThisTab": "关闭标签";
     "workbench.removeFromOpenThreads": "移出打开的线程";
     "workbench.closeOtherTabs": "关闭其他标签";
@@ -15715,6 +15718,7 @@ declare const zhCN: {
     "files.copyAbsolutePathFor": "复制 {{value1}} 的绝对路径";
     "files.copyRelativePath": "复制相对路径";
     "files.copyAbsolutePath": "复制绝对路径";
+    "files.openInTab": "在标签中打开";
     "files.delete": "删除";
     "files.name": "名称";
     "files.delete_c93ae0": "删除 {{value1}}？";
@@ -21611,6 +21615,7 @@ declare const resources: {
         readonly "workbench.resizeSidebar": "Resize sidebar";
         readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
         readonly "workbench.closeTab": "Close {{title}}";
+        readonly "workbench.closeTabUnsaved": "Close {{title}} (unsaved edits)";
         readonly "workbench.closeThisTab": "Close tab";
         readonly "workbench.removeFromOpenThreads": "Remove from open threads";
         readonly "workbench.closeOtherTabs": "Close other tabs";
@@ -23866,6 +23871,7 @@ declare const resources: {
         readonly "files.copyAbsolutePathFor": "Copy absolute path for {{value1}}";
         readonly "files.copyRelativePath": "Copy relative path";
         readonly "files.copyAbsolutePath": "Copy absolute path";
+        readonly "files.openInTab": "Open in tab";
         readonly "files.delete": "Delete";
         readonly "files.name": "Name";
         readonly "files.delete_c93ae0": "Delete {{value1}}?";
@@ -32604,6 +32610,7 @@ declare const resources: {
         "workbench.resizeSidebar": "调整侧栏宽度";
         "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
         "workbench.closeTab": "关闭 {{title}}";
+        "workbench.closeTabUnsaved": "关闭 {{title}}（有未保存的编辑）";
         "workbench.closeThisTab": "关闭标签";
         "workbench.removeFromOpenThreads": "移出打开的线程";
         "workbench.closeOtherTabs": "关闭其他标签";
@@ -34859,6 +34866,7 @@ declare const resources: {
         "files.copyAbsolutePathFor": "复制 {{value1}} 的绝对路径";
         "files.copyRelativePath": "复制相对路径";
         "files.copyAbsolutePath": "复制绝对路径";
+        "files.openInTab": "在标签中打开";
         "files.delete": "删除";
         "files.name": "名称";
         "files.delete_c93ae0": "删除 {{value1}}？";

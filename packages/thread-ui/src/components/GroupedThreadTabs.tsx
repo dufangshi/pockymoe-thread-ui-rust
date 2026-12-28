@@ -1,8 +1,9 @@
 import { translate, useI18n } from '../i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Bot, PencilLine, X } from 'lucide-react';
-import type { WorkbenchThread } from './MatterWorkbench';
+import { Bot, Circle, FileCode2, PencilLine, X } from 'lucide-react';
+import type { WorkbenchFileTab, WorkbenchThread } from './MatterWorkbench';
+import { MiddleName } from './copy/MiddleName';
 import { navigationStatusLabel } from './StatusMark';
 
 const statusLabels: Record<string, string> = new Proxy({}, { get: (_, status) => navigationStatusLabel(String(status)) });
@@ -56,7 +57,7 @@ export function groupThreads(threads: WorkbenchThread[]) {
   return groups;
 }
 
-export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClose, onThreadMenu, onPrefetch }: {
+export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClose, onThreadMenu, onPrefetch, currentFile, onCloseFile }: {
   threads: WorkbenchThread[]; currentKey: string; openingKey?: string | null; onNavigate: (href: string) => void;
   /** Tabs that can be closed (the desktop's open conversations): a ✕, and a middle click. */
   onClose?: ((rootKey: string) => void) | undefined;
@@ -64,6 +65,9 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
   onThreadMenu?: ((thread: WorkbenchThread, x: number, y: number, returnFocus?: HTMLElement) => void) | undefined;
   /** Warm a conversation before it is opened, so the switch shows it at once. */
   onPrefetch?: ((href: string) => void) | undefined;
+  /** Lists each conversation's own file tabs after it, and the one being read. */
+  onCloseFile?: ((file: WorkbenchFileTab) => void) | undefined;
+  currentFile?: string | null | undefined;
 }) {
   useI18n();
   const [menu, setMenu] = useState<{ key: string; left: number; top: number } | null>(null);
@@ -130,9 +134,10 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
       // The open tab's draft is in its composer; marking it there would only
       // make the tab change width while typing.
       const showDraft = !!root.draft && !active;
-      return <div key={root.key} ref={node => { if (node) groupNodes.current.set(root.key, node); else groupNodes.current.delete(root.key); }}
-        className="matter-thread-group" data-reorder-key={root.key} data-opening={opening || undefined} style={{ display: 'flex', flexShrink: 0, minWidth: 0 }}>
-        <a className="matter-group-tab" href={root.href} aria-current={active ? 'page' : undefined}
+      const files = onCloseFile ? root.files ?? [] : [];
+      const tab = <div key={root.key} ref={node => { if (node) groupNodes.current.set(root.key, node); else groupNodes.current.delete(root.key); }}
+        className="matter-thread-group" data-reorder-key={files.length ? undefined : root.key} data-opening={opening || undefined} style={{ display: 'flex', flexShrink: 0, minWidth: 0 }}>
+        <a className="matter-group-tab" href={root.href} aria-current={active && !currentFile ? 'page' : undefined}
           data-opening={opening || undefined} aria-busy={opening || undefined}
           title={`${selected ? `${root.title} · ${selected.title}` : root.title}\n${opening ? translate('workbench.openingThread') : activity.label}${showDraft ? `\n${translate('workbench.hasUnsentDraft')}` : ''}`}
           onClick={event => { event.preventDefault(); if (openingKey && root.key === openingKey) return; onNavigate(root.href); }}
@@ -160,6 +165,23 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
           }}><Bot aria-hidden="true" /><span>{agents.total}</span></button>}
         {onClose && <button type="button" className="matter-tab-close" aria-label={translate('workbench.closeTab', { title: root.title })}
           title={translate('workbench.closeTab', { title: root.title })} onClick={() => onClose(root.key)}><X aria-hidden="true" /></button>}
+      </div>;
+      if (!files.length) return tab;
+      // A conversation and its files move together when dragged by its own tab.
+      return <div key={root.key} className="matter-thread-family" data-reorder-key={root.key}>
+        {tab}
+        {files.map(file => <div key={file.key} className="matter-thread-group matter-file-tab" data-reorder-ignore="" data-dirty={file.dirty || undefined}
+          style={{ display: 'flex', flexShrink: 0, minWidth: 0 }}>
+          <a className="matter-group-tab" href={file.href} aria-current={file.key === currentFile ? 'page' : undefined} title={file.path}
+            onClick={event => { event.preventDefault(); onNavigate(file.href); }}
+            onAuxClick={event => { if (event.button === 1) { event.preventDefault(); onCloseFile!(file); } }}>
+            <FileCode2 data-icon="code" aria-hidden="true" />
+            <MiddleName name={file.name} className="matter-tab-title" />
+          </a>
+          <button type="button" className="matter-tab-close" aria-label={translate(file.dirty ? 'workbench.closeTabUnsaved' : 'workbench.closeTab', { title: file.name })}
+            title={translate(file.dirty ? 'workbench.closeTabUnsaved' : 'workbench.closeTab', { title: file.name })} onClick={() => onCloseFile!(file)}>
+            {file.dirty ? <Circle data-icon="unsaved" aria-hidden="true" /> : <X aria-hidden="true" />}</button>
+        </div>)}
       </div>;
     })}
     {menu && activeMenu && createPortal(<div ref={popup} id="matter-agent-threads" className="matter-agent-threads-menu" role="region" aria-label={translate("workbench.agentThreads_187f89", { value1: activeMenu.root.title })}

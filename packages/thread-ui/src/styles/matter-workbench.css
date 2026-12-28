@@ -889,6 +889,13 @@
 @media (hover: hover) {
   .matter-thread-group:is(:hover, :has(:focus-visible), :has(> .matter-group-tab[aria-current='page'])) > .matter-tab-close { opacity: 1; }
 }
+/* A file opened from the tree, right after its thread's tab. */
+.matter-thread-family { display: flex; flex-shrink: 0; min-width: 0; }
+/* Wide enough that the ✕ shown on hover never covers a short name. */
+.matter-file-tab > .matter-group-tab { gap: 6px; min-width: 104px; }
+.matter-file-tab > .matter-group-tab > svg { flex: none; width: 14px; height: 14px; color: var(--theme-fg-muted); }
+.matter-file-tab > .matter-tab-close > svg[data-icon='unsaved'] { width: 9px; height: 9px; fill: currentColor; }
+.thread-ui-shell .matter-workbench .matter-file-tab[data-dirty] > .matter-tab-close { opacity: 1; }
 .thread-ui-shell .matter-workbench .matter-tab-close:active { background: var(--theme-hover); color: var(--theme-fg); }
 @media (hover: hover) {
   .thread-ui-shell .matter-workbench .matter-tab-close:hover { background: var(--theme-hover); color: var(--theme-fg); }
@@ -1699,7 +1706,14 @@
 /* Conversations and the bottom panel share one column, like VS Code's editor
    area and panel; the Files drawer stays a full-height column beside them. */
 .workbench-main-column { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.workbench-stage { position: relative; display: flex; flex: 1; min-width: 0; min-height: 0; }
 .workbench-pane-grid { display: flex; flex: 1; min-width: 0; min-height: 0; }
+/* A file's own tab lies over the conversations, as wide as they are together. */
+.workbench-file-view { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--theme-bg); }
+.workbench-file-view[hidden] { display: none; }
+.workbench-file-page { flex: 1; min-width: 0; min-height: 0; }
+.workbench-file-page .workspace-file-toolbar { padding-inline: 12px 6px; border-color: var(--theme-border); }
+.workbench-file-page[hidden] { display: none; }
 .workbench-primary, .workbench-reference { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; flex: 1; }
 .workbench-pane-grid.has-reference > .workbench-primary { flex: 0 0 clamp(360px, var(--primary-ratio), calc(100% - 365px)); --matter-reading-width: 100%; }
 .workbench-reference { background: var(--theme-bg); --matter-reading-width: 100%; }
@@ -1882,7 +1896,7 @@
 .workbench-bottom-panel.is-maximized { position: absolute; inset: 0; z-index: 6; border-top: 0; }
 /* Hidden, not unmounted: scroll positions and drafts survive a maximize, and
    floating chat controls cannot show through the terminal. */
-.workbench-main-column.has-maximized-panel > .workbench-pane-grid { visibility: hidden; }
+.workbench-main-column.has-maximized-panel > .workbench-stage, .workbench-stage.has-file > .workbench-pane-grid { visibility: hidden; }
 .workbench-panel-sash { position: absolute; inset: -4px 0 auto; z-index: 4; height: 8px; cursor: row-resize; touch-action: none; user-select: none; }
 .workbench-panel-sash::after { content: ''; position: absolute; inset: 3px 0 auto; height: 2px; background: transparent; transition: background 120ms; }
 .workbench-panel-sash:active::after, .workbench-panel-sash:focus-visible::after, .workbench-panel-sash:active::after { background: var(--theme-accent-solid); }
@@ -1925,10 +1939,10 @@
 .thread-ui-shell .matter-workbench :is(.matter-topbar, .matter-tabs-row) :is(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
 .matter-thread-group a { -webkit-user-drag: none; }
 .matter-thread-group-entry[data-reorder-key] { position: relative; }
-:is(.matter-thread-tabs, .matter-thread-section)[data-reordering] :is(.matter-thread-group, .matter-thread-group-entry) { transition: transform 160ms ease; }
-:is(.matter-thread-tabs, .matter-thread-section)[data-reordering] :is(.matter-thread-group, .matter-thread-group-entry)[data-dragging] { z-index: 3; transition: none; }
+:is(.matter-thread-tabs, .matter-thread-section)[data-reordering] :is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry) { transition: transform 160ms ease; }
+:is(.matter-thread-tabs, .matter-thread-section)[data-reordering] :is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry)[data-dragging] { z-index: 3; transition: none; }
 :is(.matter-thread-tabs, .matter-thread-section)[data-reordering] { cursor: grabbing; }
-.thread-ui-shell .matter-workbench .matter-thread-group[data-dragging] {
+.thread-ui-shell .matter-workbench :is(.matter-thread-family, .matter-thread-group)[data-dragging] {
   border-radius: 10px 10px 0 0; background: var(--theme-panel);
   box-shadow: 0 8px 22px rgb(0 0 0 / 28%), 0 0 0 1px var(--theme-border);
 }
@@ -1937,17 +1951,17 @@
   box-shadow: 0 10px 28px rgb(0 0 0 / 24%), 0 0 0 1px var(--theme-border);
 }
 /* Holding: the item sinks a little under a tint that deepens until it lifts. */
-:is(.matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing] { position: relative; animation: matter-reorder-sink 700ms ease-out forwards; }
-:is(.matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing]::after {
+:is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing] { position: relative; animation: matter-reorder-sink 700ms ease-out forwards; }
+:is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing]::after {
   content: ''; position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
   background: var(--theme-accent-solid); opacity: 0; animation: matter-reorder-tint 700ms ease-in forwards;
 }
 @keyframes matter-reorder-sink { to { transform: scale(.975); } }
 @keyframes matter-reorder-tint { to { opacity: .16; } }
 @media (prefers-reduced-motion: reduce) {
-  :is(.matter-thread-tabs, .matter-thread-section)[data-reordering] :is(.matter-thread-group, .matter-thread-group-entry) { transition: none; }
-  :is(.matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing] { animation: none; }
-  :is(.matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing]::after { animation: none; opacity: .12; }
+  :is(.matter-thread-tabs, .matter-thread-section)[data-reordering] :is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry) { transition: none; }
+  :is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing] { animation: none; }
+  :is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing]::after { animation: none; opacity: .12; }
 }
 /* A desktop tab held out of the strip: each side of the conversation says what a
    drop there does; the side under the pointer deepens. */

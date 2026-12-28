@@ -501,6 +501,7 @@ export const filesEn = {
   "files.copyAbsolutePathFor": "Copy absolute path for {{value1}}",
   "files.copyRelativePath": "Copy relative path",
   "files.copyAbsolutePath": "Copy absolute path",
+  "files.openInTab": "Open in tab",
   "files.delete": "Delete",
   "files.name": "Name",
   "files.delete_c93ae0": "Delete {{value1}}?",

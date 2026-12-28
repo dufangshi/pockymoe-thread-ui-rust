@@ -19,7 +19,7 @@ import { useWorkspaceExplorerController } from './explorer/useWorkspaceExplorerC
 import { useWorkspaceExplorerActions } from './explorer/useWorkspaceExplorerActions';
 import { useWorkspaceFilePreview } from './explorer/useWorkspaceFilePreview';
 import { WorkspaceExplorerPanel } from './explorer/WorkspaceExplorerPanel';
-import type { WorkspaceFileTab } from './WorkspaceFileTabs';
+import { WorkspaceDraftCloseDialog, type WorkspaceFileTab } from './WorkspaceFileTabs';
 import {
   GraphWorkspacePreviewPane,
   graphWorkspacePreviewTargetFromNode,
@@ -34,6 +34,9 @@ import {
 
 
 const TREE_MIN_PX = 220;
+/** Narrower than this the tree and the file do not fit side by side: opening a
+    file folds the tree, and the button in the file's header brings it back. */
+const TREE_FOLD_PX = 720;
 export function GraphWorkspaceExplorer({
   activeView,
   detail,
@@ -44,6 +47,9 @@ export function GraphWorkspaceExplorer({
   workspaceAdapter,
   onActiveFileChange,
   renderPreview,
+  onOpenInTab,
+  onFileMoved,
+  fileTab,
 }: {
   activeView: 'chat' | 'shell';
   detail: ThreadDetailDto;
@@ -54,6 +60,9 @@ export function GraphWorkspaceExplorer({
   workspaceAdapter?: ThreadWorkspaceAdapter | null;
   onActiveFileChange?: (relativePath: string | null) => void;
   renderPreview?: ThreadGraphWorkspacePanelProps['renderPreview'];
+  onOpenInTab?: ThreadGraphWorkspacePanelProps['onOpenInTab'];
+  onFileMoved?: ThreadGraphWorkspacePanelProps['onFileMoved'];
+  fileTab?: ThreadGraphWorkspacePanelProps['fileTab'];
 }) {
   useI18n();
   const {
@@ -89,6 +98,7 @@ export function GraphWorkspaceExplorer({
     status,
     focusPathRequest,
     workspaceAdapter,
+    remember: !fileTab,
   });
   const [collapsedPanel, setCollapsedPanel] = useState<
     'explorer' | 'viewer' | null
@@ -118,7 +128,25 @@ export function GraphWorkspaceExplorer({
     const tree = treePanelRef.current;
     if (!tree || width <= 0 || (tree.getSize() / 100) * width >= TREE_MIN_PX) return;
     tree.resize(Math.min(50, (TREE_MIN_PX / width) * 100));
-  }, []);
+    // Also each time a folded pane comes back: the split starts anew then.
+  }, [collapsedPanel]);
+  const narrow = () => {
+    const width = workspacePanelRef.current?.clientWidth ?? 0;
+    return !minimized && width > 0 && width < TREE_FOLD_PX;
+  };
+  // Folding takes the focused tree row away: its keyboard goes on in the file.
+  const foldTree = () => {
+    const held = Boolean(workspacePanelRef.current?.contains(document.activeElement) && document.activeElement?.closest('[role="tree"]'));
+    setCollapsedPanel('explorer');
+    if (held) window.requestAnimationFrame(() => workspacePanelRef.current?.querySelector<HTMLElement>('[data-testid="expand-explorer"]')?.focus({ preventScroll: true }));
+  };
+  // Going on from the file being read (its links, back and forward) leaves the
+  // tree as the reader has it in a narrow panel.
+  const showFollowedFile = () => {
+    if (isMobileViewport) setCollapsedPanel('explorer');
+    else if (narrow()) setCollapsedPanel(current => current === 'viewer' ? null : current);
+    else setCollapsedPanel(null);
+  };
   const activeFileChange = useRef(onActiveFileChange);
   activeFileChange.current = onActiveFileChange;
   useEffect(() => {
@@ -139,7 +167,7 @@ export function GraphWorkspaceExplorer({
     if (!path) return;
     setNavigation(current => ({ ...current, index }));
     setFocusedLine(null);
-    setCollapsedPanel(isMobileViewport ? 'explorer' : null);
+    showFollowedFile();
     void focusWorkspacePath(path);
   }
   const [newFilePath, setNewFilePath] = useState<string | null>(null);
@@ -187,7 +215,8 @@ export function GraphWorkspaceExplorer({
       if (createOwnerRef.current !== owner) return;
       if (snapshot && !snapshot.readOnlyReason && workspaceAdapter.saveDocument) documents.setEditing(path, true);
       setFileTabs(tabs => [...tabs.filter(tab => tab.path !== path), { path, name: path.split('/').pop()!, pinned: true }]);
-      setCollapsedPanel(isMobileViewport ? 'explorer' : null);
+      if (narrow()) foldTree();
+      else setCollapsedPanel(isMobileViewport ? 'explorer' : null);
     } catch (error) {
       if (createOwnerRef.current !== owner) return;
       const message = error instanceof Error ? error.message : translate('files.fileOperationFailed');
@@ -289,12 +318,34 @@ export function GraphWorkspaceExplorer({
     if (minimized && activeNode?.kind === 'file' && activeNode.path !== pathWhenMinimized.current) filePanel?.setMinimized?.(false);
   }, [activeNode?.path]);
 
+  const foldOnShow = useRef(false);
+  const foldedRequest = useRef<number | null>(null);
   useEffect(() => {
     if (focusPathRequest) {
       setFocusedLine(focusPathRequest.line ?? null);
-      setCollapsedPanel(isMobileViewport && activeNode?.kind !== 'directory' ? 'explorer' : null);
+      const file = activeNode?.kind !== 'directory';
+      if (!file) setCollapsedPanel(null);
+      else if (isMobileViewport) setCollapsedPanel('explorer');
+      else if (!narrow()) setCollapsedPanel(null);
+      // Once per opened file: the reader can bring the tree back beside it.
+      else if (foldedRequest.current !== focusPathRequest.requestId) foldTree();
+      foldedRequest.current = focusPathRequest.requestId;
+      // A file opened from the conversation can arrive before the panel shows.
+      foldOnShow.current = file && workspacePanelRef.current?.clientWidth === 0;
     }
   }, [focusPathRequest, isMobileViewport, activeNode?.kind]);
+  const foldShown = useRef(() => {});
+  foldShown.current = () => {
+    if (!foldOnShow.current || !workspacePanelRef.current?.clientWidth) return;
+    foldOnShow.current = false;
+    if (narrow()) foldTree();
+  };
+  useEffect(() => {
+    if (!focusPathRequest || !foldOnShow.current || !workspacePanelRef.current || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => foldShown.current());
+    observer.observe(workspacePanelRef.current);
+    return () => observer.disconnect();
+  }, [focusPathRequest, collapsedPanel]);
 
   function rememberExplorerScroll() {
     const currentScrollTop =
@@ -427,11 +478,16 @@ export function GraphWorkspaceExplorer({
       void focusWorkspacePath(replacement.path);
     } else {
       setSelectedNodeId(null);
+      // Nothing left to read: the list is what remains.
       if (isMobileViewport) setCollapsedPanel('viewer');
+      else if (collapsedPanel === 'explorer') setCollapsedPanel(null);
     }
   }
 
   const explorerActions = {
+    // Read in the middle, the file needs no viewer here: the panel keeps its tree
+    // and the conversation's width goes to the tab.
+    ...(onOpenInTab && !isMobileViewport ? { onOpenInTab: (node: WorkspaceTreeNode) => { filePanel?.setMinimized?.(true); onOpenInTab(node.path); } } : {}),
     onCopyPath: handleCopyPath,
     ...(workspaceAdapter?.renameNode ? {onRename: async (node: WorkspaceTreeNode, name: string) => {
       const relative = relativeWorkspacePath(node.path, detail.workspace.absPath);
@@ -440,6 +496,7 @@ export function GraphWorkspaceExplorer({
       const prefix = relative.includes('/') ? relative.slice(0, relative.lastIndexOf('/') + 1) : '';
       const toPath = prefix + name.trim();
       await workspaceAdapter.renameNode!({...workspaceIdentity, fromPath: relative, toPath});
+      onFileMoved?.(node.path, toPath);
       for (const path of documents.documents.keys()) if(path===node.path || path.startsWith(`${node.path}/`)) documents.discard(path);
       setFileTabs(tabs => tabs.map(tab => tab.path === node.path || tab.path.startsWith(`${node.path}/`) ? {...tab, path: toPath + tab.path.slice(node.path.length), name: tab.path === node.path ? name.trim() : tab.name} : tab));
       await refreshWorkspaceTree(toPath);
@@ -449,6 +506,7 @@ export function GraphWorkspaceExplorer({
       if (!relative) throw new Error(translate("files.theWorkspaceRootCannotBeDeleted"));
       if ([...dirtyFilePaths].some(path => path === node.path || path.startsWith(`${node.path}/`))) throw new Error(translate("files.saveOrDiscardUnsavedChangesBeforeDeleting"));
       await workspaceAdapter.deleteNode!({...workspaceIdentity, path: relative});
+      onFileMoved?.(node.path, null);
       for (const path of documents.documents.keys()) if(path===node.path || path.startsWith(`${node.path}/`)) documents.discard(path);
       setFileTabs(tabs => tabs.filter(tab => tab.path !== node.path && !tab.path.startsWith(`${node.path}/`)));
       if (activeNode?.path === node.path || activeNode?.path.startsWith(`${node.path}/`)) setSelectedNodeId(null);
@@ -509,7 +567,10 @@ export function GraphWorkspaceExplorer({
         setFocusedLine(null);
         if ((isMobileViewport || collapsedPanel === 'viewer') && node.kind !== 'directory') {
           rememberExplorerScroll();
-          setCollapsedPanel('explorer');
+          foldTree();
+        } else if (node.kind !== 'directory' && collapsedPanel === null && narrow()) {
+          rememberExplorerScroll();
+          foldTree();
         }
       }}
       onToggle={(path) => {
@@ -528,7 +589,7 @@ export function GraphWorkspaceExplorer({
     <GraphWorkspacePreviewPane
       sourceRequest={request?.source ? request.requestId : 0}
       renderPreview={renderPreview}
-      mobileNavigation={isMobileViewport}
+      mobileNavigation={isMobileViewport && !fileTab}
       readingPositions={readingPositions}
       {...(navigation.index > 0 ? { onNavigateBack: () => navigatePreview(-1), previousFilePath: navigation.paths[navigation.index - 1] } : {})}
       {...(navigation.index < navigation.paths.length - 1 ? { onNavigateForward: () => navigatePreview(1) } : {})}
@@ -536,7 +597,7 @@ export function GraphWorkspaceExplorer({
       dirtyFilePaths={dirtyFilePaths}
       error={workspaceError}
       missingPath={missingPath}
-      fileTabs={fileTabs}
+      fileTabs={fileTab ? [] : fileTabs}
       downloadOnly={downloadOnly}
       downloadReason={downloadReason}
       {...(workspaceAdapter?.downloadNode && activeNode?.kind === 'file'
@@ -545,16 +606,16 @@ export function GraphWorkspaceExplorer({
       imageUrl={imageUrl}
       loadingMore={loadingMore}
       focusLine={focusedLine}
-      onOpenWorkspaceFile={(path) => {
+      onOpenWorkspaceFile={fileTab ? fileTab.onOpenFile : (path) => {
         // Returning to the directory ends a preview chain. A link opened from
         // that same document starts a fresh chain with its current position.
         if (selectedFilePath) setNavigation(current => current.index < 0 ? { ...current, paths: [selectedFilePath], index: 0 } : current);
         setFocusedLine(null);
-        setCollapsedPanel(isMobileViewport ? 'explorer' : null);
+        showFollowedFile();
         void focusWorkspacePath(path);
       }}
       {...(workspaceAdapter?.textRangeRead ? { onLoadMore: handleLoadMore } : {})}
-      onReturnToFiles={() => { setNavigation(current => ({ ...current, paths: [], index: -1 })); setCollapsedPanel('viewer'); }}
+      {...(fileTab || (collapsedPanel === 'explorer' && !isMobileViewport) ? {} : { onReturnToFiles: () => { setNavigation(current => ({ ...current, paths: [], index: -1 })); setCollapsedPanel('viewer'); } })}
       onCloseFileTab={handleCloseTab}
       onSelectFileTab={(path) => {
         setNavigation(current => ({ ...current, paths: [], index: -1 }));
@@ -564,7 +625,7 @@ export function GraphWorkspaceExplorer({
       resourceScopeKey={documents.source}
       canSaveDocument={Boolean(workspaceAdapter?.saveDocument)}
       onSaveAndClose={async (path) => { if (await documents.save(path)) handleCloseTab(path); }}
-      {...(collapsedPanel === 'explorer' || isMobileViewport
+      {...(fileTab ? {} : collapsedPanel === 'explorer' || isMobileViewport
         ? { onExpandExplorer: () => { setNavigation(current => ({ ...current, paths: [], index: -1 })); setCollapsedPanel(isMobileViewport ? 'viewer' : null); } }
         : {
             onCollapse: () => {
@@ -591,15 +652,41 @@ export function GraphWorkspaceExplorer({
     />
   );
 
+  // A tab of its own: the draft it holds, and what closing it does.
+  const tabPath = fileTab ? selectedFilePath : null;
+  const tabDocument = tabPath ? documents.documents.get(tabPath) : undefined;
+  const dirtyTab = Boolean(tabDocument && isProtected(tabDocument));
+  const fileTabRef = useRef(fileTab);
+  fileTabRef.current = fileTab;
+  useEffect(() => { fileTabRef.current?.onDirtyChange(dirtyTab); }, [dirtyTab]);
+  const closingTab = Boolean(fileTab?.closing);
+  useEffect(() => { if (closingTab && !dirtyTab) fileTabRef.current?.onClose(); }, [closingTab, dirtyTab]);
+
   const overlays = <>
     <input ref={fileInputRef} type="file" aria-label={translate("files.workspaceUploadFileInput")} data-testid="workspace-upload-file-input" className="hidden" onChange={event => void handleUpload(event)} />
     {showGarbageDialog && <GraphEmptyGarbageDialog files={garbageFiles} onCancel={() => setShowGarbageDialog(false)} onConfirm={() => void handleConfirmEmptyGarbage()} />}
     {createDialog}
   </>;
 
+  if (fileTab) {
+    return (
+      <div data-testid="workspace-file-tab" className="relative h-full min-h-0 w-full overflow-hidden">
+        {viewerPanel}
+        <WorkspaceDraftCloseDialog
+          name={fileTab.closing && dirtyTab ? tabPath!.split('/').pop()! : null}
+          blocked={Boolean(tabDocument && ['saving', 'unknown'].includes(tabDocument.phase))}
+          onKeep={fileTab.onKeep}
+          // Without its draft the closing tab closes (the effect above).
+          onDiscard={() => { documents.discard(tabPath!); }}
+          onSave={async () => { if (!await documents.save(tabPath!)) fileTab.onKeep(); }}
+        />
+      </div>
+    );
+  }
+
   if (minimized) {
     return (
-      <div data-testid="workspace-panel" data-minimized="true" className="relative h-full min-h-0 w-full overflow-hidden p-1">
+      <div ref={workspacePanelRef} data-testid="workspace-panel" data-minimized="true" className="relative h-full min-h-0 w-full overflow-hidden p-1">
         {explorerPanel}
         {overlays}
       </div>
@@ -609,6 +696,7 @@ export function GraphWorkspaceExplorer({
   if (renderPreview || collapsedPanel === 'explorer' || (isMobileViewport && collapsedPanel === null && activeNode?.kind === 'file')) {
     return (
       <div
+        ref={workspacePanelRef}
         data-testid="workspace-panel"
         className="relative h-full min-h-0 w-full overflow-hidden p-1"
       >
@@ -621,6 +709,7 @@ export function GraphWorkspaceExplorer({
   if (collapsedPanel === 'viewer' || isMobileViewport) {
     return (
       <div
+        ref={workspacePanelRef}
         data-testid="workspace-panel"
         className="relative h-full min-h-0 w-full overflow-hidden p-1"
       >

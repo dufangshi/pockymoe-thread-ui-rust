@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { useRevealSelectedTab, useTabScrollEdges } from './useTabScrollEdges';
 import { useTabCloseFocus } from './useTabCloseFocus';
+import { confirmWorkspaceDocumentLeave } from './graph-workspace/explorer/workspaceDocuments';
 import { TabScrollButtons } from './TabScrollButtons';
 import { WorkbenchContext } from './WorkbenchContext';
 import { homeRelativePath } from './WorkbenchPath';
@@ -94,6 +95,15 @@ export interface ThreadRowActions {
   close?: (() => void) | undefined;
 }
 
+/** A file open as a tab of its own, after its conversation's tab. */
+export interface WorkbenchFileTab {
+  key: string;
+  href: string;
+  path: string;
+  name: string;
+  /** Holds edits not saved yet. */
+  dirty?: boolean | undefined;
+}
 export interface WorkbenchThread {
   key: string;
   title: string;
@@ -110,6 +120,8 @@ export interface WorkbenchThread {
   shortcutOrder?: number;
   /** The start of a prompt written here and not sent: the row and tab say so. */
   draft?: string;
+  /** Files opened from this conversation as tabs of their own (desktop). */
+  files?: WorkbenchFileTab[] | undefined;
 }
 /** The latest notifications, those of a conversation's agent threads listed
     together under its root (titled), the rest alone. */
@@ -215,6 +227,9 @@ export interface MatterWorkbenchOptions {
       threads, in tab order), each closable; without it tabs list this workspace. */
   openTabs?: WorkbenchThread[] | undefined;
   onCloseTab?: ((rootKey: string) => void) | undefined;
+  /** The file tab being read, by key; the conversation is under it. */
+  currentFile?: string | null | undefined;
+  onCloseFile?: ((file: WorkbenchFileTab) => void) | undefined;
   onReorderOpenTabs?: ((rootKeys: string[]) => void) | undefined;
   onSearch: () => void;
   search?: ReactNode;
@@ -381,8 +396,10 @@ export function MatterWorkbench({
   }), []);
   const tabScrollEdges = useTabScrollEdges(tabsRef);
   // The open conversation's tab shows whole, with its × and agent count.
-  useRevealSelectedTab(tabsRef, tabScrollEdges, '.matter-thread-group', '[aria-current="page"]', `${o.currentKey}:${tabStrip.length}`);
-  const tabCloseFocus = useTabCloseFocus(tabsRef, '.matter-thread-group', '.matter-group-tab', tabStrip.length);
+  const currentFile = o.currentFile ?? null;
+  const stripCount = tabStrip.reduce((count, thread) => count + 1 + (thread.files?.length ?? 0), 0);
+  useRevealSelectedTab(tabsRef, tabScrollEdges, '.matter-thread-group', '[aria-current="page"]', `${currentFile ?? o.currentKey}:${stripCount}`);
+  const tabCloseFocus = useTabCloseFocus(tabsRef, '.matter-thread-group', '.matter-group-tab', stripCount);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState(false);
   const [mobile, setMobile] = useState(
@@ -390,7 +407,7 @@ export function MatterWorkbench({
       typeof window !== 'undefined' &&
       window.matchMedia('(max-width: 639px)').matches,
   );
-  useDragReorder(tabsRef, { axis: 'x', itemSelector: '.matter-thread-group', enabled: editorTabs ? Boolean(o.onReorderOpenTabs) : reorderable, onCommit: commitTabOrder,
+  useDragReorder(tabsRef, { axis: 'x', itemSelector: '.matter-thread-family, .matter-thread-group', enabled: editorTabs ? Boolean(o.onReorderOpenTabs) : reorderable, onCommit: commitTabOrder,
     outside: !mobile && editorTabs && splitThread ? tabOutside : undefined });
   useEffect(() => {
     const query = window.matchMedia('(max-width: 639px)');
@@ -734,6 +751,8 @@ export function MatterWorkbench({
     const at = groups.findIndex(group => group.root.key === rootKey);
     const active = groups[at] && (groups[at]!.root.key === o.currentKey || groups[at]!.children.some(child => child.key === o.currentKey));
     if (active) {
+      // Unsaved edits are asked about while the tab can still stay.
+      if (!confirmWorkspaceDocumentLeave()) { tabCloseFocus.forget(); return; }
       const neighbour = groups[at + 1] ?? groups[at - 1];
       if (neighbour) navigate(neighbour.root.href);
       else if (homeHref) navigate(homeHref);
@@ -859,7 +878,10 @@ export function MatterWorkbench({
     const right = roots.slice(at + 1);
     const closeMany = (keys: string[]) => {
       const current = groupThreads(tabStrip).find(group => group.root.key === o.currentKey || group.children.some(child => child.key === o.currentKey));
-      if (current && keys.includes(current.root.key)) navigate(thread.href);
+      if (current && keys.includes(current.root.key)) {
+        if (!confirmWorkspaceDocumentLeave()) return;
+        navigate(thread.href);
+      }
       for (const key of keys) o.onCloseTab?.(key);
     };
     return {
@@ -1301,7 +1323,8 @@ export function MatterWorkbench({
           <GroupedThreadTabs threads={tabStrip} currentKey={o.currentKey} openingKey={o.openingKey} onNavigate={navigate}
             onThreadMenu={o.renderThreadMenu && !mobile ? (thread, x, y, returnFocus) => openThreadMenuAt(thread, x, y, returnFocus, true) : undefined}
             onPrefetch={o.onPrefetchThread}
-            onClose={!mobile && editorTabs && o.onCloseTab ? closeTab : undefined} />
+            onClose={!mobile && editorTabs && o.onCloseTab ? closeTab : undefined}
+            {...(!mobile && o.onCloseFile ? { currentFile, onCloseFile: (file: WorkbenchFileTab) => { tabCloseFocus.remember(); o.onCloseFile?.(file); } } : {})} />
         </nav>
         <TabScrollButtons targetRef={tabsRef} edges={tabScrollEdges} />
         </div>
@@ -1331,7 +1354,7 @@ export function MatterWorkbench({
         </div>}
         {navigationFrame && sidebarHidden && <div className="matter-frame-nav">{navStrip}</div>}
         <PhoneDockContext.Provider value={dock}>
-        {navigationFrame ? children : panelOptions ? <WorkbenchContext.Provider value={true}><WorkbenchPanels options={dock ? { ...panelOptions, onPaneSwitchChange: setPaneSwitch } : panelOptions} explorer={explorer} revealExplorer={revealExplorer} toolPanel={toolPanel}>{children}</WorkbenchPanels></WorkbenchContext.Provider> : (
+        {navigationFrame ? children : panelOptions ? <WorkbenchContext.Provider value={true}><WorkbenchPanels options={dock ? { ...panelOptions, fileView: undefined, onPaneSwitchChange: setPaneSwitch } : mobile ? { ...panelOptions, fileView: undefined } : panelOptions} explorer={explorer} revealExplorer={revealExplorer} toolPanel={toolPanel}>{children}</WorkbenchPanels></WorkbenchContext.Provider> : (
         <div ref={contentRef} style={{ '--explorer-width': `${explorerWidth}px` } as CSSProperties} className={`matter-content ${explorerOpen ? 'has-explorer' : ''}`}>
           <ThreadOpeningBar active={openingActive} />
           <div className="matter-chat">

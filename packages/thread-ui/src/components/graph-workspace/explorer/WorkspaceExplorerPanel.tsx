@@ -49,6 +49,7 @@ export function WorkspaceExplorerPanel({
   liveNodes = [],
   onCollapse,
   onCollapseAll,
+  onOpenInTab,
   onCopyPath,
   onDownload,
   onRename,
@@ -382,6 +383,7 @@ export function WorkspaceExplorerPanel({
           revealRequestKey={revealRequestKey}
           scrollerRef={explorerScrollerRef}
           scrollTopRef={explorerScrollTopRef}
+          {...(onOpenInTab ? { onOpenInTab } : {})}
           {...(onCopyPath ? { onCopyPath } : {})}
           {...(onRename ? { onRename } : {})}
           {...(onDelete ? { onDelete } : {})}

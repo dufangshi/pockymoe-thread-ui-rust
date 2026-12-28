@@ -657,6 +657,22 @@ interface ThreadGraphWorkspacePanelProps {
         source: string;
         edit?: (text: string) => void;
     }) => ReactNode) | undefined;
+    /** The tree's menu opens a file as a tab beside the thread's own. */
+    onOpenInTab?: ((path: string) => void) | undefined;
+    /** A file or folder was renamed (its new path) or deleted (null) from the tree. */
+    onFileMoved?: ((from: string, to: string | null) => void) | undefined;
+    fileTab?: WorkspaceFileTabView | undefined;
+}
+/** One file in a tab of its own (docs/ui-principles.md §4): its viewer without
+    the tree or a strip of files. */
+interface WorkspaceFileTabView {
+    /** A link in the document opens as a tab of its own too. */
+    onOpenFile: (path: string) => void;
+    onDirtyChange: (dirty: boolean) => void;
+    /** The tab's × was pressed: closes at once, or asks about the draft first. */
+    closing: boolean;
+    onClose: () => void;
+    onKeep: () => void;
 }
 type WorkspaceTab = 'workspace' | 'tools' | 'guide' | 'graph' | 'extensions';
 interface ThreadGraphWorkspaceFeatures {
@@ -667,7 +683,7 @@ interface ThreadGraphWorkspaceFeatures {
     extensions?: boolean;
     defaultTab?: WorkspaceTab;
 }
-declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
+declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, onOpenInTab, onFileMoved, fileTab, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
 export { type ThreadLinkInfo as A, type WorkspaceDocumentSnapshot as B, CHANGE_LETTER as C, type DescribeThread as D, type WorkspaceSaveReceipt as E, type FileChangesLink as F, type WorkspaceTab as G, buildFileChanges as H, type InsertQuoteOptions as I, changePath as J, clipQuote as K, composeQuotedPrompt as L, createDefaultPluginContextValue as M, flashPlace as N, mergePluginState as O, type PromptAttachmentUpload as P, type QuoteNote as Q, notesAtLine as R, type SettingsSection as S, type ThreadShellControlState as T, pluginCapabilities as U, useFileChanges as V, type WorkspaceDocumentSaveInput as W, useQuoteNotes as X, useQuoteScope as Y, MemoizedThreadGraphWorkspacePanel as Z, ThreadGraphWorkspacePanel as _, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteAnnotation as q, type QuoteMenu as r, QuoteNotes as s, type QuoteScope as t, QuoteScopeContext as u, type SendPromptInput as v, type ShellSocketConnection as w, type ShellSocketHandlers as x, type SideChatQuote as y, type ThreadImageAssetVariant as z };

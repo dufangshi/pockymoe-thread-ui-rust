@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-BUPHOMRX.js";
+} from "./chunk-AFHVZCGV.js";
 import {
   Button,
   CSS_VARIABLES_SYNTAX_THEME,
@@ -63,7 +63,7 @@ import {
   useTabCloseFocus,
   useTabScrollEdges,
   workspaceFileIcon
-} from "./chunk-7JR3NOV7.js";
+} from "./chunk-46RJKOPO.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -83,7 +83,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-DGQAHPSP.js";
+} from "./chunk-YU4K5XVU.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -113,7 +113,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-KULE3U4N.js";
+} from "./chunk-PCHQYPAJ.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -10156,7 +10156,8 @@ var ALL_PAUSED = "paused";
 var PAUSED_BECAUSE = {
   stopped: "chat.queuePausedStopped",
   failed: "chat.queuePausedFailed",
-  limit: "chat.queuePausedLimit"
+  limit: "chat.queuePausedLimit",
+  interrupted: "chat.queuePausedInterrupted"
 };
 function ComposerPendingQueue({
   prompts,

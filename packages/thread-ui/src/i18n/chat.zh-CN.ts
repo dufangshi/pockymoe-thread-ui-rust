@@ -904,6 +904,7 @@ export const chatZhCN = {
   "chat.dropToAttach": "松开以添加文件",
   "chat.queuePausedStopped": {"one": "任务已停止 · {{count}} 条消息没有发出", "other": "任务已停止 · {{count}} 条消息没有发出"},
   "chat.queuePausedFailed": {"one": "任务失败了 · {{count}} 条消息没有发出", "other": "任务失败了 · {{count}} 条消息没有发出"},
+  "chat.queuePausedInterrupted": {"one": "任务中断了 · {{count}} 条消息没有发出", "other": "任务中断了 · {{count}} 条消息没有发出"},
   "chat.queuePausedLimit": {"one": "额度用完了 · {{count}} 条消息没有发出", "other": "额度用完了 · {{count}} 条消息没有发出"},
   "chat.queueUnsent": {"one": "{{count}} 条消息没有发出", "other": "{{count}} 条消息没有发出"},
   "chat.queueResumeAll": "全部发送",

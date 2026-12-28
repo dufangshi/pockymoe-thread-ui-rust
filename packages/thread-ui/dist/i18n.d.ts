@@ -6453,6 +6453,10 @@ declare const en: {
         readonly one: "Task failed · {{count}} message not sent";
         readonly other: "Task failed · {{count}} messages not sent";
     };
+    readonly "chat.queuePausedInterrupted": {
+        readonly one: "Task interrupted · {{count}} message not sent";
+        readonly other: "Task interrupted · {{count}} messages not sent";
+    };
     readonly "chat.queuePausedLimit": {
         readonly one: "Limit reached · {{count}} message not sent";
         readonly other: "Limit reached · {{count}} messages not sent";
@@ -17483,6 +17487,10 @@ declare const zhCN: {
         readonly one: "任务失败了 · {{count}} 条消息没有发出";
         readonly other: "任务失败了 · {{count}} 条消息没有发出";
     };
+    "chat.queuePausedInterrupted": {
+        readonly one: "任务中断了 · {{count}} 条消息没有发出";
+        readonly other: "任务中断了 · {{count}} 条消息没有发出";
+    };
     "chat.queuePausedLimit": {
         readonly one: "额度用完了 · {{count}} 条消息没有发出";
         readonly other: "额度用完了 · {{count}} 条消息没有发出";
@@ -25669,6 +25677,10 @@ declare const resources: {
         readonly "chat.queuePausedFailed": {
             readonly one: "Task failed · {{count}} message not sent";
             readonly other: "Task failed · {{count}} messages not sent";
+        };
+        readonly "chat.queuePausedInterrupted": {
+            readonly one: "Task interrupted · {{count}} message not sent";
+            readonly other: "Task interrupted · {{count}} messages not sent";
         };
         readonly "chat.queuePausedLimit": {
             readonly one: "Limit reached · {{count}} message not sent";
@@ -36698,6 +36710,10 @@ declare const resources: {
         "chat.queuePausedFailed": {
             readonly one: "任务失败了 · {{count}} 条消息没有发出";
             readonly other: "任务失败了 · {{count}} 条消息没有发出";
+        };
+        "chat.queuePausedInterrupted": {
+            readonly one: "任务中断了 · {{count}} 条消息没有发出";
+            readonly other: "任务中断了 · {{count}} 条消息没有发出";
         };
         "chat.queuePausedLimit": {
             readonly one: "额度用完了 · {{count}} 条消息没有发出";

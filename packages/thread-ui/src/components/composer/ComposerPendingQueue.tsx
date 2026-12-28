@@ -5,7 +5,7 @@ import { useState } from "react";
 import { confirmAsync } from "../menu/confirmAsync";
 import { parsePromptEnvelope, promptEnvelopeSummary } from "../graph-chat/PromptEnvelope";
 
-export type PausedReason = "stopped" | "failed" | "limit";
+export type PausedReason = "stopped" | "failed" | "limit" | "interrupted";
 
 interface ComposerPendingPrompt {
   id: string;
@@ -21,6 +21,7 @@ const PAUSED_BECAUSE = {
   stopped: "chat.queuePausedStopped",
   failed: "chat.queuePausedFailed",
   limit: "chat.queuePausedLimit",
+  interrupted: "chat.queuePausedInterrupted",
 } as const;
 
 /** Prompts waiting for the running turn, and above them those whose task did

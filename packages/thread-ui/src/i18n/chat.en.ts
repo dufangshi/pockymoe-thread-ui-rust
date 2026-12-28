@@ -904,6 +904,7 @@ export const chatEn = {
   "chat.dropToAttach": "Drop to attach",
   "chat.queuePausedStopped": {"one": "Task stopped · {{count}} message not sent", "other": "Task stopped · {{count}} messages not sent"},
   "chat.queuePausedFailed": {"one": "Task failed · {{count}} message not sent", "other": "Task failed · {{count}} messages not sent"},
+  "chat.queuePausedInterrupted": {"one": "Task interrupted · {{count}} message not sent", "other": "Task interrupted · {{count}} messages not sent"},
   "chat.queuePausedLimit": {"one": "Limit reached · {{count}} message not sent", "other": "Limit reached · {{count}} messages not sent"},
   "chat.queueUnsent": {"one": "{{count}} message not sent", "other": "{{count}} messages not sent"},
   "chat.queueResumeAll": "Send all",

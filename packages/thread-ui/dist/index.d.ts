@@ -309,7 +309,7 @@ declare function permissionModeOf(thread: Pick<ThreadDto, 'approvalMode' | 'sand
 /** What the mode means for this agent: each one asks about different things. */
 declare function permissionHint(mode: PermissionMode, agent: string | null | undefined): TranslationKey;
 
-type PausedReason = "stopped" | "failed" | "limit";
+type PausedReason = "stopped" | "failed" | "limit" | "interrupted";
 
 /** How the host reads a thread's context analysis, on the thread's own device. */
 interface ThreadContextInspector {

@@ -1264,6 +1264,8 @@ type ThreadEventEnvelope = {
 interface ShellEventPayloadMap {
     'shell.connected': {
         viewerId: string;
+        /** The folder the terminal is in; null or missing where the device cannot tell. */
+        cwd?: string | null;
         diagnostics?: ShellDiagnosticsDto;
     };
     'shell.status': {
@@ -1282,6 +1284,8 @@ interface ShellEventPayloadMap {
         cwdBaseName?: string;
         envPrefix?: string;
         isCommandRunning?: boolean;
+        /** The terminal's folder, sent when it changed. */
+        cwd?: string;
         ptyBytesRead?: number;
         ptyChunksRead?: number;
         replayBytes?: number;

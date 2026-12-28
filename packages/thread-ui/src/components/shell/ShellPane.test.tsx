@@ -46,11 +46,18 @@ class FakeTerminal {
   pastes: string[] = [];
   modes = { bracketedPasteMode: false };
   bufferLines = ['$ ls', 'README.md  src', '$ '];
-  buffer = { active: {
+  buffer = { onBufferChange: () => ({ dispose() {} }), active: {
+    baseY: 0,
+    cursorY: 0,
     type: 'normal' as 'normal' | 'alternate',
     viewportY: 0,
     get length() { return terminalInstances.at(-1)!.bufferLines.length; },
-    getLine: (row: number) => this.bufferLines[row] === undefined ? undefined : { isWrapped: false, translateToString: () => this.bufferLines[row]! },
+    getLine: (row: number) => this.bufferLines[row] === undefined ? undefined : {
+      isWrapped: false,
+      length: this.bufferLines[row]!.length,
+      translateToString: () => this.bufferLines[row]!,
+      getCell: (x: number) => ({ getChars: () => this.bufferLines[row]![x] ?? '', getWidth: () => 1 }),
+    },
   } };
 
   attachCustomKeyEventHandler(handler: (event: KeyboardEvent) => boolean) { this.keyHandler = handler; }
@@ -59,6 +66,13 @@ class FakeTerminal {
   clearSelection() { this.selection = ''; }
   selectAll() { this.selection = this.bufferLines.join('\n'); }
   paste(data: string) { this.pastes.push(data); }
+
+  registerLinkProvider() { return { dispose() {} }; }
+  registerMarker() { return { line: 0, dispose() {} }; }
+  scrolledTo: number[] = [];
+  scrollToLine(line: number) { this.scrolledTo.push(line); }
+  onResize() { return { dispose() {} }; }
+  focused = 0;
 
   onRender() { return {dispose() {}}; }
   onWriteParsed() { return { dispose() {} }; }
@@ -89,7 +103,7 @@ class FakeTerminal {
     this.rows = rows;
   }
 
-  focus() {}
+  focus() { this.focused += 1; }
 
   dispose() {
     this.disposed = true;
@@ -487,6 +501,76 @@ describe('ShellPane', () => {
     });
   });
 
+  describe('find', () => {
+    const key = (init: KeyboardEventInit) => new KeyboardEvent('keydown', { cancelable: true, bubbles: true, ...init });
+    const field = () => container!.querySelector<HTMLInputElement>('.terminal-find input');
+    const count = () => container!.querySelector('.terminal-find-count')?.textContent;
+    const type = (value: string) => {
+      const input = field()!;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+      flushSync(() => { input.dispatchEvent(new Event('input', { bubbles: true })); });
+    };
+    beforeEach(() => setHostPlatform('linux'));
+    afterEach(() => setHostPlatform(null));
+
+    async function openPane() {
+      const { adapter, sockets } = makeShellAdapter();
+      const view = renderShellPane({ adapter });
+      const socket = await attachShell(adapter, sockets);
+      const terminal = terminalInstances[0]!;
+      terminal.bufferLines = ['one error', 'fine', 'two errors', '$ '];
+      return { ...view, socket, terminal };
+    }
+
+    it('opens on Ctrl+F, steps through the matches from the newest, and gives focus back on Esc', async () => {
+      const { terminal, socket } = await openPane();
+      const press = key({ key: 'f', ctrlKey: true });
+      let kept = true;
+      flushSync(() => { kept = terminal.keyHandler!(press); });
+      expect(kept).toBe(false);
+      expect(press.defaultPrevented).toBe(true);
+      expect(socket.sentMessages).not.toContainEqual(expect.objectContaining({ type: 'shell.input' }));
+      expect(document.activeElement).toBe(field());
+      type('error');
+      await vi.waitFor(() => expect(count()).toBe('2/2'));
+      flushSync(() => { field()!.dispatchEvent(key({ key: 'Enter' })); });
+      expect(count()).toBe('1/2');
+      flushSync(() => { field()!.dispatchEvent(key({ key: 'Enter', shiftKey: true })); });
+      expect(count()).toBe('2/2');
+      type('nothing like it');
+      await vi.waitFor(() => expect(count()).toBe('No matches'));
+      const focused = terminal.focused;
+      flushSync(() => { field()!.dispatchEvent(key({ key: 'Escape' })); });
+      expect(field()).toBeNull();
+      expect(terminal.focused).toBe(focused + 1);
+    });
+
+    it('starts from the selected word and keeps the last search', async () => {
+      const { terminal, handleRef } = await openPane();
+      terminal.selection = 'errors';
+      flushSync(() => handleRef.current!.openFind());
+      expect(field()!.value).toBe('errors');
+      flushSync(() => { field()!.dispatchEvent(key({ key: 'Escape' })); });
+      terminal.selection = 'two\nlines';
+      flushSync(() => handleRef.current!.openFind());
+      expect(field()!.value).toBe('errors');
+    });
+
+    it('leaves Ctrl+F to full-screen programs, and to the shell on a Mac', async () => {
+      const { terminal, socket } = await openPane();
+      terminal.buffer.active.type = 'alternate';
+      flushSync(() => { terminal.keyHandler!(key({ key: 'f', ctrlKey: true })); });
+      expect(field()).toBeNull();
+      expect(socket.sentMessages).toContainEqual(expect.objectContaining({ type: 'shell.input', data: '\x06' }));
+      setHostPlatform('darwin');
+      terminal.buffer.active.type = 'normal';
+      flushSync(() => { terminal.keyHandler!(key({ key: 'f', ctrlKey: true })); });
+      expect(field()).toBeNull();
+      flushSync(() => { terminal.keyHandler!(key({ key: 'f', metaKey: true })); });
+      expect(field()).not.toBeNull();
+    });
+  });
+
   describe('clipboard', () => {
     let writeText: ReturnType<typeof vi.fn>;
     let readText: ReturnType<typeof vi.fn>;
@@ -594,7 +678,7 @@ describe('ShellPane', () => {
       const terminal = terminalInstances[0]!;
       flushSync(() => { host().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 20, clientY: 20 })); });
       const menu = container!.querySelector('[role="menu"]')!;
-      expect([...menu.querySelectorAll('[role="menuitem"]')].map(item => item.textContent)).toEqual(['Copy', 'Paste', 'Select all', 'Copy last output', 'Clear']);
+      expect([...menu.querySelectorAll('[role="menuitem"]')].map(item => item.textContent)).toEqual(['Copy', 'Paste', 'Select all', 'Find', 'Copy last output', 'Clear']);
       expect(menu.querySelector<HTMLButtonElement>('[role="menuitem"]')!.disabled).toBe(true);
       flushSync(() => { menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')[1]!.click(); });
       await flush();

@@ -895,7 +895,8 @@
 .matter-file-tab > .matter-group-tab { gap: 6px; min-width: 104px; }
 .matter-file-tab > .matter-group-tab > svg { flex: none; width: 14px; height: 14px; color: var(--theme-fg-muted); }
 .matter-file-tab > .matter-tab-close > svg[data-icon='unsaved'] { width: 9px; height: 9px; fill: currentColor; }
-.thread-ui-shell .matter-workbench .matter-file-tab[data-dirty] > .matter-tab-close { opacity: 1; }
+/* Unsaved edits: the dot keeps its own place, so it never covers the name. */
+.thread-ui-shell .matter-workbench .matter-thread-group.matter-file-tab[data-dirty]:not(#_) > .matter-tab-close { position: static; margin: 0 6px 0 -4px; transform: none; background: transparent; box-shadow: none; opacity: 1; }
 .thread-ui-shell .matter-workbench .matter-tab-close:active { background: var(--theme-hover); color: var(--theme-fg); }
 @media (hover: hover) {
   .thread-ui-shell .matter-workbench .matter-tab-close:hover { background: var(--theme-hover); color: var(--theme-fg); }

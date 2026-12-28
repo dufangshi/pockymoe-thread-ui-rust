@@ -102,6 +102,7 @@ export {
   ThreadShellPanel,
   type ThreadShellPanelHandle,
 } from './components/ThreadShellPanel';
+export type { TerminalPaths } from './components/shell/terminalLinks';
 export { SingleShellTerminal } from './components/shell/SingleShellTerminal';
 export {
   MemoizedThreadGraphWorkspacePanel,

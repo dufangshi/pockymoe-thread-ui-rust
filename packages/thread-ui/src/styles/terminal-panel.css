@@ -255,6 +255,11 @@
   .terminal-tab .terminal-status-dot { display: inline-block !important; }
   .terminal-tab-actions button { width: 32px; height: 32px; }
   .terminal-menu-item { min-height: 44px; font-size: 14px; }
+  .terminal-find { width: 340px; }
+  .terminal-find > button { width: 40px; height: 40px; }
+  /* 16px keeps a phone from zooming into the field. */
+  .terminal-panel .terminal-find input:not([type='checkbox']):not([type='radio']) { height: 40px; font-size: 16px; }
+  .terminal-pane:has(.terminal-find) > .terminal-pane-status { top: 60px; }
   .terminal-pane-sash::before { inset: 0 -10px; }
   .terminal-groups[data-orientation='vertical'] > .terminal-pane-sash::before { inset: -10px 0; }
   .terminal-tabs-sash::before { inset: 0 -10px; }
@@ -262,6 +267,48 @@
 @media (prefers-reduced-motion: reduce) {
   .terminal-pane-status.is-connecting { animation: none; opacity: 1; }
 }
+
+/* Find: a bar in the pane's corner, and marks over the matches on screen. The
+   marks are drawn over xterm's rows, in the search yellow used elsewhere. */
+.terminal-find {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 19;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 300px;
+  max-width: calc(100% - 20px);
+  padding: 3px 3px 3px 4px;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 9px;
+  color: var(--theme-fg);
+  background: var(--theme-panel);
+  box-shadow: 0 4px 14px rgb(0 0 0 / .18);
+}
+.terminal-panel .terminal-find input:not([type='checkbox']):not([type='radio']) {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+  box-shadow: none;
+  font-size: 12px;
+  color: var(--theme-fg);
+  background: transparent;
+}
+.terminal-find:has(input:focus-visible) { border-color: var(--theme-accent-solid); }
+.terminal-find-count { flex-shrink: 0; min-width: 5ch; padding: 0 4px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; color: var(--theme-fg-muted); }
+/* A lost connection still shows, below the bar. */
+.terminal-pane:has(.terminal-find) > .terminal-pane-status { top: 46px; }
+.terminal-find-marks { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+/* Printed under the text, as a marker pen would, where the text is dark. */
+.terminal-panel[data-terminal-theme='light'] .terminal-find-marks { mix-blend-mode: multiply; }
+.terminal-find-marks > span { position: absolute; border-radius: 2px; background: color-mix(in srgb, #f5c542 30%, transparent); }
+.terminal-find-marks > .is-current { background: color-mix(in srgb, #f5a623 48%, transparent); box-shadow: 0 0 0 1px #f5a623; }
 
 /* Text selection for touch screens: the terminal's lines as plain text over the
    pane, in the same font, so the phone's own selection handles and menu work. */
@@ -616,6 +663,7 @@
 .terminal-details-action.is-close {
   color: var(--theme-fg);
 }
+:root[data-theme-preset='terminal'] :is(.terminal-find, .terminal-find-marks > span),
 :root[data-theme-preset='terminal'] .terminal-details-counters,
 :root[data-theme-preset='terminal'] .terminal-details-id code {
   border-radius: 0;

@@ -2757,7 +2757,7 @@ declare const en: {
     readonly "workbench.reasoningEffort": "Reasoning effort";
     readonly "workbench.providerDefault": "Provider default";
     readonly "workbench.title": "Title";
-    readonly "workbench.optionalFallsBackToFirstPrompt": "Optional. Falls back to first prompt.";
+    readonly "workbench.titleOptional": "Title (optional)";
     readonly "workbench.creating": "Creating...";
     readonly "workbench.createThread_ea3fa3": "New thread";
     readonly "workbench.navigationCouldNotRefresh": "Navigation could not refresh.";
@@ -3194,9 +3194,6 @@ declare const en: {
     readonly "workbench.runningForHours": "running {{hours}} h {{minutes}} min";
     readonly "workbench.draftLabel": "Draft: ";
     readonly "workbench.hasUnsentDraft": "Has an unsent draft";
-    readonly "workbench.firstPrompt": "First prompt (optional)";
-    readonly "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty";
-    readonly "workbench.moreOptions": "More";
     readonly "workbench.agentNotInstalled": "Not installed";
     readonly "workbench.agentSignInFirst": "{{agent}} is not signed in.";
     readonly "workbench.agentCliMissing": "{{agent}} cannot start yet: {{command}} is not installed on this device.";
@@ -3207,10 +3204,6 @@ declare const en: {
     readonly "workbench.noAgentsOnDevice": "This device has no agents yet.";
     readonly "workbench.askDeviceOwner": "Ask the device's owner.";
     readonly "workbench.loadingModels": "Loading models…";
-    readonly "workbench.closeNewThreadTitle": "Close the new thread?";
-    readonly "workbench.closeNewThreadBody": "The prompt you wrote will be lost.";
-    readonly "workbench.closeNewThreadConfirm": "Close";
-    readonly "workbench.createAndSend": "Create and send";
     readonly "workbench.openingThread": "Opening…";
     readonly "workbench.openingThreadTitle": "Opening {{title}}…";
     readonly "workbench.sideChat": "Side chat";
@@ -13888,7 +13881,7 @@ declare const zhCN: {
     "workbench.reasoningEffort": "推理强度";
     "workbench.providerDefault": "提供商默认值";
     "workbench.title": "标题";
-    "workbench.optionalFallsBackToFirstPrompt": "可选，默认使用首条提示词。";
+    "workbench.titleOptional": "标题（可选）";
     "workbench.creating": "正在创建…";
     "workbench.createThread_ea3fa3": "新建线程";
     "workbench.navigationCouldNotRefresh": "无法刷新导航。";
@@ -14325,9 +14318,6 @@ declare const zhCN: {
     "workbench.runningForHours": "已运行 {{hours}} 小时 {{minutes}} 分钟";
     "workbench.draftLabel": "草稿：";
     "workbench.hasUnsentDraft": "有未发送的草稿";
-    "workbench.firstPrompt": "首条提示词（可选）";
-    "workbench.firstPromptPlaceholder": "写下第一条提示词，创建后立即发送；也可以留空";
-    "workbench.moreOptions": "更多";
     "workbench.agentNotInstalled": "未安装";
     "workbench.agentSignInFirst": "{{agent}} 还没有登录。";
     "workbench.agentCliMissing": "{{agent}} 还不能用：这台设备没有安装 {{command}}。";
@@ -14338,10 +14328,6 @@ declare const zhCN: {
     "workbench.noAgentsOnDevice": "这台设备还没有智能体。";
     "workbench.askDeviceOwner": "请设备的主人处理。";
     "workbench.loadingModels": "正在读取模型…";
-    "workbench.closeNewThreadTitle": "关闭新建线程？";
-    "workbench.closeNewThreadBody": "写好的提示词会丢失。";
-    "workbench.closeNewThreadConfirm": "关闭";
-    "workbench.createAndSend": "创建并发送";
     "workbench.openingThread": "正在打开…";
     "workbench.openingThreadTitle": "正在打开 {{title}}…";
     "workbench.sideChat": "侧边对话";
@@ -22176,7 +22162,7 @@ declare const resources: {
         readonly "workbench.reasoningEffort": "Reasoning effort";
         readonly "workbench.providerDefault": "Provider default";
         readonly "workbench.title": "Title";
-        readonly "workbench.optionalFallsBackToFirstPrompt": "Optional. Falls back to first prompt.";
+        readonly "workbench.titleOptional": "Title (optional)";
         readonly "workbench.creating": "Creating...";
         readonly "workbench.createThread_ea3fa3": "New thread";
         readonly "workbench.navigationCouldNotRefresh": "Navigation could not refresh.";
@@ -22613,9 +22599,6 @@ declare const resources: {
         readonly "workbench.runningForHours": "running {{hours}} h {{minutes}} min";
         readonly "workbench.draftLabel": "Draft: ";
         readonly "workbench.hasUnsentDraft": "Has an unsent draft";
-        readonly "workbench.firstPrompt": "First prompt (optional)";
-        readonly "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty";
-        readonly "workbench.moreOptions": "More";
         readonly "workbench.agentNotInstalled": "Not installed";
         readonly "workbench.agentSignInFirst": "{{agent}} is not signed in.";
         readonly "workbench.agentCliMissing": "{{agent}} cannot start yet: {{command}} is not installed on this device.";
@@ -22626,10 +22609,6 @@ declare const resources: {
         readonly "workbench.noAgentsOnDevice": "This device has no agents yet.";
         readonly "workbench.askDeviceOwner": "Ask the device's owner.";
         readonly "workbench.loadingModels": "Loading models…";
-        readonly "workbench.closeNewThreadTitle": "Close the new thread?";
-        readonly "workbench.closeNewThreadBody": "The prompt you wrote will be lost.";
-        readonly "workbench.closeNewThreadConfirm": "Close";
-        readonly "workbench.createAndSend": "Create and send";
         readonly "workbench.openingThread": "Opening…";
         readonly "workbench.openingThreadTitle": "Opening {{title}}…";
         readonly "workbench.sideChat": "Side chat";
@@ -33306,7 +33285,7 @@ declare const resources: {
         "workbench.reasoningEffort": "推理强度";
         "workbench.providerDefault": "提供商默认值";
         "workbench.title": "标题";
-        "workbench.optionalFallsBackToFirstPrompt": "可选，默认使用首条提示词。";
+        "workbench.titleOptional": "标题（可选）";
         "workbench.creating": "正在创建…";
         "workbench.createThread_ea3fa3": "新建线程";
         "workbench.navigationCouldNotRefresh": "无法刷新导航。";
@@ -33743,9 +33722,6 @@ declare const resources: {
         "workbench.runningForHours": "已运行 {{hours}} 小时 {{minutes}} 分钟";
         "workbench.draftLabel": "草稿：";
         "workbench.hasUnsentDraft": "有未发送的草稿";
-        "workbench.firstPrompt": "首条提示词（可选）";
-        "workbench.firstPromptPlaceholder": "写下第一条提示词，创建后立即发送；也可以留空";
-        "workbench.moreOptions": "更多";
         "workbench.agentNotInstalled": "未安装";
         "workbench.agentSignInFirst": "{{agent}} 还没有登录。";
         "workbench.agentCliMissing": "{{agent}} 还不能用：这台设备没有安装 {{command}}。";
@@ -33756,10 +33732,6 @@ declare const resources: {
         "workbench.noAgentsOnDevice": "这台设备还没有智能体。";
         "workbench.askDeviceOwner": "请设备的主人处理。";
         "workbench.loadingModels": "正在读取模型…";
-        "workbench.closeNewThreadTitle": "关闭新建线程？";
-        "workbench.closeNewThreadBody": "写好的提示词会丢失。";
-        "workbench.closeNewThreadConfirm": "关闭";
-        "workbench.createAndSend": "创建并发送";
         "workbench.openingThread": "正在打开…";
         "workbench.openingThreadTitle": "正在打开 {{title}}…";
         "workbench.sideChat": "侧边对话";

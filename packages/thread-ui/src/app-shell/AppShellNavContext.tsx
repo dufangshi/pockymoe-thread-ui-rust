@@ -45,6 +45,8 @@ export interface AppShellNavContextValue {
   setPhoneHand?: (hand: PhoneHand) => void;
   /** Opens the map of every thread on the account's devices. */
   openThreadMap?: () => void;
+  /** The map's binding where the host has one (the desktop client's `Mod+0`). */
+  threadMapShortcut?: string | undefined;
   showReasoningSummaries?: boolean;
   setShowReasoningSummaries?: (enabled: boolean) => void;
   sendShortcut?: ComposerSendShortcut;

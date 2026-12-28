@@ -215,6 +215,7 @@ export {
   ConversationSearchExcerpt,
   type ConversationSearchScope,
 } from './components/ConversationSearchControls';
+export { coveredByWindow, matchingCommands, matchingThreads, recentConversations, useAppCommands, useWorkbenchPalette, WorkbenchPaletteContext, type SearchMode, type WorkbenchCommand, type WorkbenchPalette } from './components/workbench/commandPalette';
 
 export type { WorkspaceDocumentSnapshot, WorkspaceDocumentSaveInput, WorkspaceSaveReceipt } from "./adapters";
 export { confirmWorkspaceDocumentLeave, getDirtyWorkspaceDocumentCount, approveWorkspaceDocumentUnloadOnce, prepareWorkspaceDocumentUnloadApproval, revokeWorkspaceDocumentUnloadApproval } from "./components/graph-workspace/explorer/workspaceDocuments";

@@ -35,6 +35,7 @@ import { homeRelativePath } from './WorkbenchPath';
 import { PathChip } from './copy/PathChip';
 import { ThreadToolsMenu } from './workbench/ThreadToolsMenu';
 import { ThreadGlanceCards, type LoadThreadGlance } from './workbench/ThreadGlance';
+import { coveredByWindow, recentConversations, useAppCommands, WorkbenchPaletteContext, type SearchMode, type WorkbenchCommand, type WorkbenchPalette } from './workbench/commandPalette';
 import { StatusMark } from './StatusMark';
 import { ThreadOpeningBar } from './ThreadOpeningIndicator';
 import { ErrorMark } from './copy/ErrorMark';
@@ -156,6 +157,8 @@ export interface WorkbenchToolPanel {
   onToggle: () => void;
   /** Needs a look. A phone's closed menu shows this on its toggle: 'waiting', 'running' or 'failed'. */
   attention?: string | undefined;
+  /** What the palette lists for it, when one button holds several views. */
+  commands?: WorkbenchCommand[] | undefined;
 }
 export interface MatterWorkbenchOptions {
   /** Optional host surface additions; absent in the browser workbench. */
@@ -218,9 +221,13 @@ export interface MatterWorkbenchOptions {
   openTabs?: WorkbenchThread[] | undefined;
   onCloseTab?: ((rootKey: string) => void) | undefined;
   onReorderOpenTabs?: ((rootKeys: string[]) => void) | undefined;
-  onSearch: () => void;
+  /** Opens `search`: for the open thread (Mod+F), or as the palette (Mod+K, the search button). */
+  onSearch: (mode?: SearchMode) => void;
   search?: ReactNode;
   searchOpen?: boolean;
+  /** For the palette's actions; left out where this reader may not. */
+  onNewThread?: (() => void) | undefined;
+  onOpenSettings?: (() => void) | undefined;
   notifications: WorkbenchNotification[];
   unreadCount: number;
   onReadNotifications: () => void;
@@ -607,25 +614,29 @@ export function MatterWorkbench({
     window.addEventListener('keydown', toggle, true);
     return () => window.removeEventListener('keydown', toggle, true);
   }, [o.terminalEnabled, navigationFrame]);
-  // Mod+F (⌘F on a Mac, Ctrl+F elsewhere; §19) opens the conversation search
-  // instead of the browser's find; a terminal, a code editor and the file tree
-  // (its own filter) keep theirs. On a Mac, Ctrl+F stays the caret key.
-  const searchKey = useRef({ open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) });
-  searchKey.current = { open: o.onSearch, available: !o.emptyWorkspace, searchOpen: Boolean(o.searchOpen) };
+  // Mod+F looks through the open thread instead of the browser's find; Mod+K
+  // opens the same field as the palette (§19). A terminal, a code editor and the
+  // file tree (its own filter) keep theirs. On a Mac, Ctrl+F and Ctrl+K stay
+  // text-editing keys. A page kept mounted out of sight does not answer.
+  const searchKey = useRef({ open: o.onSearch, find: false, palette: false });
+  searchKey.current = { open: o.onSearch, find: !o.emptyWorkspace, palette: Boolean(o.search) };
   useEffect(() => {
     if (navigationFrame) return;
-    const find = (event: KeyboardEvent) => {
-      if (!matchesModKey(event) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'f') return;
+    const search = (event: KeyboardEvent) => {
+      if (!matchesModKey(event) || event.altKey || event.shiftKey) return;
+      const key = event.key.toLowerCase();
+      const mode: SearchMode | null = key === 'f' ? 'find' : key === 'k' ? 'palette' : null;
+      if (!mode || !searchKey.current[mode]) return;
       const target = event.target instanceof Element ? event.target : null;
       if (target?.closest('.xterm, .monaco-editor, .cm-editor, [data-native-find]')) return;
-      const { open, available, searchOpen } = searchKey.current;
-      if (!available) return;
+      if (coveredByWindow(rootRef.current)) return;
       event.preventDefault();
+      searchKey.current.open(mode);
       const field = rootRef.current?.querySelector<HTMLInputElement>('.workbench-search.is-open input');
-      if (searchOpen && field) { field.focus(); field.select(); } else open();
+      if (field) { field.focus(); field.select(); }
     };
-    window.addEventListener('keydown', find, true);
-    return () => window.removeEventListener('keydown', find, true);
+    window.addEventListener('keydown', search, true);
+    return () => window.removeEventListener('keydown', search, true);
   }, []);
   const sectionsKey = `${SIDEBAR_SECTIONS_KEY}:${mobile ? 'phone' : 'desktop'}`;
   const sectionDefaults = { shortcuts: !mobile, workspace: true, recents: mobile && !openKeys.length };
@@ -1022,6 +1033,28 @@ export function MatterWorkbench({
     navigationHost!.publish({ options: o, title, homeHref, settings, newThread, actions, threadMenu, connection, deviceMonitor, explorer: null, revealExplorer: 0,
       navigationActions: { showChat, toggleExplorer: () => setExplorerOpen(open => !open), explorerOpen, chatPressed: o.panels ? !chatCovered : o.activeView === 'chat' } });
   });
+  // The palette's rows, built only while the field is open. Its actions are the
+  // rail's and the phone's own controls, so it offers nothing they do not.
+  const appCommands = useAppCommands({ onNewThread: o.onNewThread, onOpenSettings: o.onOpenSettings });
+  const palette: WorkbenchPalette | null = !o.searchOpen ? null : {
+    // The ones opened lately, then this workspace's newest, never opened yet.
+    recents: recentConversations([...o.threads, ...[...tabs].reverse()], o.currentKey),
+    threads: [...accountThreads, ...(o.openTabs ?? []).filter(tab => !accountThreads.some(thread => thread.key === tab.key))].filter(thread => thread.key !== o.currentKey),
+    commands: [
+      ...appCommands.first,
+      ...(!o.emptyWorkspace && workspaceControlsEnabled ? [{ id: 'find-in-thread', label: translate('search.findHere'), icon: <Search data-icon="search" />, shortcut: 'Mod+F', run: () => o.onSearch('find') }] : []),
+      ...(o.terminalEnabled ? [{ id: 'terminal', label: translate(o.activeView === 'shell' ? 'search.hideTerminal' : 'search.showTerminal'), icon: <Terminal data-icon="terminal" />, shortcut: 'Ctrl+`', run: () => {
+        // On a phone Files covers the terminal's place.
+        if (mobile && explorerOpen) { setExplorerOpen(false); if (o.activeView === 'shell') return; }
+        o.onViewChange('shell');
+      } }] : []),
+      ...(!o.emptyWorkspace && workspaceControlsEnabled ? [{ id: 'files', label: translate('workbench.explorer'), icon: <FolderOpen data-icon="explorer" />, run: () => setExplorerOpen(true) }] : []),
+      ...(o.toolPanels ?? []).flatMap(panel => panel.commands ?? [{ id: panel.id, label: panel.shortLabel ?? panel.label, icon: panel.icon, run: panel.onToggle }]),
+      ...appCommands.last,
+    ],
+    onNavigate: navigate,
+  };
+  const searchField = o.search ? <WorkbenchPaletteContext.Provider value={palette}>{o.search}</WorkbenchPaletteContext.Provider> : null;
   const renderNotificationGroups = (notices: WorkbenchNotification[]) => notificationGroups(notices).map(group => group.title
     ? <div key={group.key} className="matter-notification-group">
       <a className="matter-notification-root" href={group.href}
@@ -1103,7 +1136,7 @@ export function MatterWorkbench({
       </nav>}
       {dock ? <header className={`matter-topbar is-status-only ${o.searchOpen ? 'is-search-open' : ''}`}>
         <div className="matter-topbar-status">{deviceMonitor}</div>
-        {o.searchOpen && <div className="matter-topbar-search">{o.search}</div>}
+        {o.searchOpen && <div className="matter-topbar-search">{searchField}</div>}
         <span className="matter-topbar-spacer" />
         {/* Usage windows are read, rarely touched: they live in the status bar. */}
         {visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && <div className="matter-topbar-usage"><ComposerSubscriptionUsage usage={o.subscriptionUsage} model={o.subscriptionUsageModel} /></div>}
@@ -1139,11 +1172,11 @@ export function MatterWorkbench({
         <button data-action="go-forward" aria-label={translate("workbench.goForward")} onClick={() => history.forward()}>
           <ArrowRight data-icon="forward" />
         </button>
-        <div className="matter-topbar-search">{o.search ?? <button
+        <div className="matter-topbar-search">{searchField ?? <button
           className="matter-search-trigger"
           aria-label={translate("workbench.searchConversation")}
           disabled={o.emptyWorkspace}
-          onClick={o.onSearch}
+          onClick={() => o.onSearch('palette')}
         >
           <Search data-icon="search" />
           <span>{translate("workbench.searchConversation")}</span>
@@ -1288,12 +1321,12 @@ export function MatterWorkbench({
         {!mobile && sidebarHidden && navStrip}
         <div className="matter-tabs-main">
         {/* Desktop: search opens over the tabs rather than pushing them aside. */}
-        {!mobile && <div className={`matter-tabs-search ${o.searchOpen ? 'is-open' : ''}`}>{o.search ?? <button
+        {!mobile && <div className={`matter-tabs-search ${o.searchOpen ? 'is-open' : ''}`}>{searchField ?? <button
           className="matter-search-trigger"
           aria-label={translate("workbench.searchConversation")}
-          title={`${translate("workbench.searchConversation")} (${formatShortcut('Mod+F')})`}
+          title={`${translate("workbench.searchConversation")} (${formatShortcut('Mod+K')})`}
           disabled={o.emptyWorkspace}
-          onClick={o.onSearch}
+          onClick={() => o.onSearch('palette')}
         >
           <Search data-icon="search" />
           <span>{translate("workbench.searchConversation")}</span>
@@ -1441,7 +1474,7 @@ export function MatterWorkbench({
             {!o.emptyWorkspace && o.workspacePath ? <PathChip path={o.workspacePath} display={homeRelativePath(o.workspacePath)} className="matter-phone-sheet-path" /> : null}
           </div>
           <div className="matter-phone-sheet-tools">
-            {!o.emptyWorkspace && <button type="button" onClick={o.onSearch}><Search data-icon="search" /><span>{translate('workbench.searchConversation')}</span></button>}
+            {(!o.emptyWorkspace || o.search) && <button type="button" onClick={() => o.onSearch('palette')}><Search data-icon="search" /><span>{translate('workbench.searchConversation')}</span></button>}
             {!o.emptyWorkspace && <button type="button" aria-pressed={o.favorite} disabled={o.favoriteBusy} onClick={o.onToggleFavorite}><Star data-icon="shortcut" fill={o.favorite ? 'currentColor' : 'none'} /><span>{o.favorite ? translate('workbench.removeShortcut') : translate('workbench.addShortcut')}</span></button>}
             {o.toolPanels?.map(panel => <button type="button" key={panel.id} aria-label={panel.label} title={panel.tooltip ?? panel.label} aria-pressed={panel.active} onClick={() => { setMoreOpen(false); panel.onToggle(); }}>{panel.icon}<span>{panel.shortLabel ?? panel.label}</span></button>)}
             {shellNav?.setPhoneHand && <button type="button" aria-pressed={leftHanded} onClick={() => shellNav.setPhoneHand?.(leftHanded ? 'right' : 'left')}><Hand className="matter-phone-hand-icon" /><span>{translate('workbench.leftHanded')}</span></button>}

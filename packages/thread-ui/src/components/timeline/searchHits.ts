@@ -23,7 +23,13 @@ export function markSearchHits(root: HTMLElement, query: string, onFound?: (firs
     if (attempt < RETRY_DELAYS.length && root.isConnected) window.setTimeout(() => markSearchHits(root, query, onFound, attempt + 1), RETRY_DELAYS[attempt]);
     return;
   }
-  registry.set('thread-search-hit', new Highlight(...ranges));
+  const hits = new Highlight(...ranges);
+  registry.set('thread-search-hit', hits);
+  // The first message drawn as Markdown shows its plain text until the renderer
+  // has loaded. A range whose text was removed collapses: mark the new text again.
+  if (attempt < RETRY_DELAYS.length) window.setTimeout(() => {
+    if (registry.get('thread-search-hit') === hits && root.isConnected && ranges[0]!.collapsed) markSearchHits(root, query, onFound, attempt + 1);
+  }, RETRY_DELAYS[attempt]);
   onFound?.(ranges[0]!);
   // The landing scroll has already happened; the next one is the reader's.
   window.setTimeout(() => {

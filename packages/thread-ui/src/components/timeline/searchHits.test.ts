@@ -23,4 +23,19 @@ describe('markSearchHits', () => {
     expect(highlights.has('thread-search-hit')).toBe(false);
     root.remove();
   });
+
+  it('marks the text again when the renderer replaces it just after the landing', async () => {
+    const highlights = new Map<string, FakeHighlight>();
+    vi.stubGlobal('Highlight', FakeHighlight);
+    vi.stubGlobal('CSS', { highlights });
+    const root = document.createElement('div');
+    root.innerHTML = '<div>plain check</div>';
+    document.body.append(root);
+    const found = vi.fn();
+    markSearchHits(root, 'check', found);
+    root.innerHTML = '<p>drawn <b>check</b></p>';
+    await vi.waitFor(() => expect(found).toHaveBeenCalledTimes(2));
+    expect(highlights.get('thread-search-hit')?.ranges[0]?.toString()).toBe('check');
+    root.remove();
+  });
 });

@@ -6,17 +6,19 @@ export type ConversationSearchScope = 'thread' | 'workspace' | 'device';
 
 /** Where a search looks: a small menu of our own at the field's start (§3
     keyboard). The host supplies labels and permissions; it never infers access. */
-export function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal }: {
+export function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal, scopes: offered }: {
   value: ConversationSearchScope;
   onChange: (scope: ConversationSearchScope) => void;
   labels: { scope: string; thread: string; workspace: string; device: string };
   allowGlobal: boolean;
+  /** The places to offer, where they are not the usual three (a page without an open thread). */
+  scopes?: ConversationSearchScope[] | undefined;
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  const scopes: ConversationSearchScope[] = allowGlobal ? ['thread', 'workspace', 'device'] : ['thread'];
+  const scopes: ConversationSearchScope[] = offered ?? (allowGlobal ? ['thread', 'workspace', 'device'] : ['thread']);
   const name = (scope: ConversationSearchScope) => labels[scope];
   useMenuKeyboard(menu, open, (restore) => { setOpen(false); if (restore) trigger.current?.focus(); });
   useEffect(() => {

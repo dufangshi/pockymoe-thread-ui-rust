@@ -1940,12 +1940,26 @@ var searchEn = {
   "search.count": "{{count}}{{more}} matches",
   "search.more": "Next results",
   "search.previous": "Previous results",
-  "search.refine": "Showing the first 50 matches. Refine your search for more.",
+  "search.refine": "Showing the first {{count}} matches. Refine your search for more.",
   "search.localScope": "Searches saved threads on this device only.",
   "search.you": "You",
   "search.assistant": "Assistant",
   "search.title": "Title",
-  "search.localDevice": "Local device"
+  "search.localDevice": "Local device",
+  "search.recents": "Recent threads",
+  "search.actions": "Actions",
+  "search.threads": "Threads",
+  "search.messages": "Messages",
+  "search.findHere": "Find in this thread",
+  "search.showTerminal": "Open terminal",
+  "search.hideTerminal": "Hide terminal",
+  "search.toLight": "Switch to light",
+  "search.toDark": "Switch to dark",
+  "search.next": "Next (earlier)",
+  "search.prev": "Previous (later)",
+  "search.position": "{{index}} of {{count}}{{more}}",
+  "search.nothing": "No matching threads or actions.",
+  "search.palettePlaceholder": "Search threads and actions\u2026"
 };
 
 // src/i18n/tour.en.ts
@@ -9828,12 +9842,26 @@ var searchZhCN = {
   "search.count": "{{count}}{{more}} \u6761\u7ED3\u679C",
   "search.more": "\u4E0B\u4E00\u9875",
   "search.previous": "\u4E0A\u4E00\u9875",
-  "search.refine": "\u5DF2\u663E\u793A\u524D 50 \u6761\u7ED3\u679C\uFF0C\u8BF7\u7EC6\u5316\u641C\u7D22\u8BCD\u3002",
+  "search.refine": "\u5DF2\u663E\u793A\u524D {{count}} \u6761\u7ED3\u679C\uFF0C\u8BF7\u7EC6\u5316\u641C\u7D22\u8BCD\u3002",
   "search.localScope": "\u4EC5\u641C\u7D22\u6B64\u8BBE\u5907\u5DF2\u4FDD\u5B58\u7684\u7EBF\u7A0B\u3002",
   "search.you": "\u4F60",
   "search.assistant": "\u52A9\u624B",
   "search.title": "\u6807\u9898",
-  "search.localDevice": "\u672C\u5730\u8BBE\u5907"
+  "search.localDevice": "\u672C\u5730\u8BBE\u5907",
+  "search.recents": "\u6700\u8FD1\u7EBF\u7A0B",
+  "search.actions": "\u52A8\u4F5C",
+  "search.threads": "\u7EBF\u7A0B",
+  "search.messages": "\u6D88\u606F",
+  "search.findHere": "\u5728\u5F53\u524D\u7EBF\u7A0B\u4E2D\u67E5\u627E",
+  "search.showTerminal": "\u6253\u5F00\u7EC8\u7AEF",
+  "search.hideTerminal": "\u6536\u8D77\u7EC8\u7AEF",
+  "search.toLight": "\u5207\u6362\u4E3A\u6D45\u8272",
+  "search.toDark": "\u5207\u6362\u4E3A\u6DF1\u8272",
+  "search.next": "\u4E0B\u4E00\u6761\uFF08\u66F4\u65E9\uFF09",
+  "search.prev": "\u4E0A\u4E00\u6761\uFF08\u66F4\u65B0\uFF09",
+  "search.position": "\u7B2C {{index}} \u6761\uFF0C\u5171 {{count}}{{more}} \u6761",
+  "search.nothing": "\u6CA1\u6709\u5339\u914D\u7684\u7EBF\u7A0B\u6216\u52A8\u4F5C\u3002",
+  "search.palettePlaceholder": "\u641C\u7D22\u7EBF\u7A0B\u548C\u52A8\u4F5C\u2026"
 };
 
 // src/i18n/tour.zh-CN.ts

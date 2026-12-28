@@ -1,8 +1,16 @@
-import { UserRound } from 'lucide-react';
 import { translate, useI18n } from '../i18n';
-import { useId, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 
-export type SettingsSection = { id: string; label: string; description?: string; account?: boolean; content: ReactNode };
+export type SettingsSection = {
+  id: string;
+  label: string;
+  description?: string;
+  /** Where the tab's settings are kept: this browser, the account, one device (UI §15).
+   * Tabs of one group stand together; a window with a single group draws no heading. */
+  group?: SettingsGroup;
+  content: ReactNode;
+};
+export type SettingsGroup = { id: string; label: ReactNode; title?: string };
 
 export function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, scroll }: {
   sections: SettingsSection[];
@@ -56,30 +64,42 @@ export function SettingsPanels({ sections, initialId, selected: selectedId, onSe
     const tab = element.querySelector<HTMLElement>('[aria-selected="true"]');
     if (!tab) return;
     const box = element.getBoundingClientRect(), own = tab.getBoundingClientRect();
-    if (own.left < box.left) element.scrollLeft -= box.left - own.left + 16;
+    // The first tab opens with its heading in view.
+    if (tab === element.querySelector('[role="tab"]')) element.scrollLeft = 0;
+    else if (own.left < box.left) element.scrollLeft -= box.left - own.left + 16;
     else if (own.right > box.right - 44) element.scrollLeft += own.right - box.right + 52;
   }, [active?.id]);
   if (!active) return null;
+  const grouped = new Set(sections.map((section) => section.group?.id)).size > 1;
   return <div className="settings-workspace">
     <nav ref={nav} className="settings-navigation" role="tablist" aria-label={translate("settings.settingsCategories")}
       data-more-before={overflow.before || undefined} data-more-after={overflow.after > 0 || undefined}>
-      {sections.map((section, index) => <button
-        key={section.id} type="button" role="tab" id={`${scope}-${section.id}`}
-        aria-controls={`${scope}-panel`} aria-selected={active.id === section.id}
-        tabIndex={active.id === section.id ? 0 : -1}
-        onClick={() => setSelected(section.id)}
-        onKeyDown={(event) => {
-          let next = index;
-          if (['ArrowRight', 'ArrowDown'].includes(event.key)) next = (index + 1) % sections.length;
-          else if (['ArrowLeft', 'ArrowUp'].includes(event.key)) next = (index + sections.length - 1) % sections.length;
-          else if (event.key === 'Home') next = 0;
-          else if (event.key === 'End') next = sections.length - 1;
-          else return;
-          event.preventDefault();
-          setSelected(sections[next]!.id);
-          document.getElementById(`${scope}-${sections[next]!.id}`)?.focus();
-        }}
-      ><span>{section.label}</span>{section.account && <span className="settings-account-mark" title={translate('settings.accountScope')} aria-label={translate('settings.accountScope')}><UserRound size={13} aria-hidden="true" /></span>}</button>)}
+      {sections.map((section, index) => {
+        const group = grouped ? section.group : undefined;
+        const heading = group && group.id !== sections[index - 1]?.group?.id;
+        return <Fragment key={section.id}>
+          {/* Not a stop: each tab says its group as its description instead. */}
+          {heading && <span className="settings-group-label" role="presentation" id={`${scope}-group-${group.id}`} title={group.title}>{group.label}</span>}
+          <button
+            type="button" role="tab" id={`${scope}-${section.id}`}
+            aria-controls={`${scope}-panel`} aria-selected={active.id === section.id}
+            aria-describedby={group ? `${scope}-group-${group.id}` : undefined}
+            tabIndex={active.id === section.id ? 0 : -1}
+            onClick={() => setSelected(section.id)}
+            onKeyDown={(event) => {
+              let next = index;
+              if (['ArrowRight', 'ArrowDown'].includes(event.key)) next = (index + 1) % sections.length;
+              else if (['ArrowLeft', 'ArrowUp'].includes(event.key)) next = (index + sections.length - 1) % sections.length;
+              else if (event.key === 'Home') next = 0;
+              else if (event.key === 'End') next = sections.length - 1;
+              else return;
+              event.preventDefault();
+              setSelected(sections[next]!.id);
+              document.getElementById(`${scope}-${sections[next]!.id}`)?.focus();
+            }}
+          ><span>{section.label}</span></button>
+        </Fragment>;
+      })}
     </nav>
     {/* Touch reaches the hidden tabs by swiping or by this chip; keys already move with the arrows. */}
     {overflow.after > 0 && <button type="button" className="settings-navigation-more" tabIndex={-1} style={{ top: overflow.middle }}

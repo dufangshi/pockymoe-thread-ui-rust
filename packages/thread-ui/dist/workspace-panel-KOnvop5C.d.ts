@@ -436,8 +436,15 @@ type SettingsSection = {
     id: string;
     label: string;
     description?: string;
-    account?: boolean;
+    /** Where the tab's settings are kept: this browser, the account, one device (UI §15).
+     * Tabs of one group stand together; a window with a single group draws no heading. */
+    group?: SettingsGroup;
     content: ReactNode;
+};
+type SettingsGroup = {
+    id: string;
+    label: ReactNode;
+    title?: string;
 };
 declare function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, scroll }: {
     sections: SettingsSection[];
@@ -575,4 +582,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { mergePluginState as A, pluginCapabilities as B, useQuoteScope as C, type DescribeThread as D, ThreadGraphWorkspacePanel as E, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type WorkspaceDocumentSnapshot as u, type WorkspaceSaveReceipt as v, type WorkspaceTab as w, clipQuote as x, composeQuotedPrompt as y, createDefaultPluginContextValue as z };
+export { createDefaultPluginContextValue as A, mergePluginState as B, pluginCapabilities as C, type DescribeThread as D, useQuoteScope as E, ThreadGraphWorkspacePanel as F, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type SettingsGroup as p, type ShellSocketConnection as q, type ShellSocketHandlers as r, type SideChatQuote as s, type ThreadImageAssetVariant as t, type ThreadLinkInfo as u, type WorkspaceDocumentSnapshot as v, type WorkspaceSaveReceipt as w, type WorkspaceTab as x, clipQuote as y, composeQuotedPrompt as z };

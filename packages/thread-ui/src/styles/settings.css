@@ -2,7 +2,7 @@
    scrollIntoView, which pushed the header and its close button off the dialog
    and left a blank band at the bottom. Only the panel scrolls. */
 .settings-workspace { display: grid; grid-template-columns: 168px minmax(0, 1fr); min-height: 0; flex: 1; overflow: clip; color: var(--theme-fg); }
-.settings-navigation { display: flex; flex-direction: column; gap: 5px; padding: 20px 12px; border-right: 1px solid var(--theme-border); background: var(--theme-surface); overflow: auto; scrollbar-width: none; }
+.settings-navigation { display: flex; flex-direction: column; gap: 2px; padding: 16px 12px; border-right: 1px solid var(--theme-border); background: var(--theme-surface); overflow: auto; scrollbar-width: none; }
 .settings-navigation::-webkit-scrollbar { display: none; }
 .settings-navigation button { display: flex; align-items: center; min-height: 40px; padding: 9px 13px; border-radius: 9px; font-size: 13px; font-weight: 500; text-align: left; color: var(--theme-fg-muted); /* The desktop column wraps a long name ("Isolated environments"); the phone row never does. */ overflow-wrap: anywhere; transition: background .15s, color .15s; }
 .settings-navigation button:active { background: var(--theme-hover); color: var(--theme-fg); }
@@ -12,6 +12,11 @@
 .settings-navigation button[aria-selected='true'] { background: var(--theme-panel); color: var(--theme-accent-strong); box-shadow: inset 0 0 0 1px var(--theme-border), 0 2px 4px rgb(0 0 0 / 3%); }
 .settings-navigation button:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: -2px; }
 .settings-navigation-more { display: none; }
+/* Where the tabs below are kept (this browser, the account, a device): a quiet line, not a stop. */
+.settings-group-label { display: flex; flex-shrink: 0; min-width: 0; padding: 0 13px 2px; font-size: 11.5px; line-height: 1.4; color: var(--theme-fg-muted); white-space: nowrap; }
+.settings-group-label:not(:first-child) { margin-top: 13px; }
+.settings-group-label > span:first-child { flex: none; }
+.settings-group-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .settings-panel { min-width: 0; min-height: 0; padding: 26px; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; overscroll-behavior: contain; }
 .settings-panel-heading { margin-bottom: 16px; }
 .settings-panel-heading h3 { font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
@@ -116,6 +121,11 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
   .settings-workspace { display: flex; flex-direction: column; }
   .settings-navigation { flex-direction: row; flex-shrink: 0; gap: 2px; padding: 6px 10px; border-right: 0; border-bottom: 1px solid var(--theme-border); overflow-x: auto; overflow-y: hidden; }
   .settings-navigation button { flex-shrink: 0; min-height: 34px; padding: 6px 11px; font-size: 12.5px; white-space: nowrap; }
+  /* In the row a heading stands before its tabs, behind a hairline; the window's title or
+     the tab itself names the device, so the row says only 「设备」. */
+  .settings-group-label { align-items: center; padding: 0 2px 0 6px; font-size: 11px; }
+  .settings-group-label:not(:first-child) { margin: 6px 0 6px 8px; padding-left: 12px; border-left: 1px solid var(--theme-border); }
+  .settings-group-name { display: none; }
   /* Tabs past the edge fade out, and a chip says how many are left (+N). */
   .settings-workspace { position: relative; }
   .settings-navigation[data-more-after] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent calc(100% - 8px)); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent calc(100% - 8px)); }

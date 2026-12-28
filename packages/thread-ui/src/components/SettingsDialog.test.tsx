@@ -97,3 +97,15 @@ it('moves focus to the active section tab when tabs appear after an initial load
   expect(activeTab.textContent).toBe('Preferences');
   expect(document.activeElement).toBe(activeTab);
 });
+
+it('draws a heading once per group, and none for a single group', () => {
+  const browser = { id: 'browser', label: 'This browser' }, device = { id: 'device', label: 'Device' };
+  const [harnesses, preferences] = sections as [typeof sections[0], typeof sections[0]];
+  const headings = () => [...document.querySelectorAll('.settings-group-label')].map(item => item.textContent);
+  act(() => root.render(<SettingsDialog open initialId="preferences" sections={[
+    { ...preferences, group: browser }, { ...harnesses, group: device }, { ...harnesses, id: 'plugins', group: device },
+  ]} />));
+  expect(headings()).toEqual(['This browser', 'Device']);
+  act(() => root.render(<SettingsDialog open initialId="harnesses" sections={[{ ...harnesses, group: device }]} />));
+  expect(headings()).toEqual([]);
+});

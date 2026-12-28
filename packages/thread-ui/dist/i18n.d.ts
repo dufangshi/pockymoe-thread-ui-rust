@@ -3581,6 +3581,10 @@ declare const en: {
     readonly "settings.pricePending": "Awaiting price";
     readonly "settings.pricingSource": "Pricing source";
     readonly "settings.accountScope": "Account settings, shared across devices";
+    readonly "settings.groupBrowser": "This browser";
+    readonly "settings.groupAccount": "Account";
+    readonly "settings.groupDevice": "Device";
+    readonly "settings.groupDeviceName": ": {{device}}";
     readonly "settings.notificationsTab": "Notifications";
     readonly "settings.notificationsDescription": "Choose which turns notify you when they finish.";
     readonly "settings.notificationsSubscribed": "Subscribed turns";
@@ -14586,6 +14590,10 @@ declare const zhCN: {
     "settings.pricePending": "暂未定价";
     "settings.pricingSource": "价格来源";
     "settings.accountScope": "账号设置，所有设备通用";
+    "settings.groupBrowser": "这个浏览器";
+    "settings.groupAccount": "账号";
+    "settings.groupDevice": "设备";
+    "settings.groupDeviceName": "：{{device}}";
     "settings.notificationsTab": "通知";
     "settings.notificationsDescription": "选择哪些轮次结束时通知你。";
     "settings.notificationsSubscribed": "仅订阅的轮次";
@@ -22748,6 +22756,10 @@ declare const resources: {
         readonly "settings.pricePending": "Awaiting price";
         readonly "settings.pricingSource": "Pricing source";
         readonly "settings.accountScope": "Account settings, shared across devices";
+        readonly "settings.groupBrowser": "This browser";
+        readonly "settings.groupAccount": "Account";
+        readonly "settings.groupDevice": "Device";
+        readonly "settings.groupDeviceName": ": {{device}}";
         readonly "settings.notificationsTab": "Notifications";
         readonly "settings.notificationsDescription": "Choose which turns notify you when they finish.";
         readonly "settings.notificationsSubscribed": "Subscribed turns";
@@ -33752,6 +33764,10 @@ declare const resources: {
         "settings.pricePending": "暂未定价";
         "settings.pricingSource": "价格来源";
         "settings.accountScope": "账号设置，所有设备通用";
+        "settings.groupBrowser": "这个浏览器";
+        "settings.groupAccount": "账号";
+        "settings.groupDevice": "设备";
+        "settings.groupDeviceName": "：{{device}}";
         "settings.notificationsTab": "通知";
         "settings.notificationsDescription": "选择哪些轮次结束时通知你。";
         "settings.notificationsSubscribed": "仅订阅的轮次";

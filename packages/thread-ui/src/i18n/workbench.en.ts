@@ -47,6 +47,9 @@ export const workbenchEn = {
 
   "workbench.threadMapRefreshLayout": "Refresh layout",
   "workbench.waitingForYou": "Waiting for you",
+  "workbench.waitingApproval": "Approve: {{subject}}",
+  "workbench.waitingAnswer": "Answer: {{subject}}",
+  "workbench.waitingPlan": "Review the plan",
   "workbench.threadMapEarlier": "{{count}} earlier",
   "workbench.threadMapOtherWorkspaces": "{{count}} other workspaces",
   "workbench.threadMapScope": "Thread scope",

@@ -47,6 +47,9 @@ export const workbenchZhCN = {
 
   "workbench.threadMapRefreshLayout": "刷新布局",
   "workbench.waitingForYou": "等待你",
+  "workbench.waitingApproval": "等你批准：{{subject}}",
+  "workbench.waitingAnswer": "等你回答：{{subject}}",
+  "workbench.waitingPlan": "等你看计划",
   "workbench.threadMapEarlier": "较早 {{count}} 个",
   "workbench.threadMapOtherWorkspaces": "其余 {{count}} 个工作区",
   "workbench.threadMapScope": "线程范围",

@@ -431,6 +431,8 @@ interface MessageSenderDto {
     name?: string | null;
 }
 interface ThreadHistoryItemDto {
+    /** An answer the timeline places among a turn's items (`kind: 'answeredRequest'`); never sent by a device. */
+    answeredRequest?: ThreadAnsweredRequestDto;
     afterTurnId?: string | null;
     harnessSwitch?: {
         fromAgentId?: string;
@@ -451,7 +453,7 @@ interface ThreadHistoryItemDto {
     /** Set on prompts that someone other than the device owner sent. */
     sender?: MessageSenderDto | null;
     id: string;
-    kind: 'harnessSwitch' | 'userMessage' | 'agentMessage' | 'artifact' | 'image' | 'plan' | 'contextCompaction' | 'reasoning' | 'commandExecution' | 'webSearch' | 'fileRead' | 'fileChange' | 'hook' | 'agentToolCall' | 'skillToolCall' | 'toolCall' | 'other';
+    kind: 'harnessSwitch' | 'answeredRequest' | 'userMessage' | 'agentMessage' | 'artifact' | 'image' | 'plan' | 'contextCompaction' | 'reasoning' | 'commandExecution' | 'webSearch' | 'fileRead' | 'fileChange' | 'hook' | 'agentToolCall' | 'skillToolCall' | 'toolCall' | 'other';
     text: string;
     previewText?: string;
     detailText?: string | null;
@@ -718,6 +720,8 @@ interface ThreadTurnPriceEstimateDto {
     totalUsd: number;
 }
 interface ThreadTurnDto {
+    /** What people answered to the agent's requests in this turn, oldest first. */
+    answeredRequests?: ThreadAnsweredRequestDto[];
     provider?: string | null;
     agentId?: string | null;
     id: string;
@@ -794,19 +798,47 @@ interface ThreadActionRequestDto {
     questions: ThreadActionQuestionDto[];
     /** A refusal can carry words for the agent. Absent on older devices. */
     acceptsMessage?: boolean;
+    operation?: ThreadRequestOperationDto | null;
 }
-/** That a running thread waits for a person, for lists; what it asks stays in the thread. */
+/** What a running thread waits for a person about, in one line for lists: the
+    first request of `count`. Older devices send no `id` or `subject`. */
 interface ThreadPendingRequestDto {
     count: number;
     kind: ThreadActionRequestDto['kind'];
     createdAt: string;
+    id?: string | null;
+    operation?: ThreadRequestOperationDto | null;
+    subject?: string | null;
+    /** `subject` is not all of it: decide in the thread. */
+    truncated?: boolean;
 }
-interface ThreadAnsweredRequestNoteDto {
+/** What a request asks to do, where its source says so. */
+type ThreadRequestOperationDto = 'command' | 'edit' | 'read' | 'network' | 'plan' | 'tool';
+interface ThreadRequestAnswerDto {
+    question: string;
+    answers: string[];
+    /** The answer was a secret: only that there was one is kept. */
+    secret?: boolean;
+}
+/** What a person answered to an approval or a question, kept with its turn. */
+interface ThreadAnsweredRequestDto {
     id: string;
-    turnId: string | null;
-    title: string;
-    summaryLines: string[];
+    /** The timeline item the request was about. */
+    itemId?: string | null;
+    kind: ThreadActionRequestDto['kind'];
+    operation?: ThreadRequestOperationDto | null;
+    /** `dismissed`: questions left unanswered. */
+    outcome: 'allowed' | 'denied' | 'answered' | 'dismissed';
+    /** The command, file, tool or question that was decided on. */
+    subject: string;
+    /** The option that was chosen, in the harness's words. */
+    option?: string | null;
+    /** The words that went with a refusal. */
+    message?: string | null;
+    answers?: ThreadRequestAnswerDto[];
     createdAt: string;
+    /** Set when someone other than the device owner answered. */
+    sender?: MessageSenderDto | null;
 }
 interface ThreadActivityNoteDto {
     id: string;
@@ -1009,7 +1041,6 @@ interface ThreadDetailDto {
     activeSubagents?: ThreadSubagentDto[];
     /** Delegate wakes this thread registered; absent from older devices. */
     pendingWakes?: ThreadPendingWakeDto[];
-    answeredRequestNotes?: ThreadAnsweredRequestNoteDto[];
     activityNotes?: ThreadActivityNoteDto[];
     goal?: ThreadGoalDto | null;
     goalHistory?: ThreadGoalDto[];
@@ -1354,4 +1385,4 @@ type SupervisorSocketClientEnvelope = {
 /** Text can arrive as a shorter summary; operation lifecycle must still advance. */
 declare function mergeThreadHistoryItem(current: ThreadHistoryItemDto | undefined, incoming: ThreadHistoryItemDto): ThreadHistoryItemDto;
 
-export { type AgentBackendConfigFileSchemaDto, type AgentBackendDto, type AgentBackendHookCommandTemplateDto, type AgentBackendIdDto, type AgentBackendInstallationDto, type AgentBackendManagementSchemaDto, type AgentBackendMetadata, type AgentBackendToolboxActionDto, type AgentBackendToolboxItemSchemaDto, type AgentHookDto, type AgentHookErrorDto, type AgentHookEventNameDto, type AgentHookHandlerTypeDto, type AgentHookSourceDto, type AgentHookTrustStatusDto, type AgentMcpAuthStatusDto, type AgentMcpServerDto, type AgentMcpServerStatusDto, type AgentMcpToolDto, type AgentProviderCapabilitiesDto, type AgentRuntimeStatusDto, type AgentSkillDto, type AgentSkillErrorDto, type AgentSkillInterfaceDto, type AgentSkillScopeDto, type AgentSubscriptionUsageDto, type AgentSubscriptionUsageGroupDto, type AgentSubscriptionUsageWindowDto, type ApiErrorCode, type ApiErrorShape, type ApplyProviderHostConfigArchiveResultDto, type ApprovalMode, type CollaborationModeDto, type ContextInspectionCategoryDto, type ContextInspectionDetailDto, type ContextInspectionGroupDto, type ContextInspectionGroupItemDto, type ContextInspectionKindDto, type ContextInspectionPrecisionDto, type ContextInspectionSettingsDto, type ContextInspectionSnapshotDto, type CreateProviderHostConfigArchiveInput, type CreateThreadHookInput, type CreateThreadInput, type CreateWorkspaceFromGitInput, type CreateWorkspaceFromPathInput, type CreateWorkspaceInput, type ExportThreadTranscriptInput, type ForkThreadInput, type HarnessProtocolDto, type HealthDto, type ImportPluginInput, type ImportThreadInput, type InterruptTurnInput, type MessageSenderDto, type ModelOptionDto, type PluginArtifactTypeDto, type PluginCapabilitiesDto, type PluginDto, type PluginInstallDto, type PluginManifestDto, type PluginMcpServerDto, type PluginModelHintDto, type PluginRunDto, type PluginServiceDto, type PluginServiceState, type PluginStatusDto, type PluginStatusItemDto, type PluginThreadPanelDto, type PluginWebPanelDto, type PolishedReplyDto, type PromptAttachmentKindDto, type PromptAttachmentManifestEntryDto, type ProviderHostConfigArchiveDto, type ProviderHostConfigArchiveFileDto, type ProviderHostFileDto, type ProviderHostFileNameDto, type ReasoningEffortDto, type ReasoningEffortOptionDto, type RenameProviderHostConfigArchiveInput, type RespondThreadActionRequestInput, type ResumeThreadInput, type RuntimeConfigDto, type SandboxModeDto, type SendThreadPromptInput, type ShellAttachInput, type ShellCreateInput, type ShellDetachInput, type ShellDiagnosticsDto, type ShellEventEnvelope, type ShellEventPayloadMap, type ShellInputInput, type ShellResizeInput, type ShellSessionDto, type ShellStatusDto, type SupervisorConnectedEnvelope, type SupervisorPongEnvelope, type SupervisorSocketClientEnvelope, type SupervisorSocketServerEnvelope, type ThreadActionQuestionDto, type ThreadActionQuestionOptionDto, type ThreadActionRequestAnswerDto, type ThreadActionRequestDto, type ThreadActivityNoteDto, type ThreadAnsweredRequestNoteDto, type ThreadArtifactDto, type ThreadContextInspectionDto, type ThreadContextStepDto, type ThreadContextStepsDto, type ThreadContextTotalsDto, type ThreadContextUsageDto, type ThreadDetailDto, type ThreadDto, type ThreadEventEnvelope, type ThreadEventPayloadMap, type ThreadExportFormatDto, type ThreadExportPdfModeDto, type ThreadExportPdfProfileDto, type ThreadExportTurnOptionDto, type ThreadExportTurnOptionsDto, type ThreadForkResultDto, type ThreadForkTurnOptionDto, type ThreadGoalDto, type ThreadGoalStatusDto, type ThreadHistoryItemDetailDto, type ThreadHistoryItemDto, type ThreadHookTargetInput, type ThreadHooksDto, type ThreadLiveItemsDto, type ThreadLivePlanDto, type ThreadMcpServersDto, type ThreadPeerWorkDto, type ThreadPendingRequestDto, type ThreadPendingSteerDto, type ThreadPendingWakeDto, type ThreadShellStateDto, type ThreadSkillsDto, type ThreadSourceDto, type ThreadStatusDto, type ThreadSubagentDto, type ThreadTurnActivityDto, type ThreadTurnActivitySegmentDto, type ThreadTurnChangedFileDto, type ThreadTurnDto, type ThreadTurnPriceEstimateDto, type ThreadTurnPricingTierDto, type ThreadTurnTokenBreakdownDto, type ThreadTurnTokenUsageDto, type TrustThreadHookInput, type UntrustThreadHookInput, type UpdatePluginInput, type UpdateProviderHostFileInput, type UpdateShellInput, type UpdateThreadGoalInput, type UpdateThreadHookInput, type UpdateThreadInput, type UpdateThreadSettingsInput, type UpdateWorkspaceFavoriteInput, type UpdateWorkspaceInput, type UpdateWorkspaceSettingsInput, type VersionDto, type WorkspaceDto, type WorkspaceSettingsDto, type WorkspaceTreeDto, type WorkspaceTreeNodeDto, agentBackendIds, agentBackendMetadata, defaultAgentBackendId, isAgentBackendId, mergeThreadHistoryItem, normalizeAgentBackendId, truncateAutoThreadTitle };
+export { type AgentBackendConfigFileSchemaDto, type AgentBackendDto, type AgentBackendHookCommandTemplateDto, type AgentBackendIdDto, type AgentBackendInstallationDto, type AgentBackendManagementSchemaDto, type AgentBackendMetadata, type AgentBackendToolboxActionDto, type AgentBackendToolboxItemSchemaDto, type AgentHookDto, type AgentHookErrorDto, type AgentHookEventNameDto, type AgentHookHandlerTypeDto, type AgentHookSourceDto, type AgentHookTrustStatusDto, type AgentMcpAuthStatusDto, type AgentMcpServerDto, type AgentMcpServerStatusDto, type AgentMcpToolDto, type AgentProviderCapabilitiesDto, type AgentRuntimeStatusDto, type AgentSkillDto, type AgentSkillErrorDto, type AgentSkillInterfaceDto, type AgentSkillScopeDto, type AgentSubscriptionUsageDto, type AgentSubscriptionUsageGroupDto, type AgentSubscriptionUsageWindowDto, type ApiErrorCode, type ApiErrorShape, type ApplyProviderHostConfigArchiveResultDto, type ApprovalMode, type CollaborationModeDto, type ContextInspectionCategoryDto, type ContextInspectionDetailDto, type ContextInspectionGroupDto, type ContextInspectionGroupItemDto, type ContextInspectionKindDto, type ContextInspectionPrecisionDto, type ContextInspectionSettingsDto, type ContextInspectionSnapshotDto, type CreateProviderHostConfigArchiveInput, type CreateThreadHookInput, type CreateThreadInput, type CreateWorkspaceFromGitInput, type CreateWorkspaceFromPathInput, type CreateWorkspaceInput, type ExportThreadTranscriptInput, type ForkThreadInput, type HarnessProtocolDto, type HealthDto, type ImportPluginInput, type ImportThreadInput, type InterruptTurnInput, type MessageSenderDto, type ModelOptionDto, type PluginArtifactTypeDto, type PluginCapabilitiesDto, type PluginDto, type PluginInstallDto, type PluginManifestDto, type PluginMcpServerDto, type PluginModelHintDto, type PluginRunDto, type PluginServiceDto, type PluginServiceState, type PluginStatusDto, type PluginStatusItemDto, type PluginThreadPanelDto, type PluginWebPanelDto, type PolishedReplyDto, type PromptAttachmentKindDto, type PromptAttachmentManifestEntryDto, type ProviderHostConfigArchiveDto, type ProviderHostConfigArchiveFileDto, type ProviderHostFileDto, type ProviderHostFileNameDto, type ReasoningEffortDto, type ReasoningEffortOptionDto, type RenameProviderHostConfigArchiveInput, type RespondThreadActionRequestInput, type ResumeThreadInput, type RuntimeConfigDto, type SandboxModeDto, type SendThreadPromptInput, type ShellAttachInput, type ShellCreateInput, type ShellDetachInput, type ShellDiagnosticsDto, type ShellEventEnvelope, type ShellEventPayloadMap, type ShellInputInput, type ShellResizeInput, type ShellSessionDto, type ShellStatusDto, type SupervisorConnectedEnvelope, type SupervisorPongEnvelope, type SupervisorSocketClientEnvelope, type SupervisorSocketServerEnvelope, type ThreadActionQuestionDto, type ThreadActionQuestionOptionDto, type ThreadActionRequestAnswerDto, type ThreadActionRequestDto, type ThreadActivityNoteDto, type ThreadAnsweredRequestDto, type ThreadArtifactDto, type ThreadContextInspectionDto, type ThreadContextStepDto, type ThreadContextStepsDto, type ThreadContextTotalsDto, type ThreadContextUsageDto, type ThreadDetailDto, type ThreadDto, type ThreadEventEnvelope, type ThreadEventPayloadMap, type ThreadExportFormatDto, type ThreadExportPdfModeDto, type ThreadExportPdfProfileDto, type ThreadExportTurnOptionDto, type ThreadExportTurnOptionsDto, type ThreadForkResultDto, type ThreadForkTurnOptionDto, type ThreadGoalDto, type ThreadGoalStatusDto, type ThreadHistoryItemDetailDto, type ThreadHistoryItemDto, type ThreadHookTargetInput, type ThreadHooksDto, type ThreadLiveItemsDto, type ThreadLivePlanDto, type ThreadMcpServersDto, type ThreadPeerWorkDto, type ThreadPendingRequestDto, type ThreadPendingSteerDto, type ThreadPendingWakeDto, type ThreadRequestAnswerDto, type ThreadRequestOperationDto, type ThreadShellStateDto, type ThreadSkillsDto, type ThreadSourceDto, type ThreadStatusDto, type ThreadSubagentDto, type ThreadTurnActivityDto, type ThreadTurnActivitySegmentDto, type ThreadTurnChangedFileDto, type ThreadTurnDto, type ThreadTurnPriceEstimateDto, type ThreadTurnPricingTierDto, type ThreadTurnTokenBreakdownDto, type ThreadTurnTokenUsageDto, type TrustThreadHookInput, type UntrustThreadHookInput, type UpdatePluginInput, type UpdateProviderHostFileInput, type UpdateShellInput, type UpdateThreadGoalInput, type UpdateThreadHookInput, type UpdateThreadInput, type UpdateThreadSettingsInput, type UpdateWorkspaceFavoriteInput, type UpdateWorkspaceInput, type UpdateWorkspaceSettingsInput, type VersionDto, type WorkspaceDto, type WorkspaceSettingsDto, type WorkspaceTreeDto, type WorkspaceTreeNodeDto, agentBackendIds, agentBackendMetadata, defaultAgentBackendId, isAgentBackendId, mergeThreadHistoryItem, normalizeAgentBackendId, truncateAutoThreadTitle };

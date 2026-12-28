@@ -1,7 +1,6 @@
 import type {
   ThreadActionRequestDto,
   ThreadActivityNoteDto,
-  ThreadAnsweredRequestNoteDto,
 } from '@pockymoe/shared';
 
 import type { TimelineTurn } from './timelineItems';
@@ -11,22 +10,14 @@ type TurnAnchor = {
   startedAt: string;
 };
 
-export type RequestEntryAnchor =
-  | {
-      kind: 'note';
-      id: string;
-      createdAt: string;
-      note: ThreadAnsweredRequestNoteDto;
-    }
-  | {
-      kind: 'request';
-      id: string;
-      createdAt: string;
-      request: ThreadActionRequestDto;
-    };
+export interface RequestEntryAnchor {
+  kind: 'request';
+  id: string;
+  createdAt: string;
+  request: ThreadActionRequestDto;
+}
 
 export interface RequestEntryAnchors {
-  notesByTurnId: Map<string, ThreadAnsweredRequestNoteDto[]>;
   pendingRequestsByTurnId: Map<string, ThreadActionRequestDto[]>;
   beforeTurnId: Map<string, RequestEntryAnchor[]>;
   trailing: RequestEntryAnchor[];
@@ -75,29 +66,17 @@ function firstTurnAtOrAfter(turnSequence: TurnAnchor[], createdAt: string) {
 }
 
 export function buildRequestEntryAnchors({
-  answeredRequestNotes,
   pendingRequests,
   visibleTurns,
   optimisticTurn,
 }: {
-  answeredRequestNotes: ThreadAnsweredRequestNoteDto[];
   pendingRequests: ThreadActionRequestDto[];
   visibleTurns: TimelineTurn[];
   optimisticTurn: TimelineTurn | null;
 }): RequestEntryAnchors {
   const visibleTurnIds = new Set(visibleTurns.map((turn) => turn.id));
-  const notesByTurnId = new Map<string, ThreadAnsweredRequestNoteDto[]>();
   const pendingRequestsByTurnId = new Map<string, ThreadActionRequestDto[]>();
-  const unanchoredAnsweredNotes: ThreadAnsweredRequestNoteDto[] = [];
   const unanchoredPendingRequests: ThreadActionRequestDto[] = [];
-
-  for (const note of answeredRequestNotes) {
-    if (note.turnId && visibleTurnIds.has(note.turnId)) {
-      addToMapList(notesByTurnId, note.turnId, note);
-    } else {
-      unanchoredAnsweredNotes.push(note);
-    }
-  }
 
   for (const request of pendingRequests) {
     if (request.turnId && visibleTurnIds.has(request.turnId)) {
@@ -110,20 +89,12 @@ export function buildRequestEntryAnchors({
   const turnSequence = buildTurnSequence(visibleTurns, optimisticTurn);
   const beforeTurnId = new Map<string, RequestEntryAnchor[]>();
   const trailing: RequestEntryAnchor[] = [];
-  const entries: RequestEntryAnchor[] = [
-    ...unanchoredAnsweredNotes.map((note) => ({
-      kind: 'note' as const,
-      id: note.id,
-      createdAt: note.createdAt ?? '',
-      note,
-    })),
-    ...unanchoredPendingRequests.map((request) => ({
-      kind: 'request' as const,
-      id: request.id,
-      createdAt: request.createdAt,
-      request,
-    })),
-  ].sort((left, right) => left.createdAt.localeCompare(right.createdAt));
+  const entries: RequestEntryAnchor[] = unanchoredPendingRequests.map((request) => ({
+    kind: 'request' as const,
+    id: request.id,
+    createdAt: request.createdAt,
+    request,
+  })).sort((left, right) => left.createdAt.localeCompare(right.createdAt));
 
   for (const entry of entries) {
     const anchor = firstTurnAtOrAfter(turnSequence, entry.createdAt);
@@ -135,7 +106,6 @@ export function buildRequestEntryAnchors({
   }
 
   return {
-    notesByTurnId,
     pendingRequestsByTurnId,
     beforeTurnId,
     trailing,

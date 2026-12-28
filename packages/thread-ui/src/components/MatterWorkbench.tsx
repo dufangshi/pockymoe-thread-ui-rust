@@ -49,7 +49,9 @@ import {
   visibleSubscriptionWindows,
   type SubscriptionUsageModel,
 } from './composer/ComposerSubscriptionUsage';
-import type { AgentSubscriptionUsageDto } from '@pockymoe/shared';
+import type { AgentSubscriptionUsageDto, ThreadPendingRequestDto } from '@pockymoe/shared';
+import { decidableInList, waitingLine } from './requests/waitingFor';
+import { NoticeAnswer, type AnswerFromList } from './workbench/NoticeAnswer';
 import { useAppShellNav } from '../app-shell/AppShellNavContext';
 import { formatShortcut, matchesModKey } from './shortcuts';
 
@@ -108,6 +110,8 @@ export interface WorkbenchThread {
   shortcutOrder?: number;
   /** The start of a prompt written here and not sent: the row and tab say so. */
   draft?: string;
+  /** What it waits for the reader about, while its status is `waiting`. */
+  waitingFor?: ThreadPendingRequestDto | null;
 }
 /** The latest notifications, those of a conversation's agent threads listed
     together under its root (titled), the rest alone. */
@@ -138,6 +142,7 @@ export interface WorkbenchNotification {
   rootHref?: string;
   /** How the turn ended: a completed one is marked like an unread thread. */
   status?: 'waiting' | 'unread' | 'failed' | 'interrupted';
+  waitingFor?: ThreadPendingRequestDto | null;
   /** Not about a thread, so no thread status mark: someone joined a project one of your devices is attached to
       (`projectMember`), or an org assigned you a sandbox whose setup you finish (`sandboxSetup`). */
   kind?: 'projectMember' | 'sandboxSetup';
@@ -220,6 +225,8 @@ export interface MatterWorkbenchOptions {
   notifications: WorkbenchNotification[];
   unreadCount: number;
   onReadNotifications: () => void;
+  /** Lets the bell allow or deny a plain command itself. */
+  onAnswerRequest?: AnswerFromList | undefined;
   /** Optional site-wide inbox trigger rendered next to the notification bell. */
   inboxSlot?: ReactNode;
   /** A thread's menu: its ⋯ button in a row, or, with `context`, the same menu
@@ -794,7 +801,8 @@ export function MatterWorkbench({
   // above the notices; a notice of the same request would only repeat it.
   const waitingNotices: WorkbenchNotification[] = runningThreads.filter(thread => thread.status === 'waiting').map(thread => {
     const root = thread.rootKey && thread.rootKey !== thread.key ? threadByKey.get(thread.rootKey) : undefined;
-    return { id: `waiting:${thread.key}`, title: thread.title, href: thread.href, occurredAt: '', status: 'waiting', threadKey: thread.key,
+    return { id: `waiting:${thread.key}`, title: thread.title, href: thread.href, occurredAt: '', status: 'waiting', threadKey: thread.key, waitingFor: thread.waitingFor ?? null,
+      ...(thread.waitingFor ? { summary: waitingLine(thread.waitingFor) } : {}),
       ...(root ? { rootKey: root.key, rootTitle: root.title, rootHref: root.href } : {}) };
   });
   const pastNotices = o.notifications.filter(n => !(n.status === 'waiting' && waitingNotices.some(notice => notice.threadKey === n.threadKey)));
@@ -889,7 +897,9 @@ export function MatterWorkbench({
   );
   const renderNotification = (n: WorkbenchNotification) => {
     const isOpening = Boolean(o.openingKey && n.threadKey === o.openingKey);
-    return (
+    const answer = n.threadKey && n.waitingFor && o.onAnswerRequest && decidableInList(n.waitingFor)
+      ? <NoticeAnswer key={n.waitingFor.id} threadKey={n.threadKey} requestId={n.waitingFor.id} onAnswer={o.onAnswerRequest} /> : null;
+    const row = (
     <a
       key={n.id}
       href={n.href}
@@ -909,10 +919,12 @@ export function MatterWorkbench({
       <span>
         {n.title}
         {n.summary && <p className="matter-notification-summary">{n.summary}</p>}
-        <small>{n.occurredAt ? new Date(n.occurredAt).toLocaleString(getLocale()) : translate('workbench.waitingForYou')}</small>
+        {/* A waiting thread's summary already says that it waits. */}
+        {n.occurredAt || !n.summary ? <small>{n.occurredAt ? new Date(n.occurredAt).toLocaleString(getLocale()) : translate('workbench.waitingForYou')}</small> : null}
       </span>
     </a>
     );
+    return answer ? <div key={n.id} className="matter-notification-entry">{row}{answer}</div> : row;
   };
   // A conversation's agent threads open under its row from a small toggle in it.
   const [agentsOpen, setAgentsOpen] = useState<Record<string, boolean>>({});
@@ -931,7 +943,9 @@ export function MatterWorkbench({
   }, [agentsOpen]);
   const renderThread = (thread: WorkbenchThread, activity = threadGroupActivity(thread), agents?: { total: number; running: number; open: boolean }, onClose?: () => void, place?: string) => {
     const isOpening = Boolean(o.openingKey && thread.key === o.openingKey);
-    const meta = thread.draft && thread.key !== o.currentKey ? { draft: true, text: thread.draft }
+    // What it waits for comes before everything else the line could say.
+    const waiting = activity.status === 'waiting' && thread.waitingFor ? waitingLine(thread.waitingFor) : null;
+    const meta = waiting ? { draft: false, text: waiting } : thread.draft && thread.key !== o.currentKey ? { draft: true, text: thread.draft }
       : thread.subtitle && thread.subtitle !== place ? { draft: false, text: thread.subtitle } : null;
     // The phone's open-thread sheet keeps the quick close beside the ⋯ menu;
     // desktop tabs already have their own close affordance, and a host without
@@ -978,7 +992,7 @@ export function MatterWorkbench({
             The agent-thread count sits at the end of this second line, never on
             the title's: an invisible copy of it holds its room here, and the
             real button (a sibling, since a link cannot hold one) lies over it. */}
-        {meta || agents ? <small className={meta?.draft ? 'matter-thread-draft' : undefined}>
+        {meta || agents ? <small className={waiting ? 'matter-thread-waiting' : meta?.draft ? 'matter-thread-draft' : undefined} title={waiting ?? undefined}>
           {meta?.draft && <b>{translate('workbench.draftLabel')}</b>}{meta && <span className="matter-thread-meta">{meta.text}</span>}
           {agents && <span className="matter-agent-ghost" aria-hidden="true"><Bot /><span>{agents.total}</span><ChevronRight /></span>}
         </small> : null}
@@ -1002,9 +1016,12 @@ export function MatterWorkbench({
     );
   };
   const renderThreadGroups = (threads: WorkbenchThread[], reorder = false, onClose?: (rootKey: string) => void, place?: string) => groupThreads(threads).map(({ root, children }) => {
+    // Folded, the conversation's row speaks for the agent thread that waits.
+    const asking = root.waitingFor ? undefined : children.find(child => child.status === 'waiting' && child.waitingFor);
+    const shownRoot = asking ? { ...root, waitingFor: asking.waitingFor } : root;
     const open = agentsOpen[root.key] ?? children.some(child => child.key === o.currentKey);
     return <div key={root.key} className="matter-thread-group-entry" data-reorder-key={reorder ? root.key : undefined}>
-      {renderThread(root, threadGroupActivity(root, children), children.length > 0 ? { ...agentThreadCounts(children), open } : undefined, onClose ? () => onClose(root.key) : undefined, place)}
+      {renderThread(shownRoot, threadGroupActivity(root, children), children.length > 0 ? { ...agentThreadCounts(children), open } : undefined, onClose ? () => onClose(root.key) : undefined, place)}
       {children.length > 0 && open && <div className="matter-agent-children" role="group" aria-label={translate('workbench.agentThreads_187f89', { value1: root.title })}>
         {children.map(child => renderThread(child, undefined, undefined, undefined, place))}
       </div>}

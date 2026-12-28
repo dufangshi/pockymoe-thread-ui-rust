@@ -8,7 +8,6 @@ import { MessageSquare } from 'lucide-react';
 import type {
   ThreadActionRequestDto,
   ThreadActivityNoteDto,
-  ThreadAnsweredRequestNoteDto,
   ThreadHistoryItemDetailDto,
   ThreadHistoryItemDto,
   ThreadPendingSteerDto,
@@ -29,6 +28,8 @@ import {
   parseHookPromptText,
   type TimelineTurn,
 } from './timeline/timelineItems';
+import { AnsweredRequest } from './requests/AnsweredRequest';
+import { answerItems } from './requests/answeredRequests';
 import {
   buildActivityNoteAnchors,
   buildRequestEntryAnchors,
@@ -112,7 +113,6 @@ export interface ThreadTimelineProps {
   loadingEarlier?: boolean;
   onLoadEarlier?: () => void;
   ephemeralUserNote?: string | null;
-  answeredRequestNotes?: ThreadAnsweredRequestNoteDto[];
   activityNotes?: ThreadActivityNoteDto[];
   pendingSteers?: ThreadPendingSteerDto[];
   optimisticSteers?: Array<{
@@ -347,7 +347,6 @@ function ThreadTimelineComponent({
   loadingEarlier = false,
   onLoadEarlier,
   ephemeralUserNote = null,
-  answeredRequestNotes = [],
   activityNotes = [],
   optimisticSteers = [],
   optimisticTurn = null,
@@ -504,7 +503,6 @@ function ThreadTimelineComponent({
       livePlan,
       liveItems,
       optimisticTurn,
-      answeredRequestNotes,
       activityNotes,
       ephemeralUserNote,
       bottomSpacer,
@@ -933,12 +931,11 @@ function ThreadTimelineComponent({
   const requestEntryAnchors = useMemo(
     () =>
       buildRequestEntryAnchors({
-        answeredRequestNotes,
         pendingRequests,
         visibleTurns,
         optimisticTurn,
       }),
-    [answeredRequestNotes, optimisticTurn, pendingRequests, visibleTurns],
+    [optimisticTurn, pendingRequests, visibleTurns],
   );
   const activityNoteAnchors = useMemo(
     () =>
@@ -1028,12 +1025,12 @@ function ThreadTimelineComponent({
     // steer reads before the work it asked for, not after all of it. The wake
     // prompt the system wrote is never shown.
     const outsideReply = !expanded && reply && reply.id !== omitAgentId ? reply : null;
-    const prompts = expanded ? [] : wakeAddedPrompts(peerTurn, rowLiveItems);
+    const prompts = expanded ? [] : [...wakeAddedPrompts(peerTurn, rowLiveItems), ...answerItems(turn.answeredRequests)];
     const envelopeId = peerTurn.items.find(isWakeEnvelope)?.id ?? '';
     return <PeerWorkGroup key={`${effectiveStateKey ?? ''}:${turn.id}`} turn={peerTurn} context={context} expanded={expanded}
       loading={loadingTurnDetailIds.has(turn.id)} error={turnDetailErrors[turn.id]}
       onToggle={() => handleToggleCollapse(turn, !expanded)} scrollRootRef={scrollContainerRef} reply={outsideReply}
-      prompts={prompts} renderPrompt={(item) => (
+      prompts={prompts} renderPrompt={(item) => item.answeredRequest ? <AnsweredRequest record={item.answeredRequest} alone /> : (
         // Same item and "added while it worked" mark as a turn's later prompt.
         <TurnPromptContext.Provider value={{ firstPromptId: envelopeId, error: null, turnId: turn.id }}>
           <CompactMessageItem threadId={threadId} item={item as ThreadHistoryItemDto & { kind: 'userMessage' }} scrollRootRef={scrollContainerRef}
@@ -1041,9 +1038,6 @@ function ThreadTimelineComponent({
         </TurnPromptContext.Provider>
       )}>
       {renderWorkTurn(turn, visibleTurns.indexOf(turn), [], true, outsideReply?.id ?? omitAgentId, new Set(prompts.map(item => item.id)))}
-      {(requestEntryAnchors.notesByTurnId.get(turn.id)?.length) ? <RequestEntrySectionForTurn
-        notes={requestEntryAnchors.notesByTurnId.get(turn.id) ?? []} requests={[]}
-        respondingRequestId={respondingRequestId} onRespondToRequest={onRespondToRequest ?? undefined} /> : null}
     </PeerWorkGroup>;
 
   };
@@ -1121,9 +1115,9 @@ function ThreadTimelineComponent({
         nestedPeerWork={nested}
         omitAgentId={omitAgentId}
         omitItemIds={omitItemIds}
-        {...(continuations.length ? { peerWorkPrompts: continuations.flatMap(continuation => wakeAddedPrompts(
+        {...(continuations.length ? { peerWorkPrompts: continuations.flatMap(continuation => [...wakeAddedPrompts(
           { items: loadedTurnDetails[continuation.id]?.items ?? continuation.items },
-          liveItemsTargetTurnId === continuation.id ? liveItems?.items : null)) } : {})}
+          liveItemsTargetTurnId === continuation.id ? liveItems?.items : null), ...answerItems(continuation.answeredRequests)]) } : {})}
         {...(adapter ? { adapter } : {})}
         turn={displayTurn}
         revealTarget={searchTarget?.turnId === displayTurn.id ? searchTarget : undefined}
@@ -1261,7 +1255,7 @@ function ThreadTimelineComponent({
                     {(requestEntryAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? <RequestEntrySection
                       entries={requestEntryAnchors.beforeTurnId.get(child.id) ?? []} respondingRequestId={respondingRequestId} onRespondToRequest={onRespondToRequest ?? undefined} /> : null}
                     {(requestEntryAnchors.pendingRequestsByTurnId.get(child.id)?.length ?? 0) > 0 ? <RequestEntrySectionForTurn
-                      notes={[]} requests={requestEntryAnchors.pendingRequestsByTurnId.get(child.id) ?? []} respondingRequestId={respondingRequestId} onRespondToRequest={onRespondToRequest ?? undefined} /> : null}
+                      requests={requestEntryAnchors.pendingRequestsByTurnId.get(child.id) ?? []} respondingRequestId={respondingRequestId} onRespondToRequest={onRespondToRequest ?? undefined} /> : null}
                     {(activityNoteAnchors.afterTurnId.get(child.id)?.length ?? 0) > 0 ? <ActivityNoteSection
                       notes={activityNoteAnchors.afterTurnId.get(child.id) ?? []} onOpenThread={onOpenThread} onOpenLinkedThread={openLinkedThread} /> : null}
                   </div>)}
@@ -1272,9 +1266,8 @@ function ThreadTimelineComponent({
                       onOpenLinkedThread={openLinkedThread}
                     />
                   ) : null}
-                  {(requestEntryAnchors.notesByTurnId.get(turn.id)?.length || requestEntryAnchors.pendingRequestsByTurnId.get(turn.id)?.length) ? (
+                  {requestEntryAnchors.pendingRequestsByTurnId.get(turn.id)?.length ? (
                     <RequestEntrySectionForTurn
-                      notes={requestEntryAnchors.notesByTurnId.get(turn.id) ?? []}
                       requests={requestEntryAnchors.pendingRequestsByTurnId.get(turn.id) ?? []}
                       respondingRequestId={respondingRequestId}
                       onRespondToRequest={onRespondToRequest ?? undefined}

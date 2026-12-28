@@ -8,6 +8,8 @@ export interface RequestDraft {
   custom: Record<string, string>;
   /** What to tell the agent with a refusal; null while that field is closed. */
   words: string | null;
+  /** Which question is shown, when they are asked one at a time. */
+  step?: number;
 }
 
 const EMPTY: RequestDraft = { picked: {}, custom: {}, words: null };

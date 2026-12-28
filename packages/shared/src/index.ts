@@ -537,6 +537,8 @@ export interface MessageSenderDto {
 }
 
 export interface ThreadHistoryItemDto {
+  /** An answer the timeline places among a turn's items (`kind: 'answeredRequest'`); never sent by a device. */
+  answeredRequest?: ThreadAnsweredRequestDto;
   afterTurnId?: string | null;
   harnessSwitch?: { fromAgentId?: string; fromModel?: string; fromHarnessProtocol?: HarnessProtocolDto; agentId?: string; model?: string; harnessProtocol?: HarnessProtocolDto; turns: number };
   /** Set when storage cleanup removed this command's output or this edit's diff. */
@@ -551,6 +553,7 @@ export interface ThreadHistoryItemDto {
   id: string;
   kind:
     | 'harnessSwitch'
+    | 'answeredRequest'
   | 'userMessage'
     | 'agentMessage'
     | 'artifact'
@@ -842,6 +845,8 @@ export interface ThreadTurnPriceEstimateDto {
 }
 
 export interface ThreadTurnDto {
+  /** What people answered to the agent's requests in this turn, oldest first. */
+  answeredRequests?: ThreadAnsweredRequestDto[];
   provider?: string | null;
   agentId?: string | null;
   id: string;
@@ -924,21 +929,51 @@ export interface ThreadActionRequestDto {
   questions: ThreadActionQuestionDto[];
   /** A refusal can carry words for the agent. Absent on older devices. */
   acceptsMessage?: boolean;
+  operation?: ThreadRequestOperationDto | null;
 }
 
-/** That a running thread waits for a person, for lists; what it asks stays in the thread. */
+/** What a running thread waits for a person about, in one line for lists: the
+    first request of `count`. Older devices send no `id` or `subject`. */
 export interface ThreadPendingRequestDto {
   count: number;
   kind: ThreadActionRequestDto['kind'];
   createdAt: string;
+  id?: string | null;
+  operation?: ThreadRequestOperationDto | null;
+  subject?: string | null;
+  /** `subject` is not all of it: decide in the thread. */
+  truncated?: boolean;
 }
 
-export interface ThreadAnsweredRequestNoteDto {
+/** What a request asks to do, where its source says so. */
+export type ThreadRequestOperationDto = 'command' | 'edit' | 'read' | 'network' | 'plan' | 'tool';
+
+export interface ThreadRequestAnswerDto {
+  question: string;
+  answers: string[];
+  /** The answer was a secret: only that there was one is kept. */
+  secret?: boolean;
+}
+
+/** What a person answered to an approval or a question, kept with its turn. */
+export interface ThreadAnsweredRequestDto {
   id: string;
-  turnId: string | null;
-  title: string;
-  summaryLines: string[];
+  /** The timeline item the request was about. */
+  itemId?: string | null;
+  kind: ThreadActionRequestDto['kind'];
+  operation?: ThreadRequestOperationDto | null;
+  /** `dismissed`: questions left unanswered. */
+  outcome: 'allowed' | 'denied' | 'answered' | 'dismissed';
+  /** The command, file, tool or question that was decided on. */
+  subject: string;
+  /** The option that was chosen, in the harness's words. */
+  option?: string | null;
+  /** The words that went with a refusal. */
+  message?: string | null;
+  answers?: ThreadRequestAnswerDto[];
   createdAt: string;
+  /** Set when someone other than the device owner answered. */
+  sender?: MessageSenderDto | null;
 }
 
 export interface ThreadActivityNoteDto {
@@ -1192,7 +1227,6 @@ export interface ThreadDetailDto {
   activeSubagents?: ThreadSubagentDto[];
   /** Delegate wakes this thread registered; absent from older devices. */
   pendingWakes?: ThreadPendingWakeDto[];
-  answeredRequestNotes?: ThreadAnsweredRequestNoteDto[];
   activityNotes?: ThreadActivityNoteDto[];
   goal?: ThreadGoalDto | null;
   goalHistory?: ThreadGoalDto[];

@@ -1,4 +1,6 @@
 import { useAwaitingReader } from '../requests/awaitingReader';
+import { AnsweredRequest } from '../requests/AnsweredRequest';
+import { AnsweredRequestsContext, answerItems, isOperationApproval, withAnsweredRequests } from '../requests/answeredRequests';
 import { translate, useI18n } from '../../i18n';
 import { formatDurationSeconds } from './durationFormatting';
 import {
@@ -82,6 +84,7 @@ import {
   useThreadReadingStateKey,
 } from './readingStateContext';
 
+const NO_ANSWERS: NonNullable<TimelineTurn['answeredRequests']> = [];
 const FILE_PARTS = new Set(['edits', 'added', 'removed']);
 /** A finished turn's narration before its answer opens on about this much. */
 const NARRATION_PREVIEW_CHARS = 240;
@@ -166,6 +169,7 @@ export const HistoryItemRow = memo(function HistoryItemRow({
   const { locale: i18nLocale } = useI18n();
   const shellNav = useAppShellNav();
   if (item.kind === 'reasoning' && !shellNav?.showReasoningSummaries) return null;
+  if (item.answeredRequest) return <AnsweredRequest record={item.answeredRequest} alone />;
   if (isCompactChatItem(item.kind)) {
     return (
       <CompactMessageItem
@@ -424,7 +428,7 @@ interface ThreadTurnRowProps {
   omitItemIds?: ReadonlySet<string> | undefined;
   /** Prompts the reader sent into this task's wake turns: a folded task lists
       them under its work line, like prompts added to a turn while it worked. */
-  peerWorkPrompts?: Array<ThreadHistoryItemDto & { kind: 'userMessage' }> | undefined;
+  peerWorkPrompts?: ThreadHistoryItemDto[] | undefined;
   revealTarget?: { itemId: string; key: number } | undefined;
   threadId: string | undefined;
   adapter?: ThreadTimelineAdapter | undefined;
@@ -596,7 +600,9 @@ function collapsedSummaryMessages(entries: TimelineHistoryEntry[], active: boole
     }
 
     return (
-      entry.item.kind !== 'userMessage' && entry.item.id !== summaryAgent?.id
+      entry.item.kind !== 'userMessage' && entry.item.id !== summaryAgent?.id &&
+      // The reader's answers stay in sight when the turn folds.
+      !(entry.item.answeredRequest && !isOperationApproval(entry.item.answeredRequest))
     );
   });
 
@@ -709,8 +715,8 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     [failedWith, firstPromptId, forkReplyId, turn.id],
   );
   const groupedItems = useMemo(
-    () => groupTimelineHistoryItems(preparedItems),
-    [preparedItems],
+    () => groupTimelineHistoryItems(withAnsweredRequests(preparedItems, turn.answeredRequests, { allLoaded: !turn.hasDeferredItems && !turn.earlierItemCount, ended: isTerminalTurnStatus(turn.status) })),
+    [preparedItems, turn.answeredRequests, turn.hasDeferredItems, turn.earlierItemCount, turn.status],
   );
   const autoOpenLatestToolDetails =
     activeForRendering;
@@ -926,7 +932,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   }, [activeForRendering, mergedItems, visibleSummaryAgent?.id]);
   const answerSections = useMemo(() =>
     groupedItems.some(entry => entry.kind === 'item' && isSubstantiveAnswer(entry.item) && (entry.item.id !== visibleSummaryAgent?.id || Array.from(entry.item.text.trim()).length >= 300))
-      ? groupAnswerSections(groupedItems.filter(entry => entry.kind !== 'item' || entry.item.kind !== 'userMessage'), visibleSummaryAgent?.id) : null,
+      ? groupAnswerSections(groupedItems.filter(entry => entry.kind !== 'item' || (entry.item.kind !== 'userMessage' && entry.item.kind !== 'answeredRequest')), visibleSummaryAgent?.id) : null,
     [groupedItems, visibleSummaryAgent?.id]);
 
   const activityCounts = useMemo(() => turnActivity(turn, mergedItems), [turn, mergedItems]);
@@ -1077,11 +1083,15 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   // worked sit below it when folded, so opening or folding the turn never moves
   // what is above the line.
   const leadingPrompts = leadingUserCount < 0 ? collapsedSummary.users.length : leadingUserCount;
-  const renderPrompt = (item: (typeof collapsedSummary.users)[number]) => (
+  // What the reader said while the turn worked, in the order it was said.
+  const saidWhileWorking = [...collapsedSummary.users.slice(leadingPrompts), ...answerItems(turn.answeredRequests), ...(peerWorkPrompts ?? [])]
+    .map((item, index) => ({ item, index, at: Date.parse(item.createdAt ?? '') }))
+    .sort((a, b) => (a.at - b.at) || (a.index - b.index)).map(({ item }) => item);
+  const renderPrompt = (item: ThreadHistoryItemDto) => item.answeredRequest ? <AnsweredRequest key={item.id} record={item.answeredRequest} alone /> : (
     <CompactMessageItem
       key={item.id}
       threadId={threadId}
-      item={item}
+      item={item as ThreadHistoryItemDto & { kind: 'userMessage' }}
       scrollRootRef={scrollRootRef}
       timeTitle={item.createdAt ? formatLongTimestamp(item.createdAt) : turnTimeTitle}
       {...(onBeforeMessageResize ? { onBeforeMessageResize } : {})}
@@ -1118,7 +1128,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             {interruptedLabel}
             {workParts.length
               ? <ActivitySummary parts={workParts} />
-              : fileParts.length ? null : <span className="thread-execution-step-count">{stepCount + peerWorkSteps} {translate("chat.steps")}</span>}
+              : fileParts.length || stepCount + peerWorkSteps === 0 ? null : <span className="thread-execution-step-count">{stepCount + peerWorkSteps} {translate("chat.steps")}</span>}
           </button>
           {interruptedMark}
           {fileToggleNode}
@@ -1133,7 +1143,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
           />
         </div>
         {changedFilesNode}
-        {effectiveCollapsed ? [...collapsedSummary.users.slice(leadingPrompts), ...(peerWorkPrompts ?? [])].map(renderPrompt) : null}
+        {effectiveCollapsed ? saidWhileWorking.map(renderPrompt) : null}
         {/* The work: folded into the line above when the turn ends, unfolded on request. */}
         <Collapse open={!effectiveCollapsed}>
           {story ? (
@@ -1242,13 +1252,14 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       </TurnBody>
   );
 
-  if (nestedPeerWork) return <MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
+  if (nestedPeerWork) return <AnsweredRequestsContext.Provider value={turn.answeredRequests ?? NO_ANSWERS}><MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <div className="thread-peer-execution">{historyNode}{liveHookPromptNode}{liveOutputNode}
       {turn.error ? <ErrorMark message={describeTurnError(turn.error).message} detail={describeTurnError(turn.error).detail ?? undefined} announce={false} /> : null}
     </div>
-  </MessageExpansionScope>;
+  </MessageExpansionScope></AnsweredRequestsContext.Provider>;
 
   return (
+    <AnsweredRequestsContext.Provider value={turn.answeredRequests ?? NO_ANSWERS}>
     <MessagePreviewContext.Provider value={narrationPreview}>
     <MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
     <TurnPromptContext.Provider value={promptContext}>
@@ -1272,6 +1283,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     </TurnPromptContext.Provider>
     </MessageExpansionScope>
     </MessagePreviewContext.Provider>
+    </AnsweredRequestsContext.Provider>
   );
 });
 

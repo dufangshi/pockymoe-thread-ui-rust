@@ -261,3 +261,4 @@ export type { PromptQuote } from './components/composer/promptQuotes';
 export { clipQuote, composeQuotedPrompt } from './components/composer/promptQuotes';
 export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';
+export { pendingRequestOf } from './components/requests/waitingFor';

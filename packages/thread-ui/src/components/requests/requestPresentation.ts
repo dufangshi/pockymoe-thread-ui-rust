@@ -25,6 +25,7 @@ const ACP_KIND = /^(?:(execute|edit|delete|move|read|fetch|search|think|switch m
 export function requestTopic(request: ThreadActionRequestDto, item?: ThreadHistoryItemDto | null): RequestTopic {
   if (request.kind === 'planDecision' || /^(approve plan|implement this plan\?)$/i.test(request.title.trim())) return 'plan';
   if (request.kind === 'requestUserInput') return 'question';
+  if (request.operation && request.operation !== 'tool') return request.operation;
   if (/^network: /m.test(request.description ?? '')) return 'network';
   if (item?.kind === 'commandExecution') return 'command';
   if (item?.kind === 'fileChange') return 'edit';
@@ -57,7 +58,8 @@ export function requestReason(request: ThreadActionRequestDto): string | null {
   return [request.title, ...request.questions.map((question) => question.question)].some((said) => said.trim() === rest) ? null : rest;
 }
 
-export type OptionTone = 'once' | 'always' | 'reject';
+/** `other`: its source does not say, and its words are new to us. */
+export type OptionTone = 'once' | 'always' | 'reject' | 'other';
 
 /** What choosing an option does; its source says so in the option's description. */
 export function optionTone(option: RequestOption, index: number): OptionTone {
@@ -66,7 +68,9 @@ export function optionTone(option: RequestOption, index: number): OptionTone {
   if (kind === 'allow always') return 'always';
   if (kind === 'allow once') return 'once';
   if (/^(no\b|reject|deny|cancel|decline)/i.test(option.label.trim())) return 'reject';
-  return index === 0 ? 'once' : 'always';
+  if (index === 0) return 'once';
+  const label = option.label.trim();
+  return /\b(?:always|don't ask again|for this session|in the future)\b/i.test(label) || LABELS.some(([pattern]) => pattern.test(label)) ? 'always' : 'other';
 }
 
 /** Codex's "No, and tell Codex what to do differently" stops the turn and
@@ -88,7 +92,7 @@ const LABELS: Array<[RegExp, TranslationKey]> = [
   [/^yes, and don't ask again for commands that start with `(.+)`$/i, 'chat.optionCommandPrefix'],
   [/^yes, and don't ask again for `(.+)` commands$/i, 'chat.optionCommandNamed'],
   [/^yes, and don't ask again for similar commands$/i, 'chat.optionSimilarCommands'],
-  [/^yes, and don't ask again for (\S+)$/i, 'chat.optionTool'],
+  [/^yes, and don't ask again for (.+)$/i, 'chat.optionTool'],
   [/^yes, allow all edits during this session$/i, 'chat.optionEditsSession'],
   [/^yes, (?:and always allow access to|allow reading from) (.+)$/i, 'chat.optionAccess'],
   [/^yes, and allow this host for this conversation$/i, 'chat.optionHostSession'],

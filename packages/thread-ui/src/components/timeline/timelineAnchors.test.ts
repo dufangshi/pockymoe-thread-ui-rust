@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import type {
   ThreadActionRequestDto,
   ThreadActivityNoteDto,
-  ThreadAnsweredRequestNoteDto,
 } from '@pockymoe/shared';
 import type { TimelineTurn } from './timelineItems';
 import {
@@ -18,20 +17,6 @@ function turn(id: string, startedAt: string | null): TimelineTurn {
     status: 'completed',
     error: null,
     items: [],
-  };
-}
-
-function answeredNote(
-  id: string,
-  createdAt: string,
-  turnId: string | null = null,
-): ThreadAnsweredRequestNoteDto {
-  return {
-    id,
-    turnId,
-    title: id,
-    summaryLines: [id],
-    createdAt,
   };
 }
 
@@ -69,20 +54,14 @@ function activity(
 describe('timeline anchor utilities', () => {
   it('keeps request entries with visible turn ids grouped after those turns', () => {
     const anchors = buildRequestEntryAnchors({
-      answeredRequestNotes: [
-        answeredNote('note-visible', '2026-01-01T10:01:00.000Z', 'turn-1'),
-        answeredNote('note-hidden', '2026-01-01T09:00:00.000Z', 'hidden'),
-      ],
       pendingRequests: [
+        request('request-hidden', '2026-01-01T09:00:00.000Z', 'hidden'),
         request('request-visible', '2026-01-01T10:02:00.000Z', 'turn-1'),
       ],
       visibleTurns: [turn('turn-1', '2026-01-01T10:00:00.000Z')],
       optimisticTurn: null,
     });
 
-    expect(anchors.notesByTurnId.get('turn-1')?.map((note) => note.id)).toEqual([
-      'note-visible',
-    ]);
     expect(
       anchors.pendingRequestsByTurnId
         .get('turn-1')
@@ -90,16 +69,14 @@ describe('timeline anchor utilities', () => {
     ).toEqual(['request-visible']);
     expect(
       anchors.beforeTurnId.get('turn-1')?.map((entry) => entry.id),
-    ).toEqual(['note-hidden']);
+    ).toEqual(['request-hidden']);
   });
 
   it('anchors unassigned request entries before the next chronological visible turn', () => {
     const anchors = buildRequestEntryAnchors({
-      answeredRequestNotes: [
-        answeredNote('later-note', '2026-01-01T12:00:00.000Z'),
-        answeredNote('before-second', '2026-01-01T10:30:00.000Z'),
-      ],
       pendingRequests: [
+        request('later', '2026-01-01T12:00:00.000Z'),
+        request('before-second', '2026-01-01T10:30:00.000Z'),
         request('before-first', '2026-01-01T09:30:00.000Z'),
       ],
       visibleTurns: [
@@ -115,15 +92,12 @@ describe('timeline anchor utilities', () => {
     expect(
       anchors.beforeTurnId.get('turn-2')?.map((entry) => entry.id),
     ).toEqual(['before-second']);
-    expect(anchors.trailing.map((entry) => entry.id)).toEqual(['later-note']);
+    expect(anchors.trailing.map((entry) => entry.id)).toEqual(['later']);
   });
 
   it('uses optimistic turns as chronological anchors for request entries', () => {
     const anchors = buildRequestEntryAnchors({
-      answeredRequestNotes: [
-        answeredNote('before-optimistic', '2026-01-01T11:30:00.000Z'),
-      ],
-      pendingRequests: [],
+      pendingRequests: [request('before-optimistic', '2026-01-01T11:30:00.000Z')],
       visibleTurns: [turn('turn-1', '2026-01-01T10:00:00.000Z')],
       optimisticTurn: turn('optimistic', '2026-01-01T12:00:00.000Z'),
     });

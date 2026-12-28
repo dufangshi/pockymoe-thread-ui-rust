@@ -3,7 +3,6 @@ import { translate, useI18n } from '../../i18n';
 import type {
   ThreadActionRequestDto,
   ThreadActivityNoteDto,
-  ThreadAnsweredRequestNoteDto,
 } from '@pockymoe/shared';
 import {
   formatLongTimestamp,
@@ -13,31 +12,6 @@ import { PendingRequestCard, type RespondToRequest } from '../requests/PendingRe
 import type { RequestEntryAnchor } from './timelineAnchors';
 
 export { PendingRequestCard };
-
-export function AnsweredRequestNote({
-  note,
-}: {
-  note: ThreadAnsweredRequestNoteDto;
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return (
-    <div className="timeline-note-card w-full rounded-2xl border px-3 py-2.5">
-      <p className="timeline-meta-text text-[11px] uppercase tracking-[0.2em]">
-        {note.title}
-      </p>
-      <div className="mt-1 space-y-1">
-        {note.summaryLines.map((line, index) => (
-          <p
-            key={`${note.id}-${index}`}
-            className="timeline-primary-text text-[13px] leading-5"
-          >
-            {translate("chat.youSelected")} {line}
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function ActivityNoteCard({
   note,
@@ -143,48 +117,34 @@ export function RequestEntrySection({
 
   return (
     <div className="thread-graph-message-section space-y-3 px-3 py-4 sm:px-5">
-      {entries.map((entry) =>
-        entry.kind === 'note' ? (
-          <AnsweredRequestNote key={entry.id} note={entry.note} />
-        ) : (
-          <PendingRequestCard
-            key={entry.id}
-            request={entry.request}
-            busy={respondingRequestId === entry.request.id}
-            onRespond={onRespondToRequest}
-          />
-        ),
-      )}
+      {entries.map((entry) => (
+        <PendingRequestCard
+          key={entry.id}
+          request={entry.request}
+          busy={respondingRequestId === entry.request.id}
+          onRespond={onRespondToRequest}
+        />
+      ))}
     </div>
   );
 }
 
 export function RequestEntrySectionForTurn({
-  notes,
   requests,
   respondingRequestId,
   onRespondToRequest,
 }: {
-  notes: ThreadAnsweredRequestNoteDto[];
   requests: ThreadActionRequestDto[];
   respondingRequestId?: string | null | undefined;
   onRespondToRequest?: RespondToRequest | undefined;
 }) {
   const { locale: i18nLocale } = useI18n();
-  const entries: RequestEntryAnchor[] = [
-    ...notes.map((note) => ({
-      kind: 'note' as const,
-      id: note.id,
-      createdAt: note.createdAt ?? '',
-      note,
-    })),
-    ...requests.map((request) => ({
-      kind: 'request' as const,
-      id: request.id,
-      createdAt: request.createdAt,
-      request,
-    })),
-  ].sort((left, right) => left.createdAt.localeCompare(right.createdAt));
+  const entries: RequestEntryAnchor[] = requests.map((request) => ({
+    kind: 'request' as const,
+    id: request.id,
+    createdAt: request.createdAt,
+    request,
+  })).sort((left, right) => left.createdAt.localeCompare(right.createdAt));
 
   return (
     <RequestEntrySection
@@ -234,8 +194,6 @@ export function ActivityRequestEntrySection({
               onOpenThread={onOpenThread}
               onOpenLinkedThread={onOpenLinkedThread}
             />
-          ) : entry.kind === 'note' ? (
-            <AnsweredRequestNote key={entry.id} note={entry.note} />
           ) : (
             <PendingRequestCard
               key={entry.id}

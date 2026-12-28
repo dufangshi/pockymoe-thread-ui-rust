@@ -1,5 +1,7 @@
 import { StatusMark } from '../StatusMark';
 import { isAwaited, useAwaitingReader } from '../requests/awaitingReader';
+import { AnsweredRequest } from '../requests/AnsweredRequest';
+import { useItemApprovals } from '../requests/answeredRequests';
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BellRing, ChevronRight, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
@@ -388,6 +390,7 @@ function OperationRow({ item, defaultOpen = false, path, trailing }: { item: Thr
   const status = rowStatus(item);
   const awaiting = useAwaitingReader();
   const waits = status === 'running' && isAwaited(awaiting, item.id);
+  const approvals = useItemApprovals(item.id);
   const open = chosen ?? (defaultOpen && !(awaiting.asksFirst && item.kind === 'fileChange' && status === 'running'));
   const title = rowTitle(item, actions?.workspaceRoot);
   const titleRef = useRef<HTMLSpanElement | null>(null);
@@ -410,6 +413,7 @@ function OperationRow({ item, defaultOpen = false, path, trailing }: { item: Thr
         {item.kind === 'commandExecution' && title.full ? <CopyCommand text={title.full} /> : null}
         {trailing}
       </div>
+      {approvals.map((record) => <AnsweredRequest key={record.id} record={record} />)}
       <Collapse open={open}><RowDetail item={item} title={title} titleClipped={titleClipped} {...(path ? { path } : {})} /></Collapse>
     </div>
   );

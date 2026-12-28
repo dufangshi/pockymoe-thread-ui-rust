@@ -2113,6 +2113,24 @@
 /* A prompt written in a thread and not sent: a pencil on its tab and the draft's
    start in its sidebar row (docs/ui-principles.md §4, unsaved input is visible). */
 .thread-ui-shell .matter-tab-draft { flex: none; width: 12px; height: 12px; margin-left: 2px; color: var(--theme-accent-strong, var(--theme-accent)); }
+.thread-ui-shell .matter-thread-waiting > .matter-thread-meta { color: var(--theme-fg-soft); }
+/* A waiting command in the bell: its row opens the thread, its two answers sit under it. */
+.matter-notification-entry { border-bottom: 1px solid var(--theme-border); }
+.matter-notification-entry > a { display: flex; align-items: center; gap: 12px; padding: 14px 14px 6px; border-bottom: 0; }
+.matter-notification-group .matter-notification-entry { border-bottom: 0; }
+.matter-notification-answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 14px 12px; font-size: 12.5px; }
+.matter-notification-answer > span { display: inline-flex; align-items: center; margin-right: auto; color: var(--status-danger-fg, #d76363); }
+.matter-notification-answer > button { min-height: 28px; box-sizing: border-box; padding: 4px 12px; border: 1px solid var(--theme-border-strong, var(--theme-border)); border-radius: 8px; background: var(--theme-surface); color: var(--theme-fg); font: inherit; font-weight: 500; cursor: pointer; }
+.matter-notification-answer > button.is-primary { border-color: var(--theme-accent-solid); background: var(--theme-accent-solid); color: var(--theme-accent-solid-fg); }
+.matter-notification-answer > button:active { background: var(--theme-hover); }
+.matter-notification-answer > button.is-primary:active { background: var(--theme-accent-solid-hover); }
+.matter-notification-answer > button:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 2px; }
+.matter-notification-answer > button:disabled { cursor: default; opacity: .5; }
+@media (hover: hover) {
+  .matter-notification-answer > button:not(:disabled):hover { background: var(--theme-hover); }
+  .matter-notification-answer > button.is-primary:not(:disabled):hover { background: var(--theme-accent-solid-hover); }
+}
+@media (max-width: 639px) { .matter-notification-answer > button { flex: 1 1 0; min-height: 44px; } }
 .thread-ui-shell .matter-thread-draft { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-ui-shell .matter-thread-draft > b { margin-right: 3px; font-weight: 600; color: var(--theme-accent-strong, var(--theme-accent)); }
 

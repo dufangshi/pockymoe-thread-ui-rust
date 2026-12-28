@@ -36,7 +36,14 @@ function show(value: ThreadActionRequestDto, props: Partial<PendingRequestCardPr
   act(() => root.render(<PendingRequestCard key={shown.id} request={shown} onRespond={onRespond} {...props} />));
   return { id: shown.id, onRespond };
 }
-const labels = () => [...host.querySelectorAll('.request-card-actions button')].map((entry) => entry.textContent);
+/** The buttons themselves; the farther-reaching answers are in `ways()`. */
+const labels = () => [...host.querySelectorAll('.request-card-actions button:not([aria-haspopup]):not([role])')].map((entry) => entry.textContent);
+const moreWays = () => host.querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]');
+async function ways() {
+  if (!moreWays()) return [];
+  if (!host.querySelector('[role="menu"]')) await act(async () => { moreWays()!.click(); });
+  return [...host.querySelectorAll('[role="menuitem"]')].map((entry) => entry.textContent);
+}
 const button = (label: string) => [...host.querySelectorAll('button')].find((entry) => entry.textContent === label);
 const press = async (label: string) => { await act(async () => { button(label)!.click(); }); };
 const option = (label: string) => [...host.querySelectorAll<HTMLLabelElement>('.request-card-option')].find((entry) => entry.querySelector('b')!.textContent!.startsWith(label))!;
@@ -55,7 +62,9 @@ describe('an approval', () => {
     expect(host.querySelector('h3')!.textContent).toBe('Run this command?');
     expect(host.querySelector('.request-card-command')!.textContent).toBe('cargo test --all');
     expect(host.querySelector('.request-card-reason')).toBeNull();
-    expect(labels()).toEqual(['Allow once', 'Always allow', 'Deny']);
+    // The lasting permission is one step away from the quick yes.
+    expect(labels()).toEqual(['Allow once', 'Deny']);
+    expect(await ways()).toEqual(['Always allow']);
     await press('Always allow');
     expect(onRespond).toHaveBeenCalledWith(id, { answers: { permission: { answers: ['Always allow'] } } });
   });
@@ -75,23 +84,59 @@ describe('an approval', () => {
 
   it.each([
     ['native Codex command', ['Yes, proceed', 'Yes, and don\'t ask again for commands that start with `git add`', 'No, continue without running it', 'No, and tell Codex what to do differently'],
-      ['Allow once', 'Always allow commands starting with git add', 'Deny, let it continue', 'Deny and explain…']],
-    ['native Claude tool', ['Yes', 'Yes, and don\'t ask again for Bash(cargo test:*)', 'No'], ['Allow once', 'Yes, and don\'t ask again for Bash(cargo test:*)', 'Deny']],
-    ['native Claude plan', ['Yes, manually approve edits', 'Yes, and auto-accept edits', 'No, keep planning'], ['Start, ask before each edit', 'Start, accept edits automatically', 'Keep planning']],
-    ['ACP Claude plan', ['Yes, and manually approve edits', 'No, keep planning'], ['Start, ask before each edit', 'Keep planning']],
-    ['wording nobody has seen', ['Implement', 'Revise'], ['Implement', 'Revise']],
-  ])('names the choices of %s plainly and sends the harness its own words', async (_name, sent, shown) => {
+      ['Allow once', 'Deny, let it continue'], ['Always allow commands starting with git add', 'Deny and explain…'], 'No, continue without running it'],
+    ['native Claude tool', ['Yes', 'Yes, and don\'t ask again for Bash(cargo test:*)', 'No'], ['Allow once', 'Deny'], ['Always allow Bash(cargo test:*)']],
+    ['native Claude plan', ['Yes, manually approve edits', 'Yes, and auto-accept edits', 'No, keep planning'], ['Start, ask before each edit', 'Keep planning'], ['Start, accept edits automatically']],
+    ['ACP Claude plan', ['Yes, and manually approve edits', 'No, keep planning'], ['Start, ask before each edit', 'Keep planning'], []],
+    ['wording nobody has seen', ['Implement', 'Revise'], ['Implement', 'Revise'], []],
+  ])('names the choices of %s plainly and sends the harness its own words', async (_name, sent, shown, menu, refusal: string = sent.at(-1)!) => {
     const { id, onRespond } = show(request('permissionRequest', permission('Run cargo test', sent)));
     expect(labels()).toEqual(shown);
+    expect(await ways()).toEqual(menu);
     await press(shown.at(-1)!);
-    expect(onRespond).toHaveBeenCalledWith(id, { answers: { permission: { answers: [sent.at(-1)] } } });
+    expect(onRespond).toHaveBeenCalledWith(id, { answers: { permission: { answers: [refusal] } } });
   });
 
-  it('says the choices in the reader\'s language', () => {
+  it('asks once more before a command that cannot be taken back', async () => {
+    const { id, onRespond } = show(request('permissionRequest', permission('git push --force origin main', acpOptions), { operation: 'command', acceptsMessage: true }));
+    expect(host.querySelector('.request-card-danger')!.textContent).toBe('This throws away changes that may exist nowhere else.');
+    await press('Allow once');
+    const dialog = document.querySelector('[role="alertdialog"], [role="dialog"]')!;
+    expect(dialog.textContent).toContain('git push --force origin main');
+    expect(onRespond).not.toHaveBeenCalled();
+    await act(async () => { [...dialog.querySelectorAll('button')].find((entry) => entry.textContent === 'Allow once')!.click(); });
+    expect(onRespond).toHaveBeenCalledWith(id, { answers: { permission: { answers: ['Allow once'] } } });
+    // Refusing needs no second question.
+    await press('Deny');
+    expect(document.querySelector('[role="alertdialog"], [role="dialog"]')).toBeNull();
+    expect(onRespond).toHaveBeenLastCalledWith(id, { answers: { permission: { answers: ['Reject'] } } });
+  });
+
+  it('offers a plan one way to start, the others in a menu, and what to change', async () => {
+    const { id, onRespond } = show(request('permissionRequest', permission('Ready?', ['Yes, manually approve edits', 'Yes, and auto-accept edits', 'No, keep planning']), { operation: 'plan', acceptsMessage: true }));
+    expect(labels()).toEqual(['Start, ask before each edit', 'Say what to change…']);
+    expect(await ways()).toEqual(['Start, accept edits automatically', 'Keep planning']);
+    await press('Keep planning');
+    expect(onRespond).toHaveBeenCalledWith(id, { answers: { permission: { answers: ['No, keep planning'] } } });
+  });
+
+  it('starts a long change on its first lines', async () => {
+    const lines = Array.from({ length: 30 }, (_, index) => `+line ${index + 1}`);
+    const item: ThreadHistoryItemDto = { id: 'x', kind: 'fileChange', text: 'a.ts', detailText: `--- a.ts\n+++ a.ts\n@@ -0,0 +1,30 @@\n${lines.join('\n')}` };
+    show(request('permissionRequest', permission('Edit a.ts', acpOptions)), { item });
+    const text = () => host.querySelector('.request-card-diff')!.textContent!;
+    expect(text()).toContain('line 12');
+    expect(text()).not.toContain('line 13');
+    await act(async () => { host.querySelector<HTMLButtonElement>('.request-card-more')!.click(); });
+    expect(text()).toContain('line 30');
+  });
+
+  it('says the choices in the reader\'s language', async () => {
     act(() => setLocale('zh-CN', false));
     show(request('permissionRequest', permission('cargo test', acpOptions), { description: 'execute: cargo test' }));
     expect(host.querySelector('h3')!.textContent).toBe('要运行这条命令吗？');
-    expect(labels()).toEqual(['允许一次', '始终允许', '拒绝']);
+    expect(labels()).toEqual(['允许一次', '拒绝']);
+    expect(await ways()).toEqual(['始终允许']);
   });
 
   it('shows the change an edit would make', () => {
@@ -152,7 +197,7 @@ describe('an answer on its way', () => {
       .mockImplementationOnce(() => new Promise((_, reject) => { fail = reject; })).mockResolvedValue(undefined);
     const { id } = show(request('permissionRequest', permission('ls', acpOptions)), { onRespond });
     await press('Allow once');
-    expect(labels()).toEqual(['Submitting...', 'Always allow', 'Deny']);
+    expect(labels()).toEqual(['Submitting...', 'Deny']);
     expect([...host.querySelectorAll('.request-card-actions button')].every((entry) => (entry as HTMLButtonElement).disabled)).toBe(true);
     await press('Deny');
     expect(onRespond).toHaveBeenCalledTimes(1);
@@ -201,18 +246,49 @@ describe('a question', () => {
     expect(many.onRespond).toHaveBeenCalledWith(many.id, { answers: { limit: { answers: ['55k (Recommended)', '50k', 'and docs'] } } });
   });
 
-  it('waits for the required questions only, and says how far along it is', async () => {
-    const { id, onRespond } = show(request('requestUserInput', [
-      choice({ isOther: false }),
-      { id: 'publish', header: 'Publish', question: 'Publish it?', isOther: false, isSecret: false, options: [{ label: 'Yes', description: '' }, { label: 'No', description: '' }] },
-      { id: 'note', header: 'Note', question: 'Anything else?', isOther: true, isSecret: false, optional: true, options: null },
-    ]));
+  const publish: Questions[number] = { id: 'publish', header: 'Publish', question: 'Publish it?', isOther: false, isSecret: false, options: [{ label: 'Yes', description: '' }, { label: 'No', description: '' }] };
+  const note: Questions[number] = { id: 'note', header: 'Note', question: 'Anything else?', isOther: true, isSecret: false, optional: true, options: null };
+
+  it('waits for the required questions, and says how far along it is', async () => {
+    const { id, onRespond } = show(request('requestUserInput', [choice({ isOther: false }), publish]));
     expect(button('Submit0/2')).toBeDefined();
     await pick('50k');
     expect(button('Submit1/2')!.title).toBe('1 question left');
     await pick('No');
     await press('Submit');
     expect(onRespond).toHaveBeenCalledWith(id, { answers: { limit: { answers: ['50k'] }, publish: { answers: ['No'] } } });
+  });
+
+  it('asks three or more one at a time, and keeps what was answered when going back', async () => {
+    const { id, onRespond } = show(request('requestUserInput', [choice({ isOther: false }), publish, note]));
+    const asked = () => [...host.querySelectorAll('.request-card-ask')].map((entry) => entry.textContent);
+    expect(asked()).toEqual(['How many lines?']);
+    expect(host.querySelector('.request-card-step')!.textContent).toBe('Question 1 of 3');
+    expect(button('Previous')).toBeUndefined();
+    expect(button('Next')!.disabled).toBe(true);
+    await pick('50k');
+    await press('Next');
+    expect(asked()).toEqual(['Publish it?']);
+    await pick('No');
+    await press('Previous');
+    expect(option('50k').querySelector('input')!.checked).toBe(true);
+    await press('Next');
+    await press('Next');
+    // The last one may be left out.
+    expect(asked()).toEqual(['Anything else?']);
+    await press('Submit');
+    expect(onRespond).toHaveBeenCalledWith(id, { answers: { limit: { answers: ['50k'] }, publish: { answers: ['No'] } } });
+  });
+
+  it('takes a digit for an answer, but not while typing one', async () => {
+    show(request('requestUserInput', [choice()]));
+    const digit = async (target: Element, key: string) => { await act(async () => { target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); }); };
+    await digit(button('Submit')!, '2');
+    expect(option('50k').querySelector('input')!.checked).toBe(true);
+    await digit(host.querySelector('.request-card-own input')!, '1');
+    expect(option('50k').querySelector('input')!.checked).toBe(true);
+    await digit(button('Submit')!, '7');
+    expect(option('50k').querySelector('input')!.checked).toBe(true);
   });
 
   it('can be declined before anything is chosen, or submitted when it asks for nothing', async () => {

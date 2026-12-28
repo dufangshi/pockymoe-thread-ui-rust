@@ -906,6 +906,32 @@
   .thread-ui-shell .thread-composer-upload [role='progressbar'] > span { transition: none; }
 }
 
+/* Messages whose task did not finish: why, and what to do with all of them. */
+.thread-ui-shell .thread-composer-paused-head {
+  display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 8px 4px 12px;
+  color: var(--theme-fg); font-size: 12px; font-weight: 500;
+}
+.thread-ui-shell .thread-composer-paused-head > span { flex: 1 1 auto; min-width: 0; }
+.thread-ui-shell .thread-composer-paused-head > button {
+  display: inline-flex; flex: none; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+  border-width: 1px; border-style: solid; border-radius: 8px; font-size: 12px; font-weight: 500;
+}
+.thread-ui-shell .thread-composer-paused-head > button:disabled { cursor: wait; opacity: .6; }
+.thread-ui-shell .thread-composer-paused-clear { border-color: transparent; color: var(--theme-fg-muted); }
+.thread-ui-shell .thread-composer-paused-clear:active { background: var(--theme-hover); color: var(--theme-fg); }
+@media (hover: hover) { .thread-ui-shell .thread-composer-paused-clear:hover:not(:disabled) { background: var(--theme-hover); color: var(--theme-fg); } }
+
+/* The account's allowance ran out: when it is back, and whether to go on then. */
+.thread-ui-shell .thread-composer-limit {
+  display: flex; align-items: center; gap: 8px; width: 100%; max-width: 56rem; min-height: 40px;
+  margin: 0 auto .5rem; padding: 4px 12px; border: 1px solid var(--theme-border); border-radius: .75rem;
+  background: var(--theme-surface); color: var(--theme-fg-muted); font-size: 13px; pointer-events: auto;
+}
+.thread-ui-shell .thread-composer-limit > svg { width: 15px; height: 15px; flex: none; }
+.thread-ui-shell .thread-composer-limit-text { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; }
+.thread-ui-shell .thread-composer-limit-text b { color: var(--theme-fg); font-weight: 600; }
+.thread-ui-shell .thread-composer-limit-switch { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 32px; color: var(--theme-fg); cursor: pointer; }
+
 .thread-ui-shell .thread-composer-pending-row {
   border-color: var(--theme-border);
   background: var(--theme-surface);
@@ -1023,6 +1049,11 @@
   .thread-ui-shell .thread-composer-pending-row {
     min-height: 2.75rem;
   }
+
+  .thread-ui-shell .thread-composer-paused-head { min-height: 48px; }
+  .thread-ui-shell .thread-composer-paused-head > button { height: 40px; }
+  .thread-ui-shell .thread-composer-limit { min-height: 44px; }
+  .thread-ui-shell .thread-composer-limit-switch { min-height: 40px; }
 
   .thread-ui-shell .thread-composer-upload-cancel {
     width: 36px;

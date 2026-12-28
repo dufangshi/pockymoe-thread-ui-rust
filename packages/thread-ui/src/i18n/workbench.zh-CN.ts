@@ -234,6 +234,7 @@ export const workbenchZhCN = {
   "workbench.unableToAnswerThisRequest": "无法回答此请求。",
   "workbench.unableToCancelQueuedPrompt": "无法取消排队的提示词。",
   "workbench.unableToSteerQueuedPrompt": "无法让排队的提示词插话。",
+  "workbench.unableToSendPausedPrompt": "消息没能发出。",
   "workbench.unableToCompactThisThreadContext": "无法压缩此线程上下文。",
   "workbench.unableToRenameThread": "无法重命名线程。",
   "workbench.unableToDeleteThread": "无法删除线程。",

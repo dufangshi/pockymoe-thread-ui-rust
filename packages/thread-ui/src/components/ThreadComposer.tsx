@@ -19,6 +19,7 @@ import type {
   AgentBackendManagementSchemaDto,
   AgentBackendToolboxItemSchemaDto,
   AgentSubscriptionUsageDto,
+  ThreadUsageLimitDto,
   AgentProviderCapabilitiesDto,
   CollaborationModeDto,
   PromptAttachmentKindDto,
@@ -83,7 +84,8 @@ import {
 } from './composer/contentEditablePrompt';
 import type { PermissionMode } from './permission/permissionMode';
 import { ComposerFrame } from './composer/ComposerFrame';
-import { ComposerPendingQueue } from './composer/ComposerPendingQueue';
+import { ComposerPendingQueue, type PausedReason } from './composer/ComposerPendingQueue';
+import { ComposerUsageLimit } from './composer/ComposerUsageLimit';
 import { ComposerUploadProgress, type ComposerUploadProgressState } from './composer/ComposerUploadProgress';
 import { ComposerPendingWakes } from './composer/ComposerPendingWakes';
 import { useQuoteSink } from './quotes/QuoteScope';
@@ -125,6 +127,8 @@ export interface ThreadComposerProps {
   uploadProgress?: ComposerUploadProgressState | null;
   onCancelUpload?: () => void;
   error?: string | null;
+  /** The failed send got no answer, so the prompt may have arrived. */
+  sendUnconfirmed?: boolean;
   model?: string | null;
   agentLabel?: string | null;
   reasoningEffort?: ReasoningEffortDto | null;
@@ -238,7 +242,12 @@ export interface ThreadComposerProps {
     id: string;
     prompt: string;
     optimistic?: boolean;
+    /** Why it waits for the person instead of the running turn. */
+    paused?: PausedReason;
   }>;
+  onResumePendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
+  usageLimit?: ThreadUsageLimitDto | null;
+  onUsageLimitResume?: (resume: boolean) => Promise<void> | void;
   onSteerPendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
   onCancelPendingPrompt?: (pendingPromptId: string) => Promise<void> | void;
   pendingWakes?: ThreadPendingWakeDto[];
@@ -257,6 +266,7 @@ export function ThreadComposer({
   uploadProgress = null,
   onCancelUpload,
   error,
+  sendUnconfirmed = false,
   model = null,
   agentLabel = null,
   reasoningEffort = null,
@@ -343,6 +353,9 @@ export function ThreadComposer({
   onShellControl,
   canInterrupt = false,
   pendingPrompts = [],
+  onResumePendingPrompt,
+  usageLimit = null,
+  onUsageLimitResume,
   onSteerPendingPrompt,
   onCancelPendingPrompt,
   pendingWakes = [],
@@ -1373,11 +1386,16 @@ export function ThreadComposer({
           {isShellView ? null : requestSlot}
           {notice && !isShellView ? <p className="thread-composer-notice" role="note" data-testid="composer-notice">{notice}</p> : null}
           {uploadProgress ? <ComposerUploadProgress progress={uploadProgress} onCancel={onCancelUpload} /> : null}
+          {!isShellView && usageLimit?.resetsAt ? (
+            <ComposerUsageLimit limit={usageLimit} {...(onUsageLimitResume ? { onResume: onUsageLimitResume } : {})} />
+          ) : null}
           {!isShellView && pendingPrompts.length > 0 ? (
             <ComposerPendingQueue
               prompts={pendingPrompts}
+              limitShown={Boolean(usageLimit?.resetsAt)}
               onSteer={onSteerPendingPrompt}
               onCancel={onCancelPendingPrompt}
+              {...(onResumePendingPrompt ? { onResume: onResumePendingPrompt } : {})}
               {...(onCancelPendingPrompt ? { onEdit: editPendingPrompt } : {})}
             />
           ) : null}
@@ -1395,7 +1413,7 @@ export function ThreadComposer({
           ) : sendFailure && error ? (
             <ErrorMark
               className="composer-send-error"
-              message={translate('chat.promptNotSent')}
+              message={translate(sendUnconfirmed ? 'chat.promptUnconfirmed' : 'chat.promptNotSent')}
               detail={error}
               onRetry={() => { void submitPrompt(sendFailure.delivery); }}
             />

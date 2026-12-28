@@ -952,6 +952,19 @@ describe('ThreadTimeline', () => {
     expect(onLoadTurnDetail).toHaveBeenCalledTimes(1);
   });
 
+  it('offers Retry on the latest failed turn only, and not while something runs', () => {
+    const failed = (id: string) => ({ ...completedTurn([{ id: `${id}-prompt`, kind: 'userMessage' as const, text: `Ask ${id}` }]), id, status: 'failed' as const, error: 'API Error: 529 overloaded' });
+    const onRetryPrompt = vi.fn();
+    const props = { liveOutput: '', adapter: { onRetryPrompt } };
+    const element = render(<ThreadTimeline {...props} turns={[failed('one'), failed('two')]} />);
+    const buttons = element.querySelectorAll<HTMLButtonElement>('.thread-turn-retry');
+    expect(buttons).toHaveLength(1);
+    flushSync(() => buttons[0]!.click());
+    expect(onRetryPrompt).toHaveBeenCalledWith('Ask two');
+    flushSync(() => root?.render(<ThreadTimeline {...props} threadRunning activeTurnId="next" turns={[failed('one'), failed('two')]} />));
+    expect(element.querySelector('.thread-turn-retry')).toBeNull();
+  });
+
   it.each(['completed', 'failed', 'interrupted'] as const)('stops showing live activity after a turn is %s', (status) => {
     const operation = { id: 'command', kind: 'commandExecution' as const, text: 'read report', status: 'completed' };
     const turn = { ...completedTurn([{ id: 'prompt', kind: 'userMessage' as const, text: 'Check' }, operation,
@@ -965,7 +978,7 @@ describe('ThreadTimeline', () => {
     expect(element.querySelector('.thread-graph-turn-footer')).not.toBeNull();
     flushSync(() => root?.render(<ThreadTimeline {...props} threadRunning={false} activeTurnId={null}
       turns={[{ ...turn, status, completedAt: '2026-07-03T20:12:11Z' }]} />));
-    expect(element.querySelector('.thread-graph-worked-label')?.textContent).toBe('Worked for 1m 12s');
+    expect(element.querySelector('.thread-graph-worked-label')?.textContent).toBe({ completed: 'Worked for 1m 12s', failed: 'Failed · 1m 12s', interrupted: 'Interrupted · 1m 12s' }[status]);
     expect(element.querySelector('.thread-graph-turn-footer')).toBeNull();
     expect(element.textContent).toContain('Finished');
   });
@@ -1329,7 +1342,7 @@ describe('ThreadTimeline', () => {
       />,
     );
 
-    expect(element.textContent).toContain('Worked for 12m 30s');
+    expect(element.textContent).toContain('Interrupted · 12m 30s');
     expect(element.textContent).toContain('Interrupted');
   });
 
@@ -1790,7 +1803,7 @@ describe('an ended turn that recorded nothing', () => {
     };
     const element = render(<ThreadTimeline turns={[turn]} liveOutput="" />);
     const toggle = element.querySelector<HTMLButtonElement>('.thread-worked-toggle')!;
-    expect(toggle.textContent).toContain('Worked for 3h 6m');
+    expect(toggle.textContent).toContain('Interrupted · 3h 6m');
     expect(toggle.textContent).toContain('Interrupted');
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     // The reason moves into the opened note rather than a faint line above.

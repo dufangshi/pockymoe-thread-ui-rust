@@ -12,7 +12,7 @@ import { mailWakeEntries, wakeEntries, wakeState } from '../timeline/delegateWak
 
 export type PromptEnvelope =
   | { type: 'peer'; kind: string; from: string; fromThreadId: string | null; subject: string | null; urgent: string | null; body: string }
-  | { type: 'notice'; notice: 'inbox' | 'turn' | 'resume' | 'wake' | 'mailWake'; preview: string; body: string };
+  | { type: 'notice'; notice: 'inbox' | 'turn' | 'resume' | 'limit' | 'wake' | 'mailWake'; preview: string; body: string };
 
 // runtime service/update.rs RESUME_PROMPT
 const RESUME_PREFIX = 'The Supervisor was restarted for device maintenance, interrupting this task.';
@@ -55,6 +55,7 @@ export function parsePromptEnvelope(text: string): PromptEnvelope | null {
     const preview = wakeEntries(rest).map((entry) => `${entry[1]} ${wakeState(entry[3]!.split(',')[0]!.trim())}`).join(' · ');
     return { type: 'notice', notice: 'wake', preview, body: rest.trim() };
   }
+  if (inner === 'usage limit reset') return { type: 'notice', notice: 'limit', preview: '', body: rest.trim() };
   if (inner === 'turn notification') {
     const first = rest.split('\n')[0] ?? '';
     return { type: 'notice', notice: 'turn', preview: shortIds(first.replace(/\. This describes.*$/, '')), body: rest.trim() };
@@ -137,6 +138,7 @@ const NOTICE = {
   inbox: { glyph: '✉', label: 'chat.envelopeInbox' },
   turn: { glyph: '⚑', label: 'chat.envelopeTurn' },
   resume: { glyph: '↻', label: 'chat.envelopeResume' },
+  limit: { glyph: '↻', label: 'chat.envelopeLimit' },
   wake: { glyph: <BellRing className="prompt-envelope-icon" />, label: 'chat.peerRegisteredWake' },
   mailWake: { glyph: <BellRing className="prompt-envelope-icon" />, label: 'chat.envelopeMailWake' },
 } as const;

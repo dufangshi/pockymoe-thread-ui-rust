@@ -2630,6 +2630,7 @@ declare const en: {
     readonly "workbench.unableToAnswerThisRequest": "Unable to answer this request.";
     readonly "workbench.unableToCancelQueuedPrompt": "Unable to cancel queued prompt.";
     readonly "workbench.unableToSteerQueuedPrompt": "Unable to steer queued prompt.";
+    readonly "workbench.unableToSendPausedPrompt": "Unable to send the message.";
     readonly "workbench.unableToCompactThisThreadContext": "Unable to compact this thread context.";
     readonly "workbench.unableToRenameThread": "Unable to rename thread.";
     readonly "workbench.unableToDeleteThread": "Unable to delete thread.";
@@ -6430,8 +6431,39 @@ declare const en: {
     readonly "chat.queueNextPrompt": "Queue the next prompt";
     readonly "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": ", {{queue}} to queue · {{steer}} to steer";
     readonly "chat.enterToQueueCtrlEnterToSteer": ", Enter to queue · {{steer}} to steer";
+    readonly "chat.promptUnconfirmed": "No confirmation came back. It may have been sent.";
     readonly "chat.promptNotSent": "Not sent; the draft is kept";
     readonly "chat.dropToAttach": "Drop to attach";
+    readonly "chat.queuePausedStopped": {
+        readonly one: "Task stopped · {{count}} message not sent";
+        readonly other: "Task stopped · {{count}} messages not sent";
+    };
+    readonly "chat.queuePausedFailed": {
+        readonly one: "Task failed · {{count}} message not sent";
+        readonly other: "Task failed · {{count}} messages not sent";
+    };
+    readonly "chat.queuePausedLimit": {
+        readonly one: "Limit reached · {{count}} message not sent";
+        readonly other: "Limit reached · {{count}} messages not sent";
+    };
+    readonly "chat.queueUnsent": {
+        readonly one: "{{count}} message not sent";
+        readonly other: "{{count}} messages not sent";
+    };
+    readonly "chat.queueResumeAll": "Send all";
+    readonly "chat.queueSendOne": "Send";
+    readonly "chat.queueClear": "Clear";
+    readonly "chat.queueClearTitle": {
+        readonly one: "Remove {{count}} unsent message?";
+        readonly other: "Remove {{count}} unsent messages?";
+    };
+    readonly "chat.queueClearBody": "They were never sent and cannot be brought back.";
+    readonly "chat.limitUsedUp": "Usage limit";
+    readonly "chat.limitUntil": "· back at {{time}}";
+    readonly "chat.limitResume": "Continue then";
+    readonly "chat.limitBack": "The usage limit has reset. You can continue.";
+    readonly "chat.limitContinuing": "The usage limit has reset. Continuing…";
+    readonly "chat.envelopeLimit": "Usage limit reset, task continues";
     readonly "chat.queuedCount": {
         readonly one: "{{count}} queued · sent in order after this turn";
         readonly other: "{{count}} queued · sent in order after this turn";
@@ -13617,6 +13649,7 @@ declare const zhCN: {
     "workbench.unableToAnswerThisRequest": "无法回答此请求。";
     "workbench.unableToCancelQueuedPrompt": "无法取消排队的提示词。";
     "workbench.unableToSteerQueuedPrompt": "无法让排队的提示词插话。";
+    "workbench.unableToSendPausedPrompt": "消息没能发出。";
     "workbench.unableToCompactThisThreadContext": "无法压缩此线程上下文。";
     "workbench.unableToRenameThread": "无法重命名线程。";
     "workbench.unableToDeleteThread": "无法删除线程。";
@@ -17417,8 +17450,39 @@ declare const zhCN: {
     "chat.queueNextPrompt": "排队下一条";
     "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": "，{{queue}} 排队 · {{steer}} 插话";
     "chat.enterToQueueCtrlEnterToSteer": "，Enter 排队 · {{steer}} 插话";
+    "chat.promptUnconfirmed": "没收到确认，可能已经发出";
     "chat.promptNotSent": "没有发出，草稿还在";
     "chat.dropToAttach": "松开以添加文件";
+    "chat.queuePausedStopped": {
+        readonly one: "任务已停止 · {{count}} 条消息没有发出";
+        readonly other: "任务已停止 · {{count}} 条消息没有发出";
+    };
+    "chat.queuePausedFailed": {
+        readonly one: "任务失败了 · {{count}} 条消息没有发出";
+        readonly other: "任务失败了 · {{count}} 条消息没有发出";
+    };
+    "chat.queuePausedLimit": {
+        readonly one: "额度用完了 · {{count}} 条消息没有发出";
+        readonly other: "额度用完了 · {{count}} 条消息没有发出";
+    };
+    "chat.queueUnsent": {
+        readonly one: "{{count}} 条消息没有发出";
+        readonly other: "{{count}} 条消息没有发出";
+    };
+    "chat.queueResumeAll": "全部发送";
+    "chat.queueSendOne": "发送";
+    "chat.queueClear": "清空";
+    "chat.queueClearTitle": {
+        readonly one: "移除 {{count}} 条没发出的消息？";
+        readonly other: "移除 {{count}} 条没发出的消息？";
+    };
+    "chat.queueClearBody": "这些消息从未发出，移除后找不回来。";
+    "chat.limitUsedUp": "额度用完";
+    "chat.limitUntil": "· {{time}} 恢复";
+    "chat.limitResume": "到时继续";
+    "chat.limitBack": "额度已恢复，可以继续了";
+    "chat.limitContinuing": "额度已恢复，正在继续";
+    "chat.envelopeLimit": "额度已恢复，任务继续";
     "chat.queuedCount": {
         readonly one: "已排队 {{count}} 条 · 本轮结束后依次发送";
         readonly other: "已排队 {{count}} 条 · 本轮结束后依次发送";
@@ -21761,6 +21825,7 @@ declare const resources: {
         readonly "workbench.unableToAnswerThisRequest": "Unable to answer this request.";
         readonly "workbench.unableToCancelQueuedPrompt": "Unable to cancel queued prompt.";
         readonly "workbench.unableToSteerQueuedPrompt": "Unable to steer queued prompt.";
+        readonly "workbench.unableToSendPausedPrompt": "Unable to send the message.";
         readonly "workbench.unableToCompactThisThreadContext": "Unable to compact this thread context.";
         readonly "workbench.unableToRenameThread": "Unable to rename thread.";
         readonly "workbench.unableToDeleteThread": "Unable to delete thread.";
@@ -25561,8 +25626,39 @@ declare const resources: {
         readonly "chat.queueNextPrompt": "Queue the next prompt";
         readonly "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": ", {{queue}} to queue · {{steer}} to steer";
         readonly "chat.enterToQueueCtrlEnterToSteer": ", Enter to queue · {{steer}} to steer";
+        readonly "chat.promptUnconfirmed": "No confirmation came back. It may have been sent.";
         readonly "chat.promptNotSent": "Not sent; the draft is kept";
         readonly "chat.dropToAttach": "Drop to attach";
+        readonly "chat.queuePausedStopped": {
+            readonly one: "Task stopped · {{count}} message not sent";
+            readonly other: "Task stopped · {{count}} messages not sent";
+        };
+        readonly "chat.queuePausedFailed": {
+            readonly one: "Task failed · {{count}} message not sent";
+            readonly other: "Task failed · {{count}} messages not sent";
+        };
+        readonly "chat.queuePausedLimit": {
+            readonly one: "Limit reached · {{count}} message not sent";
+            readonly other: "Limit reached · {{count}} messages not sent";
+        };
+        readonly "chat.queueUnsent": {
+            readonly one: "{{count}} message not sent";
+            readonly other: "{{count}} messages not sent";
+        };
+        readonly "chat.queueResumeAll": "Send all";
+        readonly "chat.queueSendOne": "Send";
+        readonly "chat.queueClear": "Clear";
+        readonly "chat.queueClearTitle": {
+            readonly one: "Remove {{count}} unsent message?";
+            readonly other: "Remove {{count}} unsent messages?";
+        };
+        readonly "chat.queueClearBody": "They were never sent and cannot be brought back.";
+        readonly "chat.limitUsedUp": "Usage limit";
+        readonly "chat.limitUntil": "· back at {{time}}";
+        readonly "chat.limitResume": "Continue then";
+        readonly "chat.limitBack": "The usage limit has reset. You can continue.";
+        readonly "chat.limitContinuing": "The usage limit has reset. Continuing…";
+        readonly "chat.envelopeLimit": "Usage limit reset, task continues";
         readonly "chat.queuedCount": {
             readonly one: "{{count}} queued · sent in order after this turn";
             readonly other: "{{count}} queued · sent in order after this turn";
@@ -32747,6 +32843,7 @@ declare const resources: {
         "workbench.unableToAnswerThisRequest": "无法回答此请求。";
         "workbench.unableToCancelQueuedPrompt": "无法取消排队的提示词。";
         "workbench.unableToSteerQueuedPrompt": "无法让排队的提示词插话。";
+        "workbench.unableToSendPausedPrompt": "消息没能发出。";
         "workbench.unableToCompactThisThreadContext": "无法压缩此线程上下文。";
         "workbench.unableToRenameThread": "无法重命名线程。";
         "workbench.unableToDeleteThread": "无法删除线程。";
@@ -36547,8 +36644,39 @@ declare const resources: {
         "chat.queueNextPrompt": "排队下一条";
         "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": "，{{queue}} 排队 · {{steer}} 插话";
         "chat.enterToQueueCtrlEnterToSteer": "，Enter 排队 · {{steer}} 插话";
+        "chat.promptUnconfirmed": "没收到确认，可能已经发出";
         "chat.promptNotSent": "没有发出，草稿还在";
         "chat.dropToAttach": "松开以添加文件";
+        "chat.queuePausedStopped": {
+            readonly one: "任务已停止 · {{count}} 条消息没有发出";
+            readonly other: "任务已停止 · {{count}} 条消息没有发出";
+        };
+        "chat.queuePausedFailed": {
+            readonly one: "任务失败了 · {{count}} 条消息没有发出";
+            readonly other: "任务失败了 · {{count}} 条消息没有发出";
+        };
+        "chat.queuePausedLimit": {
+            readonly one: "额度用完了 · {{count}} 条消息没有发出";
+            readonly other: "额度用完了 · {{count}} 条消息没有发出";
+        };
+        "chat.queueUnsent": {
+            readonly one: "{{count}} 条消息没有发出";
+            readonly other: "{{count}} 条消息没有发出";
+        };
+        "chat.queueResumeAll": "全部发送";
+        "chat.queueSendOne": "发送";
+        "chat.queueClear": "清空";
+        "chat.queueClearTitle": {
+            readonly one: "移除 {{count}} 条没发出的消息？";
+            readonly other: "移除 {{count}} 条没发出的消息？";
+        };
+        "chat.queueClearBody": "这些消息从未发出，移除后找不回来。";
+        "chat.limitUsedUp": "额度用完";
+        "chat.limitUntil": "· {{time}} 恢复";
+        "chat.limitResume": "到时继续";
+        "chat.limitBack": "额度已恢复，可以继续了";
+        "chat.limitContinuing": "额度已恢复，正在继续";
+        "chat.envelopeLimit": "额度已恢复，任务继续";
         "chat.queuedCount": {
             readonly one: "已排队 {{count}} 条 · 本轮结束后依次发送";
             readonly other: "已排队 {{count}} 条 · 本轮结束后依次发送";

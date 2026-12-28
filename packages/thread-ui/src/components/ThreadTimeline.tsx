@@ -1138,6 +1138,7 @@ function ThreadTimelineComponent({
         narrationMode={!effectiveAutoCollapseCompletedTurns}
         deferredItemsLoading={loadingTurnDetailIds.has(turn.id)}
         deferredItemsError={turnDetailErrors[turn.id]}
+        latest={!threadRunning && turn.id === latestVisibleTurnId}
         onOpenExpandedText={handleOpenExpandedText}
         onOpenCommandDetail={handleOpenCommandDetail}
         onOpenToolCallDetail={handleOpenToolCallDetail}

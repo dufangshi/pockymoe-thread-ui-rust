@@ -17,8 +17,9 @@ import {
   type ContextType,
   type ReactNode,
   type RefObject,
+  useContext,
 } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, RotateCcw } from 'lucide-react';
 
 import type { ThreadHistoryItemDto, ThreadTurnActivitySegmentDto } from '@pockymoe/shared';
 
@@ -75,7 +76,7 @@ import { TurnFailureNote } from './TurnFailureNote';
 import { activityParts, hasActivity, logStatus, resolveTurnFileSummary, sameCounts, segmentCounts, storySegments, stretchBetween, stretchFromItems, turnActivity, turnChangedFiles } from './activity';
 import { MessagePreviewContext } from '../graph-chat/GraphChatMessageBody';
 import { ScrollAnchorContext } from './scrollAnchor';
-import { ActivitySummary, ChangedFiles, isLogItem, LogRow, LogRun, opensDiff, Parts, RunPlaceholder } from './TranscriptLog';
+import { ActivitySummary, ChangedFiles, isLogItem, LogRow, LogRun, opensDiff, Parts, RunPlaceholder, TranscriptLogContext } from './TranscriptLog';
 import { useAppShellNav } from '../../app-shell/AppShellNavContext';
 import { updateThreadReadingState } from './readingState';
 import {
@@ -455,6 +456,8 @@ interface ThreadTurnRowProps {
   narrationMode?: boolean;
   deferredItemsLoading?: boolean;
   deferredItemsError?: string | undefined;
+  /** The conversation's latest turn, and nothing runs: a failure offers Retry. */
+  latest?: boolean;
   onOpenExpandedText: OpenExpandedTextHandler;
   onOpenCommandDetail: OpenCommandDetailHandler;
   onOpenToolCallDetail: OpenToolCallDetailHandler;
@@ -504,7 +507,33 @@ function latestActivityTimestamp(
     : null;
 }
 
-export function formatWorkedDuration(
+/** "Failed · 1s", "Interrupted · 31s": a turn that did not finish says so
+    where a finished one says how long it worked (ui-principles §6). */
+function UnfinishedLabel({ status, duration }: { status: 'failed' | 'interrupted'; duration: string | null }) {
+  return <>
+    <span className={`thread-graph-worked-${status}`}>{translate(status === 'failed' ? 'chat.failed' : 'chat.interrupted')}</span>
+    {duration ? <><span className="thread-graph-worked-sep"> · </span>{duration}</> : null}
+  </>;
+}
+
+/** Sends a failed latest turn's prompt again, beside the word that says it failed. */
+function RetryTurn({ prompt }: { prompt: string }) {
+  const retry = useContext(TranscriptLogContext)?.retryPrompt;
+  const [retrying, setRetrying] = useState(false);
+  if (!retry) return null;
+  return (
+    <button type="button" className="thread-turn-retry" disabled={retrying} aria-busy={retrying || undefined}
+      onClick={async () => {
+        setRetrying(true);
+        try { await retry(prompt); } finally { setRetrying(false); }
+      }}>
+      <RotateCcw aria-hidden="true" />{translate('chat.retryPrompt')}
+    </button>
+  );
+}
+
+/** How long a turn worked, or null when its times are not known. */
+function workedDuration(
   startedAt: string | null | undefined,
   completedAt: string | null | undefined,
   items: ThreadHistoryItemDto[],
@@ -519,7 +548,7 @@ export function formatWorkedDuration(
     endMillis === null ||
     endMillis < startMillis
   ) {
-    return translate("chat.worked");
+    return null;
   }
 
   // Whole seconds rounded down, like the turn head, so both show the same time.
@@ -527,7 +556,12 @@ export function formatWorkedDuration(
     1,
     Math.floor((endMillis - startMillis) / 1000),
   );
-  return translate("chat.workedFor", { duration: formatDurationSeconds(totalSeconds, { pad: false }) });
+  return formatDurationSeconds(totalSeconds, { pad: false });
+}
+
+export function formatWorkedDuration(...times: Parameters<typeof workedDuration>) {
+  const duration = workedDuration(...times);
+  return duration ? translate("chat.workedFor", { duration }) : translate("chat.worked");
 }
 
 import { TimelineTimeToggle } from './TimelineTimeToggle';
@@ -644,6 +678,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   narrationMode = false,
   deferredItemsLoading = false,
   deferredItemsError,
+  latest = false,
   onOpenExpandedText,
   onOpenCommandDetail,
   onOpenToolCallDetail,
@@ -908,15 +943,14 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     [groupedItems, activeForRendering, summaryAgentOverride],
   );
   const awaitingReader = useAwaitingReader().waiting;
+  const unfinished = !activeForRendering && (turn.status === 'failed' || turn.status === 'interrupted') ? turn.status : null;
+  const unfinishedDuration = unfinished ? workedDuration(turn.startedAt, turn.completedAt, mergedItems) : null;
   const workedLabel = useMemo(
-    () => turn.status === 'recovering' ? translate("chat.confirmingStatus") : activeForRendering ? translate(awaitingReader ? "workbench.waitingForYou" : "chat.working") : formatWorkedDuration(turn.startedAt, turn.completedAt, mergedItems),
-    [activeForRendering, awaitingReader, mergedItems, turn.completedAt, turn.startedAt, turn.status, i18nLocale],
+    () => unfinished ? [translate(unfinished === 'failed' ? 'chat.failed' : 'chat.interrupted'), unfinishedDuration].filter(Boolean).join(' · ')
+      : turn.status === 'recovering' ? translate("chat.confirmingStatus") : activeForRendering ? translate(awaitingReader ? "workbench.waitingForYou" : "chat.working") : formatWorkedDuration(turn.startedAt, turn.completedAt, mergedItems),
+    [activeForRendering, awaitingReader, mergedItems, turn.completedAt, turn.startedAt, turn.status, unfinished, unfinishedDuration, i18nLocale],
   );
-  const interruptedLabel =
-    turn.status === 'interrupted' ? (
-      <span className="thread-graph-worked-interrupted shrink-0 text-[11px]">
-        {translate("chat.interrupted")}</span>
-    ) : null;
+  const workedNode = unfinished ? <UnfinishedLabel status={unfinished} duration={unfinishedDuration} /> : workedLabel;
   const hasCollapsedHiddenItems =
     collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(turn.earlierItemCount && turn.earlierItemCount > 0) || Boolean(peerWorkChildren);
   const effectiveCollapsed = isCollapsed && hasCollapsedHiddenItems;
@@ -994,6 +1028,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   const interruptedMark = interruptedError
     ? <ErrorMark className="thread-interrupted-mark" message={interruptedError.message} detail={interruptedError.detail ?? undefined} announce={false} />
     : null;
+  const retryNode = latest && turn.status === 'failed' && retryablePrompt?.trim() ? <RetryTurn prompt={retryablePrompt} /> : null;
   const terminalWorkedNode =
     isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems ? recordedNothing ? (
       <>
@@ -1002,15 +1037,15 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
           <button type="button" className="thread-worked-toggle group flex min-w-0 items-center gap-2 text-left transition"
             aria-expanded={emptyOpen} onClick={(event) => { onBeforeMessageResize?.(event.currentTarget); setEmptyOpen(open => !open); }}>
             <ChevronRight className={`thread-worked-chevron h-4 w-4 shrink-0 transition ${emptyOpen ? 'rotate-90' : ''}`} />
-            <span className="thread-graph-worked-label shrink-0">{workedLabel}</span>
-            {interruptedLabel}
+            <span className="thread-graph-worked-label shrink-0">{workedNode}</span>
           </button>
+          {retryNode}
           <span className="thread-graph-worked-rule h-px min-w-0 flex-1" aria-hidden="true" />
         </div>
         <Collapse open={emptyOpen}>
           <div className="thread-graph-turn-empty-note" data-failed={turn.error ? true : undefined}>
             <p>{translate('chat.turnRecordedNothing')}</p>
-            {turn.error ? <TurnFailureNote error={turn.error} prompt={retryablePrompt} /> : null}
+            {turn.error ? <TurnFailureNote error={turn.error} prompt={retryNode ? null : retryablePrompt} /> : null}
           </div>
         </Collapse>
       </>
@@ -1020,11 +1055,8 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       <>
         <div className="thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm" data-plain={workParts.length || fileParts.length ? undefined : true}>
           <TranscriptAgentByline />
-          <span className="thread-graph-worked-label shrink-0">
-            {workedLabel}
-          </span>
-          {interruptedLabel}
-          {interruptedMark}
+          <span className="thread-graph-worked-label shrink-0">{workedNode}</span>
+          {interruptedMark}{retryNode}
           <ActivitySummary parts={workParts} />
           {fileToggleNode}
           {(workParts.length || fileParts.length) ? (
@@ -1122,15 +1154,12 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
             {deferredItemsLoading
               ? <span className="tlog-spinner thread-worked-spinner" role="img" aria-label={translate("chat.loadingCompleteHistory")} />
               : <ChevronRight className={`thread-worked-chevron h-4 w-4 shrink-0 transition ${effectiveCollapsed ? '' : 'rotate-90'}`} />}
-            <span className="thread-graph-worked-label shrink-0">
-              {workedLabel}
-            </span>
-            {interruptedLabel}
+            <span className="thread-graph-worked-label shrink-0">{workedNode}</span>
             {workParts.length
               ? <ActivitySummary parts={workParts} />
               : fileParts.length || stepCount + peerWorkSteps === 0 ? null : <span className="thread-execution-step-count">{stepCount + peerWorkSteps} {translate("chat.steps")}</span>}
           </button>
-          {interruptedMark}
+          {interruptedMark}{retryNode}
           {fileToggleNode}
           {/* The turn's full history did not load: the line keeps its summary and
               a mark says why; the line, or the mark's Retry, loads it again. */}

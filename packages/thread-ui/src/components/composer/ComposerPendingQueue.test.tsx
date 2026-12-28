@@ -1,11 +1,12 @@
 /**
  * @vitest-environment jsdom
  */
-import { act } from "react";
+import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ComposerPendingQueue } from "./ComposerPendingQueue";
+import { ComposerUsageLimit } from "./ComposerUsageLimit";
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -166,5 +167,71 @@ describe("ComposerPendingQueue", () => {
     expect(row.textContent).toBe("Delegate wake xa-oil Execution ended");
     await act(async () => row.click());
     expect(row.textContent).toBe(wake);
+  });
+
+  async function show(node: React.ReactNode) {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    cleanup = () => { root.unmount(); container.remove(); };
+    await act(async () => { root.render(node); });
+    const press = (label: string) => act(async () => {
+      Array.from(document.querySelectorAll("button")).find((button) => button.textContent?.trim() === label)?.click();
+    });
+    return { container, press };
+  }
+
+  it("says why messages were not sent, and sends or clears them together", async () => {
+    const onResume = vi.fn().mockResolvedValue(undefined);
+    const onSteer = vi.fn();
+    const onCancel = vi.fn().mockResolvedValue(undefined);
+    const { container, press } = await show(
+      <ComposerPendingQueue
+        prompts={[
+          { id: "a", prompt: "Then commit", paused: "stopped" },
+          { id: "b", prompt: "Then push", paused: "stopped" },
+          { id: "c", prompt: "Waits for the running turn" },
+        ]}
+        onSteer={onSteer} onCancel={onCancel} onResume={onResume}
+      />,
+    );
+    expect(container.textContent).toContain("Task stopped · 2 messages not sent");
+    expect(container.textContent).toContain("1 queued");
+    await press("Send");
+    expect(onResume).toHaveBeenLastCalledWith("a");
+    await press("Send all");
+    expect(onResume).toHaveBeenLastCalledWith("paused");
+    expect(onSteer).not.toHaveBeenCalled();
+    await press("Clear");
+    expect(onCancel).not.toHaveBeenCalled();
+    const confirm = document.querySelector<HTMLElement>('[role="alertdialog"], [role="dialog"]');
+    expect(confirm?.textContent).toContain("Remove 2 unsent messages?");
+    await act(async () => { Array.from(confirm!.querySelectorAll("button")).find((b) => b.textContent === "Clear")!.click(); });
+    expect(onCancel).toHaveBeenCalledWith("paused");
+  });
+
+  it("does not repeat the limit the bar above it names", async () => {
+    const { container } = await show(<ComposerPendingQueue limitShown prompts={[{ id: "a", prompt: "Then commit", paused: "limit" }]} />);
+    expect(container.textContent).toContain("1 message not sent");
+    expect(container.textContent).not.toContain("Limit reached");
+  });
+
+  it("turns going on after the usage limit on and off, and says when a change failed", async () => {
+    const onResume = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error("offline"));
+    const limit = { turnId: "t", at: new Date().toISOString(), resetsAt: new Date(Date.now() + 3_600_000).toISOString(), resume: false };
+    const { container } = await show(<ComposerUsageLimit limit={limit} onResume={onResume} />);
+    const toggle = container.querySelector<HTMLInputElement>('[role="switch"]')!;
+    expect(toggle.checked).toBe(false);
+    await act(async () => { toggle.click(); });
+    expect(onResume).toHaveBeenCalledWith(true);
+    await act(async () => { toggle.click(); });
+    expect(container.querySelector(".error-mark, [data-error-mark], button")).not.toBeNull();
+  });
+
+  it("asks nothing once the limit has passed without the switch", async () => {
+    const limit = { turnId: "t", at: "2026-01-01T00:00:00Z", resetsAt: "2026-01-01T05:00:00Z", resume: false };
+    const { container } = await show(<ComposerUsageLimit limit={limit} onResume={vi.fn()} />);
+    expect(container.textContent).toContain("You can continue");
+    expect(container.querySelector('[role="switch"]')).toBeNull();
   });
 });

@@ -115,13 +115,14 @@ export function GraphChatThreadChatPanel({
       ...rows
         .filter(
           (prompt) =>
-            prompt.delivery === "continuation" &&
+            (prompt.delivery === "continuation" || prompt.delivery === "paused") &&
             !(prompt.clientRequestId && elsewhere.has(prompt.clientRequestId)),
         )
         .map((prompt) => ({
           id: prompt.id,
           prompt: prompt.prompt,
           ...(prompt.id.startsWith("optimistic-") ? { optimistic: true } : {}),
+          ...(prompt.delivery === "paused" ? { paused: prompt.pausedReason ?? "stopped" } : {}),
         })),
       ...(optimisticSteers ?? [])
         .filter((prompt) => prompt.delivery === "continuation" && !held.has(prompt.clientRequestId))
@@ -153,6 +154,19 @@ export function GraphChatThreadChatPanel({
                     ),
                 }
               : {}),
+            ...(detail && adapter.resumePendingPrompt
+              ? {
+                  onResumePendingPrompt: (pendingPromptId: string) =>
+                    adapter.resumePendingPrompt?.(detail.thread.id, pendingPromptId),
+                }
+              : {}),
+            usageLimit: detail?.usageLimit ?? null,
+            ...(detail && adapter.setUsageLimitResume
+              ? {
+                  onUsageLimitResume: (resume: boolean) =>
+                    adapter.setUsageLimitResume?.(detail.thread.id, resume),
+                }
+              : {}),
             ...(detail && adapter.cancelPendingSteer
               ? {
                   onCancelPendingPrompt: (pendingPromptId: string) =>
@@ -166,6 +180,8 @@ export function GraphChatThreadChatPanel({
         : null,
     [
       adapter.cancelPendingSteer,
+      adapter.resumePendingPrompt,
+      adapter.setUsageLimitResume,
       adapter.steerPendingPrompt,
       composerProps,
       detail,

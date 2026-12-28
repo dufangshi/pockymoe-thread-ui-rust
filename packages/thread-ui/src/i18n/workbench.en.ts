@@ -234,6 +234,7 @@ export const workbenchEn = {
   "workbench.unableToAnswerThisRequest": "Unable to answer this request.",
   "workbench.unableToCancelQueuedPrompt": "Unable to cancel queued prompt.",
   "workbench.unableToSteerQueuedPrompt": "Unable to steer queued prompt.",
+  "workbench.unableToSendPausedPrompt": "Unable to send the message.",
   "workbench.unableToCompactThisThreadContext": "Unable to compact this thread context.",
   "workbench.unableToRenameThread": "Unable to rename thread.",
   "workbench.unableToDeleteThread": "Unable to delete thread.",

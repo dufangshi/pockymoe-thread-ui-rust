@@ -46,7 +46,8 @@ export function TurnHead({ turn, active, added, onBeforeResize }: {
   const [clockElement, setClockElement] = useState<HTMLDivElement | null>(null);
   const now = useSecondClock(active, clockElement);
   const started = turn.startedAt;
-  const took = formatElapsedDuration(started, active ? now : Date.parse(turn.completedAt ?? ''));
+  // An ended turn worked for at least a second, as its work line says too.
+  const took = formatElapsedDuration(started, active ? now : Math.max(Date.parse(turn.completedAt ?? ''), Date.parse(started ?? '') + 1000));
   const usage = turn.tokenUsage?.total;
   const speed = turn.tokenUsage?.generationSpeed;
   // While the turn works, the speed so far counts only model calls whose output
@@ -59,7 +60,8 @@ export function TurnHead({ turn, active, added, onBeforeResize }: {
     setOpen(value => !value);
   };
 
-  const worked = took ? translate(active ? 'chat.turnHeadRunning' : 'chat.turnHeadWorked', { elapsed: took }) : null;
+  const ended = !active && (turn.status === 'failed' || turn.status === 'interrupted') ? translate(turn.status === 'failed' ? 'chat.failed' : 'chat.interrupted') : null;
+  const worked = ended ? [ended, took].filter(Boolean).join(' · ') : took ? translate(active ? 'chat.turnHeadRunning' : 'chat.turnHeadWorked', { elapsed: took }) : null;
   const dot = <>
     <i className="thread-turn-head-dot" aria-hidden="true" />
     {took ? <span className="thread-turn-head-took">{took}</span> : null}

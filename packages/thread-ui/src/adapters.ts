@@ -264,6 +264,14 @@ export interface ThreadDetailUiAdapter {
     threadId: string,
     pendingSteerId: string,
   ) => Promise<void> | void;
+  /** Sends a paused message on; `paused` names all of them (also for
+      `cancelPendingSteer`, which then withdraws them). */
+  resumePendingPrompt?: (
+    threadId: string,
+    pendingSteerId: string,
+  ) => Promise<void> | void;
+  /** Continue the task by itself once the used-up allowance is back. */
+  setUsageLimitResume?: (threadId: string, resume: boolean) => Promise<void> | void;
   sendPrompt(input: SendPromptInput): Promise<boolean | void> | boolean | void;
   interrupt?: () => Promise<void> | void;
   compact?: () => Promise<void> | void;

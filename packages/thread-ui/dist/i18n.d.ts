@@ -2495,6 +2495,7 @@ declare const en: {
     readonly "workbench.resizeSidebar": "Resize sidebar";
     readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
     readonly "workbench.closeTab": "Close {{title}}";
+    readonly "workbench.closeTabUnsaved": "Close {{title}} (unsaved edits)";
     readonly "workbench.closeThisTab": "Close tab";
     readonly "workbench.removeFromOpenThreads": "Remove from open threads";
     readonly "workbench.closeOtherTabs": "Close other tabs";
@@ -4769,6 +4770,7 @@ declare const en: {
     readonly "files.copyAbsolutePathFor": "Copy absolute path for {{value1}}";
     readonly "files.copyRelativePath": "Copy relative path";
     readonly "files.copyAbsolutePath": "Copy absolute path";
+    readonly "files.openInTab": "Open in tab";
     readonly "files.delete": "Delete";
     readonly "files.name": "Name";
     readonly "files.delete_c93ae0": "Delete {{value1}}?";
@@ -4935,12 +4937,12 @@ declare const en: {
     readonly "files.terminalCtrlVSmart": "Paste at the prompt; a key in full-screen programs such as vim and less";
     readonly "files.terminalCtrlVPaste": "Always paste";
     readonly "files.terminalRightClick": "Right-click";
-    readonly "files.terminalRightClickMenu": "Menu: copy, paste, select all, last output, clear";
+    readonly "files.terminalRightClickMenu": "Menu: copy, paste, select all, find, last output, clear";
     readonly "files.terminalRightClickCopyPaste": "Copy the selection, otherwise paste";
     readonly "files.terminalPasteWarning": "Confirm multi-line pastes";
     readonly "files.terminalPasteWarningHint": "Only when the shell would run the lines right away.";
-    readonly "files.terminalKeysNote": "Ctrl+C copies a selection and interrupts without one; Ctrl+Shift+V always pastes. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
-    readonly "files.terminalKeysNoteMac": "⌘C and ⌘V copy and paste; Ctrl stays with the terminal. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
+    readonly "files.terminalKeysNote": "Ctrl+C copies a selection and interrupts without one; Ctrl+Shift+V always pastes; Ctrl+F finds in the output. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
+    readonly "files.terminalKeysNoteMac": "⌘C and ⌘V copy and paste; ⌘F finds in the output, and Ctrl stays with the terminal. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
     readonly "files.askAttachments": {
         readonly one: "{{count}} attached file goes with it";
         readonly other: "{{count}} attached files go with it";
@@ -4969,6 +4971,12 @@ declare const en: {
     readonly "files.propertiesLinkYes": "Yes, listed as what it points to";
     readonly "files.propertiesClose": "Close";
     readonly "files.propertiesOlderDevice": "This device's Supervisor does not report file times yet; they show after it updates.";
+    readonly "files.terminalFind": "Find";
+    readonly "files.terminalFindPlaceholder": "Find in terminal";
+    readonly "files.terminalFindNone": "No matches";
+    readonly "files.terminalFindPrevious": "Previous match";
+    readonly "files.terminalFindNext": "Next match";
+    readonly "files.terminalFindClose": "Close find";
     readonly "files.terminalOpenLinkTitle": "Open terminal link?";
     readonly "files.terminalOpenLink": "Open link";
     readonly "files.terminalProgramClipboard": "Allow terminal programs to write to the clipboard";
@@ -13618,6 +13626,7 @@ declare const zhCN: {
     "workbench.resizeSidebar": "调整侧栏宽度";
     "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
     "workbench.closeTab": "关闭 {{title}}";
+    "workbench.closeTabUnsaved": "关闭 {{title}}（有未保存的编辑）";
     "workbench.closeThisTab": "关闭标签";
     "workbench.removeFromOpenThreads": "移出打开的线程";
     "workbench.closeOtherTabs": "关闭其他标签";
@@ -15892,6 +15901,7 @@ declare const zhCN: {
     "files.copyAbsolutePathFor": "复制 {{value1}} 的绝对路径";
     "files.copyRelativePath": "复制相对路径";
     "files.copyAbsolutePath": "复制绝对路径";
+    "files.openInTab": "在标签中打开";
     "files.delete": "删除";
     "files.name": "名称";
     "files.delete_c93ae0": "删除 {{value1}}？";
@@ -16058,12 +16068,12 @@ declare const zhCN: {
     "files.terminalCtrlVSmart": "命令行里粘贴；vim、less 等全屏程序里照常作为按键";
     "files.terminalCtrlVPaste": "始终粘贴";
     "files.terminalRightClick": "右键";
-    "files.terminalRightClickMenu": "弹出菜单：复制、粘贴、全选、上一条输出、清屏";
+    "files.terminalRightClickMenu": "弹出菜单：复制、粘贴、全选、查找、上一条输出、清屏";
     "files.terminalRightClickCopyPaste": "有选中就复制，否则粘贴";
     "files.terminalPasteWarning": "粘贴多行前确认";
     "files.terminalPasteWarningHint": "只在 shell 会立刻逐行执行时提示。";
-    "files.terminalKeysNote": "Ctrl+C：有选中时复制，没有时中断；Ctrl+Shift+V 始终粘贴。手机上长按终端选择文字，按键条里有粘贴和选择。";
-    "files.terminalKeysNoteMac": "用 ⌘C / ⌘V 复制粘贴，Ctrl 留给终端。手机上长按终端选择文字，按键条里有粘贴和选择。";
+    "files.terminalKeysNote": "Ctrl+C：有选中时复制，没有时中断；Ctrl+Shift+V 始终粘贴；Ctrl+F 查找输出。手机上长按终端选择文字，按键条里有粘贴和选择。";
+    "files.terminalKeysNoteMac": "用 ⌘C / ⌘V 复制粘贴，⌘F 查找输出，Ctrl 留给终端。手机上长按终端选择文字，按键条里有粘贴和选择。";
     "files.askAttachments": {
         readonly one: "将一并发送 {{count}} 个附件";
         readonly other: "将一并发送 {{count}} 个附件";
@@ -16092,6 +16102,12 @@ declare const zhCN: {
     "files.propertiesLinkYes": "是，显示为它指向的内容";
     "files.propertiesClose": "关闭";
     "files.propertiesOlderDevice": "这台设备的 Supervisor 还不提供文件时间，更新后可见。";
+    "files.terminalFind": "查找";
+    "files.terminalFindPlaceholder": "在终端里查找";
+    "files.terminalFindNone": "无匹配";
+    "files.terminalFindPrevious": "上一个匹配";
+    "files.terminalFindNext": "下一个匹配";
+    "files.terminalFindClose": "关闭查找";
     "files.terminalOpenLinkTitle": "打开终端链接？";
     "files.terminalOpenLink": "打开链接";
     "files.terminalProgramClipboard": "允许终端程序写入剪贴板";
@@ -21898,6 +21914,7 @@ declare const resources: {
         readonly "workbench.resizeSidebar": "Resize sidebar";
         readonly "workbench.resizeSidebarHint": "Drag to resize; double-click to reset";
         readonly "workbench.closeTab": "Close {{title}}";
+        readonly "workbench.closeTabUnsaved": "Close {{title}} (unsaved edits)";
         readonly "workbench.closeThisTab": "Close tab";
         readonly "workbench.removeFromOpenThreads": "Remove from open threads";
         readonly "workbench.closeOtherTabs": "Close other tabs";
@@ -24172,6 +24189,7 @@ declare const resources: {
         readonly "files.copyAbsolutePathFor": "Copy absolute path for {{value1}}";
         readonly "files.copyRelativePath": "Copy relative path";
         readonly "files.copyAbsolutePath": "Copy absolute path";
+        readonly "files.openInTab": "Open in tab";
         readonly "files.delete": "Delete";
         readonly "files.name": "Name";
         readonly "files.delete_c93ae0": "Delete {{value1}}?";
@@ -24338,12 +24356,12 @@ declare const resources: {
         readonly "files.terminalCtrlVSmart": "Paste at the prompt; a key in full-screen programs such as vim and less";
         readonly "files.terminalCtrlVPaste": "Always paste";
         readonly "files.terminalRightClick": "Right-click";
-        readonly "files.terminalRightClickMenu": "Menu: copy, paste, select all, last output, clear";
+        readonly "files.terminalRightClickMenu": "Menu: copy, paste, select all, find, last output, clear";
         readonly "files.terminalRightClickCopyPaste": "Copy the selection, otherwise paste";
         readonly "files.terminalPasteWarning": "Confirm multi-line pastes";
         readonly "files.terminalPasteWarningHint": "Only when the shell would run the lines right away.";
-        readonly "files.terminalKeysNote": "Ctrl+C copies a selection and interrupts without one; Ctrl+Shift+V always pastes. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
-        readonly "files.terminalKeysNoteMac": "⌘C and ⌘V copy and paste; Ctrl stays with the terminal. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
+        readonly "files.terminalKeysNote": "Ctrl+C copies a selection and interrupts without one; Ctrl+Shift+V always pastes; Ctrl+F finds in the output. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
+        readonly "files.terminalKeysNoteMac": "⌘C and ⌘V copy and paste; ⌘F finds in the output, and Ctrl stays with the terminal. On a phone, long-press the terminal to select text; the key bar has Paste and Select.";
         readonly "files.askAttachments": {
             readonly one: "{{count}} attached file goes with it";
             readonly other: "{{count}} attached files go with it";
@@ -24372,6 +24390,12 @@ declare const resources: {
         readonly "files.propertiesLinkYes": "Yes, listed as what it points to";
         readonly "files.propertiesClose": "Close";
         readonly "files.propertiesOlderDevice": "This device's Supervisor does not report file times yet; they show after it updates.";
+        readonly "files.terminalFind": "Find";
+        readonly "files.terminalFindPlaceholder": "Find in terminal";
+        readonly "files.terminalFindNone": "No matches";
+        readonly "files.terminalFindPrevious": "Previous match";
+        readonly "files.terminalFindNext": "Next match";
+        readonly "files.terminalFindClose": "Close find";
         readonly "files.terminalOpenLinkTitle": "Open terminal link?";
         readonly "files.terminalOpenLink": "Open link";
         readonly "files.terminalProgramClipboard": "Allow terminal programs to write to the clipboard";
@@ -33020,6 +33044,7 @@ declare const resources: {
         "workbench.resizeSidebar": "调整侧栏宽度";
         "workbench.resizeSidebarHint": "拖动调整宽度，双击恢复默认";
         "workbench.closeTab": "关闭 {{title}}";
+        "workbench.closeTabUnsaved": "关闭 {{title}}（有未保存的编辑）";
         "workbench.closeThisTab": "关闭标签";
         "workbench.removeFromOpenThreads": "移出打开的线程";
         "workbench.closeOtherTabs": "关闭其他标签";
@@ -35294,6 +35319,7 @@ declare const resources: {
         "files.copyAbsolutePathFor": "复制 {{value1}} 的绝对路径";
         "files.copyRelativePath": "复制相对路径";
         "files.copyAbsolutePath": "复制绝对路径";
+        "files.openInTab": "在标签中打开";
         "files.delete": "删除";
         "files.name": "名称";
         "files.delete_c93ae0": "删除 {{value1}}？";
@@ -35460,12 +35486,12 @@ declare const resources: {
         "files.terminalCtrlVSmart": "命令行里粘贴；vim、less 等全屏程序里照常作为按键";
         "files.terminalCtrlVPaste": "始终粘贴";
         "files.terminalRightClick": "右键";
-        "files.terminalRightClickMenu": "弹出菜单：复制、粘贴、全选、上一条输出、清屏";
+        "files.terminalRightClickMenu": "弹出菜单：复制、粘贴、全选、查找、上一条输出、清屏";
         "files.terminalRightClickCopyPaste": "有选中就复制，否则粘贴";
         "files.terminalPasteWarning": "粘贴多行前确认";
         "files.terminalPasteWarningHint": "只在 shell 会立刻逐行执行时提示。";
-        "files.terminalKeysNote": "Ctrl+C：有选中时复制，没有时中断；Ctrl+Shift+V 始终粘贴。手机上长按终端选择文字，按键条里有粘贴和选择。";
-        "files.terminalKeysNoteMac": "用 ⌘C / ⌘V 复制粘贴，Ctrl 留给终端。手机上长按终端选择文字，按键条里有粘贴和选择。";
+        "files.terminalKeysNote": "Ctrl+C：有选中时复制，没有时中断；Ctrl+Shift+V 始终粘贴；Ctrl+F 查找输出。手机上长按终端选择文字，按键条里有粘贴和选择。";
+        "files.terminalKeysNoteMac": "用 ⌘C / ⌘V 复制粘贴，⌘F 查找输出，Ctrl 留给终端。手机上长按终端选择文字，按键条里有粘贴和选择。";
         "files.askAttachments": {
             readonly one: "将一并发送 {{count}} 个附件";
             readonly other: "将一并发送 {{count}} 个附件";
@@ -35494,6 +35520,12 @@ declare const resources: {
         "files.propertiesLinkYes": "是，显示为它指向的内容";
         "files.propertiesClose": "关闭";
         "files.propertiesOlderDevice": "这台设备的 Supervisor 还不提供文件时间，更新后可见。";
+        "files.terminalFind": "查找";
+        "files.terminalFindPlaceholder": "在终端里查找";
+        "files.terminalFindNone": "无匹配";
+        "files.terminalFindPrevious": "上一个匹配";
+        "files.terminalFindNext": "下一个匹配";
+        "files.terminalFindClose": "关闭查找";
         "files.terminalOpenLinkTitle": "打开终端链接？";
         "files.terminalOpenLink": "打开链接";
         "files.terminalProgramClipboard": "允许终端程序写入剪贴板";

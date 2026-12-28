@@ -40,6 +40,8 @@ export interface UseWorkspaceExplorerControllerInput {
   status: AgentRuntimeStatusDto | null;
   focusPathRequest?: { path: string; line?: number; requestId: number } | null;
   workspaceAdapter?: ThreadWorkspaceAdapter | null;
+  /** False: the tree's saved state is neither read nor written (a file's own tab). */
+  remember?: boolean;
 }
 
 function selectedPathForId(
@@ -65,6 +67,7 @@ export function useWorkspaceExplorerController({
   status,
   focusPathRequest = null,
   workspaceAdapter,
+  remember = true,
 }: UseWorkspaceExplorerControllerInput) {
   const { locale } = useI18n();
   const workspaceIdentity = useMemo(
@@ -74,7 +77,7 @@ export function useWorkspaceExplorerController({
     }),
     [detail.thread.id, detail.thread.workspaceId, detail.workspace.id],
   );
-  const persistence = useWorkspaceExplorerPersistence(workspaceIdentity);
+  const persistence = useWorkspaceExplorerPersistence(workspaceIdentity, remember);
   const fallbackTree = useMemo(
     () => collectWorkspaceItems(detail, artifacts, status, activeView),
     [activeView, artifacts, detail, status, locale],

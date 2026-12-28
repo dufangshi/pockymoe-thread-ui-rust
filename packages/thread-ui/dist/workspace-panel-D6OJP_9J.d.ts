@@ -677,6 +677,22 @@ interface ThreadGraphWorkspacePanelProps {
         source: string;
         edit?: (text: string) => void;
     }) => ReactNode) | undefined;
+    /** The tree's menu opens a file as a tab beside the thread's own. */
+    onOpenInTab?: ((path: string) => void) | undefined;
+    /** A file or folder was renamed (its new path) or deleted (null) from the tree. */
+    onFileMoved?: ((from: string, to: string | null) => void) | undefined;
+    fileTab?: WorkspaceFileTabView | undefined;
+}
+/** One file in a tab of its own (docs/ui-principles.md §4): its viewer without
+    the tree or a strip of files. */
+interface WorkspaceFileTabView {
+    /** A link in the document opens as a tab of its own too. */
+    onOpenFile: (path: string) => void;
+    onDirtyChange: (dirty: boolean) => void;
+    /** The tab's × was pressed: closes at once, or asks about the draft first. */
+    closing: boolean;
+    onClose: () => void;
+    onKeep: () => void;
 }
 type WorkspaceTab = 'workspace' | 'tools' | 'guide' | 'graph' | 'extensions';
 interface ThreadGraphWorkspaceFeatures {
@@ -687,7 +703,7 @@ interface ThreadGraphWorkspaceFeatures {
     extensions?: boolean;
     defaultTab?: WorkspaceTab;
 }
-declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
+declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, onOpenInTab, onFileMoved, fileTab, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { ThreadGraphWorkspacePanel as $, type ThreadImageAssetVariant as A, type ThreadLinkInfo as B, CHANGE_LETTER as C, type DescribeThread as D, type WorkspaceDocumentSnapshot as E, type FileChangesLink as F, type WorkspaceSaveReceipt as G, type WorkspaceTab as H, type InsertQuoteOptions as I, buildFileChanges as J, changePath as K, clipQuote as L, composeQuotedPrompt as M, createDefaultPluginContextValue as N, flashPlace as O, type PromptAttachmentUpload as P, type QuoteNote as Q, mergePluginState as R, type SettingsSection as S, type ThreadShellControlState as T, notesAtLine as U, pluginCapabilities as V, type WorkspaceDocumentSaveInput as W, useFileChanges as X, useQuoteNotes as Y, useQuoteScope as Z, MemoizedThreadGraphWorkspacePanel as _, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteAnnotation as q, type QuoteMenu as r, QuoteNotes as s, type QuoteScope as t, QuoteScopeContext as u, type SendPromptInput as v, type SettingsGroup as w, type ShellSocketConnection as x, type ShellSocketHandlers as y, type SideChatQuote as z };
+export { ThreadGraphWorkspacePanel as $, type ThreadImageAssetVariant as A, type ThreadLinkInfo as B, CHANGE_LETTER as C, type DescribeThread as D, type WorkspaceDocumentSnapshot as E, type FileChangesLink as F, type WorkspaceSaveReceipt as G, type WorkspaceTab as H, type InsertQuoteOptions as I, buildFileChanges as J, changePath as K, clipQuote as L, composeQuotedPrompt as M, createDefaultPluginContextValue as N, flashPlace as O, type PromptAttachmentUpload as P, type QuoteNote as Q, mergePluginState as R, type SettingsSection as S, type ThreadShellControlState as T, notesAtLine as U, pluginCapabilities as V, type WorkspaceDocumentSaveInput as W, useFileChanges as X, useQuoteNotes as Y, useQuoteScope as Z, MemoizedThreadGraphWorkspacePanel as _, type ThreadTimelineAdapter as a, type ThreadWorkspaceAdapter as b, type ThreadShellAdapter as c, type ThreadGraphWorkspacePanelProps as d, type PluginContextValue as e, type ThreadDetailUiAdapter as f, type ThreadGraphWorkspaceFeatures as g, SettingsPanels as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteAnnotation as q, type QuoteMenu as r, QuoteNotes as s, type QuoteScope as t, QuoteScopeContext as u, type SendPromptInput as v, type SettingsGroup as w, type ShellSocketConnection as x, type ShellSocketHandlers as y, type SideChatQuote as z };

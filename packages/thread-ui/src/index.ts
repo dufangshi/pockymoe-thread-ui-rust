@@ -104,6 +104,7 @@ export {
   ThreadShellPanel,
   type ThreadShellPanelHandle,
 } from './components/ThreadShellPanel';
+export type { TerminalPaths } from './components/shell/terminalLinks';
 export { SingleShellTerminal } from './components/shell/SingleShellTerminal';
 export {
   MemoizedThreadGraphWorkspacePanel,
@@ -196,7 +197,7 @@ export {
   type AppShellSettingsDialogProps,
 } from './app-shell/AppShellNavigation';
 export { ThreadGlanceDetails, type LoadThreadGlance } from './components/workbench/ThreadGlance';
-export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
+export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchFileTab, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
 export { MatterWorkbench } from './components/MatterWorkbench';
 export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } from './components/threadMap/types';
 export { ThreadMap } from './components/threadMap/ThreadMap';

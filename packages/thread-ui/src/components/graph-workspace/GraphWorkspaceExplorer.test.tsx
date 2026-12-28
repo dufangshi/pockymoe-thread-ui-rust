@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { setLocale } from '../../i18n';
-import { act, type ReactNode } from 'react';
+import { act, type ComponentProps, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -13,6 +13,7 @@ import type {
 } from '../../adapters';
 import { createDefaultPluginContextValue } from '../../plugins/plugin-context';
 import { GraphWorkspaceExplorer } from './GraphWorkspaceExplorer';
+import { documentListeners, documentStores, editDraft } from './explorer/workspaceDocuments';
 
 vi.mock('./GraphWorkspacePreviewPane', () => ({
   graphWorkspacePreviewTargetFromNode: (
@@ -146,6 +147,7 @@ let mobileViewport = false;
 async function renderExplorer(
   adapter: ThreadWorkspaceAdapter,
   focusPathRequest?: { path: string; line?: number; requestId: number } | null,
+  props: Partial<ComponentProps<typeof GraphWorkspaceExplorer>> = {},
 ) {
   await act(async () => {
     root?.render(
@@ -157,6 +159,7 @@ async function renderExplorer(
         status={null}
         workspaceAdapter={adapter}
         focusPathRequest={focusPathRequest}
+        {...props}
       />,
     );
   });
@@ -587,6 +590,94 @@ describe('GraphWorkspaceExplorer', () => {
     });
     expect(host?.querySelector('[role="tree"]')).toBeTruthy();
     expect(host?.querySelector('[data-testid="preview-file"]')).toBeTruthy();
+  });
+
+  it('folds the tree when a file opens in a narrow panel, and keeps it once brought back until the next file', async () => {
+    let width = 600;
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+    const { adapter } = createAdapter();
+    const tree = () => Boolean(host?.querySelector('[role="tree"]'));
+    await renderExplorer(adapter);
+    await vi.waitFor(() => expect(buttonNamed('README.md')).not.toBeUndefined());
+    expect(tree()).toBe(true);
+    await act(async () => buttonNamed('README.md')?.click());
+    expect(tree()).toBe(false);
+    const show = () => act(async () => host?.querySelector<HTMLButtonElement>('[aria-label="Show Explorer"]')?.click());
+    await show();
+    // Beside the file again, also while folders open and close.
+    expect(tree()).toBe(true);
+    expect(host?.querySelector('[data-testid="preview-file"]')).toBeTruthy();
+    await act(async () => buttonNamed('src')?.click());
+    expect(tree()).toBe(true);
+    await vi.waitFor(() => expect(buttonNamed('index.ts')).not.toBeUndefined());
+    await act(async () => buttonNamed('index.ts')?.click());
+    expect(tree()).toBe(false);
+    // One opened from the conversation folds it too, once.
+    await show();
+    await renderExplorer(adapter, { path: 'README.md', requestId: 1 });
+    expect(tree()).toBe(false);
+    await show();
+    await renderExplorer(adapter, { path: 'README.md', requestId: 1 });
+    expect(tree()).toBe(true);
+    // With room for both, both stay.
+    width = 720;
+    await act(async () => buttonNamed('README.md')?.click());
+    expect(tree()).toBe(true);
+  });
+
+  it('shows one file alone in its own tab, without touching the tree\'s saved state', async () => {
+    const saved = JSON.stringify({ version: 2, expandedPaths: ['src'], selectedPath: 'src/index.ts' });
+    const key = 'remote-codex:graphchat:workspace:expanded:workspace-1:thread-1';
+    window.localStorage.setItem(key, saved);
+    const { adapter } = createAdapter();
+    const fileTab = { onOpenFile: vi.fn(), onDirtyChange: vi.fn(), closing: false, onClose: vi.fn(), onKeep: vi.fn() };
+    await renderExplorer(adapter, { path: 'README.md', requestId: 1 }, { fileTab });
+    await vi.waitFor(() => expect(host?.querySelector('[data-testid="preview-file"]')?.textContent).toContain('README.md'));
+    expect(host?.querySelector('[role="tree"]')).toBeNull();
+    expect(host?.querySelector('button')).toBeNull();
+    expect(window.localStorage.getItem(key)).toBe(saved);
+    expect(fileTab.onDirtyChange).toHaveBeenLastCalledWith(false);
+    // Nothing unsaved: the × closes at once.
+    await renderExplorer(adapter, { path: 'README.md', requestId: 1 }, { fileTab: { ...fileTab, closing: true } });
+    expect(fileTab.onClose).toHaveBeenCalledOnce();
+  });
+
+  it('asks about unsaved edits before a file\'s own tab closes', async () => {
+    const { adapter } = createAdapter();
+    const snapshot = { path: 'README.md', name: 'README.md', language: 'text', workspaceRevision: '1', fileIdentity: 'i', contentHash: 'h', content: 'one', size: 3, encoding: 'utf-8', bom: false, eol: 'lf', readOnlyReason: null, truncated: false } as const;
+    const full = { ...adapter, resourceScopeKey: 'file-tab-test', readDocument: vi.fn(async () => snapshot), saveDocument: vi.fn() } as unknown as ThreadWorkspaceAdapter;
+    const fileTab = { onOpenFile: vi.fn(), onDirtyChange: vi.fn(), closing: false, onClose: vi.fn(), onKeep: vi.fn() };
+    const focus = { path: 'README.md', requestId: 1 };
+    await renderExplorer(full, focus, { fileTab });
+    const drafts = () => [...documentStores.values()].find(store => store.get('README.md'));
+    await vi.waitFor(() => expect(drafts()).toBeTruthy());
+    await act(async () => { const store = drafts()!; store.set('README.md', editDraft(store.get('README.md')!, 'two')); documentListeners.forEach(listener => listener()); });
+    expect(fileTab.onDirtyChange).toHaveBeenLastCalledWith(true);
+    const press = (name: string) => act(async () => { [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button, [role="alertdialog"] button')].find(button => button.textContent === name)!.click(); });
+    await renderExplorer(full, focus, { fileTab: { ...fileTab, closing: true } });
+    expect(document.body.textContent).toContain('Close README.md?');
+    await press('Keep editing');
+    expect(fileTab.onKeep).toHaveBeenCalledOnce();
+    expect(fileTab.onClose).not.toHaveBeenCalled();
+    await press('Discard');
+    expect(fileTab.onClose).toHaveBeenCalledOnce();
+    expect(drafts()).toBeUndefined();
+  });
+
+  it('offers a file, not a folder, a tab of its own', async () => {
+    const { adapter } = createAdapter();
+    const onOpenInTab = vi.fn();
+    await renderExplorer(adapter, null, { onOpenInTab });
+    await vi.waitFor(() => expect(buttonNamed('README.md')).not.toBeUndefined());
+    const menu = async (name: string) => {
+      await act(async () => host?.querySelector<HTMLButtonElement>(`[aria-label="More actions for ${name}"]`)?.click());
+      return [...document.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
+    };
+    expect((await menu('src')).map(item => item.textContent)).not.toContain('Open in tab');
+    await act(async () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    const item = (await menu('README.md')).find(entry => entry.textContent === 'Open in tab');
+    await act(async () => item!.click());
+    expect(onOpenInTab).toHaveBeenCalledWith('README.md');
   });
 
   it('collapses folders and filters across loaded descendants', async () => {

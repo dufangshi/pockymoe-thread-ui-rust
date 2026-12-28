@@ -38,6 +38,23 @@ export interface ThreadGraphWorkspacePanelProps {
   /** The workspace-relative path of the file being read, or null. */
   onActiveFileChange?: (relativePath: string | null) => void;
   renderPreview?: ((content: ReactNode, path: string | null, html?: { source: string; edit?: (text: string) => void }) => ReactNode) | undefined;
+  /** The tree's menu opens a file as a tab beside the thread's own. */
+  onOpenInTab?: ((path: string) => void) | undefined;
+  /** A file or folder was renamed (its new path) or deleted (null) from the tree. */
+  onFileMoved?: ((from: string, to: string | null) => void) | undefined;
+  fileTab?: WorkspaceFileTabView | undefined;
+}
+
+/** One file in a tab of its own (docs/ui-principles.md §4): its viewer without
+    the tree or a strip of files. */
+export interface WorkspaceFileTabView {
+  /** A link in the document opens as a tab of its own too. */
+  onOpenFile: (path: string) => void;
+  onDirtyChange: (dirty: boolean) => void;
+  /** The tab's × was pressed: closes at once, or asks about the draft first. */
+  closing: boolean;
+  onClose: () => void;
+  onKeep: () => void;
 }
 
 export type WorkspaceTab =
@@ -317,6 +334,9 @@ export function ThreadGraphWorkspacePanel({
   focusPathRequest = null,
   onActiveFileChange,
   renderPreview,
+  onOpenInTab,
+  onFileMoved,
+  fileTab,
 }: ThreadGraphWorkspacePanelProps) {
   const { locale: i18nLocale } = useI18n();
   const features = useMemo(
@@ -422,6 +442,9 @@ export function ThreadGraphWorkspacePanel({
             focusPathRequest={focusPathRequest}
             workspaceAdapter={workspaceAdapter ?? null}
             renderPreview={renderPreview}
+            onOpenInTab={onOpenInTab}
+            onFileMoved={onFileMoved}
+            fileTab={fileTab}
             {...(onActiveFileChange ? { onActiveFileChange } : {})}
           />
         ) : null}

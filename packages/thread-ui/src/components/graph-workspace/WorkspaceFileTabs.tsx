@@ -41,7 +41,6 @@ export function WorkspaceFileTabs({
   useRevealSelectedTab(tabsRef, scrollEdges, '.thread-graph-editor-tab', '.thread-graph-editor-tab.is-active', `${activePath}:${tabs.length}`);
   const closeFocus = useTabCloseFocus(tabsRef, '.thread-graph-editor-tab', '[role="tab"]', tabs.length);
   const [pendingClosePath, setPendingClosePath] = useState<string | null>(null);
-  const [savingClose, setSavingClose] = useState(false);
   const pendingTab = tabs.find((tab) => tab.path === pendingClosePath) ?? null;
 
   if (tabs.length === 0) {
@@ -113,26 +112,42 @@ export function WorkspaceFileTabs({
           </div>
         ) : null}
       </div>
-      {/* Closing a tab with a draft asks in the app's confirmation window:
-          keep editing (Esc), save and close, or discard. */}
-      <ConfirmDialog
-        open={Boolean(pendingTab)}
-        title={pendingTab ? translate('files.closeWithDraftTitle', { value1: pendingTab.name }) : ''}
-        description={translate('files.closeWithDraftBody')}
-        cancelLabel={translate("files.keepEditing")}
-        confirmLabel={translate("files.discard")}
-        busy={savingClose}
-        {...(onSaveAndClose && pendingTab && !blockedClosePaths.has(pendingTab.path) ? {
-          secondaryLabel: translate('files.safeSaveClose'),
-          onSecondary: async () => { setSavingClose(true); try { await onSaveAndClose(pendingTab.path); } finally { setSavingClose(false); setPendingClosePath(null); } },
-        } : {})}
-        onCancel={() => { closeFocus.forget(); setPendingClosePath(null); }}
-        onConfirm={() => {
-          if (!pendingTab || blockedClosePaths.has(pendingTab.path)) return;
-          setPendingClosePath(null);
-          onClose(pendingTab.path);
-        }}
+      <WorkspaceDraftCloseDialog
+        name={pendingTab?.name ?? null}
+        blocked={Boolean(pendingTab && blockedClosePaths.has(pendingTab.path))}
+        onKeep={() => { closeFocus.forget(); setPendingClosePath(null); }}
+        onDiscard={() => { const path = pendingTab!.path; setPendingClosePath(null); onClose(path); }}
+        {...(onSaveAndClose && pendingTab ? { onSave: async () => { try { await onSaveAndClose(pendingTab.path); } finally { setPendingClosePath(null); } } } : {})}
       />
     </div>
+  );
+}
+
+/** Closing a file with a draft asks in the app's confirmation window: keep
+    editing (Esc), save and close, or discard. `name` is the file asked about. */
+export function WorkspaceDraftCloseDialog({ name, blocked, onKeep, onDiscard, onSave }: {
+  name: string | null;
+  /** A save is on its way or its result unknown: the draft can be neither dropped nor saved again. */
+  blocked: boolean;
+  onKeep: () => void;
+  onDiscard: () => void;
+  onSave?: () => Promise<void>;
+}) {
+  const [saving, setSaving] = useState(false);
+  return (
+    <ConfirmDialog
+      open={name !== null}
+      title={name !== null ? translate('files.closeWithDraftTitle', { value1: name }) : ''}
+      description={translate('files.closeWithDraftBody')}
+      cancelLabel={translate("files.keepEditing")}
+      confirmLabel={translate("files.discard")}
+      busy={saving}
+      {...(onSave && !blocked ? {
+        secondaryLabel: translate('files.safeSaveClose'),
+        onSecondary: async () => { setSaving(true); try { await onSave(); } finally { setSaving(false); } },
+      } : {})}
+      onCancel={onKeep}
+      onConfirm={() => { if (!blocked) onDiscard(); }}
+    />
   );
 }

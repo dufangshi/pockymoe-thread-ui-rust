@@ -223,6 +223,29 @@ describe('split panes and independent tools', () => {
     expect(options.onCloseTools).toHaveBeenCalledOnce();
     localStorage.removeItem('remote-codex.terminal-panel.v1');
   });
+  it('lays a file\'s own tab over the conversations, which keep their drafts and leave the tab order', () => {
+    localStorage.removeItem('remote-codex.terminal-panel.v1');
+    let controls: WorkbenchToolPanelControls | null = null;
+    options = { ...options, toolsOpen: true, toolContent: next => { controls = next; return null; }, fileView: { shown: null, content: <p>cart.js</p> } };
+    render();
+    const view = host.querySelector<HTMLElement>('[data-testid="workbench-file-view"]')!;
+    const grid = host.querySelector('.workbench-pane-grid')!;
+    const draft = host.querySelector('[aria-label="Primary draft"]')!;
+    expect(view.hidden).toBe(true);
+    expect(grid.hasAttribute('inert')).toBe(false);
+    act(() => controls!.toggleMaximized());
+    options = { ...options, fileView: { shown: '/threads/a?file=cart.js', content: <p>cart.js</p> } };
+    render();
+    expect(view.hidden).toBe(false);
+    expect(grid.hasAttribute('inert')).toBe(true);
+    // A maximized terminal would cover the file just asked for.
+    expect(controls!.maximized).toBe(false);
+    options = { ...options, fileView: { shown: null, content: <p>cart.js</p> } };
+    render();
+    expect(grid.hasAttribute('inert')).toBe(false);
+    expect(host.querySelector('[aria-label="Primary draft"]')).toBe(draft);
+    localStorage.removeItem('remote-codex.terminal-panel.v1');
+  });
   it('returns from a mobile tool drawer with Back without closing split membership', () => {
     vi.stubGlobal('innerWidth', 500);
     options = {

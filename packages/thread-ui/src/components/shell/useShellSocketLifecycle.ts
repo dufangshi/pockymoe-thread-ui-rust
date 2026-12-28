@@ -42,6 +42,7 @@ import {
   shouldHandleShellSocketEvent,
 } from './shellSocketLifecycle';
 import { renderShellSnapshot, writeShellReplay } from './shellTerminal';
+import type { TerminalFolders } from './terminalLinks';
 
 export interface ShellPendingCommand {
   command: string;
@@ -75,6 +76,8 @@ export interface UseShellSocketLifecycleInput {
   pendingCommandRef: MutableRefObject<ShellPendingCommand | null>;
   lastCommandOutputRef: MutableRefObject<string>;
   snapshotCursorRef: MutableRefObject<ShellSnapshotCursor>;
+  /** Where the output was printed: the shell's first folder until the device says more. */
+  folders?: TerminalFolders;
   syncTerminalSizeRef: MutableRefObject<
     () => { cols: number; rows: number } | null
   >;
@@ -117,6 +120,7 @@ export function useShellSocketLifecycle({
   pendingCommandRef,
   lastCommandOutputRef,
   snapshotCursorRef,
+  folders,
   syncTerminalSizeRef,
   setReconnectKey,
   setViewerId,
@@ -243,6 +247,7 @@ export function useShellSocketLifecycle({
         }
 
         if (event.type === 'shell.connected') {
+          folders?.start(event.payload.cwd ?? shellCwd ?? null);
           clearWindowTimerRef(attachTimeoutRef);
           if (diagnosticsRef) {
             diagnosticsRef.current = applyShellConnectedDiagnostics(
@@ -263,6 +268,7 @@ export function useShellSocketLifecycle({
         }
 
         if (event.type === 'shell.output') {
+          if (event.payload.cwd) folders?.move(terminal, event.payload.cwd);
           if (diagnosticsRef) {
             diagnosticsRef.current = applyShellOutputDiagnostics(
               diagnosticsRef.current,

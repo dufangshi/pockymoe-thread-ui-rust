@@ -79,6 +79,7 @@ export const workbenchEn = {
   "workbench.resizeSidebar": "Resize sidebar",
   "workbench.resizeSidebarHint": "Drag to resize; double-click to reset",
   "workbench.closeTab": "Close {{title}}",
+  "workbench.closeTabUnsaved": "Close {{title}} (unsaved edits)",
   "workbench.closeThisTab": "Close tab",
   "workbench.removeFromOpenThreads": "Remove from open threads",
   "workbench.closeOtherTabs": "Close other tabs",

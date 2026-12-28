@@ -31,6 +31,7 @@ export function WorkspaceExplorerTree({
   revealRequestKey,
   scrollerRef,
   scrollTopRef,
+  onOpenInTab,
   onCopyPath,
   onDownload,
   onRename,
@@ -358,6 +359,7 @@ export function WorkspaceExplorerTree({
                 {...(onPin ? { onPin } : {})}
                 {...(onRetryDirectory ? { onRetry: onRetryDirectory } : {})}
                 {...(onDownload ? { onDownload } : {})}
+                {...(onOpenInTab ? { onOpenInTab } : {})}
                 {...(onCopyPath ? { onCopyPath } : {})}
                 {...(onRename ? { onRename } : {})}
                 {...(onDelete ? { onDelete } : {})}

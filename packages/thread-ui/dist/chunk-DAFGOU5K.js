@@ -7,7 +7,7 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-7RSHQFCM.js";
+} from "./chunk-PYGGQQ63.js";
 import {
   ErrorMark,
   getLocale,
@@ -16,7 +16,7 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-DNR47IBG.js";
+} from "./chunk-VCLTQY7Q.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -2232,6 +2232,7 @@ import {
 
 // src/components/graph-workspace/explorer/WorkspaceNodeActions.tsx
 import {
+  AppWindow,
   Copy,
   Check as Check2,
   Download,
@@ -2299,6 +2300,7 @@ function WorkspaceNodeProperties({ node, open, onOpenChange }) {
 import { Fragment as Fragment5, jsx as jsx14, jsxs as jsxs11 } from "react/jsx-runtime";
 function WorkspaceNodeActions({
   node,
+  onOpenInTab,
   onCopyPath,
   onDownload,
   onRename,
@@ -2408,7 +2410,7 @@ function WorkspaceNodeActions({
                   ),
                   top: Math.max(
                     8,
-                    Math.min(box.bottom + 4, window.innerHeight - 260)
+                    Math.min(box.bottom + 4, window.innerHeight - 296)
                   )
                 }
               );
@@ -2444,6 +2446,13 @@ function WorkspaceNodeActions({
                 boxShadow: "0 8px 24px #0004"
               },
               children: [
+                onOpenInTab && node.kind === "file" && /* @__PURE__ */ jsxs11("button", { role: "menuitem", type: "button", onClick: () => {
+                  close();
+                  onOpenInTab(node);
+                }, children: [
+                  /* @__PURE__ */ jsx14(AppWindow, { "data-icon": "open-in-tab", size: 14 }),
+                  translate("files.openInTab")
+                ] }),
                 onDownload && /* @__PURE__ */ jsxs11("button", { role: "menuitem", type: "button", onClick: () => {
                   onDownload(node);
                   close();
@@ -2805,6 +2814,7 @@ function WorkspaceExplorerRow({
   onPin,
   onRetry,
   onDownload,
+  onOpenInTab,
   onCopyPath,
   onRename,
   onDelete
@@ -2923,6 +2933,7 @@ ${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */
           {
             node,
             ...onDownload ? { onDownload } : {},
+            ...onOpenInTab ? { onOpenInTab } : {},
             ...onCopyPath ? { onCopyPath } : {},
             ...onRename && !node.path.startsWith("/") && !/^[a-z]:/i.test(node.path) ? { onRename } : {},
             ...onDelete && !node.path.startsWith("/") && !/^[a-z]:/i.test(node.path) ? { onDelete } : {}
@@ -3057,10 +3068,6 @@ export {
   FilePanelContext,
   useFilePanel,
   useTabCloseFocus,
-  TabScrollButtons,
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
   documentStores,
   documentListeners,
   getDirtyWorkspaceDocumentCount,
@@ -3073,5 +3080,9 @@ export {
   settleSave,
   confirmWorkspaceDocumentLeave,
   downloadDraft,
+  TabScrollButtons,
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
   GraphHtmlPreview
 };

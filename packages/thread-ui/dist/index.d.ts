@@ -2,8 +2,8 @@ import * as react from 'react';
 import { ReactNode, ButtonHTMLAttributes, RefObject, TouchEvent, MouseEvent, DependencyList, Dispatch, SetStateAction, Component, ErrorInfo, Ref, ComponentType, ForwardRefExoticComponent, RefAttributes, ComponentProps, CSSProperties } from 'react';
 import * as _pockymoe_shared from '@pockymoe/shared';
 import { PromptAttachmentKindDto, ReasoningEffortDto, ModelOptionDto, ThreadTurnDto, ThreadDto, ContextInspectionDetailDto, ThreadContextInspectionDto, ThreadContextStepsDto, CollaborationModeDto, ThreadContextUsageDto, AgentProviderCapabilitiesDto, AgentBackendToolboxItemSchemaDto, AgentBackendHookCommandTemplateDto, AgentBackendManagementSchemaDto, ThreadSkillsDto, ThreadMcpServersDto, ThreadHooksDto, ThreadForkTurnOptionDto, ThreadGoalDto, CreateThreadHookInput, UpdateThreadHookInput, ThreadGoalStatusDto, ProviderHostFileDto, AgentSubscriptionUsageDto, UpdateThreadSettingsInput, ThreadUsageLimitDto, ThreadPendingWakeDto, ThreadTurnTokenBreakdownDto, ThreadTurnPriceEstimateDto, ThreadGlanceDto, ThreadPendingRequestDto, AgentBackendIdDto, AgentRuntimeStatusDto, RespondThreadActionRequestInput, ThreadHistoryItemDto, ThreadActionRequestDto, ThreadActivityNoteDto, ThreadPendingSteerDto, ThreadHistoryItemDetailDto, ShellStatusDto, ShellSessionDto, ThreadExportTurnOptionsDto, ThreadExportFormatDto, ExportThreadTranscriptInput, ThreadDetailDto, PluginDto, ImportPluginInput } from '@pockymoe/shared';
-import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, F as FileChangesLink, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadShellAdapter, c as ThreadGraphWorkspacePanelProps, d as PluginContextValue, e as ThreadDetailUiAdapter, f as ThreadGraphWorkspaceFeatures, g as SettingsPanels, h as ThreadWorkspaceAdapter, Q as QuoteNote, i as FileChange } from './workspace-panel-NEPKld9H.js';
-export { C as CHANGE_LETTER, D as DescribeThread, j as FileChanges, k as FileChangesContext, l as FileChangesSource, I as InsertQuoteOptions, m as PluginContext, n as PluginProvider, o as PluginProviderAdapter, p as PromptQuote, q as QuoteAnnotation, r as QuoteMenu, s as QuoteNotes, t as QuoteScope, u as QuoteScopeContext, v as SendPromptInput, w as SettingsGroup, x as ShellSocketConnection, y as ShellSocketHandlers, z as SideChatQuote, A as ThreadImageAssetVariant, B as ThreadLinkInfo, W as WorkspaceDocumentSaveInput, E as WorkspaceDocumentSnapshot, G as WorkspaceSaveReceipt, H as WorkspaceTab, J as buildFileChanges, K as changePath, L as clipQuote, M as composeQuotedPrompt, N as createDefaultPluginContextValue, O as flashPlace, R as mergePluginState, U as notesAtLine, V as pluginCapabilities, X as useFileChanges, Y as useQuoteNotes, Z as useQuoteScope } from './workspace-panel-NEPKld9H.js';
+import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, F as FileChangesLink, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadWorkspaceAdapter, c as ThreadShellAdapter, d as ThreadGraphWorkspacePanelProps, e as PluginContextValue, f as ThreadDetailUiAdapter, g as ThreadGraphWorkspaceFeatures, h as SettingsPanels, Q as QuoteNote, i as FileChange } from './workspace-panel-D6OJP_9J.js';
+export { C as CHANGE_LETTER, D as DescribeThread, j as FileChanges, k as FileChangesContext, l as FileChangesSource, I as InsertQuoteOptions, m as PluginContext, n as PluginProvider, o as PluginProviderAdapter, p as PromptQuote, q as QuoteAnnotation, r as QuoteMenu, s as QuoteNotes, t as QuoteScope, u as QuoteScopeContext, v as SendPromptInput, w as SettingsGroup, x as ShellSocketConnection, y as ShellSocketHandlers, z as SideChatQuote, A as ThreadImageAssetVariant, B as ThreadLinkInfo, W as WorkspaceDocumentSaveInput, E as WorkspaceDocumentSnapshot, G as WorkspaceSaveReceipt, H as WorkspaceTab, J as buildFileChanges, K as changePath, L as clipQuote, M as composeQuotedPrompt, N as createDefaultPluginContextValue, O as flashPlace, R as mergePluginState, U as notesAtLine, V as pluginCapabilities, X as useFileChanges, Y as useQuoteNotes, Z as useQuoteScope } from './workspace-panel-D6OJP_9J.js';
 import { TranslationKey } from './i18n.js';
 export { DEFAULT_LOCALE, I18nProvider, LOCALE_OPTIONS, LOCALE_STORAGE_KEY, LanguageSwitcher, Locale, SUPPORTED_LOCALES, TranslationValues, detectLocale, formatDate, formatNumber, getLocale, initializeI18n, normalizeLocale, setLocale, t, translate, useI18n } from './i18n.js';
 import { P as PluginActionOutputContext, T as ThreadPluginAdapter } from './plugin-types-Bdu-3UkT.js';
@@ -696,6 +696,12 @@ interface WorkbenchPanelsOptions {
         isolation). It takes the files drawer's place, width and resize handle;
         Files replaces it while open. Not modal: the conversation stays usable. */
     inspector?: WorkbenchInspector | null | undefined;
+    /** Files open as tabs of their own. The shown one covers the conversations,
+        which stay mounted under it with their scroll and drafts; `shown` names it. */
+    fileView?: {
+        shown: string | null;
+        content: ReactNode;
+    } | undefined;
     /** True while another thread is opening, so the top progress bar appears. */
     openingActive?: boolean;
 }
@@ -785,6 +791,15 @@ interface ThreadMenuContext {
 interface ThreadRowActions {
     close?: (() => void) | undefined;
 }
+/** A file open as a tab of its own, after its conversation's tab. */
+interface WorkbenchFileTab {
+    key: string;
+    href: string;
+    path: string;
+    name: string;
+    /** Holds edits not saved yet. */
+    dirty?: boolean | undefined;
+}
 interface WorkbenchThread {
     key: string;
     title: string;
@@ -803,6 +818,8 @@ interface WorkbenchThread {
     draft?: string;
     /** What it waits for the reader about, while its status is `waiting`. */
     waitingFor?: ThreadPendingRequestDto | null;
+    /** Files opened from this conversation as tabs of their own (desktop). */
+    files?: WorkbenchFileTab[] | undefined;
 }
 interface WorkbenchNotification {
     id: string;
@@ -899,6 +916,9 @@ interface MatterWorkbenchOptions {
         threads, in tab order), each closable; without it tabs list this workspace. */
     openTabs?: WorkbenchThread[] | undefined;
     onCloseTab?: ((rootKey: string) => void) | undefined;
+    /** The file tab being read, by key; the conversation is under it. */
+    currentFile?: string | null | undefined;
+    onCloseFile?: ((file: WorkbenchFileTab) => void) | undefined;
     onReorderOpenTabs?: ((rootKeys: string[]) => void) | undefined;
     /** Opens `search`: for the open thread (Mod+F), or as the palette (Mod+K, the search button). */
     onSearch: (mode?: SearchMode) => void;
@@ -1334,6 +1354,27 @@ interface ThreadShellControlState {
     error: string | null;
 }
 
+type WorkspacePathResolver = ((path: string) => Promise<boolean>) & {
+    /** The last settled answer for `path`, if any, so a link can draw without waiting. */
+    peek?: (path: string) => boolean | undefined;
+};
+/** A resolver belongs to one adapter/device/workspace; never cache across scopes. */
+declare function createWorkspacePathResolver(adapter: Pick<ThreadWorkspaceAdapter, 'listTree' | 'statLinkedFile'>, identity: {
+    threadId: string;
+    workspaceId?: string | null;
+}, workspaceRoot: string): WorkspacePathResolver;
+
+/** The workspace whose files a terminal's output names. */
+interface TerminalPaths {
+    root: string;
+    /** Whether a workspace-relative path exists; it bounds and caches its checks. */
+    resolve: WorkspacePathResolver;
+    open: (input: {
+        path: string;
+        line?: number;
+    }) => void;
+}
+
 interface ThreadShellPanelProps {
     threadId: string;
     shellAdapter: ThreadShellAdapter;
@@ -1348,6 +1389,8 @@ interface ThreadShellPanelProps {
     /** @deprecated Split sizes are stored with the per-thread terminal layout. */
     saveSplitRatio?: (threadId: string, ratio: number) => void;
     onStateChange?: (state: ThreadShellControlState) => void;
+    /** Files of this workspace named in the output open with a click. */
+    paths?: TerminalPaths;
     /** Bottom-panel actions (collapse, maximize, hide) rendered in the title bar. */
     panelControls?: WorkbenchToolPanelControls;
     /** Device · workspace · conversation the commands run in. */
@@ -2054,16 +2097,6 @@ declare function SettingsDialog({ sections, themeMode, effectiveTheme, trigger, 
  */
 declare function useSheetViewport(enabled?: boolean): CSSProperties | undefined;
 
-type WorkspacePathResolver = ((path: string) => Promise<boolean>) & {
-    /** The last settled answer for `path`, if any, so a link can draw without waiting. */
-    peek?: (path: string) => boolean | undefined;
-};
-/** A resolver belongs to one adapter/device/workspace; never cache across scopes. */
-declare function createWorkspacePathResolver(adapter: Pick<ThreadWorkspaceAdapter, 'listTree' | 'statLinkedFile'>, identity: {
-    threadId: string;
-    workspaceId?: string | null;
-}, workspaceRoot: string): WorkspacePathResolver;
-
 /** Decode a local Markdown resource once; never redirect remote URLs to the device. */
 declare function localFileHref(value: string, origin?: string): string | null;
 /** Workspace paths are filesystem paths, never routes relative to the Web URL. */
@@ -2297,4 +2330,4 @@ declare function ChangeLetter({ change, letter }: {
     letter?: string | undefined;
 }): react.JSX.Element;
 
-export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, ChangeLetter, ChangesButton, type ComposerBranch, type ComposerFileMatch, type ComposerFileSearch, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, ComposerSheetWindow, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, type DiffLineSide, ErrorMark, ExportTranscriptDialog, FileChange, FileChangesLink, GraphChatThreadChatPanel, GraphHtmlPreview, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LineNote, LineNoteEditor, type LoadThreadGlance, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, type MarkedToken, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, ModelChip, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PERMISSION_LABEL, PROMPT_LAYER_ATTR, PathChip, PermissionChip, type PermissionMode, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, QuoteCommentEditor, QuoteNote, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, type SearchMode, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubagentDirectory, SubagentDirectoryContext, type SubagentInfo, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGlanceDetails, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadRowActions, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TranslationKey, TurnNotificationButton, type WordRange, type WorkbenchCommand, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPalette, WorkbenchPaletteContext, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, buildComposerAttachmentDrafts, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, coveredByWindow, createSubagentDirectory, createWorkspacePathResolver, diffTokenColor, diffWordMarks, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, inPromptLayer, isAcpAgentKey, isMacPlatform, isPromptOpen, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, markTokens, matchesModKey, matchesSendModKey, matchingCommands, matchingThreads, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, peekThreadReadingState, pendingRequestOf, permissionHint, permissionModeOf, prepareWorkspaceDocumentUnloadApproval, promptHistoryFromTurns, promptLayerRoot, recentConversations, relativeWorkspacePath, resolveModelSupportsImages, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, setPinnedThreadReadingKeys, shortModelName, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppCommands, useAppShellNav, useCopy, useDevicePlugins, useIsPhone, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useTouchKeyboard, useVisibleClock, useWorkbenchPalette, useWorkbenchPresentation };
+export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, ChangeLetter, ChangesButton, type ComposerBranch, type ComposerFileMatch, type ComposerFileSearch, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, ComposerSheetWindow, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, type DiffLineSide, ErrorMark, ExportTranscriptDialog, FileChange, FileChangesLink, GraphChatThreadChatPanel, GraphHtmlPreview, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LineNote, LineNoteEditor, type LoadThreadGlance, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, type MarkedToken, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, ModelChip, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PERMISSION_LABEL, PROMPT_LAYER_ATTR, PathChip, PermissionChip, type PermissionMode, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, QuoteCommentEditor, QuoteNote, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, type SearchMode, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubagentDirectory, SubagentDirectoryContext, type SubagentInfo, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type TerminalPaths, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGlanceDetails, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadRowActions, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TranslationKey, TurnNotificationButton, type WordRange, type WorkbenchCommand, type WorkbenchFileTab, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPalette, WorkbenchPaletteContext, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, buildComposerAttachmentDrafts, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, coveredByWindow, createSubagentDirectory, createWorkspacePathResolver, diffTokenColor, diffWordMarks, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, inPromptLayer, isAcpAgentKey, isMacPlatform, isPromptOpen, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, markTokens, matchesModKey, matchesSendModKey, matchingCommands, matchingThreads, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, peekThreadReadingState, pendingRequestOf, permissionHint, permissionModeOf, prepareWorkspaceDocumentUnloadApproval, promptHistoryFromTurns, promptLayerRoot, recentConversations, relativeWorkspacePath, resolveModelSupportsImages, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, setPinnedThreadReadingKeys, shortModelName, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppCommands, useAppShellNav, useCopy, useDevicePlugins, useIsPhone, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useTouchKeyboard, useVisibleClock, useWorkbenchPalette, useWorkbenchPresentation };

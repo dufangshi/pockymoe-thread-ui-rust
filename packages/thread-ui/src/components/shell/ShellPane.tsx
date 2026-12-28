@@ -11,7 +11,7 @@ import {
 import 'xterm/css/xterm.css';
 import type { FitAddon } from '@xterm/addon-fit';
 import type { Terminal } from 'xterm';
-import { ClipboardPaste, Copy, Eraser, ListChecks, TextSelect } from 'lucide-react';
+import { ClipboardPaste, Copy, Eraser, ListChecks, Search, TextSelect } from 'lucide-react';
 
 import type {
   ShellSessionDto,
@@ -60,13 +60,22 @@ import {
 } from './shellDiagnostics';
 import { useDocumentThemeRevision } from '../themeHooks';
 import { TerminalMenu } from './TerminalMenu';
+import { TerminalFind } from './TerminalFind';
 import { TerminalSelection } from './TerminalSelection';
 import { installOsc52Clipboard } from './osc52Clipboard';
 import { installViewportLinkTaps } from './viewportLinkTaps';
 import { terminalPreferences, useTerminalPreferences } from './terminalPreferences';
-import { activateTerminalLink } from './terminalLinks';
+import {
+  activateTerminalLink,
+  isTerminalLinkClick,
+  TerminalFolders,
+  terminalPathProvider,
+  terminalUrlProvider,
+  type TerminalPathProvider,
+  type TerminalPaths,
+} from './terminalLinks';
 import { copyText, isRiskyPaste, pastedLineCount, readClipboardText } from './terminalClipboard';
-import { formatShortcut, isMacPlatform } from '../shortcuts';
+import { formatShortcut, isMacPlatform, matchesModKey } from '../shortcuts';
 
 /** A press this long on a touch screen opens text selection. */
 const LONG_PRESS_MS = 550;
@@ -86,6 +95,8 @@ export interface ShellPaneHandle {
   pasteFromClipboard: () => Promise<void>;
   /** Show the terminal's text for the phone's own selection and copy. */
   startSelection: () => void;
+  /** Open find in this terminal, or put focus back in its field. */
+  openFind: () => void;
   focus: () => void;
   getDiagnostics: () => ShellRuntimeDiagnostics;
   refreshLayout: (options?: {
@@ -109,6 +120,8 @@ interface ShellPaneProps {
   effectiveTheme: 'light' | 'dark';
   workspacePathMissing: boolean;
   shellAdapter: ThreadShellAdapter;
+  /** Files of this workspace named in the output open with a click. */
+  paths?: TerminalPaths | undefined;
   onActivate: () => void;
   onShellUpdate: (
     shellId: string,
@@ -139,6 +152,7 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
       effectiveTheme,
       workspacePathMissing,
       shellAdapter,
+      paths,
       onActivate,
       onShellUpdate,
       onRuntimeStateChange,
@@ -186,6 +200,10 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
       cursorY: undefined,
       paneHeight: undefined,
     });
+    const pathsRef = useRef(paths);
+    pathsRef.current = paths;
+    const [folders] = useState(() => new TerminalFolders());
+    const pathLinksRef = useRef<TerminalPathProvider | null>(null);
     const terminalInitializingRef = useRef(false);
     const terminalCursorSubscriptionRef = useRef<{ dispose: () => void } | null>(null);
     const terminalInputSubscriptionRef = useRef<{
@@ -207,6 +225,18 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
       useState<HTMLDivElement | null>(null);
     const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
     const [selecting, setSelecting] = useState<{ point?: { x: number; y: number } } | null>(null);
+    const [find, setFind] = useState<{ request: number; query: string } | null>(null);
+    const findOpenRef = useRef(false);
+    findOpenRef.current = Boolean(find);
+    const findQueryRef = useRef('');
+    const openFind = useCallback(() => {
+      // One selected word or line is what the reader wants to find.
+      const selected = terminalRef.current?.getSelection().trim() ?? '';
+      if (selected && selected.length <= 200 && !/[\r\n]/.test(selected)) findQueryRef.current = selected;
+      setFind(current => ({ request: (current?.request ?? 0) + 1, query: findQueryRef.current }));
+    }, []);
+    const openFindRef = useRef(openFind);
+    openFindRef.current = openFind;
     const [pendingPaste, setPendingPaste] = useState<string | null>(null);
     const [pasteField, setPasteField] = useState(false);
     const onFeedbackRef = useRef(onFeedback);
@@ -435,7 +465,7 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
             snapshotCursorRef.current.cursorY,
             snapshotCursorRef.current.paneHeight,
           );
-        } else {
+        } else if (!findOpenRef.current) {
           terminal.scrollToBottom();
         }
 
@@ -517,7 +547,9 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         const FitConstructor = fitModule.FitAddon ??
           (fitModule as unknown as {default: typeof fitModule}).default.FitAddon;
         const terminal = new TerminalConstructor({
-          linkHandler: { activate: (event, uri) => { void activateTerminalLink(event, uri); } },
+          linkHandler: { activate: (event, uri) => {
+            if (terminalRef.current && isTerminalLinkClick(terminalRef.current, event)) void activateTerminalLink(event, uri);
+          } },
           cursorBlink: false,
           disableStdin: false,
           fontFamily: 'IBM Plex Mono, SFMono-Regular, Menlo, monospace',
@@ -531,6 +563,9 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         terminal.open(terminalHostNode);
         terminalCursorSubscriptionRef.current = keepTerminalCursorStatic(terminal);
         terminalRef.current = terminal;
+        terminal.registerLinkProvider(terminalUrlProvider(terminal));
+        pathLinksRef.current = terminalPathProvider(terminal, () => pathsRef.current, folders);
+        terminal.registerLinkProvider(pathLinksRef.current);
         oscClipboardRef.current = installOsc52Clipboard(terminal, terminalHostNode, {
           enabled: () => terminalPreferences().allowProgramClipboard,
           interactive: () => terminalRef.current === terminal && isVisibleRef.current && !terminal.options.disableStdin && socketRef.current?.socket.readyState === WebSocket.OPEN,
@@ -542,6 +577,15 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         terminal.attachCustomKeyEventHandler((event) => {
           if (event.type !== 'keydown') {
             return true;
+          }
+
+          // Find. Like Ctrl+V below, Ctrl+F stays a key in full-screen programs
+          // (less and vim page down with it); there the menu opens find.
+          if (matchesModKey(event) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'f'
+            && (isMacPlatform() || terminal.buffer.active.type === 'normal')) {
+            event.preventDefault();
+            openFindRef.current();
+            return false;
           }
 
           // A Mac keeps ⌘C / ⌘V for the clipboard and Ctrl for the terminal.
@@ -628,6 +672,7 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         if (backendResizeTimerRef.current) clearTimeout(backendResizeTimerRef.current);
         backendResizeTimerRef.current = null;
         setTerminalReady(false);
+        pathLinksRef.current = null;
         terminalRef.current?.dispose();
         terminalRef.current = null;
         fitAddonRef.current = null;
@@ -820,7 +865,15 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         }
       };
       const altEnd = () => { lastY = null; };
-      const removeLinkTaps = screen ? installViewportLinkTaps(viewport, screen) : undefined;
+      const removeLinkTaps = screen ? installViewportLinkTaps(viewport, screen, event => {
+        const terminal = terminalRef.current;
+        const box = screen.getBoundingClientRect();
+        if (!terminal || !box.width || !box.height) return null;
+        return pathLinksRef.current?.check({
+          x: Math.floor((event.clientX - box.left) / (box.width / terminal.cols)),
+          y: Math.floor((event.clientY - box.top) / (box.height / terminal.rows)) + terminal.buffer.active.viewportY,
+        }) ?? null;
+      }) : undefined;
       viewport.addEventListener('touchstart', nativeScroll, {passive: true});
       viewport.addEventListener('touchmove', nativeScroll, {passive: true});
       viewport.addEventListener('touchstart', altStart, {passive: true});
@@ -859,6 +912,7 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
       pendingCommandRef,
       lastCommandOutputRef,
       snapshotCursorRef,
+      folders,
       syncTerminalSizeRef,
       setReconnectKey,
       setViewerId,
@@ -1029,6 +1083,7 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
           setMenu(null);
           setSelecting({});
         },
+        openFind,
         focus() {
           terminalRef.current?.focus();
         },
@@ -1048,6 +1103,7 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
         copyFeedback,
         onFeedback,
         onShellUpdate,
+        openFind,
         pasteFromClipboard,
         refreshTerminalLayout,
         sendShellClear,
@@ -1080,6 +1136,11 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
             terminalRef.current?.focus();
           }}
         />
+        {find && terminalReady && terminalRef.current && terminalHostNode && (
+          <TerminalFind terminal={terminalRef.current} host={terminalHostNode} request={find.request} initialQuery={find.query}
+            onQuery={query => { findQueryRef.current = query; }}
+            onClose={keyboard => { setFind(null); if (keyboard || !isMobileShell) terminalRef.current?.focus(); }} />
+        )}
         {selecting && terminalRef.current && (
           <TerminalSelection terminal={terminalRef.current} host={terminalHostNode} point={selecting.point}
             onCopy={text => void copyFeedback(text)} onClose={() => setSelecting(null)} />
@@ -1090,11 +1151,12 @@ export const ShellPane = forwardRef<ShellPaneHandle, ShellPaneProps>(
               ['copy', translate('files.terminalCopy'), <Copy key="i" size={15} />, () => { copySelection(); }, !terminalRef.current?.hasSelection()],
               ['paste', translate('files.terminalPaste'), <ClipboardPaste key="i" size={15} />, () => { void pasteFromClipboard(); }, false],
               ['select-all', translate('files.terminalSelectAll'), <TextSelect key="i" size={15} />, () => { terminalRef.current?.selectAll(); }, false],
+              ['find', translate('files.terminalFind'), <Search key="i" size={15} />, openFind, false],
               ['last-output', translate('files.terminalCopyLastOutput'), <ListChecks key="i" size={15} />, () => { void copyFeedback(lastCommandOutputRef.current.trim() || getVisibleTerminalText(terminalHostNode)); }, false],
               ['clear', translate('files.terminalClear'), <Eraser key="i" size={15} />, () => { sendShellClear(); }, false],
             ] as const).map(([key, label, icon, run, disabled]) => (
               <button key={key} type="button" role="menuitem" className="terminal-menu-item" disabled={disabled}
-                onClick={() => { setMenu(null); run(); terminalRef.current?.focus(); }}>
+                onClick={() => { setMenu(null); run(); if (key !== 'find') terminalRef.current?.focus(); }}>
                 {icon}<span>{label}</span>
               </button>
             ))}

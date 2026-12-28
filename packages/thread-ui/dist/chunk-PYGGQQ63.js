@@ -2,7 +2,7 @@ import {
   ErrorMark,
   translate,
   useI18n
-} from "./chunk-DNR47IBG.js";
+} from "./chunk-VCLTQY7Q.js";
 
 // src/components/layers/promptLayer.ts
 import { useSyncExternalStore } from "react";

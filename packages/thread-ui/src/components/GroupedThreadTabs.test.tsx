@@ -51,6 +51,33 @@ describe('agent thread groups', () => {
       expect(other.getAttribute('title')).toContain('Has an unsent draft');
     } finally { flushSync(() => root.unmount()); container.remove(); }
   });
+  it('lists files opened as tabs after their conversation, marks the one read and closes with × or a middle click', () => {
+    const container = document.createElement('nav'); document.body.append(container);
+    const root = createRoot(container);
+    const file = (path: string, dirty = false) => ({ key: `/threads/a?file=${path}`, href: `/threads/a?file=${path}`, path, name: path.split('/').at(-1)!, dirty });
+    const onNavigate = vi.fn(), onCloseFile = vi.fn();
+    const threads = [{ ...thread('a'), files: [file('src/cart.js'), file('README.md', true)] }, thread('b')];
+    const show = (currentFile: string | null) => flushSync(() => root.render(
+      <GroupedThreadTabs threads={threads} currentKey="a" onNavigate={onNavigate} currentFile={currentFile} onCloseFile={onCloseFile} />));
+    try {
+      show('/threads/a?file=README.md');
+      expect([...container.querySelectorAll('.matter-tab-title')].map(tab => tab.textContent)).toEqual(['a', 'cart.js', 'README.md', 'b']);
+      expect([...container.querySelectorAll('[aria-current="page"]')].map(tab => tab.getAttribute('title'))).toEqual(['README.md']);
+      // One group moves when dragged: the conversation with its files.
+      expect([...container.querySelectorAll<HTMLElement>('[data-reorder-key]')].map(item => item.dataset.reorderKey)).toEqual(['a', 'b']);
+      const [cart, readme] = container.querySelectorAll<HTMLElement>('.matter-file-tab');
+      flushSync(() => cart!.querySelector('a')!.click());
+      expect(onNavigate).toHaveBeenCalledWith('/threads/a?file=src/cart.js');
+      flushSync(() => cart!.querySelector('a')!.dispatchEvent(new MouseEvent('auxclick', { button: 1, bubbles: true, cancelable: true })));
+      flushSync(() => readme!.querySelector<HTMLButtonElement>('button[aria-label="Close README.md (unsaved edits)"]')!.click());
+      expect(onCloseFile.mock.calls.map(call => call[0].path)).toEqual(['src/cart.js', 'README.md']);
+      show(null);
+      expect(container.querySelector('[aria-current="page"]')?.textContent).toBe('a');
+      // A list without file tabs (a phone's strip) leaves them out.
+      flushSync(() => root.render(<GroupedThreadTabs threads={threads} currentKey="a" onNavigate={onNavigate} />));
+      expect(container.querySelector('.matter-file-tab')).toBeNull();
+    } finally { flushSync(() => root.unmount()); container.remove(); }
+  });
   it('groups children and grandchildren by the device-scoped root while preserving unrelated and missing-root threads', () => {
     const groups = groupThreads([thread('mac:child', 'mac:root'), thread('mac:root'), thread('mac:grandchild', 'mac:root'), thread('wsl:root'), thread('wsl:orphan', 'wsl:missing')]);
     expect(groups.map(g => g.root.key)).toEqual(['mac:root', 'wsl:root', 'wsl:orphan']);

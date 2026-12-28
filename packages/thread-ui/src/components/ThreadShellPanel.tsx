@@ -11,6 +11,7 @@ import {
   Pencil,
   Plus,
   RotateCw,
+  Search,
   SquareSplitHorizontal,
   SquareSplitVertical,
   SquareTerminal,
@@ -50,6 +51,7 @@ import {
   type ShellPaneRuntimeState,
   type ThreadShellControlState,
 } from './shell/shellState';
+import type { TerminalPaths } from './shell/terminalLinks';
 import { ShellTouchControls } from './shell/ShellTouchControls';
 import { controlSequenceForLetter } from './shell/shellSnapshot';
 import { TerminalMenu } from './shell/TerminalMenu';
@@ -97,6 +99,8 @@ interface ThreadShellPanelProps {
   /** @deprecated Split sizes are stored with the per-thread terminal layout. */
   saveSplitRatio?: (threadId: string, ratio: number) => void;
   onStateChange?: (state: ThreadShellControlState) => void;
+  /** Files of this workspace named in the output open with a click. */
+  paths?: TerminalPaths;
   /** Bottom-panel actions (collapse, maximize, hide) rendered in the title bar. */
   panelControls?: WorkbenchToolPanelControls;
   /** Device · workspace · conversation the commands run in. */
@@ -188,6 +192,7 @@ export const ThreadShellPanel = forwardRef<
     onBackToChat,
     effectiveTheme = 'dark',
     onStateChange,
+    paths,
     panelControls,
     targetLabel,
     layoutStorageKey,
@@ -654,6 +659,7 @@ export const ThreadShellPanel = forwardRef<
       const pane = paneRefs.current.get(menu.shellId);
       return (
         <TerminalMenu anchor={menu.anchor} label={t('workbench.terminalMore')} onClose={() => setMenu(null)}>
+          {menuItem('find', t('files.terminalFind'), <Search size={15} />, () => pane?.openFind(), { disabled: !pane })}
           {menuItem('split', t('workbench.terminalSplit'), <SplitIcon size={15} />, () => void createTerminal('split', menu.shellId), { disabled: busy || !canSplit(menu.shellId) })}
           {menuItem('rename', t('workbench.terminalRenameNamed', { value1: label }), <Pencil size={15} />, () => startRename(menu.shellId))}
           {/* Stop watching without touching the process; distinct from Kill. */}
@@ -867,6 +873,7 @@ export const ThreadShellPanel = forwardRef<
                   effectiveTheme={effectiveTheme}
                   workspacePathMissing={workspacePathMissing}
                   shellAdapter={shellAdapter}
+                  paths={paths}
                   onActivate={() => activate(shell.id)}
                   onShellUpdate={updateShellEntry}
                   onRuntimeStateChange={runtimeHandler(shell.id)}

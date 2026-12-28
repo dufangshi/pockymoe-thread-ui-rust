@@ -266,8 +266,9 @@ export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope
 
 export { diffTokenColor, diffWordMarks, markTokens, type DiffLineSide, type MarkedToken, type WordRange } from './components/diff/wordMarks';
 
+export { ChangesButton } from './components/changes/ChangesFigure';
 export { ChangeLetter } from './components/changes/ChangeLetter';
 export {
   buildFileChanges, CHANGE_LETTER, changePath, FileChangesContext, useFileChanges,
-  type FileChange, type FileChanges, type FileChangesSource,
+  type FileChange, type FileChanges, type FileChangesLink, type FileChangesSource,
 } from './components/changes/fileChanges';

@@ -747,6 +747,7 @@ export const chatZhCN = {
   'chat.envelopeResume': 'Supervisor 重启后继续',
   'chat.logCopyCommand': '复制命令',
   'chat.logMoreFiles': { one: '过程中还改了 {{count}} 个文件', other: '过程中还改了 {{count}} 个文件' },
+  'chat.logOpenChange': '在 Git 面板查看',
   'chat.logShowFiles': '查看改动的文件',
   "chat.envelopeOpenSender": "打开发送方线程 {{id}}",
   "chat.relationSubThread": "子线程",

@@ -42,6 +42,16 @@
 .change-dot { display: grid; place-items: center; flex: none; width: 16px; height: 16px; }
 .change-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--status-warning-fg); }
 
+/* What a thread has uncommitted, at the end of the tabs and in a phone's sheet. */
+.changes-figure { display: inline-flex; gap: 5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.changes-figure .is-add { color: var(--tlog-add); }
+.changes-figure .is-remove { color: var(--tlog-remove); }
+/* Above the tabs row's square buttons, which its figure outgrows. */
+.thread-ui-shell .matter-workbench .matter-tabs-end > .changes-button { width: auto; padding: 0 8px; font-size: 12px; }
+.thread-ui-shell .matter-phone-sheet-tools > .changes-tile > .changes-figure { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 5px; font-weight: 600; }
+/* The tools menu writes the full name out. */
+.matter-thread-tools-panels .changes-figure { display: none; }
+
 /* In the file tree: at the row's end, giving way to the row's ⋯ while that shows. */
 .workspace-node-change { flex: none; margin-inline: 4px 8px; }
 @media (hover: hover) and (min-width: 640px) {

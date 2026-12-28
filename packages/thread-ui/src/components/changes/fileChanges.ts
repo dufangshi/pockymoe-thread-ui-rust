@@ -19,6 +19,8 @@ export const CHANGE_LETTER: Record<FileChange, string> = {
 
 /** The uncommitted changes of the repository a thread works in. */
 export interface FileChanges {
+  /** The checkout's folder. */
+  root: string;
   /** Changed files by absolute path. */
   files: ReadonlyMap<string, FileChange>;
   /** Folders with changed files somewhere inside, by absolute path. */
@@ -46,7 +48,7 @@ export function buildFileChanges(root: string, entries: Iterable<{ path: string;
       folders.set(folder, (folders.get(folder) ?? 0) + 1);
     }
   }
-  return { files, folders, additions, deletions };
+  return { root: base, files, folders, additions, deletions };
 }
 
 /** A path as `FileChanges` names it: absolute, from the folder it is relative to. */
@@ -55,11 +57,19 @@ export function changePath(path: string, root: string) {
   return name.startsWith('/') || /^[a-z]:\//i.test(name) ? name : `${normalizeFileSystemPath(root).replace(/\/+$/, '')}/${name.replace(/^\.\//, '')}`;
 }
 
+export interface FileChangesLink {
+  source: FileChangesSource;
+  /** Shows the uncommitted changes, at one file when given its absolute path. */
+  open(path?: string): void;
+}
+
 export const FileChangesContext = createContext<FileChangesSource | null>(null);
 
 const never = () => () => {};
 const nothing = () => null;
-export function useFileChanges(): FileChanges | null {
-  const source = useContext(FileChangesContext);
+/** The nearest source's changes, or those of the one given. */
+export function useFileChanges(given?: FileChangesSource | null): FileChanges | null {
+  const nearest = useContext(FileChangesContext);
+  const source = given === undefined ? nearest : given;
   return useSyncExternalStore(source?.subscribe ?? never, source?.get ?? nothing, nothing);
 }

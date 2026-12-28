@@ -6,13 +6,13 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-QBX44MDD.js";
+} from "./chunk-2PHIQXPL.js";
 import {
   ErrorMark,
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-FCGQQS3Z.js";
+} from "./chunk-UGKYXCMW.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -708,6 +708,47 @@ function DialogDescription({
   );
 }
 
+// src/components/changes/fileChanges.ts
+import { createContext as createContext2, useContext as useContext2, useSyncExternalStore } from "react";
+var CHANGE_LETTER = {
+  untracked: "U",
+  added: "A",
+  modified: "M",
+  deleted: "D",
+  renamed: "R",
+  copied: "C",
+  conflicted: "!",
+  typeChanged: "T",
+  changed: "\u2022"
+};
+function buildFileChanges(root, entries, additions = 0, deletions = 0) {
+  const base = normalizeFileSystemPath(root).replace(/\/+$/, "");
+  const files = /* @__PURE__ */ new Map();
+  const folders = /* @__PURE__ */ new Map();
+  for (const { path, change } of entries) {
+    const file = `${base}/${path.replace(/\/+$/, "")}`;
+    files.set(file, change);
+    for (let end = file.lastIndexOf("/"); end > base.length; end = file.lastIndexOf("/", end - 1)) {
+      const folder = file.slice(0, end);
+      folders.set(folder, (folders.get(folder) ?? 0) + 1);
+    }
+  }
+  return { root: base, files, folders, additions, deletions };
+}
+function changePath(path, root) {
+  const name = normalizeFileSystemPath(path);
+  return name.startsWith("/") || /^[a-z]:\//i.test(name) ? name : `${normalizeFileSystemPath(root).replace(/\/+$/, "")}/${name.replace(/^\.\//, "")}`;
+}
+var FileChangesContext = createContext2(null);
+var never = () => () => {
+};
+var nothing = () => null;
+function useFileChanges(given) {
+  const nearest = useContext2(FileChangesContext);
+  const source = given === void 0 ? nearest : given;
+  return useSyncExternalStore(source?.subscribe ?? never, source?.get ?? nothing, nothing);
+}
+
 // src/components/graph-workspace/workspaceTree.ts
 var MOLECULAR_EXTENSIONS = /* @__PURE__ */ new Set(["xyz", "extxyz", "cif", "pdb"]);
 var IMAGE_EXTENSIONS = /* @__PURE__ */ new Set([
@@ -1147,46 +1188,6 @@ function downloadDraft(doc, disk = false) {
   a.download = `${doc.snapshot.name}.${disk ? "disk-snapshot" : "draft"}.txt`;
   a.click();
   URL.revokeObjectURL(url);
-}
-
-// src/components/changes/fileChanges.ts
-import { createContext as createContext2, useContext as useContext2, useSyncExternalStore } from "react";
-var CHANGE_LETTER = {
-  untracked: "U",
-  added: "A",
-  modified: "M",
-  deleted: "D",
-  renamed: "R",
-  copied: "C",
-  conflicted: "!",
-  typeChanged: "T",
-  changed: "\u2022"
-};
-function buildFileChanges(root, entries, additions = 0, deletions = 0) {
-  const base = normalizeFileSystemPath(root).replace(/\/+$/, "");
-  const files = /* @__PURE__ */ new Map();
-  const folders = /* @__PURE__ */ new Map();
-  for (const { path, change } of entries) {
-    const file = `${base}/${path.replace(/\/+$/, "")}`;
-    files.set(file, change);
-    for (let end = file.lastIndexOf("/"); end > base.length; end = file.lastIndexOf("/", end - 1)) {
-      const folder = file.slice(0, end);
-      folders.set(folder, (folders.get(folder) ?? 0) + 1);
-    }
-  }
-  return { files, folders, additions, deletions };
-}
-function changePath(path, root) {
-  const name = normalizeFileSystemPath(path);
-  return name.startsWith("/") || /^[a-z]:\//i.test(name) ? name : `${normalizeFileSystemPath(root).replace(/\/+$/, "")}/${name.replace(/^\.\//, "")}`;
-}
-var FileChangesContext = createContext2(null);
-var never = () => () => {
-};
-var nothing = () => null;
-function useFileChanges() {
-  const source = useContext2(FileChangesContext);
-  return useSyncExternalStore(source?.subscribe ?? never, source?.get ?? nothing, nothing);
 }
 
 // src/components/changes/ChangeLetter.tsx
@@ -2307,6 +2308,11 @@ export {
   useFilePanel,
   useTabCloseFocus,
   TabScrollButtons,
+  CHANGE_LETTER,
+  buildFileChanges,
+  changePath,
+  FileChangesContext,
+  useFileChanges,
   ResizablePanelGroup,
   ResizablePanel,
   ResizableHandle,
@@ -2337,11 +2343,6 @@ export {
   settleSave,
   confirmWorkspaceDocumentLeave,
   downloadDraft,
-  CHANGE_LETTER,
-  buildFileChanges,
-  changePath,
-  FileChangesContext,
-  useFileChanges,
   ChangeLetter,
   GraphHtmlPreview
 };

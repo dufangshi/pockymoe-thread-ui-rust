@@ -3,6 +3,7 @@ import { act, useState, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ThreadHistoryItemDetailDto, ThreadHistoryItemDto } from '@pockymoe/shared';
+import { buildFileChanges, type FileChanges } from '../changes/fileChanges';
 import { ChangedFiles, diffForPath, displayPath, LogRow, LogRun, opensDiff, TranscriptLogContext, unwrapShellCommand, type TranscriptLogActions } from './TranscriptLog';
 
 vi.mock('../graph-chat/graphChatShiki', () => ({ getGraphChatHighlighter: async () => null }));
@@ -334,6 +335,24 @@ describe('changed files', () => {
     expect(container.querySelector(`${second} .thread-diff`)).toBeNull();
     await click(`${second} .tlog-row-head`);
     expect(loadDetail).toHaveBeenCalledTimes(1);
+  });
+
+  it('leads from a still uncommitted file to its change, and only from those', async () => {
+    let changes: FileChanges | null = buildFileChanges('/repo', [{ path: 'src/a.ts', change: 'modified' }]);
+    const listeners = new Set<() => void>();
+    const open = vi.fn();
+    const fileChanges = { source: { subscribe: (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, get: () => changes }, open };
+    const files = ['a', 'b'].map((name) => ({ path: `src/${name}.ts`, itemId: 'edit-1', addedLines: 90, removedLines: 0 }));
+    await render(<TranscriptLogContext.Provider value={actions({ workspaceRoot: '/repo', fileChanges })}><ChangedFiles files={files} /></TranscriptLogContext.Provider>);
+    expect([...container.querySelectorAll('.tlog-open-change')].map(node => node.getAttribute('aria-label'))).toEqual(['View in the Git panel: src/a.ts']);
+    await click('.tlog-open-change');
+    expect(open).toHaveBeenCalledExactlyOnceWith('/repo/src/a.ts');
+    expect(container.querySelector('.tlog-row-head')?.getAttribute('aria-expanded')).toBe('false');
+    // Committed: the row opens its diff as before and offers nothing else.
+    changes = buildFileChanges('/repo', []);
+    await act(async () => { for (const listener of listeners) listener(); });
+    expect(container.querySelector('.tlog-open-change')).toBeNull();
+    expect(container.querySelectorAll('.tlog-row-head')).toHaveLength(2);
   });
 
   it('renders nothing for a turn without edits', async () => {

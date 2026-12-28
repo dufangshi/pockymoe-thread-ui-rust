@@ -1,7 +1,7 @@
 import { StatusMark } from '../StatusMark';
 import { isAwaited, useAwaitingReader } from '../requests/awaitingReader';
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { BellRing, ChevronRight, Maximize2 } from 'lucide-react';
+import { BellRing, ChevronRight, GitBranch, Maximize2 } from 'lucide-react';
 import { CopyButton } from '../copy/CopyButton';
 import { ErrorMark } from '../copy/ErrorMark';
 import { usePersistedBoolean, usePersistedChoice } from './readingStateContext';
@@ -10,6 +10,7 @@ import type { ThreadHistoryItemDetailDto, ThreadHistoryItemDto, ThreadTurnActivi
 
 import { getLocale, translate, useI18n } from '../../i18n';
 import { formatFileSize } from '../attachments/attachmentFiles';
+import { changePath, useFileChanges, type FileChangesLink } from '../changes/fileChanges';
 import { DiffDetail } from '../DiffDetail';
 import { GraphChatLinkifiedPlainText } from '../graph-chat/GraphChatMessageBody';
 import {
@@ -42,6 +43,8 @@ export interface TranscriptLogActions {
   anchor?: ((element?: Element | null) => void) | undefined;
   /** Sends a failed turn's prompt again (TurnFailureNote's Retry). */
   retryPrompt?: ((prompt: string) => Promise<unknown> | unknown) | undefined;
+  /** The thread's uncommitted changes, and the way to one of them. */
+  fileChanges?: FileChangesLink | undefined;
 }
 
 export const TranscriptLogContext = createContext<TranscriptLogActions | null>(null);
@@ -591,6 +594,11 @@ export const LogRun = memo(function LogRun({
   );
 });
 
+function OpenChange({ name, onOpen }: { name: string; onOpen: () => void }) {
+  const label = translate('chat.logOpenChange');
+  return <button type="button" className="tlog-open-change" title={label} aria-label={`${label}: ${name}`} onClick={onOpen}><GitBranch aria-hidden="true" /></button>;
+}
+
 /** The files a turn changed, opened from its work line without opening the work:
     one row each, the first few small edits showing their diff. */
 export function ChangedFiles({
@@ -601,14 +609,24 @@ export function ChangedFiles({
   total?: number;
 }) {
   useI18n();
+  const actions = useContext(TranscriptLogContext);
+  const link = actions?.fileChanges;
+  const changes = useFileChanges(link?.source ?? null);
   if (!files.length) return null;
+  // Only a file that is still uncommitted has something to show in the Git panel.
+  const change = (path: string) => {
+    if (!changes) return null;
+    const absolute = changePath(path, actions?.workspaceRoot ?? changes.root);
+    return changes.files.has(absolute) ? absolute : null;
+  };
   const small = new Set(files.filter((file) => opensDiff({ id: file.itemId, kind: 'fileChange', text: file.path, addedLines: file.addedLines ?? null, removedLines: file.removedLines ?? null }))
     .slice(0, OPEN_DIFFS).map((file) => file.path));
   const more = Math.max(0, (total ?? 0) - files.length);
   return (
     <div className="tlog-files">
       {files.map((file) => (
-        <LogRow key={file.path} path={file.path} defaultOpen={small.has(file.path)} item={{
+        <LogRow key={file.path} path={file.path} defaultOpen={small.has(file.path)} trailing={change(file.path)
+          ? <OpenChange name={displayPath(file.path, actions?.workspaceRoot)} onOpen={() => { const path = change(file.path); if (path) link?.open(path); }} /> : undefined} item={{
           id: file.itemId, kind: 'fileChange', text: file.path, status: 'completed', hasDeferredDetail: true,
           addedLines: file.addedLines ?? null, removedLines: file.removedLines ?? null,
         }} />

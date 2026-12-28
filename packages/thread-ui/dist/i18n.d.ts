@@ -4663,6 +4663,15 @@ declare const en: {
     readonly "files.change.conflicted": "conflicted";
     readonly "files.change.typeChanged": "type changed";
     readonly "files.change.changed": "changed";
+    readonly "files.uncommitted": {
+        readonly one: "{{count}} file with uncommitted changes";
+        readonly other: "{{count}} files with uncommitted changes";
+    };
+    readonly "files.changedCount": {
+        readonly one: "{{count}} file";
+        readonly other: "{{count}} files";
+    };
+    readonly "files.openChanges": "Review in the Git panel";
     readonly "files.changesInside": {
         readonly one: "{{count}} changed file inside";
         readonly other: "{{count}} changed files inside";
@@ -6275,6 +6284,7 @@ declare const en: {
         readonly one: "{{count}} more file in the work";
         readonly other: "{{count}} more files in the work";
     };
+    readonly 'chat.logOpenChange': "View in the Git panel";
     readonly 'chat.logShowFiles': "Show changed files";
     readonly "chat.envelopeOpenSender": "Open the sending thread {{id}}";
     readonly "chat.relationSubThread": "Sub-thread";
@@ -15639,6 +15649,15 @@ declare const zhCN: {
     "files.change.conflicted": "有冲突";
     "files.change.typeChanged": "类型已变";
     "files.change.changed": "已改动";
+    "files.uncommitted": {
+        readonly one: "{{count}} 个文件有未提交改动";
+        readonly other: "{{count}} 个文件有未提交改动";
+    };
+    "files.changedCount": {
+        readonly one: "{{count}} 个文件";
+        readonly other: "{{count}} 个文件";
+    };
+    "files.openChanges": "在 Git 面板查看";
     "files.changesInside": {
         readonly one: "里面有 {{count}} 个文件改动";
         readonly other: "里面有 {{count}} 个文件改动";
@@ -17251,6 +17270,7 @@ declare const zhCN: {
         readonly one: "过程中还改了 {{count}} 个文件";
         readonly other: "过程中还改了 {{count}} 个文件";
     };
+    'chat.logOpenChange': "在 Git 面板查看";
     'chat.logShowFiles': "查看改动的文件";
     "chat.envelopeOpenSender": "打开发送方线程 {{id}}";
     "chat.relationSubThread": "子线程";
@@ -23772,6 +23792,15 @@ declare const resources: {
         readonly "files.change.conflicted": "conflicted";
         readonly "files.change.typeChanged": "type changed";
         readonly "files.change.changed": "changed";
+        readonly "files.uncommitted": {
+            readonly one: "{{count}} file with uncommitted changes";
+            readonly other: "{{count}} files with uncommitted changes";
+        };
+        readonly "files.changedCount": {
+            readonly one: "{{count}} file";
+            readonly other: "{{count}} files";
+        };
+        readonly "files.openChanges": "Review in the Git panel";
         readonly "files.changesInside": {
             readonly one: "{{count}} changed file inside";
             readonly other: "{{count}} changed files inside";
@@ -25384,6 +25413,7 @@ declare const resources: {
             readonly one: "{{count}} more file in the work";
             readonly other: "{{count}} more files in the work";
         };
+        readonly 'chat.logOpenChange': "View in the Git panel";
         readonly 'chat.logShowFiles': "Show changed files";
         readonly "chat.envelopeOpenSender": "Open the sending thread {{id}}";
         readonly "chat.relationSubThread": "Sub-thread";
@@ -34747,6 +34777,15 @@ declare const resources: {
         "files.change.conflicted": "有冲突";
         "files.change.typeChanged": "类型已变";
         "files.change.changed": "已改动";
+        "files.uncommitted": {
+            readonly one: "{{count}} 个文件有未提交改动";
+            readonly other: "{{count}} 个文件有未提交改动";
+        };
+        "files.changedCount": {
+            readonly one: "{{count}} 个文件";
+            readonly other: "{{count}} 个文件";
+        };
+        "files.openChanges": "在 Git 面板查看";
         "files.changesInside": {
             readonly one: "里面有 {{count}} 个文件改动";
             readonly other: "里面有 {{count}} 个文件改动";
@@ -36359,6 +36398,7 @@ declare const resources: {
             readonly one: "过程中还改了 {{count}} 个文件";
             readonly other: "过程中还改了 {{count}} 个文件";
         };
+        'chat.logOpenChange': "在 Git 面板查看";
         'chat.logShowFiles': "查看改动的文件";
         "chat.envelopeOpenSender": "打开发送方线程 {{id}}";
         "chat.relationSubThread": "子线程";

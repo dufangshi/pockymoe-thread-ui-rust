@@ -41,6 +41,42 @@ declare function clipQuote(text: string): string;
  */
 declare function composeQuotedPrompt(body: string, quotes: Map<string, PromptQuote>): string;
 
+/** What a file's uncommitted change is, as Git tells it. */
+type FileChange = 'untracked' | 'added' | 'modified' | 'deleted' | 'renamed' | 'copied' | 'conflicted' | 'typeChanged' | 'changed';
+/** The one letter each change has, in the Git panel, a diff's heading and the file tree. */
+declare const CHANGE_LETTER: Record<FileChange, string>;
+/** The uncommitted changes of the repository a thread works in. */
+interface FileChanges {
+    /** The checkout's folder. */
+    root: string;
+    /** Changed files by absolute path. */
+    files: ReadonlyMap<string, FileChange>;
+    /** Folders with changed files somewhere inside, by absolute path. */
+    folders: ReadonlyMap<string, number>;
+    additions: number;
+    deletions: number;
+}
+/** Read by the host, once per thread, and shared by everything that shows it. */
+interface FileChangesSource {
+    subscribe(listener: () => void): () => void;
+    /** Null when there is nothing to tell: no repository, no access, not read yet. */
+    get(): FileChanges | null;
+}
+declare function buildFileChanges(root: string, entries: Iterable<{
+    path: string;
+    change: FileChange;
+}>, additions?: number, deletions?: number): FileChanges;
+/** A path as `FileChanges` names it: absolute, from the folder it is relative to. */
+declare function changePath(path: string, root: string): string;
+interface FileChangesLink {
+    source: FileChangesSource;
+    /** Shows the uncommitted changes, at one file when given its absolute path. */
+    open(path?: string): void;
+}
+declare const FileChangesContext: react.Context<FileChangesSource | null>;
+/** The nearest source's changes, or those of the one given. */
+declare function useFileChanges(given?: FileChangesSource | null): FileChanges | null;
+
 /** A quote still in the composer: its comment can be changed and it can be removed. */
 interface QuoteAnnotation {
     save: (comment: string) => void;
@@ -154,6 +190,8 @@ interface ThreadTimelineAdapter {
     /** Forks a new thread keeping history through this finished turn, then opens
         it. Set only where the harness can fork at a chosen turn. */
     onForkTurn?: (turnId: string) => Promise<void>;
+    /** The thread's uncommitted changes, and the way to one of them. */
+    fileChanges?: FileChangesLink | undefined;
     /** Sends a failed turn's prompt again, as the composer would. */
     onRetryPrompt?: (prompt: string) => Promise<unknown> | unknown;
 }
@@ -343,6 +381,8 @@ interface ThreadDetailUiAdapter {
     openThread(threadId: string): void;
     /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
     forkTurn?: (turnId: string) => Promise<void>;
+    /** Offers a finished turn's still uncommitted files in the host's Git panel. */
+    fileChanges?: FileChangesLink;
     getThreadHref?: (threadId: string) => string;
     /**
      * Names linked threads by their titles. With it, a sub-thread (one with a
@@ -567,4 +607,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { mergePluginState as A, pluginCapabilities as B, useQuoteScope as C, type DescribeThread as D, ThreadGraphWorkspacePanel as E, MemoizedThreadGraphWorkspacePanel as M, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, PluginContext as i, PluginProvider as j, type PluginProviderAdapter as k, type PromptQuote as l, type QuoteScope as m, QuoteScopeContext as n, type SendPromptInput as o, type ShellSocketConnection as p, type ShellSocketHandlers as q, type SideChatQuote as r, type ThreadImageAssetVariant as s, type ThreadLinkInfo as t, type WorkspaceDocumentSnapshot as u, type WorkspaceSaveReceipt as v, type WorkspaceTab as w, clipQuote as x, composeQuotedPrompt as y, createDefaultPluginContextValue as z };
+export { type WorkspaceTab as A, buildFileChanges as B, CHANGE_LETTER as C, type DescribeThread as D, changePath as E, type FileChangesLink as F, clipQuote as G, composeQuotedPrompt as H, createDefaultPluginContextValue as I, mergePluginState as J, pluginCapabilities as K, useFileChanges as L, useQuoteScope as M, MemoizedThreadGraphWorkspacePanel as N, ThreadGraphWorkspacePanel as O, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteScope as q, QuoteScopeContext as r, type SendPromptInput as s, type ShellSocketConnection as t, type ShellSocketHandlers as u, type SideChatQuote as v, type ThreadImageAssetVariant as w, type ThreadLinkInfo as x, type WorkspaceDocumentSnapshot as y, type WorkspaceSaveReceipt as z };

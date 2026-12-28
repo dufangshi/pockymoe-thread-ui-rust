@@ -516,7 +516,8 @@ function ThreadTimelineComponent({
     openText: handleOpenExpandedText,
     anchor: preserveScrollPositionForResize,
     retryPrompt: adapter?.onRetryPrompt,
-  }), [loadHistoryItemDetail, adapter?.workspaceRootPath, adapter?.onRetryPrompt, handleOpenExpandedText, preserveScrollPositionForResize]);
+    fileChanges: adapter?.fileChanges,
+  }), [adapter?.fileChanges, loadHistoryItemDetail, adapter?.workspaceRootPath, adapter?.onRetryPrompt, handleOpenExpandedText, preserveScrollPositionForResize]);
   const scrollAnchor = useMemo(() => ({ hold: holdAnchorNow, holdReply }), [holdAnchorNow, holdReply]);
   const openThreadLink = onOpenThread ?? adapter?.onOpenLinkedThread;
   const threadLinks = useMemo(() => ({

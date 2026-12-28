@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-73E65FSO.js";
+} from "./chunk-JNMPNQCR.js";
 import {
   Button,
   CHANGE_LETTER,
@@ -68,7 +68,7 @@ import {
   useRevealSelectedTab,
   useTabCloseFocus,
   useTabScrollEdges
-} from "./chunk-4BN6I4IG.js";
+} from "./chunk-BV6O7IGB.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -88,7 +88,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-QBX44MDD.js";
+} from "./chunk-2PHIQXPL.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -118,7 +118,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-FCGQQS3Z.js";
+} from "./chunk-UGKYXCMW.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -4013,7 +4013,7 @@ styleInject('.plugin-action-output {\n  display: grid;\n  gap: 8px;\n  min-width
 styleInject('.terminal-panel {\n  --terminal-bg: #0f1317;\n  --terminal-header-height: 35px;\n  --terminal-tab-height: 26px;\n  --terminal-target-size: 26px;\n  position: relative;\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  color: var(--theme-fg);\n  background: var(--terminal-bg);\n}\n.terminal-panel[data-terminal-theme=light] {\n  --terminal-bg: #ebeeeb;\n}\n.terminal-panel [hidden] {\n  display: none !important;\n}\n.terminal-panel button {\n  font: inherit;\n  color: inherit;\n  background: transparent;\n  border: 0;\n  cursor: pointer;\n}\n.terminal-panel button:disabled {\n  cursor: default;\n  opacity: .42;\n}\n.terminal-panel button:focus-visible,\n.terminal-panel [role=separator]:focus-visible,\n.terminal-tab:focus-visible {\n  outline: 2px solid var(--theme-accent-strong);\n  outline-offset: -2px;\n}\n.terminal-header {\n  display: flex;\n  flex: 0 0 var(--terminal-header-height);\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  padding: 0 4px 0 12px;\n  background: var(--theme-panel);\n  border-bottom: 1px solid var(--theme-border);\n  user-select: none;\n}\n.terminal-title {\n  flex-shrink: 0;\n  margin: 0;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: .06em;\n  text-transform: uppercase;\n  color: var(--theme-fg-soft);\n}\n.terminal-header-active {\n  display: inline-flex;\n  flex-shrink: 1;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--theme-fg);\n}\n.terminal-header-active > span:last-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-target {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.terminal-feedback[data-tone=failed] {\n  color: var(--theme-danger, #e5484d);\n}\n.terminal-feedback > svg {\n  flex: none;\n}\n.terminal-feedback {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 4px;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-align: right;\n  white-space: nowrap;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.terminal-actions {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 1px;\n  margin-left: auto;\n}\n.terminal-actions-separator {\n  width: 1px;\n  height: 16px;\n  margin: 0 4px;\n  background: var(--theme-border-strong);\n}\n.terminal-icon-button {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: center;\n  width: var(--terminal-target-size);\n  height: var(--terminal-target-size);\n  border-radius: 6px;\n  color: var(--theme-fg-muted) !important;\n}\n.terminal-icon-button:not(:disabled):active,\n.terminal-icon-button[aria-expanded=true] {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .terminal-icon-button:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.terminal-switcher {\n  display: inline-flex;\n  flex: 0 1 auto;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  height: 32px;\n  padding: 0 8px;\n  margin-left: -6px;\n  border-radius: 7px;\n  font-size: 13px;\n  font-weight: 500;\n}\n.terminal-switcher > span:first-of-type {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-switcher:not(:disabled):active,\n.terminal-switcher[aria-expanded=true] {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-switcher:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n  }\n}\n.terminal-banner {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 4px 4px 4px 12px;\n  font-size: 12px;\n  color: var(--theme-fg);\n  background: color-mix(in oklch, #d1555f 14%, var(--theme-panel));\n  border-bottom: 1px solid color-mix(in oklch, #d1555f 30%, var(--theme-border));\n}\n.terminal-banner > span {\n  flex: 1;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.terminal-body {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n}\n.terminal-groups {\n  position: relative;\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n}\n.terminal-groups[data-orientation=vertical] {\n  flex-direction: column;\n}\n.terminal-pane {\n  position: relative;\n  display: flex;\n  flex-basis: 0;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n.terminal-pane > .shell-pane {\n  flex: 1;\n}\n.terminal-pane.is-split.is-active::after {\n  content: "";\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--theme-accent-solid) 45%, transparent);\n}\n.terminal-panel.is-compact .terminal-pane.is-split.is-active::after {\n  display: none;\n}\n.terminal-panel .shell-pane-host {\n  padding: 0;\n  background: var(--terminal-bg);\n}\n.terminal-panel .shell-pane-host .xterm {\n  height: 100%;\n  padding: 4px 0 2px 10px;\n}\n.terminal-pane-sash {\n  position: relative;\n  flex: 0 0 1px;\n  background: var(--theme-border);\n  touch-action: none;\n  cursor: col-resize;\n}\n.terminal-groups[data-orientation=vertical] > .terminal-pane-sash {\n  cursor: row-resize;\n}\n.terminal-pane-sash::before {\n  content: "";\n  position: absolute;\n  inset: 0 -4px;\n  z-index: 2;\n}\n.terminal-groups[data-orientation=vertical] > .terminal-pane-sash::before {\n  inset: -4px 0;\n}\n.terminal-pane-sash:active,\n.terminal-pane-sash:active,\n.terminal-pane-sash:focus-visible {\n  background: var(--theme-accent-solid);\n}\n@media (hover: hover) {\n  .terminal-pane-sash:hover {\n    background: var(--theme-accent-solid);\n  }\n}\n.terminal-pane-status {\n  position: absolute;\n  top: 6px;\n  right: 10px;\n  z-index: 3;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  max-width: calc(100% - 20px);\n  padding: 3px 4px 3px 10px;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 999px;\n  font-size: 11px;\n  color: var(--theme-fg-soft);\n  background: var(--theme-panel);\n  box-shadow: 0 4px 14px rgb(0 0 0 / .14);\n}\n.terminal-pane-status > span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-pane-status.is-connecting {\n  padding-right: 10px;\n  opacity: 0;\n  animation: terminal-status-in .2s ease-out .6s forwards;\n}\n.terminal-pane-status button {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 4px;\n  padding: 3px 8px;\n  border-radius: 999px !important;\n  color: var(--theme-accent-strong) !important;\n}\n.terminal-pane-status button:active {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-pane-status button:hover {\n    background: var(--theme-hover) !important;\n  }\n}\n@keyframes terminal-status-in {\n  to {\n    opacity: 1;\n  }\n}\n.terminal-empty {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  padding: 16px;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.terminal-empty button {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  border: 1px solid var(--theme-border-strong) !important;\n  border-radius: 7px;\n  font-size: 12px;\n  color: var(--theme-fg) !important;\n  background: var(--theme-panel) !important;\n}\n.terminal-empty button:active {\n  background: var(--theme-hover) !important;\n}\n@media (hover: hover) {\n  .terminal-empty button:hover {\n    background: var(--theme-hover) !important;\n  }\n}\n.terminal-tabs-sash {\n  position: relative;\n  flex: 0 0 1px;\n  background: var(--theme-border);\n  cursor: col-resize;\n  touch-action: none;\n}\n.terminal-tabs-sash::before {\n  content: "";\n  position: absolute;\n  inset: 0 -4px;\n  z-index: 2;\n}\n.terminal-tabs-sash:active,\n.terminal-tabs-sash:active,\n.terminal-tabs-sash:focus-visible {\n  background: var(--theme-accent-solid);\n}\n@media (hover: hover) {\n  .terminal-tabs-sash:hover {\n    background: var(--theme-accent-solid);\n  }\n}\n.terminal-tabs-host {\n  flex-shrink: 0;\n  min-width: 0;\n  overflow: hidden;\n  background: var(--theme-panel);\n}\n.terminal-tabs {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  padding: 4px 0;\n  overflow-y: auto;\n}\n.terminal-tab {\n  position: relative;\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 6px;\n  height: var(--terminal-tab-height);\n  padding: 0 4px 0 10px;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  cursor: pointer;\n  outline: none;\n}\n.terminal-tabs.is-narrow .terminal-tab {\n  justify-content: center;\n  padding: 0;\n}\n.terminal-tab:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .terminal-tab:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.terminal-tab.is-active {\n  background: var(--theme-accent-soft);\n  color: var(--theme-fg);\n}\n.terminal-tab.is-active::before {\n  content: "";\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 2px;\n  background: var(--theme-accent-solid);\n}\n.terminal-tab-prefix {\n  flex-shrink: 0;\n  width: 1ch;\n  font-family:\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  color: var(--theme-fg-muted);\n}\n.terminal-tab-icon {\n  flex-shrink: 0;\n  color: var(--theme-fg-muted);\n}\n.terminal-tab.is-active .terminal-tab-icon {\n  color: var(--theme-accent-strong);\n}\n.terminal-tab-label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-tab-actions {\n  display: none;\n  flex-shrink: 0;\n  align-items: center;\n}\n.terminal-tab:is(:focus-visible, :has(:focus-visible)) .terminal-tab-actions,\n.terminal-tab.is-active .terminal-tab-actions {\n  display: inline-flex;\n}\n@media (hover: hover) {\n  .terminal-tab:hover .terminal-tab-actions {\n    display: inline-flex;\n  }\n}\n.terminal-tab:is(:focus-visible, :has(:focus-visible)) .terminal-status-dot,\n.terminal-tab.is-active .terminal-status-dot {\n  display: none;\n}\n@media (hover: hover) {\n  .terminal-tab:hover .terminal-status-dot {\n    display: none;\n  }\n}\n.terminal-tab-actions button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 22px;\n  height: 22px;\n  border-radius: 5px;\n  color: var(--theme-fg-muted) !important;\n}\n.terminal-tab-actions button:not(:disabled):active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .terminal-tab-actions button:not(:disabled):hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.terminal-tab-rename {\n  flex: 1;\n  min-width: 0;\n}\n.terminal-tab-rename input:not([type=checkbox]):not([type=radio]) {\n  width: 100%;\n  height: 20px;\n  padding: 0 4px;\n  border: 1px solid var(--theme-accent-solid);\n  border-radius: 4px;\n  font-size: 12px;\n  color: var(--theme-fg);\n  background: var(--theme-bg);\n  outline: none;\n}\n.terminal-status-dot {\n  flex-shrink: 0;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--theme-fg-muted);\n  opacity: .6;\n}\n.terminal-status-dot[data-status=connected] {\n  background: var(--theme-accent-solid);\n  opacity: 1;\n}\n.terminal-status-dot[data-status=connecting] {\n  background: #d29b2c;\n  opacity: 1;\n}\n.terminal-status-dot[data-status=disconnected] {\n  background: transparent;\n  box-shadow: inset 0 0 0 1.5px #d1555f;\n  opacity: 1;\n}\n.terminal-menu {\n  position: fixed;\n  z-index: 260;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 200px;\n  max-width: min(320px, calc(100vw - 16px));\n  max-height: min(60vh, 420px);\n  padding: 5px;\n  overflow-y: auto;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 10px;\n  color: var(--theme-fg);\n  background: var(--theme-panel);\n  box-shadow: 0 14px 40px rgb(0 0 0 / .22), 0 2px 8px rgb(0 0 0 / .08);\n}\n.terminal-menu-item {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: 30px;\n  padding: 4px 8px;\n  border-radius: 6px;\n  font-size: 12px;\n  text-align: left;\n}\n.terminal-menu-item > span:not(.terminal-status-dot):not(.terminal-tab-prefix) {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-menu-item:not(:disabled):active,\n.terminal-menu-item:focus-visible {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .terminal-menu-item:not(:disabled):hover {\n    background: var(--theme-hover);\n  }\n}\n.terminal-menu-item.is-danger {\n  color: #d1555f;\n}\n.terminal-icon-button.is-danger,\n.terminal-tab-actions button.is-danger {\n  color: #d1555f !important;\n}\n.terminal-icon-button.is-danger:not(:disabled):active,\n.terminal-tab-actions button.is-danger:not(:disabled):active {\n  background: color-mix(in srgb, #d1555f 14%, transparent) !important;\n  color: #d1555f !important;\n}\n@media (hover: hover) {\n  .terminal-icon-button.is-danger:not(:disabled):hover,\n  .terminal-tab-actions button.is-danger:not(:disabled):hover {\n    background: color-mix(in srgb, #d1555f 14%, transparent) !important;\n    color: #d1555f !important;\n  }\n}\n.terminal-menu-item[aria-checked=true] {\n  background: var(--theme-accent-soft);\n}\n.terminal-menu-row {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.terminal-menu-rename {\n  display: flex;\n  flex: 1;\n  gap: 4px;\n  padding: 2px;\n}\n.terminal-menu-rename input:not([type=checkbox]):not([type=radio]) {\n  flex: 1;\n  min-width: 0;\n  height: 32px;\n  padding: 0 8px;\n  border: 1px solid var(--theme-accent-solid);\n  border-radius: 6px;\n  font-size: 16px;\n  color: var(--theme-fg);\n  background: var(--theme-bg);\n  outline: none;\n}\n.terminal-panel.is-compact {\n  --terminal-header-height: 40px;\n  --terminal-target-size: 36px;\n}\n.terminal-panel.is-compact .terminal-header {\n  gap: 4px;\n  padding: 0 2px 0 10px;\n}\n.terminal-panel.is-compact .terminal-target {\n  display: none;\n}\n.terminal-panel.is-compact .terminal-feedback {\n  flex: 0 1 auto;\n}\n.terminal-panel.is-compact .shell-pane-host .xterm {\n  padding-left: 6px;\n}\n@media (pointer: coarse) {\n  .terminal-panel {\n    --terminal-tab-height: 40px;\n    --terminal-target-size: 36px;\n  }\n  .terminal-tab-actions {\n    display: inline-flex;\n  }\n  .terminal-tab .terminal-status-dot {\n    display: inline-block !important;\n  }\n  .terminal-tab-actions button {\n    width: 32px;\n    height: 32px;\n  }\n  .terminal-menu-item {\n    min-height: 44px;\n    font-size: 14px;\n  }\n  .terminal-pane-sash::before {\n    inset: 0 -10px;\n  }\n  .terminal-groups[data-orientation=vertical] > .terminal-pane-sash::before {\n    inset: -10px 0;\n  }\n  .terminal-tabs-sash::before {\n    inset: 0 -10px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .terminal-pane-status.is-connecting {\n    animation: none;\n    opacity: 1;\n  }\n}\n.terminal-selection {\n  position: absolute;\n  inset: 0;\n  z-index: 20;\n  display: flex;\n  flex-direction: column;\n  background: var(--terminal-bg, var(--theme-panel));\n  color: var(--terminal-fg, var(--theme-fg));\n}\n.terminal-selection-bar {\n  position: absolute;\n  inset: auto 6px 6px;\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 6px 5px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--theme-panel) 94%, transparent);\n  color: var(--theme-fg);\n  box-shadow: 0 6px 20px rgb(0 0 0 / 22%);\n  font-size: 13px;\n}\n.terminal-selection-bar > span {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-panel .terminal-selection-bar > button,\n.terminal-selection-bar > button {\n  min-width: 44px;\n  min-height: 36px;\n  padding: 0 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font-size: 13px;\n}\n.terminal-selection-bar > button.is-primary,\n.terminal-paste-confirm > button.is-primary,\n.terminal-paste-field button.is-primary {\n  border-color: transparent;\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.terminal-selection-bar > button:disabled {\n  opacity: .45;\n}\n.terminal-selection-text {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 0 4px 56px 0;\n  font-family:\n    "IBM Plex Mono",\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  font-size: 13px;\n  line-height: 1.25;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  -webkit-user-select: text;\n  user-select: text;\n  -webkit-touch-callout: default;\n}\n.terminal-paste-confirm,\n.terminal-paste-field {\n  position: absolute;\n  inset: auto 8px 8px;\n  z-index: 21;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px;\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 12px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);\n  font-size: 13px;\n}\n.terminal-paste-confirm > span {\n  flex: 1 1 200px;\n  min-width: 0;\n}\n.terminal-paste-confirm > button,\n.terminal-paste-field button {\n  min-height: 36px;\n  padding: 0 14px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.terminal-paste-field {\n  flex-direction: column;\n  align-items: stretch;\n}\n.terminal-paste-field textarea {\n  width: 100%;\n  min-height: 72px;\n  padding: 8px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font:\n    16px/1.4 "IBM Plex Mono",\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  resize: vertical;\n}\n.terminal-paste-field > div {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.terminal-paste-field button:disabled {\n  opacity: .45;\n}\n.single-shell-terminal {\n  height: 100%;\n  min-height: 0;\n}\n.terminal-details-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 265;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  padding: 0;\n  pointer-events: auto;\n}\n.terminal-details-scrim {\n  position: absolute;\n  inset: 0;\n  border: 0;\n  background: var(--overlay-scrim);\n  backdrop-filter: blur(4px);\n  cursor: default;\n}\n.terminal-details-window {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  width: 100%;\n  max-width: 29rem;\n  max-height: min(86dvh, 40rem);\n  overflow-y: auto;\n  padding: 18px 18px calc(18px + env(safe-area-inset-bottom));\n  border: 1px solid var(--theme-border);\n  border-bottom: 0;\n  border-radius: 16px 16px 0 0;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: var(--theme-shadow);\n}\n@media (min-width: 640px) {\n  .terminal-details-backdrop {\n    align-items: center;\n    padding: 24px;\n  }\n  .terminal-details-window {\n    padding: 20px;\n    border-bottom: 1px solid var(--theme-border);\n    border-radius: 12px;\n  }\n}\n.terminal-details-header {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n}\n.terminal-details-heading {\n  min-width: 0;\n  flex: 1;\n}\n.terminal-details-title {\n  margin: 0;\n  font-size: 15px;\n  font-weight: 600;\n  line-height: 1.3;\n  color: var(--theme-fg);\n}\n.terminal-details-subtitle {\n  margin: 2px 0 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.terminal-details-close {\n  display: inline-flex;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: center;\n  width: 36px;\n  height: 36px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--theme-fg-muted);\n  cursor: pointer;\n}\n.terminal-details-close:focus-visible,\n.terminal-details-action:focus-visible {\n  outline: 2px solid var(--theme-accent-strong);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .terminal-details-close:hover,\n  .terminal-details-action:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.terminal-details-meta {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin: 0;\n  font-size: 13px;\n}\n.terminal-details-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-width: 0;\n}\n.terminal-details-row.is-stacked {\n  flex-direction: column;\n  align-items: stretch;\n  gap: 4px;\n}\n.terminal-details-row dt {\n  flex-shrink: 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.terminal-details-row dd {\n  margin: 0;\n  min-width: 0;\n  color: var(--theme-fg);\n}\n.terminal-details-status {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n.terminal-details-num {\n  font-variant-numeric: tabular-nums;\n  font-family:\n    "IBM Plex Mono",\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  font-size: 12px;\n}\n.terminal-details-path {\n  max-width: 100%;\n  font-size: 12px;\n}\n.terminal-details-id {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.terminal-details-id code {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  padding: 4px 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-family:\n    "IBM Plex Mono",\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    monospace;\n  font-size: 11px;\n  color: var(--theme-fg-soft);\n}\n.terminal-details-counters {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-surface);\n}\n.terminal-details-section-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.terminal-details-section-head h3 {\n  margin: 0;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n  color: var(--theme-fg-muted);\n}\n.terminal-details-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin: 0;\n}\n.terminal-details-metric {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 12px;\n  min-width: 0;\n}\n.terminal-details-metric dt {\n  flex-shrink: 0;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n}\n.terminal-details-metric dd {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 2px;\n  margin: 0;\n  min-width: 0;\n  text-align: right;\n  color: var(--theme-fg);\n}\n.terminal-details-metric dd small {\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.terminal-details-metric dd[data-warn=true] {\n  color: var(--theme-danger, #d1555f);\n}\n.terminal-details-footer {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.terminal-details-action {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 36px;\n  padding: 0 14px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  font-size: 13px;\n  font-weight: 500;\n  cursor: pointer;\n}\n.terminal-details-action.is-close {\n  color: var(--theme-fg);\n}\n:root[data-theme-preset=terminal] .terminal-details-counters,\n:root[data-theme-preset=terminal] .terminal-details-id code {\n  border-radius: 0;\n}\n');
 
 // src/styles/transcript-log.css
-styleInject('.thread-ui-shell {\n  --tlog-font-mono:\n    ui-monospace,\n    "SF Mono",\n    "Cascadia Mono",\n    "JetBrains Mono",\n    Menlo,\n    Consolas,\n    "Liberation Mono",\n    monospace;\n  --tlog-add: light-dark(oklch(45% 0.13 150), oklch(78% 0.14 150));\n  --tlog-remove: light-dark(oklch(50% 0.17 25), oklch(76% 0.13 25));\n  --tlog-failed: light-dark(#b3302c, #f0847f);\n  --tlog-rule: color-mix(in srgb, var(--theme-fg-muted) 45%, transparent);\n  --tlog-row-height: 26px;\n}\n.thread-ui-shell .thread-graph-worked-summary {\n  min-width: 0;\n}\n.thread-ui-shell .thread-worked-toggle {\n  flex: 0 1 auto;\n  min-width: 0;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-worked-toggle:active,\n.thread-ui-shell .thread-worked-toggle:focus-visible {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-worked-toggle:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-worked-chevron {\n  width: 14px;\n  height: 14px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-worked-summary .thread-graph-worked-rule,\n.thread-ui-shell .matter-workbench .thread-graph-worked-summary .thread-graph-worked-rule {\n  display: block;\n  height: 0;\n  background: none;\n  border-top: 1px dashed var(--tlog-rule);\n  min-width: 16px;\n}\n.tlog-summary {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.tlog-part.is-add {\n  color: var(--tlog-add);\n}\n.tlog-part.is-remove {\n  color: var(--tlog-remove);\n}\n.tlog-part.is-failed {\n  color: inherit;\n  font-weight: inherit;\n}\n.tlog-sep {\n  margin: 0 0.4em;\n  color: var(--theme-fg-muted);\n}\n.tlog-sep.is-lead {\n  margin-left: 0;\n}\n.thread-ui-shell .thread-turn-head {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-width: 0;\n  margin: 4px 0 2px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n  cursor: pointer;\n}\n.thread-ui-shell .thread-turn-head::before,\n.thread-ui-shell .thread-turn-head::after {\n  content: "";\n  flex: 1 1 0;\n  min-width: 12px;\n  height: 1px;\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-turn-head-main {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 0 3px;\n  border-radius: 5px;\n  color: inherit;\n  white-space: nowrap;\n}\n.thread-ui-shell .thread-turn-head:active .thread-turn-head-main,\n.thread-ui-shell .thread-turn-head-main[aria-expanded=true],\n.thread-ui-shell .thread-turn-head[data-active] .thread-turn-head-main {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-turn-head:hover .thread-turn-head-main {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-turn-head-main:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-turn-head-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--turn-head-dot, #2fb37a);\n  opacity: 0.55;\n}\n.thread-ui-shell .thread-turn-head[data-active] .thread-turn-head-dot {\n  opacity: 1;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--turn-head-dot, #2fb37a) 20%, transparent);\n  animation: none;\n}\n.thread-ui-shell .thread-turn-head[data-status=failed]:not([data-active]) .thread-turn-head-dot {\n  background: var(--theme-danger, #d56b62);\n  opacity: 1;\n  border-radius: 1.5px;\n  transform: rotate(45deg) scale(0.9);\n}\n.thread-ui-shell .thread-turn-head[data-status=interrupted]:not([data-active]) .thread-turn-head-dot {\n  background: var(--status-interrupted, #c08a3e);\n  opacity: 1;\n  border-radius: 1.5px;\n}\n.thread-ui-shell .thread-turn-head .thread-usage-cost {\n  flex: none;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-price {\n  font-size: 11px;\n  line-height: 16px;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-unavailable {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  font-size: 11px;\n  line-height: 16px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-unavailable svg {\n  width: 12px;\n  height: 12px;\n}\n.thread-ui-shell .thread-turn-head-more {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 2px 12px;\n  min-width: 0;\n  margin: 0 0 6px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > * {\n  flex: none;\n  white-space: nowrap;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > .thread-turn-head-model {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > .thread-turn-head-models {\n  display: inline-flex;\n  overflow: visible;\n}\n.thread-ui-shell .thread-turn-head-models > span {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models) {\n  padding: 0 2px;\n  border-radius: 4px;\n  color: inherit;\n  text-decoration: underline dotted;\n  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);\n  text-underline-offset: 3px;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):is(:active, [aria-expanded=true], [aria-pressed=true]) {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):is(:hover, [aria-expanded=true], [aria-pressed=true]) {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-turn-head.is-wide {\n  gap: 12px;\n  cursor: default;\n}\n.thread-ui-shell .thread-turn-head.is-wide .thread-turn-head-main {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-turn-head-added {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.thread-ui-shell .thread-added-prompt-icon {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) svg {\n  width: 14px;\n  height: 14px;\n}\n.thread-ui-shell .thread-wait-mark svg {\n  animation: none;\n}\n.thread-ui-shell .thread-background-agent-status svg {\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  animation: none;\n}\n.thread-ui-shell .thread-background-agent-status b {\n  font-weight: 600;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-ui-shell :is(.thread-turn-head-dot, .thread-wait-mark svg, .thread-background-agent-status svg) {\n    animation: none;\n  }\n}\n.thread-ui-shell .thread-graph-message-kicker {\n  margin: 0 4px 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 14px;\n}\n.thread-ui-shell .thread-graph-message-kicker .thread-added-prompt {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-execution-timeline {\n  margin: 0 0 4px;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.thread-ui-shell .thread-execution-timeline > * {\n  margin: 0;\n}\n.tlog-run {\n  min-width: 0;\n}\n.tlog-run-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  padding: 0;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  text-align: left;\n}\n.tlog-run-head:active .tlog-summary,\n.tlog-run-head:focus-visible .tlog-summary {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-run-head:hover .tlog-summary {\n    color: var(--theme-fg);\n  }\n}\n.tlog-run-head .tlog-summary {\n  flex: 0 1 auto;\n  color: var(--theme-fg-soft);\n}\n.tlog-chev {\n  width: 13px;\n  height: 13px;\n  flex: none;\n  color: var(--theme-fg-muted);\n  transition: transform 120ms;\n}\n.tlog-run[data-open] > .tlog-run-head .tlog-chev {\n  transform: rotate(90deg);\n}\n.tlog-rule {\n  flex: 1;\n  min-width: 16px;\n  border-top: 1px dashed var(--tlog-rule);\n}\n.tlog-run-body,\n.tlog-run-live {\n  display: flex;\n  flex-direction: column;\n  margin: 2px 0 6px 6px;\n  padding-left: 13px;\n  border-left: 1px solid var(--theme-border);\n}\n.tlog-row {\n  min-width: 0;\n}\n.tlog-row-line {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  margin-left: -6px;\n  border-radius: 5px;\n}\n.tlog-row-line:active {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .tlog-row-line:hover {\n    background: var(--theme-hover);\n  }\n}\n.tlog-row-head {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  padding: 0 6px;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  text-align: left;\n}\n.tlog-row-line:active .tlog-row-head {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-row-line:hover .tlog-row-head {\n    color: var(--theme-fg);\n  }\n}\n.tlog-copy {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 24px;\n  height: 22px;\n  margin-right: 2px;\n  border-radius: 4px;\n  color: var(--theme-fg-muted);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 120ms;\n}\n.tlog-copy svg {\n  width: 13px;\n  height: 13px;\n}\n.tlog-row[data-open] .tlog-copy,\n.tlog-copy:focus-visible {\n  opacity: 0.55;\n  pointer-events: auto;\n}\n@media (hover: hover) {\n  .tlog-row-line:hover .tlog-copy {\n    opacity: 0.55;\n    pointer-events: auto;\n  }\n}\n.tlog-copy:active {\n  opacity: 1;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-copy:hover {\n    opacity: 1;\n    background: var(--theme-surface);\n    color: var(--theme-fg);\n  }\n}\n.tlog-glyph {\n  flex: none;\n  width: 1.6ch;\n  font: 700 12px/1 var(--tlog-font-mono);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  text-align: center;\n}\n.tlog-row[data-kind=reasoning] .tlog-glyph,\n.tlog-row[data-kind=fileRead] .tlog-glyph,\n.tlog-row[data-kind=webSearch] .tlog-glyph {\n  color: var(--theme-fg-muted);\n}\n.tlog-row[data-status=failed] .tlog-glyph {\n  color: var(--tlog-failed);\n}\n.tlog-title {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.tlog-title.is-mono {\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n}\n.tlog-row[data-kind=reasoning] .tlog-title {\n  font-style: italic;\n  color: var(--theme-fg-muted);\n}\n.tlog-row[data-kind=fileRead][data-batch] .tlog-title {\n  flex: none;\n}\n.tlog-batch-names {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font: 11px var(--tlog-font-mono);\n  color: var(--theme-fg-muted);\n}\n.tlog-delta {\n  display: inline-flex;\n  flex: none;\n  gap: 6px;\n  font: 600 11px var(--tlog-font-mono);\n}\n.tlog-delta .is-add {\n  color: var(--tlog-add);\n}\n.tlog-delta .is-remove {\n  color: var(--tlog-remove);\n}\n.tlog-tag {\n  flex: none;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-tag.is-failed {\n  color: var(--tlog-failed);\n  font-weight: 600;\n}\n.tlog-spinner {\n  flex: none;\n  width: 11px;\n  height: 11px;\n  border: 1.5px solid var(--theme-accent-solid);\n  border-top-color: transparent;\n  border-radius: 50%;\n  animation: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-spinner {\n    animation: none;\n  }\n}\n.tlog-batch {\n  padding-left: 14px;\n}\n.tlog-more {\n  align-self: flex-start;\n  margin: 2px 0;\n  font-size: 11.5px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-more:active {\n  text-decoration: underline;\n}\n@media (hover: hover) {\n  .tlog-more:hover {\n    text-decoration: underline;\n  }\n}\n.tlog-single {\n  min-width: 0;\n}\n.tlog-other {\n  min-width: 0;\n  margin: 2px 0;\n}\n.tlog-detail {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  margin: 2px 0 8px 1.6ch;\n  min-width: 0;\n}\n.tlog-detail.is-loading,\n.tlog-empty {\n  margin: 0;\n  font-size: 11.5px;\n  color: var(--theme-fg-muted);\n}\n.tlog-detail.is-loading {\n  margin: 2px 0 6px calc(1.6ch + 8px);\n}\n.tlog-detail.is-prose {\n  margin-left: calc(1.6ch + 8px);\n  font-size: 12.5px;\n  line-height: 1.6;\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n}\n.tlog-command,\n.tlog-output pre,\n.tlog-output {\n  margin: 0;\n  max-height: calc(16 * 1.55em);\n  overflow: auto;\n  padding: 6px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font: 11.5px/1.55 var(--tlog-font-mono);\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.tlog-command {\n  max-height: calc(5 * 1.55em);\n  color: var(--theme-fg);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.tlog-output.is-error {\n  color: var(--tlog-failed);\n}\n.tlog-diff {\n  max-height: calc(12 * 1.6em * 11.5 / 12 + 6px);\n  overflow: auto;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel);\n}\n.tlog-diff .thread-diff {\n  font-size: 11.5px;\n  padding: 2px 0;\n}\n.tlog-diff .thread-diff-line {\n  min-height: 1.6em;\n}\n.thread-diff-line.is-file {\n  position: sticky;\n  left: 0;\n  padding: 2px 10px;\n  border-block: 1px solid var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg-soft);\n  font-weight: 600;\n}\n.thread-diff-line.is-file:first-child {\n  border-top: 0;\n}\n.thread-diff-line.is-file .thread-diff-number,\n.thread-diff-line.is-file .thread-diff-sign {\n  display: none;\n}\n.tlog-detail-foot {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-open {\n  font-size: 11px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-open:active {\n  text-decoration: underline;\n}\n@media (hover: hover) {\n  .tlog-open:hover {\n    text-decoration: underline;\n  }\n}\n.thread-ui-shell .thread-execution-timeline .thread-graph-message[data-role=assistant] .thread-graph-message-content {\n  color: var(--theme-fg-soft);\n}\n@media (max-width: 639px) {\n  .thread-ui-shell {\n    --tlog-row-height: 32px;\n  }\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-full,\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-lead-sep {\n    display: none;\n  }\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-compact {\n    display: inline;\n    font-variant-numeric: tabular-nums;\n  }\n  .tlog-run-body,\n  .tlog-run-live {\n    margin-left: 4px;\n    padding-left: 10px;\n  }\n  .tlog-detail {\n    margin-left: 0;\n  }\n}\n.tlog-current {\n  min-width: 0;\n  margin-top: -4px;\n}\n.tlog-current.is-thought .tlog-row:not([data-open]) .tlog-title {\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-current.is-thought .tlog-row:not([data-open]) .tlog-title {\n    color: var(--theme-accent-strong, var(--theme-accent-solid));\n  }\n}\n.thread-ui-shell .tlog-plan {\n  padding: 8px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n}\n.tlog-plan-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  margin-bottom: 4px;\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-title {\n  font-weight: 600;\n}\n.tlog-plan-count {\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0;\n}\n.tlog-plan-note {\n  margin: 0 0 4px;\n  font-size: 12.5px;\n  color: var(--theme-fg-soft);\n}\n.tlog-plan-list {\n  display: grid;\n  gap: 2px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.thread-ui-shell .tlog-plan .tlog-plan-step {\n  padding: 0;\n  border: 0;\n  border-radius: 0;\n  background: none;\n}\n.tlog-plan-step {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  font-size: 13px;\n  line-height: 1.6;\n  color: var(--theme-fg);\n}\n.tlog-plan-mark {\n  flex: none;\n  width: 1.6ch;\n  font: 700 12px/1 var(--tlog-font-mono);\n  text-align: center;\n}\n.tlog-plan-mark::before {\n  content: "\\25cb";\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-step[data-status=completed] {\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-step[data-status=completed] .tlog-plan-mark::before {\n  content: "\\2713";\n  color: var(--tlog-add);\n}\n.tlog-plan-step[data-status=in_progress] {\n  font-weight: 600;\n}\n.tlog-plan-step[data-status=in_progress] .tlog-plan-mark::before {\n  content: "\\25b8";\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-plan-step[data-status=failed] .tlog-plan-mark::before {\n  content: "\\2715";\n  color: var(--tlog-failed);\n}\n@media (max-width: 639px) {\n  .tlog-output {\n    max-height: calc(10 * 1.55em);\n  }\n  .tlog-diff .thread-diff-line > .thread-diff-number:first-child {\n    display: none;\n  }\n}\n.thread-ui-shell .tlog-files-toggle > .tlog-files-compact {\n  display: none;\n}\n.thread-ui-shell .tlog-files-toggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  font-variant-numeric: tabular-nums;\n  text-decoration: underline dotted var(--tlog-rule);\n  text-underline-offset: 3px;\n}\n.thread-ui-shell .tlog-files-chev {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  color: var(--theme-fg-muted);\n  transition: transform 140ms ease;\n}\n.thread-ui-shell .tlog-files-toggle[aria-expanded=true] .tlog-files-chev {\n  transform: rotate(90deg);\n}\n.thread-ui-shell .tlog-files-full {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell .tlog-files-toggle:active,\n.thread-ui-shell .tlog-files-toggle[aria-expanded=true] {\n  color: var(--theme-fg);\n  text-decoration-style: solid;\n}\n@media (hover: hover) {\n  .thread-ui-shell .tlog-files-toggle:hover {\n    color: var(--theme-fg);\n    text-decoration-style: solid;\n  }\n}\n.tlog-files {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  margin: -4px 0 4px 6px;\n  padding-left: 13px;\n  border-left: 1px solid var(--theme-border);\n}\n.tlog-files-more {\n  margin: 2px 0;\n  font-size: 11.5px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-message:is([data-variant=envelope], [data-variant=notice]) {\n  justify-content: flex-start;\n}\n.thread-ui-shell .thread-graph-message:is([data-variant=envelope], [data-variant=notice]) :is(.thread-graph-message-stack, .thread-graph-message-bubble, .thread-graph-message-content) {\n  max-width: 100%;\n  width: 100%;\n  margin-left: 0;\n  align-items: stretch;\n}\n.thread-ui-shell.thread-ui-shell .thread-graph-message[data-variant=envelope] .thread-graph-message-bubble {\n  padding: 8px 12px;\n  border: 1px solid var(--theme-border);\n  border-left: 3px solid var(--theme-accent-solid);\n  border-radius: 6px;\n  background: var(--theme-panel);\n  box-shadow: none;\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-message[data-variant=envelope] .thread-graph-message-prose {\n  font-size: 13.5px;\n  line-height: 1.6;\n}\n.thread-ui-shell.thread-ui-shell .thread-graph-message[data-variant=notice] .thread-graph-message-bubble {\n  padding: 0;\n  border: 0;\n  background: none;\n  box-shadow: none;\n}\n.prompt-envelope-head,\n.prompt-notice-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.prompt-envelope-head {\n  margin-bottom: 4px;\n}\n.prompt-envelope-glyph {\n  flex: none;\n  width: 1.6ch;\n  text-align: center;\n  font: 700 12px var(--tlog-font-mono);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.prompt-envelope-icon {\n  width: 12px;\n  height: 12px;\n  vertical-align: -1px;\n}\n.prompt-envelope-kind {\n  flex: none;\n  font-weight: 600;\n  color: var(--theme-fg-soft);\n}\n.prompt-envelope-from {\n  flex: none;\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n}\n.prompt-envelope-from[data-titled] {\n  flex: 0 1 auto;\n  min-width: 0;\n  max-width: min(45%, 20em);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-family: inherit;\n  font-size: 12px;\n}\n.prompt-envelope-link {\n  color: inherit;\n  text-decoration: underline dotted var(--tlog-rule);\n  text-underline-offset: 3px;\n  border-radius: 3px;\n}\n.prompt-envelope-link:active {\n  color: var(--theme-accent-strong, var(--theme-fg));\n  text-decoration-style: solid;\n}\n@media (hover: hover) {\n  .prompt-envelope-link:hover {\n    color: var(--theme-accent-strong, var(--theme-fg));\n    text-decoration-style: solid;\n  }\n}\n.prompt-envelope-link:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n.prompt-envelope-subject {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg);\n  font-weight: 600;\n}\n.prompt-envelope-head[data-kind=result] .prompt-envelope-glyph {\n  color: var(--tlog-add);\n}\n.prompt-envelope-head[data-kind=question] .prompt-envelope-glyph {\n  color: var(--tlog-failed);\n}\n.prompt-envelope-urgent {\n  margin: 0 0 4px;\n  font-size: 12px;\n  color: var(--tlog-failed);\n}\n.prompt-notice-head {\n  width: 100%;\n  min-height: var(--tlog-row-height);\n  text-align: left;\n}\n.prompt-notice-head:active .prompt-notice-preview {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .prompt-notice-head:hover .prompt-notice-preview {\n    color: var(--theme-fg);\n  }\n}\n.prompt-notice-preview {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.prompt-notice-chev {\n  flex: none;\n  width: 12px;\n  height: 12px;\n  align-self: center;\n  transition: transform 120ms;\n}\n.prompt-notice[data-open] .prompt-notice-chev {\n  transform: rotate(90deg);\n}\n.prompt-notice-body {\n  margin: 2px 0 6px calc(1.6ch + 8px);\n  padding: 6px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-size: 12px;\n  line-height: 1.6;\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n}\n.tlog-notice {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.tlog-notice .tlog-glyph {\n  color: var(--theme-fg-muted);\n}\n.tlog-notice .tlog-title {\n  flex: 0 1 auto;\n}\n.tlog-notice-detail {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  opacity: 0.8;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.tlog-notice:has(> .tlog-notice-detail.is-open) {\n  flex-wrap: wrap;\n}\n.tlog-notice-detail.is-open {\n  flex-basis: 100%;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow: visible;\n}\n.thread-ui-shell .thread-graph-message-hover-time {\n  align-self: center;\n  margin-right: 6px;\n  padding: 0 4px;\n  border-radius: 4px;\n  background: none;\n  font-size: 10.5px;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.tlog-output:has(> pre) {\n  padding: 0;\n  overflow: hidden;\n  max-height: none;\n}\n.tlog-output > pre {\n  border: 0;\n  border-radius: 0;\n  background: none;\n}\n.tlog-viewable {\n  position: relative;\n}\n.tlog-viewable:active {\n  border-color: var(--theme-border-strong);\n}\n@media (hover: hover) {\n  .tlog-viewable:hover {\n    border-color: var(--theme-border-strong);\n  }\n}\n.tlog-viewable:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.tlog-more-lines {\n  position: sticky;\n  bottom: 0;\n  display: block;\n  padding: 2px 10px;\n  border-top: 1px solid var(--theme-border);\n  background: var(--theme-surface);\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  text-align: right;\n}\n.tlog-collapse {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  grid-template-rows: 1fr;\n  opacity: 1;\n  transition:\n    grid-template-rows 260ms cubic-bezier(0.2, 0, 0, 1),\n    margin 260ms cubic-bezier(0.2, 0, 0, 1),\n    opacity 200ms ease;\n}\n.tlog-collapse[data-state=closed] {\n  grid-template-rows: 0fr;\n  opacity: 0;\n  margin-block: 0 !important;\n}\n.tlog-collapse-inner {\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n.tlog-collapse[data-settled] > .tlog-collapse-inner {\n  overflow: visible;\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-collapse {\n    transition: none;\n  }\n  .tlog-collapse[data-state=open] > .tlog-collapse-inner {\n    overflow: visible;\n  }\n}\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true] {\n  position: sticky;\n  bottom: calc(var(--sticky-inset, 0px) + 10px);\n  z-index: 6;\n  display: flex;\n  margin-left: 0;\n  min-height: 24px;\n  padding: 0 9px 0 6px;\n  border: 1px solid color-mix(in srgb, var(--theme-border) 70%, transparent);\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--theme-bg) 72%, transparent);\n  -webkit-backdrop-filter: blur(3px);\n  backdrop-filter: blur(3px);\n  font-size: 11.5px;\n  opacity: 1;\n}\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true]:active,\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true]:focus-visible {\n  background: color-mix(in srgb, var(--theme-bg) 92%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-show-more[aria-expanded=true]:hover {\n    background: color-mix(in srgb, var(--theme-bg) 92%, transparent);\n  }\n}\n.tlog-part.is-count {\n  display: inline-flex;\n  align-items: baseline;\n}\n.tlog-part.is-count + .tlog-part.is-count {\n  margin-left: 0.7em;\n}\n.tlog-count {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 3px;\n  font-variant-numeric: tabular-nums;\n  cursor: default;\n}\n.tlog-count-icon {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  align-self: center;\n  opacity: 0.75;\n}\n.tlog-part.is-count + .tlog-part.is-count:has(> .tlog-count[data-kind=failed]) {\n  margin-left: 0.45em;\n}\n.tlog-count[data-kind=failed] .tlog-count-icon {\n  stroke-width: 2.5;\n}\n.tlog-count[data-kind=failed] {\n  color: var(--tlog-failed, var(--theme-danger));\n}\n.tlog-hint {\n  position: fixed;\n  z-index: 1000;\n  display: grid;\n  gap: 3px;\n  width: max-content;\n  max-width: 240px;\n  padding: 8px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);\n  font-size: 12px;\n  line-height: 1.45;\n  white-space: normal;\n  text-align: left;\n  pointer-events: none;\n  transform: translate(-50%, -100%);\n  animation: tlog-hint-in 140ms ease-out;\n}\n.tlog-hint[data-below] {\n  transform: translate(-50%, 0);\n}\n.tlog-hint-title {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  font-weight: 600;\n}\n.tlog-hint-body {\n  color: var(--theme-fg-soft);\n}\n.tlog-hint-example {\n  color: var(--theme-fg-muted);\n  font-family: var(--tlog-font-mono);\n  font-size: 11px;\n}\n@keyframes tlog-hint-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-hint {\n    animation: none;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary:has(> .thread-worked-toggle[aria-expanded=true]) {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  background: color-mix(in srgb, var(--theme-bg) 94%, transparent);\n  -webkit-backdrop-filter: blur(10px);\n  backdrop-filter: blur(10px);\n}\n.thread-worked-spinner {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  margin: 2px;\n}\n.thread-ui-shell .workspace-missing-file {\n  display: flex;\n  flex: 1;\n  min-height: 0;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 24px 20px;\n  text-align: center;\n  color: var(--theme-fg-soft);\n}\n.workspace-missing-file-icon {\n  width: 28px;\n  height: 28px;\n  color: var(--theme-fg-muted);\n  opacity: 0.8;\n}\n.workspace-missing-file-title {\n  margin: 4px 0 0;\n  color: var(--theme-fg);\n  font-size: 14px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n.workspace-missing-file-hint {\n  margin: 0;\n  max-width: 34ch;\n  font-size: 13px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .workspace-missing-file-path {\n  max-width: min(100%, 56ch);\n  padding: 6px 10px;\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n  user-select: all;\n}\n.thread-ui-shell .workspace-missing-file-copy {\n  margin-top: 2px;\n  padding: 4px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  font-size: 12px;\n}\n.thread-ui-shell .workspace-missing-file-copy:active {\n  color: var(--theme-fg);\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-missing-file-copy:hover {\n    color: var(--theme-fg);\n    background: var(--theme-hover);\n  }\n}\n.thread-ui-shell .workspace-file-alert-download {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 5px;\n  min-height: 30px;\n  padding: 3px 12px;\n  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--theme-fg);\n  font-size: 12.5px;\n}\n.thread-ui-shell .workspace-file-alert-download:active:not(:disabled) {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-file-alert-download:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.workspace-loading-skeleton {\n  animation: workspace-skeleton-in 160ms ease-out 120ms both;\n}\n.workspace-loading-skeleton-bar {\n  height: 41px;\n  flex: none;\n  border-bottom: 1px solid var(--theme-border);\n}\n@keyframes workspace-skeleton-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .workspace-loading-skeleton {\n    animation: none;\n  }\n}\n.tlog-row-chev {\n  width: 11px;\n  height: 11px;\n  margin-right: -4px;\n  opacity: .7;\n}\n.tlog-row[data-open] > .tlog-row-line .tlog-row-chev {\n  transform: rotate(90deg);\n}\n.tlog-viewable {\n  position: relative;\n}\n.tlog-open-full {\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  width: 26px;\n  height: 26px;\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n  opacity: .75;\n  box-shadow: 0 0 0 1px var(--theme-border);\n}\n.tlog-open-full:active,\n.tlog-open-full:focus-visible {\n  opacity: 1;\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-open-full:hover {\n    opacity: 1;\n    color: var(--theme-fg);\n  }\n}\n.tlog-open-full > svg {\n  width: 13px;\n  height: 13px;\n}\n.tlog-open-full::after {\n  content: "";\n  position: absolute;\n  inset: -6px;\n}\n.tlog-viewable > :is(pre, div):not(.tlog-more-lines) {\n  padding-right: 36px;\n}\n.tlog-viewable > pre.thread-diff {\n  padding-right: 0;\n}\n.tlog-viewable > pre.thread-diff > .thread-diff-line:first-child {\n  min-height: 30px;\n  align-items: center;\n  padding-right: 36px;\n}\n.tlog-detail-error {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 8px;\n  padding: 6px 8px;\n  border: 1px solid color-mix(in srgb, var(--tlog-failed) 40%, transparent);\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--tlog-failed) 8%, transparent);\n  color: var(--tlog-failed);\n  font-size: 12px;\n}\n.tlog-detail-error > svg {\n  flex: none;\n  width: 14px;\n  height: 14px;\n}\n.tlog-detail-error > span {\n  min-width: 0;\n  flex: 1;\n  overflow-wrap: anywhere;\n}\n.tlog-detail-retry {\n  flex: none;\n  min-height: 28px;\n  padding: 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 6px;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n.tlog-detail-retry:active {\n  background: color-mix(in srgb, var(--tlog-failed) 14%, transparent);\n}\n@media (hover: hover) {\n  .tlog-detail-retry:hover {\n    background: color-mix(in srgb, var(--tlog-failed) 14%, transparent);\n  }\n}\n.thread-ui-shell .tlog-row .tlog-wake-icon {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .tlog-wake-label {\n  flex: none;\n  margin-right: 6px;\n  color: var(--theme-fg-muted);\n  font-weight: 600;\n}\n.thread-ui-shell .tlog-wake-label.is-failed {\n  color: var(--tlog-failed);\n}\n.thread-ui-shell .tlog-wake-detail {\n  display: grid;\n  gap: 6px;\n  padding: 6px 0 8px 28px;\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  line-height: 1.5;\n}\n.thread-ui-shell .thread-earlier-answers {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-height: 28px;\n  margin: 2px 0 6px;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  text-align: left;\n}\n.thread-ui-shell .thread-earlier-answers .tlog-chev {\n  width: 14px;\n  height: 14px;\n  flex: none;\n  transition: transform 160ms ease;\n}\n.thread-ui-shell .thread-earlier-answers[aria-expanded=true] .tlog-chev {\n  transform: rotate(90deg);\n}\n.thread-ui-shell .thread-earlier-answers .tlog-rule {\n  flex: 1;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-earlier-answers:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-live-progress-dot {\n  background: var(--theme-accent-strong, var(--theme-accent));\n}\n.thread-ui-shell .thread-progress-indicator[data-progress-freshness=quiet] .thread-live-progress-dot {\n  background: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-progress-indicator:is([data-progress-freshness=stale], [data-progress-freshness=unknown]) .thread-live-progress-dot {\n  background: transparent;\n  box-shadow: inset 0 0 0 1.25px var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-progress-quiet {\n  margin-left: 6px;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  white-space: nowrap;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-progress-quiet {\n    display: none;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary[data-plain] .thread-graph-worked-label {\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n}\n');
+styleInject('.thread-ui-shell {\n  --tlog-font-mono:\n    ui-monospace,\n    "SF Mono",\n    "Cascadia Mono",\n    "JetBrains Mono",\n    Menlo,\n    Consolas,\n    "Liberation Mono",\n    monospace;\n  --tlog-add: light-dark(oklch(45% 0.13 150), oklch(78% 0.14 150));\n  --tlog-remove: light-dark(oklch(50% 0.17 25), oklch(76% 0.13 25));\n  --tlog-failed: light-dark(#b3302c, #f0847f);\n  --tlog-rule: color-mix(in srgb, var(--theme-fg-muted) 45%, transparent);\n  --tlog-row-height: 26px;\n}\n.thread-ui-shell .thread-graph-worked-summary {\n  min-width: 0;\n}\n.thread-ui-shell .thread-worked-toggle {\n  flex: 0 1 auto;\n  min-width: 0;\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-worked-toggle:active,\n.thread-ui-shell .thread-worked-toggle:focus-visible {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-worked-toggle:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-worked-chevron {\n  width: 14px;\n  height: 14px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-worked-summary .thread-graph-worked-rule,\n.thread-ui-shell .matter-workbench .thread-graph-worked-summary .thread-graph-worked-rule {\n  display: block;\n  height: 0;\n  background: none;\n  border-top: 1px dashed var(--tlog-rule);\n  min-width: 16px;\n}\n.tlog-summary {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.tlog-part.is-add {\n  color: var(--tlog-add);\n}\n.tlog-part.is-remove {\n  color: var(--tlog-remove);\n}\n.tlog-part.is-failed {\n  color: inherit;\n  font-weight: inherit;\n}\n.tlog-sep {\n  margin: 0 0.4em;\n  color: var(--theme-fg-muted);\n}\n.tlog-sep.is-lead {\n  margin-left: 0;\n}\n.thread-ui-shell .thread-turn-head {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-width: 0;\n  margin: 4px 0 2px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n  cursor: pointer;\n}\n.thread-ui-shell .thread-turn-head::before,\n.thread-ui-shell .thread-turn-head::after {\n  content: "";\n  flex: 1 1 0;\n  min-width: 12px;\n  height: 1px;\n  background: var(--theme-border);\n}\n.thread-ui-shell .thread-turn-head-main {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 0 3px;\n  border-radius: 5px;\n  color: inherit;\n  white-space: nowrap;\n}\n.thread-ui-shell .thread-turn-head:active .thread-turn-head-main,\n.thread-ui-shell .thread-turn-head-main[aria-expanded=true],\n.thread-ui-shell .thread-turn-head[data-active] .thread-turn-head-main {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-turn-head:hover .thread-turn-head-main {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-turn-head-main:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-turn-head-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--turn-head-dot, #2fb37a);\n  opacity: 0.55;\n}\n.thread-ui-shell .thread-turn-head[data-active] .thread-turn-head-dot {\n  opacity: 1;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--turn-head-dot, #2fb37a) 20%, transparent);\n  animation: none;\n}\n.thread-ui-shell .thread-turn-head[data-status=failed]:not([data-active]) .thread-turn-head-dot {\n  background: var(--theme-danger, #d56b62);\n  opacity: 1;\n  border-radius: 1.5px;\n  transform: rotate(45deg) scale(0.9);\n}\n.thread-ui-shell .thread-turn-head[data-status=interrupted]:not([data-active]) .thread-turn-head-dot {\n  background: var(--status-interrupted, #c08a3e);\n  opacity: 1;\n  border-radius: 1.5px;\n}\n.thread-ui-shell .thread-turn-head .thread-usage-cost {\n  flex: none;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-price {\n  font-size: 11px;\n  line-height: 16px;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-unavailable {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  font-size: 11px;\n  line-height: 16px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-turn-head .thread-turn-usage-unavailable svg {\n  width: 12px;\n  height: 12px;\n}\n.thread-ui-shell .thread-turn-head-more {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 2px 12px;\n  min-width: 0;\n  margin: 0 0 6px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > * {\n  flex: none;\n  white-space: nowrap;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > .thread-turn-head-model {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > .thread-turn-head-models {\n  display: inline-flex;\n  overflow: visible;\n}\n.thread-ui-shell .thread-turn-head-models > span {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models) {\n  padding: 0 2px;\n  border-radius: 4px;\n  color: inherit;\n  text-decoration: underline dotted;\n  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);\n  text-underline-offset: 3px;\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):is(:active, [aria-expanded=true], [aria-pressed=true]) {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):is(:hover, [aria-expanded=true], [aria-pressed=true]) {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell :is(.thread-turn-head-more, .thread-turn-head.is-wide) > :is(.thread-turn-head-time, .thread-turn-head-speed, .thread-turn-head-models):focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-ui-shell .thread-turn-head.is-wide {\n  gap: 12px;\n  cursor: default;\n}\n.thread-ui-shell .thread-turn-head.is-wide .thread-turn-head-main {\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-turn-head-added {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.thread-ui-shell .thread-added-prompt-icon {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell :is(.thread-wait-mark, .thread-background-agent-status) svg {\n  width: 14px;\n  height: 14px;\n}\n.thread-ui-shell .thread-wait-mark svg {\n  animation: none;\n}\n.thread-ui-shell .thread-background-agent-status svg {\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  animation: none;\n}\n.thread-ui-shell .thread-background-agent-status b {\n  font-weight: 600;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-ui-shell :is(.thread-turn-head-dot, .thread-wait-mark svg, .thread-background-agent-status svg) {\n    animation: none;\n  }\n}\n.thread-ui-shell .thread-graph-message-kicker {\n  margin: 0 4px 3px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 14px;\n}\n.thread-ui-shell .thread-graph-message-kicker .thread-added-prompt {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .thread-execution-timeline {\n  margin: 0 0 4px;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.thread-ui-shell .thread-execution-timeline > * {\n  margin: 0;\n}\n.tlog-run {\n  min-width: 0;\n}\n.tlog-run-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  padding: 0;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  text-align: left;\n}\n.tlog-run-head:active .tlog-summary,\n.tlog-run-head:focus-visible .tlog-summary {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-run-head:hover .tlog-summary {\n    color: var(--theme-fg);\n  }\n}\n.tlog-run-head .tlog-summary {\n  flex: 0 1 auto;\n  color: var(--theme-fg-soft);\n}\n.tlog-chev {\n  width: 13px;\n  height: 13px;\n  flex: none;\n  color: var(--theme-fg-muted);\n  transition: transform 120ms;\n}\n.tlog-run[data-open] > .tlog-run-head .tlog-chev {\n  transform: rotate(90deg);\n}\n.tlog-rule {\n  flex: 1;\n  min-width: 16px;\n  border-top: 1px dashed var(--tlog-rule);\n}\n.tlog-run-body,\n.tlog-run-live {\n  display: flex;\n  flex-direction: column;\n  margin: 2px 0 6px 6px;\n  padding-left: 13px;\n  border-left: 1px solid var(--theme-border);\n}\n.tlog-row {\n  min-width: 0;\n}\n.tlog-row-line {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  margin-left: -6px;\n  border-radius: 5px;\n}\n.tlog-row-line:active {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .tlog-row-line:hover {\n    background: var(--theme-hover);\n  }\n}\n.tlog-row-head {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  padding: 0 6px;\n  font-size: 12px;\n  color: var(--theme-fg-soft);\n  text-align: left;\n}\n.tlog-row-line:active .tlog-row-head {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-row-line:hover .tlog-row-head {\n    color: var(--theme-fg);\n  }\n}\n.tlog-copy {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 24px;\n  height: 22px;\n  margin-right: 2px;\n  border-radius: 4px;\n  color: var(--theme-fg-muted);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 120ms;\n}\n.tlog-copy svg {\n  width: 13px;\n  height: 13px;\n}\n.tlog-row[data-open] .tlog-copy,\n.tlog-copy:focus-visible {\n  opacity: 0.55;\n  pointer-events: auto;\n}\n@media (hover: hover) {\n  .tlog-row-line:hover .tlog-copy {\n    opacity: 0.55;\n    pointer-events: auto;\n  }\n}\n.tlog-copy:active {\n  opacity: 1;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-copy:hover {\n    opacity: 1;\n    background: var(--theme-surface);\n    color: var(--theme-fg);\n  }\n}\n.tlog-glyph {\n  flex: none;\n  width: 1.6ch;\n  font: 700 12px/1 var(--tlog-font-mono);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  text-align: center;\n}\n.tlog-row[data-kind=reasoning] .tlog-glyph,\n.tlog-row[data-kind=fileRead] .tlog-glyph,\n.tlog-row[data-kind=webSearch] .tlog-glyph {\n  color: var(--theme-fg-muted);\n}\n.tlog-row[data-status=failed] .tlog-glyph {\n  color: var(--tlog-failed);\n}\n.tlog-title {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.tlog-title.is-mono {\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n}\n.tlog-row[data-kind=reasoning] .tlog-title {\n  font-style: italic;\n  color: var(--theme-fg-muted);\n}\n.tlog-row[data-kind=fileRead][data-batch] .tlog-title {\n  flex: none;\n}\n.tlog-batch-names {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font: 11px var(--tlog-font-mono);\n  color: var(--theme-fg-muted);\n}\n.tlog-delta {\n  display: inline-flex;\n  flex: none;\n  gap: 6px;\n  font: 600 11px var(--tlog-font-mono);\n}\n.tlog-delta .is-add {\n  color: var(--tlog-add);\n}\n.tlog-delta .is-remove {\n  color: var(--tlog-remove);\n}\n.tlog-tag {\n  flex: none;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-tag.is-failed {\n  color: var(--tlog-failed);\n  font-weight: 600;\n}\n.tlog-spinner {\n  flex: none;\n  width: 11px;\n  height: 11px;\n  border: 1.5px solid var(--theme-accent-solid);\n  border-top-color: transparent;\n  border-radius: 50%;\n  animation: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-spinner {\n    animation: none;\n  }\n}\n.tlog-batch {\n  padding-left: 14px;\n}\n.tlog-more {\n  align-self: flex-start;\n  margin: 2px 0;\n  font-size: 11.5px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-more:active {\n  text-decoration: underline;\n}\n@media (hover: hover) {\n  .tlog-more:hover {\n    text-decoration: underline;\n  }\n}\n.tlog-single {\n  min-width: 0;\n}\n.tlog-other {\n  min-width: 0;\n  margin: 2px 0;\n}\n.tlog-detail {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  margin: 2px 0 8px 1.6ch;\n  min-width: 0;\n}\n.tlog-detail.is-loading,\n.tlog-empty {\n  margin: 0;\n  font-size: 11.5px;\n  color: var(--theme-fg-muted);\n}\n.tlog-detail.is-loading {\n  margin: 2px 0 6px calc(1.6ch + 8px);\n}\n.tlog-detail.is-prose {\n  margin-left: calc(1.6ch + 8px);\n  font-size: 12.5px;\n  line-height: 1.6;\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n}\n.tlog-command,\n.tlog-output pre,\n.tlog-output {\n  margin: 0;\n  max-height: calc(16 * 1.55em);\n  overflow: auto;\n  padding: 6px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font: 11.5px/1.55 var(--tlog-font-mono);\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.tlog-command {\n  max-height: calc(5 * 1.55em);\n  color: var(--theme-fg);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.tlog-output.is-error {\n  color: var(--tlog-failed);\n}\n.tlog-diff {\n  max-height: calc(12 * 1.6em * 11.5 / 12 + 6px);\n  overflow: auto;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-panel);\n}\n.tlog-diff .thread-diff {\n  font-size: 11.5px;\n  padding: 2px 0;\n}\n.tlog-diff .thread-diff-line {\n  min-height: 1.6em;\n}\n.thread-diff-line.is-file {\n  position: sticky;\n  left: 0;\n  padding: 2px 10px;\n  border-block: 1px solid var(--theme-border);\n  background: var(--theme-surface);\n  color: var(--theme-fg-soft);\n  font-weight: 600;\n}\n.thread-diff-line.is-file:first-child {\n  border-top: 0;\n}\n.thread-diff-line.is-file .thread-diff-number,\n.thread-diff-line.is-file .thread-diff-sign {\n  display: none;\n}\n.tlog-detail-foot {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.tlog-open {\n  font-size: 11px;\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-open:active {\n  text-decoration: underline;\n}\n@media (hover: hover) {\n  .tlog-open:hover {\n    text-decoration: underline;\n  }\n}\n.thread-ui-shell .thread-execution-timeline .thread-graph-message[data-role=assistant] .thread-graph-message-content {\n  color: var(--theme-fg-soft);\n}\n@media (max-width: 639px) {\n  .thread-ui-shell {\n    --tlog-row-height: 32px;\n  }\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-full {\n    display: none;\n  }\n  .thread-ui-shell .thread-graph-worked-summary .tlog-files-toggle > .tlog-files-compact {\n    display: inline;\n    font-variant-numeric: tabular-nums;\n  }\n  .tlog-run-body,\n  .tlog-run-live {\n    margin-left: 4px;\n    padding-left: 10px;\n  }\n  .tlog-detail {\n    margin-left: 0;\n  }\n}\n.tlog-current {\n  min-width: 0;\n  margin-top: -4px;\n}\n.tlog-current.is-thought .tlog-row:not([data-open]) .tlog-title {\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-current.is-thought .tlog-row:not([data-open]) .tlog-title {\n    color: var(--theme-accent-strong, var(--theme-accent-solid));\n  }\n}\n.thread-ui-shell .tlog-plan {\n  padding: 8px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n}\n.tlog-plan-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  margin-bottom: 4px;\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-title {\n  font-weight: 600;\n}\n.tlog-plan-count {\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0;\n}\n.tlog-plan-note {\n  margin: 0 0 4px;\n  font-size: 12.5px;\n  color: var(--theme-fg-soft);\n}\n.tlog-plan-list {\n  display: grid;\n  gap: 2px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.thread-ui-shell .tlog-plan .tlog-plan-step {\n  padding: 0;\n  border: 0;\n  border-radius: 0;\n  background: none;\n}\n.tlog-plan-step {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  font-size: 13px;\n  line-height: 1.6;\n  color: var(--theme-fg);\n}\n.tlog-plan-mark {\n  flex: none;\n  width: 1.6ch;\n  font: 700 12px/1 var(--tlog-font-mono);\n  text-align: center;\n}\n.tlog-plan-mark::before {\n  content: "\\25cb";\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-step[data-status=completed] {\n  color: var(--theme-fg-muted);\n}\n.tlog-plan-step[data-status=completed] .tlog-plan-mark::before {\n  content: "\\2713";\n  color: var(--tlog-add);\n}\n.tlog-plan-step[data-status=in_progress] {\n  font-weight: 600;\n}\n.tlog-plan-step[data-status=in_progress] .tlog-plan-mark::before {\n  content: "\\25b8";\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.tlog-plan-step[data-status=failed] .tlog-plan-mark::before {\n  content: "\\2715";\n  color: var(--tlog-failed);\n}\n@media (max-width: 639px) {\n  .tlog-output {\n    max-height: calc(10 * 1.55em);\n  }\n  .tlog-diff .thread-diff-line > .thread-diff-number:first-child {\n    display: none;\n  }\n}\n.thread-ui-shell .tlog-files-toggle > .tlog-files-compact {\n  display: none;\n}\n.thread-ui-shell .tlog-files-toggle {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  flex: 0 1 auto;\n  min-width: 0;\n  padding: 1px 8px 1px 5px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-size: 12px;\n  line-height: 18px;\n  white-space: nowrap;\n  color: var(--theme-fg-soft);\n  font-variant-numeric: tabular-nums;\n}\n.thread-ui-shell .tlog-files-chev {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  color: var(--theme-fg-muted);\n  transition: transform 140ms ease;\n}\n.thread-ui-shell .tlog-files-toggle[aria-expanded=true] .tlog-files-chev {\n  transform: rotate(90deg);\n}\n.thread-ui-shell .tlog-files-full {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-ui-shell .tlog-files-toggle:active,\n.thread-ui-shell .tlog-files-toggle[aria-expanded=true] {\n  color: var(--theme-fg);\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .tlog-files-toggle:hover {\n    color: var(--theme-fg);\n    background: var(--theme-hover);\n  }\n}\n.tlog-files {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  margin: -4px 0 4px 6px;\n  padding-left: 13px;\n  border-left: 1px solid var(--theme-border);\n}\n.tlog-open-change {\n  position: relative;\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 26px;\n  height: 24px;\n  margin-right: 2px;\n  border-radius: 5px;\n  color: var(--theme-fg-muted);\n}\n.tlog-open-change > svg {\n  width: 14px;\n  height: 14px;\n}\n.tlog-open-change:active,\n.tlog-open-change:focus-visible {\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-open-change:hover {\n    background: var(--theme-surface);\n    color: var(--theme-fg);\n  }\n}\n@media (max-width: 639px), (pointer: coarse) {\n  .thread-ui-shell .tlog-files-toggle::after {\n    content: "";\n    position: absolute;\n    inset: -10px 0;\n    min-width: 40px;\n  }\n  .tlog-files {\n    --tlog-row-height: 40px;\n  }\n  .tlog-open-change {\n    width: 40px;\n    height: 40px;\n    margin-right: 0;\n  }\n}\n.tlog-files-more {\n  margin: 2px 0;\n  font-size: 11.5px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-message:is([data-variant=envelope], [data-variant=notice]) {\n  justify-content: flex-start;\n}\n.thread-ui-shell .thread-graph-message:is([data-variant=envelope], [data-variant=notice]) :is(.thread-graph-message-stack, .thread-graph-message-bubble, .thread-graph-message-content) {\n  max-width: 100%;\n  width: 100%;\n  margin-left: 0;\n  align-items: stretch;\n}\n.thread-ui-shell.thread-ui-shell .thread-graph-message[data-variant=envelope] .thread-graph-message-bubble {\n  padding: 8px 12px;\n  border: 1px solid var(--theme-border);\n  border-left: 3px solid var(--theme-accent-solid);\n  border-radius: 6px;\n  background: var(--theme-panel);\n  box-shadow: none;\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-graph-message[data-variant=envelope] .thread-graph-message-prose {\n  font-size: 13.5px;\n  line-height: 1.6;\n}\n.thread-ui-shell.thread-ui-shell .thread-graph-message[data-variant=notice] .thread-graph-message-bubble {\n  padding: 0;\n  border: 0;\n  background: none;\n  box-shadow: none;\n}\n.prompt-envelope-head,\n.prompt-notice-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.prompt-envelope-head {\n  margin-bottom: 4px;\n}\n.prompt-envelope-glyph {\n  flex: none;\n  width: 1.6ch;\n  text-align: center;\n  font: 700 12px var(--tlog-font-mono);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n}\n.prompt-envelope-icon {\n  width: 12px;\n  height: 12px;\n  vertical-align: -1px;\n}\n.prompt-envelope-kind {\n  flex: none;\n  font-weight: 600;\n  color: var(--theme-fg-soft);\n}\n.prompt-envelope-from {\n  flex: none;\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n}\n.prompt-envelope-from[data-titled] {\n  flex: 0 1 auto;\n  min-width: 0;\n  max-width: min(45%, 20em);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-family: inherit;\n  font-size: 12px;\n}\n.prompt-envelope-link {\n  color: inherit;\n  text-decoration: underline dotted var(--tlog-rule);\n  text-underline-offset: 3px;\n  border-radius: 3px;\n}\n.prompt-envelope-link:active {\n  color: var(--theme-accent-strong, var(--theme-fg));\n  text-decoration-style: solid;\n}\n@media (hover: hover) {\n  .prompt-envelope-link:hover {\n    color: var(--theme-accent-strong, var(--theme-fg));\n    text-decoration-style: solid;\n  }\n}\n.prompt-envelope-link:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n.prompt-envelope-subject {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--theme-fg);\n  font-weight: 600;\n}\n.prompt-envelope-head[data-kind=result] .prompt-envelope-glyph {\n  color: var(--tlog-add);\n}\n.prompt-envelope-head[data-kind=question] .prompt-envelope-glyph {\n  color: var(--tlog-failed);\n}\n.prompt-envelope-urgent {\n  margin: 0 0 4px;\n  font-size: 12px;\n  color: var(--tlog-failed);\n}\n.prompt-notice-head {\n  width: 100%;\n  min-height: var(--tlog-row-height);\n  text-align: left;\n}\n.prompt-notice-head:active .prompt-notice-preview {\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .prompt-notice-head:hover .prompt-notice-preview {\n    color: var(--theme-fg);\n  }\n}\n.prompt-notice-preview {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.prompt-notice-chev {\n  flex: none;\n  width: 12px;\n  height: 12px;\n  align-self: center;\n  transition: transform 120ms;\n}\n.prompt-notice[data-open] .prompt-notice-chev {\n  transform: rotate(90deg);\n}\n.prompt-notice-body {\n  margin: 2px 0 6px calc(1.6ch + 8px);\n  padding: 6px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-size: 12px;\n  line-height: 1.6;\n  color: var(--theme-fg-soft);\n  white-space: pre-wrap;\n}\n.tlog-notice {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  min-height: var(--tlog-row-height);\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n}\n.tlog-notice .tlog-glyph {\n  color: var(--theme-fg-muted);\n}\n.tlog-notice .tlog-title {\n  flex: 0 1 auto;\n}\n.tlog-notice-detail {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  opacity: 0.8;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.tlog-notice:has(> .tlog-notice-detail.is-open) {\n  flex-wrap: wrap;\n}\n.tlog-notice-detail.is-open {\n  flex-basis: 100%;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow: visible;\n}\n.thread-ui-shell .thread-graph-message-hover-time {\n  align-self: center;\n  margin-right: 6px;\n  padding: 0 4px;\n  border-radius: 4px;\n  background: none;\n  font-size: 10.5px;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n}\n.tlog-output:has(> pre) {\n  padding: 0;\n  overflow: hidden;\n  max-height: none;\n}\n.tlog-output > pre {\n  border: 0;\n  border-radius: 0;\n  background: none;\n}\n.tlog-viewable {\n  position: relative;\n}\n.tlog-viewable:active {\n  border-color: var(--theme-border-strong);\n}\n@media (hover: hover) {\n  .tlog-viewable:hover {\n    border-color: var(--theme-border-strong);\n  }\n}\n.tlog-viewable:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.tlog-more-lines {\n  position: sticky;\n  bottom: 0;\n  display: block;\n  padding: 2px 10px;\n  border-top: 1px solid var(--theme-border);\n  background: var(--theme-surface);\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  text-align: right;\n}\n.tlog-collapse {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  grid-template-rows: 1fr;\n  opacity: 1;\n  transition:\n    grid-template-rows 260ms cubic-bezier(0.2, 0, 0, 1),\n    margin 260ms cubic-bezier(0.2, 0, 0, 1),\n    opacity 200ms ease;\n}\n.tlog-collapse[data-state=closed] {\n  grid-template-rows: 0fr;\n  opacity: 0;\n  margin-block: 0 !important;\n}\n.tlog-collapse-inner {\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n.tlog-collapse[data-settled] > .tlog-collapse-inner {\n  overflow: visible;\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-collapse {\n    transition: none;\n  }\n  .tlog-collapse[data-state=open] > .tlog-collapse-inner {\n    overflow: visible;\n  }\n}\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true] {\n  position: sticky;\n  bottom: calc(var(--sticky-inset, 0px) + 10px);\n  z-index: 6;\n  display: flex;\n  margin-left: 0;\n  min-height: 24px;\n  padding: 0 9px 0 6px;\n  border: 1px solid color-mix(in srgb, var(--theme-border) 70%, transparent);\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--theme-bg) 72%, transparent);\n  -webkit-backdrop-filter: blur(3px);\n  backdrop-filter: blur(3px);\n  font-size: 11.5px;\n  opacity: 1;\n}\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true]:active,\n.thread-ui-shell .thread-graph-show-more[aria-expanded=true]:focus-visible {\n  background: color-mix(in srgb, var(--theme-bg) 92%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-show-more[aria-expanded=true]:hover {\n    background: color-mix(in srgb, var(--theme-bg) 92%, transparent);\n  }\n}\n.tlog-part.is-count {\n  display: inline-flex;\n  align-items: baseline;\n}\n.tlog-part.is-count + .tlog-part.is-count {\n  margin-left: 0.7em;\n}\n.tlog-count {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 3px;\n  font-variant-numeric: tabular-nums;\n  cursor: default;\n}\n.tlog-count-icon {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  align-self: center;\n  opacity: 0.75;\n}\n.tlog-part.is-count + .tlog-part.is-count:has(> .tlog-count[data-kind=failed]) {\n  margin-left: 0.45em;\n}\n.tlog-count[data-kind=failed] .tlog-count-icon {\n  stroke-width: 2.5;\n}\n.tlog-count[data-kind=failed] {\n  color: var(--tlog-failed, var(--theme-danger));\n}\n.tlog-hint {\n  position: fixed;\n  z-index: 1000;\n  display: grid;\n  gap: 3px;\n  width: max-content;\n  max-width: 240px;\n  padding: 8px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);\n  font-size: 12px;\n  line-height: 1.45;\n  white-space: normal;\n  text-align: left;\n  pointer-events: none;\n  transform: translate(-50%, -100%);\n  animation: tlog-hint-in 140ms ease-out;\n}\n.tlog-hint[data-below] {\n  transform: translate(-50%, 0);\n}\n.tlog-hint-title {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  font-weight: 600;\n}\n.tlog-hint-body {\n  color: var(--theme-fg-soft);\n}\n.tlog-hint-example {\n  color: var(--theme-fg-muted);\n  font-family: var(--tlog-font-mono);\n  font-size: 11px;\n}\n@keyframes tlog-hint-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .tlog-hint {\n    animation: none;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary:has(> .thread-worked-toggle[aria-expanded=true]) {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  background: color-mix(in srgb, var(--theme-bg) 94%, transparent);\n  -webkit-backdrop-filter: blur(10px);\n  backdrop-filter: blur(10px);\n}\n.thread-worked-spinner {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  margin: 2px;\n}\n.thread-ui-shell .workspace-missing-file {\n  display: flex;\n  flex: 1;\n  min-height: 0;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 24px 20px;\n  text-align: center;\n  color: var(--theme-fg-soft);\n}\n.workspace-missing-file-icon {\n  width: 28px;\n  height: 28px;\n  color: var(--theme-fg-muted);\n  opacity: 0.8;\n}\n.workspace-missing-file-title {\n  margin: 4px 0 0;\n  color: var(--theme-fg);\n  font-size: 14px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n.workspace-missing-file-hint {\n  margin: 0;\n  max-width: 34ch;\n  font-size: 13px;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .workspace-missing-file-path {\n  max-width: min(100%, 56ch);\n  padding: 6px 10px;\n  border-radius: 6px;\n  background: var(--theme-surface);\n  font-family: var(--tlog-font-mono);\n  font-size: 11.5px;\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n  user-select: all;\n}\n.thread-ui-shell .workspace-missing-file-copy {\n  margin-top: 2px;\n  padding: 4px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  font-size: 12px;\n}\n.thread-ui-shell .workspace-missing-file-copy:active {\n  color: var(--theme-fg);\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-missing-file-copy:hover {\n    color: var(--theme-fg);\n    background: var(--theme-hover);\n  }\n}\n.thread-ui-shell .workspace-file-alert-download {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 5px;\n  min-height: 30px;\n  padding: 3px 12px;\n  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--theme-fg);\n  font-size: 12.5px;\n}\n.thread-ui-shell .workspace-file-alert-download:active:not(:disabled) {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .workspace-file-alert-download:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.workspace-loading-skeleton {\n  animation: workspace-skeleton-in 160ms ease-out 120ms both;\n}\n.workspace-loading-skeleton-bar {\n  height: 41px;\n  flex: none;\n  border-bottom: 1px solid var(--theme-border);\n}\n@keyframes workspace-skeleton-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .workspace-loading-skeleton {\n    animation: none;\n  }\n}\n.tlog-row-chev {\n  width: 11px;\n  height: 11px;\n  margin-right: -4px;\n  opacity: .7;\n}\n.tlog-row[data-open] > .tlog-row-line .tlog-row-chev {\n  transform: rotate(90deg);\n}\n.tlog-viewable {\n  position: relative;\n}\n.tlog-open-full {\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  width: 26px;\n  height: 26px;\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n  opacity: .75;\n  box-shadow: 0 0 0 1px var(--theme-border);\n}\n.tlog-open-full:active,\n.tlog-open-full:focus-visible {\n  opacity: 1;\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .tlog-open-full:hover {\n    opacity: 1;\n    color: var(--theme-fg);\n  }\n}\n.tlog-open-full > svg {\n  width: 13px;\n  height: 13px;\n}\n.tlog-open-full::after {\n  content: "";\n  position: absolute;\n  inset: -6px;\n}\n.tlog-viewable > :is(pre, div):not(.tlog-more-lines) {\n  padding-right: 36px;\n}\n.tlog-viewable > pre.thread-diff {\n  padding-right: 0;\n}\n.tlog-viewable > pre.thread-diff > .thread-diff-line:first-child {\n  min-height: 30px;\n  align-items: center;\n  padding-right: 36px;\n}\n.tlog-detail-error {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 8px;\n  padding: 6px 8px;\n  border: 1px solid color-mix(in srgb, var(--tlog-failed) 40%, transparent);\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--tlog-failed) 8%, transparent);\n  color: var(--tlog-failed);\n  font-size: 12px;\n}\n.tlog-detail-error > svg {\n  flex: none;\n  width: 14px;\n  height: 14px;\n}\n.tlog-detail-error > span {\n  min-width: 0;\n  flex: 1;\n  overflow-wrap: anywhere;\n}\n.tlog-detail-retry {\n  flex: none;\n  min-height: 28px;\n  padding: 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 6px;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n.tlog-detail-retry:active {\n  background: color-mix(in srgb, var(--tlog-failed) 14%, transparent);\n}\n@media (hover: hover) {\n  .tlog-detail-retry:hover {\n    background: color-mix(in srgb, var(--tlog-failed) 14%, transparent);\n  }\n}\n.thread-ui-shell .tlog-row .tlog-wake-icon {\n  width: 12px;\n  height: 12px;\n  flex: none;\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .tlog-wake-label {\n  flex: none;\n  margin-right: 6px;\n  color: var(--theme-fg-muted);\n  font-weight: 600;\n}\n.thread-ui-shell .tlog-wake-label.is-failed {\n  color: var(--tlog-failed);\n}\n.thread-ui-shell .tlog-wake-detail {\n  display: grid;\n  gap: 6px;\n  padding: 6px 0 8px 28px;\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  line-height: 1.5;\n}\n.thread-ui-shell .thread-earlier-answers {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-height: 28px;\n  margin: 2px 0 6px;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: var(--theme-fg-muted);\n  font-size: 12.5px;\n  text-align: left;\n}\n.thread-ui-shell .thread-earlier-answers .tlog-chev {\n  width: 14px;\n  height: 14px;\n  flex: none;\n  transition: transform 160ms ease;\n}\n.thread-ui-shell .thread-earlier-answers[aria-expanded=true] .tlog-chev {\n  transform: rotate(90deg);\n}\n.thread-ui-shell .thread-earlier-answers .tlog-rule {\n  flex: 1;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-earlier-answers:hover {\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-live-progress-dot {\n  background: var(--theme-accent-strong, var(--theme-accent));\n}\n.thread-ui-shell .thread-progress-indicator[data-progress-freshness=quiet] .thread-live-progress-dot {\n  background: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-progress-indicator:is([data-progress-freshness=stale], [data-progress-freshness=unknown]) .thread-live-progress-dot {\n  background: transparent;\n  box-shadow: inset 0 0 0 1.25px var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-progress-quiet {\n  margin-left: 6px;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n  white-space: nowrap;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-progress-quiet {\n    display: none;\n  }\n}\n.thread-ui-shell .thread-graph-worked-summary[data-plain] .thread-graph-worked-label {\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n}\n');
 
 // src/styles/thread-map.css
 styleInject('.thread-graph-dialog.thread-map-dialog {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n  width: min(1180px, calc(100vw - 48px));\n  max-width: none;\n  height: min(820px, calc(100dvh - 48px));\n  max-height: none;\n  padding: 0;\n  overflow: hidden;\n  border-radius: 16px;\n  color: var(--theme-fg);\n  --thread-map-heat: var(--theme-accent-solid);\n  --thread-map-live: #ec7a08;\n  --thread-map-tile: var(--theme-surface);\n  --thread-map-spark: color-mix(in oklab, var(--thread-map-heat) 70%, var(--theme-fg));\n  --thread-map-age-0: #1597c2;\n  --thread-map-age-1: #4a78dc;\n  --thread-map-age-2: #8a62d4;\n  --thread-map-age-3: #c47f1f;\n  --thread-map-age-4: #96653f;\n}\n.thread-graph-dialog.thread-map-dialog[data-theme-effective=dark] {\n  --thread-map-live: #ffa64d;\n  --thread-map-age-0: #4cc3e6;\n  --thread-map-age-1: #82a3f2;\n  --thread-map-age-2: #ae91f0;\n  --thread-map-age-3: #e3a453;\n  --thread-map-age-4: #c9966b;\n}\n@media (max-width: 639px) {\n  .thread-graph-dialog.thread-map-dialog {\n    inset: 0;\n    translate: none;\n    width: auto;\n    height: auto;\n    border: 0;\n    border-radius: 0;\n    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);\n  }\n}\n.thread-map {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n.thread-map-bar {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  padding: 10px 10px 4px 16px;\n}\n.thread-map-title {\n  flex: none;\n  margin: 0;\n  font-size: 15px;\n  font-weight: 650;\n  letter-spacing: -0.01em;\n}\n.thread-map-summary {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  font-size: 12px;\n  color: var(--theme-fg-muted);\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-summary .thread-map-running-dot {\n  margin-right: 4px;\n}\n.thread-map-icon-button,\n.thread-map-goto {\n  position: relative;\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--theme-fg-soft);\n}\n.thread-map-icon-button:active:not(:disabled),\n.thread-map-goto:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-map-icon-button:hover:not(:disabled),\n  .thread-map-goto:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-map-icon-button:disabled {\n  opacity: 0.35;\n}\n.thread-map-dialog [data-slot=dialog-close].thread-map-close {\n  top: auto;\n  right: auto;\n  width: 32px;\n  height: 32px;\n  border-radius: 8px;\n  opacity: 1;\n}\n.thread-map-icon-button:focus-visible,\n.thread-map-goto:has(select:focus) {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-map-icon-button svg,\n.thread-map-goto svg {\n  width: 17px;\n  height: 17px;\n  pointer-events: none;\n}\n.thread-map-goto select {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  opacity: 0;\n  font-size: 16px;\n  cursor: pointer;\n}\n.thread-map-path {\n  gap: 2px;\n  padding: 0 10px 6px 8px;\n  border-bottom: 1px solid var(--theme-border);\n}\n.thread-map-crumbs {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  min-width: 0;\n  overflow: hidden;\n  border-radius: 6px;\n  outline: none;\n}\n.thread-map-crumbs:focus-visible {\n  box-shadow: 0 0 0 2px var(--theme-accent-solid);\n}\n.thread-map-crumb {\n  display: flex;\n  flex: 0 1 auto;\n  align-items: center;\n  min-width: 0;\n}\n.thread-map-crumb svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n  color: var(--theme-fg-muted);\n}\n.thread-map-crumb button {\n  min-width: 0;\n  max-width: 18em;\n  height: 30px;\n  padding: 0 6px;\n  overflow: hidden;\n  border: 0;\n  border-radius: 6px;\n  background: none;\n  color: var(--theme-fg-soft);\n  font-size: 12.5px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-crumb button:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-map-crumb button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-map-crumb button[aria-current] {\n  color: var(--theme-fg);\n  font-weight: 600;\n}\n.thread-map-crumb-open {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  border-radius: 6px;\n  color: var(--theme-fg-muted);\n}\n@media (hover: hover) {\n  .thread-map-crumb-open:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-map-crumb-open:active {\n  background: var(--theme-hover);\n  color: var(--theme-accent-solid);\n}\n.thread-map-crumb-open:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n@media (max-width: 639px) {\n  .thread-map-crumb-open {\n    width: 40px;\n    height: 40px;\n  }\n  .thread-map-crumb button {\n    height: 40px;\n  }\n}\n.thread-map-canvas {\n  position: relative;\n  flex: 1;\n  min-height: 0;\n  margin: 8px 10px 0;\n  overflow: hidden;\n  touch-action: none;\n}\n.thread-map-stage {\n  position: absolute;\n  inset: 0;\n  transform-origin: 0 0;\n}\n.thread-map-preview {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n}\n.thread-map-preview > * {\n  pointer-events: auto;\n}\n.thread-map-zoom {\n  position: absolute;\n  inset: 0;\n  z-index: 3;\n  padding: 0;\n  border: 0;\n  border-radius: inherit;\n  background: transparent;\n  cursor: zoom-in;\n}\n.thread-map-zoom:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-map-section[data-zoomable]:has(> :is(.thread-map-zoom, button.thread-map-section-head):active) {\n  border-color: color-mix(in oklab, var(--theme-accent-solid) 55%, var(--theme-border));\n}\n@media (hover: hover) {\n  .thread-map-section[data-zoomable]:has(> :is(.thread-map-zoom, button.thread-map-section-head):hover) {\n    border-color: color-mix(in oklab, var(--theme-accent-solid) 55%, var(--theme-border));\n  }\n}\n.thread-map-section > button.thread-map-section-head {\n  cursor: zoom-in;\n}\n.thread-map-section[data-zoomable] > .thread-map-section-head {\n  color: var(--theme-fg);\n}\n.thread-map-dialog[data-swiped] {\n  animation: none !important;\n}\n.thread-map-skeleton {\n  position: relative;\n  display: grid;\n  grid-template-columns: 2fr 1fr 1fr 1.4fr;\n  grid-template-rows: 1.4fr 1fr 1fr;\n  gap: 6px;\n  height: 100%;\n  padding: 6px;\n  box-sizing: border-box;\n}\n.thread-map-skeleton > span {\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--theme-fg) 7%, transparent);\n}\n.thread-map-skeleton > span:first-child {\n  grid-row: span 2;\n}\n.thread-map-skeleton > span:nth-child(4) {\n  grid-row: span 3;\n}\n.thread-map-skeleton > p {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  margin: 0;\n  padding: 3px 10px;\n  border-radius: 999px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  transform: translate(-50%, -50%);\n}\n.thread-map-empty {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  margin: 0;\n  color: var(--theme-fg-muted);\n  font-size: 13px;\n}\n.thread-map-section,\n.thread-map-tile {\n  position: absolute;\n  box-sizing: border-box;\n  overflow: hidden;\n  isolation: isolate;\n}\n.thread-map-section {\n  border: 1px solid var(--theme-border);\n  border-radius: 9px;\n  background: var(--theme-panel);\n}\n.thread-map-section[data-kind=device] {\n  background: var(--theme-bg);\n  border-color: var(--theme-border-strong);\n}\n.thread-map-section-head {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  width: 100%;\n  height: 26px;\n  padding: 0 7px;\n  border: 0;\n  background: none;\n  color: var(--theme-fg-soft);\n  font-size: 11.5px;\n  font-weight: 600;\n  text-align: left;\n}\n.thread-map-section-head:is(button) {\n  cursor: pointer;\n}\n.thread-map-section[data-kind=device] > .thread-map-section-head {\n  color: var(--theme-fg);\n  font-size: 12px;\n}\n.thread-map-section-head:is(button):active:not(:disabled) {\n  color: var(--theme-fg);\n  background: color-mix(in oklab, var(--theme-hover) 60%, transparent);\n}\n@media (hover: hover) {\n  .thread-map-section-head:is(button):hover:not(:disabled) {\n    color: var(--theme-fg);\n    background: color-mix(in oklab, var(--theme-hover) 60%, transparent);\n  }\n}\n.thread-map-section-head:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-map-section-head:disabled {\n  cursor: default;\n}\n.thread-map-section-head svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-map-section-label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-section-count {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n  color: var(--theme-fg-muted);\n  font-size: 10.5px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n.thread-map-section[data-collapsed] > .thread-map-section-head {\n  position: absolute;\n  inset: 0;\n  height: auto;\n  align-items: flex-start;\n  padding-top: 6px;\n}\n.thread-map-section-summary {\n  position: absolute;\n  right: 9px;\n  bottom: 6px;\n  left: 9px;\n  overflow: hidden;\n  color: var(--theme-fg-soft);\n  font-size: 10.5px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  pointer-events: none;\n}\n.thread-map-section[data-state] {\n  background:\n    repeating-linear-gradient(\n      135deg,\n      transparent 0 7px,\n      color-mix(in oklab, var(--theme-border) 55%, transparent) 7px 8px),\n    var(--theme-surface);\n}\n.thread-map-section[data-state] > .thread-map-section-head {\n  color: var(--theme-fg-muted);\n}\n.thread-map-section-usd {\n  margin-left: 4px;\n  color: var(--theme-fg-soft);\n  font-weight: 600;\n}\n.thread-map-group {\n  border-color: color-mix(in oklab, var(--theme-accent-solid) 45%, var(--theme-border));\n  background: var(--theme-panel);\n}\n.thread-map-group-head {\n  display: flex;\n  align-items: center;\n  height: 26px;\n}\n.thread-map-group-head > .thread-map-section-head {\n  flex: 1;\n  min-width: 0;\n  color: var(--theme-fg);\n}\n.thread-map-group-head .thread-map-agent {\n  width: 15px;\n  height: 15px;\n  border-radius: 4px;\n  font-size: 8px;\n}\n.thread-map-section-count svg {\n  width: 11px;\n  height: 11px;\n}\n.thread-map-group-open {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 26px;\n  height: 26px;\n  border-radius: 7px;\n  color: var(--theme-fg-soft);\n}\n.thread-map-group-open:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-map-group-open:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-map-group-open:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-map-group-open svg {\n  width: 14px;\n  height: 14px;\n}\n.thread-map-tile {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 6px 7px;\n  border: 1px solid color-mix(in oklab, var(--theme-border) 75%, transparent);\n  border-radius: 7px;\n  color: var(--theme-fg);\n  text-decoration: none;\n  transition: filter 120ms ease;\n}\n.thread-map-tile[data-size=card] {\n  gap: 6px;\n  padding: 10px 11px 9px;\n  border-radius: 10px;\n}\n.thread-map-tile[data-size=large] {\n  gap: 5px;\n  padding: 8px 9px;\n  border-radius: 9px;\n}\n.thread-map-tile[data-size=named] {\n  justify-content: center;\n  padding: 3px 5px;\n}\n.thread-map-tile[data-size=icon] {\n  align-items: center;\n  justify-content: center;\n  padding: 1px;\n}\n.thread-map-tile[data-size=dot] {\n  padding: 0;\n  border: 0;\n  border-radius: 2px;\n}\n.thread-map-tile:active {\n  filter: brightness(0.96);\n}\n@media (hover: hover) {\n  .thread-map-tile:hover {\n    filter: brightness(0.96);\n  }\n}\n.thread-map-dialog[data-theme-effective=dark] .thread-map-tile:active {\n  filter: brightness(1.18);\n}\n@media (hover: hover) {\n  .thread-map-dialog[data-theme-effective=dark] .thread-map-tile:hover {\n    filter: brightness(1.18);\n  }\n}\n.thread-map-tile-link {\n  position: absolute;\n  inset: 0;\n  z-index: 0;\n  border-radius: inherit;\n}\n.thread-map-tile-link:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-map-tile > :not(.thread-map-tile-link) {\n  position: relative;\n  pointer-events: none;\n}\n.thread-map-tile :is(.thread-map-children, .thread-map-usage) {\n  pointer-events: auto;\n}\n.thread-map-tile:has(> .thread-map-tile-link:focus-visible) {\n  z-index: 2;\n}\n.thread-map-tile[data-current] {\n  border-color: var(--theme-fg);\n  box-shadow: inset 0 0 0 1px var(--theme-fg);\n}\n.thread-map-tile-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.thread-map-tile:is([data-size=card], [data-size=large], [data-size=medium], [data-size=named]) .thread-map-tile-head {\n  align-items: flex-start;\n}\n.thread-map-tile-title {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 16px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-tile:is([data-size=card], [data-size=large], [data-size=medium], [data-size=named]) .thread-map-tile-title {\n  display: -webkit-box;\n  white-space: normal;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: var(--lines, 1);\n}\n.thread-map-tile[data-size=card] .thread-map-tile-title {\n  font-size: 14px;\n  line-height: 19px;\n  letter-spacing: -0.01em;\n}\n.thread-map-tile[data-size=large] .thread-map-tile-title {\n  font-size: 13px;\n  line-height: 17px;\n}\n.thread-map-tile[data-size=card] .thread-map-agent {\n  width: 19px;\n  height: 19px;\n  border-radius: 5px;\n  font-size: 9.5px;\n}\n.thread-map-tile:is([data-size=card], [data-size=large]) .thread-map-agent {\n  margin-top: 0;\n}\n.thread-map-age {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 3px;\n  margin-left: auto;\n  padding: 2px;\n  border-radius: 999px;\n  background: color-mix(in oklab, var(--theme-panel) 72%, transparent);\n  color: var(--theme-fg-soft);\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 13px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-map-age > span {\n  padding-right: 5px;\n}\n.thread-map-children {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 3px;\n  height: 19px;\n  margin-left: auto;\n  padding: 0 6px 0 5px;\n  border: 1px solid color-mix(in oklab, var(--theme-border) 85%, transparent);\n  border-radius: 999px;\n  background: color-mix(in oklab, var(--theme-panel) 78%, transparent);\n  color: var(--theme-fg-soft);\n  font-size: 10.5px;\n  font-weight: 650;\n  font-variant-numeric: tabular-nums;\n  cursor: pointer;\n}\n.thread-map-children:active {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-map-children:hover {\n    border-color: var(--theme-border-strong);\n    background: var(--theme-panel);\n    color: var(--theme-fg);\n  }\n}\n.thread-map-children:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n.thread-map-children svg {\n  width: 12px;\n  height: 12px;\n}\n.thread-map-children + .thread-map-age {\n  margin-left: 4px;\n}\n.thread-map-tile-children-row {\n  display: flex;\n}\n.thread-map-tile-children-row .thread-map-children {\n  margin-left: 0;\n}\n.thread-map-age-glyph {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-map-tile[data-size=card] .thread-map-age-glyph {\n  width: 14px;\n  height: 14px;\n}\n.thread-map-age-glyph[data-age="0"] {\n  color: var(--thread-map-age-0);\n}\n.thread-map-age-glyph[data-age="1"] {\n  color: var(--thread-map-age-1);\n}\n.thread-map-age-glyph[data-age="2"] {\n  color: var(--thread-map-age-2);\n}\n.thread-map-age-glyph[data-age="3"] {\n  color: var(--thread-map-age-3);\n}\n.thread-map-age-glyph[data-age="4"] {\n  color: var(--thread-map-age-4);\n}\n.thread-map-tile-sub {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  color: var(--theme-fg-soft);\n  font-size: 11px;\n  line-height: 14px;\n  white-space: nowrap;\n}\n.thread-map-tile-sub > * {\n  flex: none;\n}\n.thread-map-tile-sub > * + *::before {\n  margin-right: 6px;\n  opacity: 0.55;\n  content: "\\b7";\n}\n.thread-map-tile-who {\n  flex: 0 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.thread-map-tile-from {\n  flex: 0 2 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-map-tile-live {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--theme-fg);\n  font-weight: 600;\n}\n.thread-map-tile-live .thread-map-running-dot {\n  margin-right: 0;\n}\n.thread-map-tile-failed {\n  color: var(--theme-danger, #c2410c);\n  font-weight: 600;\n}\n.thread-map-tile-prompt {\n  flex: none;\n  margin-top: 1px;\n  padding-left: 8px;\n  overflow: hidden;\n  border-left: 2px solid color-mix(in oklab, var(--theme-fg) 16%, transparent);\n  color: var(--theme-fg-soft);\n  font-size: 11.5px;\n  line-height: 16px;\n  overflow-wrap: anywhere;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: var(--prompt-lines, 3);\n}\n.thread-map-stats {\n  display: flex;\n  gap: 14px;\n  min-width: 0;\n  margin-top: auto;\n  padding-top: 2px;\n}\n.thread-map-stats > span {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n.thread-map-stats[data-layout=column] {\n  flex-direction: column;\n  gap: 2px;\n}\n.thread-map-stats[data-layout=column] > span {\n  flex-direction: row;\n  align-items: baseline;\n  gap: 5px;\n}\n.thread-map-stats[data-layout=column] b {\n  font-size: 13px;\n  line-height: 17px;\n}\n.thread-map-stats b {\n  font-size: 14px;\n  font-weight: 650;\n  line-height: 18px;\n  letter-spacing: -0.01em;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-map-stats small {\n  overflow: hidden;\n  color: var(--theme-fg-soft);\n  font-size: 9.5px;\n  line-height: 12px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-usage {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  align-self: flex-start;\n  gap: 8px;\n  min-width: 0;\n  color: var(--theme-fg-soft);\n  font-size: 11px;\n  line-height: 18px;\n}\n.thread-map-usage .thread-turn-usage-price {\n  padding: 0 6px;\n  background: color-mix(in oklab, var(--theme-panel) 85%, transparent);\n  color: var(--theme-accent-strong, var(--theme-fg));\n  font-size: 12px;\n  font-weight: 650;\n  line-height: 18px;\n  font-variant-numeric: tabular-nums;\n  cursor: pointer;\n}\n.thread-map-usage .thread-turn-usage-price:active {\n  border-color: var(--theme-border-strong);\n}\n@media (hover: hover) {\n  .thread-map-usage .thread-turn-usage-price:hover {\n    border-color: var(--theme-border-strong);\n  }\n}\n.thread-map-tokens {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-map-tokens svg {\n  width: 12px;\n  height: 12px;\n}\n.thread-map-stat-usage .thread-map-usage {\n  gap: 6px;\n}\n.thread-map-tile-meta {\n  margin-top: auto;\n  overflow: hidden;\n  color: var(--theme-fg-soft);\n  font-size: 10.5px;\n  line-height: 14px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-variant-numeric: tabular-nums;\n}\n.thread-map-spark {\n  display: flex;\n  flex: none;\n  align-items: flex-end;\n  gap: 1px;\n  height: var(--spark-h, 14px);\n}\n.thread-map-spark i {\n  flex: 1 1 0;\n  min-width: 0;\n  height: max(2px, calc(var(--h) * 100%));\n  border-radius: 1px 1px 0 0;\n  background: var(--thread-map-spark);\n}\n.thread-map-spark i[data-zero] {\n  height: 1px;\n  background: color-mix(in oklab, var(--theme-fg) 16%, transparent);\n}\n.thread-map [data-heat] {\n  --thread-map-fill: var(--thread-map-tile);\n}\n.thread-map [data-heat="1"] {\n  --thread-map-fill: color-mix(in oklab, var(--thread-map-heat) 14%, var(--thread-map-tile));\n}\n.thread-map [data-heat="2"] {\n  --thread-map-fill: color-mix(in oklab, var(--thread-map-heat) 26%, var(--thread-map-tile));\n}\n.thread-map [data-heat="3"] {\n  --thread-map-fill: color-mix(in oklab, var(--thread-map-heat) 39%, var(--thread-map-tile));\n}\n.thread-map [data-heat="4"] {\n  --thread-map-fill: color-mix(in oklab, var(--thread-map-heat) 52%, var(--thread-map-tile));\n}\n.thread-map :is(.thread-map-tile, .thread-map-section[data-heat], .thread-map-scale i) {\n  background-color: var(--thread-map-fill);\n}\n.thread-map :is(.thread-map-tile, .thread-map-section)[data-running] {\n  border-color: var(--thread-map-live);\n  box-shadow: inset 0 0 0 1.5px var(--thread-map-live);\n}\n.thread-map .thread-map-section[data-live]:not([data-running]) {\n  border-color: color-mix(in oklab, var(--thread-map-live) 55%, var(--theme-border));\n}\n.thread-map .thread-map-section[data-live] > .thread-map-section-head .thread-map-section-count {\n  color: var(--theme-fg-soft);\n}\n.thread-map .thread-map-tile-live {\n  color: var(--thread-map-live);\n}\n.thread-map :is(.thread-map-tile, .thread-map-section)[data-running]::before {\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: inherit;\n  box-shadow: inset 0 0 0 2px var(--thread-map-live), inset 0 0 26px color-mix(in oklab, var(--thread-map-live) 70%, transparent);\n  content: none;\n  pointer-events: none;\n}\n.thread-map-running-dot {\n  display: inline-block;\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--thread-map-live);\n  vertical-align: 0.05em;\n  animation: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-map :is(.thread-map-tile, .thread-map-section)[data-running] {\n    animation: none;\n    box-shadow: inset 0 0 0 1.5px var(--thread-map-live);\n  }\n  .thread-map :is(.thread-map-tile, .thread-map-section)[data-running]::before {\n    animation: none;\n    opacity: 0.7;\n  }\n  .thread-map-running-dot {\n    animation: none;\n  }\n}\n.thread-map-agent {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n  background: var(--thread-map-agent, #64748b);\n  color: #fff;\n  font-size: 8.5px;\n  font-weight: 700;\n  letter-spacing: -0.03em;\n  line-height: 1;\n}\n.thread-map-agent[data-agent=claude] {\n  --thread-map-agent: #c96442;\n}\n.thread-map-agent[data-agent=codex] {\n  --thread-map-agent: #0f8a69;\n}\n.thread-map-agent[data-agent=gemini] {\n  --thread-map-agent: #3b78e7;\n}\n.thread-map-agent[data-agent=antigravity] {\n  --thread-map-agent: #1a73e8;\n}\n.thread-map-agent[data-agent=deepseek] {\n  --thread-map-agent: #4d6bfe;\n}\n.thread-map-agent[data-agent=copilot] {\n  --thread-map-agent: #8250df;\n}\n.thread-map-agent[data-agent=opencode] {\n  --thread-map-agent: #475569;\n}\n.thread-map-agent[data-agent=grok] {\n  --thread-map-agent: #3f3f46;\n}\n.thread-map-agent[data-agent=cursor] {\n  --thread-map-agent: #27272a;\n}\n.thread-map-agent[data-agent=qwen] {\n  --thread-map-agent: #615ced;\n}\n.thread-map-agent[data-agent=kimi] {\n  --thread-map-agent: #0b84c6;\n}\n.thread-map-agent[data-art] {\n  color: transparent;\n  background: var(--theme-panel) var(--theme-agent-avatar) center / 100% 100% no-repeat;\n  box-shadow: 0 0 0 1px color-mix(in oklab, var(--theme-border) 80%, transparent);\n}\n.thread-graph-dialog.thread-map-tip {\n  position: fixed;\n  z-index: 1100;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  box-sizing: border-box;\n  max-width: calc(100vw - 16px);\n  padding: 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 9px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 8px 28px rgb(0 0 0 / .16);\n  font: inherit;\n  font-size: 11px;\n  line-height: 1.4;\n  pointer-events: auto;\n}\n.thread-map-tip-header {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.thread-map-tip-header > b {\n  flex: 1;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow: hidden;\n  min-width: 0;\n  font-size: 12px;\n  font-weight: 650;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n.thread-map-tip-header > .matter-status-dot {\n  flex: none;\n  width: 10px;\n  height: 10px;\n}\n.thread-map-tip-header > svg {\n  flex: none;\n  width: 15px;\n  height: 15px;\n  color: var(--theme-fg-muted);\n}\n.thread-map-tip-agent {\n  display: flex;\n  flex: none;\n}\n.thread-map-tip-agent .thread-map-agent {\n  width: 16px;\n  height: 16px;\n  margin: 0;\n  border-radius: 4px;\n  font-size: 8px;\n}\n.thread-map-tip-subtitle,\n.thread-map-tip-footer {\n  margin: 0;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n  line-height: 14px;\n  overflow-wrap: anywhere;\n}\n.thread-map-tip-subtitle {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-map-tip-metrics {\n  display: grid;\n  grid-template-columns: repeat(var(--metrics), minmax(0, 1fr));\n  gap: 6px;\n}\n.thread-map-tip-metric {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  min-width: 0;\n  color: var(--theme-fg-soft);\n  font-size: 11px;\n  line-height: 16px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-map-tip-metric > svg {\n  flex: none;\n  width: 12px;\n  height: 12px;\n  color: var(--theme-fg-muted);\n}\n.thread-map-tip-metric > span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.thread-map-tip-header > .thread-map-tip-metric {\n  flex: none;\n  margin-left: auto;\n}\n.thread-map-tip-bars {\n  display: flex;\n  align-items: flex-end;\n  gap: 2px;\n  height: 27px;\n  min-width: 0;\n}\n.thread-map-tip-bars[data-empty-series] {\n  height: 6px;\n}\n.thread-map-tip-bars > i {\n  flex: 1;\n  min-width: 0;\n  height: max(2px, calc(var(--bar) * 27px));\n  border-radius: 1px;\n  background: var(--theme-accent-solid);\n  opacity: .6;\n}\n.thread-map-tip-bars > i[data-empty] {\n  background: var(--theme-border-strong);\n  opacity: .5;\n}\n.thread-map-tip-prompt {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow: hidden;\n  margin: 0;\n  color: var(--theme-fg-soft);\n  font-size: 11px;\n  line-height: 16px;\n  overflow-wrap: anywhere;\n}\n.thread-map-legend {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 14px;\n  padding: 8px 14px 10px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.thread-map-scale {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.thread-map-scale small {\n  margin: 0 2px 0 6px;\n  font-size: 10.5px;\n}\n.thread-map-scale i + small {\n  margin: 0 0 0 2px;\n}\n.thread-map-scale i {\n  width: 11px;\n  height: 11px;\n  border: 1px solid color-mix(in oklab, var(--theme-border) 75%, transparent);\n  border-radius: 3px;\n}\n.thread-map-legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.thread-map-ages .thread-map-age-glyph {\n  width: 12px;\n  height: 12px;\n}\n.thread-map-legend-spark {\n  display: inline-flex;\n  align-items: flex-end;\n  gap: 1px;\n  height: 11px;\n}\n.thread-map-legend-spark i {\n  width: 3px;\n  border-radius: 1px 1px 0 0;\n  background: var(--thread-map-spark);\n}\n.thread-map-legend-spark i:nth-child(1) {\n  height: 30%;\n}\n.thread-map-legend-spark i:nth-child(2) {\n  height: 100%;\n}\n.thread-map-legend-spark i:nth-child(3) {\n  height: 60%;\n}\n.thread-map-legend-spark i:nth-child(4) {\n  height: 15%;\n}\n@media (max-width: 639px) {\n  .thread-map-canvas {\n    margin: 6px 6px 0;\n  }\n  .thread-map-legend {\n    gap: 2px 10px;\n    padding: 6px 10px calc(16px + env(safe-area-inset-bottom));\n  }\n}\n.thread-map-tile-head > .matter-status-dot {\n  flex: none;\n  position: relative;\n  z-index: 1;\n}\n.thread-map[data-presentation=page] {\n  width: 100%;\n  height: 100%;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  --thread-map-heat: var(--theme-accent-solid);\n  --thread-map-live: #dc7a16;\n  --thread-map-tile: var(--theme-surface);\n  --thread-map-spark: color-mix(in oklab, var(--thread-map-heat) 70%, var(--theme-fg));\n  --thread-map-age-0: #1597c2;\n  --thread-map-age-1: #4a78dc;\n  --thread-map-age-2: #8a62d4;\n  --thread-map-age-3: #c47f1f;\n  --thread-map-age-4: #96653f;\n}\n:root[data-theme-effective=dark] .thread-map[data-presentation=page] {\n  --thread-map-live: #ffa64d;\n  --thread-map-age-0: #4cc3e6;\n  --thread-map-age-1: #82a3f2;\n  --thread-map-age-2: #ae91f0;\n  --thread-map-age-3: #e3a453;\n  --thread-map-age-4: #c9966b;\n}\n.thread-map[data-presentation=page] > .thread-map-bar:first-child {\n  padding: 18px 18px 12px;\n  gap: 12px;\n}\n.thread-map[data-presentation=page] > .thread-map-bar:first-child .thread-map-title {\n  font-size: 18px;\n  letter-spacing: -.025em;\n}\n.thread-map[data-presentation=page] .thread-map-canvas {\n  margin: 8px 14px 0;\n}\n.thread-map-filter {\n  position: relative;\n  display: flex;\n  align-items: center;\n  flex: 0 1 260px;\n  min-width: 120px;\n  height: 30px;\n  border: 1px solid var(--theme-border);\n  border-radius: 7px;\n  background: var(--theme-bg);\n}\n.thread-map-filter:has(input:focus-visible) {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n.thread-map-filter input:not([type=checkbox]):not([type=radio]) {\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  padding: 0 28px 0 10px;\n  border: 0;\n  outline: none;\n  background: transparent;\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 12px;\n}\n.thread-map-filter input::-webkit-search-cancel-button {\n  display: none;\n}\n.thread-map-filter input::placeholder {\n  color: var(--theme-fg-muted);\n}\n.thread-map-filter kbd {\n  position: absolute;\n  right: 8px;\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.thread-map-filter > span {\n  flex: none;\n  padding-right: 8px;\n  white-space: nowrap;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.thread-map-filter:has(> span) input:not([type=checkbox]):not([type=radio]) {\n  padding-right: 5px;\n}\n.thread-map-scope {\n  display: flex;\n  flex: none;\n  gap: 2px;\n  padding: 3px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-bg);\n}\n.thread-map-scope button {\n  height: 25px;\n  padding: 0 12px;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--theme-fg-muted);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.thread-map-scope button[aria-pressed=true] {\n  background: var(--theme-panel);\n  box-shadow: 0 1px 3px rgb(0 0 0 / .08);\n  color: var(--theme-fg);\n  font-weight: 650;\n}\n.thread-map-scope button:active {\n  background: var(--theme-hover);\n}\n.thread-map :is(button, a):focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-map-compressed {\n  position: absolute;\n  box-sizing: border-box;\n  overflow: hidden;\n  padding: 10px;\n  border: 1px dashed var(--theme-border-strong);\n  border-radius: 7px;\n  background:\n    repeating-linear-gradient(\n      135deg,\n      transparent 0 6px,\n      color-mix(in oklab, var(--theme-border) 28%, transparent) 6px 7px),\n    var(--theme-panel);\n  color: var(--theme-fg-muted);\n  font: inherit;\n  font-size: 11px;\n  text-align: center;\n  cursor: pointer;\n}\n.thread-map [data-dimmed] {\n  opacity: .3;\n}\n.thread-map [data-dimmed] [data-dimmed] {\n  opacity: 1;\n}\n.thread-map-tile[data-waiting] {\n  border-color: color-mix(in oklab, var(--status-waiting, #b77915) 65%, var(--theme-border));\n}\n.thread-map-tile-waiting,\n.thread-map-waiting-count {\n  color: var(--status-waiting, #b77915);\n}\n.thread-map .thread-map-quick-look {\n  position: absolute;\n  right: 6px;\n  bottom: 5px;\n  z-index: 2;\n  width: 24px;\n  height: 24px;\n  border: 0;\n  border-radius: 6px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-soft);\n  font-size: 15px;\n  pointer-events: auto;\n  cursor: pointer;\n}\n@media (hover: hover) {\n  .thread-map .thread-map-quick-look {\n    opacity: 0;\n  }\n  .thread-map-tile:hover .thread-map-quick-look,\n  .thread-map-tile:has(:focus-visible) .thread-map-quick-look {\n    opacity: 1;\n  }\n  .thread-map-scope button:hover,\n  .thread-map-compressed:hover,\n  .thread-map-quick-look:hover {\n    background-color: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-map-section-header {\n  display: flex;\n  align-items: center;\n  width: 100%;\n  min-width: 0;\n}\n.thread-map-section-header > .thread-map-section-head {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n}\n.thread-map-section[data-zoomable] > .thread-map-section-header .thread-map-section-head {\n  color: var(--theme-fg);\n}\n.thread-map-section[data-collapsed] > .thread-map-section-header {\n  position: absolute;\n  inset: 0 0 auto;\n}\n.thread-map-section-header:has(.thread-map-device-readings) > .thread-map-section-head {\n  font-size: 12px;\n}\n.thread-map-section-header:has(.thread-map-device-menu-button) {\n  padding-right: 2px;\n}\n.thread-map-device-state {\n  display: inline-block;\n  flex: none;\n  box-sizing: border-box;\n  width: 7px;\n  height: 7px;\n  border: 1.5px solid currentColor;\n  border-radius: 50%;\n  background: currentColor;\n  color: var(--status-success-fg);\n}\n.thread-map-device-state[data-offline] {\n  background: transparent;\n  color: var(--theme-fg-muted);\n}\n.thread-map-device-readings {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  flex: none;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n  font-weight: 400;\n  white-space: nowrap;\n}\n.thread-map-device-readings > span {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.thread-map-device-readings .thread-map-update {\n  padding: 2px 4px;\n  border-radius: 3px;\n  background: var(--theme-accent-soft);\n  color: var(--theme-accent-strong);\n  font-size: 9px;\n}\n.thread-map-sync {\n  width: 4px;\n  height: 4px;\n  border-radius: 50%;\n  background: var(--theme-fg-muted);\n  opacity: .4;\n}\n.thread-map-device-menu-button {\n  position: relative;\n  z-index: 5;\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--theme-fg-muted);\n  cursor: pointer;\n}\n.thread-map-device-menu-button svg {\n  width: 15px;\n  height: 15px;\n}\n.thread-map-metrics {\n  display: none;\n  position: absolute;\n  z-index: 8;\n  top: 35px;\n  left: 6px;\n  max-width: calc(100% - 12px);\n  box-sizing: border-box;\n  padding: 6px 8px;\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 5px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-soft);\n  font-size: 10px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  pointer-events: none;\n}\n.thread-map-section-header:has(:focus-visible) .thread-map-metrics {\n  display: block;\n}\n@media (hover: hover) {\n  .thread-map-section-header:hover .thread-map-metrics {\n    display: block;\n  }\n  .thread-map-device-menu-button:hover {\n    background: var(--theme-hover);\n  }\n}\n.thread-graph-dialog.thread-map-device-menu {\n  z-index: 1000;\n  display: grid;\n  width: 220px;\n  padding: 5px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: 0 8px 32px rgb(0 0 0 / .15);\n}\n.thread-map-device-menu button {\n  min-height: 34px;\n  border: 0;\n  border-radius: 4px;\n  padding: 6px 10px;\n  background: none;\n  color: inherit;\n  text-align: left;\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.thread-map-device-menu button:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n  background: var(--theme-hover);\n}\n.thread-map-device-menu button:disabled {\n  opacity: .4;\n}\n@media (hover: hover) {\n  .thread-map-device-menu button:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.thread-map-offline-strip {\n  display: flex;\n  flex-wrap: wrap;\n  flex: none;\n  gap: 4px;\n  margin: 8px 16px 0;\n  border-top: 1px solid var(--theme-border);\n  padding-top: 5px;\n}\n.thread-map-offline-strip button {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 30px;\n  max-width: 100%;\n  padding: 0 8px;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--theme-fg-muted);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n}\n.thread-map-offline-strip b {\n  font-weight: 550;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-offline-strip small {\n  font-size: 10px;\n  padding: 2px 4px;\n  border: 1px solid var(--theme-border);\n  border-radius: 3px;\n}\n@media (hover: hover) {\n  .thread-map-offline-strip button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-map [data-cached] {\n  filter: saturate(.35);\n}\n.thread-map-cached-label {\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  padding: 0 8px;\n  white-space: nowrap;\n}\n@media (max-width: 1050px) {\n  .thread-map[data-presentation=page] > .thread-map-bar:first-child {\n    padding: 12px 14px 10px;\n    gap: 8px;\n  }\n  .thread-map[data-presentation=page] > .thread-map-bar:first-child .thread-map-summary {\n    display: none;\n  }\n  .thread-map[data-presentation=page] .thread-map-filter {\n    margin-left: auto;\n  }\n  .thread-map-device-readings {\n    gap: 5px;\n  }\n}\n@media (max-width: 639px) {\n  .thread-map[data-presentation=page] > .thread-map-bar:first-child {\n    flex-wrap: wrap;\n  }\n  .thread-map[data-presentation=page] .thread-map-filter {\n    flex: 1;\n  }\n  .thread-map-scope {\n    width: 100%;\n    justify-content: stretch;\n  }\n  .thread-map-scope button {\n    flex: 1;\n    height: 36px;\n  }\n  .thread-map-device-menu-button,\n  .thread-map-quick-look {\n    min-width: 40px;\n    min-height: 40px;\n  }\n  .thread-map-offline-strip button {\n    min-height: 40px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n}\n.thread-map-legend-footer {\n  display: flex;\n  flex: none;\n  padding: 5px 16px 8px;\n}\n.thread-map-legend-footer > button {\n  border: 0;\n  border-radius: 4px;\n  padding: 5px 8px;\n  background: none;\n  color: var(--theme-fg-muted);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n}\n.thread-map-legend-popover {\n  z-index: 1000;\n  width: min(360px, calc(100vw - 16px));\n  max-height: 70dvh;\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 9px;\n  background: var(--theme-panel);\n  box-shadow: 0 8px 32px rgb(0 0 0 / .16);\n}\n.thread-map-legend-popover > button {\n  align-self: flex-end;\n  margin: 0 10px 8px;\n  padding: 5px 10px;\n  border: 0;\n  border-radius: 4px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font-size: 11px;\n  cursor: pointer;\n}\n@media (hover: hover) {\n  .thread-map-legend-footer > button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n@media (max-width: 639px) {\n  .thread-map-legend-footer > button,\n  .thread-map-legend-popover > button {\n    min-height: 40px;\n  }\n}\n.thread-map-device-readings {\n  flex: 0 1 auto;\n  min-width: 0;\n  max-width: calc(100% - 130px);\n  overflow: hidden;\n}\n.thread-map-device-readings > span {\n  flex: none;\n}\n.thread-map-section-header:has(.thread-map-device-readings) .thread-map-section-label {\n  flex: 1 0 64px;\n  min-width: 64px;\n}\n.thread-map-compressed {\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-legend-popover {\n  --thread-map-heat: var(--theme-accent-solid);\n  --thread-map-tile: var(--theme-surface);\n  --thread-map-live: #ec7a08;\n  --thread-map-spark: var(--theme-accent-solid);\n  --thread-map-age-0: #1597c2;\n  --thread-map-age-1: #4a78dc;\n  --thread-map-age-2: #8a62d4;\n  --thread-map-age-3: #c47f1f;\n  --thread-map-age-4: #96653f;\n}\n.thread-map-tile[data-readable] {\n  min-width: 132px;\n  min-height: 64px;\n}\n.thread-map-tile[data-readable][data-size=medium] {\n  gap: 3px;\n  padding: 4px 6px;\n}\n.thread-map-tile[data-readable][data-size=medium] .thread-map-tile-title {\n  line-height: 16px;\n  -webkit-line-clamp: 2;\n}\n.thread-map-tile[data-readable][data-size=medium] .thread-map-tile-meta {\n  line-height: 13px;\n}\n.thread-map-readable-section > .thread-map-section-header {\n  position: relative;\n  z-index: 4;\n}\n.thread-map-readable-section .thread-map-section-usd {\n  flex: none;\n  margin-left: 0;\n  padding-right: 5px;\n  font-size: 10px;\n}\n.thread-map-overflow {\n  position: absolute;\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  box-sizing: border-box;\n  overflow: hidden;\n  padding: 12px;\n  border: 1px dashed var(--theme-border-strong);\n  border-radius: 8px;\n  background:\n    repeating-linear-gradient(\n      135deg,\n      transparent 0 8px,\n      color-mix(in oklab, var(--theme-border) 12%, transparent) 8px 9px),\n    var(--theme-panel);\n  color: var(--theme-fg-soft);\n  font: inherit;\n  text-align: left;\n  cursor: zoom-in;\n}\n.thread-map-overflow-title {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  font-size: 12px;\n  line-height: 17px;\n}\n.thread-map-overflow-title > b {\n  flex: 1;\n  min-width: 0;\n  font-weight: 600;\n}\n.thread-map-overflow-title svg {\n  flex: none;\n  width: 14px;\n  height: 14px;\n  margin-top: 1px;\n  color: var(--theme-fg-muted);\n}\n.thread-map-overflow > small {\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n}\n.thread-map-overflow-marks {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px 10px;\n  font-size: 11px;\n}\n.thread-map-overflow-marks:empty {\n  display: none;\n}\n.thread-map-overflow-marks > span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.thread-map-overflow[data-important] {\n  border-style: solid;\n  border-color: color-mix(in oklab, var(--theme-accent-solid) 45%, var(--theme-border));\n}\n.thread-map-overflow-preview {\n  display: grid;\n  gap: 3px;\n  min-width: 0;\n  width: 100%;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 14px;\n}\n.thread-map-overflow-preview > span {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n@media (hover: hover) {\n  .thread-map-overflow:hover {\n    border-color: var(--theme-accent-solid);\n    background-color: var(--theme-hover);\n  }\n}\n.thread-map-readable-list {\n  position: absolute;\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-bg);\n}\n.thread-map-list-heading {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 7px;\n  height: 34px;\n  padding: 0 12px;\n  border-bottom: 1px solid var(--theme-border);\n  color: var(--theme-fg-soft);\n  font-size: 12px;\n}\n.thread-map-list-heading svg {\n  width: 14px;\n  height: 14px;\n}\n.thread-map-list-heading b {\n  flex: 1;\n  font-weight: 600;\n}\n.thread-map-list-heading > span {\n  font-size: 11px;\n  color: var(--theme-fg-muted);\n}\n.thread-map-scroll-list {\n  position: relative;\n  flex: 1;\n  min-height: 0;\n  overflow: hidden;\n}\n.thread-map-list-scroll {\n  height: 100%;\n  overflow: auto;\n  padding: 4px 12px 8px;\n  scrollbar-width: none;\n  box-sizing: border-box;\n  overscroll-behavior: contain;\n}\n.thread-map-list-scroll::-webkit-scrollbar {\n  display: none;\n}\n.thread-map-readable-list .thread-map-list-scroll {\n  padding: 0 8px 8px;\n  scroll-padding-top: 24px;\n}\n.thread-map-list-status-group {\n  position: relative;\n}\n.thread-map-list-status-heading {\n  position: sticky;\n  top: 0;\n  z-index: 4;\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  height: 24px;\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0 10px;\n  background: var(--theme-bg);\n  color: var(--theme-fg-muted);\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 24px;\n}\n.thread-map-list-status-heading small {\n  font-size: 10px;\n  font-weight: 400;\n  font-variant-numeric: tabular-nums;\n  opacity: .7;\n}\n.thread-map .thread-map-list-row {\n  position: relative;\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-width: 132px;\n  height: 40px;\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0 10px;\n  border: 0;\n  border-bottom: 1px solid color-mix(in oklab, var(--theme-border) 35%, transparent);\n  border-radius: 0;\n  background: transparent;\n  color: var(--theme-fg);\n}\n.thread-map-list-row > :not(.thread-map-tile-link) {\n  position: relative;\n  pointer-events: none;\n}\n.thread-map-list-row > :is(.thread-map-agent, .matter-status-dot) {\n  flex: none;\n}\n.thread-map-list-title {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg);\n  font-size: 12.5px;\n  font-weight: 550;\n  line-height: 20px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-list-row-meta {\n  flex: 0 1 auto;\n  max-width: 48%;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  line-height: 20px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map .thread-map-list-info {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--theme-fg-muted);\n  font-size: 14px;\n  cursor: pointer;\n  pointer-events: auto;\n}\n.thread-map-list-info::before {\n  position: absolute;\n  inset: -6px;\n  content: "";\n}\n.thread-map-list-row:has(:focus-visible),\n.thread-map-list-row:active {\n  background: var(--theme-hover);\n}\n.thread-map-list-row[data-current] {\n  background: var(--theme-accent-soft);\n}\n.thread-map-list-row > .thread-map-tile-link:focus-visible {\n  outline: none;\n}\n@media (hover: hover) {\n  .thread-map-list-row:hover {\n    background: var(--theme-hover);\n  }\n  .thread-map-list-row .thread-map-list-info {\n    opacity: 0;\n  }\n  .thread-map-list-row:hover .thread-map-list-info,\n  .thread-map-list-row:has(:focus-visible) .thread-map-list-info {\n    opacity: 1;\n  }\n}\n.thread-map-list-group {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  min-height: 64px;\n  padding: 12px;\n  margin: 4px 0;\n  border: 1px solid var(--theme-border);\n  border-radius: 7px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.thread-map-list-group > b {\n  flex: 1;\n  min-width: 0;\n  text-align: left;\n  font-weight: 600;\n}\n.thread-map-list-group > span {\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.thread-map-list-group svg {\n  flex: none;\n  width: 15px;\n  height: 15px;\n}\n.thread-map-list-older {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 48px;\n  border: 1px dashed var(--theme-border);\n  border-radius: 7px;\n  margin-top: 8px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.thread-map-list-older svg {\n  width: 14px;\n  height: 14px;\n}\n@media (hover: hover) {\n  .thread-map-list-group:hover,\n  .thread-map-list-older:hover,\n  .thread-map-list-info:hover {\n    background: var(--theme-hover);\n  }\n}\n.thread-map-scroll-track {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  right: 0;\n  width: var(--scrollbar-size, 8px);\n  pointer-events: none;\n  background: var(--scrollbar-rail-y, transparent);\n}\n.thread-map-scroll-thumb {\n  position: absolute;\n  top: 0;\n  left: 2px;\n  right: 2px;\n  border-radius: var(--scrollbar-radius, 999px);\n  background: var(--scrollbar-thumb-idle, color-mix(in oklab, var(--theme-fg) 16%, transparent));\n  pointer-events: auto;\n  touch-action: none;\n}\n@media (hover: hover) {\n  .thread-map-scroll-list:hover .thread-map-scroll-thumb {\n    background: var(--scrollbar-thumb, color-mix(in oklab, var(--theme-fg) 32%, transparent));\n  }\n}\n.thread-map-scroll-thumb:active {\n  background: var(--scrollbar-thumb-active, var(--theme-accent-solid));\n}\n.thread-map-unlisted {\n  border: 0;\n  background: none;\n  color: var(--theme-fg-muted);\n  font: inherit;\n  font-size: 12px;\n  padding: 12px;\n}\n.thread-map[data-presentation=page] .thread-map-canvas:has(.thread-map-list-scroll) {\n  touch-action: pan-y;\n}\n.thread-map-list-agent-slot,\n.thread-map-list-status-slot {\n  display: grid;\n  flex: 0 0 16px;\n  place-items: center;\n  width: 16px;\n  height: 16px;\n}\n.thread-map-tip {\n  z-index: 1100;\n}\n.thread-map-overflow-with-list {\n  cursor: default;\n}\n.thread-map-overflow-open {\n  display: flex;\n  flex: none;\n  flex-direction: column;\n  gap: 7px;\n  width: 100%;\n  padding: 0 0 6px;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: zoom-in;\n}\n.thread-map-overflow-open > small {\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n}\n.thread-map-overflow-with-list .thread-map-list-scroll {\n  padding: 0 5px 0 0;\n}\n.thread-map-overflow-row {\n  display: flex;\n  position: relative;\n  align-items: center;\n  gap: 7px;\n  box-sizing: border-box;\n  width: 100%;\n  min-height: 40px;\n  padding: 0 5px;\n  border: 0;\n  border-top: 1px solid color-mix(in oklab, var(--theme-border) 45%, transparent);\n  border-radius: 0;\n  background: transparent;\n  color: var(--theme-fg-soft);\n  font: inherit;\n  font-size: 11px;\n  text-align: left;\n  text-decoration: none;\n  cursor: pointer;\n}\n.thread-map-overflow-row > span:not(.matter-status-dot) {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-overflow-row > svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-map-overflow-row > small {\n  flex: none;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-map-overflow-row:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n@media (hover: hover) {\n  .thread-map-overflow-row:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-map[data-presentation=page] > .thread-map-dense-toolbar:first-child {\n  height: 40px;\n  min-height: 40px;\n  flex: none;\n  flex-wrap: nowrap;\n  gap: 6px;\n  padding: 0 6px;\n  user-select: none;\n}\n.thread-map-dense-toolbar .thread-map-crumbs {\n  flex: 1 1 auto;\n  min-width: 40px;\n  font-size: 11px;\n}\n.thread-map-dense-toolbar .thread-map-crumbs button {\n  padding: 3px 4px;\n}\n.thread-map-dense-toolbar .thread-map-icon-button {\n  flex: none;\n  width: 28px;\n  height: 28px;\n}\n.thread-map-dense-toolbar .thread-map-filter {\n  flex: 0 1 200px;\n  min-width: 80px;\n  height: 26px;\n  border-radius: 4px;\n}\n.thread-map-dense-toolbar .thread-map-filter input {\n  font-size: 11px;\n}\n.thread-map-dense-toolbar .thread-map-scope {\n  padding: 0;\n  border: 0;\n  background: none;\n  gap: 1px;\n}\n.thread-map-dense-toolbar .thread-map-scope button {\n  width: 28px;\n  height: 28px;\n  padding: 5px;\n  border-radius: 4px;\n}\n.thread-map-dense-toolbar .thread-map-scope button[aria-pressed=true] {\n  background: var(--theme-hover);\n  box-shadow: none;\n}\n.thread-map-dense-toolbar svg {\n  width: 14px;\n  height: 14px;\n}\n.thread-map-dense-summary {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 10px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-map-dense-summary > span {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  white-space: nowrap;\n}\n.thread-map-dense-toolbar .thread-map-legend-footer {\n  padding: 0;\n  border: 0;\n}\n.thread-map-dense-toolbar .thread-map-legend-footer > button {\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  background: none;\n  border-radius: 4px;\n}\n.thread-map[data-presentation=page] .thread-map-canvas {\n  margin: 0;\n  border-radius: 0;\n  background: var(--theme-panel);\n}\n.thread-map[data-presentation=page] .thread-map-stage {\n  overflow: hidden;\n}\n.thread-map-dense-section {\n  display: contents;\n}\n.thread-map-dense-header {\n  position: absolute;\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  color: var(--theme-fg-muted);\n  background: var(--theme-panel);\n}\n.thread-map-dense-header .thread-map-section-head {\n  height: 100%;\n  min-width: 0;\n  padding: 0 3px;\n  gap: 4px;\n  font-size: 11px;\n  line-height: 1;\n}\n.thread-map-dense-header .thread-map-section-head svg {\n  flex: none;\n  width: 11px;\n  height: 11px;\n}\n.thread-map-dense-section[data-kind=device] > .thread-map-dense-header {\n  color: var(--theme-fg);\n  font-weight: 600;\n}\n.thread-map-dense-header small {\n  flex: none;\n  margin-left: auto;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n  font-weight: 400;\n}\n.thread-map-dense-header .thread-map-device-menu-button {\n  width: 22px;\n  height: 22px;\n}\n.thread-map-dense-header .thread-map-device-menu-button svg {\n  width: 13px;\n  height: 13px;\n}\n.thread-map .thread-map-dense-tile {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 5px;\n  padding: 4px 5px;\n  min-width: 0;\n  min-height: 0;\n  border: 0;\n  border-radius: 4px;\n  box-shadow: none;\n}\n.thread-map .thread-map-dense-tile[data-heat="1"] {\n  --thread-map-fill:color-mix(in oklab,var(--thread-map-heat) 5%,var(--thread-map-tile));\n}\n.thread-map .thread-map-dense-tile[data-heat="2"] {\n  --thread-map-fill:color-mix(in oklab,var(--thread-map-heat) 9%,var(--thread-map-tile));\n}\n.thread-map .thread-map-dense-tile[data-heat="3"] {\n  --thread-map-fill:color-mix(in oklab,var(--thread-map-heat) 13%,var(--thread-map-tile));\n}\n.thread-map .thread-map-dense-tile[data-heat="4"] {\n  --thread-map-fill:color-mix(in oklab,var(--thread-map-heat) 17%,var(--thread-map-tile));\n}\n.thread-map-dense-head {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  min-width: 0;\n}\n.thread-map-dense-head > .matter-status-dot {\n  flex: none;\n  width: 9px;\n  height: 9px;\n  margin: 0;\n}\n.thread-map-dense-head > .thread-map-agent {\n  flex: none;\n  width: 14px;\n  height: 14px;\n  margin: 0;\n  border-radius: 3.5px;\n  font-size: 8px;\n}\n.thread-map-dense-tile .thread-map-tile-title {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 1;\n  overflow: hidden;\n  min-width: 0;\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 15px;\n  overflow-wrap: anywhere;\n}\n.thread-map-dense-tile:is([data-tier=two], [data-tier=stats]) .thread-map-tile-title {\n  -webkit-line-clamp: 2;\n}\n.thread-map-dense-stats {\n  display: flex;\n  gap: 7px;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n  line-height: 13px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-map-dense-stats > :is(span, button) {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 2px;\n  white-space: nowrap;\n}\n.thread-map-dense-stats svg {\n  width: 11px;\n  height: 11px;\n}\n.thread-map-dense-stats > button {\n  z-index: 1;\n  pointer-events: auto;\n  border: 0;\n  padding: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n.thread-map .thread-map-dense-tile[data-running] {\n  animation: none;\n  box-shadow: inset 0 0 0 1.5px var(--thread-map-live);\n}\n.thread-map .thread-map-dense-tile[data-running]::before {\n  display: none;\n}\n.thread-map .thread-map-dense-tile[data-current] {\n  box-shadow: inset 0 0 0 1.5px var(--theme-accent-solid);\n}\n.thread-map-dense-tile .thread-map-quick-look {\n  right: 3px;\n  bottom: 2px;\n  top: auto;\n  width: 22px;\n  height: 20px;\n}\n.thread-map-dense-tile:has(.thread-map-quick-look) .thread-map-dense-stats {\n  padding-right: 20px;\n}\n.thread-map .thread-map-dense-overflow {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  padding: 0 4px;\n  border: 0;\n  border-radius: 4px;\n  background: var(--thread-map-tile);\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 1;\n  font-weight: 500;\n}\n.thread-map-dense-overflow svg {\n  width: 12px;\n  height: 12px;\n}\n.thread-map[data-presentation=page] .thread-map-offline-strip {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 10px;\n  height: 24px;\n  min-height: 24px;\n  padding: 0 5px;\n  border: 0;\n  overflow: hidden;\n}\n.thread-map[data-presentation=page] .thread-map-offline-strip button {\n  display: flex;\n  flex: 0 1 auto;\n  gap: 4px;\n  align-items: center;\n  min-width: 0;\n  height: 24px;\n  padding: 0 3px;\n  border: 0;\n  background: none;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n}\n.thread-map[data-presentation=page] .thread-map-offline-strip b {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 400;\n}\n.thread-map[data-presentation=page] .thread-map-offline-strip button > span:not(.thread-map-device-state),\n.thread-map[data-presentation=page] .thread-map-offline-strip button > small {\n  display: none;\n}\n.thread-map[data-presentation=page] .thread-map-readable-list {\n  border: 0;\n  border-radius: 0;\n}\n@media (max-width: 639px) {\n  .thread-map-dense-summary {\n    gap: 5px;\n  }\n  .thread-map-dense-summary > span:last-child:not(:first-child) {\n    display: none;\n  }\n  .thread-map-dense-toolbar .thread-map-filter {\n    flex-basis: 90px;\n  }\n  .thread-map-dense-toolbar .thread-map-crumbs {\n    max-width: 80px;\n  }\n  .thread-map[data-presentation=page] > .thread-map-dense-toolbar:first-child {\n    gap: 2px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-map .thread-map-dense-tile[data-running] {\n    animation: none;\n  }\n}\n.thread-map-dense-section {\n  position: absolute;\n  display: block;\n  pointer-events: none;\n  padding: 0;\n  box-sizing: border-box;\n}\n.thread-map-dense-section[data-kind=device] {\n  border: 1px solid var(--theme-border-strong);\n  border-radius: 8px;\n  background: color-mix(in oklab, var(--theme-fg) 4%, var(--theme-panel));\n}\n.thread-map-dense-section[data-kind=workspace] {\n  border: 1px solid var(--theme-border);\n  border-radius: 5px;\n  background: var(--theme-panel);\n}\n.thread-map-dense-section .thread-map-dense-header {\n  background: none;\n}\n.thread-map-dense-header {\n  pointer-events: auto;\n}\n.thread-map-dense-tile > .thread-map-dense-unread {\n  position: absolute;\n  top: 3px;\n  right: 3px;\n  line-height: 0;\n}\n.thread-map-dense-unread > .matter-status-dot {\n  width: 5px;\n  height: 5px;\n}\n.thread-map-dense-tile:has(.thread-map-dense-unread) .thread-map-dense-head {\n  padding-right: 4px;\n}\n.thread-map-group-menu {\n  display: flex;\n  flex-direction: column;\n  width: min(260px, calc(100vw - 16px));\n}\n.thread-map-group-menu [role=menuitem] {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-height: 36px;\n}\n.thread-map-group-menu [role=menuitem] svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-map-goto > .pm-select {\n  min-width: 100px;\n  height: 28px;\n  font-size: 11px;\n}\n@media (max-width: 639px) {\n  .thread-map-dense-toolbar .thread-map-dense-summary {\n    display: none;\n  }\n  .thread-map-dense-toolbar .thread-map-scope {\n    width: auto;\n    flex: none;\n  }\n  .thread-map-dense-toolbar .thread-map-scope button {\n    flex: none;\n  }\n  .thread-map-dense-toolbar .thread-map-filter {\n    flex: 1 1 90px;\n  }\n  .thread-map[data-presentation=page] .thread-map-offline-strip button {\n    min-height: 24px;\n  }\n}\n.thread-map-dense-update {\n  display: flex;\n  flex: none;\n  align-items: center;\n  padding: 0 2px;\n  color: var(--theme-accent-solid);\n}\n.thread-map-dense-update svg {\n  width: 12px;\n  height: 12px;\n}\n.thread-map-goto:has(> .pm-select) {\n  width: 132px;\n  height: 28px;\n  padding: 0;\n}\n.thread-map-goto:has(> .pm-select) > svg {\n  display: none;\n}\n.thread-map-goto > .pm-select {\n  width: 100%;\n}\n.thread-map-device-menu-row {\n  display: flex;\n  align-items: center;\n}\n.thread-map-device-menu-row > button {\n  flex: 1;\n}\n.thread-map-device-menu-row[data-separated] {\n  border-top: 1px solid var(--theme-border);\n  margin-top: 8px;\n  padding-top: 8px;\n}\n.thread-map-device-menu-row > button[data-tone=danger] {\n  color: var(--status-danger-fg);\n}\n.thread-map[data-phone] .thread-map-phone-header {\n  display: flex;\n  align-items: center;\n  height: 44px;\n  flex: none;\n  gap: 4px;\n  padding: 0 8px;\n}\n.thread-map[data-phone] .thread-map-icon-button {\n  width: 44px;\n  height: 44px;\n}\n.thread-map-phone-title {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  min-width: 0;\n  overflow: hidden;\n  font-weight: 650;\n}\n.thread-map-phone-title > span,\n.thread-map-phone-title small {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-phone-title small {\n  font-size: 10px;\n  font-weight: 400;\n  line-height: 13px;\n  color: var(--theme-fg-muted);\n}\n.thread-map-phone-title small .thread-map-running-dot {\n  margin-right: 3px;\n}\n.thread-map[data-phone] .thread-map-phone-search {\n  display: flex;\n  flex: none;\n  align-items: center;\n  margin: 4px 8px 8px;\n  height: 36px;\n  min-height: 36px;\n  width: auto;\n}\n.thread-map-phone-search input:not([type=checkbox]):not([type=radio]) {\n  flex: 1;\n  min-width: 0;\n  width: 0;\n  height: 36px;\n}\n.thread-map-phone-search input::-webkit-search-cancel-button {\n  display: none;\n}\n.thread-map-phone-search button {\n  display: grid;\n  place-items: center;\n  position: relative;\n  width: 44px;\n  height: 44px;\n  flex: none;\n  border: 0;\n  background: transparent;\n  color: inherit;\n}\n.thread-map-phone-search button svg {\n  width: 16px;\n}\n.thread-map-phone-menu-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 200;\n  background: #0005;\n  backdrop-filter: blur(4px);\n  display: flex;\n  align-items: flex-end;\n}\n.thread-map-phone-menu {\n  width: 100%;\n  padding: 8px 12px max(12px, env(safe-area-inset-bottom));\n  border-radius: 16px 16px 0 0;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  box-shadow: 0 -8px 32px #0002;\n}\n.thread-map-phone-menu button {\n  display: block;\n  width: 100%;\n  min-height: 44px;\n  padding: 8px 12px;\n  text-align: start;\n  background: transparent;\n  border: 0;\n  color: inherit;\n}\n.thread-map-phone-menu button[aria-checked=true] {\n  color: var(--theme-accent-solid);\n  font-weight: 650;\n}\n.thread-map-phone-info {\n  padding: 12px;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n}\n.thread-map-phone-menu-backdrop {\n  pointer-events: auto;\n  z-index: 1000;\n}\n.thread-map[data-phone] .thread-map-phone-search input:not([type=checkbox]):not([type=radio]) {\n  height: 44px;\n}\n.thread-map[data-phone] .thread-map-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 16px;\n  overflow-wrap: anywhere;\n}\n.thread-map[data-phone] .thread-map-empty button {\n  flex: none;\n  margin: 0;\n  border: 1px solid var(--theme-border);\n  border-radius: 6px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n}\n.thread-map[data-phone] .thread-map-tile-title {\n  display: block;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  -webkit-line-clamp: unset;\n}\n.thread-map[data-phone] .thread-map-tile > :not(.thread-map-tile-link) {\n  flex-shrink: 0;\n}\n.thread-map[data-phone] .thread-map-tile-head {\n  flex-wrap: nowrap;\n}\n.thread-map[data-phone] .thread-map-tile-meta {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  line-height: 14px;\n}\n.thread-map-phone-legend-toggle {\n  flex: none;\n  min-height: 44px;\n  padding: 5px 10px;\n  border: 0;\n  border-top: 1px solid var(--theme-border);\n  background: transparent;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n  text-align: start;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map[data-phone] > .thread-map-legend {\n  max-height: 25vh;\n  overflow: auto;\n}\n.thread-map-phone-menu {\n  max-height: 80dvh;\n  overflow-y: auto;\n}\n.thread-map-phone-menu button {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.thread-map-phone-list {\n  position: relative;\n}\n.thread-map[data-phone] .thread-map-scroll-list {\n  height: 100%;\n}\n.thread-map[data-phone] .thread-map-canvas:has(.thread-map-phone-list) {\n  touch-action: pan-y;\n}\n.thread-map-phone-list button {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 44px;\n  padding: 8px;\n  border: 0;\n  border-bottom: 1px solid var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  text-align: start;\n}\n.thread-map-phone-list button > span:last-child {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-map[data-phone] .thread-map-empty button {\n  min-height: 44px;\n  padding: 0 16px;\n}\n.thread-map .thread-map-tile[data-opening] {\n  border-color: var(--theme-accent-solid);\n  box-shadow: inset 0 0 0 1.5px var(--theme-accent-solid);\n  filter: brightness(0.94);\n}\n.thread-map-dialog[data-theme-effective=dark] .thread-map .thread-map-tile[data-opening],\n:root[data-theme-effective=dark] .thread-map .thread-map-tile[data-opening] {\n  filter: brightness(1.14);\n}\n.thread-map .thread-map-dense-tile[data-opening] {\n  box-shadow: inset 0 0 0 1.5px var(--theme-accent-solid);\n  background: color-mix(in oklab, var(--theme-accent-solid) 14%, var(--thread-map-fill, var(--theme-panel)));\n}\n.thread-map-dense-head > .thread-opening-ring {\n  width: 10px;\n  height: 10px;\n  margin: 0;\n}\n.thread-map-tile[data-opening] > .thread-map-tile-link,\n.thread-map-list-row[data-opening] > .thread-map-tile-link,\n.thread-map-overflow-row[data-opening],\n.thread-map-group-open[data-opening],\n.thread-map-phone-list button[data-opening] {\n  cursor: progress;\n}\n.thread-map-list-row[data-opening],\n.thread-map-overflow-row[data-opening],\n.thread-map-group-open[data-opening],\n.thread-map-phone-list button[data-opening] {\n  background: color-mix(in srgb, var(--theme-accent-solid) 12%, var(--theme-hover));\n  color: var(--theme-fg);\n}\n.thread-map-list-row[data-opening] {\n  box-shadow: inset 0 0 0 1px var(--theme-accent-solid);\n}\n');
@@ -19296,11 +19296,58 @@ function ThreadToolsMenu({ id, open, anchorRef, path, title, favorite, favoriteB
   ] });
 }
 
+// src/components/changes/ChangesFigure.tsx
+import { GitBranch } from "lucide-react";
+import { jsx as jsx62, jsxs as jsxs55 } from "react/jsx-runtime";
+function changesLabel(changes) {
+  return [
+    translate("files.uncommitted", { count: changes.files.size }),
+    changes.additions || changes.deletions ? `+${changes.additions} \u2212${changes.deletions}` : ""
+  ].filter(Boolean).join(" \xB7 ");
+}
+function Figure({ changes }) {
+  if (!changes.additions && !changes.deletions) return /* @__PURE__ */ jsx62("span", { className: "changes-figure", children: translate("files.changedCount", { count: changes.files.size }) });
+  return /* @__PURE__ */ jsxs55("span", { className: "changes-figure", children: [
+    changes.additions ? /* @__PURE__ */ jsxs55("span", { className: "is-add", children: [
+      "+",
+      changes.additions
+    ] }) : null,
+    changes.deletions ? /* @__PURE__ */ jsxs55("span", { className: "is-remove", children: [
+      "\u2212",
+      changes.deletions
+    ] }) : null
+  ] });
+}
+function ChangesButton({ link, tile = false, onOpen }) {
+  useI18n();
+  const changes = useFileChanges(link.source);
+  if (!changes?.files.size) return null;
+  const label = changesLabel(changes);
+  return /* @__PURE__ */ jsxs55(
+    "button",
+    {
+      type: "button",
+      className: tile ? "changes-tile" : "changes-button",
+      "aria-label": label,
+      title: `${label}
+${translate("files.openChanges")}`,
+      onClick: () => {
+        onOpen?.();
+        link.open();
+      },
+      children: [
+        tile ? /* @__PURE__ */ jsx62(GitBranch, { "data-icon": "changes", "aria-hidden": "true" }) : null,
+        /* @__PURE__ */ jsx62(Figure, { changes })
+      ]
+    }
+  );
+}
+
 // src/components/GroupedThreadTabs.tsx
 import { useEffect as useEffect36, useLayoutEffect as useLayoutEffect20, useRef as useRef38, useState as useState46 } from "react";
 import { createPortal as createPortal5 } from "react-dom";
 import { Bot, PencilLine, X as X9 } from "lucide-react";
-import { Fragment as Fragment23, jsx as jsx62, jsxs as jsxs55 } from "react/jsx-runtime";
+import { Fragment as Fragment23, jsx as jsx63, jsxs as jsxs56 } from "react/jsx-runtime";
 var statusLabels = new Proxy({}, { get: (_, status3) => navigationStatusLabel(String(status3)) });
 function threadGroupActivity(root, children2 = []) {
   const open = children2.filter((child) => !child.closedAt);
@@ -19396,7 +19443,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
       theme?.disconnect();
     };
   });
-  return /* @__PURE__ */ jsxs55(Fragment23, { children: [
+  return /* @__PURE__ */ jsxs56(Fragment23, { children: [
     groups.map(({ root, children: children2 }) => {
       const agents = agentThreadCounts(children2);
       const agentsLabel = agentThreadsLabel(root.title, agents);
@@ -19405,7 +19452,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
       const opening = Boolean(openingKey && (root.key === openingKey || children2.some((child) => child.key === openingKey)));
       const activity = threadGroupActivity(root, children2);
       const showDraft = !!root.draft && !active;
-      return /* @__PURE__ */ jsxs55(
+      return /* @__PURE__ */ jsxs56(
         "div",
         {
           ref: (node) => {
@@ -19417,7 +19464,7 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
           "data-opening": opening || void 0,
           style: { display: "flex", flexShrink: 0, minWidth: 0 },
           children: [
-            /* @__PURE__ */ jsxs55(
+            /* @__PURE__ */ jsxs56(
               "a",
               {
                 className: "matter-group-tab",
@@ -19453,19 +19500,19 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                   onThreadMenu(root, box.left, box.bottom + 4, event.currentTarget);
                 } : void 0,
                 children: [
-                  root.agent && /* @__PURE__ */ jsx62("span", { className: "matter-thread-avatar", "data-agent": root.agent, "aria-hidden": "true" }),
-                  /* @__PURE__ */ jsx62("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
-                  opening && /* @__PURE__ */ jsx62("span", { className: "thread-opening-ring matter-tab-opening-ring", "aria-hidden": "true" }),
-                  children2.length > 0 && /* @__PURE__ */ jsx62("span", { className: "matter-tab-agents-slot", "aria-hidden": "true" }),
-                  /* @__PURE__ */ jsxs55("span", { className: "matter-tab-title", children: [
+                  root.agent && /* @__PURE__ */ jsx63("span", { className: "matter-thread-avatar", "data-agent": root.agent, "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsx63("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
+                  opening && /* @__PURE__ */ jsx63("span", { className: "thread-opening-ring matter-tab-opening-ring", "aria-hidden": "true" }),
+                  children2.length > 0 && /* @__PURE__ */ jsx63("span", { className: "matter-tab-agents-slot", "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsxs56("span", { className: "matter-tab-title", children: [
                     root.title,
                     selected ? ` \xB7 ${selected.title}` : ""
                   ] }),
-                  showDraft ? /* @__PURE__ */ jsx62(PencilLine, { className: "matter-tab-draft", role: "img", "aria-label": translate("workbench.hasUnsentDraft") }) : null
+                  showDraft ? /* @__PURE__ */ jsx63(PencilLine, { className: "matter-tab-draft", role: "img", "aria-label": translate("workbench.hasUnsentDraft") }) : null
                 ]
               }
             ),
-            children2.length > 0 && /* @__PURE__ */ jsxs55(
+            children2.length > 0 && /* @__PURE__ */ jsxs56(
               "button",
               {
                 type: "button",
@@ -19481,12 +19528,12 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                   setMenu(menu?.key === root.key ? null : { key: root.key, left: Math.max(8, Math.min(bounds.left, window.innerWidth - 296)), top: bounds.bottom + 4 });
                 },
                 children: [
-                  /* @__PURE__ */ jsx62(Bot, { "aria-hidden": "true" }),
-                  /* @__PURE__ */ jsx62("span", { children: agents.total })
+                  /* @__PURE__ */ jsx63(Bot, { "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsx63("span", { children: agents.total })
                 ]
               }
             ),
-            onClose && /* @__PURE__ */ jsx62(
+            onClose && /* @__PURE__ */ jsx63(
               "button",
               {
                 type: "button",
@@ -19494,7 +19541,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                 "aria-label": translate("workbench.closeTab", { title: root.title }),
                 title: translate("workbench.closeTab", { title: root.title }),
                 onClick: () => onClose(root.key),
-                children: /* @__PURE__ */ jsx62(X9, { "aria-hidden": "true" })
+                children: /* @__PURE__ */ jsx63(X9, { "aria-hidden": "true" })
               }
             )
           ]
@@ -19502,7 +19549,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
         root.key
       );
     }),
-    menu && activeMenu && createPortal5(/* @__PURE__ */ jsx62(
+    menu && activeMenu && createPortal5(/* @__PURE__ */ jsx63(
       "div",
       {
         ref: popup,
@@ -19514,7 +19561,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
         children: [activeMenu.root, ...activeMenu.children].map((thread) => {
           const activity = threadGroupActivity(thread, thread.key === activeMenu.root.key ? activeMenu.children : []);
           const itemOpening = Boolean(openingKey && thread.key === openingKey);
-          return /* @__PURE__ */ jsxs55(
+          return /* @__PURE__ */ jsxs56(
             "a",
             {
               href: thread.href,
@@ -19530,9 +19577,9 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                 onNavigate(thread.href);
               },
               children: [
-                thread.agent && /* @__PURE__ */ jsx62("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
-                itemOpening ? /* @__PURE__ */ jsx62("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : /* @__PURE__ */ jsx62("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
-                /* @__PURE__ */ jsx62("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: thread.title })
+                thread.agent && /* @__PURE__ */ jsx63("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
+                itemOpening ? /* @__PURE__ */ jsx63("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : /* @__PURE__ */ jsx63("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
+                /* @__PURE__ */ jsx63("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: thread.title })
               ]
             },
             thread.key
@@ -19546,7 +19593,7 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
 // src/components/workbench/PhoneDock.tsx
 import { useEffect as useEffect37, useRef as useRef39 } from "react";
 import { ChevronsUpDown, Ellipsis, FolderOpen as FolderOpen3, MessageSquare, Terminal, X as X10 } from "lucide-react";
-import { Fragment as Fragment24, jsx as jsx63, jsxs as jsxs56 } from "react/jsx-runtime";
+import { Fragment as Fragment24, jsx as jsx64, jsxs as jsxs57 } from "react/jsx-runtime";
 function PhoneDock({
   title,
   thread,
@@ -19562,8 +19609,8 @@ function PhoneDock({
 }) {
   useI18n();
   const activity = thread ? threadGroupActivity(thread) : null;
-  return /* @__PURE__ */ jsxs56("nav", { className: "matter-phone-dock", "aria-label": translate("workbench.phoneDock"), children: [
-    paneSwitch ? /* @__PURE__ */ jsx63(PinnedThreads, { value: paneSwitch, threadsOpen, onOpenThreads }) : /* @__PURE__ */ jsxs56(
+  return /* @__PURE__ */ jsxs57("nav", { className: "matter-phone-dock", "aria-label": translate("workbench.phoneDock"), children: [
+    paneSwitch ? /* @__PURE__ */ jsx64(PinnedThreads, { value: paneSwitch, threadsOpen, onOpenThreads }) : /* @__PURE__ */ jsxs57(
       "button",
       {
         type: "button",
@@ -19573,20 +19620,20 @@ function PhoneDock({
         "aria-label": translate("workbench.phoneDockThread", { title }),
         onClick: onOpenThreads,
         children: [
-          activity && /* @__PURE__ */ jsx63("span", { className: "matter-status-dot", "data-status": activity.status, role: "img", "aria-label": activity.label }),
-          /* @__PURE__ */ jsx63("span", { className: "matter-phone-thread-title", children: title }),
-          /* @__PURE__ */ jsx63(ChevronsUpDown, { "aria-hidden": "true" })
+          activity && /* @__PURE__ */ jsx64("span", { className: "matter-status-dot", "data-status": activity.status, role: "img", "aria-label": activity.label }),
+          /* @__PURE__ */ jsx64("span", { className: "matter-phone-thread-title", children: title }),
+          /* @__PURE__ */ jsx64(ChevronsUpDown, { "aria-hidden": "true" })
         ]
       }
     ),
-    /* @__PURE__ */ jsxs56("div", { className: "matter-phone-panes", role: "group", "aria-label": translate("workbench.phoneDockPanes"), children: [
-      /* @__PURE__ */ jsx63("button", { type: "button", "aria-label": translate("workbench.chat"), "aria-pressed": pane === "chat", onClick: () => onPane("chat"), children: /* @__PURE__ */ jsx63(MessageSquare, { "data-icon": "chat" }) }),
-      /* @__PURE__ */ jsx63("button", { type: "button", "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": pane === "files", onClick: () => onPane("files"), children: /* @__PURE__ */ jsx63(FolderOpen3, { "data-icon": "explorer" }) }),
-      terminalEnabled && /* @__PURE__ */ jsx63("button", { type: "button", "aria-label": translate("workbench.terminal"), "aria-pressed": pane === "shell", onClick: () => onPane("shell"), children: /* @__PURE__ */ jsx63(Terminal, { "data-icon": "terminal" }) })
+    /* @__PURE__ */ jsxs57("div", { className: "matter-phone-panes", role: "group", "aria-label": translate("workbench.phoneDockPanes"), children: [
+      /* @__PURE__ */ jsx64("button", { type: "button", "aria-label": translate("workbench.chat"), "aria-pressed": pane === "chat", onClick: () => onPane("chat"), children: /* @__PURE__ */ jsx64(MessageSquare, { "data-icon": "chat" }) }),
+      /* @__PURE__ */ jsx64("button", { type: "button", "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": pane === "files", onClick: () => onPane("files"), children: /* @__PURE__ */ jsx64(FolderOpen3, { "data-icon": "explorer" }) }),
+      terminalEnabled && /* @__PURE__ */ jsx64("button", { type: "button", "aria-label": translate("workbench.terminal"), "aria-pressed": pane === "shell", onClick: () => onPane("shell"), children: /* @__PURE__ */ jsx64(Terminal, { "data-icon": "terminal" }) })
     ] }),
-    /* @__PURE__ */ jsxs56("button", { type: "button", className: "matter-phone-more", "data-attention": moreAttention?.attention, "aria-label": moreAttention ? `${translate("workbench.moreActions")}: ${moreAttention.label}` : translate("workbench.moreActions"), "aria-haspopup": "dialog", "aria-expanded": moreOpen, onClick: onOpenMore, children: [
-      /* @__PURE__ */ jsx63(Ellipsis, { "data-icon": "more" }),
-      moreAttention?.attention ? /* @__PURE__ */ jsx63("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx63(StatusMark, { status: moreAttention.attention }) }) : null
+    /* @__PURE__ */ jsxs57("button", { type: "button", className: "matter-phone-more", "data-attention": moreAttention?.attention, "aria-label": moreAttention ? `${translate("workbench.moreActions")}: ${moreAttention.label}` : translate("workbench.moreActions"), "aria-haspopup": "dialog", "aria-expanded": moreOpen, onClick: onOpenMore, children: [
+      /* @__PURE__ */ jsx64(Ellipsis, { "data-icon": "more" }),
+      moreAttention?.attention ? /* @__PURE__ */ jsx64("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx64(StatusMark, { status: moreAttention.attention }) }) : null
     ] })
   ] });
 }
@@ -19600,9 +19647,9 @@ function PinnedThreads({ value, threadsOpen, onOpenThreads }) {
       releaseReference();
     };
   }, [claim]);
-  return /* @__PURE__ */ jsx63("div", { className: "matter-phone-pins", role: "group", "aria-label": translate("workbench.pinnedThreads"), children: ["primary", "reference"].map((side) => {
+  return /* @__PURE__ */ jsx64("div", { className: "matter-phone-pins", role: "group", "aria-label": translate("workbench.pinnedThreads"), children: ["primary", "reference"].map((side) => {
     const shown = value.active === side;
-    return /* @__PURE__ */ jsxs56(
+    return /* @__PURE__ */ jsxs57(
       "button",
       {
         type: "button",
@@ -19614,9 +19661,9 @@ function PinnedThreads({ value, threadsOpen, onOpenThreads }) {
         title: value.titles[side],
         onClick: () => shown ? onOpenThreads() : value.select(side),
         children: [
-          value.marks?.[side] ? /* @__PURE__ */ jsx63(StatusMark, { status: value.marks[side] }) : null,
-          /* @__PURE__ */ jsx63("span", { className: "matter-phone-pin-title", children: value.titles[side] }),
-          shown ? /* @__PURE__ */ jsx63(ChevronsUpDown, { "aria-hidden": "true" }) : null
+          value.marks?.[side] ? /* @__PURE__ */ jsx64(StatusMark, { status: value.marks[side] }) : null,
+          /* @__PURE__ */ jsx64("span", { className: "matter-phone-pin-title", children: value.titles[side] }),
+          shown ? /* @__PURE__ */ jsx64(ChevronsUpDown, { "aria-hidden": "true" }) : null
         ]
       },
       side
@@ -19695,9 +19742,9 @@ function PhoneSheet({ open, label, title, onClose, children: children2, footer }
     };
   }, [open]);
   useModalFocus(sheet, open, onClose);
-  return /* @__PURE__ */ jsxs56(Fragment24, { children: [
-    open && /* @__PURE__ */ jsx63("button", { type: "button", className: "matter-phone-sheet-scrim", "aria-label": translate("workbench.closeSheet"), onClick: onClose }),
-    /* @__PURE__ */ jsxs56(
+  return /* @__PURE__ */ jsxs57(Fragment24, { children: [
+    open && /* @__PURE__ */ jsx64("button", { type: "button", className: "matter-phone-sheet-scrim", "aria-label": translate("workbench.closeSheet"), onClick: onClose }),
+    /* @__PURE__ */ jsxs57(
       "section",
       {
         ref: sheet,
@@ -19715,13 +19762,13 @@ function PhoneSheet({ open, label, title, onClose, children: children2, footer }
           if (target?.closest('a[href], button:not([aria-expanded]), [data-slot="dialog-trigger"]')) window.setTimeout(onClose, 0);
         },
         children: [
-          /* @__PURE__ */ jsxs56("div", { className: "matter-phone-sheet-header", children: [
-            /* @__PURE__ */ jsx63("div", { className: "matter-phone-sheet-grabber", "aria-hidden": "true" }),
-            title ? /* @__PURE__ */ jsx63("h2", { className: "matter-phone-sheet-heading", children: title }) : /* @__PURE__ */ jsx63("span", {}),
-            /* @__PURE__ */ jsx63("button", { type: "button", className: "matter-phone-sheet-close", "aria-label": translate("workbench.closeSheet"), onClick: onClose, children: /* @__PURE__ */ jsx63(X10, { "aria-hidden": "true" }) })
+          /* @__PURE__ */ jsxs57("div", { className: "matter-phone-sheet-header", children: [
+            /* @__PURE__ */ jsx64("div", { className: "matter-phone-sheet-grabber", "aria-hidden": "true" }),
+            title ? /* @__PURE__ */ jsx64("h2", { className: "matter-phone-sheet-heading", children: title }) : /* @__PURE__ */ jsx64("span", {}),
+            /* @__PURE__ */ jsx64("button", { type: "button", className: "matter-phone-sheet-close", "aria-label": translate("workbench.closeSheet"), onClick: onClose, children: /* @__PURE__ */ jsx64(X10, { "aria-hidden": "true" }) })
           ] }),
-          /* @__PURE__ */ jsx63("div", { className: "matter-phone-sheet-body", children: children2 }),
-          footer && /* @__PURE__ */ jsx63("div", { className: "matter-phone-sheet-footer", children: footer })
+          /* @__PURE__ */ jsx64("div", { className: "matter-phone-sheet-body", children: children2 }),
+          footer && /* @__PURE__ */ jsx64("div", { className: "matter-phone-sheet-footer", children: footer })
         ]
       }
     )
@@ -19961,7 +20008,7 @@ function useDragReorder(listRef, { axis, itemSelector, enabled, onCommit, scroll
 }
 
 // src/components/workbench/ShortcutList.tsx
-import { jsx as jsx64, jsxs as jsxs57 } from "react/jsx-runtime";
+import { jsx as jsx65, jsxs as jsxs58 } from "react/jsx-runtime";
 function orderShortcuts(threads) {
   return threads.map((thread, index) => ({ thread, index })).sort((a, b) => {
     const left = a.thread.shortcutOrder, right = b.thread.shortcutOrder;
@@ -19988,8 +20035,8 @@ function ShortcutList({ threads, renderRow, onReorder }) {
     setAnnouncement(translate("workbench.shortcutMoved", { title, position: keys.indexOf(moved) + 1, count: keys.length }));
   };
   useDragReorder(list, { axis: "y", itemSelector: ":scope > [data-shortcut]", enabled: Boolean(onReorder), onCommit: commit });
-  return /* @__PURE__ */ jsxs57("div", { ref: list, className: "matter-shortcut-list", children: [
-    shown.map((thread, index) => /* @__PURE__ */ jsx64(
+  return /* @__PURE__ */ jsxs58("div", { ref: list, className: "matter-shortcut-list", children: [
+    shown.map((thread, index) => /* @__PURE__ */ jsx65(
       "div",
       {
         "data-shortcut": thread.key,
@@ -20013,12 +20060,12 @@ function ShortcutList({ threads, renderRow, onReorder }) {
       },
       thread.key
     )),
-    /* @__PURE__ */ jsx64("span", { className: "sr-only", role: "status", "aria-live": "polite", children: announcement })
+    /* @__PURE__ */ jsx65("span", { className: "sr-only", role: "status", "aria-live": "polite", children: announcement })
   ] });
 }
 
 // src/components/MatterWorkbench.tsx
-import { Fragment as Fragment26, jsx as jsx65, jsxs as jsxs58 } from "react/jsx-runtime";
+import { Fragment as Fragment26, jsx as jsx66, jsxs as jsxs59 } from "react/jsx-runtime";
 var SIDEBAR_SECTIONS_KEY = "pockymoe.sidebar-sections.v1";
 var SIDEBAR_WIDTH_KEY = "pockymoe.sidebar-width";
 var SIDEBAR_MIN = 200;
@@ -20077,13 +20124,13 @@ function PersistentWorkbenchNavigation({ children: children2 }) {
       getSnapshot: () => snapshot
     };
   }, []);
-  return /* @__PURE__ */ jsx65(PersistentNavigationContext.Provider, { value: mobile ? null : store, children: mobile ? children2 : /* @__PURE__ */ jsx65(PersistentNavigationFrame, { children: children2 }) });
+  return /* @__PURE__ */ jsx66(PersistentNavigationContext.Provider, { value: mobile ? null : store, children: mobile ? children2 : /* @__PURE__ */ jsx66(PersistentNavigationFrame, { children: children2 }) });
 }
 function PersistentNavigationFrame({ children: children2 }) {
   const store = useContext11(PersistentNavigationContext);
   const props = useSyncExternalStore3(store.subscribe, store.getSnapshot, store.getSnapshot);
   const framed = props ? { ...props, options: { ...props.options, panels: void 0 } } : null;
-  return /* @__PURE__ */ jsx65(MatterWorkbench, { ...framed ?? { title: "", options: { threads: [], currentKey: "", favorite: false, workspacePath: "", activeView: "chat", terminalEnabled: false, onViewChange() {
+  return /* @__PURE__ */ jsx66(MatterWorkbench, { ...framed ?? { title: "", options: { threads: [], currentKey: "", favorite: false, workspacePath: "", activeView: "chat", terminalEnabled: false, onViewChange() {
   }, onToggleFavorite() {
   }, onNavigate() {
   }, onSearch() {
@@ -20628,16 +20675,16 @@ function MatterWorkbench({
   const unreadThreads = inConversations((o.activeThreads ?? o.threads).filter((thread) => thread.status === "unread" && thread.key !== o.currentKey));
   const unreadCount = groupThreads(unreadThreads).length;
   const favorites = o.threads.filter((thread) => thread.favorite);
-  const shortcutsHeading = /* @__PURE__ */ jsxs58(
+  const shortcutsHeading = /* @__PURE__ */ jsxs59(
     "button",
     {
       className: "matter-section-heading",
       "aria-expanded": shortcutsOpen,
       onClick: () => setShortcutsOpen(!shortcutsOpen),
       children: [
-        shortcutsOpen ? /* @__PURE__ */ jsx65(ChevronDown3, {}) : /* @__PURE__ */ jsx65(ChevronRight5, {}),
-        /* @__PURE__ */ jsx65("span", { children: translate("workbench.shortcuts") }),
-        favorites.length > 0 ? /* @__PURE__ */ jsx65("span", { className: "matter-section-count", children: favorites.length }) : /* @__PURE__ */ jsx65(Star2, { "data-icon": "shortcuts" })
+        shortcutsOpen ? /* @__PURE__ */ jsx66(ChevronDown3, {}) : /* @__PURE__ */ jsx66(ChevronRight5, {}),
+        /* @__PURE__ */ jsx66("span", { children: translate("workbench.shortcuts") }),
+        favorites.length > 0 ? /* @__PURE__ */ jsx66("span", { className: "matter-section-count", children: favorites.length }) : /* @__PURE__ */ jsx66(Star2, { "data-icon": "shortcuts" })
       ]
     }
   );
@@ -20647,19 +20694,19 @@ function MatterWorkbench({
   const attention = (thread) => thread.status === "waiting" ? -1 : thread.status === "running" ? 0 : thread.status === "unread" || thread.status === "failed" ? 1 : 2;
   const currentRootKey = tabs.find((thread) => thread.key === o.currentKey)?.rootKey ?? o.currentKey;
   const inCurrentGroup = (thread) => thread.key === o.currentKey || thread.key === currentRootKey || thread.rootKey === currentRootKey;
-  const navStrip = /* @__PURE__ */ jsxs58("div", { className: "matter-nav-strip", role: "group", "aria-label": translate("workbench.pageNavigation"), children: [
-    /* @__PURE__ */ jsx65(
+  const navStrip = /* @__PURE__ */ jsxs59("div", { className: "matter-nav-strip", role: "group", "aria-label": translate("workbench.pageNavigation"), children: [
+    /* @__PURE__ */ jsx66(
       "button",
       {
         "aria-label": translate("workbench.toggleShortcutsSidebar"),
         "aria-expanded": !sidebarHidden,
         title: translate("workbench.toggleShortcutsSidebar"),
         onClick: () => setSidebarHidden(!sidebarHidden),
-        children: /* @__PURE__ */ jsx65(PanelLeft, { "data-icon": "sidebar" })
+        children: /* @__PURE__ */ jsx66(PanelLeft, { "data-icon": "sidebar" })
       }
     ),
-    /* @__PURE__ */ jsx65("button", { "aria-label": translate("workbench.goBack"), title: translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx65(ArrowLeft2, { "data-icon": "back" }) }),
-    /* @__PURE__ */ jsx65("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), title: translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx65(ArrowRight, { "data-icon": "forward" }) })
+    /* @__PURE__ */ jsx66("button", { "aria-label": translate("workbench.goBack"), title: translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx66(ArrowLeft2, { "data-icon": "back" }) }),
+    /* @__PURE__ */ jsx66("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), title: translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx66(ArrowRight, { "data-icon": "forward" }) })
   ] });
   const [contextMenu, setContextMenu] = useState50(null);
   const openThreadMenuAt = (thread, x, y, returnFocus, fromTab = false) => {
@@ -20695,7 +20742,7 @@ function MatterWorkbench({
     const box = event.currentTarget.getBoundingClientRect();
     openThreadMenuAt(thread, box.left, box.bottom + 4, event.currentTarget);
   };
-  const bell = /* @__PURE__ */ jsxs58(
+  const bell = /* @__PURE__ */ jsxs59(
     "button",
     {
       "aria-label": translate("workbench.notifications"),
@@ -20705,14 +20752,14 @@ function MatterWorkbench({
         o.onReadNotifications();
       },
       children: [
-        /* @__PURE__ */ jsx65(Bell, { "data-icon": "notifications" }),
-        o.unreadCount > 0 && /* @__PURE__ */ jsx65("span", { className: "matter-unread" })
+        /* @__PURE__ */ jsx66(Bell, { "data-icon": "notifications" }),
+        o.unreadCount > 0 && /* @__PURE__ */ jsx66("span", { className: "matter-unread" })
       ]
     }
   );
   const renderNotification = (n) => {
     const isOpening = Boolean(o.openingKey && n.threadKey === o.openingKey);
-    return /* @__PURE__ */ jsxs58(
+    return /* @__PURE__ */ jsxs59(
       "a",
       {
         href: n.href,
@@ -20724,11 +20771,11 @@ function MatterWorkbench({
           navigate(n.href);
         },
         children: [
-          isOpening ? /* @__PURE__ */ jsx65("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : n.kind === "projectMember" ? /* @__PURE__ */ jsx65(FolderKanban, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "project" }) : n.kind === "sandboxSetup" ? /* @__PURE__ */ jsx65(Box, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "sandbox" }) : /* @__PURE__ */ jsx65(StatusMark, { status: n.status ?? "unread" }),
-          /* @__PURE__ */ jsxs58("span", { children: [
+          isOpening ? /* @__PURE__ */ jsx66("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : n.kind === "projectMember" ? /* @__PURE__ */ jsx66(FolderKanban, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "project" }) : n.kind === "sandboxSetup" ? /* @__PURE__ */ jsx66(Box, { className: "matter-notification-kind", "aria-hidden": true, "data-icon": "sandbox" }) : /* @__PURE__ */ jsx66(StatusMark, { status: n.status ?? "unread" }),
+          /* @__PURE__ */ jsxs59("span", { children: [
             n.title,
-            n.summary && /* @__PURE__ */ jsx65("p", { className: "matter-notification-summary", children: n.summary }),
-            /* @__PURE__ */ jsx65("small", { children: n.occurredAt ? new Date(n.occurredAt).toLocaleString(getLocale()) : translate("workbench.waitingForYou") })
+            n.summary && /* @__PURE__ */ jsx66("p", { className: "matter-notification-summary", children: n.summary }),
+            /* @__PURE__ */ jsx66("small", { children: n.occurredAt ? new Date(n.occurredAt).toLocaleString(getLocale()) : translate("workbench.waitingForYou") })
           ] })
         ]
       },
@@ -20751,8 +20798,8 @@ function MatterWorkbench({
     const isOpening = Boolean(o.openingKey && thread.key === o.openingKey);
     const meta = thread.draft && thread.key !== o.currentKey ? { draft: true, text: thread.draft } : thread.subtitle && thread.subtitle !== place ? { draft: false, text: thread.subtitle } : null;
     const closeButton = onClose && (mobile || !o.renderThreadMenu);
-    return /* @__PURE__ */ jsxs58("div", { className: `matter-thread-entry ${closeButton ? "is-closable" : ""}`, children: [
-      /* @__PURE__ */ jsxs58(
+    return /* @__PURE__ */ jsxs59("div", { className: `matter-thread-entry ${closeButton ? "is-closable" : ""}`, children: [
+      /* @__PURE__ */ jsxs59(
         "a",
         {
           href: thread.href,
@@ -20773,15 +20820,15 @@ function MatterWorkbench({
           title: `${thread.title}
 ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : activity.label}`,
           children: [
-            thread.agent && /* @__PURE__ */ jsx65("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
-            isOpening ? /* @__PURE__ */ jsx65(
+            thread.agent && /* @__PURE__ */ jsx66("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
+            isOpening ? /* @__PURE__ */ jsx66(
               "span",
               {
                 className: "thread-opening-ring",
                 role: "img",
                 "aria-label": translate("workbench.openingThread")
               }
-            ) : /* @__PURE__ */ jsx65(
+            ) : /* @__PURE__ */ jsx66(
               "span",
               {
                 className: "matter-status-dot",
@@ -20790,22 +20837,22 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 "aria-label": activity.label
               }
             ),
-            /* @__PURE__ */ jsxs58("span", { className: "matter-thread-copy", children: [
-              /* @__PURE__ */ jsx65("span", { className: "matter-thread-title", children: thread.title }),
-              meta || agents ? /* @__PURE__ */ jsxs58("small", { className: meta?.draft ? "matter-thread-draft" : void 0, children: [
-                meta?.draft && /* @__PURE__ */ jsx65("b", { children: translate("workbench.draftLabel") }),
-                meta && /* @__PURE__ */ jsx65("span", { className: "matter-thread-meta", children: meta.text }),
-                agents && /* @__PURE__ */ jsxs58("span", { className: "matter-agent-ghost", "aria-hidden": "true", children: [
-                  /* @__PURE__ */ jsx65(Bot2, {}),
-                  /* @__PURE__ */ jsx65("span", { children: agents.total }),
-                  /* @__PURE__ */ jsx65(ChevronRight5, {})
+            /* @__PURE__ */ jsxs59("span", { className: "matter-thread-copy", children: [
+              /* @__PURE__ */ jsx66("span", { className: "matter-thread-title", children: thread.title }),
+              meta || agents ? /* @__PURE__ */ jsxs59("small", { className: meta?.draft ? "matter-thread-draft" : void 0, children: [
+                meta?.draft && /* @__PURE__ */ jsx66("b", { children: translate("workbench.draftLabel") }),
+                meta && /* @__PURE__ */ jsx66("span", { className: "matter-thread-meta", children: meta.text }),
+                agents && /* @__PURE__ */ jsxs59("span", { className: "matter-agent-ghost", "aria-hidden": "true", children: [
+                  /* @__PURE__ */ jsx66(Bot2, {}),
+                  /* @__PURE__ */ jsx66("span", { children: agents.total }),
+                  /* @__PURE__ */ jsx66(ChevronRight5, {})
                 ] })
               ] }) : null
             ] })
           ]
         }
       ),
-      agents && /* @__PURE__ */ jsxs58(
+      agents && /* @__PURE__ */ jsxs59(
         "button",
         {
           type: "button",
@@ -20822,14 +20869,14 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             setAgentsOpen((open) => ({ ...open, [thread.key]: !agents.open }));
           },
           children: [
-            /* @__PURE__ */ jsx65(Bot2, { "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx65("span", { children: agents.total }),
-            /* @__PURE__ */ jsx65(ChevronRight5, { className: "matter-agent-toggle-chevron", "aria-hidden": "true" })
+            /* @__PURE__ */ jsx66(Bot2, { "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx66("span", { children: agents.total }),
+            /* @__PURE__ */ jsx66(ChevronRight5, { className: "matter-agent-toggle-chevron", "aria-hidden": "true" })
           ]
         }
       ),
       o.renderThreadMenu?.(thread, void 0, onClose ? { close: onClose } : void 0),
-      closeButton && /* @__PURE__ */ jsx65(
+      closeButton && /* @__PURE__ */ jsx66(
         "button",
         {
           type: "button",
@@ -20838,16 +20885,16 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
           "aria-label": translate("workbench.closeTab", { title: thread.title }),
           title: translate("workbench.closeTab", { title: thread.title }),
           onClick: onClose,
-          children: /* @__PURE__ */ jsx65(X11, { "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx66(X11, { "aria-hidden": "true" })
         }
       )
     ] }, thread.key);
   };
   const renderThreadGroups = (threads, reorder = false, onClose, place) => groupThreads(threads).map(({ root, children: children3 }) => {
     const open = agentsOpen[root.key] ?? children3.some((child) => child.key === o.currentKey);
-    return /* @__PURE__ */ jsxs58("div", { className: "matter-thread-group-entry", "data-reorder-key": reorder ? root.key : void 0, children: [
+    return /* @__PURE__ */ jsxs59("div", { className: "matter-thread-group-entry", "data-reorder-key": reorder ? root.key : void 0, children: [
       renderThread(root, threadGroupActivity(root, children3), children3.length > 0 ? { ...agentThreadCounts(children3), open } : void 0, onClose ? () => onClose(root.key) : void 0, place),
-      children3.length > 0 && open && /* @__PURE__ */ jsx65("div", { className: "matter-agent-children", role: "group", "aria-label": translate("workbench.agentThreads_187f89", { value1: root.title }), children: children3.map((child) => renderThread(child, void 0, void 0, void 0, place)) })
+      children3.length > 0 && open && /* @__PURE__ */ jsx66("div", { className: "matter-agent-children", role: "group", "aria-label": translate("workbench.agentThreads_187f89", { value1: root.title }), children: children3.map((child) => renderThread(child, void 0, void 0, void 0, place)) })
     ] }, root.key);
   });
   useLayoutEffect21(() => {
@@ -20867,8 +20914,8 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
       navigationActions: { showChat, toggleExplorer: () => setExplorerOpen((open) => !open), explorerOpen, chatPressed: o.panels ? !chatCovered : o.activeView === "chat" }
     });
   });
-  const renderNotificationGroups = (notices) => notificationGroups(notices).map((group) => group.title ? /* @__PURE__ */ jsxs58("div", { className: "matter-notification-group", children: [
-    /* @__PURE__ */ jsxs58(
+  const renderNotificationGroups = (notices) => notificationGroups(notices).map((group) => group.title ? /* @__PURE__ */ jsxs59("div", { className: "matter-notification-group", children: [
+    /* @__PURE__ */ jsxs59(
       "a",
       {
         className: "matter-notification-root",
@@ -20881,18 +20928,18 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
           navigate(group.href);
         },
         children: [
-          o.openingKey === group.key ? /* @__PURE__ */ jsx65("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx65(MessagesSquare, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx65("span", { children: group.title })
+          o.openingKey === group.key ? /* @__PURE__ */ jsx66("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx66(MessagesSquare, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx66("span", { children: group.title })
         ]
       }
     ),
     group.items.map(renderNotification)
   ] }, group.key) : group.items.map(renderNotification));
-  const notificationList = waitingNotices.length || pastNotices.length ? /* @__PURE__ */ jsxs58(Fragment26, { children: [
+  const notificationList = waitingNotices.length || pastNotices.length ? /* @__PURE__ */ jsxs59(Fragment26, { children: [
     renderNotificationGroups(waitingNotices),
     renderNotificationGroups(pastNotices)
-  ] }) : /* @__PURE__ */ jsx65("p", { children: translate("workbench.allCaughtUpCompletedThreadsWillAppear") });
-  return /* @__PURE__ */ jsxs58(
+  ] }) : /* @__PURE__ */ jsx66("p", { children: translate("workbench.allCaughtUpCompletedThreadsWillAppear") });
+  return /* @__PURE__ */ jsxs59(
     "div",
     {
       ref: rootRef,
@@ -20914,8 +20961,8 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
         }
       },
       children: [
-        !hostedNavigation && !mobile && /* @__PURE__ */ jsxs58("nav", { className: "matter-rail", "aria-label": translate("workbench.workspaceTools"), children: [
-          homeHref && /* @__PURE__ */ jsxs58(
+        !hostedNavigation && !mobile && /* @__PURE__ */ jsxs59("nav", { className: "matter-rail", "aria-label": translate("workbench.workspaceTools"), children: [
+          homeHref && /* @__PURE__ */ jsxs59(
             "a",
             {
               className: "matter-brand",
@@ -20924,21 +20971,21 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               "aria-label": translate("workbench.pockymoeHome"),
               children: [
                 "p",
-                /* @__PURE__ */ jsx65("span", { children: "m" })
+                /* @__PURE__ */ jsx66("span", { children: "m" })
               ]
             }
           ),
           o.railLeading,
-          /* @__PURE__ */ jsx65(
+          /* @__PURE__ */ jsx66(
             "button",
             {
               "aria-label": translate("workbench.chat"),
               "aria-pressed": workspaceControlsEnabled && (navigationActions?.chatPressed ?? (o.panels ? !chatCovered : o.activeView === "chat")),
               onClick: navigationActions?.showChat ?? showChat,
-              children: /* @__PURE__ */ jsx65(MessageSquare2, { "data-icon": "chat" })
+              children: /* @__PURE__ */ jsx66(MessageSquare2, { "data-icon": "chat" })
             }
           ),
-          (o.terminalEnabled || o.showTerminal) && /* @__PURE__ */ jsx65(
+          (o.terminalEnabled || o.showTerminal) && /* @__PURE__ */ jsx66(
             "button",
             {
               disabled: !o.terminalEnabled,
@@ -20946,10 +20993,10 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               "aria-pressed": o.activeView === "shell",
               title: `${translate("workbench.terminal")} (${formatShortcut("Ctrl+`")})`,
               onClick: () => o.onViewChange("shell"),
-              children: /* @__PURE__ */ jsx65(Terminal2, { "data-icon": "terminal" })
+              children: /* @__PURE__ */ jsx66(Terminal2, { "data-icon": "terminal" })
             }
           ),
-          o.toolPanels?.map((panel) => /* @__PURE__ */ jsx65(
+          o.toolPanels?.map((panel) => /* @__PURE__ */ jsx66(
             "button",
             {
               "aria-label": panel.label,
@@ -20960,7 +21007,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             },
             panel.id
           )),
-          /* @__PURE__ */ jsx65(
+          /* @__PURE__ */ jsx66(
             "button",
             {
               disabled: !workspaceControlsEnabled,
@@ -20969,22 +21016,22 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               "aria-expanded": navigationActions?.explorerOpen ?? explorerOpen,
               title: translate("workbench.explorer"),
               onClick: navigationActions?.toggleExplorer ?? (() => setExplorerOpen((open) => !open)),
-              children: /* @__PURE__ */ jsx65(FolderOpen4, { "data-icon": "explorer" })
+              children: /* @__PURE__ */ jsx66(FolderOpen4, { "data-icon": "explorer" })
             }
           ),
-          openThreadMap && /* @__PURE__ */ jsx65("button", { "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: openThreadMap, children: /* @__PURE__ */ jsx65(LayoutDashboard, { "data-icon": "thread-map" }) }),
-          /* @__PURE__ */ jsxs58("div", { className: "matter-rail-bottom", children: [
+          openThreadMap && /* @__PURE__ */ jsx66("button", { "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: openThreadMap, children: /* @__PURE__ */ jsx66(LayoutDashboard, { "data-icon": "thread-map" }) }),
+          /* @__PURE__ */ jsxs59("div", { className: "matter-rail-bottom", children: [
             deviceMonitor,
             o.railBottomLeading,
             settings
           ] })
         ] }),
-        dock ? /* @__PURE__ */ jsxs58("header", { className: `matter-topbar is-status-only ${o.searchOpen ? "is-search-open" : ""}`, children: [
-          /* @__PURE__ */ jsx65("div", { className: "matter-topbar-status", children: deviceMonitor }),
-          o.searchOpen && /* @__PURE__ */ jsx65("div", { className: "matter-topbar-search", children: o.search }),
-          /* @__PURE__ */ jsx65("span", { className: "matter-topbar-spacer" }),
-          visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && /* @__PURE__ */ jsx65("div", { className: "matter-topbar-usage", children: /* @__PURE__ */ jsx65(ComposerSubscriptionUsage, { usage: o.subscriptionUsage, model: o.subscriptionUsageModel }) }),
-          runningCount > 0 && /* @__PURE__ */ jsxs58(
+        dock ? /* @__PURE__ */ jsxs59("header", { className: `matter-topbar is-status-only ${o.searchOpen ? "is-search-open" : ""}`, children: [
+          /* @__PURE__ */ jsx66("div", { className: "matter-topbar-status", children: deviceMonitor }),
+          o.searchOpen && /* @__PURE__ */ jsx66("div", { className: "matter-topbar-search", children: o.search }),
+          /* @__PURE__ */ jsx66("span", { className: "matter-topbar-spacer" }),
+          visibleSubscriptionWindows(o.subscriptionUsage, o.subscriptionUsageModel).length > 0 && /* @__PURE__ */ jsx66("div", { className: "matter-topbar-usage", children: /* @__PURE__ */ jsx66(ComposerSubscriptionUsage, { usage: o.subscriptionUsage, model: o.subscriptionUsageModel }) }),
+          runningCount > 0 && /* @__PURE__ */ jsxs59(
             "button",
             {
               className: "matter-running-chip",
@@ -21000,24 +21047,24 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 setRunningOpen(true);
               },
               children: [
-                waitingCount > 0 && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-                  /* @__PURE__ */ jsx65("span", { className: "matter-running-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx65(StatusMark, { status: "waiting" }) }),
-                  /* @__PURE__ */ jsx65("span", { children: waitingCount }),
-                  /* @__PURE__ */ jsx65("span", { className: "matter-running-label", children: translate("workbench.waitingForYou") })
+                waitingCount > 0 && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+                  /* @__PURE__ */ jsx66("span", { className: "matter-running-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx66(StatusMark, { status: "waiting" }) }),
+                  /* @__PURE__ */ jsx66("span", { children: waitingCount }),
+                  /* @__PURE__ */ jsx66("span", { className: "matter-running-label", children: translate("workbench.waitingForYou") })
                 ] }),
-                busyCount > 0 && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-                  /* @__PURE__ */ jsx65("span", { className: "matter-running-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx65(StatusMark, { status: "running" }) }),
-                  /* @__PURE__ */ jsx65("span", { children: busyCount }),
-                  /* @__PURE__ */ jsx65("span", { className: "matter-running-label", children: translate("workbench.running") })
+                busyCount > 0 && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+                  /* @__PURE__ */ jsx66("span", { className: "matter-running-icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx66(StatusMark, { status: "running" }) }),
+                  /* @__PURE__ */ jsx66("span", { children: busyCount }),
+                  /* @__PURE__ */ jsx66("span", { className: "matter-running-label", children: translate("workbench.running") })
                 ] })
               ]
             }
           ),
-          /* @__PURE__ */ jsx65("div", { className: "matter-connection", children: connection }),
-          o.inboxSlot ? /* @__PURE__ */ jsx65("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
+          /* @__PURE__ */ jsx66("div", { className: "matter-connection", children: connection }),
+          o.inboxSlot ? /* @__PURE__ */ jsx66("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
           bell
-        ] }) : mobile && /* @__PURE__ */ jsxs58("header", { className: `matter-topbar ${o.searchOpen ? "is-search-open" : ""}`, children: [
-          /* @__PURE__ */ jsx65(
+        ] }) : mobile && /* @__PURE__ */ jsxs59("header", { className: `matter-topbar ${o.searchOpen ? "is-search-open" : ""}`, children: [
+          /* @__PURE__ */ jsx66(
             "button",
             {
               "aria-label": translate("workbench.toggleShortcutsSidebar"),
@@ -21026,14 +21073,14 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 if (mobile) setSidebarOpen(!sidebarOpen);
                 else setSidebarHidden(!sidebarHidden);
               },
-              children: /* @__PURE__ */ jsx65(PanelLeft, { "data-icon": "sidebar" })
+              children: /* @__PURE__ */ jsx66(PanelLeft, { "data-icon": "sidebar" })
             }
           ),
-          /* @__PURE__ */ jsx65("span", { className: "matter-topbar-brand", children: "Pockymoe" }),
-          /* @__PURE__ */ jsx65("span", { className: "matter-topbar-separator" }),
-          /* @__PURE__ */ jsx65("button", { "aria-label": translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx65(ArrowLeft2, { "data-icon": "back" }) }),
-          /* @__PURE__ */ jsx65("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx65(ArrowRight, { "data-icon": "forward" }) }),
-          /* @__PURE__ */ jsx65("div", { className: "matter-topbar-search", children: o.search ?? /* @__PURE__ */ jsxs58(
+          /* @__PURE__ */ jsx66("span", { className: "matter-topbar-brand", children: "Pockymoe" }),
+          /* @__PURE__ */ jsx66("span", { className: "matter-topbar-separator" }),
+          /* @__PURE__ */ jsx66("button", { "aria-label": translate("workbench.goBack"), onClick: () => history.back(), children: /* @__PURE__ */ jsx66(ArrowLeft2, { "data-icon": "back" }) }),
+          /* @__PURE__ */ jsx66("button", { "data-action": "go-forward", "aria-label": translate("workbench.goForward"), onClick: () => history.forward(), children: /* @__PURE__ */ jsx66(ArrowRight, { "data-icon": "forward" }) }),
+          /* @__PURE__ */ jsx66("div", { className: "matter-topbar-search", children: o.search ?? /* @__PURE__ */ jsxs59(
             "button",
             {
               className: "matter-search-trigger",
@@ -21041,33 +21088,33 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               disabled: o.emptyWorkspace,
               onClick: o.onSearch,
               children: [
-                /* @__PURE__ */ jsx65(Search2, { "data-icon": "search" }),
-                /* @__PURE__ */ jsx65("span", { children: translate("workbench.searchConversation") })
+                /* @__PURE__ */ jsx66(Search2, { "data-icon": "search" }),
+                /* @__PURE__ */ jsx66("span", { children: translate("workbench.searchConversation") })
               ]
             }
           ) }),
-          /* @__PURE__ */ jsxs58("div", { className: "matter-topbar-end", children: [
+          /* @__PURE__ */ jsxs59("div", { className: "matter-topbar-end", children: [
             mobile && deviceMonitor,
-            mobile && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-              !drawerTools && /* @__PURE__ */ jsx65("button", { "aria-label": translate("workbench.chat"), "aria-pressed": !explorerOpen && (o.panels ? !chatCovered : o.activeView === "chat"), onClick: showChat, children: /* @__PURE__ */ jsx65(MessageSquare2, { "data-icon": "chat" }) }),
-              o.terminalEnabled && /* @__PURE__ */ jsx65("button", { "aria-label": translate("workbench.terminal"), "aria-pressed": !explorerOpen && o.activeView === "shell", onClick: () => {
+            mobile && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+              !drawerTools && /* @__PURE__ */ jsx66("button", { "aria-label": translate("workbench.chat"), "aria-pressed": !explorerOpen && (o.panels ? !chatCovered : o.activeView === "chat"), onClick: showChat, children: /* @__PURE__ */ jsx66(MessageSquare2, { "data-icon": "chat" }) }),
+              o.terminalEnabled && /* @__PURE__ */ jsx66("button", { "aria-label": translate("workbench.terminal"), "aria-pressed": !explorerOpen && o.activeView === "shell", onClick: () => {
                 if (explorerOpen) {
                   setExplorerOpen(false);
                   if (o.activeView === "shell") return;
                 }
                 o.onViewChange("shell");
-              }, children: /* @__PURE__ */ jsx65(Terminal2, { "data-icon": "terminal" }) }),
-              navigationFrame && o.toolPanels?.map((panel) => /* @__PURE__ */ jsx65("button", { "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
-              /* @__PURE__ */ jsx65("button", { disabled: !workspaceControlsEnabled, "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": explorerOpen, "aria-expanded": explorerOpen, title: translate("workbench.explorer"), onClick: () => setExplorerOpen((open) => !open), children: /* @__PURE__ */ jsx65(FolderOpen4, { "data-icon": "explorer" }) }),
+              }, children: /* @__PURE__ */ jsx66(Terminal2, { "data-icon": "terminal" }) }),
+              navigationFrame && o.toolPanels?.map((panel) => /* @__PURE__ */ jsx66("button", { "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
+              /* @__PURE__ */ jsx66("button", { disabled: !workspaceControlsEnabled, "aria-label": translate("workbench.toggleExplorer"), "aria-pressed": explorerOpen, "aria-expanded": explorerOpen, title: translate("workbench.explorer"), onClick: () => setExplorerOpen((open) => !open), children: /* @__PURE__ */ jsx66(FolderOpen4, { "data-icon": "explorer" }) }),
               !mobile && settings
             ] }),
-            /* @__PURE__ */ jsx65("div", { className: "matter-connection", children: connection }),
-            o.inboxSlot ? /* @__PURE__ */ jsx65("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
+            /* @__PURE__ */ jsx66("div", { className: "matter-connection", children: connection }),
+            o.inboxSlot ? /* @__PURE__ */ jsx66("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
             bell,
             mobile && settings
           ] })
         ] }),
-        (sidebarOpen || mobile) && /* @__PURE__ */ jsx65(
+        (sidebarOpen || mobile) && /* @__PURE__ */ jsx66(
           "button",
           {
             ref: scrimRef,
@@ -21078,7 +21125,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             onClick: () => setSidebarOpen(false)
           }
         ),
-        !hostedNavigation && /* @__PURE__ */ jsxs58(
+        !hostedNavigation && /* @__PURE__ */ jsxs59(
           "aside",
           {
             ref: sidebarRef,
@@ -21086,33 +21133,33 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             "aria-label": translate("workbench.threadNavigation"),
             children: [
               !mobile && !sidebarHidden && navStrip,
-              /* @__PURE__ */ jsxs58("div", { className: `matter-sidebar-upper ${recentThreads.length && recentsOpen ? "" : "is-alone"}`, children: [
-                (!mobile || o.sidebarHeader) && /* @__PURE__ */ jsxs58("div", { className: "matter-sidebar-heading", children: [
-                  o.sidebarHeader ?? (dock ? /* @__PURE__ */ jsxs58("span", { className: "matter-drawer-brand", children: [
-                    /* @__PURE__ */ jsxs58("b", { "aria-hidden": "true", children: [
+              /* @__PURE__ */ jsxs59("div", { className: `matter-sidebar-upper ${recentThreads.length && recentsOpen ? "" : "is-alone"}`, children: [
+                (!mobile || o.sidebarHeader) && /* @__PURE__ */ jsxs59("div", { className: "matter-sidebar-heading", children: [
+                  o.sidebarHeader ?? (dock ? /* @__PURE__ */ jsxs59("span", { className: "matter-drawer-brand", children: [
+                    /* @__PURE__ */ jsxs59("b", { "aria-hidden": "true", children: [
                       "p",
-                      /* @__PURE__ */ jsx65("i", { children: "m" })
+                      /* @__PURE__ */ jsx66("i", { children: "m" })
                     ] }),
                     "Pockymoe"
-                  ] }) : /* @__PURE__ */ jsx65("span", { title: workspacePlace, children: workspacePlace ?? translate("workbench.workspace") })),
-                  /* @__PURE__ */ jsx65(
+                  ] }) : /* @__PURE__ */ jsx66("span", { title: workspacePlace, children: workspacePlace ?? translate("workbench.workspace") })),
+                  /* @__PURE__ */ jsx66(
                     "button",
                     {
                       className: "matter-mobile-close",
                       "aria-label": translate("workbench.closeSidebar"),
                       onClick: () => setSidebarOpen(false),
-                      children: /* @__PURE__ */ jsx65(X11, { "data-icon": "close" })
+                      children: /* @__PURE__ */ jsx66(X11, { "data-icon": "close" })
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsxs58("div", { className: "matter-sidebar-scroll", children: [
+                /* @__PURE__ */ jsxs59("div", { className: "matter-sidebar-scroll", children: [
                   o.sidebarLeading,
-                  o.error ? /* @__PURE__ */ jsxs58("div", { className: "matter-section-heading-row", children: [
+                  o.error ? /* @__PURE__ */ jsxs59("div", { className: "matter-section-heading-row", children: [
                     shortcutsHeading,
-                    /* @__PURE__ */ jsx65(ErrorMark, { message: o.error })
+                    /* @__PURE__ */ jsx66(ErrorMark, { message: o.error })
                   ] }) : shortcutsHeading,
-                  shortcutsOpen && /* @__PURE__ */ jsxs58("div", { className: "matter-thread-section", "data-testid": "shortcuts", children: [
-                    /* @__PURE__ */ jsx65(
+                  shortcutsOpen && /* @__PURE__ */ jsxs59("div", { className: "matter-thread-section", "data-testid": "shortcuts", children: [
+                    /* @__PURE__ */ jsx66(
                       ShortcutList,
                       {
                         threads: favorites,
@@ -21120,64 +21167,64 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                         renderRow: (thread) => renderThread(thread, threadGroupActivity(thread, o.threads.filter((child) => child.rootKey === thread.key && child.key !== thread.key)))
                       }
                     ),
-                    !o.threads.some((t2) => t2.favorite) && /* @__PURE__ */ jsxs58("p", { className: "matter-sidebar-hint is-shortcuts-empty", title: translate("workbench.acrossWorkspacesAndDevices"), children: [
-                      /* @__PURE__ */ jsx65(Star2, { "data-icon": "shortcuts", "aria-hidden": "true" }),
+                    !o.threads.some((t2) => t2.favorite) && /* @__PURE__ */ jsxs59("p", { className: "matter-sidebar-hint is-shortcuts-empty", title: translate("workbench.acrossWorkspacesAndDevices"), children: [
+                      /* @__PURE__ */ jsx66(Star2, { "data-icon": "shortcuts", "aria-hidden": "true" }),
                       translate("workbench.starAThreadToKeepItClose")
                     ] })
                   ] }),
-                  workspaceThreads.length > 0 && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-                    /* @__PURE__ */ jsxs58("div", { className: "matter-section-heading-row", children: [
-                      /* @__PURE__ */ jsxs58(
+                  workspaceThreads.length > 0 && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+                    /* @__PURE__ */ jsxs59("div", { className: "matter-section-heading-row", children: [
+                      /* @__PURE__ */ jsxs59(
                         "button",
                         {
                           className: "matter-section-heading",
                           "aria-expanded": workspaceOpen,
                           onClick: () => setWorkspaceOpen(!workspaceOpen),
                           children: [
-                            workspaceOpen ? /* @__PURE__ */ jsx65(ChevronDown3, {}) : /* @__PURE__ */ jsx65(ChevronRight5, {}),
-                            /* @__PURE__ */ jsx65("span", { children: translate("workbench.thisWorkspace") }),
-                            /* @__PURE__ */ jsx65("span", { className: "matter-section-count", children: groupThreads(workspaceThreads).length })
+                            workspaceOpen ? /* @__PURE__ */ jsx66(ChevronDown3, {}) : /* @__PURE__ */ jsx66(ChevronRight5, {}),
+                            /* @__PURE__ */ jsx66("span", { children: translate("workbench.thisWorkspace") }),
+                            /* @__PURE__ */ jsx66("span", { className: "matter-section-count", children: groupThreads(workspaceThreads).length })
                           ]
                         }
                       ),
-                      newThread ? /* @__PURE__ */ jsx65("div", { className: "matter-section-add", children: newThread }) : null
+                      newThread ? /* @__PURE__ */ jsx66("div", { className: "matter-section-add", children: newThread }) : null
                     ] }),
-                    workspaceOpen && /* @__PURE__ */ jsx65("div", { ref: workspaceListRef, className: "matter-thread-section", "data-testid": "workspace-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
+                    workspaceOpen && /* @__PURE__ */ jsx66("div", { ref: workspaceListRef, className: "matter-thread-section", "data-testid": "workspace-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
                   ] })
                 ] })
               ] }),
-              recentThreads.length > 0 && /* @__PURE__ */ jsxs58("div", { className: `matter-sidebar-recents ${recentsOpen ? "" : "is-folded"}`, children: [
-                /* @__PURE__ */ jsxs58(
+              recentThreads.length > 0 && /* @__PURE__ */ jsxs59("div", { className: `matter-sidebar-recents ${recentsOpen ? "" : "is-folded"}`, children: [
+                /* @__PURE__ */ jsxs59(
                   "button",
                   {
                     className: "matter-section-heading",
                     "aria-expanded": recentsOpen,
                     onClick: () => setRecentsOpen(!recentsOpen),
                     children: [
-                      recentsOpen ? /* @__PURE__ */ jsx65(ChevronDown3, {}) : /* @__PURE__ */ jsx65(ChevronRight5, {}),
-                      /* @__PURE__ */ jsx65("span", { children: translate("workbench.recentChats") }),
-                      /* @__PURE__ */ jsx65("span", { className: "matter-section-count", title: translate("workbench.conversationsGroups", { value1: recentThreads.length, value2: groupThreads(recentThreads).length }), children: groupThreads(recentThreads).length })
+                      recentsOpen ? /* @__PURE__ */ jsx66(ChevronDown3, {}) : /* @__PURE__ */ jsx66(ChevronRight5, {}),
+                      /* @__PURE__ */ jsx66("span", { children: translate("workbench.recentChats") }),
+                      /* @__PURE__ */ jsx66("span", { className: "matter-section-count", title: translate("workbench.conversationsGroups", { value1: recentThreads.length, value2: groupThreads(recentThreads).length }), children: groupThreads(recentThreads).length })
                     ]
                   }
                 ),
-                recentsOpen && /* @__PURE__ */ jsx65("div", { className: "matter-thread-section matter-sidebar-scroll", "data-testid": "recent-chats", children: renderThreadGroups(recentThreads) })
+                recentsOpen && /* @__PURE__ */ jsx66("div", { className: "matter-thread-section matter-sidebar-scroll", "data-testid": "recent-chats", children: renderThreadGroups(recentThreads) })
               ] }),
-              mobile ? (homeHref || openThreadMap || o.railBottomLeading) && /* @__PURE__ */ jsxs58("div", { className: "matter-drawer-foot", children: [
-                homeHref && /* @__PURE__ */ jsxs58("a", { href: homeHref, onClick: goHome, children: [
-                  shellNav?.homeIsDevices ? /* @__PURE__ */ jsx65(MonitorSmartphone, { "aria-hidden": true }) : /* @__PURE__ */ jsx65(FolderOpen4, { "aria-hidden": true }),
-                  /* @__PURE__ */ jsx65("span", { children: shellNav?.homeIsDevices ? translate("workbench.manageDevices") : translate("workbench.allWorkspaces") })
+              mobile ? (homeHref || openThreadMap || o.railBottomLeading) && /* @__PURE__ */ jsxs59("div", { className: "matter-drawer-foot", children: [
+                homeHref && /* @__PURE__ */ jsxs59("a", { href: homeHref, onClick: goHome, children: [
+                  shellNav?.homeIsDevices ? /* @__PURE__ */ jsx66(MonitorSmartphone, { "aria-hidden": true }) : /* @__PURE__ */ jsx66(FolderOpen4, { "aria-hidden": true }),
+                  /* @__PURE__ */ jsx66("span", { children: shellNav?.homeIsDevices ? translate("workbench.manageDevices") : translate("workbench.allWorkspaces") })
                 ] }),
-                openThreadMap && /* @__PURE__ */ jsx65("button", { type: "button", "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: () => {
+                openThreadMap && /* @__PURE__ */ jsx66("button", { type: "button", "aria-label": translate("workbench.threadMap"), title: translate("workbench.threadMap"), onClick: () => {
                   setSidebarOpen(false);
                   openThreadMap();
-                }, children: /* @__PURE__ */ jsx65(LayoutDashboard, { "data-icon": "thread-map" }) }),
-                o.railBottomLeading ? /* @__PURE__ */ jsx65("div", { className: "matter-sidebar-host-actions", children: o.railBottomLeading }) : null
-              ] }) : !dock && (o.sidebarFooter ? /* @__PURE__ */ jsx65("div", { className: "matter-sidebar-device", children: o.sidebarFooter }) : /* @__PURE__ */ jsx65("div", { className: "matter-sidebar-footer", children: translate("workbench.yourConversationsTogether") }))
+                }, children: /* @__PURE__ */ jsx66(LayoutDashboard, { "data-icon": "thread-map" }) }),
+                o.railBottomLeading ? /* @__PURE__ */ jsx66("div", { className: "matter-sidebar-host-actions", children: o.railBottomLeading }) : null
+              ] }) : !dock && (o.sidebarFooter ? /* @__PURE__ */ jsx66("div", { className: "matter-sidebar-device", children: o.sidebarFooter }) : /* @__PURE__ */ jsx66("div", { className: "matter-sidebar-footer", children: translate("workbench.yourConversationsTogether") }))
             ]
           }
         ),
-        /* @__PURE__ */ jsxs58("main", { className: "matter-main", children: [
-          !hostedNavigation && !mobile && !sidebarHidden && /* @__PURE__ */ jsx65(
+        /* @__PURE__ */ jsxs59("main", { className: "matter-main", children: [
+          !hostedNavigation && !mobile && !sidebarHidden && /* @__PURE__ */ jsx66(
             "div",
             {
               role: "separator",
@@ -21213,10 +21260,10 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               }
             }
           ),
-          !navigationFrame && !dock && /* @__PURE__ */ jsxs58("div", { className: "matter-tabs-row", children: [
+          !navigationFrame && !dock && /* @__PURE__ */ jsxs59("div", { className: "matter-tabs-row", children: [
             !mobile && sidebarHidden && navStrip,
-            /* @__PURE__ */ jsxs58("div", { className: "matter-tabs-main", children: [
-              !mobile && /* @__PURE__ */ jsx65("div", { className: `matter-tabs-search ${o.searchOpen ? "is-open" : ""}`, children: o.search ?? /* @__PURE__ */ jsxs58(
+            /* @__PURE__ */ jsxs59("div", { className: "matter-tabs-main", children: [
+              !mobile && /* @__PURE__ */ jsx66("div", { className: `matter-tabs-search ${o.searchOpen ? "is-open" : ""}`, children: o.search ?? /* @__PURE__ */ jsxs59(
                 "button",
                 {
                   className: "matter-search-trigger",
@@ -21225,13 +21272,13 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                   disabled: o.emptyWorkspace,
                   onClick: o.onSearch,
                   children: [
-                    /* @__PURE__ */ jsx65(Search2, { "data-icon": "search" }),
-                    /* @__PURE__ */ jsx65("span", { children: translate("workbench.searchConversation") })
+                    /* @__PURE__ */ jsx66(Search2, { "data-icon": "search" }),
+                    /* @__PURE__ */ jsx66("span", { children: translate("workbench.searchConversation") })
                   ]
                 }
               ) }),
-              /* @__PURE__ */ jsxs58("div", { className: "tab-scroll-surface matter-tab-scroll", ...tabScrollEdges, children: [
-                /* @__PURE__ */ jsx65("nav", { ref: tabsRef, className: "matter-thread-tabs", "aria-label": translate(editorTabs ? "workbench.openConversations" : "workbench.workspaceThreads"), children: /* @__PURE__ */ jsx65(
+              /* @__PURE__ */ jsxs59("div", { className: "tab-scroll-surface matter-tab-scroll", ...tabScrollEdges, children: [
+                /* @__PURE__ */ jsx66("nav", { ref: tabsRef, className: "matter-thread-tabs", "aria-label": translate(editorTabs ? "workbench.openConversations" : "workbench.workspaceThreads"), children: /* @__PURE__ */ jsx66(
                   GroupedThreadTabs,
                   {
                     threads: tabStrip,
@@ -21243,9 +21290,9 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                     onClose: !mobile && editorTabs && o.onCloseTab ? closeTab : void 0
                   }
                 ) }),
-                /* @__PURE__ */ jsx65(TabScrollButtons, { targetRef: tabsRef, edges: tabScrollEdges })
+                /* @__PURE__ */ jsx66(TabScrollButtons, { targetRef: tabsRef, edges: tabScrollEdges })
               ] }),
-              mobile && openKeys.length > 0 && /* @__PURE__ */ jsx65(
+              mobile && openKeys.length > 0 && /* @__PURE__ */ jsx66(
                 "button",
                 {
                   type: "button",
@@ -21254,22 +21301,23 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                   "aria-haspopup": "dialog",
                   "aria-expanded": threadsOpen,
                   onClick: () => setThreadsOpen(true),
-                  children: /* @__PURE__ */ jsx65("span", { children: openKeys.length })
+                  children: /* @__PURE__ */ jsx66("span", { children: openKeys.length })
                 }
               ),
-              /* @__PURE__ */ jsx65("div", { className: "matter-tab-add", children: newThread }),
-              !o.emptyWorkspace && /* @__PURE__ */ jsxs58("button", { ref: toolbarToggleRef, disabled: !workspaceControlsEnabled, className: "matter-toolbar-toggle", "data-attention": toolsAttention?.attention, "aria-label": toolsAttention ? `${translate("workbench.threadTools")}: ${toolsAttention.label}` : translate("workbench.threadTools"), "aria-haspopup": "menu", "aria-expanded": toolbarOpen, "aria-controls": "matter-thread-tools", onClick: () => setToolbarOpen((open) => !open), title: toolbarOpen ? translate("workbench.hideThreadTools") : translate("workbench.showThreadTools"), children: [
-                /* @__PURE__ */ jsx65(SlidersHorizontal3, { "data-icon": "thread-tools" }),
-                toolsAttention?.attention ? /* @__PURE__ */ jsx65("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx65(StatusMark, { status: toolsAttention.attention }) }) : null
+              /* @__PURE__ */ jsx66("div", { className: "matter-tab-add", children: newThread }),
+              !o.emptyWorkspace && /* @__PURE__ */ jsxs59("button", { ref: toolbarToggleRef, disabled: !workspaceControlsEnabled, className: "matter-toolbar-toggle", "data-attention": toolsAttention?.attention, "aria-label": toolsAttention ? `${translate("workbench.threadTools")}: ${toolsAttention.label}` : translate("workbench.threadTools"), "aria-haspopup": "menu", "aria-expanded": toolbarOpen, "aria-controls": "matter-thread-tools", onClick: () => setToolbarOpen((open) => !open), title: toolbarOpen ? translate("workbench.hideThreadTools") : translate("workbench.showThreadTools"), children: [
+                /* @__PURE__ */ jsx66(SlidersHorizontal3, { "data-icon": "thread-tools" }),
+                toolsAttention?.attention ? /* @__PURE__ */ jsx66("span", { className: "tool-attention-mark", "aria-hidden": "true", children: /* @__PURE__ */ jsx66(StatusMark, { status: toolsAttention.attention }) }) : null
               ] }),
-              /* @__PURE__ */ jsxs58(
+              /* @__PURE__ */ jsxs59(
                 ThreadToolsMenu,
                 {
                   id: "matter-thread-tools",
                   open: toolbarOpen && !o.emptyWorkspace && workspaceControlsEnabled,
                   anchorRef: toolbarToggleRef,
-                  panels: mobile ? /* @__PURE__ */ jsxs58(Fragment26, { children: [
-                    o.toolPanels?.map((panel) => /* @__PURE__ */ jsx65("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
+                  panels: mobile ? /* @__PURE__ */ jsxs59(Fragment26, { children: [
+                    o.toolPanels?.map((panel) => /* @__PURE__ */ jsx66("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: panel.onToggle, children: panel.icon }, panel.id)),
+                    o.changes ? /* @__PURE__ */ jsx66(ChangesButton, { tile: true, link: o.changes }) : null,
                     o.statusActions
                   ] }) : o.statusActions,
                   path: o.workspacePath,
@@ -21288,21 +21336,22 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 }
               )
             ] }),
-            !mobile && /* @__PURE__ */ jsxs58("div", { className: "matter-tabs-end", children: [
-              /* @__PURE__ */ jsx65("div", { className: "matter-connection", children: connection }),
-              o.inboxSlot ? /* @__PURE__ */ jsx65("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
+            !mobile && /* @__PURE__ */ jsxs59("div", { className: "matter-tabs-end", children: [
+              o.changes && !o.emptyWorkspace ? /* @__PURE__ */ jsx66(ChangesButton, { link: o.changes }) : null,
+              /* @__PURE__ */ jsx66("div", { className: "matter-connection", children: connection }),
+              o.inboxSlot ? /* @__PURE__ */ jsx66("div", { className: "matter-inbox-slot", children: o.inboxSlot }) : null,
               bell
             ] })
           ] }),
-          navigationFrame && sidebarHidden && /* @__PURE__ */ jsx65("div", { className: "matter-frame-nav", children: navStrip }),
-          /* @__PURE__ */ jsx65(PhoneDockContext.Provider, { value: dock, children: navigationFrame ? children2 : panelOptions ? /* @__PURE__ */ jsx65(WorkbenchContext.Provider, { value: true, children: /* @__PURE__ */ jsx65(WorkbenchPanels, { options: dock ? { ...panelOptions, onPaneSwitchChange: setPaneSwitch } : panelOptions, explorer, revealExplorer, toolPanel, children: children2 }) }) : /* @__PURE__ */ jsxs58("div", { ref: contentRef, style: { "--explorer-width": `${explorerWidth}px` }, className: `matter-content ${explorerOpen ? "has-explorer" : ""}`, children: [
-            /* @__PURE__ */ jsx65(ThreadOpeningBar, { active: openingActive }),
-            /* @__PURE__ */ jsx65("div", { className: "matter-chat", children: /* @__PURE__ */ jsx65(WorkbenchContext.Provider, { value: true, children: o.emptyWorkspace && mobile && workspaceThreads.length > 0 ? /* @__PURE__ */ jsxs58("div", { className: "matter-workspace-home", children: [
+          navigationFrame && sidebarHidden && /* @__PURE__ */ jsx66("div", { className: "matter-frame-nav", children: navStrip }),
+          /* @__PURE__ */ jsx66(PhoneDockContext.Provider, { value: dock, children: navigationFrame ? children2 : panelOptions ? /* @__PURE__ */ jsx66(WorkbenchContext.Provider, { value: true, children: /* @__PURE__ */ jsx66(WorkbenchPanels, { options: dock ? { ...panelOptions, onPaneSwitchChange: setPaneSwitch } : panelOptions, explorer, revealExplorer, toolPanel, children: children2 }) }) : /* @__PURE__ */ jsxs59("div", { ref: contentRef, style: { "--explorer-width": `${explorerWidth}px` }, className: `matter-content ${explorerOpen ? "has-explorer" : ""}`, children: [
+            /* @__PURE__ */ jsx66(ThreadOpeningBar, { active: openingActive }),
+            /* @__PURE__ */ jsx66("div", { className: "matter-chat", children: /* @__PURE__ */ jsx66(WorkbenchContext.Provider, { value: true, children: o.emptyWorkspace && mobile && workspaceThreads.length > 0 ? /* @__PURE__ */ jsxs59("div", { className: "matter-workspace-home", children: [
               children2,
-              /* @__PURE__ */ jsx65("section", { className: "matter-workspace-home-list matter-thread-section", "aria-label": translate("workbench.thisWorkspace"), "data-testid": "workspace-home-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
+              /* @__PURE__ */ jsx66("section", { className: "matter-workspace-home-list matter-thread-section", "aria-label": translate("workbench.thisWorkspace"), "data-testid": "workspace-home-threads", children: renderThreadGroups(workspaceThreads, reorderable, void 0, workspacePlace) })
             ] }) : children2 }) }),
-            explorerOpen && /* @__PURE__ */ jsxs58("aside", { className: "matter-explorer", "aria-label": translate("workbench.explorer"), children: [
-              !mobile && /* @__PURE__ */ jsx65(
+            explorerOpen && /* @__PURE__ */ jsxs59("aside", { className: "matter-explorer", "aria-label": translate("workbench.explorer"), children: [
+              !mobile && /* @__PURE__ */ jsx66(
                 "div",
                 {
                   role: "separator",
@@ -21336,40 +21385,40 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                   }
                 }
               ),
-              /* @__PURE__ */ jsxs58("div", { className: "matter-explorer-heading", children: [
+              /* @__PURE__ */ jsxs59("div", { className: "matter-explorer-heading", children: [
                 translate("workbench.explorer"),
-                /* @__PURE__ */ jsx65(
+                /* @__PURE__ */ jsx66(
                   "button",
                   {
                     "aria-label": translate("workbench.closeExplorer"),
                     onClick: () => setExplorerOpen(false),
-                    children: /* @__PURE__ */ jsx65(X11, { "data-icon": "close" })
+                    children: /* @__PURE__ */ jsx66(X11, { "data-icon": "close" })
                   }
                 )
               ] }),
               explorer
             ] })
           ] }) }),
-          splitDrop && /* @__PURE__ */ jsxs58(
+          splitDrop && /* @__PURE__ */ jsxs59(
             "div",
             {
               className: "matter-split-drop",
               "aria-hidden": "true",
               style: { left: splitDrop.box.left, top: splitDrop.box.top, width: splitDrop.box.width, height: splitDrop.box.height },
               children: [
-                /* @__PURE__ */ jsx65("div", { className: "matter-split-drop-zone", "data-side": "left", "data-active": splitDrop.side === "left" || void 0, children: /* @__PURE__ */ jsxs58("span", { children: [
-                  /* @__PURE__ */ jsx65(PanelLeft, {}),
+                /* @__PURE__ */ jsx66("div", { className: "matter-split-drop-zone", "data-side": "left", "data-active": splitDrop.side === "left" || void 0, children: /* @__PURE__ */ jsxs59("span", { children: [
+                  /* @__PURE__ */ jsx66(PanelLeft, {}),
                   translate("workbench.splitDropLeft")
                 ] }) }),
-                /* @__PURE__ */ jsx65("div", { className: "matter-split-drop-zone", "data-side": "right", "data-active": splitDrop.side === "right" || void 0, children: /* @__PURE__ */ jsxs58("span", { children: [
-                  /* @__PURE__ */ jsx65(PanelRight, {}),
+                /* @__PURE__ */ jsx66("div", { className: "matter-split-drop-zone", "data-side": "right", "data-active": splitDrop.side === "right" || void 0, children: /* @__PURE__ */ jsxs59("span", { children: [
+                  /* @__PURE__ */ jsx66(PanelRight, {}),
                   translate("workbench.splitDropRight")
                 ] }) })
               ]
             }
           )
         ] }),
-        dock && /* @__PURE__ */ jsx65(
+        dock && /* @__PURE__ */ jsx66(
           PhoneDock,
           {
             title,
@@ -21391,7 +21440,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             moreAttention: toolsAttention
           }
         ),
-        mobile && (dock || openKeys.length > 0) && /* @__PURE__ */ jsxs58(
+        mobile && (dock || openKeys.length > 0) && /* @__PURE__ */ jsxs59(
           PhoneSheet,
           {
             open: threadsOpen,
@@ -21400,115 +21449,116 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             onClose: () => setThreadsOpen(false),
             footer: dock ? newThread : null,
             children: [
-              dock && openKeys.length > 0 && /* @__PURE__ */ jsxs58("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetTabsOpen, onClick: () => setSheetTabsOpen(!sheetTabsOpen), children: [
-                sheetTabsOpen ? /* @__PURE__ */ jsx65(ChevronDown3, {}) : /* @__PURE__ */ jsx65(ChevronRight5, {}),
-                /* @__PURE__ */ jsx65("span", { children: translate("workbench.openConversations") }),
-                /* @__PURE__ */ jsx65("span", { className: "matter-section-count", children: openKeys.length })
+              dock && openKeys.length > 0 && /* @__PURE__ */ jsxs59("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetTabsOpen, onClick: () => setSheetTabsOpen(!sheetTabsOpen), children: [
+                sheetTabsOpen ? /* @__PURE__ */ jsx66(ChevronDown3, {}) : /* @__PURE__ */ jsx66(ChevronRight5, {}),
+                /* @__PURE__ */ jsx66("span", { children: translate("workbench.openConversations") }),
+                /* @__PURE__ */ jsx66("span", { className: "matter-section-count", children: openKeys.length })
               ] }),
-              threadsOpen && openKeys.length > 0 && (!dock || sheetTabsOpen) && /* @__PURE__ */ jsx65("div", { className: "matter-thread-section", "data-testid": "open-conversations", children: renderThreadGroups(tabStrip, false, o.onCloseTab ? closeTab : void 0) }),
-              dock && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-                /* @__PURE__ */ jsxs58("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetWorkspaceOpen, onClick: () => setSheetWorkspaceOpen(!sheetWorkspaceOpen), children: [
-                  sheetWorkspaceOpen ? /* @__PURE__ */ jsx65(ChevronDown3, {}) : /* @__PURE__ */ jsx65(ChevronRight5, {}),
-                  /* @__PURE__ */ jsx65("span", { className: "matter-sheet-workspace-label", children: workspacePlace ? `${translate("workbench.thisWorkspace")} \xB7 ${workspacePlace}` : translate("workbench.thisWorkspace") }),
-                  /* @__PURE__ */ jsx65("span", { className: "matter-section-count", children: groupThreads(tabs).length })
+              threadsOpen && openKeys.length > 0 && (!dock || sheetTabsOpen) && /* @__PURE__ */ jsx66("div", { className: "matter-thread-section", "data-testid": "open-conversations", children: renderThreadGroups(tabStrip, false, o.onCloseTab ? closeTab : void 0) }),
+              dock && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+                /* @__PURE__ */ jsxs59("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetWorkspaceOpen, onClick: () => setSheetWorkspaceOpen(!sheetWorkspaceOpen), children: [
+                  sheetWorkspaceOpen ? /* @__PURE__ */ jsx66(ChevronDown3, {}) : /* @__PURE__ */ jsx66(ChevronRight5, {}),
+                  /* @__PURE__ */ jsx66("span", { className: "matter-sheet-workspace-label", children: workspacePlace ? `${translate("workbench.thisWorkspace")} \xB7 ${workspacePlace}` : translate("workbench.thisWorkspace") }),
+                  /* @__PURE__ */ jsx66("span", { className: "matter-section-count", children: groupThreads(tabs).length })
                 ] }),
-                sheetWorkspaceOpen && /* @__PURE__ */ jsx65("div", { ref: sheetListRef, className: "matter-thread-section", "data-testid": "sheet-workspace-threads", children: renderThreadGroups(reorderable ? tabs : [...tabs].sort((a, b) => Number(inCurrentGroup(b)) - Number(inCurrentGroup(a)) || attention(a) - attention(b)), reorderable, void 0, workspacePlace) }),
-                o.threads.some((thread) => !tabs.some((tab) => tab.key === thread.key)) && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-                  /* @__PURE__ */ jsxs58("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetRecentsOpen, onClick: () => setSheetRecentsOpen(!sheetRecentsOpen), children: [
-                    sheetRecentsOpen ? /* @__PURE__ */ jsx65(ChevronDown3, {}) : /* @__PURE__ */ jsx65(ChevronRight5, {}),
-                    /* @__PURE__ */ jsx65("span", { children: translate("workbench.recentChats") }),
-                    /* @__PURE__ */ jsx65("span", { className: "matter-section-count", children: groupThreads(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))).length })
+                sheetWorkspaceOpen && /* @__PURE__ */ jsx66("div", { ref: sheetListRef, className: "matter-thread-section", "data-testid": "sheet-workspace-threads", children: renderThreadGroups(reorderable ? tabs : [...tabs].sort((a, b) => Number(inCurrentGroup(b)) - Number(inCurrentGroup(a)) || attention(a) - attention(b)), reorderable, void 0, workspacePlace) }),
+                o.threads.some((thread) => !tabs.some((tab) => tab.key === thread.key)) && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+                  /* @__PURE__ */ jsxs59("button", { type: "button", className: "matter-section-heading matter-sheet-section-heading", "aria-expanded": sheetRecentsOpen, onClick: () => setSheetRecentsOpen(!sheetRecentsOpen), children: [
+                    sheetRecentsOpen ? /* @__PURE__ */ jsx66(ChevronDown3, {}) : /* @__PURE__ */ jsx66(ChevronRight5, {}),
+                    /* @__PURE__ */ jsx66("span", { children: translate("workbench.recentChats") }),
+                    /* @__PURE__ */ jsx66("span", { className: "matter-section-count", children: groupThreads(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))).length })
                   ] }),
-                  sheetRecentsOpen && /* @__PURE__ */ jsx65("div", { className: "matter-thread-section", children: renderThreadGroups(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))) })
+                  sheetRecentsOpen && /* @__PURE__ */ jsx66("div", { className: "matter-thread-section", children: renderThreadGroups(o.threads.filter((thread) => !tabs.some((tab) => tab.key === thread.key))) })
                 ] })
               ] })
             ]
           }
         ),
-        dock && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-          /* @__PURE__ */ jsxs58(
+        dock && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+          /* @__PURE__ */ jsxs59(
             PhoneSheet,
             {
               open: runningOpen,
               label: translate("workbench.runningSheet"),
               title: translate("workbench.runningSheet"),
               onClose: () => setRunningOpen(false),
-              footer: /* @__PURE__ */ jsxs58("button", { type: "button", className: "matter-phone-sheet-all", onClick: () => {
+              footer: /* @__PURE__ */ jsxs59("button", { type: "button", className: "matter-phone-sheet-all", onClick: () => {
                 setRunningOpen(false);
                 setThreadsOpen(true);
               }, children: [
-                /* @__PURE__ */ jsx65(MessagesSquare, { "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx65("span", { children: translate("workbench.allThreads") })
+                /* @__PURE__ */ jsx66(MessagesSquare, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx66("span", { children: translate("workbench.allThreads") })
               ] }),
               children: [
-                /* @__PURE__ */ jsxs58("h3", { children: [
+                /* @__PURE__ */ jsxs59("h3", { children: [
                   translate("workbench.runningNow"),
                   " ",
-                  /* @__PURE__ */ jsx65("span", { className: "matter-section-count", children: runningCount })
+                  /* @__PURE__ */ jsx66("span", { className: "matter-section-count", children: runningCount })
                 ] }),
-                runningCount ? /* @__PURE__ */ jsx65("div", { className: "matter-thread-section", children: renderThreadGroups(runningConversations) }) : /* @__PURE__ */ jsx65("p", { className: "matter-sidebar-hint", children: translate("workbench.noRunningThreads") }),
-                unreadCount > 0 && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-                  /* @__PURE__ */ jsxs58("h3", { children: [
+                runningCount ? /* @__PURE__ */ jsx66("div", { className: "matter-thread-section", children: renderThreadGroups(runningConversations) }) : /* @__PURE__ */ jsx66("p", { className: "matter-sidebar-hint", children: translate("workbench.noRunningThreads") }),
+                unreadCount > 0 && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+                  /* @__PURE__ */ jsxs59("h3", { children: [
                     translate("workbench.finishedUnread"),
                     " ",
-                    /* @__PURE__ */ jsx65("span", { className: "matter-section-count", children: unreadCount })
+                    /* @__PURE__ */ jsx66("span", { className: "matter-section-count", children: unreadCount })
                   ] }),
-                  /* @__PURE__ */ jsx65("div", { className: "matter-thread-section", children: renderThreadGroups(unreadThreads) })
+                  /* @__PURE__ */ jsx66("div", { className: "matter-thread-section", children: renderThreadGroups(unreadThreads) })
                 ] })
               ]
             }
           ),
-          /* @__PURE__ */ jsxs58(
+          /* @__PURE__ */ jsxs59(
             PhoneSheet,
             {
               open: moreOpen,
               label: translate("workbench.moreActions"),
               title,
               onClose: () => setMoreOpen(false),
-              footer: /* @__PURE__ */ jsxs58("nav", { className: "matter-phone-sheet-apps", "aria-label": translate("workbench.app"), children: [
-                openThreadMap && /* @__PURE__ */ jsxs58("button", { type: "button", onClick: () => {
+              footer: /* @__PURE__ */ jsxs59("nav", { className: "matter-phone-sheet-apps", "aria-label": translate("workbench.app"), children: [
+                openThreadMap && /* @__PURE__ */ jsxs59("button", { type: "button", onClick: () => {
                   setMoreOpen(false);
                   openThreadMap();
                 }, children: [
-                  /* @__PURE__ */ jsx65(LayoutDashboard, { "data-icon": "thread-map" }),
-                  /* @__PURE__ */ jsx65("span", { children: translate("workbench.threadMap") })
+                  /* @__PURE__ */ jsx66(LayoutDashboard, { "data-icon": "thread-map" }),
+                  /* @__PURE__ */ jsx66("span", { children: translate("workbench.threadMap") })
                 ] }),
-                /* @__PURE__ */ jsxs58("button", { type: "button", "aria-label": translate("workbench.workspaceAndShortcuts"), onClick: () => setSidebarOpen(true), children: [
-                  /* @__PURE__ */ jsx65(PanelLeft, { "data-icon": "sidebar" }),
-                  /* @__PURE__ */ jsx65("span", { children: translate("workbench.drawerShort") })
+                /* @__PURE__ */ jsxs59("button", { type: "button", "aria-label": translate("workbench.workspaceAndShortcuts"), onClick: () => setSidebarOpen(true), children: [
+                  /* @__PURE__ */ jsx66(PanelLeft, { "data-icon": "sidebar" }),
+                  /* @__PURE__ */ jsx66("span", { children: translate("workbench.drawerShort") })
                 ] }),
-                /* @__PURE__ */ jsxs58("button", { type: "button", onClick: () => history.back(), children: [
-                  /* @__PURE__ */ jsx65(ArrowLeft2, { "data-icon": "back" }),
-                  /* @__PURE__ */ jsx65("span", { children: translate("workbench.goBack") })
+                /* @__PURE__ */ jsxs59("button", { type: "button", onClick: () => history.back(), children: [
+                  /* @__PURE__ */ jsx66(ArrowLeft2, { "data-icon": "back" }),
+                  /* @__PURE__ */ jsx66("span", { children: translate("workbench.goBack") })
                 ] }),
-                /* @__PURE__ */ jsxs58("div", { className: "matter-phone-sheet-settings", children: [
+                /* @__PURE__ */ jsxs59("div", { className: "matter-phone-sheet-settings", children: [
                   settings,
-                  /* @__PURE__ */ jsx65("span", { children: translate("workbench.settings") })
+                  /* @__PURE__ */ jsx66("span", { children: translate("workbench.settings") })
                 ] })
               ] }),
               children: [
-                /* @__PURE__ */ jsx65("div", { className: "matter-phone-sheet-head", "data-sheet-keep": "", children: !o.emptyWorkspace && o.workspacePath ? /* @__PURE__ */ jsx65(PathChip, { path: o.workspacePath, display: homeRelativePath(o.workspacePath), className: "matter-phone-sheet-path" }) : null }),
-                /* @__PURE__ */ jsxs58("div", { className: "matter-phone-sheet-tools", children: [
-                  !o.emptyWorkspace && /* @__PURE__ */ jsxs58("button", { type: "button", onClick: o.onSearch, children: [
-                    /* @__PURE__ */ jsx65(Search2, { "data-icon": "search" }),
-                    /* @__PURE__ */ jsx65("span", { children: translate("workbench.searchConversation") })
+                /* @__PURE__ */ jsx66("div", { className: "matter-phone-sheet-head", "data-sheet-keep": "", children: !o.emptyWorkspace && o.workspacePath ? /* @__PURE__ */ jsx66(PathChip, { path: o.workspacePath, display: homeRelativePath(o.workspacePath), className: "matter-phone-sheet-path" }) : null }),
+                /* @__PURE__ */ jsxs59("div", { className: "matter-phone-sheet-tools", children: [
+                  !o.emptyWorkspace && /* @__PURE__ */ jsxs59("button", { type: "button", onClick: o.onSearch, children: [
+                    /* @__PURE__ */ jsx66(Search2, { "data-icon": "search" }),
+                    /* @__PURE__ */ jsx66("span", { children: translate("workbench.searchConversation") })
                   ] }),
-                  !o.emptyWorkspace && /* @__PURE__ */ jsxs58("button", { type: "button", "aria-pressed": o.favorite, disabled: o.favoriteBusy, onClick: o.onToggleFavorite, children: [
-                    /* @__PURE__ */ jsx65(Star2, { "data-icon": "shortcut", fill: o.favorite ? "currentColor" : "none" }),
-                    /* @__PURE__ */ jsx65("span", { children: o.favorite ? translate("workbench.removeShortcut") : translate("workbench.addShortcut") })
+                  !o.emptyWorkspace && /* @__PURE__ */ jsxs59("button", { type: "button", "aria-pressed": o.favorite, disabled: o.favoriteBusy, onClick: o.onToggleFavorite, children: [
+                    /* @__PURE__ */ jsx66(Star2, { "data-icon": "shortcut", fill: o.favorite ? "currentColor" : "none" }),
+                    /* @__PURE__ */ jsx66("span", { children: o.favorite ? translate("workbench.removeShortcut") : translate("workbench.addShortcut") })
                   ] }),
-                  o.toolPanels?.map((panel) => /* @__PURE__ */ jsxs58("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: () => {
+                  o.toolPanels?.map((panel) => /* @__PURE__ */ jsxs59("button", { type: "button", "aria-label": panel.label, title: panel.tooltip ?? panel.label, "aria-pressed": panel.active, onClick: () => {
                     setMoreOpen(false);
                     panel.onToggle();
                   }, children: [
                     panel.icon,
-                    /* @__PURE__ */ jsx65("span", { children: panel.shortLabel ?? panel.label })
+                    /* @__PURE__ */ jsx66("span", { children: panel.shortLabel ?? panel.label })
                   ] }, panel.id)),
-                  shellNav?.setPhoneHand && /* @__PURE__ */ jsxs58("button", { type: "button", "aria-pressed": leftHanded, onClick: () => shellNav.setPhoneHand?.(leftHanded ? "right" : "left"), children: [
-                    /* @__PURE__ */ jsx65(Hand3, { className: "matter-phone-hand-icon" }),
-                    /* @__PURE__ */ jsx65("span", { children: translate("workbench.leftHanded") })
+                  o.changes && !o.emptyWorkspace ? /* @__PURE__ */ jsx66(ChangesButton, { tile: true, link: o.changes, onOpen: () => setMoreOpen(false) }) : null,
+                  shellNav?.setPhoneHand && /* @__PURE__ */ jsxs59("button", { type: "button", "aria-pressed": leftHanded, onClick: () => shellNav.setPhoneHand?.(leftHanded ? "right" : "left"), children: [
+                    /* @__PURE__ */ jsx66(Hand3, { className: "matter-phone-hand-icon" }),
+                    /* @__PURE__ */ jsx66("span", { children: translate("workbench.leftHanded") })
                   ] }),
-                  /* @__PURE__ */ jsxs58("div", { className: "matter-phone-sheet-host", children: [
+                  /* @__PURE__ */ jsxs59("div", { className: "matter-phone-sheet-host", children: [
                     actions,
                     threadMenu,
                     o.statusActions
@@ -21518,24 +21568,24 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
             }
           )
         ] }),
-        contextMenu && o.renderThreadMenu && /* @__PURE__ */ jsx65(Fragment25, { children: o.renderThreadMenu(contextMenu.thread, {
+        contextMenu && o.renderThreadMenu && /* @__PURE__ */ jsx66(Fragment25, { children: o.renderThreadMenu(contextMenu.thread, {
           x: contextMenu.x,
           y: contextMenu.y,
           returnFocus: contextMenu.returnFocus,
           ...contextMenu.fromTab ? { tab: tabMenuActions(contextMenu.thread) } : {},
           onClose: () => setContextMenu((current) => current?.id === contextMenu.id ? null : current)
         }) }, contextMenu.id),
-        mobile ? /* @__PURE__ */ jsx65(
+        mobile ? /* @__PURE__ */ jsx66(
           PhoneSheet,
           {
             open: bellOpen,
             label: translate("workbench.notifications"),
             title: translate("workbench.notifications"),
             onClose: () => setBellOpen(false),
-            children: /* @__PURE__ */ jsx65("div", { className: "matter-notifications is-sheet", children: notificationList })
+            children: /* @__PURE__ */ jsx66("div", { className: "matter-notifications is-sheet", children: notificationList })
           }
-        ) : bellOpen && /* @__PURE__ */ jsxs58(Fragment26, { children: [
-          /* @__PURE__ */ jsx65(
+        ) : bellOpen && /* @__PURE__ */ jsxs59(Fragment26, { children: [
+          /* @__PURE__ */ jsx66(
             "button",
             {
               className: "matter-popover-scrim",
@@ -21543,7 +21593,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
               onClick: () => setBellOpen(false)
             }
           ),
-          /* @__PURE__ */ jsxs58(
+          /* @__PURE__ */ jsxs59(
             "section",
             {
               className: "matter-notifications",
@@ -21552,14 +21602,14 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                 if (e.key === "Escape") setBellOpen(false);
               },
               children: [
-                /* @__PURE__ */ jsxs58("div", { className: "matter-notifications-heading", children: [
+                /* @__PURE__ */ jsxs59("div", { className: "matter-notifications-heading", children: [
                   translate("workbench.notifications"),
-                  /* @__PURE__ */ jsx65(
+                  /* @__PURE__ */ jsx66(
                     "button",
                     {
                       "aria-label": translate("workbench.closeNotificationPanel"),
                       onClick: () => setBellOpen(false),
-                      children: /* @__PURE__ */ jsx65(X11, { "data-icon": "close" })
+                      children: /* @__PURE__ */ jsx66(X11, { "data-icon": "close" })
                     }
                   )
                 ] }),
@@ -21574,7 +21624,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
 }
 
 // src/components/graph-chat/GraphChatShellLayout.tsx
-import { jsx as jsx66 } from "react/jsx-runtime";
+import { jsx as jsx67 } from "react/jsx-runtime";
 function GraphChatShellRoot({
   children: children2,
   effectiveTheme,
@@ -21582,7 +21632,7 @@ function GraphChatShellRoot({
   themeMode,
   viewportConstrained
 }) {
-  return /* @__PURE__ */ jsx66(
+  return /* @__PURE__ */ jsx67(
     "div",
     {
       className: `thread-ui-shell ${effectiveTheme === "dark" ? "thread-ui-theme-dark dark" : ""} ${viewportConstrained ? "thread-ui-viewport-constrained" : ""} ${viewportConstrained ? "h-[100svh] max-h-[100svh] min-h-0 overflow-hidden overscroll-none" : "min-h-[100svh] overflow-hidden"} bg-[#f6f8fb] text-slate-900 transition-colors duration-200 sm:p-2`,
@@ -21598,7 +21648,7 @@ function GraphChatShellFrame({
   roomsRailCollapsed,
   hideRoomsRail = false
 }) {
-  return /* @__PURE__ */ jsx66(
+  return /* @__PURE__ */ jsx67(
     "div",
     {
       className: `thread-shell-frame relative h-full min-h-0 ${hideRoomsRail ? "is-rail-hidden sm:grid-cols-[minmax(0,1fr)]" : roomsRailCollapsed ? "is-rail-collapsed sm:grid-cols-[56px_minmax(0,1fr)]" : "sm:grid-cols-[264px_minmax(0,1fr)]"}`,
@@ -21613,7 +21663,7 @@ function GraphChatMobileScrim({
   if (!open) {
     return null;
   }
-  return /* @__PURE__ */ jsx66(
+  return /* @__PURE__ */ jsx67(
     "button",
     {
       type: "button",
@@ -21629,7 +21679,7 @@ function GraphChatRoomsRailShell({
   collapsed,
   mobileOpen
 }) {
-  return /* @__PURE__ */ jsx66(
+  return /* @__PURE__ */ jsx67(
     "aside",
     {
       className: `thread-graph-rooms-surface thread-rooms-rail fixed inset-y-0 left-0 z-50 flex min-h-0 min-w-0 w-[min(20rem,calc(100vw-2rem))] flex-col overflow-x-hidden border-r border-slate-200/80 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.18)] transition-transform duration-200 ease-out sm:static sm:z-auto sm:w-auto sm:translate-x-0 sm:rounded-[12px] sm:border sm:shadow-[0_10px_30px_rgba(15,23,42,0.04)] ${mobileOpen ? "translate-x-0" : "pointer-events-none -translate-x-full sm:pointer-events-auto"} ${collapsed ? "thread-ui-rail-collapsed sm:items-center" : ""}`,
@@ -21639,17 +21689,17 @@ function GraphChatRoomsRailShell({
   );
 }
 function GraphChatMainShell({ children: children2 }) {
-  return /* @__PURE__ */ jsx66("main", { className: "thread-shell-main h-full min-h-0 min-w-0 overflow-hidden", children: /* @__PURE__ */ jsx66("div", { className: "thread-main-panel thread-shell-card flex h-full min-h-0 flex-col overflow-hidden bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)] sm:rounded-[12px] sm:border sm:border-slate-200/80", children: children2 }) });
+  return /* @__PURE__ */ jsx67("main", { className: "thread-shell-main h-full min-h-0 min-w-0 overflow-hidden", children: /* @__PURE__ */ jsx67("div", { className: "thread-main-panel thread-shell-card flex h-full min-h-0 flex-col overflow-hidden bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)] sm:rounded-[12px] sm:border sm:border-slate-200/80", children: children2 }) });
 }
 function GraphChatTopbarShell({ children: children2 }) {
-  return /* @__PURE__ */ jsx66("div", { className: "thread-topbar-surface flex shrink-0 flex-col border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)] sm:pt-0", children: children2 });
+  return /* @__PURE__ */ jsx67("div", { className: "thread-topbar-surface flex shrink-0 flex-col border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)] sm:pt-0", children: children2 });
 }
 function GraphChatSplitRegion({ children: children2 }) {
-  return /* @__PURE__ */ jsx66("div", { className: "thread-split-region min-h-0 flex-1 overflow-hidden p-0 sm:p-2", children: children2 });
+  return /* @__PURE__ */ jsx67("div", { className: "thread-split-region min-h-0 flex-1 overflow-hidden p-0 sm:p-2", children: children2 });
 }
 
 // src/components/ThreadWorkspaceLayout.tsx
-import { Fragment as Fragment27, jsx as jsx67, jsxs as jsxs59 } from "react/jsx-runtime";
+import { Fragment as Fragment27, jsx as jsx68, jsxs as jsxs60 } from "react/jsx-runtime";
 var THEME_MODE_OPTIONS = [
   { value: "system", get label() {
     return translate("files.followSystem");
@@ -21718,22 +21768,22 @@ function ThreadCard({
   }
   const openThread = () => onOpenThread(thread.id);
   const cardClassName = `thread-graph-room-card group flex w-full items-center gap-3 rounded-xl border text-left transition ${isCurrentThread ? "is-active" : ""} ${collapsed ? "justify-center px-2 py-2" : "px-3 py-2.5"}`;
-  const cardContent = /* @__PURE__ */ jsxs59(Fragment27, { children: [
-    /* @__PURE__ */ jsx67(
+  const cardContent = /* @__PURE__ */ jsxs60(Fragment27, { children: [
+    /* @__PURE__ */ jsx68(
       "div",
       {
         "data-thread-status": thread.status,
         className: `thread-graph-room-card-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isCurrentThread ? "is-active" : ""}`,
-        children: thread.status === "running" ? /* @__PURE__ */ jsx67(LoaderCircle, { className: "thread-room-running h-4 w-4", "aria-label": translate("files.running") }) : thread.status === "failed" ? /* @__PURE__ */ jsx67(CircleAlert, { className: "h-4 w-4", "aria-label": translate("files.failed") }) : /* @__PURE__ */ jsx67(MessageSquare3, { className: "h-4 w-4" })
+        children: thread.status === "running" ? /* @__PURE__ */ jsx68(LoaderCircle, { className: "thread-room-running h-4 w-4", "aria-label": translate("files.running") }) : thread.status === "failed" ? /* @__PURE__ */ jsx68(CircleAlert, { className: "h-4 w-4", "aria-label": translate("files.failed") }) : /* @__PURE__ */ jsx68(MessageSquare3, { className: "h-4 w-4" })
       }
     ),
-    /* @__PURE__ */ jsxs59(
+    /* @__PURE__ */ jsxs60(
       "div",
       {
         className: `min-w-0 flex-1 ${collapsed ? "thread-desktop-collapsed-hidden" : ""}`,
         children: [
-          /* @__PURE__ */ jsxs59("div", { className: "flex min-w-0 items-center gap-1", children: [
-            /* @__PURE__ */ jsx67(
+          /* @__PURE__ */ jsxs60("div", { className: "flex min-w-0 items-center gap-1", children: [
+            /* @__PURE__ */ jsx68(
               "p",
               {
                 className: "thread-graph-room-card-title min-w-0 flex-1 truncate text-sm font-medium",
@@ -21741,7 +21791,7 @@ function ThreadCard({
                 children: thread.title
               }
             ),
-            onBeginRenameThread && !collapsed ? /* @__PURE__ */ jsx67(
+            onBeginRenameThread && !collapsed ? /* @__PURE__ */ jsx68(
               "button",
               {
                 type: "button",
@@ -21753,10 +21803,10 @@ function ThreadCard({
                 "aria-label": translate("files.renameThread", { value1: thread.title }),
                 title: translate("files.renameThread_1ebf84"),
                 className: "thread-card-quiet-button inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition",
-                children: /* @__PURE__ */ jsx67(Pencil3, { className: "h-3 w-3" })
+                children: /* @__PURE__ */ jsx68(Pencil3, { className: "h-3 w-3" })
               }
             ) : null,
-            showSessionCopyButton && thread.providerSessionId ? /* @__PURE__ */ jsx67(
+            showSessionCopyButton && thread.providerSessionId ? /* @__PURE__ */ jsx68(
               "button",
               {
                 type: "button",
@@ -21768,27 +21818,27 @@ function ThreadCard({
                   void handleCopySessionId();
                 },
                 className: "thread-card-quiet-button thread-card-session-copy-button inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition",
-                children: copyState === "copied" ? /* @__PURE__ */ jsx67(Check3, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx67(Copy, { className: "h-3.5 w-3.5" })
+                children: copyState === "copied" ? /* @__PURE__ */ jsx68(Check3, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx68(Copy, { className: "h-3.5 w-3.5" })
               }
             ) : null
           ] }),
-          /* @__PURE__ */ jsxs59("div", { className: "mt-1 flex min-w-0 items-center gap-2", children: [
-            roomMetaLabel ? /* @__PURE__ */ jsx67(
+          /* @__PURE__ */ jsxs60("div", { className: "mt-1 flex min-w-0 items-center gap-2", children: [
+            roomMetaLabel ? /* @__PURE__ */ jsx68(
               "p",
               {
                 className: "thread-graph-room-card-meta min-w-0 flex-1 truncate text-[11px] text-[var(--theme-fg-muted)]",
                 title: roomMetaLabel,
                 children: roomMetaLabel
               }
-            ) : /* @__PURE__ */ jsx67("span", { className: "min-w-0 flex-1", "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx67(
+            ) : /* @__PURE__ */ jsx68("span", { className: "min-w-0 flex-1", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx68(
               "span",
               {
                 className: `shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] uppercase tracking-normal ${threadStatusClassName(thread.status)}`,
                 children: threadStatusLabel(thread.status)
               }
             ),
-            /* @__PURE__ */ jsx67(
+            /* @__PURE__ */ jsx68(
               "time",
               {
                 className: "shrink-0 text-[11px] text-[var(--theme-fg-muted)]",
@@ -21800,7 +21850,7 @@ function ThreadCard({
         ]
       }
     ),
-    showDeleteButton && onDeleteThread && !collapsed ? /* @__PURE__ */ jsx67(
+    showDeleteButton && onDeleteThread && !collapsed ? /* @__PURE__ */ jsx68(
       "button",
       {
         type: "button",
@@ -21812,7 +21862,7 @@ function ThreadCard({
         "aria-label": translate("files.deleteThread", { value1: thread.title }),
         className: "thread-card-danger-button shrink-0 rounded-full p-1 transition",
         title: translate("files.deleteThread_d6d95f"),
-        children: /* @__PURE__ */ jsx67(Trash23, { className: "h-3.5 w-3.5" })
+        children: /* @__PURE__ */ jsx68(Trash23, { className: "h-3.5 w-3.5" })
       }
     ) : null
   ] });
@@ -21822,20 +21872,20 @@ function ThreadCard({
     children: cardContent,
     className: cardClassName,
     onClick: openThread
-  }) : href ? /* @__PURE__ */ jsx67("a", { href, onClick: (event) => {
+  }) : href ? /* @__PURE__ */ jsx68("a", { href, onClick: (event) => {
     event.preventDefault();
     openThread();
-  }, className: cardClassName, children: cardContent }) : /* @__PURE__ */ jsx67("div", { role: "link", tabIndex: 0, onClick: openThread, onKeyDown: (event) => {
+  }, className: cardClassName, children: cardContent }) : /* @__PURE__ */ jsx68("div", { role: "link", tabIndex: 0, onClick: openThread, onKeyDown: (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       openThread();
     }
   }, className: cardClassName, children: cardContent });
-  return collapsed ? /* @__PURE__ */ jsxs59(Tooltip, { delayDuration: 180, children: [
-    /* @__PURE__ */ jsx67(TooltipTrigger, { asChild: true, children: card }),
-    /* @__PURE__ */ jsxs59(TooltipContent, { side: "right", sideOffset: 10, collisionPadding: 12, className: "thread-room-tooltip", children: [
-      /* @__PURE__ */ jsx67("span", { className: "block font-medium", children: thread.title }),
-      /* @__PURE__ */ jsx67("span", { className: "mt-1 block text-[11px] opacity-70", children: threadStatusLabel(thread.status) })
+  return collapsed ? /* @__PURE__ */ jsxs60(Tooltip, { delayDuration: 180, children: [
+    /* @__PURE__ */ jsx68(TooltipTrigger, { asChild: true, children: card }),
+    /* @__PURE__ */ jsxs60(TooltipContent, { side: "right", sideOffset: 10, collisionPadding: 12, className: "thread-room-tooltip", children: [
+      /* @__PURE__ */ jsx68("span", { className: "block font-medium", children: thread.title }),
+      /* @__PURE__ */ jsx68("span", { className: "mt-1 block text-[11px] opacity-70", children: threadStatusLabel(thread.status) })
     ] })
   ] }) : card;
 }
@@ -21857,7 +21907,7 @@ function ThreadCards({
 }) {
   const { locale: i18nLocale } = useI18n();
   const containerClassName = scrollable ? `min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain pr-1 ${maxHeightClassName}` : "";
-  return /* @__PURE__ */ jsx67("div", { className: containerClassName, children: /* @__PURE__ */ jsx67("div", { className: "min-w-0 space-y-1", children: threads.map((thread) => /* @__PURE__ */ jsx67(
+  return /* @__PURE__ */ jsx68("div", { className: containerClassName, children: /* @__PURE__ */ jsx68("div", { className: "min-w-0 space-y-1", children: threads.map((thread) => /* @__PURE__ */ jsx68(
     ThreadCard,
     {
       thread,
@@ -22132,14 +22182,14 @@ function ThreadWorkspaceLayout({
     }
   }
   function renderNewThreadDialogButton(className, compact = false) {
-    const content = compact ? /* @__PURE__ */ jsxs59(Fragment27, { children: [
-      /* @__PURE__ */ jsx67(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
-      /* @__PURE__ */ jsx67("span", { className: "sr-only", children: newThreadLabel })
-    ] }) : /* @__PURE__ */ jsxs59(Fragment27, { children: [
-      /* @__PURE__ */ jsx67(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
-      /* @__PURE__ */ jsx67("span", { children: newThreadLabel })
+    const content = compact ? /* @__PURE__ */ jsxs60(Fragment27, { children: [
+      /* @__PURE__ */ jsx68(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
+      /* @__PURE__ */ jsx68("span", { className: "sr-only", children: newThreadLabel })
+    ] }) : /* @__PURE__ */ jsxs60(Fragment27, { children: [
+      /* @__PURE__ */ jsx68(Plus, { "data-icon": "new-thread", className: "h-4 w-4" }),
+      /* @__PURE__ */ jsx68("span", { children: newThreadLabel })
     ] });
-    return /* @__PURE__ */ jsx67(
+    return /* @__PURE__ */ jsx68(
       "button",
       {
         type: "button",
@@ -22163,14 +22213,14 @@ function ThreadWorkspaceLayout({
   }
   function renderNewThreadDialog() {
     if (onOpenNewThread) return null;
-    return /* @__PURE__ */ jsx67(
+    return /* @__PURE__ */ jsx68(
       Dialog,
       {
         open: createThreadDialogOpen,
         onOpenChange: (open) => {
           if (!creatingThread) setCreateThreadDialogOpen(open);
         },
-        children: /* @__PURE__ */ jsx67(
+        children: /* @__PURE__ */ jsx68(
           DialogContent,
           {
             id: createThreadDialogId,
@@ -22184,20 +22234,20 @@ function ThreadWorkspaceLayout({
             "data-theme-effective": effectiveTheme,
             "data-theme-mode": themeMode,
             className: "thread-graph-create-thread-dialog thread-graph-dialog max-h-[min(86vh,42rem)] overflow-hidden p-4 sm:max-w-[34rem]",
-            children: renderNewThreadDialogContent ? /* @__PURE__ */ jsxs59(Fragment27, { children: [
-              /* @__PURE__ */ jsx67(DialogTitle, { className: "sr-only", children: translate("files.createNewChat") }),
+            children: renderNewThreadDialogContent ? /* @__PURE__ */ jsxs60(Fragment27, { children: [
+              /* @__PURE__ */ jsx68(DialogTitle, { className: "sr-only", children: translate("files.createNewChat") }),
               renderNewThreadDialogContent({
                 close: closeCreateThreadDialog,
                 closeNavigation: closeNavigationSurfaces,
                 currentWorkspaceId
               })
-            ] }) : /* @__PURE__ */ jsxs59(Fragment27, { children: [
-              /* @__PURE__ */ jsxs59(DialogHeader, { children: [
-                /* @__PURE__ */ jsx67(DialogTitle, { children: translate("files.createNewChat") }),
-                /* @__PURE__ */ jsx67(DialogDescription, { children: translate("files.nameTheRoomSoItIsEasy") })
+            ] }) : /* @__PURE__ */ jsxs60(Fragment27, { children: [
+              /* @__PURE__ */ jsxs60(DialogHeader, { children: [
+                /* @__PURE__ */ jsx68(DialogTitle, { children: translate("files.createNewChat") }),
+                /* @__PURE__ */ jsx68(DialogDescription, { children: translate("files.nameTheRoomSoItIsEasy") })
               ] }),
-              /* @__PURE__ */ jsxs59("div", { className: "grid gap-3", children: [
-                /* @__PURE__ */ jsx67(
+              /* @__PURE__ */ jsxs60("div", { className: "grid gap-3", children: [
+                /* @__PURE__ */ jsx68(
                   "input",
                   {
                     id: "thread-graph-create-thread-title",
@@ -22216,7 +22266,7 @@ function ThreadWorkspaceLayout({
                     className: "thread-graph-create-thread-input h-10 rounded-md border px-3 text-sm outline-none transition"
                   }
                 ),
-                /* @__PURE__ */ jsx67(
+                /* @__PURE__ */ jsx68(
                   "button",
                   {
                     type: "button",
@@ -22242,9 +22292,9 @@ function ThreadWorkspaceLayout({
       ...settingsSections ?? (globalSettingsContent ? [{ id: "preferences", label: translate("files.preferences"), content: globalSettingsContent }] : [])
     ];
     const railAccount = Boolean(renderRailSettings);
-    return /* @__PURE__ */ jsxs59(Fragment27, { children: [
+    return /* @__PURE__ */ jsxs60(Fragment27, { children: [
       railAccount ? renderRailSettings?.(() => changeSettingsOpen(true)) : null,
-      /* @__PURE__ */ jsx67(
+      /* @__PURE__ */ jsx68(
         SettingsDialog,
         {
           open: settingsOpen,
@@ -22256,28 +22306,28 @@ function ThreadWorkspaceLayout({
           effectiveTheme,
           contentProps: { "data-testid": "settings-dialog" },
           sections,
-          trigger: railAccount ? void 0 : /* @__PURE__ */ jsx67(
+          trigger: railAccount ? void 0 : /* @__PURE__ */ jsx68(
             "button",
             {
               type: "button",
               "aria-label": translate("files.openSettings"),
               title: translate("files.settings"),
               className: "thread-icon-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
-              children: /* @__PURE__ */ jsx67(Settings, { "data-icon": "settings", className: "h-4 w-4" })
+              children: /* @__PURE__ */ jsx68(Settings, { "data-icon": "settings", className: "h-4 w-4" })
             }
           ),
           title: settingsTitle,
           description: settingsDescription,
-          extraContent: settingsSections && settingsExtraContent ? settingsExtraContent(() => changeSettingsOpen(false)) : canUpdateThemeMode && !settingsSections ? /* @__PURE__ */ jsx67("div", { className: "thread-graph-settings-card rounded-lg border p-3", children: /* @__PURE__ */ jsxs59("div", { className: "flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between", children: [
-            /* @__PURE__ */ jsxs59("div", { className: "min-w-0", children: [
-              /* @__PURE__ */ jsx67("p", { className: "font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
-              /* @__PURE__ */ jsxs59("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
+          extraContent: settingsSections && settingsExtraContent ? settingsExtraContent(() => changeSettingsOpen(false)) : canUpdateThemeMode && !settingsSections ? /* @__PURE__ */ jsx68("div", { className: "thread-graph-settings-card rounded-lg border p-3", children: /* @__PURE__ */ jsxs60("div", { className: "flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between", children: [
+            /* @__PURE__ */ jsxs60("div", { className: "min-w-0", children: [
+              /* @__PURE__ */ jsx68("p", { className: "font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
+              /* @__PURE__ */ jsxs60("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
                 translate("files.currentTheme"),
                 " ",
                 effectiveTheme
               ] })
             ] }),
-            /* @__PURE__ */ jsx67(
+            /* @__PURE__ */ jsx68(
               "div",
               {
                 className: "thread-graph-theme-mode-group grid grid-cols-3 gap-1 rounded-lg border p-1",
@@ -22286,7 +22336,7 @@ function ThreadWorkspaceLayout({
                 children: THEME_MODE_OPTIONS.map((option) => {
                   const Icon = option.icon;
                   const isSelected = themeMode === option.value;
-                  return /* @__PURE__ */ jsxs59(
+                  return /* @__PURE__ */ jsxs60(
                     "button",
                     {
                       type: "button",
@@ -22296,8 +22346,8 @@ function ThreadWorkspaceLayout({
                       onClick: () => setThemeMode?.(option.value),
                       className: `thread-graph-theme-mode-button inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition ${isSelected ? "is-selected" : ""}`,
                       children: [
-                        /* @__PURE__ */ jsx67(Icon, { className: "h-3.5 w-3.5" }),
-                        /* @__PURE__ */ jsx67("span", { className: "truncate", children: option.label })
+                        /* @__PURE__ */ jsx68(Icon, { className: "h-3.5 w-3.5" }),
+                        /* @__PURE__ */ jsx68("span", { className: "truncate", children: option.label })
                       ]
                     },
                     option.value
@@ -22311,22 +22361,22 @@ function ThreadWorkspaceLayout({
     ] });
   }
   function renderRoomsRailContent(collapsed = false) {
-    return /* @__PURE__ */ jsx67("div", { className: "flex min-h-0 flex-1 flex-col", children: /* @__PURE__ */ jsxs59("section", { className: "flex min-h-0 flex-1 flex-col", children: [
-      /* @__PURE__ */ jsxs59(
+    return /* @__PURE__ */ jsx68("div", { className: "flex min-h-0 flex-1 flex-col", children: /* @__PURE__ */ jsxs60("section", { className: "flex min-h-0 flex-1 flex-col", children: [
+      /* @__PURE__ */ jsxs60(
         "div",
         {
           className: `mb-3 flex items-center gap-2 px-2 text-xs font-medium tracking-normal text-[var(--theme-fg-muted)] ${collapsed ? "justify-center" : ""}`,
           children: [
-            /* @__PURE__ */ jsx67(Rows3, { className: "h-3.5 w-3.5" }),
-            /* @__PURE__ */ jsx67("span", { className: collapsed ? "sr-only" : "", children: translate("files.rooms") }),
-            error ? /* @__PURE__ */ jsx67(ErrorMark, { message: error }) : null,
-            !collapsed && loading ? /* @__PURE__ */ jsx67("span", { className: "ml-auto text-xs text-[var(--theme-fg-muted)]", children: translate("files.refreshing") }) : null
+            /* @__PURE__ */ jsx68(Rows3, { className: "h-3.5 w-3.5" }),
+            /* @__PURE__ */ jsx68("span", { className: collapsed ? "sr-only" : "", children: translate("files.rooms") }),
+            error ? /* @__PURE__ */ jsx68(ErrorMark, { message: error }) : null,
+            !collapsed && loading ? /* @__PURE__ */ jsx68("span", { className: "ml-auto text-xs text-[var(--theme-fg-muted)]", children: translate("files.refreshing") }) : null
           ]
         }
       ),
-      /* @__PURE__ */ jsxs59("div", { className: "min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-1", children: [
-        !error && visibleThreads.length === 0 && !loading ? /* @__PURE__ */ jsx67("div", { className: "rounded-xl border border-dashed border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-6 text-sm text-[var(--theme-fg-muted)]", children: translate("files.noThreadsAvailableInThisView") }) : null,
-        visibleThreads.length > 0 ? /* @__PURE__ */ jsx67(
+      /* @__PURE__ */ jsxs60("div", { className: "min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-1", children: [
+        !error && visibleThreads.length === 0 && !loading ? /* @__PURE__ */ jsx68("div", { className: "rounded-xl border border-dashed border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-6 text-sm text-[var(--theme-fg-muted)]", children: translate("files.noThreadsAvailableInThisView") }) : null,
+        visibleThreads.length > 0 ? /* @__PURE__ */ jsx68(
           ThreadCards,
           {
             threads: visibleThreads,
@@ -22347,8 +22397,8 @@ function ThreadWorkspaceLayout({
   }
   function renderWorkspacePanel() {
     if (workspaceContent) {
-      return /* @__PURE__ */ jsxs59("div", { className: "thread-workspace-panel relative flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
-        /* @__PURE__ */ jsx67(
+      return /* @__PURE__ */ jsxs60("div", { className: "thread-workspace-panel relative flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
+        /* @__PURE__ */ jsx68(
           "button",
           {
             type: "button",
@@ -22356,22 +22406,22 @@ function ThreadWorkspaceLayout({
             className: "thread-workspace-collapse-tab thread-desktop-only-inline-flex",
             title: translate("files.collapseWorkspace"),
             "aria-label": translate("files.collapseWorkspace"),
-            children: /* @__PURE__ */ jsx67(ChevronsRight, { className: "h-4 w-4" })
+            children: /* @__PURE__ */ jsx68(ChevronsRight, { className: "h-4 w-4" })
           }
         ),
-        workspaceActions ? /* @__PURE__ */ jsx67("div", { className: "pointer-events-none absolute right-12 top-2 z-20 flex items-center gap-1", children: /* @__PURE__ */ jsx67("div", { className: "pointer-events-auto", children: workspaceActions }) }) : null,
-        /* @__PURE__ */ jsx67("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent })
+        workspaceActions ? /* @__PURE__ */ jsx68("div", { className: "pointer-events-none absolute right-12 top-2 z-20 flex items-center gap-1", children: /* @__PURE__ */ jsx68("div", { className: "pointer-events-auto", children: workspaceActions }) }) : null,
+        /* @__PURE__ */ jsx68("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent })
       ] });
     }
-    return /* @__PURE__ */ jsxs59("div", { className: "thread-workspace-panel flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
-      /* @__PURE__ */ jsxs59("div", { className: "thread-workspace-panel-header flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 sm:h-[60px] sm:px-4", children: [
-        /* @__PURE__ */ jsxs59("div", { className: "min-w-0", children: [
-          /* @__PURE__ */ jsx67("p", { className: "truncate text-base font-semibold text-[var(--theme-fg)] sm:text-[18px]", children: workspaceTitle }),
-          /* @__PURE__ */ jsx67("p", { className: "truncate text-xs text-[var(--theme-fg-muted)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.currentContext") })
+    return /* @__PURE__ */ jsxs60("div", { className: "thread-workspace-panel flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border", children: [
+      /* @__PURE__ */ jsxs60("div", { className: "thread-workspace-panel-header flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--theme-border)] px-3 sm:h-[60px] sm:px-4", children: [
+        /* @__PURE__ */ jsxs60("div", { className: "min-w-0", children: [
+          /* @__PURE__ */ jsx68("p", { className: "truncate text-base font-semibold text-[var(--theme-fg)] sm:text-[18px]", children: workspaceTitle }),
+          /* @__PURE__ */ jsx68("p", { className: "truncate text-xs text-[var(--theme-fg-muted)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.currentContext") })
         ] }),
-        /* @__PURE__ */ jsxs59("div", { className: "flex shrink-0 items-center gap-1", children: [
+        /* @__PURE__ */ jsxs60("div", { className: "flex shrink-0 items-center gap-1", children: [
           workspaceActions,
-          /* @__PURE__ */ jsx67(
+          /* @__PURE__ */ jsx68(
             "button",
             {
               type: "button",
@@ -22379,19 +22429,19 @@ function ThreadWorkspaceLayout({
               className: "thread-workspace-small-toggle thread-desktop-only-inline-flex",
               title: translate("files.collapseWorkspace"),
               "aria-label": translate("files.collapseWorkspace"),
-              children: /* @__PURE__ */ jsx67(ChevronsRight, { className: "h-4 w-4" })
+              children: /* @__PURE__ */ jsx68(ChevronsRight, { className: "h-4 w-4" })
             }
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsx67("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent ?? /* @__PURE__ */ jsxs59("div", { className: "grid h-full min-h-0 gap-3 overflow-y-auto p-3 text-sm text-[var(--theme-fg-soft)]", children: [
-        /* @__PURE__ */ jsxs59("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
-          /* @__PURE__ */ jsx67("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.runtime") }),
-          /* @__PURE__ */ jsx67("p", { className: "mt-2 text-[var(--theme-fg)]", children: status3?.state ?? translate("files.unknown") })
+      /* @__PURE__ */ jsx68("div", { className: "min-h-0 flex-1 overflow-hidden", children: workspaceContent ?? /* @__PURE__ */ jsxs60("div", { className: "grid h-full min-h-0 gap-3 overflow-y-auto p-3 text-sm text-[var(--theme-fg-soft)]", children: [
+        /* @__PURE__ */ jsxs60("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
+          /* @__PURE__ */ jsx68("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.runtime") }),
+          /* @__PURE__ */ jsx68("p", { className: "mt-2 text-[var(--theme-fg)]", children: status3?.state ?? translate("files.unknown") })
         ] }),
-        /* @__PURE__ */ jsxs59("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
-          /* @__PURE__ */ jsx67("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.workspace") }),
-          /* @__PURE__ */ jsx67("p", { className: "mt-2 break-words text-[var(--theme-fg)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.allThreads") })
+        /* @__PURE__ */ jsxs60("div", { className: "thread-workspace-card rounded-lg border p-3", children: [
+          /* @__PURE__ */ jsx68("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: translate("files.workspace") }),
+          /* @__PURE__ */ jsx68("p", { className: "mt-2 break-words text-[var(--theme-fg)]", children: currentWorkspaceLabel ?? currentWorkspaceId ?? translate("files.allThreads") })
         ] })
       ] }) })
     ] });
@@ -22403,7 +22453,7 @@ function ThreadWorkspaceLayout({
   const canReturnToWorkspace = Boolean(
     !restrictedNavigation && (workspaceReturnHref || onWorkspaceReturn)
   );
-  const workspaceReturnControl = canReturnToWorkspace ? /* @__PURE__ */ jsx67(
+  const workspaceReturnControl = canReturnToWorkspace ? /* @__PURE__ */ jsx68(
     "a",
     {
       href: workspaceReturnHref ?? "#",
@@ -22416,12 +22466,12 @@ function ThreadWorkspaceLayout({
       className: "thread-icon-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
       title: translate("files.backToWorkspace"),
       "aria-label": translate("files.backToWorkspace"),
-      children: /* @__PURE__ */ jsx67(ArrowLeft3, { className: "h-4 w-4" })
+      children: /* @__PURE__ */ jsx68(ArrowLeft3, { className: "h-4 w-4" })
     }
   ) : null;
   if (workbench) {
-    return /* @__PURE__ */ jsxs59(GraphChatShellRoot, { effectiveTheme, layoutMode, themeMode, viewportConstrained, children: [
-      /* @__PURE__ */ jsx67(
+    return /* @__PURE__ */ jsxs60(GraphChatShellRoot, { effectiveTheme, layoutMode, themeMode, viewportConstrained, children: [
+      /* @__PURE__ */ jsx68(
         MatterWorkbench,
         {
           options: workbench,
@@ -22439,11 +22489,11 @@ function ThreadWorkspaceLayout({
         }
       ),
       renderNewThreadDialog(),
-      /* @__PURE__ */ jsx67(RenameDialog, { open: editingThreadId !== null, title: translate("files.renameThread_c51d25"), label: translate("files.threadTitle"), value: draftTitle, busy: renamingThreadId !== null, onChange: setDraftTitle, onCancel: cancelRenameThread, onSubmit: () => editingThreadId ? handleRenameThread(editingThreadId) : void 0 })
+      /* @__PURE__ */ jsx68(RenameDialog, { open: editingThreadId !== null, title: translate("files.renameThread_c51d25"), label: translate("files.threadTitle"), value: draftTitle, busy: renamingThreadId !== null, onChange: setDraftTitle, onCancel: cancelRenameThread, onSubmit: () => editingThreadId ? handleRenameThread(editingThreadId) : void 0 })
     ] });
   }
-  return /* @__PURE__ */ jsxs59(Fragment27, { children: [
-    /* @__PURE__ */ jsxs59(
+  return /* @__PURE__ */ jsxs60(Fragment27, { children: [
+    /* @__PURE__ */ jsxs60(
       GraphChatShellRoot,
       {
         effectiveTheme,
@@ -22451,9 +22501,9 @@ function ThreadWorkspaceLayout({
         themeMode,
         viewportConstrained,
         children: [
-          /* @__PURE__ */ jsx67(GraphChatTopbarShell, { children: /* @__PURE__ */ jsx67("div", { className: "thread-topbar-row flex min-h-12 items-center px-3 py-1.5 sm:min-h-12 sm:px-4", children: /* @__PURE__ */ jsxs59("div", { className: "flex w-full items-center justify-between gap-3 sm:gap-4", children: [
-            /* @__PURE__ */ jsxs59("div", { className: "flex min-w-0 flex-1 items-center gap-2", children: [
-              !hideRoomsRail ? renderMobileTopbarControls ? /* @__PURE__ */ jsx67(
+          /* @__PURE__ */ jsx68(GraphChatTopbarShell, { children: /* @__PURE__ */ jsx68("div", { className: "thread-topbar-row flex min-h-12 items-center px-3 py-1.5 sm:min-h-12 sm:px-4", children: /* @__PURE__ */ jsxs60("div", { className: "flex w-full items-center justify-between gap-3 sm:gap-4", children: [
+            /* @__PURE__ */ jsxs60("div", { className: "flex min-w-0 flex-1 items-center gap-2", children: [
+              !hideRoomsRail ? renderMobileTopbarControls ? /* @__PURE__ */ jsx68(
                 "button",
                 {
                   type: "button",
@@ -22462,12 +22512,12 @@ function ThreadWorkspaceLayout({
                   "aria-expanded": mobileRoomsOpen,
                   onClick: () => setMobileRoomsOpen(true),
                   className: "thread-icon-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
-                  children: /* @__PURE__ */ jsx67(PanelLeftOpen, { className: "h-4 w-4" })
+                  children: /* @__PURE__ */ jsx68(PanelLeftOpen, { className: "h-4 w-4" })
                 }
               ) : renderSettingsDialog() : null,
               workspaceReturnControl,
-              /* @__PURE__ */ jsxs59("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx67(
+              /* @__PURE__ */ jsxs60("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx68(
                   "h1",
                   {
                     className: "min-w-0 truncate text-sm font-semibold leading-tight text-[var(--theme-fg)] sm:text-base",
@@ -22475,8 +22525,8 @@ function ThreadWorkspaceLayout({
                     children: currentThreadLabel ?? translate("files.sharedWorkspace")
                   }
                 ),
-                /* @__PURE__ */ jsxs59("div", { className: "relative mt-0.5 flex min-w-0 items-center gap-1.5", children: [
-                  /* @__PURE__ */ jsxs59(
+                /* @__PURE__ */ jsxs60("div", { className: "relative mt-0.5 flex min-w-0 items-center gap-1.5", children: [
+                  /* @__PURE__ */ jsxs60(
                     "button",
                     {
                       type: "button",
@@ -22488,20 +22538,20 @@ function ThreadWorkspaceLayout({
                       className: "thread-topbar-meta-row flex min-w-0 max-w-full items-center gap-1 text-left text-[11px] leading-none sm:text-xs",
                       title: translate("files.sessionAndUsage"),
                       children: [
-                        /* @__PURE__ */ jsx67("span", { className: "shrink-0 font-medium text-[var(--theme-fg-soft)]", children: topbarHarnessLabel }),
-                        /* @__PURE__ */ jsx67("span", { "aria-hidden": "true", className: "shrink-0", children: "\xB7" }),
-                        /* @__PURE__ */ jsx67("span", { className: "truncate", children: topbarWorkspaceLabel })
+                        /* @__PURE__ */ jsx68("span", { className: "shrink-0 font-medium text-[var(--theme-fg-soft)]", children: topbarHarnessLabel }),
+                        /* @__PURE__ */ jsx68("span", { "aria-hidden": "true", className: "shrink-0", children: "\xB7" }),
+                        /* @__PURE__ */ jsx68("span", { className: "truncate", children: topbarWorkspaceLabel })
                       ]
                     }
                   ),
-                  topbarDetailsOpen ? /* @__PURE__ */ jsxs59(
+                  topbarDetailsOpen ? /* @__PURE__ */ jsxs60(
                     "div",
                     {
                       className: "thread-topbar-details-popover absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[min(28rem,calc(100vw-1.5rem))] rounded-lg border p-2.5 shadow-lg",
                       role: "dialog",
                       "aria-label": translate("files.sessionAndUsage"),
                       children: [
-                        /* @__PURE__ */ jsxs59(
+                        /* @__PURE__ */ jsxs60(
                           "button",
                           {
                             type: "button",
@@ -22516,19 +22566,19 @@ function ThreadWorkspaceLayout({
                             className: "thread-topbar-meta-row flex min-w-0 max-w-full items-center gap-2 text-left text-xs leading-5",
                             title: translate("files.copySessionID"),
                             children: [
-                              /* @__PURE__ */ jsx67("span", { className: "w-14 shrink-0", children: translate("files.session") }),
-                              /* @__PURE__ */ jsx67("span", { className: "min-w-0 break-all font-mono", children: topbarSessionLabel })
+                              /* @__PURE__ */ jsx68("span", { className: "w-14 shrink-0", children: translate("files.session") }),
+                              /* @__PURE__ */ jsx68("span", { className: "min-w-0 break-all font-mono", children: topbarSessionLabel })
                             ]
                           }
                         ),
-                        /* @__PURE__ */ jsxs59(
+                        /* @__PURE__ */ jsxs60(
                           "div",
                           {
                             className: "thread-topbar-meta-row mt-1 flex min-w-0 max-w-full items-start gap-2 text-xs leading-5",
                             title: translate("files.sessionTokenUsageAndEstimatedCost"),
                             children: [
-                              /* @__PURE__ */ jsx67("span", { className: "w-14 shrink-0", children: translate("files.usage") }),
-                              /* @__PURE__ */ jsx67("span", { className: "min-w-0 whitespace-normal break-words font-mono", children: topbarUsageLabel })
+                              /* @__PURE__ */ jsx68("span", { className: "w-14 shrink-0", children: translate("files.usage") }),
+                              /* @__PURE__ */ jsx68("span", { className: "min-w-0 whitespace-normal break-words font-mono", children: topbarUsageLabel })
                             ]
                           }
                         )
@@ -22538,13 +22588,13 @@ function ThreadWorkspaceLayout({
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ jsxs59("div", { className: "relative z-[1] inline-flex shrink-0 items-center gap-2", children: [
-              threadActionsButton || topbarActions ? /* @__PURE__ */ jsxs59("div", { className: "thread-graph-topbar-actions thread-desktop-only-inline-flex items-center rounded-lg border p-0.5 shadow-none", children: [
+            /* @__PURE__ */ jsxs60("div", { className: "relative z-[1] inline-flex shrink-0 items-center gap-2", children: [
+              threadActionsButton || topbarActions ? /* @__PURE__ */ jsxs60("div", { className: "thread-graph-topbar-actions thread-desktop-only-inline-flex items-center rounded-lg border p-0.5 shadow-none", children: [
                 threadActionsButton,
                 topbarActions
               ] }) : null,
-              renderMobileTopbarControls && threadActionsButton ? /* @__PURE__ */ jsx67("div", { className: "thread-mobile-only-inline-flex", children: threadActionsButton }) : null,
-              renderWorkspaceFocusSplit && hasWorkspace ? /* @__PURE__ */ jsx67(
+              renderMobileTopbarControls && threadActionsButton ? /* @__PURE__ */ jsx68("div", { className: "thread-mobile-only-inline-flex", children: threadActionsButton }) : null,
+              renderWorkspaceFocusSplit && hasWorkspace ? /* @__PURE__ */ jsx68(
                 "button",
                 {
                   type: "button",
@@ -22557,7 +22607,7 @@ function ThreadWorkspaceLayout({
                   "aria-label": mobileWorkspace === "workspace" ? translate("files.showChat") : translate("files.showWorkspace"),
                   title: mobileWorkspace === "workspace" ? translate("files.showChat") : translate("files.showWorkspace"),
                   className: "thread-icon-button inline-flex h-10 w-10 items-center justify-center rounded-full",
-                  children: mobileWorkspace === "workspace" ? /* @__PURE__ */ jsx67(MessageSquare3, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx67(Folder2, { className: "h-4 w-4" })
+                  children: mobileWorkspace === "workspace" ? /* @__PURE__ */ jsx68(MessageSquare3, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx68(Folder2, { className: "h-4 w-4" })
                 }
               ) : null,
               renderMobileTopbarControls ? mobileHeaderAction : null,
@@ -22566,37 +22616,37 @@ function ThreadWorkspaceLayout({
               ) : null
             ] })
           ] }) }) }),
-          /* @__PURE__ */ jsxs59(
+          /* @__PURE__ */ jsxs60(
             GraphChatShellFrame,
             {
               roomsRailCollapsed,
               hideRoomsRail,
               children: [
-                !hideRoomsRail ? /* @__PURE__ */ jsx67(
+                !hideRoomsRail ? /* @__PURE__ */ jsx68(
                   GraphChatMobileScrim,
                   {
                     open: mobileRoomsOpen,
                     onClose: () => setMobileRoomsOpen(false)
                   }
                 ) : null,
-                !hideRoomsRail ? /* @__PURE__ */ jsxs59(
+                !hideRoomsRail ? /* @__PURE__ */ jsxs60(
                   GraphChatRoomsRailShell,
                   {
                     collapsed: roomsRailCollapsed,
                     mobileOpen: mobileRoomsOpen,
                     children: [
-                      /* @__PURE__ */ jsx67(
+                      /* @__PURE__ */ jsx68(
                         "div",
                         {
                           className: `thread-rooms-rail-header flex h-[calc(3rem+env(safe-area-inset-top))] shrink-0 items-end border-b border-[var(--theme-border)] px-4 pb-2 sm:h-16 sm:items-center sm:pb-0 ${roomsRailCollapsed ? "sm:w-full sm:justify-center sm:px-2" : ""}`,
-                          children: /* @__PURE__ */ jsxs59(
+                          children: /* @__PURE__ */ jsxs60(
                             "div",
                             {
                               className: `flex w-full items-center gap-3 ${roomsRailCollapsed ? "sm:justify-center" : "justify-between"}`,
                               children: [
-                                /* @__PURE__ */ jsxs59("div", { className: "flex min-w-0 items-center gap-3", children: [
+                                /* @__PURE__ */ jsxs60("div", { className: "flex min-w-0 items-center gap-3", children: [
                                   renderMobileTopbarControls ? renderSettingsDialog() : null,
-                                  /* @__PURE__ */ jsx67(
+                                  /* @__PURE__ */ jsx68(
                                     "button",
                                     {
                                       type: "button",
@@ -22604,15 +22654,15 @@ function ThreadWorkspaceLayout({
                                       className: "thread-icon-button thread-desktop-only-flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
                                       title: roomsRailCollapsed ? translate("files.expandRooms") : translate("files.collapseRooms"),
                                       "aria-label": roomsRailCollapsed ? translate("files.expandRooms") : translate("files.collapseRooms"),
-                                      children: roomsRailCollapsed ? /* @__PURE__ */ jsx67(PanelLeftOpen, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx67(PanelLeftClose, { className: "h-4 w-4" })
+                                      children: roomsRailCollapsed ? /* @__PURE__ */ jsx68(PanelLeftOpen, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx68(PanelLeftClose, { className: "h-4 w-4" })
                                     }
                                   )
                                 ] }),
-                                /* @__PURE__ */ jsx67(
+                                /* @__PURE__ */ jsx68(
                                   "div",
                                   {
                                     className: `flex shrink-0 items-center gap-1 ${roomsRailCollapsed ? "thread-desktop-collapsed-hidden" : ""}`,
-                                    children: /* @__PURE__ */ jsx67(
+                                    children: /* @__PURE__ */ jsx68(
                                       "button",
                                       {
                                         type: "button",
@@ -22620,7 +22670,7 @@ function ThreadWorkspaceLayout({
                                         "aria-label": translate("files.closeRooms"),
                                         title: translate("files.closeRooms"),
                                         className: "thread-icon-button thread-mobile-only-inline-flex h-10 w-10 items-center justify-center rounded-full",
-                                        children: /* @__PURE__ */ jsx67(X12, { className: "h-4 w-4" })
+                                        children: /* @__PURE__ */ jsx68(X12, { className: "h-4 w-4" })
                                       }
                                     )
                                   }
@@ -22630,7 +22680,7 @@ function ThreadWorkspaceLayout({
                           )
                         }
                       ),
-                      /* @__PURE__ */ jsx67(
+                      /* @__PURE__ */ jsx68(
                         "div",
                         {
                           className: `thread-graph-new-room-strip flex shrink-0 items-center border-b ${roomsRailCollapsed ? "h-12 w-full justify-center px-2 sm:h-12" : "h-[68px] px-4"}`,
@@ -22640,7 +22690,7 @@ function ThreadWorkspaceLayout({
                           )
                         }
                       ),
-                      /* @__PURE__ */ jsx67(
+                      /* @__PURE__ */ jsx68(
                         "div",
                         {
                           className: `flex min-h-0 flex-1 flex-col ${roomsRailCollapsed ? "w-full px-2 py-2" : "px-3 py-3"}`,
@@ -22650,28 +22700,28 @@ function ThreadWorkspaceLayout({
                     ]
                   }
                 ) : null,
-                /* @__PURE__ */ jsx67(GraphChatMainShell, { children: /* @__PURE__ */ jsx67(GraphChatSplitRegion, { children: hasWorkspace && !workspaceCollapsed ? renderWorkspaceFocusSplit ? /* @__PURE__ */ jsxs59("div", { className: "thread-split-container h-full min-h-0 overflow-hidden", children: [
-                  /* @__PURE__ */ jsx67(
+                /* @__PURE__ */ jsx68(GraphChatMainShell, { children: /* @__PURE__ */ jsx68(GraphChatSplitRegion, { children: hasWorkspace && !workspaceCollapsed ? renderWorkspaceFocusSplit ? /* @__PURE__ */ jsxs60("div", { className: "thread-split-container h-full min-h-0 overflow-hidden", children: [
+                  /* @__PURE__ */ jsx68(
                     "div",
                     {
                       className: `h-full min-h-0 overflow-hidden ${mobileWorkspace === "chat" ? "block" : renderMobileWorkspaceSplit ? "thread-mobile-chat-hidden" : "hidden"}`,
                       children: children2
                     }
                   ),
-                  /* @__PURE__ */ jsx67(
+                  /* @__PURE__ */ jsx68(
                     "div",
                     {
                       className: `h-full min-h-0 overflow-hidden ${mobileWorkspace === "workspace" ? "block" : renderMobileWorkspaceSplit ? "thread-mobile-workspace-hidden" : "hidden"}`,
                       children: mobileWorkspace === "workspace" || workspaceVisited ? renderWorkspacePanel() : null
                     }
                   )
-                ] }) : /* @__PURE__ */ jsxs59(
+                ] }) : /* @__PURE__ */ jsxs60(
                   ResizablePanelGroup,
                   {
                     direction: "horizontal",
                     className: "thread-split-container thread-graph-shell-resizable thread-graph-shell-desktop-split h-full min-h-0 overflow-hidden",
                     children: [
-                      /* @__PURE__ */ jsx67(
+                      /* @__PURE__ */ jsx68(
                         ResizablePanel,
                         {
                           defaultSize: 47,
@@ -22681,8 +22731,8 @@ function ThreadWorkspaceLayout({
                           children: children2
                         }
                       ),
-                      /* @__PURE__ */ jsx67(ResizableHandle, { className: "thread-resize-handle w-2 bg-transparent after:w-px after:bg-slate-200/80 after:transition-colors hover:after:bg-slate-300 dark:after:bg-[#303642] dark:hover:after:bg-[#475063]" }),
-                      /* @__PURE__ */ jsx67(
+                      /* @__PURE__ */ jsx68(ResizableHandle, { className: "thread-resize-handle w-2 bg-transparent after:w-px after:bg-slate-200/80 after:transition-colors hover:after:bg-slate-300 dark:after:bg-[#303642] dark:hover:after:bg-[#475063]" }),
+                      /* @__PURE__ */ jsx68(
                         ResizablePanel,
                         {
                           defaultSize: 53,
@@ -22694,8 +22744,8 @@ function ThreadWorkspaceLayout({
                       )
                     ]
                   }
-                ) : /* @__PURE__ */ jsxs59("div", { className: "thread-split-container relative h-full min-h-0 overflow-hidden", children: [
-                  hasWorkspace && workspaceCollapsed ? /* @__PURE__ */ jsx67(
+                ) : /* @__PURE__ */ jsxs60("div", { className: "thread-split-container relative h-full min-h-0 overflow-hidden", children: [
+                  hasWorkspace && workspaceCollapsed ? /* @__PURE__ */ jsx68(
                     "button",
                     {
                       type: "button",
@@ -22703,7 +22753,7 @@ function ThreadWorkspaceLayout({
                       className: "thread-workspace-expand-fab thread-desktop-only-inline-flex",
                       title: translate("files.expandWorkspace"),
                       "aria-label": translate("files.expandWorkspace"),
-                      children: /* @__PURE__ */ jsx67(ChevronsLeft, { className: "h-4 w-4" })
+                      children: /* @__PURE__ */ jsx68(ChevronsLeft, { className: "h-4 w-4" })
                     }
                   ) : null,
                   children2
@@ -22715,7 +22765,7 @@ function ThreadWorkspaceLayout({
       }
     ),
     renderNewThreadDialog(),
-    /* @__PURE__ */ jsx67(
+    /* @__PURE__ */ jsx68(
       RenameDialog,
       {
         open: editingThreadId !== null,
@@ -22734,7 +22784,7 @@ function ThreadWorkspaceLayout({
 // src/components/timeline/HarnessSwitchDivider.tsx
 import { useRef as useRef44, useState as useState52 } from "react";
 import { Info } from "lucide-react";
-import { jsx as jsx68, jsxs as jsxs60 } from "react/jsx-runtime";
+import { jsx as jsx69, jsxs as jsxs61 } from "react/jsx-runtime";
 function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
   useI18n();
   const [open, setOpen] = useState52(false);
@@ -22750,18 +22800,18 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
   const toLabel = label(to, change?.model ?? turn.model);
   const count = change && fromId !== toId ? translate("chat.handoffTurnCount", { count: change.turns }) : null;
   const fullLabel = [translate("chat.switchedHarness", { from: fromLabel, to: toLabel }), count].filter(Boolean).join(" \xB7 ");
-  return /* @__PURE__ */ jsxs60("div", { className: "thread-harness-switch", children: [
-    /* @__PURE__ */ jsxs60("span", { className: "thread-harness-switch-label", role: "separator", "aria-label": fullLabel, children: [
-      /* @__PURE__ */ jsx68(MiddleName, { name: fromLabel }),
-      /* @__PURE__ */ jsx68("span", { "aria-hidden": "true", children: "\u2192" }),
-      /* @__PURE__ */ jsx68(MiddleName, { name: toLabel }),
-      count && /* @__PURE__ */ jsxs60("span", { className: "thread-harness-switch-count", children: [
+  return /* @__PURE__ */ jsxs61("div", { className: "thread-harness-switch", children: [
+    /* @__PURE__ */ jsxs61("span", { className: "thread-harness-switch-label", role: "separator", "aria-label": fullLabel, children: [
+      /* @__PURE__ */ jsx69(MiddleName, { name: fromLabel }),
+      /* @__PURE__ */ jsx69("span", { "aria-hidden": "true", children: "\u2192" }),
+      /* @__PURE__ */ jsx69(MiddleName, { name: toLabel }),
+      count && /* @__PURE__ */ jsxs61("span", { className: "thread-harness-switch-count", children: [
         "\xB7 ",
         count
       ] })
     ] }),
-    /* @__PURE__ */ jsxs60(Tooltip, { open, onOpenChange: setOpen, children: [
-      /* @__PURE__ */ jsx68(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx68(
+    /* @__PURE__ */ jsxs61(Tooltip, { open, onOpenChange: setOpen, children: [
+      /* @__PURE__ */ jsx69(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx69(
         "button",
         {
           type: "button",
@@ -22776,10 +22826,10 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
             event.stopPropagation();
             setOpen((current) => !(event.detail !== 0 ? openAtPointerDown.current : current));
           },
-          children: /* @__PURE__ */ jsx68(Info, { size: 14, "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx69(Info, { size: 14, "aria-hidden": "true" })
         }
       ) }),
-      /* @__PURE__ */ jsxs60(
+      /* @__PURE__ */ jsxs61(
         TooltipContent,
         {
           side: "top",
@@ -22788,8 +22838,8 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
           className: "thread-harness-switch-tip",
           style: { background: "var(--theme-panel)", color: "var(--theme-fg)", border: "1px solid var(--theme-border)", maxWidth: "min(360px, calc(100vw - 24px))", zIndex: 100 },
           children: [
-            /* @__PURE__ */ jsx68("div", { children: fullLabel }),
-            change && /* @__PURE__ */ jsx68("div", { children: translate("chat.handoffSettingsReset") })
+            /* @__PURE__ */ jsx69("div", { children: fullLabel }),
+            change && /* @__PURE__ */ jsx69("div", { children: translate("chat.handoffSettingsReset") })
           ]
         }
       )
@@ -22799,7 +22849,7 @@ function HarnessSwitchDivider({ turn, previous, describeModel, entry }) {
 
 // src/components/graph-chat/TranscriptAgent.tsx
 import { createContext as createContext13, useContext as useContext12 } from "react";
-import { jsx as jsx69, jsxs as jsxs61 } from "react/jsx-runtime";
+import { jsx as jsx70, jsxs as jsxs62 } from "react/jsx-runtime";
 var TranscriptAgentContext = createContext13(null);
 function transcriptAgentFor(thread) {
   const agent = threadThemeAgentKey(thread);
@@ -22808,7 +22858,7 @@ function transcriptAgentFor(thread) {
 }
 function TranscriptAgentProvider({ agent, children: children2 }) {
   const inherited = useContext12(TranscriptAgentContext);
-  return /* @__PURE__ */ jsx69(TranscriptAgentContext.Provider, { value: agent ?? inherited, children: children2 });
+  return /* @__PURE__ */ jsx70(TranscriptAgentContext.Provider, { value: agent ?? inherited, children: children2 });
 }
 function useTranscriptAgentIdentity() {
   return useThemeFeature("transcript.agentByline");
@@ -22817,9 +22867,9 @@ function TranscriptAgentByline({ size = "regular" }) {
   const agent = useContext12(TranscriptAgentContext);
   const show = useTranscriptAgentIdentity();
   if (!show || !agent) return null;
-  return /* @__PURE__ */ jsxs61("span", { className: `thread-transcript-agent is-${size}`, "data-agent": agent.agent, children: [
-    /* @__PURE__ */ jsx69("span", { className: "matter-thread-avatar", "data-agent": agent.agent, "aria-hidden": "true" }),
-    size === "regular" ? /* @__PURE__ */ jsx69("span", { className: "thread-transcript-agent-name", children: agent.name }) : null
+  return /* @__PURE__ */ jsxs62("span", { className: `thread-transcript-agent is-${size}`, "data-agent": agent.agent, children: [
+    /* @__PURE__ */ jsx70("span", { className: "matter-thread-avatar", "data-agent": agent.agent, "aria-hidden": "true" }),
+    size === "regular" ? /* @__PURE__ */ jsx70("span", { className: "thread-transcript-agent-name", children: agent.name }) : null
   ] });
 }
 
@@ -22999,7 +23049,7 @@ function diffTokenColor(color, marked) {
 }
 
 // src/components/DiffDetail.tsx
-import { jsx as jsx70, jsxs as jsxs62 } from "react/jsx-runtime";
+import { jsx as jsx71, jsxs as jsxs63 } from "react/jsx-runtime";
 function DiffDetail({ text, compact = false, formatPath }) {
   useI18n();
   const [highlighter, setHighlighter] = useState53(null);
@@ -23052,11 +23102,11 @@ function DiffDetail({ text, compact = false, formatPath }) {
     (row) => row.code
   ), [rows]);
   const oldColumn = rows.some((row) => row.oldNumber !== null);
-  return /* @__PURE__ */ jsx70("pre", { className: "thread-diff", "aria-label": translate("files.fileChanges"), "data-highlighted": Boolean(highlighter), children: rows.map((row, index) => /* @__PURE__ */ jsxs62("div", { className: `thread-diff-line is-${row.kind}`, children: [
-    oldColumn ? /* @__PURE__ */ jsx70("span", { className: "thread-diff-number", children: row.oldNumber }) : null,
-    /* @__PURE__ */ jsx70("span", { className: "thread-diff-number", children: row.newNumber }),
-    /* @__PURE__ */ jsx70("span", { className: "thread-diff-sign", children: row.kind === "add" ? "+" : row.kind === "remove" ? "\u2212" : " " }),
-    /* @__PURE__ */ jsx70("code", { children: row.tokens || marks.has(index) ? markTokens(row.tokens ?? [{ content: row.code }], marks.get(index)).map(({ content, marked, token }, i) => /* @__PURE__ */ jsx70(
+  return /* @__PURE__ */ jsx71("pre", { className: "thread-diff", "aria-label": translate("files.fileChanges"), "data-highlighted": Boolean(highlighter), children: rows.map((row, index) => /* @__PURE__ */ jsxs63("div", { className: `thread-diff-line is-${row.kind}`, children: [
+    oldColumn ? /* @__PURE__ */ jsx71("span", { className: "thread-diff-number", children: row.oldNumber }) : null,
+    /* @__PURE__ */ jsx71("span", { className: "thread-diff-number", children: row.newNumber }),
+    /* @__PURE__ */ jsx71("span", { className: "thread-diff-sign", children: row.kind === "add" ? "+" : row.kind === "remove" ? "\u2212" : " " }),
+    /* @__PURE__ */ jsx71("code", { children: row.tokens || marks.has(index) ? markTokens(row.tokens ?? [{ content: row.code }], marks.get(index)).map(({ content, marked, token }, i) => /* @__PURE__ */ jsx71(
       "span",
       {
         ...marked ? { className: "diff-word", "data-side": row.kind } : {},
@@ -23069,7 +23119,7 @@ function DiffDetail({ text, compact = false, formatPath }) {
 }
 
 // src/components/LongTextDialog.tsx
-import { jsx as jsx71, jsxs as jsxs63 } from "react/jsx-runtime";
+import { jsx as jsx72, jsxs as jsxs64 } from "react/jsx-runtime";
 function LongTextDialog({
   open,
   title,
@@ -23078,9 +23128,9 @@ function LongTextDialog({
   onClose
 }) {
   useI18n();
-  return /* @__PURE__ */ jsx71(Dialog, { open, onOpenChange: (next) => {
+  return /* @__PURE__ */ jsx72(Dialog, { open, onOpenChange: (next) => {
     if (!next) onClose();
-  }, children: /* @__PURE__ */ jsxs63(
+  }, children: /* @__PURE__ */ jsxs64(
     DialogContent,
     {
       showCloseButton: false,
@@ -23088,19 +23138,19 @@ function LongTextDialog({
       overlayClassName: "z-[90] bg-[var(--overlay-scrim)] backdrop-blur-sm",
       className: "thread-detail-dialog long-text-dialog z-[91] flex max-h-[min(82vh,52rem)] w-[min(56rem,calc(100vw-2rem))] max-w-none flex-col gap-0 overflow-hidden rounded-xl border border-[var(--theme-border)] bg-[var(--theme-panel)] p-0 text-[var(--theme-fg)] shadow-2xl sm:max-w-none",
       children: [
-        /* @__PURE__ */ jsxs63("div", { className: "flex items-center justify-between gap-2 border-b border-[var(--theme-border)] px-4 py-3 sm:px-5", children: [
-          /* @__PURE__ */ jsx71(DialogTitle, { className: "min-w-0 flex-1 truncate text-sm font-medium", children: title }),
-          /* @__PURE__ */ jsx71(CopyButton, { value: text, label: translate("chat.copyAll"), className: "h-9 w-9" }),
-          /* @__PURE__ */ jsx71(
+        /* @__PURE__ */ jsxs64("div", { className: "flex items-center justify-between gap-2 border-b border-[var(--theme-border)] px-4 py-3 sm:px-5", children: [
+          /* @__PURE__ */ jsx72(DialogTitle, { className: "min-w-0 flex-1 truncate text-sm font-medium", children: title }),
+          /* @__PURE__ */ jsx72(CopyButton, { value: text, label: translate("chat.copyAll"), className: "h-9 w-9" }),
+          /* @__PURE__ */ jsx72(
             DialogClose,
             {
               "aria-label": translate("workbench.closeDialog"),
               className: "relative inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)]",
-              children: /* @__PURE__ */ jsx71(X13, { "aria-hidden": "true", className: "h-4 w-4" })
+              children: /* @__PURE__ */ jsx72(X13, { "aria-hidden": "true", className: "h-4 w-4" })
             }
           )
         ] }),
-        /* @__PURE__ */ jsx71("div", { className: "min-h-0 flex-1 overflow-auto px-4 py-4 sm:px-5", children: kind === "fileChange" && /^@@ /m.test(text) ? /* @__PURE__ */ jsx71(DiffDetail, { text }) : /* @__PURE__ */ jsx71("pre", { className: "whitespace-pre-wrap break-words text-sm leading-6", children: text }) })
+        /* @__PURE__ */ jsx72("div", { className: "min-h-0 flex-1 overflow-auto px-4 py-4 sm:px-5", children: kind === "fileChange" && /^@@ /m.test(text) ? /* @__PURE__ */ jsx72(DiffDetail, { text }) : /* @__PURE__ */ jsx72("pre", { className: "whitespace-pre-wrap break-words text-sm leading-6", children: text }) })
       ]
     }
   ) });
@@ -23113,7 +23163,7 @@ import { BellRing as BellRing3, ChevronRight as ChevronRight6, ChevronUp as Chev
 // src/components/ConversationSearchControls.tsx
 import { useEffect as useEffect42, useRef as useRef45, useState as useState54 } from "react";
 import { Check as Check4, ChevronDown as ChevronDown4 } from "lucide-react";
-import { jsx as jsx72, jsxs as jsxs64 } from "react/jsx-runtime";
+import { jsx as jsx73, jsxs as jsxs65 } from "react/jsx-runtime";
 function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal }) {
   const [open, setOpen] = useState54(false);
   const root = useRef45(null);
@@ -23133,9 +23183,9 @@ function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal })
     document.addEventListener("pointerdown", outside, true);
     return () => document.removeEventListener("pointerdown", outside, true);
   }, [open]);
-  if (scopes.length < 2) return /* @__PURE__ */ jsx72("span", { className: "workbench-search-scope is-fixed", children: name(value) });
-  return /* @__PURE__ */ jsxs64("div", { ref: root, className: "workbench-search-scope-picker", children: [
-    /* @__PURE__ */ jsxs64(
+  if (scopes.length < 2) return /* @__PURE__ */ jsx73("span", { className: "workbench-search-scope is-fixed", children: name(value) });
+  return /* @__PURE__ */ jsxs65("div", { ref: root, className: "workbench-search-scope-picker", children: [
+    /* @__PURE__ */ jsxs65(
       "button",
       {
         ref: trigger,
@@ -23146,12 +23196,12 @@ function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal })
         "aria-expanded": open,
         onClick: () => setOpen((current) => !current),
         children: [
-          /* @__PURE__ */ jsx72("span", { children: name(value) }),
-          /* @__PURE__ */ jsx72(ChevronDown4, { "aria-hidden": "true" })
+          /* @__PURE__ */ jsx73("span", { children: name(value) }),
+          /* @__PURE__ */ jsx73(ChevronDown4, { "aria-hidden": "true" })
         ]
       }
     ),
-    open && /* @__PURE__ */ jsx72("div", { ref: menu, role: "menu", "aria-label": labels.scope, className: "workbench-search-scope-menu", children: scopes.map((scope) => /* @__PURE__ */ jsxs64(
+    open && /* @__PURE__ */ jsx73("div", { ref: menu, role: "menu", "aria-label": labels.scope, className: "workbench-search-scope-menu", children: scopes.map((scope) => /* @__PURE__ */ jsxs65(
       "button",
       {
         type: "button",
@@ -23162,8 +23212,8 @@ function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal })
           if (scope !== value) onChange(scope);
         },
         children: [
-          /* @__PURE__ */ jsx72(Check4, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx72("span", { children: name(scope) })
+          /* @__PURE__ */ jsx73(Check4, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx73("span", { children: name(scope) })
         ]
       },
       scope
@@ -23195,15 +23245,15 @@ function plainSearchText(markdown) {
 }
 function ConversationSearchExcerpt({ text, query }) {
   const parts = searchHighlightParts(plainSearchText(text), query);
-  return /* @__PURE__ */ jsxs64("p", { children: [
+  return /* @__PURE__ */ jsxs65("p", { children: [
     parts.before,
-    parts.match && /* @__PURE__ */ jsx72("mark", { children: parts.match }),
+    parts.match && /* @__PURE__ */ jsx73("mark", { children: parts.match }),
     parts.after
   ] });
 }
 
 // src/components/timeline/PeerWorkGroup.tsx
-import { jsx as jsx73, jsxs as jsxs65 } from "react/jsx-runtime";
+import { jsx as jsx74, jsxs as jsxs66 } from "react/jsx-runtime";
 function firstLine(text) {
   const line = (text ?? "").split("\n").map((part) => part.trim()).find(Boolean) ?? "";
   return plainSearchText(line);
@@ -23224,11 +23274,11 @@ function WakeReply({ reply, scrollRootRef }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, [open, reply.text]);
-  return /* @__PURE__ */ jsxs65("div", { className: "thread-peer-wake-reply", "data-message-id": reply.id, children: [
-    /* @__PURE__ */ jsx73("div", { ref, className: "thread-peer-wake-reply-body thread-graph-message-content is-assistant", "data-clipped": !open && clipped ? true : void 0, "data-open": open || void 0, children: /* @__PURE__ */ jsx73(MessagePreviewContext.Provider, { value: noMessageFold, children: /* @__PURE__ */ jsx73(GraphChatAgentMessageBody, { messageId: reply.id, text: reply.text, scrollRootRef }) }) }),
-    clipped || open ? /* @__PURE__ */ jsxs65("button", { type: "button", className: "thread-graph-show-more timeline-meta-text thread-peer-wake-reply-toggle", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
-      open ? /* @__PURE__ */ jsx73(ChevronUp3, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx73(ChevronRight6, { size: 14, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx73("span", { children: open ? translate("chat.showLess") : translate("chat.showMore") })
+  return /* @__PURE__ */ jsxs66("div", { className: "thread-peer-wake-reply", "data-message-id": reply.id, children: [
+    /* @__PURE__ */ jsx74("div", { ref, className: "thread-peer-wake-reply-body thread-graph-message-content is-assistant", "data-clipped": !open && clipped ? true : void 0, "data-open": open || void 0, children: /* @__PURE__ */ jsx74(MessagePreviewContext.Provider, { value: noMessageFold, children: /* @__PURE__ */ jsx74(GraphChatAgentMessageBody, { messageId: reply.id, text: reply.text, scrollRootRef }) }) }),
+    clipped || open ? /* @__PURE__ */ jsxs66("button", { type: "button", className: "thread-graph-show-more timeline-meta-text thread-peer-wake-reply-toggle", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
+      open ? /* @__PURE__ */ jsx74(ChevronUp3, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ jsx74(ChevronRight6, { size: 14, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx74("span", { children: open ? translate("chat.showLess") : translate("chat.showMore") })
     ] }) : null
   ] });
 }
@@ -23238,20 +23288,20 @@ function PeerReport({ message: message2, source, scrollRootRef }) {
   const name = message2.name ?? message2.fromThreadId?.slice(0, 8) ?? source;
   const state = question ? translate("chat.peerQuestion") : wakeState(message2.state);
   const text = message2.text ?? (question ? message2.subject ?? "" : null);
-  return /* @__PURE__ */ jsxs65("div", { className: `thread-peer-question${question ? "" : " thread-peer-report"}`, "data-open": open || void 0, children: [
-    text ? /* @__PURE__ */ jsxs65("button", { type: "button", className: "thread-peer-report-head", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
-      /* @__PURE__ */ jsx73(ChevronRight6, { className: `thread-peer-report-chev${open ? " rotate-90" : ""}`, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx73("strong", { title: message2.fromThreadId ?? void 0, children: name }),
-      /* @__PURE__ */ jsx73("span", { className: "thread-peer-source-state", children: state }),
-      !open ? /* @__PURE__ */ jsx73("span", { className: "thread-peer-report-line", children: firstLine(text) }) : null
-    ] }) : /* @__PURE__ */ jsxs65("div", { className: "thread-peer-report-head is-static", children: [
-      /* @__PURE__ */ jsx73("strong", { title: message2.fromThreadId ?? void 0, children: name }),
-      /* @__PURE__ */ jsx73("span", { className: "thread-peer-source-state", children: state }),
-      /* @__PURE__ */ jsx73("span", { className: "thread-peer-report-line", children: translate("chat.peerNoReport") })
+  return /* @__PURE__ */ jsxs66("div", { className: `thread-peer-question${question ? "" : " thread-peer-report"}`, "data-open": open || void 0, children: [
+    text ? /* @__PURE__ */ jsxs66("button", { type: "button", className: "thread-peer-report-head", "aria-expanded": open, onClick: () => setOpen((value) => !value), children: [
+      /* @__PURE__ */ jsx74(ChevronRight6, { className: `thread-peer-report-chev${open ? " rotate-90" : ""}`, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx74("strong", { title: message2.fromThreadId ?? void 0, children: name }),
+      /* @__PURE__ */ jsx74("span", { className: "thread-peer-source-state", children: state }),
+      !open ? /* @__PURE__ */ jsx74("span", { className: "thread-peer-report-line", children: firstLine(text) }) : null
+    ] }) : /* @__PURE__ */ jsxs66("div", { className: "thread-peer-report-head is-static", children: [
+      /* @__PURE__ */ jsx74("strong", { title: message2.fromThreadId ?? void 0, children: name }),
+      /* @__PURE__ */ jsx74("span", { className: "thread-peer-source-state", children: state }),
+      /* @__PURE__ */ jsx74("span", { className: "thread-peer-report-line", children: translate("chat.peerNoReport") })
     ] }),
     open && text ? (
       // The report reads at the size of a reply in every theme.
-      /* @__PURE__ */ jsx73("div", { className: "thread-peer-report-body", children: /* @__PURE__ */ jsx73("div", { className: "thread-graph-message-content is-assistant", children: /* @__PURE__ */ jsx73(GraphChatAgentMessageBody, { messageId: message2.id, text, scrollRootRef }) }) })
+      /* @__PURE__ */ jsx74("div", { className: "thread-peer-report-body", children: /* @__PURE__ */ jsx74("div", { className: "thread-graph-message-content is-assistant", children: /* @__PURE__ */ jsx74(GraphChatAgentMessageBody, { messageId: message2.id, text, scrollRootRef }) }) })
     ) : null
   ] });
 }
@@ -23269,24 +23319,24 @@ function PeerWorkGroup({ turn, context, expanded, loading, error, onToggle, chil
   const sources = messages.map((message2) => message2.name ?? message2.fromThreadId?.slice(0, 8) ?? source).join(translate("common.listSeparator"));
   const label = translate(wake ? "chat.peerRegisteredWake" : "chat.peerQuestion");
   const title = `${label} \xB7 ${sources}${!wake && first.subject ? ` \xB7 ${first.subject}` : ""}`;
-  return /* @__PURE__ */ jsxs65("section", { className: "thread-peer-work", "data-turn-id": turn.id, children: [
-    /* @__PURE__ */ jsxs65("div", { className: "thread-peer-work-heading", children: [
-      /* @__PURE__ */ jsxs65("button", { type: "button", className: "thread-peer-work-toggle", onClick: onToggle, "aria-expanded": expanded, disabled: loading, title, children: [
-        loading ? /* @__PURE__ */ jsx73(LoaderCircle2, { className: "request-spin", "aria-hidden": "true" }) : /* @__PURE__ */ jsx73(ChevronRight6, { className: expanded ? "rotate-90" : "", "aria-hidden": "true" }),
-        wake ? /* @__PURE__ */ jsx73(BellRing3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx73(MessageCircle, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx73("span", { className: "thread-peer-work-kind", children: label }),
-        /* @__PURE__ */ jsx73("span", { className: "thread-peer-work-title", children: `${sources}${!wake && first.subject ? ` \xB7 ${first.subject}` : ""}` })
+  return /* @__PURE__ */ jsxs66("section", { className: "thread-peer-work", "data-turn-id": turn.id, children: [
+    /* @__PURE__ */ jsxs66("div", { className: "thread-peer-work-heading", children: [
+      /* @__PURE__ */ jsxs66("button", { type: "button", className: "thread-peer-work-toggle", onClick: onToggle, "aria-expanded": expanded, disabled: loading, title, children: [
+        loading ? /* @__PURE__ */ jsx74(LoaderCircle2, { className: "request-spin", "aria-hidden": "true" }) : /* @__PURE__ */ jsx74(ChevronRight6, { className: expanded ? "rotate-90" : "", "aria-hidden": "true" }),
+        wake ? /* @__PURE__ */ jsx74(BellRing3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx74(MessageCircle, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx74("span", { className: "thread-peer-work-kind", children: label }),
+        /* @__PURE__ */ jsx74("span", { className: "thread-peer-work-title", children: `${sources}${!wake && first.subject ? ` \xB7 ${first.subject}` : ""}` })
       ] }),
-      error ? /* @__PURE__ */ jsx73(ErrorMark, { message: error, onRetry: onToggle }) : null,
-      /* @__PURE__ */ jsx73(TokenUsageCost, { usage: turn.tokenUsage?.total, price: turn.priceEstimate })
+      error ? /* @__PURE__ */ jsx74(ErrorMark, { message: error, onRetry: onToggle }) : null,
+      /* @__PURE__ */ jsx74(TokenUsageCost, { usage: turn.tokenUsage?.total, price: turn.priceEstimate })
     ] }),
-    expanded ? /* @__PURE__ */ jsxs65("div", { className: "thread-peer-work-content", children: [
-      wake ? /* @__PURE__ */ jsx73("p", { className: "thread-peer-wake-cause", children: translate("chat.peerRegisteredWakeHint") }) : null,
-      messages.map((message2) => /* @__PURE__ */ jsx73(PeerReport, { message: message2, source, scrollRootRef }, message2.id)),
-      /* @__PURE__ */ jsx73("div", { className: "thread-peer-processing-label", children: translate(wake ? "chat.peerAfterWake" : "chat.peerQuestionHandling") }),
-      /* @__PURE__ */ jsx73("div", { className: "thread-peer-work-operations", children: children2 })
+    expanded ? /* @__PURE__ */ jsxs66("div", { className: "thread-peer-work-content", children: [
+      wake ? /* @__PURE__ */ jsx74("p", { className: "thread-peer-wake-cause", children: translate("chat.peerRegisteredWakeHint") }) : null,
+      messages.map((message2) => /* @__PURE__ */ jsx74(PeerReport, { message: message2, source, scrollRootRef }, message2.id)),
+      /* @__PURE__ */ jsx74("div", { className: "thread-peer-processing-label", children: translate(wake ? "chat.peerAfterWake" : "chat.peerQuestionHandling") }),
+      /* @__PURE__ */ jsx74("div", { className: "thread-peer-work-operations", children: children2 })
     ] }) : null,
-    [...renderPrompt ? prompts ?? [] : [], ...reply?.text.trim() ? [reply] : []].sort(byTime).map((item) => item === reply ? /* @__PURE__ */ jsx73(WakeReply, { reply: item, scrollRootRef }, item.id) : /* @__PURE__ */ jsx73("div", { className: "thread-peer-wake-prompt", children: renderPrompt(item) }, item.id))
+    [...renderPrompt ? prompts ?? [] : [], ...reply?.text.trim() ? [reply] : []].sort(byTime).map((item) => item === reply ? /* @__PURE__ */ jsx74(WakeReply, { reply: item, scrollRootRef }, item.id) : /* @__PURE__ */ jsx74("div", { className: "thread-peer-wake-prompt", children: renderPrompt(item) }, item.id))
   ] });
 }
 
@@ -23398,14 +23448,14 @@ import { Brain as Brain2, PencilLine as PencilLine2 } from "lucide-react";
 // src/components/graph-chat/ForkTurnButton.tsx
 import { useState as useState56 } from "react";
 import { GitFork as GitFork2, LoaderCircle as LoaderCircle3, TriangleAlert } from "lucide-react";
-import { jsx as jsx74, jsxs as jsxs66 } from "react/jsx-runtime";
+import { jsx as jsx75, jsxs as jsxs67 } from "react/jsx-runtime";
 function ForkTurnButton({ onFork }) {
   useI18n();
   const [state, setState] = useState56("idle");
   const [error, setError] = useState56("");
   const label = translate("chat.forkFromThisTurn");
   const note = state === "failed" ? error || translate("chat.unableToForkThisTurnPleaseTry") : "";
-  return /* @__PURE__ */ jsxs66(
+  return /* @__PURE__ */ jsxs67(
     "button",
     {
       type: "button",
@@ -23434,9 +23484,9 @@ function ForkTurnButton({ onFork }) {
         }
       },
       children: [
-        state === "busy" ? /* @__PURE__ */ jsx74(LoaderCircle3, { className: "request-spin", "aria-hidden": "true" }) : state === "failed" ? /* @__PURE__ */ jsx74(TriangleAlert, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx74(GitFork2, { "aria-hidden": "true" }),
-        state === "failed" ? /* @__PURE__ */ jsx74("span", { className: "copy-button-note", "aria-hidden": "true", children: note }) : null,
-        /* @__PURE__ */ jsx74("span", { className: "copy-button-status", role: "status", children: state === "busy" ? translate("chat.forking") : note })
+        state === "busy" ? /* @__PURE__ */ jsx75(LoaderCircle3, { className: "request-spin", "aria-hidden": "true" }) : state === "failed" ? /* @__PURE__ */ jsx75(TriangleAlert, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx75(GitFork2, { "aria-hidden": "true" }),
+        state === "failed" ? /* @__PURE__ */ jsx75("span", { className: "copy-button-note", "aria-hidden": "true", children: note }) : null,
+        /* @__PURE__ */ jsx75("span", { className: "copy-button-status", role: "status", children: state === "busy" ? translate("chat.forking") : note })
       ]
     }
   );
@@ -23519,7 +23569,7 @@ function useEditTurn(itemId) {
 // src/components/graph-chat/MessageSenderMark.tsx
 import { useEffect as useEffect44, useLayoutEffect as useLayoutEffect23, useRef as useRef47, useState as useState58 } from "react";
 import { createPortal as createPortal6 } from "react-dom";
-import { Fragment as Fragment28, jsx as jsx75, jsxs as jsxs67 } from "react/jsx-runtime";
+import { Fragment as Fragment28, jsx as jsx76, jsxs as jsxs68 } from "react/jsx-runtime";
 function displayName(sender) {
   return sender.name?.trim() || sender.userId;
 }
@@ -23571,8 +23621,8 @@ function MessageSenderMark({ sender }) {
     };
   }, [open]);
   const label = translate("chat.sentBy", { name });
-  return /* @__PURE__ */ jsxs67(Fragment28, { children: [
-    /* @__PURE__ */ jsx75(
+  return /* @__PURE__ */ jsxs68(Fragment28, { children: [
+    /* @__PURE__ */ jsx76(
       "button",
       {
         ref: button,
@@ -23586,11 +23636,11 @@ function MessageSenderMark({ sender }) {
           event.stopPropagation();
           setOpen((value) => !value);
         },
-        children: /* @__PURE__ */ jsx75("span", { "aria-hidden": "true", children: initial })
+        children: /* @__PURE__ */ jsx76("span", { "aria-hidden": "true", children: initial })
       }
     ),
     open && typeof document !== "undefined" ? createPortal6(
-      /* @__PURE__ */ jsxs67(
+      /* @__PURE__ */ jsxs68(
         "div",
         {
           ref: card,
@@ -23599,12 +23649,12 @@ function MessageSenderMark({ sender }) {
           className: "thread-message-sender-card",
           style: { ...style, left: position?.left ?? -9999, top: position?.top ?? -9999, maxWidth: CARD_WIDTH },
           children: [
-            /* @__PURE__ */ jsxs67("div", { className: "thread-message-sender-card-head", children: [
-              /* @__PURE__ */ jsx75("span", { className: "thread-message-sender-avatar", "aria-hidden": "true", children: initial }),
-              /* @__PURE__ */ jsx75("strong", { children: name })
+            /* @__PURE__ */ jsxs68("div", { className: "thread-message-sender-card-head", children: [
+              /* @__PURE__ */ jsx76("span", { className: "thread-message-sender-avatar", "aria-hidden": "true", children: initial }),
+              /* @__PURE__ */ jsx76("strong", { children: name })
             ] }),
-            /* @__PURE__ */ jsx75("p", { children: translate("chat.sentThroughSharing") }),
-            sender.name?.trim() ? /* @__PURE__ */ jsx75("code", { title: translate("chat.senderAccountId"), children: sender.userId }) : null
+            /* @__PURE__ */ jsx76("p", { children: translate("chat.sentThroughSharing") }),
+            sender.name?.trim() ? /* @__PURE__ */ jsx76("code", { title: translate("chat.senderAccountId"), children: sender.userId }) : null
           ]
         }
       ),
@@ -23614,11 +23664,11 @@ function MessageSenderMark({ sender }) {
 }
 
 // src/components/graph-chat/GraphChatMessageFrame.tsx
-import { jsx as jsx76, jsxs as jsxs68 } from "react/jsx-runtime";
+import { jsx as jsx77, jsxs as jsxs69 } from "react/jsx-runtime";
 var SIDE_ACTIONS_WIDTH = 132;
 function GraphChatRunningDots() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx76("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx76(
+  return /* @__PURE__ */ jsx77("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx77(
     "span",
     {
       className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot bg-sky-200/90"
@@ -23639,16 +23689,16 @@ function GraphChatMessageStatusBadge({
   const isFailed = normalized2.includes("failed") || normalized2.includes("error");
   const isCompleted = normalized2.includes("accepted") || normalized2.includes("complete");
   const className = isRunning ? "ui-status-warning" : isFailed ? "ui-status-danger" : isCompleted ? "ui-status-success" : "ui-status-neutral";
-  const icon = isRunning ? /* @__PURE__ */ jsx76(Loader26, { className: "h-3.5 w-3.5" }) : isFailed ? /* @__PURE__ */ jsx76(XCircle2, { className: "h-3.5 w-3.5" }) : isCompleted ? /* @__PURE__ */ jsx76(CheckCircle22, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx76(Circle, { className: "h-3.5 w-3.5" });
-  return /* @__PURE__ */ jsxs68(
+  const icon = isRunning ? /* @__PURE__ */ jsx77(Loader26, { className: "h-3.5 w-3.5" }) : isFailed ? /* @__PURE__ */ jsx77(XCircle2, { className: "h-3.5 w-3.5" }) : isCompleted ? /* @__PURE__ */ jsx77(CheckCircle22, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx77(Circle, { className: "h-3.5 w-3.5" });
+  return /* @__PURE__ */ jsxs69(
     "span",
     {
       className: `thread-graph-message-status inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-normal ${className}`,
       title: label,
       "aria-label": translate("chat.status", { value1: label }),
       children: [
-        /* @__PURE__ */ jsx76("span", { className: "thread-graph-message-status-icon inline-flex shrink-0", children: isRunning ? /* @__PURE__ */ jsx76(GraphChatRunningDots, {}) : icon }),
-        /* @__PURE__ */ jsx76("span", { className: "thread-graph-status-label", children: label })
+        /* @__PURE__ */ jsx77("span", { className: "thread-graph-message-status-icon inline-flex shrink-0", children: isRunning ? /* @__PURE__ */ jsx77(GraphChatRunningDots, {}) : icon }),
+        /* @__PURE__ */ jsx77("span", { className: "thread-graph-status-label", children: label })
       ]
     }
   );
@@ -23686,7 +23736,7 @@ function GraphChatMessageFrame({
   const showStatus = Boolean(
     isUser && status3 && normalizedStatus !== "complete" && normalizedStatus !== "completed"
   );
-  const timeNode = timeLabel ? /* @__PURE__ */ jsx76(
+  const timeNode = timeLabel ? /* @__PURE__ */ jsx77(
     "span",
     {
       title: timeTitle ?? void 0,
@@ -23714,7 +23764,7 @@ function GraphChatMessageFrame({
       if (event.pointerType === "mouse") setTouchActionsVisible(false);
     }
   };
-  return /* @__PURE__ */ jsx76(
+  return /* @__PURE__ */ jsx77(
     "div",
     {
       "data-testid": "chat-message",
@@ -23723,14 +23773,14 @@ function GraphChatMessageFrame({
       "data-variant": variant,
       className: `thread-graph-message flex ${isUser ? "justify-end" : "justify-start"}`,
       ...isUser ? pointerHandlers : {},
-      children: /* @__PURE__ */ jsxs68(
+      children: /* @__PURE__ */ jsxs69(
         "div",
         {
           className: `thread-graph-message-stack min-w-0 ${isUser ? "is-user" : "is-assistant"}`,
           children: [
-            kicker ? /* @__PURE__ */ jsx76("div", { className: "thread-graph-message-kicker", children: kicker }) : null,
-            timeNode ? /* @__PURE__ */ jsx76("div", { className: `thread-graph-message-time-row ${isUser ? "is-user" : ""}`, children: timeNode }) : null,
-            /* @__PURE__ */ jsxs68(
+            kicker ? /* @__PURE__ */ jsx77("div", { className: "thread-graph-message-kicker", children: kicker }) : null,
+            timeNode ? /* @__PURE__ */ jsx77("div", { className: `thread-graph-message-time-row ${isUser ? "is-user" : ""}`, children: timeNode }) : null,
+            /* @__PURE__ */ jsxs69(
               "div",
               {
                 "data-touch-actions": touchActionsVisible ? "true" : "false",
@@ -23740,17 +23790,17 @@ function GraphChatMessageFrame({
                 ...isUser ? {} : pointerHandlers,
                 onFocus: placeActions,
                 children: [
-                  isUser && sender ? /* @__PURE__ */ jsx76(MessageSenderMark, { sender }) : null,
-                  !isUser && metaControl ? /* @__PURE__ */ jsx76("div", { className: "thread-graph-message-leading-actions", children: metaControl }) : null,
+                  isUser && sender ? /* @__PURE__ */ jsx77(MessageSenderMark, { sender }) : null,
+                  !isUser && metaControl ? /* @__PURE__ */ jsx77("div", { className: "thread-graph-message-leading-actions", children: metaControl }) : null,
                   reasoning,
-                  /* @__PURE__ */ jsx76(
+                  /* @__PURE__ */ jsx77(
                     "div",
                     {
                       className: `thread-graph-message-content min-w-0 ${isUser ? "is-user" : "is-assistant"}`,
                       children: children2
                     }
                   ),
-                  isUser && failure && failureText ? /* @__PURE__ */ jsx76(
+                  isUser && failure && failureText ? /* @__PURE__ */ jsx77(
                     ErrorMark,
                     {
                       className: "thread-graph-message-failure",
@@ -23761,18 +23811,18 @@ ${failureText}`,
                       detail: failureText !== failure.trim() ? failure : void 0
                     }
                   ) : null,
-                  copyButton || !timeNode && timeTitle ? /* @__PURE__ */ jsxs68("div", { className: "thread-graph-message-copy-desktop", children: [
-                    !timeNode && timeTitle ? /* @__PURE__ */ jsx76("span", { className: "thread-graph-message-hover-time", title: timeTitle, children: actionsTime || timeTitle }) : null,
+                  copyButton || !timeNode && timeTitle ? /* @__PURE__ */ jsxs69("div", { className: "thread-graph-message-copy-desktop", children: [
+                    !timeNode && timeTitle ? /* @__PURE__ */ jsx77("span", { className: "thread-graph-message-hover-time", title: timeTitle, children: actionsTime || timeTitle }) : null,
                     copyButton
                   ] }) : null
                 ]
               }
             ),
-            isUser && showStatus ? /* @__PURE__ */ jsx76(
+            isUser && showStatus ? /* @__PURE__ */ jsx77(
               "div",
               {
                 className: `thread-graph-message-user-meta flex items-center justify-end gap-2 ${showStatus || timeNode ? "has-persistent-meta" : ""}`,
-                children: showStatus ? /* @__PURE__ */ jsx76(GraphChatMessageStatusBadge, { status: status3 }) : null
+                children: showStatus ? /* @__PURE__ */ jsx77(GraphChatMessageStatusBadge, { status: status3 }) : null
               }
             ) : null
           ]
@@ -23783,9 +23833,9 @@ ${failureText}`,
 }
 
 // src/components/timeline/AddedPromptIcon.tsx
-import { jsx as jsx77, jsxs as jsxs69 } from "react/jsx-runtime";
+import { jsx as jsx78, jsxs as jsxs70 } from "react/jsx-runtime";
 function AddedPromptIcon({ className = "" }) {
-  return /* @__PURE__ */ jsxs69(
+  return /* @__PURE__ */ jsxs70(
     "svg",
     {
       "aria-hidden": "true",
@@ -23797,16 +23847,16 @@ function AddedPromptIcon({ className = "" }) {
       strokeLinecap: "round",
       strokeLinejoin: "round",
       children: [
-        /* @__PURE__ */ jsx77("path", { d: "M3 19h18" }),
-        /* @__PURE__ */ jsx77("path", { d: "M7 4v3.5a6.5 6.5 0 0 0 6.5 6.5H19" }),
-        /* @__PURE__ */ jsx77("path", { d: "m16 11 3 3-3 3" })
+        /* @__PURE__ */ jsx78("path", { d: "M3 19h18" }),
+        /* @__PURE__ */ jsx78("path", { d: "M7 4v3.5a6.5 6.5 0 0 0 6.5 6.5H19" }),
+        /* @__PURE__ */ jsx78("path", { d: "m16 11 3 3-3 3" })
       ]
     }
   );
 }
 
 // src/components/graph-chat/GraphChatCompactMessageItem.tsx
-import { Fragment as Fragment29, jsx as jsx78, jsxs as jsxs70 } from "react/jsx-runtime";
+import { Fragment as Fragment29, jsx as jsx79, jsxs as jsxs71 } from "react/jsx-runtime";
 function isGraphChatRunningStatus(status3) {
   if (!status3) {
     return false;
@@ -23816,7 +23866,7 @@ function isGraphChatRunningStatus(status3) {
 }
 function GraphChatRunningDots2({ tone = "amber" }) {
   const dotClassName = tone === "sky" ? "bg-sky-300/90" : "bg-amber-200/90";
-  return /* @__PURE__ */ jsx78("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx78(
+  return /* @__PURE__ */ jsx79("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx79(
     "span",
     {
       className: `h-1.5 w-1.5 rounded-full thread-live-progress-dot ${dotClassName}`
@@ -23856,15 +23906,15 @@ var GraphChatCompactMessageItem = memo4(
       setReasoningOpen((value) => !value);
     }
     const copyLabel = item.kind === "agentMessage" ? translate("chat.copyAgentReply") : translate("chat.copyPrompt");
-    const copyButton = /* @__PURE__ */ jsxs70(Fragment29, { children: [
-      item.kind === "userMessage" && editTurnId && adapter?.onEditTurn && /* @__PURE__ */ jsx78("button", { type: "button", className: "thread-graph-message-copy", "aria-label": translate("chat.editFromHere"), title: translate("chat.editFromHere"), onClick: () => adapter.onEditTurn?.(editTurnId), children: /* @__PURE__ */ jsx78(PencilLine2, { "data-icon": "edit-from-here", className: "h-3.5 w-3.5", "aria-hidden": "true" }) }),
-      onForkTurn && forkTurnId ? /* @__PURE__ */ jsx78(ForkTurnButton, { onFork: () => onForkTurn(forkTurnId) }) : null,
-      /* @__PURE__ */ jsx78(CopyButton, { value: text, label: copyLabel, className: "thread-graph-message-copy" })
+    const copyButton = /* @__PURE__ */ jsxs71(Fragment29, { children: [
+      item.kind === "userMessage" && editTurnId && adapter?.onEditTurn && /* @__PURE__ */ jsx79("button", { type: "button", className: "thread-graph-message-copy", "aria-label": translate("chat.editFromHere"), title: translate("chat.editFromHere"), onClick: () => adapter.onEditTurn?.(editTurnId), children: /* @__PURE__ */ jsx79(PencilLine2, { "data-icon": "edit-from-here", className: "h-3.5 w-3.5", "aria-hidden": "true" }) }),
+      onForkTurn && forkTurnId ? /* @__PURE__ */ jsx79(ForkTurnButton, { onFork: () => onForkTurn(forkTurnId) }) : null,
+      /* @__PURE__ */ jsx79(CopyButton, { value: text, label: copyLabel, className: "thread-graph-message-copy" })
     ] });
     const hasRunningReasoning = reasoningItems.some(
       (entry) => isGraphChatRunningStatus(entry.status)
     );
-    const reasoningToggle = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsxs70(
+    const reasoningToggle = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsxs71(
       "button",
       {
         type: "button",
@@ -23874,19 +23924,19 @@ var GraphChatCompactMessageItem = memo4(
         onClick: toggleReasoning,
         className: `thread-graph-thinking-toggle inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition ${reasoningOpen ? "is-open" : ""}`,
         children: [
-          /* @__PURE__ */ jsx78(
+          /* @__PURE__ */ jsx79(
             Brain2,
             {
               "data-icon": "think",
               className: `h-3.5 w-3.5 ${hasRunningReasoning ? "is-running" : ""}`
             }
           ),
-          /* @__PURE__ */ jsx78("span", { children: translate("chat.coT") }),
-          hasRunningReasoning ? /* @__PURE__ */ jsx78(GraphChatRunningDots2, { tone: "sky" }) : null
+          /* @__PURE__ */ jsx79("span", { children: translate("chat.coT") }),
+          hasRunningReasoning ? /* @__PURE__ */ jsx79(GraphChatRunningDots2, { tone: "sky" }) : null
         ]
       }
     ) : null;
-    const reasoning = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsx78("div", { className: "thread-graph-message-thinking mb-3", children: /* @__PURE__ */ jsx78(
+    const reasoning = item.kind === "agentMessage" && reasoningText ? /* @__PURE__ */ jsx79("div", { className: "thread-graph-message-thinking mb-3", children: /* @__PURE__ */ jsx79(
       Accordion,
       {
         type: "single",
@@ -23894,14 +23944,14 @@ var GraphChatCompactMessageItem = memo4(
         value: reasoningOpen ? "thoughts" : "",
         className: "thread-graph-thinking-accordion w-full border-none",
         onValueChange: (value) => setReasoningOpen(Boolean(value)),
-        children: /* @__PURE__ */ jsx78(AccordionItem, { value: "thoughts", className: "border-b-0", children: /* @__PURE__ */ jsx78(AccordionContent, { className: "thread-graph-thinking-content pb-0", children: /* @__PURE__ */ jsx78("pre", { className: "thread-graph-thinking-body my-1 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-xl border p-3 text-[12px] leading-5", children: /* @__PURE__ */ jsx78(GraphChatLinkifiedPlainText, { text: reasoningText }) }) }) })
+        children: /* @__PURE__ */ jsx79(AccordionItem, { value: "thoughts", className: "border-b-0", children: /* @__PURE__ */ jsx79(AccordionContent, { className: "thread-graph-thinking-content pb-0", children: /* @__PURE__ */ jsx79("pre", { className: "thread-graph-thinking-body my-1 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-xl border p-3 text-[12px] leading-5", children: /* @__PURE__ */ jsx79(GraphChatLinkifiedPlainText, { text: reasoningText }) }) }) })
       }
     ) }) : null;
     const envelope = item.kind === "userMessage" ? parsePromptEnvelope(item.text) : null;
     if (envelope?.type === "notice") {
-      return /* @__PURE__ */ jsx78(GraphChatMessageFrame, { messageId: item.id, kind: item.kind, variant: "notice", timeLabel, timeTitle, children: /* @__PURE__ */ jsx78(PromptNotice, { envelope }) });
+      return /* @__PURE__ */ jsx79(GraphChatMessageFrame, { messageId: item.id, kind: item.kind, variant: "notice", timeLabel, timeTitle, children: /* @__PURE__ */ jsx79(PromptNotice, { envelope }) });
     }
-    return /* @__PURE__ */ jsx78(
+    return /* @__PURE__ */ jsx79(
       GraphChatMessageFrame,
       {
         messageId: item.id,
@@ -23909,9 +23959,9 @@ var GraphChatCompactMessageItem = memo4(
         variant: envelope ? "envelope" : variant,
         status: queuedLikeStatus ? item.status : null,
         copyButton,
-        metaControl: reasoningToggle || presentation ? /* @__PURE__ */ jsxs70(Fragment29, { children: [
+        metaControl: reasoningToggle || presentation ? /* @__PURE__ */ jsxs71(Fragment29, { children: [
           reasoningToggle,
-          presentation && /* @__PURE__ */ jsx78("span", { className: "thread-message-presentation", role: "group", "aria-label": translate("chat.replyVersion"), children: [false, true].map((original) => /* @__PURE__ */ jsx78(
+          presentation && /* @__PURE__ */ jsx79("span", { className: "thread-message-presentation", role: "group", "aria-label": translate("chat.replyVersion"), children: [false, true].map((original) => /* @__PURE__ */ jsx79(
             "button",
             {
               type: "button",
@@ -23931,7 +23981,7 @@ var GraphChatCompactMessageItem = memo4(
         actionsTime: item.createdAt ? formatMessageTimestamp(item.createdAt) : null,
         failure: item.kind === "userMessage" ? failure : null,
         sender: item.kind === "userMessage" ? item.sender : null,
-        kicker: added && item.createdAt ? /* @__PURE__ */ jsxs70(
+        kicker: added && item.createdAt ? /* @__PURE__ */ jsxs71(
           "span",
           {
             className: "thread-added-prompt",
@@ -23939,12 +23989,12 @@ var GraphChatCompactMessageItem = memo4(
             "aria-label": translate("chat.promptAdded", { time: formatMessageTimestamp(item.createdAt) }),
             title: translate("chat.promptAdded", { time: formatMessageTimestamp(item.createdAt) }),
             children: [
-              /* @__PURE__ */ jsx78(AddedPromptIcon, {}),
+              /* @__PURE__ */ jsx79(AddedPromptIcon, {}),
               formatMessageTimestamp(item.createdAt)
             ]
           }
         ) : null,
-        children: item.kind === "agentMessage" ? /* @__PURE__ */ jsx78(
+        children: item.kind === "agentMessage" ? /* @__PURE__ */ jsx79(
           GraphChatAgentMessageBody,
           {
             workspaceRootPath: adapter?.workspaceRootPath,
@@ -23958,9 +24008,9 @@ var GraphChatCompactMessageItem = memo4(
             ...adapter?.resolveHref ? { resolveHref: adapter.resolveHref } : {},
             ...adapter?.resolveHrefPending ? { resolveHrefPending: adapter.resolveHrefPending } : {}
           }
-        ) : /* @__PURE__ */ jsxs70(Fragment29, { children: [
-          envelope?.type === "peer" ? /* @__PURE__ */ jsx78(PromptEnvelopeHeader, { envelope }) : null,
-          /* @__PURE__ */ jsx78(
+        ) : /* @__PURE__ */ jsxs71(Fragment29, { children: [
+          envelope?.type === "peer" ? /* @__PURE__ */ jsx79(PromptEnvelopeHeader, { envelope }) : null,
+          /* @__PURE__ */ jsx79(
             GraphChatUserMessageBody,
             {
               messageId: item.id,
@@ -24646,7 +24696,7 @@ function requestItem(request, items) {
 }
 
 // src/components/requests/PendingRequestCard.tsx
-import { Fragment as Fragment30, jsx as jsx79, jsxs as jsxs71 } from "react/jsx-runtime";
+import { Fragment as Fragment30, jsx as jsx80, jsxs as jsxs72 } from "react/jsx-runtime";
 var recommended = (label) => /\(recommended\)\s*$/i.test(label);
 var plainLabel = (label) => label.replace(/\s*\(recommended\)\s*$/i, "").trim();
 var isDiff = (text) => Boolean(text && /^(?:@@ |--- |diff )/m.test(text));
@@ -24691,10 +24741,10 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
     });
   };
   const label = (key, text) => sent === key ? translate("chat.submitting") : text;
-  const failed = failure && !sending ? /* @__PURE__ */ jsxs71("div", { className: "request-card-failed", children: [
-    /* @__PURE__ */ jsx79("span", { children: translate("chat.requestNotSent") }),
-    /* @__PURE__ */ jsx79(ErrorMark, { message: translate("chat.requestNotSent"), detail: failure.message }),
-    /* @__PURE__ */ jsx79("button", { type: "button", className: "request-card-button", onClick: failure.retry, children: translate("common.retry") })
+  const failed = failure && !sending ? /* @__PURE__ */ jsxs72("div", { className: "request-card-failed", children: [
+    /* @__PURE__ */ jsx80("span", { children: translate("chat.requestNotSent") }),
+    /* @__PURE__ */ jsx80(ErrorMark, { message: translate("chat.requestNotSent"), detail: failure.message }),
+    /* @__PURE__ */ jsx80("button", { type: "button", className: "request-card-button", onClick: failure.retry, children: translate("common.retry") })
   ] }) : null;
   const answersOf = (entry) => {
     const own = (draft.custom[entry.id] ?? "").trim();
@@ -24722,19 +24772,19 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
     update((current) => ({ ...current, words: current.words ?? "" }));
     requestAnimationFrame(() => words2.current?.focus());
   };
-  return /* @__PURE__ */ jsxs71("section", { className: "request-card", "data-topic": topic, "aria-labelledby": titleId, "aria-busy": sending || void 0, children: [
-    /* @__PURE__ */ jsxs71("header", { className: "request-card-head", children: [
-      /* @__PURE__ */ jsx79(StatusMark, { status: "waiting" }),
-      /* @__PURE__ */ jsx79("h3", { id: titleId, className: "request-card-title", children: requestTitle(topic) }),
+  return /* @__PURE__ */ jsxs72("section", { className: "request-card", "data-topic": topic, "aria-labelledby": titleId, "aria-busy": sending || void 0, children: [
+    /* @__PURE__ */ jsxs72("header", { className: "request-card-head", children: [
+      /* @__PURE__ */ jsx80(StatusMark, { status: "waiting" }),
+      /* @__PURE__ */ jsx80("h3", { id: titleId, className: "request-card-title", children: requestTitle(topic) }),
       controls
     ] }),
-    /* @__PURE__ */ jsx79("div", { className: "request-card-body", children: isDecision ? /* @__PURE__ */ jsxs71(Fragment30, { children: [
-      topic === "command" ? /* @__PURE__ */ jsx79("pre", { className: "request-card-command", children: /* @__PURE__ */ jsx79("code", { children: subject }) }) : topic === "plan" ? null : /* @__PURE__ */ jsx79("p", { className: "request-card-subject", children: subject }),
-      topic === "edit" && isDiff(item?.detailText) ? /* @__PURE__ */ jsx79("div", { className: "request-card-diff", children: /* @__PURE__ */ jsx79(DiffDetail, { text: item.detailText.trimEnd(), compact: true }) }) : null,
-      reason && topic === "plan" ? /* @__PURE__ */ jsx79("div", { className: "request-card-plan", children: /* @__PURE__ */ jsx79(GraphChatMessageContent, { content: reason, readOnly: true }) }) : reason ? /* @__PURE__ */ jsx79("p", { className: "request-card-reason", children: reason }) : null
-    ] }) : /* @__PURE__ */ jsxs71(Fragment30, { children: [
-      reason ? /* @__PURE__ */ jsx79("p", { className: "request-card-reason", children: reason }) : null,
-      request.questions.map((entry) => /* @__PURE__ */ jsx79(
+    /* @__PURE__ */ jsx80("div", { className: "request-card-body", children: isDecision ? /* @__PURE__ */ jsxs72(Fragment30, { children: [
+      topic === "command" ? /* @__PURE__ */ jsx80("pre", { className: "request-card-command", children: /* @__PURE__ */ jsx80("code", { children: subject }) }) : topic === "plan" ? null : /* @__PURE__ */ jsx80("p", { className: "request-card-subject", children: subject }),
+      topic === "edit" && isDiff(item?.detailText) ? /* @__PURE__ */ jsx80("div", { className: "request-card-diff", children: /* @__PURE__ */ jsx80(DiffDetail, { text: item.detailText.trimEnd(), compact: true }) }) : null,
+      reason && topic === "plan" ? /* @__PURE__ */ jsx80("div", { className: "request-card-plan", children: /* @__PURE__ */ jsx80(GraphChatMessageContent, { content: reason, readOnly: true }) }) : reason ? /* @__PURE__ */ jsx80("p", { className: "request-card-reason", children: reason }) : null
+    ] }) : /* @__PURE__ */ jsxs72(Fragment30, { children: [
+      reason ? /* @__PURE__ */ jsx80("p", { className: "request-card-reason", children: reason }) : null,
+      request.questions.map((entry) => /* @__PURE__ */ jsx80(
         QuestionField,
         {
           question: entry,
@@ -24754,8 +24804,8 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
       ))
     ] }) }),
     failed,
-    isDecision && draft.words !== null && request.acceptsMessage ? /* @__PURE__ */ jsxs71("div", { className: "request-card-words", children: [
-      /* @__PURE__ */ jsx79(
+    isDecision && draft.words !== null && request.acceptsMessage ? /* @__PURE__ */ jsxs72("div", { className: "request-card-words", children: [
+      /* @__PURE__ */ jsx80(
         "textarea",
         {
           ref: words2,
@@ -24782,15 +24832,15 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
           }
         }
       ),
-      /* @__PURE__ */ jsxs71("div", { className: "request-card-actions", children: [
-        /* @__PURE__ */ jsx79("button", { type: "button", className: "request-card-button", disabled: sending, onClick: () => update((current) => ({ ...current, words: null })), children: translate("chat.requestWordsBack") }),
-        /* @__PURE__ */ jsx79("button", { type: "button", className: "request-card-button is-primary", disabled: disabled || !draft.words.trim(), onClick: refuseWithWords, children: label("words", translate(topic === "plan" ? "chat.requestPlanSend" : "chat.requestWordsSend")) })
+      /* @__PURE__ */ jsxs72("div", { className: "request-card-actions", children: [
+        /* @__PURE__ */ jsx80("button", { type: "button", className: "request-card-button", disabled: sending, onClick: () => update((current) => ({ ...current, words: null })), children: translate("chat.requestWordsBack") }),
+        /* @__PURE__ */ jsx80("button", { type: "button", className: "request-card-button is-primary", disabled: disabled || !draft.words.trim(), onClick: refuseWithWords, children: label("words", translate(topic === "plan" ? "chat.requestPlanSend" : "chat.requestWordsSend")) })
       ] })
-    ] }) : isDecision ? /* @__PURE__ */ jsxs71("div", { className: "request-card-actions is-choices", children: [
+    ] }) : isDecision ? /* @__PURE__ */ jsxs72("div", { className: "request-card-actions is-choices", children: [
       options.length ? options.map((option, index) => {
         const tone = optionTone(option, index);
         const opensWords = option === wordsOption;
-        return /* @__PURE__ */ jsx79(
+        return /* @__PURE__ */ jsx80(
           "button",
           {
             type: "button",
@@ -24804,15 +24854,15 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
       }) : (
         // A decision without choices still needs a way out: a bare
         // allow/deny lets the Supervisor pick the source's own option.
-        /* @__PURE__ */ jsxs71(Fragment30, { children: [
-          /* @__PURE__ */ jsx79("button", { type: "button", className: "request-card-button is-once", disabled, onClick: () => respond("allow", { allow: true }), children: label("allow", translate("chat.approveRequest")) }),
-          /* @__PURE__ */ jsx79("button", { type: "button", className: "request-card-button is-reject", disabled, onClick: () => respond("deny", { allow: false }), children: label("deny", translate("chat.denyRequest")) })
+        /* @__PURE__ */ jsxs72(Fragment30, { children: [
+          /* @__PURE__ */ jsx80("button", { type: "button", className: "request-card-button is-once", disabled, onClick: () => respond("allow", { allow: true }), children: label("allow", translate("chat.approveRequest")) }),
+          /* @__PURE__ */ jsx80("button", { type: "button", className: "request-card-button is-reject", disabled, onClick: () => respond("deny", { allow: false }), children: label("deny", translate("chat.denyRequest")) })
         ] })
       ),
-      request.acceptsMessage && !wordsOption ? /* @__PURE__ */ jsx79("button", { type: "button", className: "request-card-button is-words", disabled, onClick: openWords, children: translate(topic === "plan" ? "chat.optionPlanTell" : "chat.optionRejectTell") }) : null
-    ] }) : /* @__PURE__ */ jsxs71("div", { className: "request-card-actions", children: [
-      /* @__PURE__ */ jsx79("button", { type: "button", className: "request-card-button", disabled, onClick: () => respond("decline", { allow: false }), children: label("decline", translate("chat.declineRequest")) }),
-      /* @__PURE__ */ jsxs71(
+      request.acceptsMessage && !wordsOption ? /* @__PURE__ */ jsx80("button", { type: "button", className: "request-card-button is-words", disabled, onClick: openWords, children: translate(topic === "plan" ? "chat.optionPlanTell" : "chat.optionRejectTell") }) : null
+    ] }) : /* @__PURE__ */ jsxs72("div", { className: "request-card-actions", children: [
+      /* @__PURE__ */ jsx80("button", { type: "button", className: "request-card-button", disabled, onClick: () => respond("decline", { allow: false }), children: label("decline", translate("chat.declineRequest")) }),
+      /* @__PURE__ */ jsxs72(
         "button",
         {
           type: "button",
@@ -24822,7 +24872,7 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
           title: missing ? translate("chat.requestMissing", { count: missing }) : void 0,
           children: [
             label("submit", translate("chat.submit")),
-            required.length > 1 && missing > 0 && !sending ? /* @__PURE__ */ jsxs71("small", { children: [
+            required.length > 1 && missing > 0 && !sending ? /* @__PURE__ */ jsxs72("small", { children: [
               required.length - missing,
               "/",
               required.length
@@ -24840,17 +24890,17 @@ function QuestionField({ question, picked, custom, disabled, onPick, onCustom, o
   const text = question.question.trim();
   const own = custom.trim().length > 0;
   const yesNo = options.length === 2 && options[0].label === "Yes" && options[1].label === "No";
-  return /* @__PURE__ */ jsxs71("fieldset", { className: "request-card-question", disabled, "aria-describedby": options.length && question.multiSelect ? `${id}-many` : void 0, children: [
-    /* @__PURE__ */ jsxs71("legend", { children: [
-      header2 && header2 !== text ? /* @__PURE__ */ jsx79("span", { className: "request-card-topic", children: header2 }) : null,
-      /* @__PURE__ */ jsx79("span", { className: "request-card-ask", children: text || header2 }),
-      options.length > 0 && question.multiSelect ? /* @__PURE__ */ jsx79("small", { id: `${id}-many`, children: translate("chat.requestPickMany") }) : null,
-      question.optional ? /* @__PURE__ */ jsx79("small", { children: translate("chat.requestOptional") }) : null
+  return /* @__PURE__ */ jsxs72("fieldset", { className: "request-card-question", disabled, "aria-describedby": options.length && question.multiSelect ? `${id}-many` : void 0, children: [
+    /* @__PURE__ */ jsxs72("legend", { children: [
+      header2 && header2 !== text ? /* @__PURE__ */ jsx80("span", { className: "request-card-topic", children: header2 }) : null,
+      /* @__PURE__ */ jsx80("span", { className: "request-card-ask", children: text || header2 }),
+      options.length > 0 && question.multiSelect ? /* @__PURE__ */ jsx80("small", { id: `${id}-many`, children: translate("chat.requestPickMany") }) : null,
+      question.optional ? /* @__PURE__ */ jsx80("small", { children: translate("chat.requestOptional") }) : null
     ] }),
     options.map((option) => {
       const checked = picked.includes(option.label) && (question.multiSelect || !own);
-      return /* @__PURE__ */ jsxs71("label", { className: "request-card-option", "data-checked": checked || void 0, children: [
-        /* @__PURE__ */ jsx79(
+      return /* @__PURE__ */ jsxs72("label", { className: "request-card-option", "data-checked": checked || void 0, children: [
+        /* @__PURE__ */ jsx80(
           "input",
           {
             className: "request-card-check",
@@ -24864,18 +24914,18 @@ function QuestionField({ question, picked, custom, disabled, onPick, onCustom, o
             onChange: () => onPick(question.multiSelect ? checked ? picked.filter((entry) => entry !== option.label) : [...picked, option.label] : [option.label])
           }
         ),
-        /* @__PURE__ */ jsxs71("span", { children: [
-          /* @__PURE__ */ jsxs71("b", { children: [
+        /* @__PURE__ */ jsxs72("span", { children: [
+          /* @__PURE__ */ jsxs72("b", { children: [
             yesNo ? translate(option.label === "Yes" ? "chat.requestYes" : "chat.requestNo") : plainLabel(option.label),
-            recommended(option.label) ? /* @__PURE__ */ jsx79("em", { children: translate("chat.requestRecommended") }) : null
+            recommended(option.label) ? /* @__PURE__ */ jsx80("em", { children: translate("chat.requestRecommended") }) : null
           ] }),
-          option.description && option.description !== option.label ? /* @__PURE__ */ jsx79("small", { children: option.description }) : null
+          option.description && option.description !== option.label ? /* @__PURE__ */ jsx80("small", { children: option.description }) : null
         ] }),
-        /* @__PURE__ */ jsx79(Check5, { "aria-hidden": "true", "data-icon": "picked" })
+        /* @__PURE__ */ jsx80(Check5, { "aria-hidden": "true", "data-icon": "picked" })
       ] }, option.label);
     }),
-    question.isOther || !options.length ? /* @__PURE__ */ jsxs71("span", { className: "request-card-own", "data-filled": own || void 0, children: [
-      /* @__PURE__ */ jsx79(
+    question.isOther || !options.length ? /* @__PURE__ */ jsxs72("span", { className: "request-card-own", "data-filled": own || void 0, children: [
+      /* @__PURE__ */ jsx80(
         "input",
         {
           className: "request-card-field",
@@ -24889,20 +24939,20 @@ function QuestionField({ question, picked, custom, disabled, onPick, onCustom, o
           onKeyDown
         }
       ),
-      own ? /* @__PURE__ */ jsx79(CornerDownLeft, { "aria-hidden": "true", "data-icon": "enter" }) : null
+      own ? /* @__PURE__ */ jsx80(CornerDownLeft, { "aria-hidden": "true", "data-icon": "enter" }) : null
     ] }) : null
   ] });
 }
 
 // src/components/timeline/TimelineRequestCards.tsx
-import { jsx as jsx80, jsxs as jsxs72 } from "react/jsx-runtime";
+import { jsx as jsx81, jsxs as jsxs73 } from "react/jsx-runtime";
 function AnsweredRequestNote({
   note
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs72("div", { className: "timeline-note-card w-full rounded-2xl border px-3 py-2.5", children: [
-    /* @__PURE__ */ jsx80("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: note.title }),
-    /* @__PURE__ */ jsx80("div", { className: "mt-1 space-y-1", children: note.summaryLines.map((line, index) => /* @__PURE__ */ jsxs72(
+  return /* @__PURE__ */ jsxs73("div", { className: "timeline-note-card w-full rounded-2xl border px-3 py-2.5", children: [
+    /* @__PURE__ */ jsx81("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: note.title }),
+    /* @__PURE__ */ jsx81("div", { className: "mt-1 space-y-1", children: note.summaryLines.map((line, index) => /* @__PURE__ */ jsxs73(
       "p",
       {
         className: "timeline-primary-text text-[13px] leading-5",
@@ -24924,10 +24974,10 @@ function ActivityNoteCard({
   const { locale: i18nLocale } = useI18n();
   const title = note.kind === "forkCreated" ? translate("chat.fork") : note.kind === "forkSource" ? translate("chat.forkSource") : note.kind === "goal" ? translate("chat.goal") : translate("chat.system");
   const body = note.kind === "forkCreated" ? `Thread forked from Turn ${note.turnIndex ?? "?"}` : note.kind === "forkSource" ? `Forked from ${note.linkedThreadTitle ?? translate("chat.sourceThread")} at Turn ${note.turnIndex ?? "?"}` : note.text ?? "";
-  return /* @__PURE__ */ jsxs72("div", { className: "timeline-activity-card w-full rounded-2xl border px-3 py-2.5", children: [
-    /* @__PURE__ */ jsxs72("div", { className: "flex items-center justify-between gap-3", children: [
-      /* @__PURE__ */ jsx80("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: title }),
-      /* @__PURE__ */ jsx80(
+  return /* @__PURE__ */ jsxs73("div", { className: "timeline-activity-card w-full rounded-2xl border px-3 py-2.5", children: [
+    /* @__PURE__ */ jsxs73("div", { className: "flex items-center justify-between gap-3", children: [
+      /* @__PURE__ */ jsx81("p", { className: "timeline-meta-text text-[11px] uppercase tracking-[0.2em]", children: title }),
+      /* @__PURE__ */ jsx81(
         "time",
         {
           dateTime: note.createdAt,
@@ -24937,8 +24987,8 @@ function ActivityNoteCard({
         }
       )
     ] }),
-    /* @__PURE__ */ jsx80("p", { className: "timeline-primary-text mt-1 text-[13px] leading-5", children: body }),
-    note.linkedThreadId ? /* @__PURE__ */ jsx80(
+    /* @__PURE__ */ jsx81("p", { className: "timeline-primary-text mt-1 text-[13px] leading-5", children: body }),
+    note.linkedThreadId ? /* @__PURE__ */ jsx81(
       "button",
       {
         type: "button",
@@ -24965,7 +25015,7 @@ function ActivityNoteSection({
   if (notes.length === 0) {
     return null;
   }
-  return /* @__PURE__ */ jsx80("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: notes.map((note) => /* @__PURE__ */ jsx80(
+  return /* @__PURE__ */ jsx81("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: notes.map((note) => /* @__PURE__ */ jsx81(
     ActivityNoteCard,
     {
       note,
@@ -24984,8 +25034,8 @@ function RequestEntrySection({
   if (entries2.length === 0) {
     return null;
   }
-  return /* @__PURE__ */ jsx80("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: entries2.map(
-    (entry) => entry.kind === "note" ? /* @__PURE__ */ jsx80(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx80(
+  return /* @__PURE__ */ jsx81("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: entries2.map(
+    (entry) => entry.kind === "note" ? /* @__PURE__ */ jsx81(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx81(
       PendingRequestCard,
       {
         request: entry.request,
@@ -25017,7 +25067,7 @@ function RequestEntrySectionForTurn({
       request
     }))
   ].sort((left, right) => left.createdAt.localeCompare(right.createdAt));
-  return /* @__PURE__ */ jsx80(
+  return /* @__PURE__ */ jsx81(
     RequestEntrySection,
     {
       entries: entries2,
@@ -25037,8 +25087,8 @@ function ActivityRequestEntrySection({
   if (entries2.length === 0) {
     return null;
   }
-  return /* @__PURE__ */ jsx80("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: [...entries2].sort((left, right) => left.createdAt.localeCompare(right.createdAt)).map(
-    (entry) => entry.kind === "activity" ? /* @__PURE__ */ jsx80(
+  return /* @__PURE__ */ jsx81("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: [...entries2].sort((left, right) => left.createdAt.localeCompare(right.createdAt)).map(
+    (entry) => entry.kind === "activity" ? /* @__PURE__ */ jsx81(
       ActivityNoteCard,
       {
         note: entry.note,
@@ -25046,7 +25096,7 @@ function ActivityRequestEntrySection({
         onOpenLinkedThread
       },
       entry.id
-    ) : entry.kind === "note" ? /* @__PURE__ */ jsx80(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx80(
+    ) : entry.kind === "note" ? /* @__PURE__ */ jsx81(AnsweredRequestNote, { note: entry.note }, entry.id) : /* @__PURE__ */ jsx81(
       PendingRequestCard,
       {
         request: entry.request,
@@ -25125,7 +25175,7 @@ import {
 // src/components/graph-ui/Badge.tsx
 import { Slot } from "@radix-ui/react-slot";
 import { cva as cva2 } from "class-variance-authority";
-import { jsx as jsx81 } from "react/jsx-runtime";
+import { jsx as jsx82 } from "react/jsx-runtime";
 var badgeVariants = cva2(
   "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium outline-none transition-[color,box-shadow] focus-visible:ring-[3px] [&>svg]:pointer-events-none [&>svg]:size-3",
   {
@@ -25149,7 +25199,7 @@ function Badge({
   ...props
 }) {
   const Comp = asChild ? Slot : "span";
-  return /* @__PURE__ */ jsx81(
+  return /* @__PURE__ */ jsx82(
     Comp,
     {
       "data-slot": "badge",
@@ -25160,7 +25210,7 @@ function Badge({
 }
 
 // src/components/graph-chat/GraphChatHistoryItems.tsx
-import { Fragment as Fragment31, jsx as jsx82, jsxs as jsxs73 } from "react/jsx-runtime";
+import { Fragment as Fragment31, jsx as jsx83, jsxs as jsxs74 } from "react/jsx-runtime";
 function isRunningHistoryStatus2(status3) {
   if (!status3) return false;
   const normalized2 = status3.trim().toLowerCase();
@@ -25257,7 +25307,7 @@ function RunningDots({
 }) {
   const { locale: i18nLocale } = useI18n();
   const dotClassName = tone === "emerald" ? "bg-sky-200/90" : tone === "sky" ? "bg-sky-300/90" : "bg-amber-200/90";
-  return /* @__PURE__ */ jsx82("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx83(
     "span",
     {
       className: `h-1.5 w-1.5 rounded-full thread-live-progress-dot ${dotClassName}`
@@ -25292,21 +25342,21 @@ function graphHistoryStatusConfig(status3) {
   if (normalized2 === "completed" || normalized2 === "complete" || normalized2 === "success" || normalized2 === "succeeded") {
     return {
       className: "is-completed",
-      icon: /* @__PURE__ */ jsx82(CheckCircle23, { className: "h-3.5 w-3.5" }),
+      icon: /* @__PURE__ */ jsx83(CheckCircle23, { className: "h-3.5 w-3.5" }),
       label: translate("chat.completed")
     };
   }
   if (normalized2 === "failed" || normalized2 === "failure" || normalized2 === "error" || normalized2 === "errored") {
     return {
       className: "is-failed",
-      icon: /* @__PURE__ */ jsx82(XCircle3, { className: "h-3.5 w-3.5" }),
+      icon: /* @__PURE__ */ jsx83(XCircle3, { className: "h-3.5 w-3.5" }),
       label: translate("chat.failed")
     };
   }
   if (isRunningHistoryStatus2(status3)) {
     return {
       className: "is-pending",
-      icon: /* @__PURE__ */ jsx82(Loader27, { className: "h-3.5 w-3.5" }),
+      icon: /* @__PURE__ */ jsx83(Loader27, { className: "h-3.5 w-3.5" }),
       label: status3?.trim() || translate("chat.running")
     };
   }
@@ -25368,18 +25418,18 @@ function GraphChatHistoryEventFrame({
   const showStatus = Boolean(
     statusConfig.className === "is-pending" || statusConfig.className === "is-failed"
   );
-  return /* @__PURE__ */ jsxs73(
+  return /* @__PURE__ */ jsxs74(
     "div",
     {
       className: `thread-graph-event thread-graph-history-event ${graphHistoryEventToneClassName(
         tone
       )} ${className ?? ""}`,
       children: [
-        /* @__PURE__ */ jsx82("div", { className: "thread-graph-history-event-icon", "aria-hidden": "true", children: icon }),
-        /* @__PURE__ */ jsxs73("div", { className: "thread-graph-history-event-card", children: [
-          /* @__PURE__ */ jsxs73("div", { className: "thread-graph-history-event-header", children: [
-            /* @__PURE__ */ jsxs73("div", { className: "thread-graph-history-event-heading flex min-w-0 items-center gap-2", children: [
-              expandableTitle ? /* @__PURE__ */ jsx82(
+        /* @__PURE__ */ jsx83("div", { className: "thread-graph-history-event-icon", "aria-hidden": "true", children: icon }),
+        /* @__PURE__ */ jsxs74("div", { className: "thread-graph-history-event-card", children: [
+          /* @__PURE__ */ jsxs74("div", { className: "thread-graph-history-event-header", children: [
+            /* @__PURE__ */ jsxs74("div", { className: "thread-graph-history-event-heading flex min-w-0 items-center gap-2", children: [
+              expandableTitle ? /* @__PURE__ */ jsx83(
                 "button",
                 {
                   type: "button",
@@ -25389,8 +25439,8 @@ function GraphChatHistoryEventFrame({
                   onClick: () => setTitleOpen((open) => !open),
                   children: title
                 }
-              ) : /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-event-title min-w-0 truncate font-mono text-sm font-semibold", children: title }),
-              item.status && showStatus ? /* @__PURE__ */ jsxs73(
+              ) : /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-event-title min-w-0 truncate font-mono text-sm font-semibold", children: title }),
+              item.status && showStatus ? /* @__PURE__ */ jsxs74(
                 Badge,
                 {
                   variant: "outline",
@@ -25399,18 +25449,18 @@ function GraphChatHistoryEventFrame({
                   "aria-label": translate("chat.status", { value1: statusConfig.label }),
                   children: [
                     statusConfig.icon,
-                    /* @__PURE__ */ jsx82("span", { className: "thread-graph-status-label", children: statusConfig.label })
+                    /* @__PURE__ */ jsx83("span", { className: "thread-graph-status-label", children: statusConfig.label })
                   ]
                 }
               ) : null,
               headerMeta
             ] }),
-            actions || timeMeta ? /* @__PURE__ */ jsxs73("div", { className: "thread-graph-history-event-actions", children: [
+            actions || timeMeta ? /* @__PURE__ */ jsxs74("div", { className: "thread-graph-history-event-actions", children: [
               actions,
               timeMeta
             ] }) : null
           ] }),
-          children2 ? /* @__PURE__ */ jsx82("div", { className: "thread-graph-history-event-body", children: children2 }) : null
+          children2 ? /* @__PURE__ */ jsx83("div", { className: "thread-graph-history-event-body", children: children2 }) : null
         ] })
       ]
     }
@@ -25431,8 +25481,8 @@ function GraphChatHistoryToolFrame({
   const status3 = graphHistoryStatusConfig(item.status);
   const [pathExpanded, setPathExpanded] = useState62(false);
   const isRead = tone === "fileRead";
-  return /* @__PURE__ */ jsx82("div", { className: `thread-graph-event thread-graph-history-tool ${graphHistoryToneClassName(tone)} ${className ?? ""}`, children: /* @__PURE__ */ jsxs73("div", { className: "thread-history-direct-row", children: [
-    /* @__PURE__ */ jsxs73(
+  return /* @__PURE__ */ jsx83("div", { className: `thread-graph-event thread-graph-history-tool ${graphHistoryToneClassName(tone)} ${className ?? ""}`, children: /* @__PURE__ */ jsxs74("div", { className: "thread-history-direct-row", children: [
+    /* @__PURE__ */ jsxs74(
       "button",
       {
         type: "button",
@@ -25441,10 +25491,10 @@ function GraphChatHistoryToolFrame({
         onClick: isRead ? () => setPathExpanded((value) => !value) : onOpen,
         className: "thread-history-direct-action",
         children: [
-          /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-tool-icon", children: icon }),
-          /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-tool-label", children: title }),
-          /* @__PURE__ */ jsx82("span", { title: preview.firstLine, className: `thread-history-direct-preview ${isRead ? "is-path" : ""} ${pathExpanded ? "is-expanded" : ""}`, children: isRead ? /* @__PURE__ */ jsx82("bdi", { children: preview.firstLine }) : preview.firstLine }),
-          /* @__PURE__ */ jsx82("span", { className: `matter-step-status ${status3.className}`, "aria-label": status3.label, children: status3.icon })
+          /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-tool-icon", children: icon }),
+          /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-tool-label", children: title }),
+          /* @__PURE__ */ jsx83("span", { title: preview.firstLine, className: `thread-history-direct-preview ${isRead ? "is-path" : ""} ${pathExpanded ? "is-expanded" : ""}`, children: isRead ? /* @__PURE__ */ jsx83("bdi", { children: preview.firstLine }) : preview.firstLine }),
+          /* @__PURE__ */ jsx83("span", { className: `matter-step-status ${status3.className}`, "aria-label": status3.label, children: status3.icon })
         ]
       }
     ),
@@ -25458,16 +25508,16 @@ var GraphChatPlanHistoryItem = memo5(function GraphChatPlanHistoryItem2({
   timeMeta
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-plan",
-      icon: /* @__PURE__ */ jsx82(ClipboardList, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(ClipboardList, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.planned"),
       tone: "plan",
-      children: /* @__PURE__ */ jsx82("div", { className: "thread-graph-history-event-prose", children: /* @__PURE__ */ jsx82(
+      children: /* @__PURE__ */ jsx83("div", { className: "thread-graph-history-event-prose", children: /* @__PURE__ */ jsx83(
         GraphChatMarkdownAwareBody,
         {
           text: item.text,
@@ -25490,12 +25540,12 @@ var GraphChatContextCompactionItem = memo5(
     const isRunning = isRunningHistoryStatus2(item.status) || item.text === "Compacting context";
     const primaryText = isRunning ? translate("chat.compactingContext") : translate("chat.contextCompacted");
     const secondaryText = item.detailText && item.detailText !== primaryText ? item.detailText : null;
-    return /* @__PURE__ */ jsxs73("div", { className: "tlog-notice thread-graph-event-context", "data-kind": "contextCompaction", "data-status": isRunning ? "running" : "done", children: [
-      /* @__PURE__ */ jsx82("span", { className: "tlog-glyph", "aria-hidden": "true", children: "\u224B" }),
-      /* @__PURE__ */ jsx82("span", { className: "tlog-title", children: primaryText }),
+    return /* @__PURE__ */ jsxs74("div", { className: "tlog-notice thread-graph-event-context", "data-kind": "contextCompaction", "data-status": isRunning ? "running" : "done", children: [
+      /* @__PURE__ */ jsx83("span", { className: "tlog-glyph", "aria-hidden": "true", children: "\u224B" }),
+      /* @__PURE__ */ jsx83("span", { className: "tlog-title", children: primaryText }),
       secondaryText ? (
         // Shortened to one line; a tap shows it whole.
-        /* @__PURE__ */ jsx82(
+        /* @__PURE__ */ jsx83(
           "button",
           {
             type: "button",
@@ -25507,8 +25557,8 @@ var GraphChatContextCompactionItem = memo5(
           }
         )
       ) : null,
-      isRunning ? /* @__PURE__ */ jsx82(RunningDots, { tone: "emerald" }) : null,
-      graphHistoryStatusConfig(item.status).className === "is-failed" ? /* @__PURE__ */ jsx82("span", { className: "tlog-tag is-failed thread-graph-tool-badge", children: translate("chat.failed") }) : null,
+      isRunning ? /* @__PURE__ */ jsx83(RunningDots, { tone: "emerald" }) : null,
+      graphHistoryStatusConfig(item.status).className === "is-failed" ? /* @__PURE__ */ jsx83("span", { className: "tlog-tag is-failed thread-graph-tool-badge", children: translate("chat.failed") }) : null,
       timeMeta
     ] });
   }
@@ -25530,9 +25580,9 @@ function GraphChatNativeTaskNotification({
   const notificationAt = typeof item.awakenedAt === "string" ? item.awakenedAt : item.createdAt;
   const timestamp = notificationAt ? new Date(notificationAt) : null;
   const validTimestamp = timestamp && Number.isFinite(timestamp.getTime());
-  return /* @__PURE__ */ jsxs73("div", { className: `thread-graph-event thread-graph-task-notice${failed ? " is-failed" : ""}`, children: [
-    /* @__PURE__ */ jsxs73("div", { className: "thread-graph-task-notice-row", children: [
-      /* @__PURE__ */ jsxs73(
+  return /* @__PURE__ */ jsxs74("div", { className: `thread-graph-event thread-graph-task-notice${failed ? " is-failed" : ""}`, children: [
+    /* @__PURE__ */ jsxs74("div", { className: "thread-graph-task-notice-row", children: [
+      /* @__PURE__ */ jsxs74(
         "button",
         {
           type: "button",
@@ -25540,20 +25590,20 @@ function GraphChatNativeTaskNotification({
           "aria-expanded": open,
           onClick: () => setOpen((value) => !value),
           children: [
-            waiting ? /* @__PURE__ */ jsx82(Hourglass, { "data-icon": "wait", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : item.origin === "nativeTaskNotification" ? /* @__PURE__ */ jsx82(BellRing4, { "data-icon": "wake", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : null,
-            /* @__PURE__ */ jsx82("span", { className: "thread-graph-task-notice-label", children: label }),
-            item.text ? /* @__PURE__ */ jsx82("span", { className: "thread-graph-task-notice-preview", children: item.text }) : null,
-            /* @__PURE__ */ jsx82(ChevronRight7, { className: `thread-graph-task-notice-chevron${open ? " is-open" : ""}`, "aria-hidden": "true" })
+            waiting ? /* @__PURE__ */ jsx83(Hourglass, { "data-icon": "wait", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : item.origin === "nativeTaskNotification" ? /* @__PURE__ */ jsx83(BellRing4, { "data-icon": "wake", className: "thread-graph-task-notice-icon", "aria-hidden": "true" }) : null,
+            /* @__PURE__ */ jsx83("span", { className: "thread-graph-task-notice-label", children: label }),
+            item.text ? /* @__PURE__ */ jsx83("span", { className: "thread-graph-task-notice-preview", children: item.text }) : null,
+            /* @__PURE__ */ jsx83(ChevronRight7, { className: `thread-graph-task-notice-chevron${open ? " is-open" : ""}`, "aria-hidden": "true" })
           ]
         }
       ),
-      timeMeta ? /* @__PURE__ */ jsx82("span", { className: "thread-graph-task-notice-time", children: timeMeta }) : null
+      timeMeta ? /* @__PURE__ */ jsx83("span", { className: "thread-graph-task-notice-time", children: timeMeta }) : null
     ] }),
-    open ? /* @__PURE__ */ jsxs73("div", { className: "thread-graph-task-notice-detail", children: [
-      item.text ? /* @__PURE__ */ jsx82("div", { children: /* @__PURE__ */ jsx82(GraphChatLinkifiedPlainText, { text: item.text }) }) : null,
-      item.detailText ? /* @__PURE__ */ jsx82("div", { children: /* @__PURE__ */ jsx82(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null,
-      waiting ? /* @__PURE__ */ jsx82("div", { children: translate("chat.backgroundWaitingHint") }) : null,
-      validTimestamp ? /* @__PURE__ */ jsx82("time", { dateTime: notificationAt, children: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "medium" }).format(timestamp) }) : null
+    open ? /* @__PURE__ */ jsxs74("div", { className: "thread-graph-task-notice-detail", children: [
+      item.text ? /* @__PURE__ */ jsx83("div", { children: /* @__PURE__ */ jsx83(GraphChatLinkifiedPlainText, { text: item.text }) }) : null,
+      item.detailText ? /* @__PURE__ */ jsx83("div", { children: /* @__PURE__ */ jsx83(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null,
+      waiting ? /* @__PURE__ */ jsx83("div", { children: translate("chat.backgroundWaitingHint") }) : null,
+      validTimestamp ? /* @__PURE__ */ jsx83("time", { dateTime: notificationAt, children: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "medium" }).format(timestamp) }) : null
     ] }) : null
   ] });
 }
@@ -25564,34 +25614,34 @@ var GraphChatGenericHistoryItem = memo5(
   }) {
     const { locale: i18nLocale } = useI18n();
     if (item.origin === "nativeTaskNotification" || item.origin === "nativeBackgroundWait") {
-      return /* @__PURE__ */ jsx82(GraphChatNativeTaskNotification, { item, timeMeta });
+      return /* @__PURE__ */ jsx83(GraphChatNativeTaskNotification, { item, timeMeta });
     }
     if (item.origin === "sessionNotice") {
       const alert = item.severity === "warning" || item.severity === "error";
-      return /* @__PURE__ */ jsx82(
+      return /* @__PURE__ */ jsx83(
         GraphChatHistoryEventFrame,
         {
           className: `thread-graph-event-generic thread-graph-session-notice${alert ? ` is-${item.severity}` : ""}`,
-          icon: alert ? /* @__PURE__ */ jsx82(TriangleAlert2, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx82(Info2, { className: "h-4 w-4" }),
+          icon: alert ? /* @__PURE__ */ jsx83(TriangleAlert2, { className: "h-4 w-4" }) : /* @__PURE__ */ jsx83(Info2, { className: "h-4 w-4" }),
           item,
           timeMeta,
           title: item.text,
           tone: "generic",
           expandableTitle: true,
-          children: item.detailText ? /* @__PURE__ */ jsx82("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx82(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null
+          children: item.detailText ? /* @__PURE__ */ jsx83("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx83(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null
         }
       );
     }
-    return /* @__PURE__ */ jsx82(
+    return /* @__PURE__ */ jsx83(
       GraphChatHistoryEventFrame,
       {
         className: "thread-graph-event-generic",
-        icon: /* @__PURE__ */ jsx82(Info2, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx83(Info2, { className: "h-4 w-4" }),
         item,
         timeMeta,
         title: translate("chat.noted"),
         tone: "generic",
-        children: /* @__PURE__ */ jsx82("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx82(GraphChatLinkifiedPlainText, { text: item.text }) })
+        children: /* @__PURE__ */ jsx83("div", { className: "thread-graph-history-event-note", children: /* @__PURE__ */ jsx83(GraphChatLinkifiedPlainText, { text: item.text }) })
       }
     );
   }
@@ -25604,14 +25654,14 @@ var GraphChatCommandItem = memo5(function GraphChatCommandItem2({
 }) {
   const { locale: i18nLocale } = useI18n();
   const summary2 = summarizeInlinePreviewText(item.previewText ?? item.text);
-  return /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full command",
       actionTitle: translate("chat.commandOutput"),
       autoOpen,
       className: "thread-graph-event-command",
-      icon: /* @__PURE__ */ jsx82(Terminal3, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(Terminal3, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(item, translate("chat.commandOutput")),
       preview: summary2,
@@ -25629,14 +25679,14 @@ var GraphChatToolCallItem = memo5(function GraphChatToolCallItem2({
 }) {
   const { locale: i18nLocale } = useI18n();
   const summary2 = summarizeInlinePreviewText(item.text);
-  return /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full tool call",
       actionTitle: translate("chat.toolCallDetails"),
       autoOpen,
       className: "thread-graph-event-tool",
-      icon: /* @__PURE__ */ jsx82(Wrench2, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(Wrench2, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(item, translate("chat.toolCallDetails")),
       preview: summary2,
@@ -25655,14 +25705,14 @@ var GraphChatAgentToolCallItem = memo5(
   }) {
     const { locale: i18nLocale } = useI18n();
     const summary2 = summarizeInlinePreviewText(item.text);
-    return /* @__PURE__ */ jsx82(
+    return /* @__PURE__ */ jsx83(
       GraphChatHistoryToolFrame,
       {
         actionLabel: "Open agent details",
         actionTitle: translate("chat.agentDetails"),
         autoOpen,
         className: "thread-graph-event-agent-tool",
-        icon: /* @__PURE__ */ jsx82(Bot3, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx83(Bot3, { className: "h-4 w-4" }),
         item,
         onOpen: () => onOpen(item, translate("chat.agentDetails")),
         preview: summary2,
@@ -25682,14 +25732,14 @@ var GraphChatSkillToolCallItem = memo5(
   }) {
     const { locale: i18nLocale } = useI18n();
     const summary2 = summarizeInlinePreviewText(item.text);
-    return /* @__PURE__ */ jsx82(
+    return /* @__PURE__ */ jsx83(
       GraphChatHistoryToolFrame,
       {
         actionLabel: "Open skill details",
         actionTitle: translate("chat.skillDetails"),
         autoOpen,
         className: "thread-graph-event-skill-tool",
-        icon: /* @__PURE__ */ jsx82(Sparkles2, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx83(Sparkles2, { className: "h-4 w-4" }),
         item,
         onOpen: () => onOpen(item, translate("chat.skillDetails")),
         preview: summary2,
@@ -25710,14 +25760,14 @@ var GraphChatWebSearchItem = memo5(function GraphChatWebSearchItem2({
   const previewText = item.previewText?.trim() || item.text || translate("chat.webSearch");
   const detailText = item.detailText?.trim() || item.text || translate("chat.webSearch");
   const summary2 = summarizeInlinePreviewText(previewText);
-  return /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full web search",
       actionTitle: translate("chat.webSearchDetails"),
       autoOpen,
       className: "thread-graph-event-search",
-      icon: /* @__PURE__ */ jsx82(Search3, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(Search3, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(translate("chat.webSearchDetails"), detailText),
       preview: summary2,
@@ -25737,14 +25787,14 @@ var GraphChatFileReadItem = memo5(function GraphChatFileReadItem2({
   const previewText = item.previewText?.trim() || item.text || translate("chat.fileRead");
   const detailText = item.detailText?.trim() || item.text || translate("chat.fileRead");
   const summary2 = summarizeInlinePreviewText(previewText);
-  return /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83(
     GraphChatHistoryToolFrame,
     {
       actionLabel: "Open full file read",
       actionTitle: translate("chat.fileReadDetails"),
       autoOpen,
       className: "thread-graph-event-file-read",
-      icon: /* @__PURE__ */ jsx82(FileText2, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(FileText2, { className: "h-4 w-4" }),
       item,
       onOpen: () => onOpen(translate("chat.fileReadDetails"), detailText),
       preview: summary2,
@@ -25765,17 +25815,17 @@ var GraphChatImageItem = memo5(function GraphChatImageItem2({
   const assetPath = item.assetPath ?? item.detailText ?? null;
   const imageUrl = threadId && assetPath ? getImageAssetUrl?.({ threadId, path: assetPath, variant: "thumbnail" }) ?? null : null;
   const fullImageUrl = lightboxOpen && threadId && assetPath ? getImageAssetUrl?.({ threadId, path: assetPath }) ?? imageUrl : null;
-  return /* @__PURE__ */ jsxs73(
+  return /* @__PURE__ */ jsxs74(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-image",
-      icon: /* @__PURE__ */ jsx82(ImageIconLucide, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(ImageIconLucide, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.generated"),
       tone: "image",
       children: [
-        imageUrl ? /* @__PURE__ */ jsx82(
+        imageUrl ? /* @__PURE__ */ jsx83(
           RecoverableImage,
           {
             src: imageUrl,
@@ -25783,10 +25833,10 @@ var GraphChatImageItem = memo5(function GraphChatImageItem2({
             className: "thread-graph-history-event-image",
             loading: "lazy",
             resolveSrc: threadId && assetPath && getImageAssetUrl ? () => getImageAssetUrl({ threadId, path: assetPath, variant: "thumbnail" }) ?? imageUrl : void 0,
-            renderImage: (image) => /* @__PURE__ */ jsx82("button", { type: "button", onClick: () => setLightboxOpen(true), className: "thread-graph-history-event-image-button", title: translate("files.openImagePreview"), children: image })
+            renderImage: (image) => /* @__PURE__ */ jsx83("button", { type: "button", onClick: () => setLightboxOpen(true), className: "thread-graph-history-event-image-button", title: translate("files.openImagePreview"), children: image })
           }
-        ) : /* @__PURE__ */ jsx82("div", { className: "thread-graph-history-event-summary", children: item.text }),
-        fullImageUrl ? /* @__PURE__ */ jsx82(
+        ) : /* @__PURE__ */ jsx83("div", { className: "thread-graph-history-event-summary", children: item.text }),
+        fullImageUrl ? /* @__PURE__ */ jsx83(
           GraphWorkspaceImageLightbox,
           {
             src: fullImageUrl,
@@ -25795,7 +25845,7 @@ var GraphChatImageItem = memo5(function GraphChatImageItem2({
             onClose: () => setLightboxOpen(false)
           }
         ) : null,
-        assetPath ? /* @__PURE__ */ jsx82(PathChip, { path: assetPath, className: "thread-graph-history-event-path" }) : null
+        assetPath ? /* @__PURE__ */ jsx83(PathChip, { path: assetPath, className: "thread-graph-history-event-path" }) : null
       ]
     }
   );
@@ -25814,8 +25864,8 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
   );
   const summarySegments = fileChangeSummarySegments(item);
   const canOpen = Boolean(detailText || item.hasDeferredDetail);
-  const summaryContent = /* @__PURE__ */ jsxs73("div", { className: "thread-graph-event-line thread-graph-file-change-inline flex min-w-0 items-center gap-2", children: [
-    /* @__PURE__ */ jsx82(
+  const summaryContent = /* @__PURE__ */ jsxs74("div", { className: "thread-graph-event-line thread-graph-file-change-inline flex min-w-0 items-center gap-2", children: [
+    /* @__PURE__ */ jsx83(
       "span",
       {
         className: "thread-graph-history-detail-text min-w-0 flex-1 overflow-hidden whitespace-nowrap text-clip text-sm",
@@ -25823,7 +25873,7 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
         children: displayedPath
       }
     ),
-    summarySegments.length > 0 && /* @__PURE__ */ jsx82("div", { className: "inline-flex shrink-0 items-center justify-end gap-1.5 text-xs", children: summarySegments.map((segment) => /* @__PURE__ */ jsx82(
+    summarySegments.length > 0 && /* @__PURE__ */ jsx83("div", { className: "inline-flex shrink-0 items-center justify-end gap-1.5 text-xs", children: summarySegments.map((segment) => /* @__PURE__ */ jsx83(
       "span",
       {
         className: `thread-graph-history-delta-badge ${segment.startsWith("+") ? "is-add" : segment.startsWith("-") ? "is-remove" : "is-neutral"}`,
@@ -25832,7 +25882,7 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
       segment
     )) })
   ] });
-  const inlineSummary = canOpen ? /* @__PURE__ */ jsx82(
+  const inlineSummary = canOpen ? /* @__PURE__ */ jsx83(
     "button",
     {
       type: "button",
@@ -25843,12 +25893,12 @@ var GraphChatFileChangeItem = memo5(function GraphChatFileChangeItem2({
       children: summaryContent
     }
   ) : summaryContent;
-  return /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-file-change",
       headerMeta: inlineSummary,
-      icon: /* @__PURE__ */ jsx82(FilePenLine, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(FilePenLine, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.changed"),
@@ -25871,12 +25921,12 @@ var GraphChatArtifactHistoryItem = memo5(
       expanded,
       onToggleExpanded: () => setExpanded((current) => !current)
     }) : null;
-    return /* @__PURE__ */ jsx82(
+    return /* @__PURE__ */ jsx83(
       GraphChatHistoryEventFrame,
       {
-        actions: /* @__PURE__ */ jsxs73("span", { className: "inline-flex items-center gap-2", children: [
-          artifact && !plugins.hasRendererForArtifact(artifact) ? /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-event-secondary", children: translate("chat.noRenderer") }) : null,
-          artifact && onSelect ? /* @__PURE__ */ jsxs73(
+        actions: /* @__PURE__ */ jsxs74("span", { className: "inline-flex items-center gap-2", children: [
+          artifact && !plugins.hasRendererForArtifact(artifact) ? /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-event-secondary", children: translate("chat.noRenderer") }) : null,
+          artifact && onSelect ? /* @__PURE__ */ jsxs74(
             "button",
             {
               type: "button",
@@ -25884,14 +25934,14 @@ var GraphChatArtifactHistoryItem = memo5(
               onClick: () => onSelect(item, artifact),
               className: "thread-graph-history-event-action",
               children: [
-                /* @__PURE__ */ jsx82(PackageOpen, { className: "h-3.5 w-3.5" }),
+                /* @__PURE__ */ jsx83(PackageOpen, { className: "h-3.5 w-3.5" }),
                 translate("chat.inspect")
               ]
             }
           ) : null
         ] }),
         className: "thread-graph-event-artifact",
-        headerMeta: /* @__PURE__ */ jsxs73(
+        headerMeta: /* @__PURE__ */ jsxs74(
           "button",
           {
             type: "button",
@@ -25900,18 +25950,18 @@ var GraphChatArtifactHistoryItem = memo5(
             onClick: () => setExpanded((current) => !current),
             className: "thread-graph-artifact-inline-toggle flex min-w-0 flex-1 items-center gap-2 text-left",
             children: [
-              /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-detail-text min-w-0 truncate text-sm", children: artifact?.title ?? item.text }),
-              /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-event-secondary min-w-0 truncate", children: artifact?.summaryText ?? item.previewText ?? artifact?.type ?? "" }),
-              /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-group-chevron inline-flex shrink-0", "aria-hidden": "true", children: expanded ? /* @__PURE__ */ jsx82(ChevronDown5, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx82(ChevronRight7, { className: "h-3.5 w-3.5" }) })
+              /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-detail-text min-w-0 truncate text-sm", children: artifact?.title ?? item.text }),
+              /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-event-secondary min-w-0 truncate", children: artifact?.summaryText ?? item.previewText ?? artifact?.type ?? "" }),
+              /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-group-chevron inline-flex shrink-0", "aria-hidden": "true", children: expanded ? /* @__PURE__ */ jsx83(ChevronDown5, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx83(ChevronRight7, { className: "h-3.5 w-3.5" }) })
             ]
           }
         ),
-        icon: /* @__PURE__ */ jsx82(PackageOpen, { className: "h-4 w-4" }),
+        icon: /* @__PURE__ */ jsx83(PackageOpen, { className: "h-4 w-4" }),
         item,
         timeMeta,
         title: translate("chat.created"),
         tone: "artifact",
-        children: expanded ? rendered2 ?? /* @__PURE__ */ jsx82("pre", { className: "thread-graph-history-event-pre max-h-80 overflow-auto", children: JSON.stringify(artifact?.payload ?? item, null, 2) }) : null
+        children: expanded ? rendered2 ?? /* @__PURE__ */ jsx83("pre", { className: "thread-graph-history-event-pre max-h-80 overflow-auto", children: JSON.stringify(artifact?.payload ?? item, null, 2) }) : null
       }
     );
   }
@@ -25927,33 +25977,33 @@ var GraphChatHookItem = memo5(function GraphChatHookItem2({
   const summaryText = outputText || (fallbackText && fallbackText !== hookLabel ? fallbackText : hookLabel);
   const summary2 = summarizeInlinePreviewText(summaryText);
   const showGap = Boolean(outputText && summary2.showGap);
-  return /* @__PURE__ */ jsx82(
+  return /* @__PURE__ */ jsx83(
     GraphChatHistoryEventFrame,
     {
       className: "thread-graph-event-hook",
-      icon: /* @__PURE__ */ jsx82(Webhook2, { className: "h-4 w-4" }),
+      icon: /* @__PURE__ */ jsx83(Webhook2, { className: "h-4 w-4" }),
       item,
       timeMeta,
       title: translate("chat.ranHook"),
       tone: "hook",
-      children: /* @__PURE__ */ jsxs73("div", { className: "thread-graph-history-event-line", children: [
-        /* @__PURE__ */ jsx82("p", { className: "thread-graph-history-detail-text min-w-0 flex-1 overflow-hidden whitespace-nowrap text-clip", children: outputText ? /* @__PURE__ */ jsxs73(Fragment31, { children: [
-          /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-event-secondary mr-2 font-sans text-[11px] uppercase", children: hookLabel }),
-          /* @__PURE__ */ jsx82(GraphChatLinkifiedPlainText, { text: summary2.firstLine })
-        ] }) : /* @__PURE__ */ jsx82(
+      children: /* @__PURE__ */ jsxs74("div", { className: "thread-graph-history-event-line", children: [
+        /* @__PURE__ */ jsx83("p", { className: "thread-graph-history-detail-text min-w-0 flex-1 overflow-hidden whitespace-nowrap text-clip", children: outputText ? /* @__PURE__ */ jsxs74(Fragment31, { children: [
+          /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-event-secondary mr-2 font-sans text-[11px] uppercase", children: hookLabel }),
+          /* @__PURE__ */ jsx83(GraphChatLinkifiedPlainText, { text: summary2.firstLine })
+        ] }) : /* @__PURE__ */ jsx83(
           GraphChatLinkifiedPlainText,
           {
             text: summary2.firstLine && summary2.firstLine !== hookLabel ? `${hookLabel} \xB7 ${summary2.firstLine}` : hookLabel
           }
         ) }),
-        showGap ? /* @__PURE__ */ jsx82("span", { className: "thread-graph-history-detail-meta shrink-0 text-[11px] font-medium tracking-[0.28em]", children: "..." }) : null
+        showGap ? /* @__PURE__ */ jsx83("span", { className: "thread-graph-history-detail-meta shrink-0 text-[11px] font-medium tracking-[0.28em]", children: "..." }) : null
       ] })
     }
   );
 });
 
 // src/components/graph-chat/GraphChatTurnBody.tsx
-import { Fragment as Fragment32, jsx as jsx83, jsxs as jsxs74 } from "react/jsx-runtime";
+import { Fragment as Fragment32, jsx as jsx84, jsxs as jsxs75 } from "react/jsx-runtime";
 function normalizeGraphChatPlanStepStatus(status3) {
   const normalized2 = status3.trim().toLowerCase();
   if (normalized2 === "completed" || normalized2 === "done" || normalized2 === "complete") {
@@ -25974,26 +26024,26 @@ function GraphChatLivePlanCard({ livePlan }) {
   useI18n();
   const steps = livePlan.plan.map((step) => ({ ...step, normalized: normalizeGraphChatPlanStepStatus(step.status) }));
   const done = steps.filter((step) => step.normalized === "completed").length;
-  return /* @__PURE__ */ jsxs74("section", { className: "thread-graph-plan-card tlog-plan", "aria-label": translate("chat.logPlan"), children: [
-    /* @__PURE__ */ jsxs74("div", { className: "tlog-plan-head", children: [
-      /* @__PURE__ */ jsx83("span", { className: "tlog-plan-title", children: translate("chat.logPlan") }),
-      /* @__PURE__ */ jsxs74("span", { className: "tlog-plan-count", children: [
+  return /* @__PURE__ */ jsxs75("section", { className: "thread-graph-plan-card tlog-plan", "aria-label": translate("chat.logPlan"), children: [
+    /* @__PURE__ */ jsxs75("div", { className: "tlog-plan-head", children: [
+      /* @__PURE__ */ jsx84("span", { className: "tlog-plan-title", children: translate("chat.logPlan") }),
+      /* @__PURE__ */ jsxs75("span", { className: "tlog-plan-count", children: [
         done,
         "/",
         steps.length
       ] })
     ] }),
-    livePlan.explanation ? /* @__PURE__ */ jsx83("p", { className: "tlog-plan-note", children: livePlan.explanation }) : null,
-    /* @__PURE__ */ jsx83("ol", { className: "tlog-plan-list", children: steps.map((step, index) => /* @__PURE__ */ jsxs74("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": step.normalized, children: [
-      /* @__PURE__ */ jsx83("span", { className: "tlog-plan-mark", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx83("span", { className: "thread-graph-plan-step-text", children: step.step }),
-      /* @__PURE__ */ jsx83("span", { className: "sr-only", children: /* @__PURE__ */ jsx83(GraphChatPlanStepStatusLabel, { status: step.status }) })
+    livePlan.explanation ? /* @__PURE__ */ jsx84("p", { className: "tlog-plan-note", children: livePlan.explanation }) : null,
+    /* @__PURE__ */ jsx84("ol", { className: "tlog-plan-list", children: steps.map((step, index) => /* @__PURE__ */ jsxs75("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": step.normalized, children: [
+      /* @__PURE__ */ jsx84("span", { className: "tlog-plan-mark", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx84("span", { className: "thread-graph-plan-step-text", children: step.step }),
+      /* @__PURE__ */ jsx84("span", { className: "sr-only", children: /* @__PURE__ */ jsx84(GraphChatPlanStepStatusLabel, { status: step.status }) })
     ] }, `${livePlan.turnId}-${index}`)) })
   ] });
 }
 function GraphChatPlanStepStatusLabel({ status: status3 }) {
   const normalized2 = normalizeGraphChatPlanStepStatus(status3);
-  return /* @__PURE__ */ jsx83(Fragment32, { children: normalized2 === "completed" ? translate("chat.planStepStatusCompleted") : normalized2 === "in_progress" ? translate("chat.planStepStatusInProgress") : normalized2 === "pending" ? translate("chat.planStepStatusPending") : normalized2 === "failed" ? translate("chat.planStepStatusFailed") : translate("chat.planStepStatus", { value1: status3 }) });
+  return /* @__PURE__ */ jsx84(Fragment32, { children: normalized2 === "completed" ? translate("chat.planStepStatusCompleted") : normalized2 === "in_progress" ? translate("chat.planStepStatusInProgress") : normalized2 === "pending" ? translate("chat.planStepStatusPending") : normalized2 === "failed" ? translate("chat.planStepStatusFailed") : translate("chat.planStepStatus", { value1: status3 }) });
 }
 function GraphChatTurnBody({
   footer,
@@ -26003,16 +26053,16 @@ function GraphChatTurnBody({
   livePlan
 }) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsxs74(Fragment32, { children: [
+  return /* @__PURE__ */ jsxs75(Fragment32, { children: [
     history2,
-    livePlan ? /* @__PURE__ */ jsx83(GraphChatLivePlanCard, { livePlan }) : null,
+    livePlan ? /* @__PURE__ */ jsx84(GraphChatLivePlanCard, { livePlan }) : null,
     liveHookPrompt ?? liveOutput ?? null,
     footer
   ] });
 }
 
 // src/components/graph-chat/GraphChatTurnFrame.tsx
-import { jsx as jsx84, jsxs as jsxs75 } from "react/jsx-runtime";
+import { jsx as jsx85, jsxs as jsxs76 } from "react/jsx-runtime";
 function GraphChatTurnFrame({
   absoluteIndex,
   body,
@@ -26032,7 +26082,7 @@ function GraphChatTurnFrame({
   tokenSummary
 }) {
   useI18n();
-  return /* @__PURE__ */ jsxs75(
+  return /* @__PURE__ */ jsxs76(
     "article",
     {
       ref: refCallback,
@@ -26041,14 +26091,14 @@ function GraphChatTurnFrame({
       "data-turn-status": status3 ?? void 0,
       className: "thread-graph-turn px-3 py-2 sm:px-5 sm:py-3",
       children: [
-        /* @__PURE__ */ jsx84("div", { className: "thread-graph-turn-header flex items-start justify-between gap-2", children: /* @__PURE__ */ jsxs75("div", { className: "min-w-0 flex flex-1 items-start gap-1.5", children: [
-          /* @__PURE__ */ jsxs75("div", { className: "min-w-0 flex flex-1 items-center gap-1.5 overflow-hidden", children: [
-            /* @__PURE__ */ jsxs75("span", { className: "thread-graph-turn-index rounded-[0.6rem] border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.16em]", children: [
+        /* @__PURE__ */ jsx85("div", { className: "thread-graph-turn-header flex items-start justify-between gap-2", children: /* @__PURE__ */ jsxs76("div", { className: "min-w-0 flex flex-1 items-start gap-1.5", children: [
+          /* @__PURE__ */ jsxs76("div", { className: "min-w-0 flex flex-1 items-center gap-1.5 overflow-hidden", children: [
+            /* @__PURE__ */ jsxs76("span", { className: "thread-graph-turn-index rounded-[0.6rem] border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.16em]", children: [
               translate("chat.turn"),
               " ",
               absoluteIndex
             ] }),
-            /* @__PURE__ */ jsx84(
+            /* @__PURE__ */ jsx85(
               "time",
               {
                 dateTime: startedAt ?? void 0,
@@ -26061,10 +26111,10 @@ function GraphChatTurnFrame({
           ] }),
           tokenSummary
         ] }) }),
-        /* @__PURE__ */ jsxs75("div", { className: "thread-graph-turn-body mt-2 space-y-2", children: [
-          error ? /* @__PURE__ */ jsxs75("div", { className: "thread-graph-turn-head-row flex items-center gap-1", children: [
-            /* @__PURE__ */ jsx84("div", { className: "min-w-0 flex-1", children: head }),
-            /* @__PURE__ */ jsx84(ErrorMark, { message: error, detail: errorDetail ?? void 0, announce: false })
+        /* @__PURE__ */ jsxs76("div", { className: "thread-graph-turn-body mt-2 space-y-2", children: [
+          error ? /* @__PURE__ */ jsxs76("div", { className: "thread-graph-turn-head-row flex items-center gap-1", children: [
+            /* @__PURE__ */ jsx85("div", { className: "min-w-0 flex-1", children: head }),
+            /* @__PURE__ */ jsx85(ErrorMark, { message: error, detail: errorDetail ?? void 0, announce: false })
           ] }) : head,
           collapsed ? collapsedBody : body,
           !collapsed ? footer : null
@@ -26079,7 +26129,7 @@ import { useState as useState66, useSyncExternalStore as useSyncExternalStore4 }
 
 // src/components/timeline/Collapse.tsx
 import { useEffect as useEffect46, useRef as useRef50, useState as useState63 } from "react";
-import { jsx as jsx85 } from "react/jsx-runtime";
+import { jsx as jsx86 } from "react/jsx-runtime";
 var DURATION = 260;
 function animates() {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26115,13 +26165,13 @@ function Collapse({ open, children: children2 }) {
   }, [open]);
   const shown = animates() ? phase : open ? "open" : "closed";
   if (shown === "closed") return null;
-  return /* @__PURE__ */ jsx85(
+  return /* @__PURE__ */ jsx86(
     "div",
     {
       className: "tlog-collapse",
       "data-state": shown === "growing" || shown === "open" ? "open" : "closed",
       "data-settled": shown === "open" || void 0,
-      children: /* @__PURE__ */ jsx85("div", { className: "tlog-collapse-inner", children: open ? children2 : last.current })
+      children: /* @__PURE__ */ jsx86("div", { className: "tlog-collapse-inner", children: open ? children2 : last.current })
     }
   );
 }
@@ -26129,7 +26179,7 @@ function Collapse({ open, children: children2 }) {
 // src/components/timeline/TokenSpeedDetails.tsx
 import { useRef as useRef51, useState as useState64 } from "react";
 import { ArrowDownToLine as ArrowDownToLine2, ArrowUpFromLine as ArrowUpFromLine2, Gauge, Repeat as Repeat2, Timer } from "lucide-react";
-import { jsx as jsx86, jsxs as jsxs76 } from "react/jsx-runtime";
+import { jsx as jsx87, jsxs as jsxs77 } from "react/jsx-runtime";
 var rate = (value) => translate("chat.turnHeadSpeed", {
   value: value >= 1e3 ? Math.round(value).toLocaleString(getLocale()) : value.toLocaleString(getLocale(), { maximumFractionDigits: 1, minimumFractionDigits: 1 })
 });
@@ -26177,8 +26227,8 @@ function TokenSpeedDetails({ speed, value, live = false }) {
     tokens: formatCompactTokenCount(speed.outputTokens),
     time: seconds(modelMs)
   });
-  return /* @__PURE__ */ jsxs76(Tooltip, { open, onOpenChange: setOpen, children: [
-    /* @__PURE__ */ jsx86(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx86(
+  return /* @__PURE__ */ jsxs77(Tooltip, { open, onOpenChange: setOpen, children: [
+    /* @__PURE__ */ jsx87(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx87(
       "button",
       {
         type: "button",
@@ -26197,7 +26247,7 @@ function TokenSpeedDetails({ speed, value, live = false }) {
         children: rate(value)
       }
     ) }),
-    /* @__PURE__ */ jsxs76(
+    /* @__PURE__ */ jsxs77(
       TooltipContent,
       {
         side: "top",
@@ -26206,18 +26256,18 @@ function TokenSpeedDetails({ speed, value, live = false }) {
         className: "thread-usage-details thread-speed-details",
         style: { zIndex: 80, maxWidth: "min(320px, calc(100vw - 24px))" },
         children: [
-          /* @__PURE__ */ jsxs76("div", { style: { display: "flex", gap: 12, alignItems: "center", marginBottom: 6 }, children: [
-            /* @__PURE__ */ jsx86(Gauge, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx86("span", { children: translate(live ? "chat.speedCombinedSoFar" : "chat.speedCombined") }),
-            /* @__PURE__ */ jsx86("span", { style: { marginLeft: "auto", fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: rate(value) })
+          /* @__PURE__ */ jsxs77("div", { style: { display: "flex", gap: 12, alignItems: "center", marginBottom: 6 }, children: [
+            /* @__PURE__ */ jsx87(Gauge, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx87("span", { children: translate(live ? "chat.speedCombinedSoFar" : "chat.speedCombined") }),
+            /* @__PURE__ */ jsx87("span", { style: { marginLeft: "auto", fontVariantNumeric: "tabular-nums", fontWeight: 600 }, children: rate(value) })
           ] }),
-          /* @__PURE__ */ jsx86("div", { className: "thread-usage-details-total", style: { paddingBottom: 8, marginBottom: hasRows ? 8 : 0, fontSize: 12, opacity: 0.85 }, children: basis }),
-          hasRows ? /* @__PURE__ */ jsx86("div", { style: { display: "grid", gridTemplateColumns: "16px auto minmax(0, 1fr)", gap: "6px 8px", alignItems: "center", fontVariantNumeric: "tabular-nums" }, children: rows.map(({ icon: Icon, label, value: text }) => /* @__PURE__ */ jsxs76("span", { style: { display: "contents" }, children: [
-            /* @__PURE__ */ jsx86(Icon, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx86("span", { children: label }),
-            /* @__PURE__ */ jsx86("span", { style: { textAlign: "right" }, children: text })
+          /* @__PURE__ */ jsx87("div", { className: "thread-usage-details-total", style: { paddingBottom: 8, marginBottom: hasRows ? 8 : 0, fontSize: 12, opacity: 0.85 }, children: basis }),
+          hasRows ? /* @__PURE__ */ jsx87("div", { style: { display: "grid", gridTemplateColumns: "16px auto minmax(0, 1fr)", gap: "6px 8px", alignItems: "center", fontVariantNumeric: "tabular-nums" }, children: rows.map(({ icon: Icon, label, value: text }) => /* @__PURE__ */ jsxs77("span", { style: { display: "contents" }, children: [
+            /* @__PURE__ */ jsx87(Icon, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx87("span", { children: label }),
+            /* @__PURE__ */ jsx87("span", { style: { textAlign: "right" }, children: text })
           ] }, label)) }) : null,
-          /* @__PURE__ */ jsxs76("p", { style: { margin: "8px 0 0", fontSize: 11, lineHeight: 1.45, opacity: 0.75 }, children: [
+          /* @__PURE__ */ jsxs77("p", { style: { margin: "8px 0 0", fontSize: 11, lineHeight: 1.45, opacity: 0.75 }, children: [
             live ? `${translate("chat.speedLiveNote")} ` : null,
             footnote,
             hasSplit && bursts > 0 ? ` ${translate("chat.speedSomeBursts", { count: bursts })}` : null
@@ -26231,9 +26281,9 @@ function TokenSpeedDetails({ speed, value, live = false }) {
 // src/components/timeline/turnStatus.tsx
 import { Bot as Bot4, Hourglass as Hourglass2 } from "lucide-react";
 import { useRef as useRef52, useState as useState65 } from "react";
-import { jsx as jsx87, jsxs as jsxs77 } from "react/jsx-runtime";
+import { jsx as jsx88, jsxs as jsxs78 } from "react/jsx-runtime";
 function RunningDots2() {
-  return /* @__PURE__ */ jsx87("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx87("span", { className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot" }, index)) });
+  return /* @__PURE__ */ jsx88("span", { className: "ml-1.5 inline-flex items-center gap-1", "aria-hidden": "true", children: [0, 1, 2].map((index) => /* @__PURE__ */ jsx88("span", { className: "h-1.5 w-1.5 rounded-full thread-live-progress-dot" }, index)) });
 }
 function ProgressIndicator({ age, at, refreshing = false }) {
   const [open, setOpen] = useState65(false);
@@ -26243,8 +26293,8 @@ function ProgressIndicator({ age, at, refreshing = false }) {
   const quietFor = freshness === "stale" && validAge ? age < 60 ? translate("chat.quietSeconds", { count: age }) : translate("chat.quietMinutes", { count: Math.floor(age / 60) }) : null;
   const ageLabel = refreshing ? translate("chat.refreshingProgress") : validAge ? translate("chat.lastProgressAgo", { duration: formatDurationSeconds(age) }) : translate("chat.timeSinceTheLastTurnProgressUpdate");
   const timeLabel = !refreshing && at && Number.isFinite(Date.parse(at)) ? translate("chat.lastActivity", { value1: formatLongTimestamp(at) }) : null;
-  return /* @__PURE__ */ jsxs77(Tooltip, { open, onOpenChange: setOpen, children: [
-    /* @__PURE__ */ jsx87(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsxs77(
+  return /* @__PURE__ */ jsxs78(Tooltip, { open, onOpenChange: setOpen, children: [
+    /* @__PURE__ */ jsx88(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsxs78(
       "button",
       {
         type: "button",
@@ -26261,12 +26311,12 @@ function ProgressIndicator({ age, at, refreshing = false }) {
           setOpen((current) => !(event.detail !== 0 ? openAtPointerDown.current : current));
         },
         children: [
-          /* @__PURE__ */ jsx87(RunningDots2, {}),
-          quietFor ? /* @__PURE__ */ jsx87("span", { className: "thread-progress-quiet", children: quietFor }) : null
+          /* @__PURE__ */ jsx88(RunningDots2, {}),
+          quietFor ? /* @__PURE__ */ jsx88("span", { className: "thread-progress-quiet", children: quietFor }) : null
         ]
       }
     ) }),
-    /* @__PURE__ */ jsxs77(
+    /* @__PURE__ */ jsxs78(
       TooltipContent,
       {
         side: "top",
@@ -26274,8 +26324,8 @@ function ProgressIndicator({ age, at, refreshing = false }) {
         collisionPadding: 12,
         style: { background: "var(--theme-panel)", color: "var(--theme-fg)", border: "1px solid var(--theme-border)", zIndex: 100, maxWidth: "calc(100vw - 24px)" },
         children: [
-          /* @__PURE__ */ jsx87("div", { children: ageLabel }),
-          timeLabel && /* @__PURE__ */ jsx87("div", { children: timeLabel })
+          /* @__PURE__ */ jsx88("div", { children: ageLabel }),
+          timeLabel && /* @__PURE__ */ jsx88("div", { children: timeLabel })
         ]
       }
     )
@@ -26297,13 +26347,13 @@ function TurnStatusIndicator({
   useI18n();
   const label = turnStatusLabel(status3);
   if (status3 === "completed") {
-    return /* @__PURE__ */ jsx87(
+    return /* @__PURE__ */ jsx88(
       "span",
       {
         "aria-label": label,
         title: label,
         className: "timeline-status-icon timeline-status-icon-success inline-flex h-4 w-4 items-center justify-center",
-        children: /* @__PURE__ */ jsx87(
+        children: /* @__PURE__ */ jsx88(
           "svg",
           {
             "aria-hidden": "true",
@@ -26312,20 +26362,20 @@ function TurnStatusIndicator({
             strokeWidth: "1.8",
             strokeLinecap: "round",
             strokeLinejoin: "round",
-            children: /* @__PURE__ */ jsx87("path", { d: "m3.75 8.25 2.5 2.5 6-6" })
+            children: /* @__PURE__ */ jsx88("path", { d: "m3.75 8.25 2.5 2.5 6-6" })
           }
         )
       }
     );
   }
   if (status3 === "failed") {
-    return /* @__PURE__ */ jsx87(
+    return /* @__PURE__ */ jsx88(
       "span",
       {
         "aria-label": label,
         title: label,
         className: "timeline-status-icon timeline-status-icon-failed inline-flex h-4 w-4 items-center justify-center",
-        children: /* @__PURE__ */ jsx87(
+        children: /* @__PURE__ */ jsx88(
           "svg",
           {
             "aria-hidden": "true",
@@ -26334,20 +26384,20 @@ function TurnStatusIndicator({
             strokeWidth: "1.7",
             strokeLinecap: "round",
             strokeLinejoin: "round",
-            children: /* @__PURE__ */ jsx87("path", { d: "m5 5 6 6M11 5l-6 6" })
+            children: /* @__PURE__ */ jsx88("path", { d: "m5 5 6 6M11 5l-6 6" })
           }
         )
       }
     );
   }
   if (status3 === "interrupted") {
-    return /* @__PURE__ */ jsx87(
+    return /* @__PURE__ */ jsx88(
       "span",
       {
         "aria-label": label,
         title: label,
         className: "timeline-status-icon timeline-status-icon-warning inline-flex h-4 w-4 items-center justify-center",
-        children: /* @__PURE__ */ jsx87(
+        children: /* @__PURE__ */ jsx88(
           "svg",
           {
             "aria-hidden": "true",
@@ -26356,19 +26406,19 @@ function TurnStatusIndicator({
             strokeWidth: "1.7",
             strokeLinecap: "round",
             strokeLinejoin: "round",
-            children: /* @__PURE__ */ jsx87("path", { d: "M6 4.5v7M10 4.5v7" })
+            children: /* @__PURE__ */ jsx88("path", { d: "M6 4.5v7M10 4.5v7" })
           }
         )
       }
     );
   }
-  return /* @__PURE__ */ jsx87(
+  return /* @__PURE__ */ jsx88(
     "span",
     {
       "aria-label": label,
       title: label,
       className: "inline-flex min-w-[1.25rem] items-center justify-center text-sky-200",
-      children: /* @__PURE__ */ jsx87(RunningDots2, {})
+      children: /* @__PURE__ */ jsx88(RunningDots2, {})
     }
   );
 }
@@ -26393,10 +26443,10 @@ function TurnStatusBar({
   const progressAge = !refreshing && effectiveLastActivityAt ? Math.max(0, Math.floor((now - Date.parse(effectiveLastActivityAt)) / 1e3)) : null;
   const toneClassName = turn.status === "failed" ? "border-rose-300/20 bg-rose-300/[0.06] text-rose-100" : active ? "border-sky-300/22 bg-sky-300/[0.08] text-sky-100" : "border-stone-700/90 bg-stone-900/70 text-stone-200";
   if (variant === "footer") {
-    return /* @__PURE__ */ jsxs77("div", { ref: setClockElement, className: "thread-graph-turn-footer flex items-center justify-between gap-3 text-xs", children: [
-      /* @__PURE__ */ jsxs77("div", { className: "thread-graph-turn-footer-runtime flex min-w-0 flex-wrap items-center gap-2", children: [
-        active && turn.status !== "recovering" ? /* @__PURE__ */ jsx87(TranscriptAgentByline, { size: "small" }) : null,
-        active && turn.status !== "recovering" && awaiting ? /* @__PURE__ */ jsx87("span", { className: "thread-wait-mark", title: translate("workbench.waitingForYou"), children: /* @__PURE__ */ jsx87(StatusMark, { status: "waiting" }) }) : active && turn.status !== "recovering" && waitingForWake ? /* @__PURE__ */ jsx87("span", { className: "thread-wait-mark", role: "status", "aria-label": translate("chat.waitingForWake"), title: translate("chat.waitingForWake"), children: /* @__PURE__ */ jsx87(Hourglass2, { "aria-hidden": "true" }) }) : active && turn.status !== "recovering" && backgroundAgentCount > 0 ? /* @__PURE__ */ jsxs77(
+    return /* @__PURE__ */ jsxs78("div", { ref: setClockElement, className: "thread-graph-turn-footer flex items-center justify-between gap-3 text-xs", children: [
+      /* @__PURE__ */ jsxs78("div", { className: "thread-graph-turn-footer-runtime flex min-w-0 flex-wrap items-center gap-2", children: [
+        active && turn.status !== "recovering" ? /* @__PURE__ */ jsx88(TranscriptAgentByline, { size: "small" }) : null,
+        active && turn.status !== "recovering" && awaiting ? /* @__PURE__ */ jsx88("span", { className: "thread-wait-mark", title: translate("workbench.waitingForYou"), children: /* @__PURE__ */ jsx88(StatusMark, { status: "waiting" }) }) : active && turn.status !== "recovering" && waitingForWake ? /* @__PURE__ */ jsx88("span", { className: "thread-wait-mark", role: "status", "aria-label": translate("chat.waitingForWake"), title: translate("chat.waitingForWake"), children: /* @__PURE__ */ jsx88(Hourglass2, { "aria-hidden": "true" }) }) : active && turn.status !== "recovering" && backgroundAgentCount > 0 ? /* @__PURE__ */ jsxs78(
           "span",
           {
             className: "thread-background-agent-status",
@@ -26404,33 +26454,33 @@ function TurnStatusBar({
             "aria-label": translate("chat.backgroundAgentsRunning", { count: backgroundAgentCount }),
             title: translate("chat.backgroundAgentsRunning", { count: backgroundAgentCount }),
             children: [
-              /* @__PURE__ */ jsx87(Bot4, { "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx87("b", { children: backgroundAgentCount })
+              /* @__PURE__ */ jsx88(Bot4, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx88("b", { children: backgroundAgentCount })
             ]
           }
-        ) : active && turn.status !== "recovering" ? /* @__PURE__ */ jsx87(ProgressIndicator, { age: progressAge, at: effectiveLastActivityAt, refreshing }) : /* @__PURE__ */ jsx87(TurnStatusIndicator, { status: turn.status }),
+        ) : active && turn.status !== "recovering" ? /* @__PURE__ */ jsx88(ProgressIndicator, { age: progressAge, at: effectiveLastActivityAt, refreshing }) : /* @__PURE__ */ jsx88(TurnStatusIndicator, { status: turn.status }),
         active && turn.status !== "recovering" ? notificationControl : null,
-        /* @__PURE__ */ jsx87(TurnUsageInline, { turn })
+        /* @__PURE__ */ jsx88(TurnUsageInline, { turn })
       ] }),
-      /* @__PURE__ */ jsx87("div", { className: "thread-graph-turn-footer-meta timeline-meta-text flex min-w-0 shrink items-center justify-end gap-1 whitespace-nowrap", children: elapsedLabel2 ? /* @__PURE__ */ jsx87("span", { "aria-label": translate("chat.runningFor", { value1: elapsedLabel2 }), children: elapsedLabel2 }) : null })
+      /* @__PURE__ */ jsx88("div", { className: "thread-graph-turn-footer-meta timeline-meta-text flex min-w-0 shrink items-center justify-end gap-1 whitespace-nowrap", children: elapsedLabel2 ? /* @__PURE__ */ jsx88("span", { "aria-label": translate("chat.runningFor", { value1: elapsedLabel2 }), children: elapsedLabel2 }) : null })
     ] });
   }
   const title = `${label} \xB7 ${runtimeSummary}`;
-  return /* @__PURE__ */ jsxs77(
+  return /* @__PURE__ */ jsxs78(
     "span",
     {
       className: `inline-flex min-w-0 items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] sm:text-[11px] ${toneClassName}`,
       title,
       children: [
-        /* @__PURE__ */ jsx87(TurnStatusIndicator, { status: turn.status }),
-        /* @__PURE__ */ jsx87("span", { className: "timeline-meta-text min-w-0 truncate", children: runtimeSummary })
+        /* @__PURE__ */ jsx88(TurnStatusIndicator, { status: turn.status }),
+        /* @__PURE__ */ jsx88("span", { className: "timeline-meta-text min-w-0 truncate", children: runtimeSummary })
       ]
     }
   );
 }
 
 // src/components/timeline/TurnHead.tsx
-import { Fragment as Fragment33, jsx as jsx88, jsxs as jsxs78 } from "react/jsx-runtime";
+import { Fragment as Fragment33, jsx as jsx89, jsxs as jsxs79 } from "react/jsx-runtime";
 var wideQuery = "(min-width: 640px)";
 var subscribeWide = (change) => {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {
@@ -26467,13 +26517,13 @@ function TurnHead({ turn, active, added, onBeforeResize }) {
     setOpen((value) => !value);
   };
   const worked = took ? translate(active ? "chat.turnHeadRunning" : "chat.turnHeadWorked", { elapsed: took }) : null;
-  const dot = /* @__PURE__ */ jsxs78(Fragment33, { children: [
-    /* @__PURE__ */ jsx88("i", { className: "thread-turn-head-dot", "aria-hidden": "true" }),
-    took ? /* @__PURE__ */ jsx88("span", { className: "thread-turn-head-took", children: took }) : null
+  const dot = /* @__PURE__ */ jsxs79(Fragment33, { children: [
+    /* @__PURE__ */ jsx89("i", { className: "thread-turn-head-dot", "aria-hidden": "true" }),
+    took ? /* @__PURE__ */ jsx89("span", { className: "thread-turn-head-took", children: took }) : null
   ] });
-  const cost = usage || turn.priceEstimate ? /* @__PURE__ */ jsx88(TokenUsageCost, { usage, price: turn.priceEstimate }) : null;
-  const more = /* @__PURE__ */ jsxs78(Fragment33, { children: [
-    started2 ? /* @__PURE__ */ jsx88(
+  const cost = usage || turn.priceEstimate ? /* @__PURE__ */ jsx89(TokenUsageCost, { usage, price: turn.priceEstimate }) : null;
+  const more = /* @__PURE__ */ jsxs79(Fragment33, { children: [
+    started2 ? /* @__PURE__ */ jsx89(
       "button",
       {
         type: "button",
@@ -26481,12 +26531,12 @@ function TurnHead({ turn, active, added, onBeforeResize }) {
         title: formatLongTimestamp(started2),
         "aria-pressed": withDate,
         onClick: () => setWithDate((value) => !value),
-        children: /* @__PURE__ */ jsx88("time", { dateTime: started2, children: withDate ? dated(started2) : clock(started2) })
+        children: /* @__PURE__ */ jsx89("time", { dateTime: started2, children: withDate ? dated(started2) : clock(started2) })
       }
     ) : null,
-    /* @__PURE__ */ jsx88(TurnModels, { turn }),
-    speed && rate2 != null && Number.isFinite(rate2) && rate2 > 0 ? /* @__PURE__ */ jsx88(TokenSpeedDetails, { speed, value: rate2, live: active }) : null,
-    added ? /* @__PURE__ */ jsxs78(
+    /* @__PURE__ */ jsx89(TurnModels, { turn }),
+    speed && rate2 != null && Number.isFinite(rate2) && rate2 > 0 ? /* @__PURE__ */ jsx89(TokenSpeedDetails, { speed, value: rate2, live: active }) : null,
+    added ? /* @__PURE__ */ jsxs79(
       "span",
       {
         className: "thread-turn-head-added",
@@ -26494,20 +26544,20 @@ function TurnHead({ turn, active, added, onBeforeResize }) {
         title: translate("chat.turnHeadAddedValue", { count: added }),
         "aria-label": translate("chat.turnHeadAddedValue", { count: added }),
         children: [
-          /* @__PURE__ */ jsx88(AddedPromptIcon, {}),
+          /* @__PURE__ */ jsx89(AddedPromptIcon, {}),
           added
         ]
       }
     ) : null
   ] });
-  if (wide) return /* @__PURE__ */ jsx88("div", { ref: setClockElement, className: "thread-turn-head-block", children: /* @__PURE__ */ jsxs78("div", { className: "thread-turn-head is-wide", "data-active": active || void 0, "data-status": turn.status, children: [
-    /* @__PURE__ */ jsx88("span", { className: "thread-turn-head-main", role: worked ? "img" : void 0, "aria-label": worked ?? void 0, children: dot }),
+  if (wide) return /* @__PURE__ */ jsx89("div", { ref: setClockElement, className: "thread-turn-head-block", children: /* @__PURE__ */ jsxs79("div", { className: "thread-turn-head is-wide", "data-active": active || void 0, "data-status": turn.status, children: [
+    /* @__PURE__ */ jsx89("span", { className: "thread-turn-head-main", role: worked ? "img" : void 0, "aria-label": worked ?? void 0, children: dot }),
     cost,
     more
   ] }) });
-  return /* @__PURE__ */ jsxs78("div", { ref: setClockElement, className: "thread-turn-head-block", children: [
-    /* @__PURE__ */ jsxs78("div", { className: "thread-turn-head", "data-active": active || void 0, "data-status": turn.status, onClick: toggle, children: [
-      /* @__PURE__ */ jsx88(
+  return /* @__PURE__ */ jsxs79("div", { ref: setClockElement, className: "thread-turn-head-block", children: [
+    /* @__PURE__ */ jsxs79("div", { className: "thread-turn-head", "data-active": active || void 0, "data-status": turn.status, onClick: toggle, children: [
+      /* @__PURE__ */ jsx89(
         "button",
         {
           type: "button",
@@ -26520,7 +26570,7 @@ function TurnHead({ turn, active, added, onBeforeResize }) {
       ),
       cost
     ] }),
-    /* @__PURE__ */ jsx88(Collapse, { open, children: /* @__PURE__ */ jsx88("div", { className: "thread-turn-head-more", children: more }) })
+    /* @__PURE__ */ jsx89(Collapse, { open, children: /* @__PURE__ */ jsx89("div", { className: "thread-turn-head-more", children: more }) })
   ] });
 }
 
@@ -26587,7 +26637,7 @@ import { ChevronRight as ChevronRight9, RotateCcw } from "lucide-react";
 
 // src/components/timeline/TranscriptLog.tsx
 import { createContext as createContext16, memo as memo6, useCallback as useCallback21, useContext as useContext16, useEffect as useEffect48, useMemo as useMemo13, useRef as useRef54, useState as useState68 } from "react";
-import { BellRing as BellRing6, ChevronRight as ChevronRight8, Maximize2 as Maximize24 } from "lucide-react";
+import { BellRing as BellRing6, ChevronRight as ChevronRight8, GitBranch as GitBranch2, Maximize2 as Maximize24 } from "lucide-react";
 
 // src/components/timeline/activity.ts
 var EMPTY2 = {
@@ -26793,7 +26843,7 @@ function segmentDuration(segment) {
 import { useEffect as useEffect47, useRef as useRef53, useState as useState67 } from "react";
 import { createPortal as createPortal7 } from "react-dom";
 import { BellRing as BellRing5, Bot as Bot5, FileText as FileText3, Lightbulb, Search as Search4, SquareTerminal, Wrench as Wrench3, X as X14 } from "lucide-react";
-import { jsx as jsx89, jsxs as jsxs79 } from "react/jsx-runtime";
+import { jsx as jsx90, jsxs as jsxs80 } from "react/jsx-runtime";
 var HINT_DELAY_MS = 400;
 var ICONS2 = {
   // Not a tick: the count includes failed commands and those still waiting.
@@ -26852,7 +26902,7 @@ function ActivityCount({ part }) {
   useEffect47(() => () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
   }, []);
-  return /* @__PURE__ */ jsxs79(
+  return /* @__PURE__ */ jsxs80(
     "span",
     {
       ref,
@@ -26878,16 +26928,16 @@ function ActivityCount({ part }) {
         else show();
       },
       children: [
-        /* @__PURE__ */ jsx89(Icon, { className: "tlog-count-icon", "aria-hidden": true }),
-        /* @__PURE__ */ jsx89("span", { "aria-hidden": "true", children: part.count }),
+        /* @__PURE__ */ jsx90(Icon, { className: "tlog-count-icon", "aria-hidden": true }),
+        /* @__PURE__ */ jsx90("span", { "aria-hidden": "true", children: part.count }),
         hint ? createPortal7(
-          /* @__PURE__ */ jsxs79("span", { className: "tlog-hint", "data-below": hint.below || void 0, role: "tooltip", style: { left: hint.left, top: hint.top }, children: [
-            /* @__PURE__ */ jsxs79("span", { className: "tlog-hint-title", children: [
-              /* @__PURE__ */ jsx89(Icon, { className: "tlog-count-icon", "aria-hidden": true }),
+          /* @__PURE__ */ jsxs80("span", { className: "tlog-hint", "data-below": hint.below || void 0, role: "tooltip", style: { left: hint.left, top: hint.top }, children: [
+            /* @__PURE__ */ jsxs80("span", { className: "tlog-hint-title", children: [
+              /* @__PURE__ */ jsx90(Icon, { className: "tlog-count-icon", "aria-hidden": true }),
               part.text
             ] }),
-            /* @__PURE__ */ jsx89("span", { className: "tlog-hint-body", children: translate(`chat.hint.${part.key}`) }),
-            /* @__PURE__ */ jsx89("span", { className: "tlog-hint-example", children: translate(`chat.hint.${part.key}Example`) })
+            /* @__PURE__ */ jsx90("span", { className: "tlog-hint-body", children: translate(`chat.hint.${part.key}`) }),
+            /* @__PURE__ */ jsx90("span", { className: "tlog-hint-example", children: translate(`chat.hint.${part.key}Example`) })
           ] }),
           // Inside the shell so the theme's colours apply; fixed, so nothing moves.
           ref.current?.closest(".thread-ui-shell") ?? document.body
@@ -26898,7 +26948,7 @@ function ActivityCount({ part }) {
 }
 
 // src/components/timeline/TranscriptLog.tsx
-import { Fragment as Fragment34, jsx as jsx90, jsxs as jsxs80 } from "react/jsx-runtime";
+import { Fragment as Fragment34, jsx as jsx91, jsxs as jsxs81 } from "react/jsx-runtime";
 var TranscriptLogContext = createContext16(null);
 var LOG_KINDS = /* @__PURE__ */ new Set([
   "commandExecution",
@@ -26922,19 +26972,19 @@ function WakeRow({ item }) {
   const [open, setOpen] = usePersistedBoolean("logItemChoices", `wake:${item.id}`, false);
   const failed = wakeFailed(item);
   const label = translate(failed ? "chat.backgroundTaskFailed" : "chat.backgroundAwakened");
-  return /* @__PURE__ */ jsxs80("div", { className: "tlog-row", "data-kind": "wake", "data-log-item-id": item.id, "data-status": failed ? "failed" : "done", "data-open": open || void 0, children: [
-    /* @__PURE__ */ jsx90("div", { className: "tlog-row-line", children: /* @__PURE__ */ jsxs80("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
+  return /* @__PURE__ */ jsxs81("div", { className: "tlog-row", "data-kind": "wake", "data-log-item-id": item.id, "data-status": failed ? "failed" : "done", "data-open": open || void 0, children: [
+    /* @__PURE__ */ jsx91("div", { className: "tlog-row-line", children: /* @__PURE__ */ jsxs81("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
       actions?.anchor?.(event.currentTarget);
       setOpen(!open);
     }, title: item.text, children: [
-      /* @__PURE__ */ jsx90(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx90(BellRing6, { className: "tlog-glyph tlog-wake-icon", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx90("span", { className: `tlog-wake-label${failed ? " is-failed" : ""}`, children: label }),
-      /* @__PURE__ */ jsx90("span", { className: "tlog-title", children: item.text })
+      /* @__PURE__ */ jsx91(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx91(BellRing6, { className: "tlog-glyph tlog-wake-icon", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx91("span", { className: `tlog-wake-label${failed ? " is-failed" : ""}`, children: label }),
+      /* @__PURE__ */ jsx91("span", { className: "tlog-title", children: item.text })
     ] }) }),
-    /* @__PURE__ */ jsx90(Collapse, { open, children: /* @__PURE__ */ jsxs80("div", { className: "tlog-detail tlog-wake-detail", children: [
-      item.text ? /* @__PURE__ */ jsx90("div", { children: /* @__PURE__ */ jsx90(GraphChatLinkifiedPlainText, { text: item.text }) }) : null,
-      item.detailText ? /* @__PURE__ */ jsx90("div", { children: /* @__PURE__ */ jsx90(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null
+    /* @__PURE__ */ jsx91(Collapse, { open, children: /* @__PURE__ */ jsxs81("div", { className: "tlog-detail tlog-wake-detail", children: [
+      item.text ? /* @__PURE__ */ jsx91("div", { children: /* @__PURE__ */ jsx91(GraphChatLinkifiedPlainText, { text: item.text }) }) : null,
+      item.detailText ? /* @__PURE__ */ jsx91("div", { children: /* @__PURE__ */ jsx91(GraphChatLinkifiedPlainText, { text: item.detailText }) }) : null
     ] }) })
   ] });
 }
@@ -26946,17 +26996,17 @@ function WakeBatch({ items }) {
     false
   );
   const failed = items.filter(wakeFailed).length;
-  return /* @__PURE__ */ jsxs80("div", { className: "tlog-row", "data-kind": "wake", "data-batch": "true", "data-open": open || void 0, children: [
-    /* @__PURE__ */ jsx90("div", { className: "tlog-row-line", children: /* @__PURE__ */ jsxs80("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
+  return /* @__PURE__ */ jsxs81("div", { className: "tlog-row", "data-kind": "wake", "data-batch": "true", "data-open": open || void 0, children: [
+    /* @__PURE__ */ jsx91("div", { className: "tlog-row-line", children: /* @__PURE__ */ jsxs81("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
       actions?.anchor?.(event.currentTarget);
       setOpen((value) => !value);
     }, children: [
-      /* @__PURE__ */ jsx90(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx90(BellRing6, { className: "tlog-glyph tlog-wake-icon", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx90("span", { className: "tlog-title", children: translate("chat.wakeCount", { count: items.length }) }),
-      failed ? /* @__PURE__ */ jsx90("span", { className: "tlog-tag is-failed", children: translate("chat.logFailed", { count: failed }) }) : null
+      /* @__PURE__ */ jsx91(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx91(BellRing6, { className: "tlog-glyph tlog-wake-icon", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx91("span", { className: "tlog-title", children: translate("chat.wakeCount", { count: items.length }) }),
+      failed ? /* @__PURE__ */ jsx91("span", { className: "tlog-tag is-failed", children: translate("chat.logFailed", { count: failed }) }) : null
     ] }) }),
-    /* @__PURE__ */ jsx90(Collapse, { open, children: /* @__PURE__ */ jsx90("div", { className: "tlog-batch", children: items.map((item) => /* @__PURE__ */ jsx90(WakeRow, { item }, item.id)) }) })
+    /* @__PURE__ */ jsx91(Collapse, { open, children: /* @__PURE__ */ jsx91("div", { className: "tlog-batch", children: items.map((item) => /* @__PURE__ */ jsx91(WakeRow, { item }, item.id)) }) })
   ] });
 }
 var GLYPH = {
@@ -27096,17 +27146,17 @@ function rowStatus(item) {
   return item.kind === "reasoning" && status3 === "running" ? "done" : status3;
 }
 function statusTag(status3) {
-  if (status3 === "failed") return /* @__PURE__ */ jsx90("span", { className: "tlog-tag is-failed", children: translate("chat.logFailedTag") });
-  if (status3 === "interrupted") return /* @__PURE__ */ jsx90("span", { className: "tlog-tag is-interrupted", children: translate("chat.logInterrupted") });
-  if (status3 === "running") return /* @__PURE__ */ jsx90("span", { className: "tlog-spinner", role: "img", "aria-label": translate("chat.logRunning") });
+  if (status3 === "failed") return /* @__PURE__ */ jsx91("span", { className: "tlog-tag is-failed", children: translate("chat.logFailedTag") });
+  if (status3 === "interrupted") return /* @__PURE__ */ jsx91("span", { className: "tlog-tag is-interrupted", children: translate("chat.logInterrupted") });
+  if (status3 === "running") return /* @__PURE__ */ jsx91("span", { className: "tlog-spinner", role: "img", "aria-label": translate("chat.logRunning") });
   return null;
 }
 function Viewable({ className, label, onOpen, more, children: children2 }) {
-  if (!onOpen) return /* @__PURE__ */ jsx90("div", { className, children: children2 });
-  return /* @__PURE__ */ jsxs80("div", { className: `${className} tlog-viewable`, children: [
-    /* @__PURE__ */ jsx90("button", { type: "button", className: "tlog-open-full", "aria-label": label, title: label, onClick: onOpen, children: /* @__PURE__ */ jsx90(Maximize24, { "aria-hidden": "true" }) }),
+  if (!onOpen) return /* @__PURE__ */ jsx91("div", { className, children: children2 });
+  return /* @__PURE__ */ jsxs81("div", { className: `${className} tlog-viewable`, children: [
+    /* @__PURE__ */ jsx91("button", { type: "button", className: "tlog-open-full", "aria-label": label, title: label, onClick: onOpen, children: /* @__PURE__ */ jsx91(Maximize24, { "aria-hidden": "true" }) }),
     children2,
-    more ? /* @__PURE__ */ jsx90("button", { type: "button", className: "tlog-more-lines", onClick: onOpen, children: more }) : null
+    more ? /* @__PURE__ */ jsx91("button", { type: "button", className: "tlog-more-lines", onClick: onOpen, children: more }) : null
   ] });
 }
 function RowDetail({ item, title, path, titleClipped = false }) {
@@ -27114,48 +27164,48 @@ function RowDetail({ item, title, path, titleClipped = false }) {
   const actions = useContext16(TranscriptLogContext);
   const isReasoning = item.kind === "reasoning";
   const pruned = (item.kind === "commandExecution" || item.kind === "fileChange") && Boolean(item.outputPrunedAt);
-  const textNote = item.kind === "commandExecution" && item.textPruned === "truncated" ? /* @__PURE__ */ jsx90("p", { className: "tlog-empty is-pruned", children: translate("chat.logCommandTruncated") }) : null;
+  const textNote = item.kind === "commandExecution" && item.textPruned === "truncated" ? /* @__PURE__ */ jsx91("p", { className: "tlog-empty is-pruned", children: translate("chat.logCommandTruncated") }) : null;
   const detail = useItemDetail(item, !isReasoning && !pruned);
   const workspaceRoot = actions?.workspaceRoot;
   const formatPath = useCallback21((path2) => displayPath(path2, workspaceRoot), [workspaceRoot]);
   if (isReasoning) {
-    return /* @__PURE__ */ jsx90("div", { className: "tlog-detail is-prose", children: /* @__PURE__ */ jsx90(GraphChatLinkifiedPlainText, { text: item.text }) });
+    return /* @__PURE__ */ jsx91("div", { className: "tlog-detail is-prose", children: /* @__PURE__ */ jsx91(GraphChatLinkifiedPlainText, { text: item.text }) });
   }
   if (pruned) {
     const date = new Date(item.outputPrunedAt);
-    return /* @__PURE__ */ jsxs80("div", { className: "tlog-detail", children: [
-      fullCommand ? /* @__PURE__ */ jsx90("pre", { className: "tlog-command", children: fullCommand }) : null,
+    return /* @__PURE__ */ jsxs81("div", { className: "tlog-detail", children: [
+      fullCommand ? /* @__PURE__ */ jsx91("pre", { className: "tlog-command", children: fullCommand }) : null,
       textNote,
-      /* @__PURE__ */ jsx90("p", { className: "tlog-empty is-pruned", children: translate(item.kind === "fileChange" ? "chat.logDiffPruned" : "chat.logOutputPruned", {
+      /* @__PURE__ */ jsx91("p", { className: "tlog-empty is-pruned", children: translate(item.kind === "fileChange" ? "chat.logDiffPruned" : "chat.logOutputPruned", {
         date: Number.isNaN(date.getTime()) ? item.outputPrunedAt : date.toLocaleDateString(getLocale()),
         size: formatFileSize(item.outputPrunedBytes ?? 0)
       }) })
     ] });
   }
-  if (detail.loading) return /* @__PURE__ */ jsx90("div", { className: "tlog-detail is-loading", role: "status", children: translate("chat.logLoading") });
+  if (detail.loading) return /* @__PURE__ */ jsx91("div", { className: "tlog-detail is-loading", role: "status", children: translate("chat.logLoading") });
   const text = detail.text ?? "";
   const viewTitle = item.kind === "fileChange" ? displayPath(path ?? title.full.split("\n")[0] ?? "", workspaceRoot) : title.text.replace(/ …$/, "");
   if (item.kind === "fileChange" && /^@@ /m.test(text)) {
     const whole2 = path ? diffForPath(text, path) : text;
     const diff = inlineDiff(whole2);
-    return /* @__PURE__ */ jsx90("div", { className: "tlog-detail is-diff", children: /* @__PURE__ */ jsx90(
+    return /* @__PURE__ */ jsx91("div", { className: "tlog-detail is-diff", children: /* @__PURE__ */ jsx91(
       Viewable,
       {
         className: "tlog-diff",
         label: translate("chat.logOpenFull"),
         onOpen: actions ? () => actions.openText(viewTitle, whole2, "fileChange") : void 0,
         more: diff.hidden ? translate("chat.logDiffMore", { count: diff.hidden }) : null,
-        children: /* @__PURE__ */ jsx90(DiffDetail, { text: diff.text, compact: true, formatPath })
+        children: /* @__PURE__ */ jsx91(DiffDetail, { text: diff.text, compact: true, formatPath })
       }
     ) });
   }
   const command = fullCommand;
   if (detail.error) {
-    return /* @__PURE__ */ jsxs80("div", { className: "tlog-detail", children: [
-      command ? /* @__PURE__ */ jsx90("pre", { className: "tlog-command", children: command }) : null,
-      /* @__PURE__ */ jsxs80("p", { className: "tlog-empty is-failed flex items-center gap-1", children: [
-        /* @__PURE__ */ jsx90("span", { className: "min-w-0", children: translate("chat.unableToLoadFullToolCallDetails") }),
-        /* @__PURE__ */ jsx90(ErrorMark, { message: translate("chat.logDetailFailed", { reason: detail.error }), onRetry: detail.retry, retryLabel: translate("chat.retry") })
+    return /* @__PURE__ */ jsxs81("div", { className: "tlog-detail", children: [
+      command ? /* @__PURE__ */ jsx91("pre", { className: "tlog-command", children: command }) : null,
+      /* @__PURE__ */ jsxs81("p", { className: "tlog-empty is-failed flex items-center gap-1", children: [
+        /* @__PURE__ */ jsx91("span", { className: "min-w-0", children: translate("chat.unableToLoadFullToolCallDetails") }),
+        /* @__PURE__ */ jsx91(ErrorMark, { message: translate("chat.logDetailFailed", { reason: detail.error }), onRetry: detail.retry, retryLabel: translate("chat.retry") })
       ] })
     ] });
   }
@@ -27164,26 +27214,26 @@ function RowDetail({ item, title, path, titleClipped = false }) {
   const whole = item.kind === "commandExecution" && title.full ? `$ ${title.full}
 
 ${output}` : text || output;
-  return /* @__PURE__ */ jsxs80("div", { className: "tlog-detail", children: [
-    command ? /* @__PURE__ */ jsx90("pre", { className: "tlog-command", children: command }) : null,
+  return /* @__PURE__ */ jsxs81("div", { className: "tlog-detail", children: [
+    command ? /* @__PURE__ */ jsx91("pre", { className: "tlog-command", children: command }) : null,
     textNote,
-    output ? /* @__PURE__ */ jsx90(
+    output ? /* @__PURE__ */ jsx91(
       Viewable,
       {
         className: "tlog-output",
         label: translate("chat.logOpenFull"),
         onOpen: actions ? () => actions.openText(viewTitle, whole) : void 0,
-        children: /* @__PURE__ */ jsx90("pre", { children: clipped })
+        children: /* @__PURE__ */ jsx91("pre", { children: clipped })
       }
-    ) : command ? null : /* @__PURE__ */ jsx90("p", { className: "tlog-empty", children: translate("chat.logNoOutput") })
+    ) : command ? null : /* @__PURE__ */ jsx91("p", { className: "tlog-empty", children: translate("chat.logNoOutput") })
   ] });
 }
 function CopyCommand({ text }) {
-  return /* @__PURE__ */ jsx90(CopyButton, { value: text, label: translate("chat.logCopyCommand"), className: "tlog-copy" });
+  return /* @__PURE__ */ jsx91(CopyButton, { value: text, label: translate("chat.logCopyCommand"), className: "tlog-copy" });
 }
 var LogRow = memo6(function LogRow2({ item, defaultOpen = false, path, trailing }) {
-  if (isWakeItem(item)) return /* @__PURE__ */ jsx90(WakeRow, { item });
-  return /* @__PURE__ */ jsx90(OperationRow, { item, defaultOpen, ...path ? { path } : {}, ...trailing ? { trailing } : {} });
+  if (isWakeItem(item)) return /* @__PURE__ */ jsx91(WakeRow, { item });
+  return /* @__PURE__ */ jsx91(OperationRow, { item, defaultOpen, ...path ? { path } : {}, ...trailing ? { trailing } : {} });
 });
 function OperationRow({ item, defaultOpen = false, path, trailing }) {
   useI18n();
@@ -27196,34 +27246,34 @@ function OperationRow({ item, defaultOpen = false, path, trailing }) {
   const title = rowTitle(item, actions?.workspaceRoot);
   const titleRef = useRef54(null);
   const [titleClipped, setTitleClipped] = useState68(false);
-  return /* @__PURE__ */ jsxs80("div", { className: "tlog-row", "data-kind": item.kind, "data-log-item-id": item.id, "data-status": status3, "data-open": open || void 0, children: [
-    /* @__PURE__ */ jsxs80("div", { className: "tlog-row-line", children: [
-      /* @__PURE__ */ jsxs80("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
+  return /* @__PURE__ */ jsxs81("div", { className: "tlog-row", "data-kind": item.kind, "data-log-item-id": item.id, "data-status": status3, "data-open": open || void 0, children: [
+    /* @__PURE__ */ jsxs81("div", { className: "tlog-row-line", children: [
+      /* @__PURE__ */ jsxs81("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
         actions?.anchor?.(event.currentTarget);
         const node = titleRef.current;
         setTitleClipped(Boolean(node && node.scrollWidth > node.clientWidth + 1));
         setChosen(!open);
       }, title: title.full, children: [
-        /* @__PURE__ */ jsx90(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx90("span", { className: "tlog-glyph", "aria-hidden": "true", children: GLYPH[item.kind] ?? "\xB7" }),
-        /* @__PURE__ */ jsx90("span", { ref: titleRef, className: `tlog-title${title.mono ? " is-mono" : ""}`, children: title.text }),
-        item.kind === "fileChange" ? /* @__PURE__ */ jsx90(DeltaBadges, { added: item.addedLines, removed: item.removedLines }) : null,
-        waits ? /* @__PURE__ */ jsx90(StatusMark, { status: "waiting" }) : statusTag(status3)
+        /* @__PURE__ */ jsx91(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx91("span", { className: "tlog-glyph", "aria-hidden": "true", children: GLYPH[item.kind] ?? "\xB7" }),
+        /* @__PURE__ */ jsx91("span", { ref: titleRef, className: `tlog-title${title.mono ? " is-mono" : ""}`, children: title.text }),
+        item.kind === "fileChange" ? /* @__PURE__ */ jsx91(DeltaBadges, { added: item.addedLines, removed: item.removedLines }) : null,
+        waits ? /* @__PURE__ */ jsx91(StatusMark, { status: "waiting" }) : statusTag(status3)
       ] }),
-      item.kind === "commandExecution" && title.full ? /* @__PURE__ */ jsx90(CopyCommand, { text: title.full }) : null,
+      item.kind === "commandExecution" && title.full ? /* @__PURE__ */ jsx91(CopyCommand, { text: title.full }) : null,
       trailing
     ] }),
-    /* @__PURE__ */ jsx90(Collapse, { open, children: /* @__PURE__ */ jsx90(RowDetail, { item, title, titleClipped, ...path ? { path } : {} }) })
+    /* @__PURE__ */ jsx91(Collapse, { open, children: /* @__PURE__ */ jsx91(RowDetail, { item, title, titleClipped, ...path ? { path } : {} }) })
   ] });
 }
 function DeltaBadges({ added, removed }) {
   if (!added && !removed) return null;
-  return /* @__PURE__ */ jsxs80("span", { className: "tlog-delta", children: [
-    added ? /* @__PURE__ */ jsxs80("span", { className: "is-add", children: [
+  return /* @__PURE__ */ jsxs81("span", { className: "tlog-delta", children: [
+    added ? /* @__PURE__ */ jsxs81("span", { className: "is-add", children: [
       "+",
       added
     ] }) : null,
-    removed ? /* @__PURE__ */ jsxs80("span", { className: "is-remove", children: [
+    removed ? /* @__PURE__ */ jsxs81("span", { className: "is-remove", children: [
       "\u2212",
       removed
     ] }) : null
@@ -27236,17 +27286,17 @@ function ReadBatch({ items }) {
     items[0]?.id ? `reads:${items[0].id}` : void 0,
     false
   );
-  return /* @__PURE__ */ jsxs80("div", { className: "tlog-row", "data-kind": "fileRead", "data-batch": "true", "data-open": open || void 0, children: [
-    /* @__PURE__ */ jsx90("div", { className: "tlog-row-line", children: /* @__PURE__ */ jsxs80("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
+  return /* @__PURE__ */ jsxs81("div", { className: "tlog-row", "data-kind": "fileRead", "data-batch": "true", "data-open": open || void 0, children: [
+    /* @__PURE__ */ jsx91("div", { className: "tlog-row-line", children: /* @__PURE__ */ jsxs81("button", { type: "button", className: "tlog-row-head", "aria-expanded": open, onClick: (event) => {
       actions?.anchor?.(event.currentTarget);
       setOpen((value) => !value);
     }, children: [
-      /* @__PURE__ */ jsx90(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx90("span", { className: "tlog-glyph", "aria-hidden": "true", children: "\u2192" }),
-      /* @__PURE__ */ jsx90("span", { className: "tlog-title", children: translate("chat.readFileCount", { count: items.length }) }),
-      /* @__PURE__ */ jsx90("span", { className: "tlog-batch-names", children: items.map((item) => displayPath(item.previewText?.trim() || item.text, actions?.workspaceRoot).split("/").at(-1)).join("  ") })
+      /* @__PURE__ */ jsx91(ChevronRight8, { className: "tlog-chev tlog-row-chev", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx91("span", { className: "tlog-glyph", "aria-hidden": "true", children: "\u2192" }),
+      /* @__PURE__ */ jsx91("span", { className: "tlog-title", children: translate("chat.readFileCount", { count: items.length }) }),
+      /* @__PURE__ */ jsx91("span", { className: "tlog-batch-names", children: items.map((item) => displayPath(item.previewText?.trim() || item.text, actions?.workspaceRoot).split("/").at(-1)).join("  ") })
     ] }) }),
-    /* @__PURE__ */ jsx90(Collapse, { open, children: /* @__PURE__ */ jsx90("div", { className: "tlog-batch", children: items.map((item) => /* @__PURE__ */ jsx90(LogRow, { item }, item.id)) }) })
+    /* @__PURE__ */ jsx91(Collapse, { open, children: /* @__PURE__ */ jsx91("div", { className: "tlog-batch", children: items.map((item) => /* @__PURE__ */ jsx91(LogRow, { item }, item.id)) }) })
   ] });
 }
 function rowBlocks(items, live = false) {
@@ -27279,25 +27329,25 @@ function rowBlocks(items, live = false) {
   return blocks;
 }
 function Parts({ parts }) {
-  return /* @__PURE__ */ jsx90(Fragment34, { children: parts.map((part, index) => {
+  return /* @__PURE__ */ jsx91(Fragment34, { children: parts.map((part, index) => {
     const previous = parts[index - 1];
     if (countedPart(part)) {
-      return /* @__PURE__ */ jsxs80("span", { className: "tlog-part is-count", children: [
-        previous && !countedPart(previous) ? /* @__PURE__ */ jsx90("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }) : null,
-        /* @__PURE__ */ jsx90(ActivityCount, { part })
+      return /* @__PURE__ */ jsxs81("span", { className: "tlog-part is-count", children: [
+        previous && !countedPart(previous) ? /* @__PURE__ */ jsx91("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }) : null,
+        /* @__PURE__ */ jsx91(ActivityCount, { part })
       ] }, part.key);
     }
-    return /* @__PURE__ */ jsxs80("span", { className: `tlog-part${part.tone ? ` is-${part.tone}` : ""}`, children: [
-      index > 0 && !part.tone?.match(/add|remove/) ? /* @__PURE__ */ jsx90("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }) : index > 0 ? " " : null,
+    return /* @__PURE__ */ jsxs81("span", { className: `tlog-part${part.tone ? ` is-${part.tone}` : ""}`, children: [
+      index > 0 && !part.tone?.match(/add|remove/) ? /* @__PURE__ */ jsx91("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }) : index > 0 ? " " : null,
       part.text
     ] }, part.key);
   }) });
 }
 function ActivitySummary({ parts }) {
   if (!parts.length) return null;
-  return /* @__PURE__ */ jsxs80("span", { className: "tlog-summary", children: [
-    /* @__PURE__ */ jsx90("span", { className: "tlog-sep is-lead", "aria-hidden": "true", children: "\xB7" }),
-    /* @__PURE__ */ jsx90(Parts, { parts })
+  return /* @__PURE__ */ jsxs81("span", { className: "tlog-summary", children: [
+    /* @__PURE__ */ jsx91("span", { className: "tlog-sep is-lead", "aria-hidden": "true", children: "\xB7" }),
+    /* @__PURE__ */ jsx91(Parts, { parts })
   ] });
 }
 var INITIAL_ROWS = 40;
@@ -27331,41 +27381,56 @@ var LogRun = memo6(function LogRun2({
   const limit = live ? LIVE_ROWS : INITIAL_ROWS;
   const hidden = revealed ? 0 : Math.max(0, blocks.length - limit);
   const shown = hidden ? live ? blocks.slice(-limit) : blocks.slice(0, limit) : blocks;
-  const more = hidden ? /* @__PURE__ */ jsx90("button", { type: "button", className: "tlog-more", onClick: () => setRevealed(true), children: translate("chat.logShowAll", { count: hidden }) }) : null;
-  return /* @__PURE__ */ jsxs80("section", { className: "tlog-run", "data-open": expanded || void 0, "data-running": running || void 0, "data-failed": counts.failed > 0 || void 0, children: [
-    /* @__PURE__ */ jsxs80("button", { type: "button", className: "tlog-run-head", "aria-expanded": expanded, onClick: (event) => {
+  const more = hidden ? /* @__PURE__ */ jsx91("button", { type: "button", className: "tlog-more", onClick: () => setRevealed(true), children: translate("chat.logShowAll", { count: hidden }) }) : null;
+  return /* @__PURE__ */ jsxs81("section", { className: "tlog-run", "data-open": expanded || void 0, "data-running": running || void 0, "data-failed": counts.failed > 0 || void 0, children: [
+    /* @__PURE__ */ jsxs81("button", { type: "button", className: "tlog-run-head", "aria-expanded": expanded, onClick: (event) => {
       actions?.anchor?.(event.currentTarget);
       onToggle();
     }, children: [
-      /* @__PURE__ */ jsx90(ChevronRight8, { className: "tlog-chev", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsxs80("span", { className: "tlog-summary", children: [
-        parts.length ? /* @__PURE__ */ jsx90(Parts, { parts }) : translate("chat.operationCount", { count: items.length }),
-        duration2 && !running ? /* @__PURE__ */ jsxs80("span", { className: "tlog-part is-time", children: [
-          /* @__PURE__ */ jsx90("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }),
+      /* @__PURE__ */ jsx91(ChevronRight8, { className: "tlog-chev", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs81("span", { className: "tlog-summary", children: [
+        parts.length ? /* @__PURE__ */ jsx91(Parts, { parts }) : translate("chat.operationCount", { count: items.length }),
+        duration2 && !running ? /* @__PURE__ */ jsxs81("span", { className: "tlog-part is-time", children: [
+          /* @__PURE__ */ jsx91("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }),
           compactDuration(duration2)
         ] }) : null
       ] }),
-      running && !live ? /* @__PURE__ */ jsx90("span", { className: "tlog-spinner", role: "img", "aria-label": translate("chat.logRunning") }) : null,
-      /* @__PURE__ */ jsx90("span", { className: "tlog-rule", "aria-hidden": "true" })
+      running && !live ? /* @__PURE__ */ jsx91("span", { className: "tlog-spinner", role: "img", "aria-label": translate("chat.logRunning") }) : null,
+      /* @__PURE__ */ jsx91("span", { className: "tlog-rule", "aria-hidden": "true" })
     ] }),
-    !expanded && running ? /* @__PURE__ */ jsx90("div", { className: "tlog-run-live", children: items.filter((item) => rowStatus(item) === "running").map((item) => /* @__PURE__ */ jsx90(LogRow, { item }, item.id)) }) : null,
-    /* @__PURE__ */ jsx90(Collapse, { open: expanded, children: /* @__PURE__ */ jsxs80("div", { className: "tlog-run-body", children: [
+    !expanded && running ? /* @__PURE__ */ jsx91("div", { className: "tlog-run-live", children: items.filter((item) => rowStatus(item) === "running").map((item) => /* @__PURE__ */ jsx91(LogRow, { item }, item.id)) }) : null,
+    /* @__PURE__ */ jsx91(Collapse, { open: expanded, children: /* @__PURE__ */ jsxs81("div", { className: "tlog-run-body", children: [
       live ? more : null,
-      shown.map((block) => block.kind === "reads" ? /* @__PURE__ */ jsx90(ReadBatch, { items: block.items }, block.items[0].id) : block.kind === "wakes" ? /* @__PURE__ */ jsx90(WakeBatch, { items: block.items }, block.items[0].id) : /* @__PURE__ */ jsx90(LogRow, { item: block.item, defaultOpen: openDiffs.has(block.item.id) }, block.item.id)),
+      shown.map((block) => block.kind === "reads" ? /* @__PURE__ */ jsx91(ReadBatch, { items: block.items }, block.items[0].id) : block.kind === "wakes" ? /* @__PURE__ */ jsx91(WakeBatch, { items: block.items }, block.items[0].id) : /* @__PURE__ */ jsx91(LogRow, { item: block.item, defaultOpen: openDiffs.has(block.item.id) }, block.item.id)),
       live ? null : more
     ] }) })
   ] });
 });
+function OpenChange({ name, onOpen }) {
+  const label = translate("chat.logOpenChange");
+  return /* @__PURE__ */ jsx91("button", { type: "button", className: "tlog-open-change", title: label, "aria-label": `${label}: ${name}`, onClick: onOpen, children: /* @__PURE__ */ jsx91(GitBranch2, { "aria-hidden": "true" }) });
+}
 function ChangedFiles({
   files,
   total
 }) {
   useI18n();
+  const actions = useContext16(TranscriptLogContext);
+  const link = actions?.fileChanges;
+  const changes = useFileChanges(link?.source ?? null);
   if (!files.length) return null;
+  const change = (path) => {
+    if (!changes) return null;
+    const absolute = changePath(path, actions?.workspaceRoot ?? changes.root);
+    return changes.files.has(absolute) ? absolute : null;
+  };
   const small = new Set(files.filter((file) => opensDiff({ id: file.itemId, kind: "fileChange", text: file.path, addedLines: file.addedLines ?? null, removedLines: file.removedLines ?? null })).slice(0, OPEN_DIFFS).map((file) => file.path));
   const more = Math.max(0, (total ?? 0) - files.length);
-  return /* @__PURE__ */ jsxs80("div", { className: "tlog-files", children: [
-    files.map((file) => /* @__PURE__ */ jsx90(LogRow, { path: file.path, defaultOpen: small.has(file.path), item: {
+  return /* @__PURE__ */ jsxs81("div", { className: "tlog-files", children: [
+    files.map((file) => /* @__PURE__ */ jsx91(LogRow, { path: file.path, defaultOpen: small.has(file.path), trailing: change(file.path) ? /* @__PURE__ */ jsx91(OpenChange, { name: displayPath(file.path, actions?.workspaceRoot), onOpen: () => {
+      const path = change(file.path);
+      if (path) link?.open(path);
+    } }) : void 0, item: {
       id: file.itemId,
       kind: "fileChange",
       text: file.path,
@@ -27374,7 +27439,7 @@ function ChangedFiles({
       addedLines: file.addedLines ?? null,
       removedLines: file.removedLines ?? null
     } }, file.path)),
-    more ? /* @__PURE__ */ jsx90("p", { className: "tlog-files-more", children: translate("chat.logMoreFiles", { count: more }) }) : null
+    more ? /* @__PURE__ */ jsx91("p", { className: "tlog-files-more", children: translate("chat.logMoreFiles", { count: more }) }) : null
   ] });
 }
 function RunPlaceholder({ segment, loading = false, onOpen, open = false, note, countsShown = false }) {
@@ -27382,30 +27447,30 @@ function RunPlaceholder({ segment, loading = false, onOpen, open = false, note, 
   const actions = useContext16(TranscriptLogContext);
   const parts = countsShown ? [] : activityParts(segmentCounts(segment));
   const duration2 = segmentDuration(segment);
-  const summary2 = /* @__PURE__ */ jsxs80(Fragment34, { children: [
-    onOpen ? /* @__PURE__ */ jsx90(ChevronRight8, { className: "tlog-chev", "aria-hidden": "true" }) : null,
-    /* @__PURE__ */ jsxs80("span", { className: "tlog-summary", children: [
-      parts.length ? /* @__PURE__ */ jsx90(Parts, { parts }) : note ? null : translate("chat.logActivity"),
-      note ? /* @__PURE__ */ jsxs80("span", { className: "tlog-part is-note", children: [
-        parts.length ? /* @__PURE__ */ jsx90("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }) : null,
+  const summary2 = /* @__PURE__ */ jsxs81(Fragment34, { children: [
+    onOpen ? /* @__PURE__ */ jsx91(ChevronRight8, { className: "tlog-chev", "aria-hidden": "true" }) : null,
+    /* @__PURE__ */ jsxs81("span", { className: "tlog-summary", children: [
+      parts.length ? /* @__PURE__ */ jsx91(Parts, { parts }) : note ? null : translate("chat.logActivity"),
+      note ? /* @__PURE__ */ jsxs81("span", { className: "tlog-part is-note", children: [
+        parts.length ? /* @__PURE__ */ jsx91("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }) : null,
         note
       ] }) : null,
-      duration2 ? /* @__PURE__ */ jsxs80("span", { className: "tlog-part is-time", children: [
-        /* @__PURE__ */ jsx90("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }),
+      duration2 ? /* @__PURE__ */ jsxs81("span", { className: "tlog-part is-time", children: [
+        /* @__PURE__ */ jsx91("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }),
         compactDuration(duration2)
       ] }) : null
     ] }),
-    loading ? /* @__PURE__ */ jsx90("span", { className: "tlog-spinner", role: "img", "aria-label": translate("chat.logLoading") }) : null,
-    /* @__PURE__ */ jsx90("span", { className: "tlog-rule", "aria-hidden": "true" })
+    loading ? /* @__PURE__ */ jsx91("span", { className: "tlog-spinner", role: "img", "aria-label": translate("chat.logLoading") }) : null,
+    /* @__PURE__ */ jsx91("span", { className: "tlog-rule", "aria-hidden": "true" })
   ] });
-  return /* @__PURE__ */ jsx90("section", { className: "tlog-run", "data-placeholder": "true", "data-open": open || void 0, children: onOpen ? /* @__PURE__ */ jsx90("button", { type: "button", className: "tlog-run-head", "aria-expanded": open, "aria-busy": loading, disabled: loading, onClick: (event) => {
+  return /* @__PURE__ */ jsx91("section", { className: "tlog-run", "data-placeholder": "true", "data-open": open || void 0, children: onOpen ? /* @__PURE__ */ jsx91("button", { type: "button", className: "tlog-run-head", "aria-expanded": open, "aria-busy": loading, disabled: loading, onClick: (event) => {
     actions?.anchor?.(event.currentTarget);
     onOpen();
-  }, children: summary2 }) : /* @__PURE__ */ jsx90("div", { className: "tlog-run-head", children: summary2 }) });
+  }, children: summary2 }) : /* @__PURE__ */ jsx91("div", { className: "tlog-run-head", children: summary2 }) });
 }
 
 // src/components/timeline/TurnFailureNote.tsx
-import { jsx as jsx91, jsxs as jsxs81 } from "react/jsx-runtime";
+import { jsx as jsx92, jsxs as jsxs82 } from "react/jsx-runtime";
 function TurnFailureNote({ error, prompt }) {
   useI18n();
   const actions = useContext17(TranscriptLogContext);
@@ -27413,10 +27478,10 @@ function TurnFailureNote({ error, prompt }) {
   const [retrying, setRetrying] = useState69(false);
   const { message: message2, detail } = describeTurnError(error);
   const retry = actions?.retryPrompt && prompt?.trim() ? actions.retryPrompt : null;
-  return /* @__PURE__ */ jsxs81("div", { className: "thread-turn-failure", children: [
-    /* @__PURE__ */ jsx91("p", { className: "thread-turn-failure-message", children: message2 }),
-    retry || detail ? /* @__PURE__ */ jsxs81("div", { className: "thread-turn-failure-actions", children: [
-      retry ? /* @__PURE__ */ jsxs81(
+  return /* @__PURE__ */ jsxs82("div", { className: "thread-turn-failure", children: [
+    /* @__PURE__ */ jsx92("p", { className: "thread-turn-failure-message", children: message2 }),
+    retry || detail ? /* @__PURE__ */ jsxs82("div", { className: "thread-turn-failure-actions", children: [
+      retry ? /* @__PURE__ */ jsxs82(
         "button",
         {
           type: "button",
@@ -27432,23 +27497,23 @@ function TurnFailureNote({ error, prompt }) {
             }
           },
           children: [
-            /* @__PURE__ */ jsx91(RotateCcw, { "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx92(RotateCcw, { "aria-hidden": "true" }),
             translate("chat.retryPrompt")
           ]
         }
       ) : null,
-      detail ? /* @__PURE__ */ jsxs81("button", { type: "button", className: "thread-turn-failure-raw-toggle", "aria-expanded": rawOpen, onClick: () => setRawOpen((open) => !open), children: [
-        /* @__PURE__ */ jsx91(ChevronRight9, { className: rawOpen ? "rotate-90" : "", "aria-hidden": "true" }),
+      detail ? /* @__PURE__ */ jsxs82("button", { type: "button", className: "thread-turn-failure-raw-toggle", "aria-expanded": rawOpen, onClick: () => setRawOpen((open) => !open), children: [
+        /* @__PURE__ */ jsx92(ChevronRight9, { className: rawOpen ? "rotate-90" : "", "aria-hidden": "true" }),
         translate("chat.rawError")
       ] }) : null
     ] }) : null,
-    detail ? /* @__PURE__ */ jsx91(Collapse, { open: rawOpen, children: /* @__PURE__ */ jsx91("pre", { className: "thread-turn-failure-raw", children: detail }) }) : null
+    detail ? /* @__PURE__ */ jsx92(Collapse, { open: rawOpen, children: /* @__PURE__ */ jsx92("pre", { className: "thread-turn-failure-raw", children: detail }) }) : null
   ] });
 }
 
 // src/components/timeline/TimelineTimeToggle.tsx
 import { useState as useState70 } from "react";
-import { jsx as jsx92 } from "react/jsx-runtime";
+import { jsx as jsx93 } from "react/jsx-runtime";
 function formatRelativeTurnTime(startedAt, timestamp) {
   const startMillis = Date.parse(startedAt ?? "");
   const itemMillis = Date.parse(timestamp ?? "");
@@ -27474,7 +27539,7 @@ function TimelineTimeToggle({
   const relativeLabel = formatRelativeTurnTime(turnStartedAt, timestamp);
   const hasRange = endTimestamp && endTimestamp !== timestamp;
   const label = showAbsolute ? absoluteLabel + (hasRange ? ` \u2013 ${formatShortTimestamp(endTimestamp)}` : "") : displayMode === "duration" && endTimestamp ? formatRelativeTurnTime(timestamp, endTimestamp) : translate("chat.turnOffset", { duration: relativeLabel + (hasRange ? ` \u2013 ${formatRelativeTurnTime(turnStartedAt, endTimestamp)}` : "") });
-  return /* @__PURE__ */ jsx92(
+  return /* @__PURE__ */ jsx93(
     "span",
     {
       role: "button",
@@ -27494,13 +27559,13 @@ function TimelineTimeToggle({
         event.stopPropagation();
         setShowAbsolute((value) => !value);
       },
-      children: /* @__PURE__ */ jsx92("time", { dateTime: timestamp, children: label })
+      children: /* @__PURE__ */ jsx93("time", { dateTime: timestamp, children: label })
     }
   );
 }
 
 // src/components/timeline/TimelineTurnRows.tsx
-import { Fragment as Fragment36, jsx as jsx93, jsxs as jsxs82 } from "react/jsx-runtime";
+import { Fragment as Fragment36, jsx as jsx94, jsxs as jsxs83 } from "react/jsx-runtime";
 var FILE_PARTS = /* @__PURE__ */ new Set(["edits", "added", "removed"]);
 var NARRATION_PREVIEW_CHARS = 240;
 var EARLIER_ANSWERS_AFTER = 3;
@@ -27528,7 +27593,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
   const shellNav = useAppShellNav();
   if (item.kind === "reasoning" && !shellNav?.showReasoningSummaries) return null;
   if (isCompactChatItem(item.kind)) {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatCompactMessageItem,
       {
         threadId,
@@ -27542,7 +27607,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "reasoning") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatCompactMessageItem,
       {
         item: {
@@ -27559,7 +27624,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "artifact") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatArtifactHistoryItem,
       {
         item,
@@ -27571,7 +27636,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "commandExecution") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatCommandItem,
       {
         autoOpen: autoOpenToolDetails,
@@ -27582,7 +27647,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "toolCall") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatToolCallItem,
       {
         autoOpen: autoOpenToolDetails,
@@ -27593,7 +27658,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "agentToolCall") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatAgentToolCallItem,
       {
         autoOpen: autoOpenToolDetails,
@@ -27604,7 +27669,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "skillToolCall") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatSkillToolCallItem,
       {
         autoOpen: autoOpenToolDetails,
@@ -27617,7 +27682,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
   if (item.kind === "webSearch") {
     const typedItem = item;
     const detailText = typedItem.detailText?.trim() || typedItem.text || translate("chat.webSearch");
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatWebSearchItem,
       {
         autoOpen: autoOpenToolDetails,
@@ -27636,7 +27701,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
   if (item.kind === "fileRead") {
     const typedItem = item;
     const detailText = typedItem.detailText?.trim() || typedItem.text || translate("chat.fileRead");
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatFileReadItem,
       {
         autoOpen: autoOpenToolDetails,
@@ -27653,7 +27718,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "image") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatImageItem,
       {
         threadId,
@@ -27665,7 +27730,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "plan") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatPlanHistoryItem,
       {
         item,
@@ -27678,7 +27743,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
   if (item.kind === "fileChange") {
     const typedItem = item;
     const detailText = typedItem.detailText?.trim() || typedItem.text || translate("chat.fileChange");
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatFileChangeItem,
       {
         item: typedItem,
@@ -27694,7 +27759,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "contextCompaction") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatContextCompactionItem,
       {
         item,
@@ -27703,7 +27768,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
     );
   }
   if (item.kind === "hook") {
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       GraphChatHookItem,
       {
         item,
@@ -27711,7 +27776,7 @@ var HistoryItemRow = memo7(function HistoryItemRow2({
       }
     );
   }
-  return /* @__PURE__ */ jsx93(GraphChatGenericHistoryItem, { item, timeMeta });
+  return /* @__PURE__ */ jsx94(GraphChatGenericHistoryItem, { item, timeMeta });
 });
 function isTerminalTurnStatus(status3) {
   return status3 === "completed" || status3 === "failed" || status3 === "interrupted";
@@ -27767,7 +27832,7 @@ var TurnBody = class extends Component {
     if (snapshot) this.context.holdReply?.(snapshot.reply, snapshot.top);
   }
   render() {
-    return /* @__PURE__ */ jsx93("div", { ref: this.body, className: "thread-graph-turn-collapsed-summary space-y-2", children: this.props.children });
+    return /* @__PURE__ */ jsx94("div", { ref: this.body, className: "thread-graph-turn-collapsed-summary space-y-2", children: this.props.children });
   }
 };
 function collapsedSummaryMessages(entries2, active) {
@@ -27966,7 +28031,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       [groupKey]: !currentExpanded
     }));
   }, [onBeforeMessageResize]);
-  const renderHistoryEntries = (entries2, options) => /* @__PURE__ */ jsx93(
+  const renderHistoryEntries = (entries2, options) => /* @__PURE__ */ jsx94(
     TimelineHistoryEntries,
     {
       entries: entries2,
@@ -27994,7 +28059,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     }
   );
   const historyNode = renderHistoryEntries(groupedItems);
-  const liveHookPromptNode = visibleLiveHookPrompt ? /* @__PURE__ */ jsx93(
+  const liveHookPromptNode = visibleLiveHookPrompt ? /* @__PURE__ */ jsx94(
     HistoryItemRow,
     {
       threadId,
@@ -28011,7 +28076,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       ...adapter ? { adapter } : {}
     }
   ) : null;
-  const liveOutputNode = !visibleLiveHookPrompt && visibleLiveOutput ? /* @__PURE__ */ jsx93(
+  const liveOutputNode = !visibleLiveHookPrompt && visibleLiveOutput ? /* @__PURE__ */ jsx94(
     GraphChatCompactMessageItem,
     {
       item: {
@@ -28030,7 +28095,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
   const suppressStallLabel = Boolean(
     detailRefreshing && !liveActivityAt && !hasLiveActivity
   );
-  const footerNode = activeForRendering ? /* @__PURE__ */ jsx93(
+  const footerNode = activeForRendering ? /* @__PURE__ */ jsx94(
     TurnStatusBar,
     {
       turn: activeFooterTurn,
@@ -28058,7 +28123,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     () => turn.status === "recovering" ? translate("chat.confirmingStatus") : activeForRendering ? translate(awaitingReader ? "workbench.waitingForYou" : "chat.working") : formatWorkedDuration(turn.startedAt, turn.completedAt, mergedItems),
     [activeForRendering, awaitingReader, mergedItems, turn.completedAt, turn.startedAt, turn.status, i18nLocale]
   );
-  const interruptedLabel = turn.status === "interrupted" ? /* @__PURE__ */ jsx93("span", { className: "thread-graph-worked-interrupted shrink-0 text-[11px]", children: translate("chat.interrupted") }) : null;
+  const interruptedLabel = turn.status === "interrupted" ? /* @__PURE__ */ jsx94("span", { className: "thread-graph-worked-interrupted shrink-0 text-[11px]", children: translate("chat.interrupted") }) : null;
   const hasCollapsedHiddenItems = collapsedSummary.hiddenEntries.length > 0 || Boolean(turn.hasDeferredItems) || Boolean(turn.earlierItemCount && turn.earlierItemCount > 0) || Boolean(peerWorkChildren);
   const effectiveCollapsed = isCollapsed && hasCollapsedHiddenItems;
   const visibleSummaryAgent = collapsedSummary.summaryAgent;
@@ -28086,7 +28151,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     [harnessFileParts, changedFiles]
   );
   const fileParts = resolvedFiles.fileParts;
-  const fileToggleNode = fileParts.length && resolvedFiles.canExpand ? /* @__PURE__ */ jsxs82(
+  const fileToggleNode = fileParts.length && resolvedFiles.canExpand ? /* @__PURE__ */ jsxs83(
     "button",
     {
       type: "button",
@@ -28099,22 +28164,21 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
         setFilesOpen((value) => !value);
       },
       children: [
-        /* @__PURE__ */ jsx93("span", { className: "tlog-sep tlog-files-lead-sep", "aria-hidden": "true", children: "\xB7" }),
-        /* @__PURE__ */ jsx93(ChevronRight10, { className: "tlog-files-chev", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx93("span", { className: "tlog-files-full", children: /* @__PURE__ */ jsx93(Parts, { parts: fileParts }) }),
-        /* @__PURE__ */ jsxs82("span", { className: "tlog-files-compact", "aria-hidden": "true", children: [
+        /* @__PURE__ */ jsx94(ChevronRight10, { className: "tlog-files-chev", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx94("span", { className: "tlog-files-full", children: /* @__PURE__ */ jsx94(Parts, { parts: fileParts }) }),
+        /* @__PURE__ */ jsxs83("span", { className: "tlog-files-compact", "aria-hidden": "true", children: [
           "\xB1",
           resolvedFiles.compactCount
         ] })
       ]
     }
-  ) : fileParts.length ? /* @__PURE__ */ jsxs82("span", { className: "tlog-summary", children: [
-    /* @__PURE__ */ jsx93("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }),
-    /* @__PURE__ */ jsx93(Parts, { parts: fileParts })
+  ) : fileParts.length ? /* @__PURE__ */ jsxs83("span", { className: "tlog-summary", children: [
+    /* @__PURE__ */ jsx94("span", { className: "tlog-sep", "aria-hidden": "true", children: "\xB7" }),
+    /* @__PURE__ */ jsx94(Parts, { parts: fileParts })
   ] }) : null;
-  const changedFilesNode = /* @__PURE__ */ jsx93(Collapse, { open: filesOpen, children: /* @__PURE__ */ jsx93(ChangedFiles, { files: changedFiles, total: activityCounts?.fileCount }) });
+  const changedFilesNode = /* @__PURE__ */ jsx94(Collapse, { open: filesOpen, children: /* @__PURE__ */ jsx94(ChangedFiles, { files: changedFiles, total: activityCounts?.fileCount }) });
   const story = effectiveCollapsed || !narrationMode || !isTerminalTurnStatus(turn.status) ? null : storySegments(turn);
-  const headNode = /* @__PURE__ */ jsx93(
+  const headNode = /* @__PURE__ */ jsx94(
     TurnHead,
     {
       turn,
@@ -28127,11 +28191,11 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
   const [emptyOpen, setEmptyOpen] = usePersistedBoolean("turnEmptyOpen", turn.id, false);
   const retryablePrompt = groupedItems.find((entry) => entry.kind === "item" && entry.item.kind === "userMessage" && (!entry.item.origin || entry.item.origin === "user"))?.item.text ?? null;
   const interruptedError = turn.status === "interrupted" && turn.error && !recordedNothing ? describeTurnError(turn.error) : null;
-  const interruptedMark = interruptedError ? /* @__PURE__ */ jsx93(ErrorMark, { className: "thread-interrupted-mark", message: interruptedError.message, detail: interruptedError.detail ?? void 0, announce: false }) : null;
-  const terminalWorkedNode = isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems ? recordedNothing ? /* @__PURE__ */ jsxs82(Fragment36, { children: [
-    /* @__PURE__ */ jsxs82("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", children: [
-      /* @__PURE__ */ jsx93(TranscriptAgentByline, {}),
-      /* @__PURE__ */ jsxs82(
+  const interruptedMark = interruptedError ? /* @__PURE__ */ jsx94(ErrorMark, { className: "thread-interrupted-mark", message: interruptedError.message, detail: interruptedError.detail ?? void 0, announce: false }) : null;
+  const terminalWorkedNode = isTerminalTurnStatus(turn.status) && !hasCollapsedHiddenItems ? recordedNothing ? /* @__PURE__ */ jsxs83(Fragment36, { children: [
+    /* @__PURE__ */ jsxs83("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", children: [
+      /* @__PURE__ */ jsx94(TranscriptAgentByline, {}),
+      /* @__PURE__ */ jsxs83(
         "button",
         {
           type: "button",
@@ -28142,30 +28206,30 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
             setEmptyOpen((open) => !open);
           },
           children: [
-            /* @__PURE__ */ jsx93(ChevronRight10, { className: `thread-worked-chevron h-4 w-4 shrink-0 transition ${emptyOpen ? "rotate-90" : ""}` }),
-            /* @__PURE__ */ jsx93("span", { className: "thread-graph-worked-label shrink-0", children: workedLabel }),
+            /* @__PURE__ */ jsx94(ChevronRight10, { className: `thread-worked-chevron h-4 w-4 shrink-0 transition ${emptyOpen ? "rotate-90" : ""}` }),
+            /* @__PURE__ */ jsx94("span", { className: "thread-graph-worked-label shrink-0", children: workedLabel }),
             interruptedLabel
           ]
         }
       ),
-      /* @__PURE__ */ jsx93("span", { className: "thread-graph-worked-rule h-px min-w-0 flex-1", "aria-hidden": "true" })
+      /* @__PURE__ */ jsx94("span", { className: "thread-graph-worked-rule h-px min-w-0 flex-1", "aria-hidden": "true" })
     ] }),
-    /* @__PURE__ */ jsx93(Collapse, { open: emptyOpen, children: /* @__PURE__ */ jsxs82("div", { className: "thread-graph-turn-empty-note", "data-failed": turn.error ? true : void 0, children: [
-      /* @__PURE__ */ jsx93("p", { children: translate("chat.turnRecordedNothing") }),
-      turn.error ? /* @__PURE__ */ jsx93(TurnFailureNote, { error: turn.error, prompt: retryablePrompt }) : null
+    /* @__PURE__ */ jsx94(Collapse, { open: emptyOpen, children: /* @__PURE__ */ jsxs83("div", { className: "thread-graph-turn-empty-note", "data-failed": turn.error ? true : void 0, children: [
+      /* @__PURE__ */ jsx94("p", { children: translate("chat.turnRecordedNothing") }),
+      turn.error ? /* @__PURE__ */ jsx94(TurnFailureNote, { error: turn.error, prompt: retryablePrompt }) : null
     ] }) })
   ] }) : (
     // Nothing ran: a quiet note of the time, without the dashed rule that
     // makes a line look like work that opens (ui-principles §5).
-    /* @__PURE__ */ jsxs82(Fragment36, { children: [
-      /* @__PURE__ */ jsxs82("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", "data-plain": workParts.length || fileParts.length ? void 0 : true, children: [
-        /* @__PURE__ */ jsx93(TranscriptAgentByline, {}),
-        /* @__PURE__ */ jsx93("span", { className: "thread-graph-worked-label shrink-0", children: workedLabel }),
+    /* @__PURE__ */ jsxs83(Fragment36, { children: [
+      /* @__PURE__ */ jsxs83("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", "data-plain": workParts.length || fileParts.length ? void 0 : true, children: [
+        /* @__PURE__ */ jsx94(TranscriptAgentByline, {}),
+        /* @__PURE__ */ jsx94("span", { className: "thread-graph-worked-label shrink-0", children: workedLabel }),
         interruptedLabel,
         interruptedMark,
-        /* @__PURE__ */ jsx93(ActivitySummary, { parts: workParts }),
+        /* @__PURE__ */ jsx94(ActivitySummary, { parts: workParts }),
         fileToggleNode,
-        workParts.length || fileParts.length ? /* @__PURE__ */ jsx93(
+        workParts.length || fileParts.length ? /* @__PURE__ */ jsx94(
           "span",
           {
             className: "thread-graph-worked-rule h-px min-w-0 flex-1",
@@ -28179,7 +28243,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
   const leadingUserCount = groupedItems.findIndex(
     (entry) => !(entry.kind === "item" && entry.item.kind === "userMessage")
   );
-  const renderSummaryAgent = (item) => /* @__PURE__ */ jsx93(
+  const renderSummaryAgent = (item) => /* @__PURE__ */ jsx94(
     GraphChatCompactMessageItem,
     {
       threadId,
@@ -28209,7 +28273,7 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
   const processEntries = answerInLog ? logEntries.slice(0, -1) : logEntries;
   const showOutside = finalAnswer ? effectiveCollapsed || answerInLog || !mergedItems.some((item) => item.id === finalAnswer.id) : effectiveCollapsed && !answerSections?.some((entry) => entry.kind === "item" && entry.item.id === visibleSummaryAgent?.id);
   const leadingPrompts = leadingUserCount < 0 ? collapsedSummary.users.length : leadingUserCount;
-  const renderPrompt = (item) => /* @__PURE__ */ jsx93(
+  const renderPrompt = (item) => /* @__PURE__ */ jsx94(
     GraphChatCompactMessageItem,
     {
       threadId,
@@ -28221,11 +28285,11 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     },
     item.id
   );
-  const workNode = hasCollapsedHiddenItems ? /* @__PURE__ */ jsxs82(Fragment36, { children: [
+  const workNode = hasCollapsedHiddenItems ? /* @__PURE__ */ jsxs83(Fragment36, { children: [
     collapsedSummary.users.slice(0, leadingPrompts).map(renderPrompt),
-    /* @__PURE__ */ jsxs82("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", children: [
-      /* @__PURE__ */ jsx93(TranscriptAgentByline, {}),
-      /* @__PURE__ */ jsxs82(
+    /* @__PURE__ */ jsxs83("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", children: [
+      /* @__PURE__ */ jsx94(TranscriptAgentByline, {}),
+      /* @__PURE__ */ jsxs83(
         "button",
         {
           type: "button",
@@ -28241,10 +28305,10 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
           "aria-busy": deferredItemsLoading,
           title: deferredItemsLoading ? translate("chat.loadingCompleteHistory") : void 0,
           children: [
-            deferredItemsLoading ? /* @__PURE__ */ jsx93("span", { className: "tlog-spinner thread-worked-spinner", role: "img", "aria-label": translate("chat.loadingCompleteHistory") }) : /* @__PURE__ */ jsx93(ChevronRight10, { className: `thread-worked-chevron h-4 w-4 shrink-0 transition ${effectiveCollapsed ? "" : "rotate-90"}` }),
-            /* @__PURE__ */ jsx93("span", { className: "thread-graph-worked-label shrink-0", children: workedLabel }),
+            deferredItemsLoading ? /* @__PURE__ */ jsx94("span", { className: "tlog-spinner thread-worked-spinner", role: "img", "aria-label": translate("chat.loadingCompleteHistory") }) : /* @__PURE__ */ jsx94(ChevronRight10, { className: `thread-worked-chevron h-4 w-4 shrink-0 transition ${effectiveCollapsed ? "" : "rotate-90"}` }),
+            /* @__PURE__ */ jsx94("span", { className: "thread-graph-worked-label shrink-0", children: workedLabel }),
             interruptedLabel,
-            workParts.length ? /* @__PURE__ */ jsx93(ActivitySummary, { parts: workParts }) : fileParts.length ? null : /* @__PURE__ */ jsxs82("span", { className: "thread-execution-step-count", children: [
+            workParts.length ? /* @__PURE__ */ jsx94(ActivitySummary, { parts: workParts }) : fileParts.length ? null : /* @__PURE__ */ jsxs83("span", { className: "thread-execution-step-count", children: [
               stepCount + peerWorkSteps,
               " ",
               translate("chat.steps")
@@ -28254,8 +28318,8 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       ),
       interruptedMark,
       fileToggleNode,
-      deferredItemsError ? /* @__PURE__ */ jsx93(ErrorMark, { message: deferredItemsError, onRetry: () => onToggleCollapse(turn, true, true) }) : null,
-      /* @__PURE__ */ jsx93(
+      deferredItemsError ? /* @__PURE__ */ jsx94(ErrorMark, { message: deferredItemsError, onRetry: () => onToggleCollapse(turn, true, true) }) : null,
+      /* @__PURE__ */ jsx94(
         "span",
         {
           className: "thread-graph-worked-rule h-px min-w-0 flex-1",
@@ -28265,8 +28329,8 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
     ] }),
     changedFilesNode,
     effectiveCollapsed ? [...collapsedSummary.users.slice(leadingPrompts), ...peerWorkPrompts ?? []].map(renderPrompt) : null,
-    /* @__PURE__ */ jsx93(Collapse, { open: !effectiveCollapsed, children: story ? /* @__PURE__ */ jsxs82("div", { className: "thread-execution-timeline is-story", children: [
-      storyBlocks(processEntries, story, answerInLog ? finalAnswer.id : null).map((block) => block.kind === "run" ? /* @__PURE__ */ jsx93(
+    /* @__PURE__ */ jsx94(Collapse, { open: !effectiveCollapsed, children: story ? /* @__PURE__ */ jsxs83("div", { className: "thread-execution-timeline is-story", children: [
+      storyBlocks(processEntries, story, answerInLog ? finalAnswer.id : null).map((block) => block.kind === "run" ? /* @__PURE__ */ jsx94(
         RunPlaceholder,
         {
           segment: block.segment,
@@ -28278,10 +28342,10 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
           }
         },
         `run:${block.segment.before ?? "end"}`
-      ) : /* @__PURE__ */ jsx93(Fragment35, { children: renderHistoryEntries([block.entry]) }, block.entry.key)),
+      ) : /* @__PURE__ */ jsx94(Fragment35, { children: renderHistoryEntries([block.entry]) }, block.entry.key)),
       peerWorkChildren
-    ] }) : /* @__PURE__ */ jsxs82("div", { className: "thread-execution-timeline", children: [
-      turn.earlierItemCount && turn.earlierItemCount > 0 && onLoadFullTurnItems ? /* @__PURE__ */ jsxs82(
+    ] }) : /* @__PURE__ */ jsxs83("div", { className: "thread-execution-timeline", children: [
+      turn.earlierItemCount && turn.earlierItemCount > 0 && onLoadFullTurnItems ? /* @__PURE__ */ jsxs83(
         "button",
         {
           type: "button",
@@ -28294,23 +28358,23 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
             onLoadFullTurnItems(turn);
           },
           children: [
-            /* @__PURE__ */ jsx93(ChevronRight10, { className: "tlog-chev", "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx93("span", { children: translate("chat.showEarlierTurnItems", { count: turn.earlierItemCount }) }),
-            /* @__PURE__ */ jsx93("span", { className: "tlog-rule", "aria-hidden": "true" })
+            /* @__PURE__ */ jsx94(ChevronRight10, { className: "tlog-chev", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx94("span", { children: translate("chat.showEarlierTurnItems", { count: turn.earlierItemCount }) }),
+            /* @__PURE__ */ jsx94("span", { className: "tlog-rule", "aria-hidden": "true" })
           ]
         }
       ) : null,
       renderHistoryEntries(processEntries),
       peerWorkChildren
     ] }) }),
-    effectiveCollapsed && answerSections ? /* @__PURE__ */ jsx93("div", { className: "thread-answer-sequence", children: (() => {
+    effectiveCollapsed && answerSections ? /* @__PURE__ */ jsx94("div", { className: "thread-answer-sequence", children: (() => {
       const blocks = foldedAnswerBlocks(answerSections, turn.activity?.segments, finalAnswer?.id);
       const answers = blocks.flatMap((block, index) => block.kind === "answer" ? [index] : []);
       const cut = !activeForRendering && answers.length > EARLIER_ANSWERS_AFTER ? answers[answers.length - KEPT_ANSWERS] : 0;
       const earlier = blocks.slice(0, cut);
       const earlierCount = earlier.filter((block) => block.kind === "answer").length;
-      return /* @__PURE__ */ jsxs82(Fragment36, { children: [
-        cut > 0 ? /* @__PURE__ */ jsxs82(
+      return /* @__PURE__ */ jsxs83(Fragment36, { children: [
+        cut > 0 ? /* @__PURE__ */ jsxs83(
           "button",
           {
             type: "button",
@@ -28321,14 +28385,14 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
               setEarlierOpen((value) => !value);
             },
             children: [
-              /* @__PURE__ */ jsx93(ChevronRight10, { className: "tlog-chev", "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx93("span", { children: translate("chat.earlierAnswers", { count: earlierCount }) }),
-              /* @__PURE__ */ jsx93("span", { className: "tlog-rule", "aria-hidden": "true" })
+              /* @__PURE__ */ jsx94(ChevronRight10, { className: "tlog-chev", "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx94("span", { children: translate("chat.earlierAnswers", { count: earlierCount }) }),
+              /* @__PURE__ */ jsx94("span", { className: "tlog-rule", "aria-hidden": "true" })
             ]
           }
         ) : null,
         (cut > 0 && !earlierOpen ? blocks.slice(cut) : blocks).map((block) => {
-          if (block.kind === "answer") return /* @__PURE__ */ jsx93("div", { className: "thread-answer-section", children: block.entry.item.kind !== "agentMessage" ? renderHistoryEntries([block.entry]) : /* @__PURE__ */ jsx93(
+          if (block.kind === "answer") return /* @__PURE__ */ jsx94("div", { className: "thread-answer-section", children: block.entry.item.kind !== "agentMessage" ? renderHistoryEntries([block.entry]) : /* @__PURE__ */ jsx94(
             GraphChatCompactMessageItem,
             {
               threadId,
@@ -28342,8 +28406,8 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
           ) }, block.entry.key);
           const key = block.before ?? "end";
           const open = openStretches.has(key);
-          return /* @__PURE__ */ jsxs82("div", { className: "thread-execution-timeline", children: [
-            /* @__PURE__ */ jsx93(
+          return /* @__PURE__ */ jsxs83("div", { className: "thread-execution-timeline", children: [
+            /* @__PURE__ */ jsx94(
               RunPlaceholder,
               {
                 segment: block.stretch,
@@ -28360,21 +28424,21 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
                 }
               }
             ),
-            open && block.work.length > 0 ? /* @__PURE__ */ jsx93("div", { className: "thread-stretch-work", children: renderHistoryEntries(block.work, { openLastRun: true }) }) : null
+            open && block.work.length > 0 ? /* @__PURE__ */ jsx94("div", { className: "thread-stretch-work", children: renderHistoryEntries(block.work, { openLastRun: true }) }) : null
           ] }, `gap:${key}`);
         })
       ] });
     })() }) : null
-  ] }) : /* @__PURE__ */ jsxs82(Fragment36, { children: [
+  ] }) : /* @__PURE__ */ jsxs83(Fragment36, { children: [
     renderHistoryEntries(groupedItems.slice(0, leadingPrompts)),
     terminalWorkedNode,
     renderHistoryEntries(processEntries)
   ] });
-  const turnBody = /* @__PURE__ */ jsxs82(TurnBody, { settled: isTerminalTurnStatus(turn.status), collapsed: effectiveCollapsed, scrollRootRef, children: [
+  const turnBody = /* @__PURE__ */ jsxs83(TurnBody, { settled: isTerminalTurnStatus(turn.status), collapsed: effectiveCollapsed, scrollRootRef, children: [
     workNode,
     showOutside && visibleSummaryAgent ? renderSummaryAgent(visibleSummaryAgent) : null,
-    effectiveCollapsed && latestThought ? /* @__PURE__ */ jsx93("div", { className: "tlog-current is-thought", children: /* @__PURE__ */ jsx93(LogRow, { item: latestThought }, latestThought.id) }) : effectiveCollapsed && currentOperation ? /* @__PURE__ */ jsx93("div", { className: "tlog-current", children: /* @__PURE__ */ jsx93(LogRow, { item: currentOperation }, currentOperation.id) }) : null,
-    /* @__PURE__ */ jsx93(Collapse, { open: activeForRendering, children: /* @__PURE__ */ jsx93(
+    effectiveCollapsed && latestThought ? /* @__PURE__ */ jsx94("div", { className: "tlog-current is-thought", children: /* @__PURE__ */ jsx94(LogRow, { item: latestThought }, latestThought.id) }) : effectiveCollapsed && currentOperation ? /* @__PURE__ */ jsx94("div", { className: "tlog-current", children: /* @__PURE__ */ jsx94(LogRow, { item: currentOperation }, currentOperation.id) }) : null,
+    /* @__PURE__ */ jsx94(Collapse, { open: activeForRendering, children: /* @__PURE__ */ jsx94(
       GraphChatTurnBody,
       {
         footer: footerNode,
@@ -28385,13 +28449,13 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       }
     ) })
   ] });
-  if (nestedPeerWork) return /* @__PURE__ */ jsx93(MessageExpansionScope, { turnId: turn.id, children: /* @__PURE__ */ jsxs82("div", { className: "thread-peer-execution", children: [
+  if (nestedPeerWork) return /* @__PURE__ */ jsx94(MessageExpansionScope, { turnId: turn.id, children: /* @__PURE__ */ jsxs83("div", { className: "thread-peer-execution", children: [
     historyNode,
     liveHookPromptNode,
     liveOutputNode,
-    turn.error ? /* @__PURE__ */ jsx93(ErrorMark, { message: describeTurnError(turn.error).message, detail: describeTurnError(turn.error).detail ?? void 0, announce: false }) : null
+    turn.error ? /* @__PURE__ */ jsx94(ErrorMark, { message: describeTurnError(turn.error).message, detail: describeTurnError(turn.error).detail ?? void 0, announce: false }) : null
   ] }) }, `${readingStateKey ?? threadId ?? ""}:${turn.id}`);
-  return /* @__PURE__ */ jsx93(MessagePreviewContext.Provider, { value: narrationPreview, children: /* @__PURE__ */ jsx93(MessageExpansionScope, { turnId: turn.id, children: /* @__PURE__ */ jsx93(TurnPromptContext.Provider, { value: promptContext, children: /* @__PURE__ */ jsx93(
+  return /* @__PURE__ */ jsx94(MessagePreviewContext.Provider, { value: narrationPreview, children: /* @__PURE__ */ jsx94(MessageExpansionScope, { turnId: turn.id, children: /* @__PURE__ */ jsx94(TurnPromptContext.Provider, { value: promptContext, children: /* @__PURE__ */ jsx94(
     GraphChatTurnFrame,
     {
       absoluteIndex,
@@ -28401,14 +28465,14 @@ var ThreadTurnRow = memo7(function ThreadTurnRow2({
       error: failedWith && firstPromptId && !nestedPeerWork || recordedNothing || interruptedMark || !turn.error ? null : describeTurnError(turn.error).message,
       errorDetail: turn.error ? describeTurnError(turn.error).detail : null,
       head: headNode,
-      headerStatus: /* @__PURE__ */ jsx93(TurnStatusBar, { turn }),
+      headerStatus: /* @__PURE__ */ jsx94(TurnStatusBar, { turn }),
       isActive: activeForRendering,
       status: turn.status,
       refCallback: articleRef,
       startedAt: turn.startedAt,
       timeLabel: turnTimeLabel,
       timeTitle: turnTimeTitle,
-      tokenSummary: /* @__PURE__ */ jsx93(TurnTokenSummary, { turn })
+      tokenSummary: /* @__PURE__ */ jsx94(TurnTokenSummary, { turn })
     }
   ) }) }, `${readingStateKey ?? threadId ?? ""}:${turn.id}`) });
 });
@@ -28436,7 +28500,7 @@ function TimelineHistoryEntries({
   const { locale: i18nLocale } = useI18n();
   const latestEntryKey = entries2.at(-1)?.key ?? null;
   const relativeTimeMeta = useCallback22(
-    (timestamp, endTimestamp) => timestamp ? /* @__PURE__ */ jsx93(
+    (timestamp, endTimestamp) => timestamp ? /* @__PURE__ */ jsx94(
       TimelineTimeToggle,
       {
         absoluteLabel: formatShortTimestamp(timestamp),
@@ -28453,7 +28517,7 @@ function TimelineHistoryEntries({
     const isUserMessage = item.kind === "userMessage";
     const isAgentMessage = item.kind === "agentMessage" || item.kind === "reasoning";
     const timeLabel = isUserMessage ? formatMessageTimestamp(timestamp) : isAgentMessage ? formatPreciseMessageTimestamp(timestamp) : fallbackTimeLabel;
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       HistoryItemRow,
       {
         threadId,
@@ -28478,15 +28542,15 @@ function TimelineHistoryEntries({
   const lastKey = blocks.at(-1)?.key;
   const lastRunKey = blocks.findLast((block) => block.kind === "run")?.key;
   const soleRun = openSoleRun && blocks.length === 1 && blocks[0].kind === "run";
-  return /* @__PURE__ */ jsx93(Fragment36, { children: blocks.map((block, index) => {
+  return /* @__PURE__ */ jsx94(Fragment36, { children: blocks.map((block, index) => {
     if (block.kind === "item") {
-      return isLogItem(block.item) ? /* @__PURE__ */ jsx93("div", { className: "tlog-single", children: /* @__PURE__ */ jsx93(LogRow, { item: block.item, defaultOpen: autoOpenLatestToolDetails && block.key === lastKey && opensDiff(block.item) }) }, block.key) : renderItem(block.item, block.key);
+      return isLogItem(block.item) ? /* @__PURE__ */ jsx94("div", { className: "tlog-single", children: /* @__PURE__ */ jsx94(LogRow, { item: block.item, defaultOpen: autoOpenLatestToolDetails && block.key === lastKey && opensDiff(block.item) }) }, block.key) : renderItem(block.item, block.key);
     }
     const live = autoOpenLatestToolDetails && blocks.slice(index + 1).every((later) => later.kind === "item" && isLogItem(later.item) && logStatus(later.item.status) === "running");
     const next = blocks[index + 1];
     const opened = openRunBefore === null ? block.key === lastRunKey : openRunBefore !== void 0 && (next?.kind === "item" ? next.item.id === openRunBefore : block.key === lastRunKey && !blocks.some((other) => other.kind === "item" && other.item.id === openRunBefore));
     const expanded = expandedGroups[block.key] ?? expandedGroups[block.parentKey] ?? (live || opened || soleRun);
-    return /* @__PURE__ */ jsx93(
+    return /* @__PURE__ */ jsx94(
       LogRun,
       {
         items: block.items,
@@ -29624,7 +29688,7 @@ function useTimelineScroll({
 }
 
 // src/components/ThreadTimeline.tsx
-import { Fragment as Fragment37, jsx as jsx94, jsxs as jsxs83 } from "react/jsx-runtime";
+import { Fragment as Fragment37, jsx as jsx95, jsxs as jsxs84 } from "react/jsx-runtime";
 var EMPTY_HARNESS_SWITCHES = [];
 var RUNNING_TURN_INITIAL_TAIL = 30;
 function isTerminalTurnStatus2(status3) {
@@ -29929,8 +29993,9 @@ function ThreadTimelineComponent({
     workspaceRoot: adapter?.workspaceRootPath,
     openText: handleOpenExpandedText,
     anchor: preserveScrollPositionForResize,
-    retryPrompt: adapter?.onRetryPrompt
-  }), [loadHistoryItemDetail, adapter?.workspaceRootPath, adapter?.onRetryPrompt, handleOpenExpandedText, preserveScrollPositionForResize]);
+    retryPrompt: adapter?.onRetryPrompt,
+    fileChanges: adapter?.fileChanges
+  }), [adapter?.fileChanges, loadHistoryItemDetail, adapter?.workspaceRootPath, adapter?.onRetryPrompt, handleOpenExpandedText, preserveScrollPositionForResize]);
   const scrollAnchor = useMemo15(() => ({ hold: holdAnchorNow, holdReply }), [holdAnchorNow, holdReply]);
   const openThreadLink = onOpenThread ?? adapter?.onOpenLinkedThread;
   const threadLinks = useMemo15(() => ({
@@ -30323,7 +30388,7 @@ function ThreadTimelineComponent({
     const outsideReply = !expanded && reply && reply.id !== omitAgentId ? reply : null;
     const prompts = expanded ? [] : wakeAddedPrompts(peerTurn, rowLiveItems);
     const envelopeId = peerTurn.items.find(isWakeEnvelope)?.id ?? "";
-    return /* @__PURE__ */ jsxs83(
+    return /* @__PURE__ */ jsxs84(
       PeerWorkGroup,
       {
         turn: peerTurn,
@@ -30337,7 +30402,7 @@ function ThreadTimelineComponent({
         prompts,
         renderPrompt: (item) => (
           // Same item and "added while it worked" mark as a turn's later prompt.
-          /* @__PURE__ */ jsx94(TurnPromptContext.Provider, { value: { firstPromptId: envelopeId, error: null, turnId: turn.id }, children: /* @__PURE__ */ jsx94(
+          /* @__PURE__ */ jsx95(TurnPromptContext.Provider, { value: { firstPromptId: envelopeId, error: null, turnId: turn.id }, children: /* @__PURE__ */ jsx95(
             GraphChatCompactMessageItem,
             {
               threadId,
@@ -30350,7 +30415,7 @@ function ThreadTimelineComponent({
         ),
         children: [
           renderWorkTurn(turn, visibleTurns.indexOf(turn), [], true, outsideReply?.id ?? omitAgentId, new Set(prompts.map((item) => item.id))),
-          requestEntryAnchors.notesByTurnId.get(turn.id)?.length ? /* @__PURE__ */ jsx94(
+          requestEntryAnchors.notesByTurnId.get(turn.id)?.length ? /* @__PURE__ */ jsx95(
             RequestEntrySectionForTurn,
             {
               notes: requestEntryAnchors.notesByTurnId.get(turn.id) ?? [],
@@ -30411,7 +30476,7 @@ function ThreadTimelineComponent({
       forceActive: rowForceActive,
       hasLiveActivity: rowHasLiveActivity
     });
-    return /* @__PURE__ */ jsx94(
+    return /* @__PURE__ */ jsx95(
       ThreadTurnRow,
       {
         threadId,
@@ -30457,10 +30522,10 @@ function ThreadTimelineComponent({
       }
     );
   };
-  return /* @__PURE__ */ jsx94(ThreadReadingStateContext.Provider, { value: readingStateContextValue, children: /* @__PURE__ */ jsx94(ScrollAnchorContext.Provider, { value: scrollAnchor, children: /* @__PURE__ */ jsx94(ThreadLinkContext.Provider, { value: threadLinks, children: /* @__PURE__ */ jsxs83(TranscriptLogContext.Provider, { value: transcriptLogActions, children: [
-    /* @__PURE__ */ jsxs83("section", { className: `relative flex min-h-0 flex-1 flex-col ${className}`.trim(), children: [
-      /* @__PURE__ */ jsx94(ThreadRefreshingBanner, { active: Boolean(detailRefreshing) }),
-      /* @__PURE__ */ jsx94(
+  return /* @__PURE__ */ jsx95(ThreadReadingStateContext.Provider, { value: readingStateContextValue, children: /* @__PURE__ */ jsx95(ScrollAnchorContext.Provider, { value: scrollAnchor, children: /* @__PURE__ */ jsx95(ThreadLinkContext.Provider, { value: threadLinks, children: /* @__PURE__ */ jsxs84(TranscriptLogContext.Provider, { value: transcriptLogActions, children: [
+    /* @__PURE__ */ jsxs84("section", { className: `relative flex min-h-0 flex-1 flex-col ${className}`.trim(), children: [
+      /* @__PURE__ */ jsx95(ThreadRefreshingBanner, { active: Boolean(detailRefreshing) }),
+      /* @__PURE__ */ jsx95(
         "div",
         {
           ref: scrollContainerRef,
@@ -30491,17 +30556,17 @@ function ThreadTimelineComponent({
           onTouchCancel: handleTouchEnd,
           className: "thread-graph-scroll-container min-h-0 flex-1 overflow-y-auto overscroll-contain",
           style: bottomSpacer > 0 ? { paddingBottom: bottomSpacer } : void 0,
-          children: /* @__PURE__ */ jsxs83(
+          children: /* @__PURE__ */ jsxs84(
             "div",
             {
               ref: scrollContentRef,
               className: "thread-graph-scroll-content",
               style: contentBottomSpacer > 0 ? { paddingBottom: `calc(${contentBottomSpacer}px / var(--chat-zoom, 1))` } : void 0,
               children: [
-                /* @__PURE__ */ jsx94("div", { ref: topSentinelRef, "aria-hidden": "true", className: "h-px" }),
-                turns.length > 0 && (hiddenCount > 0 || showLoadAll) && /* @__PURE__ */ jsxs83("div", { className: "thread-graph-history-control", children: [
-                  /* @__PURE__ */ jsx94("span", { className: "thread-history-rule", "aria-hidden": "true" }),
-                  hiddenCount > 0 && /* @__PURE__ */ jsxs83(
+                /* @__PURE__ */ jsx95("div", { ref: topSentinelRef, "aria-hidden": "true", className: "h-px" }),
+                turns.length > 0 && (hiddenCount > 0 || showLoadAll) && /* @__PURE__ */ jsxs84("div", { className: "thread-graph-history-control", children: [
+                  /* @__PURE__ */ jsx95("span", { className: "thread-history-rule", "aria-hidden": "true" }),
+                  hiddenCount > 0 && /* @__PURE__ */ jsxs84(
                     "button",
                     {
                       type: "button",
@@ -30510,22 +30575,22 @@ function ThreadTimelineComponent({
                       "aria-busy": loadingEarlier,
                       className: "thread-history-earlier",
                       children: [
-                        /* @__PURE__ */ jsx94("span", { className: "thread-history-arrow", "aria-hidden": "true", children: "\u2191" }),
+                        /* @__PURE__ */ jsx95("span", { className: "thread-history-arrow", "aria-hidden": "true", children: "\u2191" }),
                         loadingEarlier ? translate("chat.loadingEarlier") : translate("chat.earlierTurns", { count: hiddenCount })
                       ]
                     }
                   ),
-                  showLoadAll && /* @__PURE__ */ jsx94("button", { type: "button", onClick: handleLoadAllClick, className: "thread-history-all", children: translate("chat.loadFullHistory") }),
-                  /* @__PURE__ */ jsx94("span", { className: "thread-history-rule", "aria-hidden": "true" })
+                  showLoadAll && /* @__PURE__ */ jsx95("button", { type: "button", onClick: handleLoadAllClick, className: "thread-history-all", children: translate("chat.loadFullHistory") }),
+                  /* @__PURE__ */ jsx95("span", { className: "thread-history-rule", "aria-hidden": "true" })
                 ] }),
                 turns.length === 0 && harnessSwitches.length === 0 && !liveOutput && !optimisticTurn && !unassignedDeliveries && // The same centered empty state as an unselected workspace.
-                /* @__PURE__ */ jsxs83("div", { className: "thread-graph-empty-state is-new-thread px-3 py-8 text-sm sm:px-5", role: "status", children: [
-                  /* @__PURE__ */ jsx94(MessageSquare4, { "aria-hidden": "true" }),
-                  /* @__PURE__ */ jsx94("strong", { children: translate("workbench.newThreadTitle") }),
-                  /* @__PURE__ */ jsx94("span", { children: translate("chat.sendTheFirstPromptToStartThe") })
+                /* @__PURE__ */ jsxs84("div", { className: "thread-graph-empty-state is-new-thread px-3 py-8 text-sm sm:px-5", role: "status", children: [
+                  /* @__PURE__ */ jsx95(MessageSquare4, { "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsx95("strong", { children: translate("workbench.newThreadTitle") }),
+                  /* @__PURE__ */ jsx95("span", { children: translate("chat.sendTheFirstPromptToStartThe") })
                 ] }),
-                (harnessSwitches.length > 0 || visibleTurns.length > 0 || optimisticTurn || activityNoteAnchors.leading.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsxs83("div", { className: "thread-graph-message-list", children: [
-                  activityNoteAnchors.leading.length > 0 ? /* @__PURE__ */ jsx94(
+                (harnessSwitches.length > 0 || visibleTurns.length > 0 || optimisticTurn || activityNoteAnchors.leading.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsxs84("div", { className: "thread-graph-message-list", children: [
+                  activityNoteAnchors.leading.length > 0 ? /* @__PURE__ */ jsx95(
                     ActivityNoteSection,
                     {
                       notes: activityNoteAnchors.leading,
@@ -30533,15 +30598,15 @@ function ThreadTimelineComponent({
                       onOpenLinkedThread: openLinkedThread
                     }
                   ) : null,
-                  harnessSwitches.filter((entry) => !entry.afterTurnId && startIndex === 0 && effectiveTotalTurnCount <= turns.length).map((entry) => /* @__PURE__ */ jsx94(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null }, describeModel: describeHandoffModel }, entry.id)),
-                  peerGroups.map(({ turn, index: visibleIndex, continuations }) => /* @__PURE__ */ jsxs83(
+                  harnessSwitches.filter((entry) => !entry.afterTurnId && startIndex === 0 && effectiveTotalTurnCount <= turns.length).map((entry) => /* @__PURE__ */ jsx95(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null }, describeModel: describeHandoffModel }, entry.id)),
+                  peerGroups.map(({ turn, index: visibleIndex, continuations }) => /* @__PURE__ */ jsxs84(
                     "div",
                     {
                       "data-timeline-turn": true,
                       "data-turn-id": turn.id,
                       "data-settled-turn": isTerminalTurnStatus2(turn.status) || void 0,
                       children: [
-                        (activityNoteAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                        (activityNoteAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                           ActivityNoteSection,
                           {
                             notes: activityNoteAnchors.beforeTurnId.get(turn.id) ?? [],
@@ -30549,7 +30614,7 @@ function ThreadTimelineComponent({
                             onOpenLinkedThread: openLinkedThread
                           }
                         ) : null,
-                        (requestEntryAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                        (requestEntryAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                           RequestEntrySection,
                           {
                             entries: requestEntryAnchors.beforeTurnId.get(turn.id) ?? [],
@@ -30557,13 +30622,13 @@ function ThreadTimelineComponent({
                             onRespondToRequest: onRespondToRequest ?? void 0
                           }
                         ) : null,
-                        !harnessSwitches.some((entry) => entry.afterTurnId === (visibleTurns[visibleIndex - 1]?.id ?? null)) && /* @__PURE__ */ jsx94(HarnessSwitchDivider, { describeModel: describeHandoffModel, turn, ...visibleTurns[visibleIndex - 1] ? { previous: visibleTurns[visibleIndex - 1] } : {} }),
-                        /* @__PURE__ */ jsx94(TranscriptAgentProvider, { agent: transcriptAgentFor(turn), children: peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations) }),
+                        !harnessSwitches.some((entry) => entry.afterTurnId === (visibleTurns[visibleIndex - 1]?.id ?? null)) && /* @__PURE__ */ jsx95(HarnessSwitchDivider, { describeModel: describeHandoffModel, turn, ...visibleTurns[visibleIndex - 1] ? { previous: visibleTurns[visibleIndex - 1] } : {} }),
+                        /* @__PURE__ */ jsx95(TranscriptAgentProvider, { agent: transcriptAgentFor(turn), children: peerWorkForTurn(turn) && !continuations.length ? renderPeerWork(turn) : renderWorkTurn(turn, visibleIndex, continuations) }),
                         renderDeliveries?.(turn.id),
-                        harnessSwitches.filter((entry) => entry.afterTurnId === turn.id || continuations.some((child) => child.id === entry.afterTurnId)).map((entry) => /* @__PURE__ */ jsx94(HarnessSwitchDivider, { entry, turn, describeModel: describeHandoffModel }, entry.id)),
-                        continuations.map((child) => /* @__PURE__ */ jsxs83("div", { children: [
+                        harnessSwitches.filter((entry) => entry.afterTurnId === turn.id || continuations.some((child) => child.id === entry.afterTurnId)).map((entry) => /* @__PURE__ */ jsx95(HarnessSwitchDivider, { entry, turn, describeModel: describeHandoffModel }, entry.id)),
+                        continuations.map((child) => /* @__PURE__ */ jsxs84("div", { children: [
                           renderDeliveries?.(child.id),
-                          (activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                          (activityNoteAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                             ActivityNoteSection,
                             {
                               notes: activityNoteAnchors.beforeTurnId.get(child.id) ?? [],
@@ -30571,7 +30636,7 @@ function ThreadTimelineComponent({
                               onOpenLinkedThread: openLinkedThread
                             }
                           ) : null,
-                          (requestEntryAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                          (requestEntryAnchors.beforeTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                             RequestEntrySection,
                             {
                               entries: requestEntryAnchors.beforeTurnId.get(child.id) ?? [],
@@ -30579,7 +30644,7 @@ function ThreadTimelineComponent({
                               onRespondToRequest: onRespondToRequest ?? void 0
                             }
                           ) : null,
-                          (requestEntryAnchors.pendingRequestsByTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                          (requestEntryAnchors.pendingRequestsByTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                             RequestEntrySectionForTurn,
                             {
                               notes: [],
@@ -30588,7 +30653,7 @@ function ThreadTimelineComponent({
                               onRespondToRequest: onRespondToRequest ?? void 0
                             }
                           ) : null,
-                          (activityNoteAnchors.afterTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                          (activityNoteAnchors.afterTurnId.get(child.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                             ActivityNoteSection,
                             {
                               notes: activityNoteAnchors.afterTurnId.get(child.id) ?? [],
@@ -30597,7 +30662,7 @@ function ThreadTimelineComponent({
                             }
                           ) : null
                         ] }, `peer-requests:${child.id}`)),
-                        (activityNoteAnchors.afterTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                        (activityNoteAnchors.afterTurnId.get(turn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                           ActivityNoteSection,
                           {
                             notes: activityNoteAnchors.afterTurnId.get(turn.id) ?? [],
@@ -30605,7 +30670,7 @@ function ThreadTimelineComponent({
                             onOpenLinkedThread: openLinkedThread
                           }
                         ) : null,
-                        requestEntryAnchors.notesByTurnId.get(turn.id)?.length || requestEntryAnchors.pendingRequestsByTurnId.get(turn.id)?.length ? /* @__PURE__ */ jsx94(
+                        requestEntryAnchors.notesByTurnId.get(turn.id)?.length || requestEntryAnchors.pendingRequestsByTurnId.get(turn.id)?.length ? /* @__PURE__ */ jsx95(
                           RequestEntrySectionForTurn,
                           {
                             notes: requestEntryAnchors.notesByTurnId.get(turn.id) ?? [],
@@ -30618,8 +30683,8 @@ function ThreadTimelineComponent({
                     },
                     `${effectiveStateKey ?? ""}:${turn.id}`
                   )),
-                  optimisticTurn && visibleTurns.every((turn) => turn.id !== optimisticTurn.id) && /* @__PURE__ */ jsxs83(Fragment37, { children: [
-                    (activityNoteAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                  optimisticTurn && visibleTurns.every((turn) => turn.id !== optimisticTurn.id) && /* @__PURE__ */ jsxs84(Fragment37, { children: [
+                    (activityNoteAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                       ActivityNoteSection,
                       {
                         notes: activityNoteAnchors.beforeTurnId.get(optimisticTurn.id) ?? [],
@@ -30627,7 +30692,7 @@ function ThreadTimelineComponent({
                         onOpenLinkedThread: openLinkedThread
                       }
                     ) : null,
-                    (requestEntryAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                    (requestEntryAnchors.beforeTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                       RequestEntrySection,
                       {
                         entries: requestEntryAnchors.beforeTurnId.get(optimisticTurn.id) ?? [],
@@ -30648,7 +30713,7 @@ function ThreadTimelineComponent({
                         forceActive: rowForceActive,
                         hasLiveActivity: rowHasLiveActivity
                       });
-                      return /* @__PURE__ */ jsx94(
+                      return /* @__PURE__ */ jsx95(
                         ThreadTurnRow,
                         {
                           threadId,
@@ -30675,7 +30740,7 @@ function ThreadTimelineComponent({
                         }
                       );
                     })(),
-                    (activityNoteAnchors.afterTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx94(
+                    (activityNoteAnchors.afterTurnId.get(optimisticTurn.id)?.length ?? 0) > 0 ? /* @__PURE__ */ jsx95(
                       ActivityNoteSection,
                       {
                         notes: activityNoteAnchors.afterTurnId.get(optimisticTurn.id) ?? [],
@@ -30685,8 +30750,8 @@ function ThreadTimelineComponent({
                     ) : null
                   ] })
                 ] }),
-                queuedSteers.length > 0 && /* @__PURE__ */ jsx94("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: queuedSteers.map((steer) => /* @__PURE__ */ jsxs83("div", { className: "space-y-1.5", children: [
-                  /* @__PURE__ */ jsx94(
+                queuedSteers.length > 0 && /* @__PURE__ */ jsx95("div", { className: "thread-graph-message-section space-y-3 px-3 py-4 sm:px-5", children: queuedSteers.map((steer) => /* @__PURE__ */ jsxs84("div", { className: "space-y-1.5", children: [
+                  /* @__PURE__ */ jsx95(
                     GraphChatCompactMessageItem,
                     {
                       threadId,
@@ -30702,7 +30767,7 @@ function ThreadTimelineComponent({
                       ...adapter ? { adapter } : {}
                     }
                   ),
-                  threadId && steer.canCancel && adapter?.cancelPendingSteer ? /* @__PURE__ */ jsx94("div", { className: "flex justify-end px-1", children: /* @__PURE__ */ jsx94(
+                  threadId && steer.canCancel && adapter?.cancelPendingSteer ? /* @__PURE__ */ jsx95("div", { className: "flex justify-end px-1", children: /* @__PURE__ */ jsx95(
                     "button",
                     {
                       type: "button",
@@ -30722,7 +30787,7 @@ function ThreadTimelineComponent({
                     }
                   ) }) : null
                 ] }, steer.id)) }),
-                (requestEntryAnchors.trailing.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsx94(
+                (requestEntryAnchors.trailing.length > 0 || activityNoteAnchors.trailing.length > 0) && /* @__PURE__ */ jsx95(
                   ActivityRequestEntrySection,
                   {
                     entries: [
@@ -30740,7 +30805,7 @@ function ThreadTimelineComponent({
                     onOpenLinkedThread: openLinkedThread
                   }
                 ),
-                ephemeralUserNote && /* @__PURE__ */ jsx94("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: /* @__PURE__ */ jsx94(
+                ephemeralUserNote && /* @__PURE__ */ jsx95("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: /* @__PURE__ */ jsx95(
                   GraphChatCompactMessageItem,
                   {
                     threadId,
@@ -30753,7 +30818,7 @@ function ThreadTimelineComponent({
                     onBeforeMessageResize: preserveScrollPositionForResize
                   }
                 ) }),
-                unattachedLiveTurn && unattachedLiveItems && unattachedLiveItems.length > 0 && /* @__PURE__ */ jsx94(
+                unattachedLiveTurn && unattachedLiveItems && unattachedLiveItems.length > 0 && /* @__PURE__ */ jsx95(
                   ThreadTurnRow,
                   {
                     threadId,
@@ -30783,7 +30848,7 @@ function ThreadTimelineComponent({
                     scrollRootRef: scrollContainerRef
                   }
                 ),
-                liveOutput && !liveOutputAttachedToVisibleTurn && !liveOutputAttachedToOptimisticTurn && !hasStructuredLiveItems && /* @__PURE__ */ jsx94("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: unattachedLiveHookPromptItem ? /* @__PURE__ */ jsx94(
+                liveOutput && !liveOutputAttachedToVisibleTurn && !liveOutputAttachedToOptimisticTurn && !hasStructuredLiveItems && /* @__PURE__ */ jsx95("div", { className: "thread-graph-message-section px-3 py-2.5 sm:px-5", children: unattachedLiveHookPromptItem ? /* @__PURE__ */ jsx95(
                   HistoryItemRow,
                   {
                     threadId,
@@ -30797,7 +30862,7 @@ function ThreadTimelineComponent({
                     ...onSelectArtifact ? { onSelectArtifact } : {},
                     ...adapter ? { adapter } : {}
                   }
-                ) : /* @__PURE__ */ jsx94(
+                ) : /* @__PURE__ */ jsx95(
                   GraphChatCompactMessageItem,
                   {
                     threadId,
@@ -30813,7 +30878,7 @@ function ThreadTimelineComponent({
                   }
                 ) }),
                 unassignedDeliveries,
-                /* @__PURE__ */ jsx94(
+                /* @__PURE__ */ jsx95(
                   "div",
                   {
                     ref: tailSentinelRef,
@@ -30827,7 +30892,7 @@ function ThreadTimelineComponent({
         }
       )
     ] }),
-    /* @__PURE__ */ jsx94(
+    /* @__PURE__ */ jsx95(
       LongTextDialog,
       {
         open: expandedText !== null,
@@ -32353,7 +32418,7 @@ function useShellSocketLifecycle({
 
 // src/components/shell/TerminalMenu.tsx
 import { useEffect as useEffect54, useLayoutEffect as useLayoutEffect25, useRef as useRef59, useState as useState75 } from "react";
-import { jsx as jsx95 } from "react/jsx-runtime";
+import { jsx as jsx96 } from "react/jsx-runtime";
 function TerminalMenu({
   anchor,
   label,
@@ -32395,7 +32460,7 @@ function TerminalMenu({
       document.removeEventListener("keydown", escape, true);
     };
   }, []);
-  return /* @__PURE__ */ jsx95(
+  return /* @__PURE__ */ jsx96(
     "div",
     {
       ref,
@@ -32418,7 +32483,7 @@ function TerminalMenu({
 
 // src/components/shell/TerminalSelection.tsx
 import { useEffect as useEffect55, useLayoutEffect as useLayoutEffect26, useMemo as useMemo16, useRef as useRef60, useState as useState76 } from "react";
-import { jsx as jsx96, jsxs as jsxs84 } from "react/jsx-runtime";
+import { jsx as jsx97, jsxs as jsxs85 } from "react/jsx-runtime";
 function bufferText(terminal) {
   const buffer = terminal.buffer.active;
   const lines = [];
@@ -32475,7 +32540,7 @@ function TerminalSelection({ terminal, host, point, onCopy, onClose }) {
     selection?.removeAllRanges();
     selection?.addRange(range);
   };
-  return /* @__PURE__ */ jsxs84(
+  return /* @__PURE__ */ jsxs85(
     "div",
     {
       className: "terminal-selection",
@@ -32488,10 +32553,10 @@ function TerminalSelection({ terminal, host, point, onCopy, onClose }) {
         }
       },
       children: [
-        /* @__PURE__ */ jsxs84("div", { className: "terminal-selection-bar", children: [
-          /* @__PURE__ */ jsx96("span", { children: translate("files.terminalSelectHint") }),
-          /* @__PURE__ */ jsx96("button", { type: "button", onMouseDown: (event) => event.preventDefault(), onClick: selectAll, children: translate("files.terminalSelectAll") }),
-          /* @__PURE__ */ jsx96(
+        /* @__PURE__ */ jsxs85("div", { className: "terminal-selection-bar", children: [
+          /* @__PURE__ */ jsx97("span", { children: translate("files.terminalSelectHint") }),
+          /* @__PURE__ */ jsx97("button", { type: "button", onMouseDown: (event) => event.preventDefault(), onClick: selectAll, children: translate("files.terminalSelectAll") }),
+          /* @__PURE__ */ jsx97(
             "button",
             {
               type: "button",
@@ -32505,15 +32570,15 @@ function TerminalSelection({ terminal, host, point, onCopy, onClose }) {
               children: translate("files.terminalCopy")
             }
           ),
-          /* @__PURE__ */ jsx96("button", { type: "button", className: "is-primary", onClick: onClose, children: translate("files.terminalSelectDone") })
+          /* @__PURE__ */ jsx97("button", { type: "button", className: "is-primary", onClick: onClose, children: translate("files.terminalSelectDone") })
         ] }),
-        /* @__PURE__ */ jsx96(
+        /* @__PURE__ */ jsx97(
           "div",
           {
             ref: body,
             className: "terminal-selection-text",
             style: metrics ? { lineHeight: `${metrics.rowHeight}px`, paddingTop: metrics.top, paddingLeft: metrics.left } : void 0,
-            children: lines.map((line, index) => /* @__PURE__ */ jsx96("div", { children: line || "\xA0" }, index))
+            children: lines.map((line, index) => /* @__PURE__ */ jsx97("div", { children: line || "\xA0" }, index))
           }
         )
       ]
@@ -32655,7 +32720,7 @@ async function activateTerminalLink(_event, uri) {
 }
 
 // src/components/shell/ShellPane.tsx
-import { jsx as jsx97, jsxs as jsxs85 } from "react/jsx-runtime";
+import { jsx as jsx98, jsxs as jsxs86 } from "react/jsx-runtime";
 var LONG_PRESS_MS = 550;
 var SHELL_RESIZE_SETTLE_MS = 160;
 function refValue2(ref) {
@@ -33482,14 +33547,14 @@ var ShellPane = forwardRef(
         workspacePathMissing
       ]
     );
-    return /* @__PURE__ */ jsxs85(
+    return /* @__PURE__ */ jsxs86(
       "div",
       {
         className: `shell-pane relative min-h-0 flex-1 overflow-hidden ${isActive ? "shell-pane-active" : ""}`,
         onPointerDown: onActivate,
         "data-pane-id": paneId,
         children: [
-          /* @__PURE__ */ jsx97(
+          /* @__PURE__ */ jsx98(
             "div",
             {
               ref: setTerminalHostNode,
@@ -33500,7 +33565,7 @@ var ShellPane = forwardRef(
               }
             }
           ),
-          selecting && terminalRef.current && /* @__PURE__ */ jsx97(
+          selecting && terminalRef.current && /* @__PURE__ */ jsx98(
             TerminalSelection,
             {
               terminal: terminalRef.current,
@@ -33510,23 +33575,23 @@ var ShellPane = forwardRef(
               onClose: () => setSelecting(null)
             }
           ),
-          menu && /* @__PURE__ */ jsx97(TerminalMenu, { anchor: menu, label: translate("files.terminalMenu"), onClose: () => setMenu(null), children: [
-            ["copy", translate("files.terminalCopy"), /* @__PURE__ */ jsx97(Copy2, { size: 15 }, "i"), () => {
+          menu && /* @__PURE__ */ jsx98(TerminalMenu, { anchor: menu, label: translate("files.terminalMenu"), onClose: () => setMenu(null), children: [
+            ["copy", translate("files.terminalCopy"), /* @__PURE__ */ jsx98(Copy2, { size: 15 }, "i"), () => {
               copySelection();
             }, !terminalRef.current?.hasSelection()],
-            ["paste", translate("files.terminalPaste"), /* @__PURE__ */ jsx97(ClipboardPaste, { size: 15 }, "i"), () => {
+            ["paste", translate("files.terminalPaste"), /* @__PURE__ */ jsx98(ClipboardPaste, { size: 15 }, "i"), () => {
               void pasteFromClipboard();
             }, false],
-            ["select-all", translate("files.terminalSelectAll"), /* @__PURE__ */ jsx97(TextSelect, { size: 15 }, "i"), () => {
+            ["select-all", translate("files.terminalSelectAll"), /* @__PURE__ */ jsx98(TextSelect, { size: 15 }, "i"), () => {
               terminalRef.current?.selectAll();
             }, false],
-            ["last-output", translate("files.terminalCopyLastOutput"), /* @__PURE__ */ jsx97(ListChecks2, { size: 15 }, "i"), () => {
+            ["last-output", translate("files.terminalCopyLastOutput"), /* @__PURE__ */ jsx98(ListChecks2, { size: 15 }, "i"), () => {
               void copyFeedback(lastCommandOutputRef.current.trim() || getVisibleTerminalText(terminalHostNode));
             }, false],
-            ["clear", translate("files.terminalClear"), /* @__PURE__ */ jsx97(Eraser, { size: 15 }, "i"), () => {
+            ["clear", translate("files.terminalClear"), /* @__PURE__ */ jsx98(Eraser, { size: 15 }, "i"), () => {
               sendShellClear();
             }, false]
-          ].map(([key, label, icon, run, disabled]) => /* @__PURE__ */ jsxs85(
+          ].map(([key, label, icon, run, disabled]) => /* @__PURE__ */ jsxs86(
             "button",
             {
               type: "button",
@@ -33540,25 +33605,25 @@ var ShellPane = forwardRef(
               },
               children: [
                 icon,
-                /* @__PURE__ */ jsx97("span", { children: label })
+                /* @__PURE__ */ jsx98("span", { children: label })
               ]
             },
             key
           )) }),
-          pendingPaste !== null && /* @__PURE__ */ jsxs85("div", { className: "terminal-paste-confirm", role: "alertdialog", "aria-label": translate("files.terminalPaste"), children: [
-            /* @__PURE__ */ jsx97("span", { children: translate("files.terminalPasteConfirm", { count: pastedLineCount(pendingPaste) }) }),
-            /* @__PURE__ */ jsx97("button", { type: "button", onClick: () => {
+          pendingPaste !== null && /* @__PURE__ */ jsxs86("div", { className: "terminal-paste-confirm", role: "alertdialog", "aria-label": translate("files.terminalPaste"), children: [
+            /* @__PURE__ */ jsx98("span", { children: translate("files.terminalPasteConfirm", { count: pastedLineCount(pendingPaste) }) }),
+            /* @__PURE__ */ jsx98("button", { type: "button", onClick: () => {
               setPendingPaste(null);
               terminalRef.current?.focus();
             }, children: translate("files.cancel") }),
-            /* @__PURE__ */ jsx97("button", { type: "button", className: "is-primary", autoFocus: true, onClick: () => {
+            /* @__PURE__ */ jsx98("button", { type: "button", className: "is-primary", autoFocus: true, onClick: () => {
               const terminal = terminalRef.current;
               setPendingPaste(null);
               terminal?.paste(pendingPaste);
               terminal?.focus();
             }, children: translate("files.terminalPasteAnyway") })
           ] }),
-          pasteField && /* @__PURE__ */ jsx97(TerminalPasteField, { onSend: (text) => {
+          pasteField && /* @__PURE__ */ jsx98(TerminalPasteField, { onSend: (text) => {
             setPasteField(false);
             pasteText(text);
           }, onCancel: () => setPasteField(false) })
@@ -33570,11 +33635,11 @@ var ShellPane = forwardRef(
 function TerminalPasteField({ onSend, onCancel }) {
   useI18n();
   const [text, setText] = useState77("");
-  return /* @__PURE__ */ jsxs85("form", { className: "terminal-paste-field", onSubmit: (event) => {
+  return /* @__PURE__ */ jsxs86("form", { className: "terminal-paste-field", onSubmit: (event) => {
     event.preventDefault();
     if (text) onSend(text);
   }, children: [
-    /* @__PURE__ */ jsx97(
+    /* @__PURE__ */ jsx98(
       "textarea",
       {
         autoFocus: true,
@@ -33588,16 +33653,16 @@ function TerminalPasteField({ onSend, onCancel }) {
         }
       }
     ),
-    /* @__PURE__ */ jsxs85("div", { children: [
-      /* @__PURE__ */ jsx97("button", { type: "button", onClick: onCancel, children: translate("files.cancel") }),
-      /* @__PURE__ */ jsx97("button", { type: "submit", className: "is-primary", disabled: !text, children: translate("files.terminalPasteSend") })
+    /* @__PURE__ */ jsxs86("div", { children: [
+      /* @__PURE__ */ jsx98("button", { type: "button", onClick: onCancel, children: translate("files.cancel") }),
+      /* @__PURE__ */ jsx98("button", { type: "submit", className: "is-primary", disabled: !text, children: translate("files.terminalPasteSend") })
     ] })
   ] });
 }
 
 // src/components/shell/ShellTouchControls.tsx
 import { ArrowDown as ArrowDown3, ArrowLeft as ArrowLeft4, ArrowRight as ArrowRight2, ArrowUp as ArrowUp2, ClipboardPaste as ClipboardPaste2, TextSelect as TextSelect2 } from "lucide-react";
-import { jsx as jsx98, jsxs as jsxs86 } from "react/jsx-runtime";
+import { jsx as jsx99, jsxs as jsxs87 } from "react/jsx-runtime";
 function ShellTouchControls({ enabled, ctrl, onCtrl, onInput, onFocus, onPaste, onSelect }) {
   useI18n();
   const keys = [
@@ -33609,20 +33674,20 @@ function ShellTouchControls({ enabled, ctrl, onCtrl, onInput, onFocus, onPaste, 
     ["\u2192", "\x1B[C"]
   ];
   const icons2 = { "\u2191": ArrowUp2, "\u2193": ArrowDown3, "\u2190": ArrowLeft4, "\u2192": ArrowRight2 };
-  return /* @__PURE__ */ jsxs86("div", { className: "shell-touch-controls", role: "toolbar", "aria-label": translate("files.terminalControls"), children: [
-    /* @__PURE__ */ jsx98("button", { type: "button", "aria-label": translate("files.controlModifier"), "aria-pressed": ctrl, disabled: !enabled, onPointerDown: (e) => e.preventDefault(), onClick: () => {
+  return /* @__PURE__ */ jsxs87("div", { className: "shell-touch-controls", role: "toolbar", "aria-label": translate("files.terminalControls"), children: [
+    /* @__PURE__ */ jsx99("button", { type: "button", "aria-label": translate("files.controlModifier"), "aria-pressed": ctrl, disabled: !enabled, onPointerDown: (e) => e.preventDefault(), onClick: () => {
       onCtrl();
       onFocus();
     }, children: "Ctrl" }),
     keys.map(([label, data]) => {
       const Icon = icons2[label];
-      return /* @__PURE__ */ jsx98("button", { type: "button", "aria-label": translate("files.terminal", { value1: label }), disabled: !enabled, onPointerDown: (e) => e.preventDefault(), onClick: () => {
+      return /* @__PURE__ */ jsx99("button", { type: "button", "aria-label": translate("files.terminal", { value1: label }), disabled: !enabled, onPointerDown: (e) => e.preventDefault(), onClick: () => {
         onInput(data);
         onFocus();
-      }, children: Icon ? /* @__PURE__ */ jsx98(Icon, { size: 17 }) : label }, label);
+      }, children: Icon ? /* @__PURE__ */ jsx99(Icon, { size: 17 }) : label }, label);
     }),
-    onPaste && /* @__PURE__ */ jsx98("button", { type: "button", className: "shell-touch-clipboard", "aria-label": translate("files.terminalPaste"), title: translate("files.terminalPaste"), disabled: !enabled, onClick: onPaste, children: /* @__PURE__ */ jsx98(ClipboardPaste2, { size: 17 }) }),
-    onSelect && /* @__PURE__ */ jsx98("button", { type: "button", "aria-label": translate("files.terminalSelectText"), title: translate("files.terminalSelectText"), onMouseDown: (e) => e.preventDefault(), onClick: onSelect, children: /* @__PURE__ */ jsx98(TextSelect2, { size: 17 }) })
+    onPaste && /* @__PURE__ */ jsx99("button", { type: "button", className: "shell-touch-clipboard", "aria-label": translate("files.terminalPaste"), title: translate("files.terminalPaste"), disabled: !enabled, onClick: onPaste, children: /* @__PURE__ */ jsx99(ClipboardPaste2, { size: 17 }) }),
+    onSelect && /* @__PURE__ */ jsx99("button", { type: "button", "aria-label": translate("files.terminalSelectText"), title: translate("files.terminalSelectText"), onMouseDown: (e) => e.preventDefault(), onClick: onSelect, children: /* @__PURE__ */ jsx99(TextSelect2, { size: 17 }) })
   ] });
 }
 
@@ -33635,7 +33700,7 @@ import { createPortal as createPortal8 } from "react-dom";
 // src/components/shell/TerminalTabs.tsx
 import { SquareSplitHorizontal, SquareTerminal as SquareTerminal2, Trash2 as Trash24 } from "lucide-react";
 import { useRef as useRef62 } from "react";
-import { jsx as jsx99, jsxs as jsxs87 } from "react/jsx-runtime";
+import { jsx as jsx100, jsxs as jsxs88 } from "react/jsx-runtime";
 var TERMINAL_TABS_NARROW = 46;
 var TERMINAL_TABS_DEFAULT = 148;
 var TERMINAL_TABS_MAX = 500;
@@ -33646,7 +33711,7 @@ function splitPrefix(index, count) {
 }
 function TerminalStatusDot({ status: status3 }) {
   const label = status3 === "connected" ? translate("workbench.terminalStatusConnected") : status3 === "connecting" ? translate("workbench.terminalConnecting") : status3 === "running" ? statusLabel2("running") : translate("workbench.terminalDisconnected");
-  return /* @__PURE__ */ jsx99("span", { className: "terminal-status-dot", "data-status": status3, role: "img", "aria-label": label, title: label });
+  return /* @__PURE__ */ jsx100("span", { className: "terminal-status-dot", "data-status": status3, role: "img", "aria-label": label, title: label });
 }
 function TerminalTabs({
   layout,
@@ -33675,7 +33740,7 @@ function TerminalTabs({
     onSelect(next);
     list.current?.querySelector(`[data-shell-id="${next}"]`)?.focus();
   };
-  return /* @__PURE__ */ jsx99(
+  return /* @__PURE__ */ jsx100(
     "div",
     {
       ref: list,
@@ -33690,7 +33755,7 @@ function TerminalTabs({
         const active = layout.activeShellId === id;
         const prefix = splitPrefix(index, group.shellIds.length);
         const accessibleName = group.shellIds.length > 1 ? translate("workbench.terminalSplitPosition", { value1: entry.label, value2: index + 1, value3: group.shellIds.length }) : entry.label;
-        return /* @__PURE__ */ jsxs87(
+        return /* @__PURE__ */ jsxs88(
           "div",
           {
             role: "tab",
@@ -33728,12 +33793,12 @@ ${entry.detail}`,
               }
             },
             children: [
-              prefix && /* @__PURE__ */ jsx99("span", { className: "terminal-tab-prefix", "aria-hidden": "true", children: prefix }),
-              /* @__PURE__ */ jsx99(SquareTerminal2, { size: 14, className: "terminal-tab-icon", "aria-hidden": "true" }),
-              hasText && (renamingId === id ? /* @__PURE__ */ jsx99("form", { className: "terminal-tab-rename", onSubmit: (event) => {
+              prefix && /* @__PURE__ */ jsx100("span", { className: "terminal-tab-prefix", "aria-hidden": "true", children: prefix }),
+              /* @__PURE__ */ jsx100(SquareTerminal2, { size: 14, className: "terminal-tab-icon", "aria-hidden": "true" }),
+              hasText && (renamingId === id ? /* @__PURE__ */ jsx100("form", { className: "terminal-tab-rename", onSubmit: (event) => {
                 event.preventDefault();
                 onSubmitRename();
-              }, children: /* @__PURE__ */ jsx99(
+              }, children: /* @__PURE__ */ jsx100(
                 "input",
                 {
                   "aria-label": translate("workbench.terminalName"),
@@ -33750,10 +33815,10 @@ ${entry.detail}`,
                     }
                   }
                 }
-              ) }) : /* @__PURE__ */ jsx99("span", { className: "terminal-tab-label", children: entry.label })),
-              /* @__PURE__ */ jsx99(TerminalStatusDot, { status: entry.status }),
-              hasText && renamingId !== id && /* @__PURE__ */ jsxs87("span", { className: "terminal-tab-actions", children: [
-                canSplit(id) && /* @__PURE__ */ jsx99(
+              ) }) : /* @__PURE__ */ jsx100("span", { className: "terminal-tab-label", children: entry.label })),
+              /* @__PURE__ */ jsx100(TerminalStatusDot, { status: entry.status }),
+              hasText && renamingId !== id && /* @__PURE__ */ jsxs88("span", { className: "terminal-tab-actions", children: [
+                canSplit(id) && /* @__PURE__ */ jsx100(
                   "button",
                   {
                     type: "button",
@@ -33765,10 +33830,10 @@ ${entry.detail}`,
                       event.stopPropagation();
                       onSplit(id);
                     },
-                    children: /* @__PURE__ */ jsx99(SquareSplitHorizontal, { size: 14 })
+                    children: /* @__PURE__ */ jsx100(SquareSplitHorizontal, { size: 14 })
                   }
                 ),
-                /* @__PURE__ */ jsx99(
+                /* @__PURE__ */ jsx100(
                   "button",
                   {
                     type: "button",
@@ -33781,7 +33846,7 @@ ${entry.detail}`,
                       event.stopPropagation();
                       onKill(id);
                     },
-                    children: /* @__PURE__ */ jsx99(Trash24, { size: 14 })
+                    children: /* @__PURE__ */ jsx100(Trash24, { size: 14 })
                   }
                 )
               ] })
@@ -33795,7 +33860,7 @@ ${entry.detail}`,
 }
 
 // src/components/shell/TerminalDetailsDialog.tsx
-import { jsx as jsx100, jsxs as jsxs88 } from "react/jsx-runtime";
+import { jsx as jsx101, jsxs as jsxs89 } from "react/jsx-runtime";
 function statusTextFor(status3) {
   if (status3 === "connected") return translate("workbench.terminalStatusConnected");
   if (status3 === "connecting") return translate("workbench.terminalConnecting");
@@ -33850,13 +33915,13 @@ function TerminalDetailsDialog({
   const replayValue = diagnostics.replayBytes !== null ? `${formatByteCount(diagnostics.replayBytes)} / 256 KiB` : translate("workbench.terminalDetailsUnavailable");
   const laggedValue = diagnostics.laggedChunks !== null ? translate("workbench.terminalDetailsChunks", { count: diagnostics.laggedChunks }) : translate("workbench.terminalDetailsUnavailable");
   return createPortal8(
-    /* @__PURE__ */ jsx100(DialogPrimitive.Root, { open, modal: false, children: /* @__PURE__ */ jsxs88(
+    /* @__PURE__ */ jsx101(DialogPrimitive.Root, { open, modal: false, children: /* @__PURE__ */ jsxs89(
       "div",
       {
         className: "terminal-details-backdrop",
         "data-testid": "terminal-details-dialog",
         children: [
-          /* @__PURE__ */ jsx100(
+          /* @__PURE__ */ jsx101(
             "button",
             {
               type: "button",
@@ -33866,7 +33931,7 @@ function TerminalDetailsDialog({
               className: "terminal-details-scrim"
             }
           ),
-          /* @__PURE__ */ jsx100(
+          /* @__PURE__ */ jsx101(
             DialogPrimitive.Content,
             {
               asChild: true,
@@ -33882,7 +33947,7 @@ function TerminalDetailsDialog({
               onFocusOutside: (event) => event.preventDefault(),
               onInteractOutside: (event) => event.preventDefault(),
               onEscapeKeyDown: (event) => event.preventDefault(),
-              children: /* @__PURE__ */ jsxs88(
+              children: /* @__PURE__ */ jsxs89(
                 "div",
                 {
                   ref: windowRef,
@@ -33891,43 +33956,43 @@ function TerminalDetailsDialog({
                   "aria-label": translate("workbench.terminalDetailsTitle"),
                   className: "terminal-details-window",
                   children: [
-                    /* @__PURE__ */ jsxs88("div", { className: "terminal-details-header", children: [
-                      /* @__PURE__ */ jsxs88("div", { className: "terminal-details-heading", children: [
-                        /* @__PURE__ */ jsx100(DialogPrimitive.Title, { asChild: true, children: /* @__PURE__ */ jsx100("h2", { className: "terminal-details-title", children: translate("workbench.terminalDetailsTitle") }) }),
-                        /* @__PURE__ */ jsx100(DialogPrimitive.Description, { asChild: true, children: /* @__PURE__ */ jsx100("p", { className: "terminal-details-subtitle", children: label }) })
+                    /* @__PURE__ */ jsxs89("div", { className: "terminal-details-header", children: [
+                      /* @__PURE__ */ jsxs89("div", { className: "terminal-details-heading", children: [
+                        /* @__PURE__ */ jsx101(DialogPrimitive.Title, { asChild: true, children: /* @__PURE__ */ jsx101("h2", { className: "terminal-details-title", children: translate("workbench.terminalDetailsTitle") }) }),
+                        /* @__PURE__ */ jsx101(DialogPrimitive.Description, { asChild: true, children: /* @__PURE__ */ jsx101("p", { className: "terminal-details-subtitle", children: label }) })
                       ] }),
-                      /* @__PURE__ */ jsx100(
+                      /* @__PURE__ */ jsx101(
                         "button",
                         {
                           type: "button",
                           "aria-label": translate("workbench.closeDialog"),
                           onClick: onClose,
                           className: "terminal-details-close",
-                          children: /* @__PURE__ */ jsx100(X15, { size: 16, "aria-hidden": "true" })
+                          children: /* @__PURE__ */ jsx101(X15, { size: 16, "aria-hidden": "true" })
                         }
                       )
                     ] }),
-                    /* @__PURE__ */ jsxs88("dl", { className: "terminal-details-meta", children: [
-                      /* @__PURE__ */ jsxs88("div", { className: "terminal-details-row", children: [
-                        /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsStatus") }),
-                        /* @__PURE__ */ jsxs88("dd", { className: "terminal-details-status", children: [
-                          /* @__PURE__ */ jsx100(TerminalStatusDot, { status: status3 }),
-                          /* @__PURE__ */ jsx100("span", { children: statusText })
+                    /* @__PURE__ */ jsxs89("dl", { className: "terminal-details-meta", children: [
+                      /* @__PURE__ */ jsxs89("div", { className: "terminal-details-row", children: [
+                        /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsStatus") }),
+                        /* @__PURE__ */ jsxs89("dd", { className: "terminal-details-status", children: [
+                          /* @__PURE__ */ jsx101(TerminalStatusDot, { status: status3 }),
+                          /* @__PURE__ */ jsx101("span", { children: statusText })
                         ] })
                       ] }),
-                      /* @__PURE__ */ jsxs88("div", { className: "terminal-details-row", children: [
-                        /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsSize") }),
-                        /* @__PURE__ */ jsx100("dd", { className: "terminal-details-num", children: sizeText })
+                      /* @__PURE__ */ jsxs89("div", { className: "terminal-details-row", children: [
+                        /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsSize") }),
+                        /* @__PURE__ */ jsx101("dd", { className: "terminal-details-num", children: sizeText })
                       ] }),
-                      /* @__PURE__ */ jsxs88("div", { className: "terminal-details-row is-stacked", children: [
-                        /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsCwd") }),
-                        /* @__PURE__ */ jsx100("dd", { children: /* @__PURE__ */ jsx100(PathChip, { path: shell.cwd, className: "terminal-details-path" }) })
+                      /* @__PURE__ */ jsxs89("div", { className: "terminal-details-row is-stacked", children: [
+                        /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsCwd") }),
+                        /* @__PURE__ */ jsx101("dd", { children: /* @__PURE__ */ jsx101(PathChip, { path: shell.cwd, className: "terminal-details-path" }) })
                       ] }),
-                      /* @__PURE__ */ jsxs88("div", { className: "terminal-details-row is-stacked", children: [
-                        /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsShellId") }),
-                        /* @__PURE__ */ jsxs88("dd", { className: "terminal-details-id", children: [
-                          /* @__PURE__ */ jsx100("code", { children: shell.id }),
-                          /* @__PURE__ */ jsx100(
+                      /* @__PURE__ */ jsxs89("div", { className: "terminal-details-row is-stacked", children: [
+                        /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsShellId") }),
+                        /* @__PURE__ */ jsxs89("dd", { className: "terminal-details-id", children: [
+                          /* @__PURE__ */ jsx101("code", { children: shell.id }),
+                          /* @__PURE__ */ jsx101(
                             CopyButton,
                             {
                               value: shell.id,
@@ -33937,10 +34002,10 @@ function TerminalDetailsDialog({
                         ] })
                       ] })
                     ] }),
-                    /* @__PURE__ */ jsxs88("section", { className: "terminal-details-counters", children: [
-                      /* @__PURE__ */ jsxs88("div", { className: "terminal-details-section-head", children: [
-                        /* @__PURE__ */ jsx100("h3", { children: translate("workbench.terminalDetailsOutputHeading") }),
-                        /* @__PURE__ */ jsx100(
+                    /* @__PURE__ */ jsxs89("section", { className: "terminal-details-counters", children: [
+                      /* @__PURE__ */ jsxs89("div", { className: "terminal-details-section-head", children: [
+                        /* @__PURE__ */ jsx101("h3", { children: translate("workbench.terminalDetailsOutputHeading") }),
+                        /* @__PURE__ */ jsx101(
                           CopyButton,
                           {
                             value: () => formatShellDiagnosticsReport({
@@ -33953,59 +34018,59 @@ function TerminalDetailsDialog({
                           }
                         )
                       ] }),
-                      /* @__PURE__ */ jsxs88("dl", { className: "terminal-details-list", children: [
-                        /* @__PURE__ */ jsxs88("div", { className: "terminal-details-metric", children: [
-                          /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsPtyRead") }),
-                          /* @__PURE__ */ jsxs88("dd", { "data-testid": "terminal-details-pty-bytes", children: [
-                            /* @__PURE__ */ jsx100("span", { className: "terminal-details-num", children: ptyValue }),
-                            ptySub && /* @__PURE__ */ jsx100("small", { children: ptySub })
+                      /* @__PURE__ */ jsxs89("dl", { className: "terminal-details-list", children: [
+                        /* @__PURE__ */ jsxs89("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsPtyRead") }),
+                          /* @__PURE__ */ jsxs89("dd", { "data-testid": "terminal-details-pty-bytes", children: [
+                            /* @__PURE__ */ jsx101("span", { className: "terminal-details-num", children: ptyValue }),
+                            ptySub && /* @__PURE__ */ jsx101("small", { children: ptySub })
                           ] })
                         ] }),
-                        /* @__PURE__ */ jsxs88("div", { className: "terminal-details-metric", children: [
-                          /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsDelivered") }),
-                          /* @__PURE__ */ jsxs88("dd", { "data-testid": "terminal-details-delivered-bytes", children: [
-                            /* @__PURE__ */ jsx100("span", { className: "terminal-details-num", children: deliveredValue }),
-                            /* @__PURE__ */ jsx100("small", { children: deliveredSub })
+                        /* @__PURE__ */ jsxs89("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsDelivered") }),
+                          /* @__PURE__ */ jsxs89("dd", { "data-testid": "terminal-details-delivered-bytes", children: [
+                            /* @__PURE__ */ jsx101("span", { className: "terminal-details-num", children: deliveredValue }),
+                            /* @__PURE__ */ jsx101("small", { children: deliveredSub })
                           ] })
                         ] }),
-                        /* @__PURE__ */ jsxs88("div", { className: "terminal-details-metric", children: [
-                          /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsReplayBuffer") }),
-                          /* @__PURE__ */ jsxs88("dd", { "data-testid": "terminal-details-replay-bytes", children: [
-                            /* @__PURE__ */ jsx100("span", { className: "terminal-details-num", children: replayValue }),
-                            diagnostics.replayTrimmed && /* @__PURE__ */ jsx100("small", { children: translate("workbench.terminalDetailsTrimmed") })
+                        /* @__PURE__ */ jsxs89("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsReplayBuffer") }),
+                          /* @__PURE__ */ jsxs89("dd", { "data-testid": "terminal-details-replay-bytes", children: [
+                            /* @__PURE__ */ jsx101("span", { className: "terminal-details-num", children: replayValue }),
+                            diagnostics.replayTrimmed && /* @__PURE__ */ jsx101("small", { children: translate("workbench.terminalDetailsTrimmed") })
                           ] })
                         ] }),
-                        /* @__PURE__ */ jsxs88("div", { className: "terminal-details-metric", children: [
-                          /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsLagged") }),
-                          /* @__PURE__ */ jsx100(
+                        /* @__PURE__ */ jsxs89("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsLagged") }),
+                          /* @__PURE__ */ jsx101(
                             "dd",
                             {
                               "data-testid": "terminal-details-lagged-chunks",
                               "data-warn": diagnostics.laggedChunks && diagnostics.laggedChunks > 0 ? "true" : void 0,
-                              children: /* @__PURE__ */ jsx100("span", { className: "terminal-details-num", children: laggedValue })
+                              children: /* @__PURE__ */ jsx101("span", { className: "terminal-details-num", children: laggedValue })
                             }
                           )
                         ] }),
-                        /* @__PURE__ */ jsxs88("div", { className: "terminal-details-metric", children: [
-                          /* @__PURE__ */ jsx100("dt", { children: translate("workbench.terminalDetailsAttachments") }),
-                          /* @__PURE__ */ jsx100("dd", { "data-testid": "terminal-details-attachments", children: /* @__PURE__ */ jsx100("span", { className: "terminal-details-num", children: diagnostics.attachCount }) })
+                        /* @__PURE__ */ jsxs89("div", { className: "terminal-details-metric", children: [
+                          /* @__PURE__ */ jsx101("dt", { children: translate("workbench.terminalDetailsAttachments") }),
+                          /* @__PURE__ */ jsx101("dd", { "data-testid": "terminal-details-attachments", children: /* @__PURE__ */ jsx101("span", { className: "terminal-details-num", children: diagnostics.attachCount }) })
                         ] })
                       ] })
                     ] }),
-                    /* @__PURE__ */ jsxs88("div", { className: "terminal-details-footer", children: [
-                      /* @__PURE__ */ jsxs88(
+                    /* @__PURE__ */ jsxs89("div", { className: "terminal-details-footer", children: [
+                      /* @__PURE__ */ jsxs89(
                         "button",
                         {
                           type: "button",
                           className: "terminal-details-action",
                           onClick: onReconnect,
                           children: [
-                            /* @__PURE__ */ jsx100(RotateCw, { size: 14, "aria-hidden": "true" }),
-                            /* @__PURE__ */ jsx100("span", { children: translate("workbench.terminalReconnect") })
+                            /* @__PURE__ */ jsx101(RotateCw, { size: 14, "aria-hidden": "true" }),
+                            /* @__PURE__ */ jsx101("span", { children: translate("workbench.terminalReconnect") })
                           ]
                         }
                       ),
-                      /* @__PURE__ */ jsx100(
+                      /* @__PURE__ */ jsx101(
                         "button",
                         {
                           type: "button",
@@ -34133,7 +34198,7 @@ function saveTerminalLayout(key, layout) {
 }
 
 // src/components/ThreadShellPanel.tsx
-import { Fragment as Fragment38, jsx as jsx101, jsxs as jsxs89 } from "react/jsx-runtime";
+import { Fragment as Fragment38, jsx as jsx102, jsxs as jsxs90 } from "react/jsx-runtime";
 var TABS_WIDTH_KEY = "remote-codex.terminal-tabs-width";
 var SASH_SIZE = 1;
 function readTabsWidth() {
@@ -34145,7 +34210,7 @@ function readTabsWidth() {
   }
 }
 function IconButton({ label, onClick, disabled, pressed, expanded, children: children2, testId, keepFocus, danger }) {
-  return /* @__PURE__ */ jsx101(
+  return /* @__PURE__ */ jsx102(
     "button",
     {
       type: "button",
@@ -34553,7 +34618,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       ...current,
       groups: current.groups.map((group) => group.shellIds.includes(shellId) ? { ...group, sizes: resizeTerminalPanes(from, index, delta, total) } : group)
     }));
-    return /* @__PURE__ */ jsx101(
+    return /* @__PURE__ */ jsx102(
       "div",
       {
         role: "separator",
@@ -34596,7 +34661,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     const anchor = "clientX" in event && event.clientX ? { x: event.clientX, y: event.clientY } : event.currentTarget.getBoundingClientRect();
     setMenu({ kind: "actions", anchor, shellId });
   };
-  const menuItem = (key, label, icon, onSelect, options = {}) => /* @__PURE__ */ jsxs89(
+  const menuItem = (key, label, icon, onSelect, options = {}) => /* @__PURE__ */ jsxs90(
     "button",
     {
       type: "button",
@@ -34609,7 +34674,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       },
       children: [
         icon,
-        /* @__PURE__ */ jsx101("span", { children: label })
+        /* @__PURE__ */ jsx102("span", { children: label })
       ]
     },
     key
@@ -34621,30 +34686,30 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       const label = labels.get(menu.shellId) ?? "";
       const attached = Boolean(runtime[menu.shellId]?.shellInputEnabled);
       const pane = paneRefs.current.get(menu.shellId);
-      return /* @__PURE__ */ jsxs89(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalMore"), onClose: () => setMenu(null), children: [
-        menuItem("split", translate("workbench.terminalSplit"), /* @__PURE__ */ jsx101(SplitIcon, { size: 15 }), () => void createTerminal("split", menu.shellId), { disabled: busy || !canSplit(menu.shellId) }),
-        menuItem("rename", translate("workbench.terminalRenameNamed", { value1: label }), /* @__PURE__ */ jsx101(Pencil4, { size: 15 }), () => startRename(menu.shellId)),
+      return /* @__PURE__ */ jsxs90(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalMore"), onClose: () => setMenu(null), children: [
+        menuItem("split", translate("workbench.terminalSplit"), /* @__PURE__ */ jsx102(SplitIcon, { size: 15 }), () => void createTerminal("split", menu.shellId), { disabled: busy || !canSplit(menu.shellId) }),
+        menuItem("rename", translate("workbench.terminalRenameNamed", { value1: label }), /* @__PURE__ */ jsx102(Pencil4, { size: 15 }), () => startRename(menu.shellId)),
         menuItem(
           "connection",
           attached ? translate("workbench.disconnectShell") : translate("workbench.terminalReconnect"),
-          attached ? /* @__PURE__ */ jsx101(Unplug, { size: 15 }) : /* @__PURE__ */ jsx101(RotateCw2, { size: 15 }),
+          attached ? /* @__PURE__ */ jsx102(Unplug, { size: 15 }) : /* @__PURE__ */ jsx102(RotateCw2, { size: 15 }),
           () => {
             if (attached) pane?.disconnect();
             else void pane?.reconnect();
           },
           { disabled: !pane }
         ),
-        menuItem("details", translate("workbench.terminalDetails"), /* @__PURE__ */ jsx101(Info3, { size: 15 }), () => setDetailsShellId(menu.shellId)),
+        menuItem("details", translate("workbench.terminalDetails"), /* @__PURE__ */ jsx102(Info3, { size: 15 }), () => setDetailsShellId(menu.shellId)),
         panelControls && menuItem(
           "collapse",
           panelControls.collapsed ? translate("workbench.terminalExpand") : translate("workbench.terminalCollapse"),
-          panelControls.collapsed ? /* @__PURE__ */ jsx101(PanelBottomOpen, { size: 15 }) : /* @__PURE__ */ jsx101(PanelBottomClose, { size: 15 }),
+          panelControls.collapsed ? /* @__PURE__ */ jsx102(PanelBottomOpen, { size: 15 }) : /* @__PURE__ */ jsx102(PanelBottomClose, { size: 15 }),
           panelControls.toggleCollapsed
         ),
-        menuItem("kill", translate("workbench.terminalKillNamed", { value1: label }), /* @__PURE__ */ jsx101(Trash25, { size: 15 }), () => void killTerminal(menu.shellId), { danger: true, disabled: busy })
+        menuItem("kill", translate("workbench.terminalKillNamed", { value1: label }), /* @__PURE__ */ jsx102(Trash25, { size: 15 }), () => void killTerminal(menu.shellId), { danger: true, disabled: busy })
       ] });
     }
-    return /* @__PURE__ */ jsxs89(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalSwitch"), onClose: () => {
+    return /* @__PURE__ */ jsxs90(TerminalMenu, { anchor: menu.anchor, label: translate("workbench.terminalSwitch"), onClose: () => {
       cancelRename();
       setMenu(null);
     }, children: [
@@ -34652,14 +34717,14 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
         const entry = entries2.get(shellId);
         if (!entry) return null;
         const prefix = group.shellIds.length > 1 ? index === 0 ? "\u250C " : index === group.shellIds.length - 1 ? "\u2514 " : "\u251C " : "";
-        return /* @__PURE__ */ jsx101("div", { className: "terminal-menu-row", "data-shell-id": shellId, children: renamingId === shellId ? /* @__PURE__ */ jsxs89("form", { className: "terminal-menu-rename", onSubmit: (event) => {
+        return /* @__PURE__ */ jsx102("div", { className: "terminal-menu-row", "data-shell-id": shellId, children: renamingId === shellId ? /* @__PURE__ */ jsxs90("form", { className: "terminal-menu-rename", onSubmit: (event) => {
           event.preventDefault();
           void submitRename();
         }, children: [
-          /* @__PURE__ */ jsx101("input", { "aria-label": translate("workbench.terminalName"), value: renameDraft, autoFocus: true, onChange: (event) => setRenameDraft(event.currentTarget.value) }),
-          /* @__PURE__ */ jsx101("button", { type: "submit", className: "terminal-icon-button", "aria-label": translate("files.save"), title: translate("files.save"), children: /* @__PURE__ */ jsx101(Check7, { size: 15 }) })
-        ] }) : /* @__PURE__ */ jsxs89(Fragment38, { children: [
-          /* @__PURE__ */ jsxs89(
+          /* @__PURE__ */ jsx102("input", { "aria-label": translate("workbench.terminalName"), value: renameDraft, autoFocus: true, onChange: (event) => setRenameDraft(event.currentTarget.value) }),
+          /* @__PURE__ */ jsx102("button", { type: "submit", className: "terminal-icon-button", "aria-label": translate("files.save"), title: translate("files.save"), children: /* @__PURE__ */ jsx102(Check7, { size: 15 }) })
+        ] }) : /* @__PURE__ */ jsxs90(Fragment38, { children: [
+          /* @__PURE__ */ jsxs90(
             "button",
             {
               type: "button",
@@ -34671,18 +34736,18 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                 updateLayout((current) => ({ ...current, activeShellId: shellId }));
               },
               children: [
-                /* @__PURE__ */ jsx101("span", { className: "terminal-tab-prefix", "aria-hidden": "true", children: prefix }),
-                /* @__PURE__ */ jsx101(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx101("span", { children: entry.label }),
-                /* @__PURE__ */ jsx101(TerminalStatusDot, { status: entry.status })
+                /* @__PURE__ */ jsx102("span", { className: "terminal-tab-prefix", "aria-hidden": "true", children: prefix }),
+                /* @__PURE__ */ jsx102(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx102("span", { children: entry.label }),
+                /* @__PURE__ */ jsx102(TerminalStatusDot, { status: entry.status })
               ]
             }
           ),
-          /* @__PURE__ */ jsx101("button", { type: "button", className: "terminal-icon-button", "aria-label": translate("workbench.terminalRenameNamed", { value1: entry.label }), onClick: () => startRename(shellId), children: /* @__PURE__ */ jsx101(Pencil4, { size: 15 }) }),
-          /* @__PURE__ */ jsx101("button", { type: "button", className: "terminal-icon-button is-danger", "aria-label": translate("workbench.terminalKillNamed", { value1: entry.label }), disabled: busy, onClick: () => void killTerminal(shellId), children: /* @__PURE__ */ jsx101(Trash25, { size: 15 }) })
+          /* @__PURE__ */ jsx102("button", { type: "button", className: "terminal-icon-button", "aria-label": translate("workbench.terminalRenameNamed", { value1: entry.label }), onClick: () => startRename(shellId), children: /* @__PURE__ */ jsx102(Pencil4, { size: 15 }) }),
+          /* @__PURE__ */ jsx102("button", { type: "button", className: "terminal-icon-button is-danger", "aria-label": translate("workbench.terminalKillNamed", { value1: entry.label }), disabled: busy, onClick: () => void killTerminal(shellId), children: /* @__PURE__ */ jsx102(Trash25, { size: 15 }) })
         ] }) }, shellId);
       })),
-      menuItem("new", translate("workbench.terminalNew"), /* @__PURE__ */ jsx101(Plus2, { size: 15 }), () => void createTerminal("group"), { disabled: busy || loading || workspacePathMissing })
+      menuItem("new", translate("workbench.terminalNew"), /* @__PURE__ */ jsx102(Plus2, { size: 15 }), () => void createTerminal("group"), { disabled: busy || loading || workspacePathMissing })
     ] });
   };
   const statusText = (shell) => {
@@ -34692,15 +34757,15 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
     if (state.error || shell.status === "detached") return { connecting: false, text: state.error ?? translate("workbench.terminalDisconnected") };
     return null;
   };
-  const errorMark = error ? /* @__PURE__ */ jsx101(ErrorMark, { message: error, onRetry: shellState ? void 0 : () => {
+  const errorMark = error ? /* @__PURE__ */ jsx102(ErrorMark, { message: error, onRetry: shellState ? void 0 : () => {
     setLoading(true);
     void loadShellState();
   } }) : null;
-  const missingMark = workspacePathMissing ? /* @__PURE__ */ jsx101(ErrorMark, { kind: "unavailable", message: translate("files.workspacePathIsMissingOnThisMachine") }) : null;
-  const header2 = showHeader && /* @__PURE__ */ jsxs89("div", { className: "terminal-header", onDoubleClick: (event) => {
+  const missingMark = workspacePathMissing ? /* @__PURE__ */ jsx102(ErrorMark, { kind: "unavailable", message: translate("files.workspacePathIsMissingOnThisMachine") }) : null;
+  const header2 = showHeader && /* @__PURE__ */ jsxs90("div", { className: "terminal-header", onDoubleClick: (event) => {
     if (panelControls && event.target === event.currentTarget) panelControls.toggleMaximized();
   }, children: [
-    compact ? /* @__PURE__ */ jsxs89(
+    compact ? /* @__PURE__ */ jsxs90(
       "button",
       {
         type: "button",
@@ -34711,42 +34776,42 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
         disabled: !liveShells.length,
         onClick: (event) => setMenu({ kind: "switcher", anchor: event.currentTarget.getBoundingClientRect() }),
         children: [
-          /* @__PURE__ */ jsx101(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx101("span", { children: activeLabel ?? translate("workbench.terminal") }),
-          activeShell && /* @__PURE__ */ jsx101(TerminalStatusDot, { status: terminalStatus(activeShell) }),
-          /* @__PURE__ */ jsx101(ChevronDown6, { size: 14, "aria-hidden": "true" })
+          /* @__PURE__ */ jsx102(SquareTerminal3, { size: 15, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx102("span", { children: activeLabel ?? translate("workbench.terminal") }),
+          activeShell && /* @__PURE__ */ jsx102(TerminalStatusDot, { status: terminalStatus(activeShell) }),
+          /* @__PURE__ */ jsx102(ChevronDown6, { size: 14, "aria-hidden": "true" })
         ]
       }
-    ) : /* @__PURE__ */ jsxs89(Fragment38, { children: [
-      /* @__PURE__ */ jsx101("h2", { className: "terminal-title", children: translate("workbench.terminal") }),
-      !showTabs && activeShell && /* @__PURE__ */ jsxs89("span", { className: "terminal-header-active", title: entries2.get(activeShell.id)?.detail, children: [
-        /* @__PURE__ */ jsx101(TerminalStatusDot, { status: terminalStatus(activeShell) }),
-        /* @__PURE__ */ jsx101("span", { children: activeLabel })
+    ) : /* @__PURE__ */ jsxs90(Fragment38, { children: [
+      /* @__PURE__ */ jsx102("h2", { className: "terminal-title", children: translate("workbench.terminal") }),
+      !showTabs && activeShell && /* @__PURE__ */ jsxs90("span", { className: "terminal-header-active", title: entries2.get(activeShell.id)?.detail, children: [
+        /* @__PURE__ */ jsx102(TerminalStatusDot, { status: terminalStatus(activeShell) }),
+        /* @__PURE__ */ jsx102("span", { children: activeLabel })
       ] })
     ] }),
-    targetLabel && /* @__PURE__ */ jsx101("span", { className: "terminal-target", title: translate("workbench.terminalRunsIn", { value1: targetLabel }), "data-testid": "terminal-target", children: targetLabel }),
-    /* @__PURE__ */ jsxs89("span", { className: "terminal-feedback", role: "status", "data-tone": feedback?.tone, children: [
-      feedback?.tone === "failed" ? /* @__PURE__ */ jsx101(TriangleAlert3, { "aria-hidden": "true", size: 14 }) : feedback?.tone === "done" ? /* @__PURE__ */ jsx101(Check7, { "aria-hidden": "true", size: 14 }) : null,
+    targetLabel && /* @__PURE__ */ jsx102("span", { className: "terminal-target", title: translate("workbench.terminalRunsIn", { value1: targetLabel }), "data-testid": "terminal-target", children: targetLabel }),
+    /* @__PURE__ */ jsxs90("span", { className: "terminal-feedback", role: "status", "data-tone": feedback?.tone, children: [
+      feedback?.tone === "failed" ? /* @__PURE__ */ jsx102(TriangleAlert3, { "aria-hidden": "true", size: 14 }) : feedback?.tone === "done" ? /* @__PURE__ */ jsx102(Check7, { "aria-hidden": "true", size: 14 }) : null,
       feedback?.text
     ] }),
     errorMark,
-    /* @__PURE__ */ jsxs89("div", { className: "terminal-actions", role: "toolbar", "aria-label": translate("workbench.terminal"), children: [
-      /* @__PURE__ */ jsx101(IconButton, { label: translate("workbench.terminalNew"), disabled: busy || loading || workspacePathMissing, onClick: () => void createTerminal("group"), testId: "terminal-new", children: /* @__PURE__ */ jsx101(Plus2, { size: 16 }) }),
+    /* @__PURE__ */ jsxs90("div", { className: "terminal-actions", role: "toolbar", "aria-label": translate("workbench.terminal"), children: [
+      /* @__PURE__ */ jsx102(IconButton, { label: translate("workbench.terminalNew"), disabled: busy || loading || workspacePathMissing, onClick: () => void createTerminal("group"), testId: "terminal-new", children: /* @__PURE__ */ jsx102(Plus2, { size: 16 }) }),
       missingMark,
-      !compact && /* @__PURE__ */ jsx101(IconButton, { label: translate("workbench.terminalSplit"), disabled: busy || !activeShell || !canSplit(activeShell.id), onClick: () => void createTerminal("split", activeShell?.id), testId: "terminal-split", children: /* @__PURE__ */ jsx101(SplitIcon, { size: 16 }) }),
-      !compact && /* @__PURE__ */ jsx101(IconButton, { label: translate("workbench.terminalKill"), disabled: busy || !activeShell, onClick: () => void killTerminal(activeShell?.id), testId: "terminal-kill", danger: true, children: /* @__PURE__ */ jsx101(Trash25, { size: 16 }) }),
-      (compact || !showTabs) && activeShell && /* @__PURE__ */ jsx101(IconButton, { label: translate("workbench.terminalMore"), expanded: menu?.kind === "actions", onClick: (event) => openActions(activeShell.id, event), testId: "terminal-more", children: /* @__PURE__ */ jsx101(Ellipsis2, { size: 16 }) }),
-      panelControls && /* @__PURE__ */ jsxs89(Fragment38, { children: [
-        /* @__PURE__ */ jsx101("span", { className: "terminal-actions-separator", "aria-hidden": "true" }),
-        !compact && /* @__PURE__ */ jsx101(IconButton, { label: panelControls.collapsed ? translate("workbench.terminalExpand") : translate("workbench.terminalCollapse"), pressed: panelControls.collapsed, onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", children: panelControls.collapsed ? /* @__PURE__ */ jsx101(PanelBottomOpen, { size: 16 }) : /* @__PURE__ */ jsx101(PanelBottomClose, { size: 16 }) }),
-        (!compact || !panelControls.collapsed) && /* @__PURE__ */ jsx101(IconButton, { label: panelControls.maximized ? translate("workbench.terminalRestore") : translate("workbench.terminalMaximize"), pressed: panelControls.maximized, onClick: panelControls.toggleMaximized, testId: "terminal-maximize", keepFocus: true, children: panelControls.maximized ? /* @__PURE__ */ jsx101(ChevronDown6, { size: 16 }) : /* @__PURE__ */ jsx101(ChevronUp4, { size: 16 }) }),
-        compact && panelControls.collapsed && /* @__PURE__ */ jsx101(IconButton, { label: translate("workbench.terminalExpand"), onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", keepFocus: true, children: /* @__PURE__ */ jsx101(PanelBottomOpen, { size: 16 }) }),
-        /* @__PURE__ */ jsx101(IconButton, { label: translate("workbench.terminalHide"), onClick: panelControls.close, testId: "workbench-close-tools", children: /* @__PURE__ */ jsx101(X16, { size: 16 }) })
+      !compact && /* @__PURE__ */ jsx102(IconButton, { label: translate("workbench.terminalSplit"), disabled: busy || !activeShell || !canSplit(activeShell.id), onClick: () => void createTerminal("split", activeShell?.id), testId: "terminal-split", children: /* @__PURE__ */ jsx102(SplitIcon, { size: 16 }) }),
+      !compact && /* @__PURE__ */ jsx102(IconButton, { label: translate("workbench.terminalKill"), disabled: busy || !activeShell, onClick: () => void killTerminal(activeShell?.id), testId: "terminal-kill", danger: true, children: /* @__PURE__ */ jsx102(Trash25, { size: 16 }) }),
+      (compact || !showTabs) && activeShell && /* @__PURE__ */ jsx102(IconButton, { label: translate("workbench.terminalMore"), expanded: menu?.kind === "actions", onClick: (event) => openActions(activeShell.id, event), testId: "terminal-more", children: /* @__PURE__ */ jsx102(Ellipsis2, { size: 16 }) }),
+      panelControls && /* @__PURE__ */ jsxs90(Fragment38, { children: [
+        /* @__PURE__ */ jsx102("span", { className: "terminal-actions-separator", "aria-hidden": "true" }),
+        !compact && /* @__PURE__ */ jsx102(IconButton, { label: panelControls.collapsed ? translate("workbench.terminalExpand") : translate("workbench.terminalCollapse"), pressed: panelControls.collapsed, onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", children: panelControls.collapsed ? /* @__PURE__ */ jsx102(PanelBottomOpen, { size: 16 }) : /* @__PURE__ */ jsx102(PanelBottomClose, { size: 16 }) }),
+        (!compact || !panelControls.collapsed) && /* @__PURE__ */ jsx102(IconButton, { label: panelControls.maximized ? translate("workbench.terminalRestore") : translate("workbench.terminalMaximize"), pressed: panelControls.maximized, onClick: panelControls.toggleMaximized, testId: "terminal-maximize", keepFocus: true, children: panelControls.maximized ? /* @__PURE__ */ jsx102(ChevronDown6, { size: 16 }) : /* @__PURE__ */ jsx102(ChevronUp4, { size: 16 }) }),
+        compact && panelControls.collapsed && /* @__PURE__ */ jsx102(IconButton, { label: translate("workbench.terminalExpand"), onClick: panelControls.toggleCollapsed, testId: "terminal-collapse", keepFocus: true, children: /* @__PURE__ */ jsx102(PanelBottomOpen, { size: 16 }) }),
+        /* @__PURE__ */ jsx102(IconButton, { label: translate("workbench.terminalHide"), onClick: panelControls.close, testId: "workbench-close-tools", children: /* @__PURE__ */ jsx102(X16, { size: 16 }) })
       ] }),
-      !panelControls && onBackToChat && /* @__PURE__ */ jsx101(IconButton, { label: translate("workbench.terminalBackToChat"), onClick: onBackToChat, children: /* @__PURE__ */ jsx101(MessageSquare5, { size: 16 }) })
+      !panelControls && onBackToChat && /* @__PURE__ */ jsx102(IconButton, { label: translate("workbench.terminalBackToChat"), onClick: onBackToChat, children: /* @__PURE__ */ jsx102(MessageSquare5, { size: 16 }) })
     ] })
   ] });
-  return /* @__PURE__ */ jsxs89(
+  return /* @__PURE__ */ jsxs90(
     "div",
     {
       ref: panelRef,
@@ -34755,12 +34820,12 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
       "data-testid": "terminal-panel",
       children: [
         header2,
-        !header2 && (errorMark || missingMark) && !collapsed && /* @__PURE__ */ jsxs89("div", { className: "terminal-marks flex shrink-0 items-center justify-end gap-1 px-2 py-1", children: [
+        !header2 && (errorMark || missingMark) && !collapsed && /* @__PURE__ */ jsxs90("div", { className: "terminal-marks flex shrink-0 items-center justify-end gap-1 px-2 py-1", children: [
           errorMark,
           missingMark
         ] }),
-        /* @__PURE__ */ jsxs89("div", { className: "terminal-body", hidden: collapsed, children: [
-          /* @__PURE__ */ jsxs89(
+        /* @__PURE__ */ jsxs90("div", { className: "terminal-body", hidden: collapsed, children: [
+          /* @__PURE__ */ jsxs90(
             "div",
             {
               ref: groupsRef,
@@ -34779,7 +34844,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                   const index = activeGroup?.shellIds.indexOf(shell.id) ?? -1;
                   const active = layout.activeShellId === shell.id;
                   const state = statusText(shell);
-                  return /* @__PURE__ */ jsxs89(
+                  return /* @__PURE__ */ jsxs90(
                     "div",
                     {
                       className: `terminal-pane ${active ? "is-active" : ""} ${(activeGroup?.shellIds.length ?? 0) > 1 ? "is-split" : ""}`,
@@ -34790,7 +34855,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                       onPointerDownCapture: () => activate(shell.id),
                       onFocusCapture: () => activate(shell.id),
                       children: [
-                        /* @__PURE__ */ jsx101(
+                        /* @__PURE__ */ jsx102(
                           ShellPane,
                           {
                             ref: paneRef(shell.id),
@@ -34810,10 +34875,10 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                             onFeedback: showFeedback
                           }
                         ),
-                        state && /* @__PURE__ */ jsxs89("div", { className: `terminal-pane-status ${state.connecting ? "is-connecting" : ""}`, role: "status", children: [
-                          /* @__PURE__ */ jsx101("span", { children: state.text }),
-                          !state.connecting && /* @__PURE__ */ jsxs89("button", { type: "button", onClick: () => void paneRefs.current.get(shell.id)?.reconnect(), children: [
-                            /* @__PURE__ */ jsx101(RotateCw2, { size: 13, "aria-hidden": "true" }),
+                        state && /* @__PURE__ */ jsxs90("div", { className: `terminal-pane-status ${state.connecting ? "is-connecting" : ""}`, role: "status", children: [
+                          /* @__PURE__ */ jsx102("span", { children: state.text }),
+                          !state.connecting && /* @__PURE__ */ jsxs90("button", { type: "button", onClick: () => void paneRefs.current.get(shell.id)?.reconnect(), children: [
+                            /* @__PURE__ */ jsx102(RotateCw2, { size: 13, "aria-hidden": "true" }),
                             translate("workbench.terminalReconnect")
                           ] })
                         ] })
@@ -34823,18 +34888,18 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                   );
                 }),
                 paneSashes,
-                !liveShells.length && /* @__PURE__ */ jsx101("div", { className: "terminal-empty", children: loading || busy ? /* @__PURE__ */ jsx101("span", { children: loading ? translate("files.loadingShellState") : translate("chat.creating") }) : /* @__PURE__ */ jsxs89(Fragment38, { children: [
-                  /* @__PURE__ */ jsx101("span", { children: translate("workbench.terminalEmpty") }),
-                  !workspacePathMissing && /* @__PURE__ */ jsxs89("button", { type: "button", onClick: () => void createTerminal("group"), children: [
-                    /* @__PURE__ */ jsx101(Plus2, { size: 15, "aria-hidden": "true" }),
+                !liveShells.length && /* @__PURE__ */ jsx102("div", { className: "terminal-empty", children: loading || busy ? /* @__PURE__ */ jsx102("span", { children: loading ? translate("files.loadingShellState") : translate("chat.creating") }) : /* @__PURE__ */ jsxs90(Fragment38, { children: [
+                  /* @__PURE__ */ jsx102("span", { children: translate("workbench.terminalEmpty") }),
+                  !workspacePathMissing && /* @__PURE__ */ jsxs90("button", { type: "button", onClick: () => void createTerminal("group"), children: [
+                    /* @__PURE__ */ jsx102(Plus2, { size: 15, "aria-hidden": "true" }),
                     translate("workbench.terminalNew")
                   ] })
                 ] }) })
               ]
             }
           ),
-          showTabs && /* @__PURE__ */ jsxs89(Fragment38, { children: [
-            /* @__PURE__ */ jsx101(
+          showTabs && /* @__PURE__ */ jsxs90(Fragment38, { children: [
+            /* @__PURE__ */ jsx102(
               "div",
               {
                 role: "separator",
@@ -34861,7 +34926,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
                 }
               }
             ),
-            /* @__PURE__ */ jsx101("div", { className: "terminal-tabs-host", style: { width: tabsWidth }, children: /* @__PURE__ */ jsx101(
+            /* @__PURE__ */ jsx102("div", { className: "terminal-tabs-host", style: { width: tabsWidth }, children: /* @__PURE__ */ jsx102(
               TerminalTabs,
               {
                 layout,
@@ -34887,7 +34952,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
             ) })
           ] })
         ] }),
-        isMobileShell && panelVisible && activeShell && /* @__PURE__ */ jsx101(
+        isMobileShell && panelVisible && activeShell && /* @__PURE__ */ jsx102(
           ShellTouchControls,
           {
             enabled: activeRuntime.shellInputEnabled,
@@ -34907,7 +34972,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
           }
         ),
         renderMenu(),
-        /* @__PURE__ */ jsx101(
+        /* @__PURE__ */ jsx102(
           TerminalDetailsDialog,
           {
             open: Boolean(detailsShell),
@@ -34935,7 +35000,7 @@ var ThreadShellPanel = forwardRef2(function ThreadShellPanel2({
 // src/components/shell/SingleShellTerminal.tsx
 import { RotateCw as RotateCw3 } from "lucide-react";
 import { useCallback as useCallback28, useEffect as useEffect59, useRef as useRef65, useState as useState80 } from "react";
-import { jsx as jsx102, jsxs as jsxs90 } from "react/jsx-runtime";
+import { jsx as jsx103, jsxs as jsxs91 } from "react/jsx-runtime";
 function SingleShellTerminal({
   shell: initialShell,
   shellAdapter,
@@ -34986,15 +35051,15 @@ function SingleShellTerminal({
   );
   const ended = shell.status === "exited" || shell.status === "not_found";
   const status3 = ended || !runtime.hasShell || runtime.shellInputEnabled ? null : runtime.isConnecting ? { connecting: true, text: translate("workbench.terminalConnecting") } : runtime.error || shell.status === "detached" ? { connecting: false, text: runtime.error ?? translate("workbench.terminalDisconnected") } : null;
-  return /* @__PURE__ */ jsxs90(
+  return /* @__PURE__ */ jsxs91(
     "div",
     {
       className: `terminal-panel shell-direct-input single-shell-terminal ${isMobileShell ? "shell-is-mobile is-compact" : ""}`,
       "data-terminal-theme": effectiveTheme,
       "data-testid": "single-shell-terminal",
       children: [
-        /* @__PURE__ */ jsx102("div", { className: "terminal-body", children: /* @__PURE__ */ jsx102("div", { className: "terminal-groups", "data-orientation": "horizontal", children: /* @__PURE__ */ jsxs90("div", { className: "terminal-pane is-active", style: { flexGrow: 1 }, "data-shell-id": shell.id, "data-testid": "terminal-pane", children: [
-          /* @__PURE__ */ jsx102(
+        /* @__PURE__ */ jsx103("div", { className: "terminal-body", children: /* @__PURE__ */ jsx103("div", { className: "terminal-groups", "data-orientation": "horizontal", children: /* @__PURE__ */ jsxs91("div", { className: "terminal-pane is-active", style: { flexGrow: 1 }, "data-shell-id": shell.id, "data-testid": "terminal-pane", children: [
+          /* @__PURE__ */ jsx103(
             ShellPane,
             {
               ref: pane,
@@ -35014,15 +35079,15 @@ function SingleShellTerminal({
               onRuntimeStateChange: setRuntime
             }
           ),
-          status3 && /* @__PURE__ */ jsxs90("div", { className: `terminal-pane-status ${status3.connecting ? "is-connecting" : ""}`, role: "status", children: [
-            /* @__PURE__ */ jsx102("span", { children: status3.text }),
-            !status3.connecting && /* @__PURE__ */ jsxs90("button", { type: "button", onClick: () => void pane.current?.reconnect(), children: [
-              /* @__PURE__ */ jsx102(RotateCw3, { size: 13, "aria-hidden": "true" }),
+          status3 && /* @__PURE__ */ jsxs91("div", { className: `terminal-pane-status ${status3.connecting ? "is-connecting" : ""}`, role: "status", children: [
+            /* @__PURE__ */ jsx103("span", { children: status3.text }),
+            !status3.connecting && /* @__PURE__ */ jsxs91("button", { type: "button", onClick: () => void pane.current?.reconnect(), children: [
+              /* @__PURE__ */ jsx103(RotateCw3, { size: 13, "aria-hidden": "true" }),
               translate("workbench.terminalReconnect")
             ] })
           ] })
         ] }) }) }),
-        isMobileShell && !ended && /* @__PURE__ */ jsx102(
+        isMobileShell && !ended && /* @__PURE__ */ jsx103(
           ShellTouchControls,
           {
             enabled: runtime.shellInputEnabled,
@@ -35055,7 +35120,7 @@ import {
 
 // src/components/RenderErrorBoundary.tsx
 import { Component as Component2 } from "react";
-import { jsx as jsx103, jsxs as jsxs91 } from "react/jsx-runtime";
+import { jsx as jsx104, jsxs as jsxs92 } from "react/jsx-runtime";
 function isStaleBuildError(error) {
   const message2 = error instanceof Error ? error.message : String(error ?? "");
   return /dynamically imported module|Importing a module script failed|Unable to preload CSS|ChunkLoadError/i.test(message2);
@@ -35063,10 +35128,10 @@ function isStaleBuildError(error) {
 function RenderErrorFallback({ error, className = "" }) {
   useI18n();
   const stale = isStaleBuildError(error);
-  return /* @__PURE__ */ jsxs91("div", { className: `render-error-fallback flex flex-col items-center justify-center gap-2 px-4 py-8 text-center text-sm ${className}`, role: "alert", children: [
-    /* @__PURE__ */ jsx103("p", { className: "font-medium text-[var(--theme-fg)]", children: translate(stale ? "common.updatedTitle" : "common.errorTitle") }),
-    /* @__PURE__ */ jsx103("p", { className: "text-[var(--theme-fg-muted)]", children: translate(stale ? "common.updatedBody" : "common.errorBody") }),
-    /* @__PURE__ */ jsx103(
+  return /* @__PURE__ */ jsxs92("div", { className: `render-error-fallback flex flex-col items-center justify-center gap-2 px-4 py-8 text-center text-sm ${className}`, role: "alert", children: [
+    /* @__PURE__ */ jsx104("p", { className: "font-medium text-[var(--theme-fg)]", children: translate(stale ? "common.updatedTitle" : "common.errorTitle") }),
+    /* @__PURE__ */ jsx104("p", { className: "text-[var(--theme-fg-muted)]", children: translate(stale ? "common.updatedBody" : "common.errorBody") }),
+    /* @__PURE__ */ jsx104(
       "button",
       {
         className: "mt-1 rounded-full border border-[var(--theme-border)] px-4 py-2 font-medium text-[var(--theme-fg)] hover:bg-[var(--theme-hover)]",
@@ -35086,12 +35151,12 @@ var RenderErrorBoundary = class extends Component2 {
     console.error(error, info.componentStack);
   }
   render() {
-    return this.state.failed ? /* @__PURE__ */ jsx103(RenderErrorFallback, { className: this.props.className ?? "", error: this.state.error }) : this.props.children;
+    return this.state.failed ? /* @__PURE__ */ jsx104(RenderErrorFallback, { className: this.props.className ?? "", error: this.state.error }) : this.props.children;
   }
 };
 
 // src/components/ThreadGraphWorkspacePanelLazy.tsx
-import { jsx as jsx104, jsxs as jsxs92 } from "react/jsx-runtime";
+import { jsx as jsx105, jsxs as jsxs93 } from "react/jsx-runtime";
 var loadWorkspacePanel = () => import("./workspace-panel.js");
 var LazyThreadGraphWorkspacePanel = lazy(async () => {
   const module = await loadWorkspacePanel();
@@ -35105,14 +35170,14 @@ if (typeof window !== "undefined" && typeof window.requestIdleCallback === "func
 }
 function ThreadGraphWorkspaceLoadingFallback() {
   useI18n();
-  return /* @__PURE__ */ jsxs92("div", { className: "workspace-loading-skeleton flex h-full min-h-0 flex-1 flex-col", role: "status", "aria-label": translate("files.loadingWorkspace"), children: [
-    /* @__PURE__ */ jsx104("div", { className: "workspace-loading-skeleton-bar" }),
-    /* @__PURE__ */ jsx104("div", { className: "flex-1 space-y-1 px-3 py-2", children: [0, 1, 2, 3, 4].map((index) => /* @__PURE__ */ jsx104("div", { className: "h-7 request-pulse rounded bg-[var(--theme-surface-strong)] motion-reduce:animate-none", style: { width: `${72 - index * 6}%` } }, index)) })
+  return /* @__PURE__ */ jsxs93("div", { className: "workspace-loading-skeleton flex h-full min-h-0 flex-1 flex-col", role: "status", "aria-label": translate("files.loadingWorkspace"), children: [
+    /* @__PURE__ */ jsx105("div", { className: "workspace-loading-skeleton-bar" }),
+    /* @__PURE__ */ jsx105("div", { className: "flex-1 space-y-1 px-3 py-2", children: [0, 1, 2, 3, 4].map((index) => /* @__PURE__ */ jsx105("div", { className: "h-7 request-pulse rounded bg-[var(--theme-surface-strong)] motion-reduce:animate-none", style: { width: `${72 - index * 6}%` } }, index)) })
   ] });
 }
 function ThreadGraphWorkspacePanel(props) {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx104(RenderErrorBoundary, { className: "h-full min-h-0 flex-1", children: /* @__PURE__ */ jsx104(Suspense, { fallback: /* @__PURE__ */ jsx104(ThreadGraphWorkspaceLoadingFallback, {}), children: /* @__PURE__ */ jsx104(LazyThreadGraphWorkspacePanel, { ...props }) }) });
+  return /* @__PURE__ */ jsx105(RenderErrorBoundary, { className: "h-full min-h-0 flex-1", children: /* @__PURE__ */ jsx105(Suspense, { fallback: /* @__PURE__ */ jsx105(ThreadGraphWorkspaceLoadingFallback, {}), children: /* @__PURE__ */ jsx105(LazyThreadGraphWorkspacePanel, { ...props }) }) });
 }
 var MemoizedThreadGraphWorkspacePanel = memo9(
   ThreadGraphWorkspacePanel
@@ -35122,7 +35187,7 @@ var MemoizedThreadGraphWorkspacePanel = memo9(
 import { Users, Link2, FileCode, Pencil as Pencil5 } from "lucide-react";
 import { useEffect as useEffect60, useMemo as useMemo19, useRef as useRef66, useState as useState81 } from "react";
 import { createPortal as createPortal9 } from "react-dom";
-import { Fragment as Fragment39, jsx as jsx105, jsxs as jsxs93 } from "react/jsx-runtime";
+import { Fragment as Fragment39, jsx as jsx106, jsxs as jsxs94 } from "react/jsx-runtime";
 function shareScopePrefix(share) {
   if (share.scope === "device") {
     return translate("sharing.wholeDevice");
@@ -35364,13 +35429,13 @@ function ThreadActionsDialog({
   const title = actionMode === "link" ? translate("sharing.shareReadOnlyLink") : actionMode === "share" ? translate("sharing.sharingPermissions") : translate("sharing.downloadHTML");
   const description = actionMode === "link" ? translate("sharing.chooseWhatToShareAndWhetherIt") : actionMode === "share" ? translate(workspaceOnly ? "sharing.chooseWhoCanUseThisWorkspace" : "sharing.chooseWhoCanViewOrCollaborateOn") : translate("sharing.saveAReadableCopyOfYourConversation");
   return createPortal9(
-    /* @__PURE__ */ jsxs93(
+    /* @__PURE__ */ jsxs94(
       "div",
       {
         className: `thread-export-dialog-root ${matter ? "matter-actions-dialog" : ""} thread-ui-theme-${effectiveTheme} fixed inset-0 z-[96] flex items-end justify-center p-0 sm:items-center sm:p-6`,
         "data-theme-effective": effectiveTheme,
         children: [
-          /* @__PURE__ */ jsx105(
+          /* @__PURE__ */ jsx106(
             "button",
             {
               type: "button",
@@ -35380,7 +35445,7 @@ function ThreadActionsDialog({
               className: "thread-export-dialog-backdrop absolute inset-0 backdrop-blur-sm disabled:cursor-not-allowed"
             }
           ),
-          /* @__PURE__ */ jsxs93(
+          /* @__PURE__ */ jsxs94(
             "div",
             {
               ref: windowRef,
@@ -35389,12 +35454,12 @@ function ThreadActionsDialog({
               "aria-label": translate("sharing.threadActions"),
               className: "thread-export-dialog-panel relative z-[1] flex max-h-[min(48rem,calc(100vh-1rem))] w-full max-w-2xl flex-col rounded-t-[1.6rem] border shadow-2xl sm:rounded-[1.6rem]",
               children: [
-                /* @__PURE__ */ jsxs93("div", { className: "thread-export-dialog-header flex items-start justify-between gap-3 border-b px-5 py-4", children: [
-                  /* @__PURE__ */ jsxs93("div", { className: "min-w-0", children: [
-                    /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-title text-sm font-semibold", children: matter ? title : translate("sharing.shareExport") }),
-                    /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-subtitle mt-1 text-xs", children: matter ? description : translate("sharing.manageAccessOrSaveACopy") })
+                /* @__PURE__ */ jsxs94("div", { className: "thread-export-dialog-header flex items-start justify-between gap-3 border-b px-5 py-4", children: [
+                  /* @__PURE__ */ jsxs94("div", { className: "min-w-0", children: [
+                    /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-title text-sm font-semibold", children: matter ? title : translate("sharing.shareExport") }),
+                    /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-subtitle mt-1 text-xs", children: matter ? description : translate("sharing.manageAccessOrSaveACopy") })
                   ] }),
-                  /* @__PURE__ */ jsx105(
+                  /* @__PURE__ */ jsx106(
                     "button",
                     {
                       type: "button",
@@ -35402,40 +35467,40 @@ function ThreadActionsDialog({
                       onClick: onCancel,
                       disabled: busy,
                       className: "thread-export-dialog-icon-button inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition disabled:cursor-not-allowed disabled:opacity-60",
-                      children: /* @__PURE__ */ jsx105("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx105("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                      children: /* @__PURE__ */ jsx106("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx106("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsxs93("div", { className: "min-h-0 flex-1 overflow-auto px-5 py-4", children: [
-                  !matter && /* @__PURE__ */ jsx105("div", { className: "thread-export-dialog-segment inline-flex rounded-full border p-1", children: actionTabs.map((tab) => /* @__PURE__ */ jsxs93(
+                /* @__PURE__ */ jsxs94("div", { className: "min-h-0 flex-1 overflow-auto px-5 py-4", children: [
+                  !matter && /* @__PURE__ */ jsx106("div", { className: "thread-export-dialog-segment inline-flex rounded-full border p-1", children: actionTabs.map((tab) => /* @__PURE__ */ jsxs94(
                     "button",
                     {
                       type: "button",
                       onClick: () => setActionMode(tab.mode),
                       className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition ${actionMode === tab.mode ? "ui-status-warning" : "thread-export-dialog-muted-action"}`,
                       children: [
-                        tab.mode === "share" ? /* @__PURE__ */ jsx105(Users, { size: 16 }) : tab.mode === "link" ? /* @__PURE__ */ jsx105(Link2, { size: 16 }) : /* @__PURE__ */ jsx105(FileCode, { size: 16 }),
-                        /* @__PURE__ */ jsx105("span", { children: tab.label })
+                        tab.mode === "share" ? /* @__PURE__ */ jsx106(Users, { size: 16 }) : tab.mode === "link" ? /* @__PURE__ */ jsx106(Link2, { size: 16 }) : /* @__PURE__ */ jsx106(FileCode, { size: 16 }),
+                        /* @__PURE__ */ jsx106("span", { children: tab.label })
                       ]
                     },
                     tab.mode
                   )) }),
-                  actionMode === "link" ? linkContent : actionMode === "share" && matter && !shareAvailable ? /* @__PURE__ */ jsxs93("p", { className: "matter-sharing-unavailable", role: "status", children: [
-                    /* @__PURE__ */ jsx105(Users, { size: 20 }),
+                  actionMode === "link" ? linkContent : actionMode === "share" && matter && !shareAvailable ? /* @__PURE__ */ jsxs94("p", { className: "matter-sharing-unavailable", role: "status", children: [
+                    /* @__PURE__ */ jsx106(Users, { size: 20 }),
                     shareUnavailableMessage
-                  ] }) : actionMode === "share" ? /* @__PURE__ */ jsxs93("form", { id: "thread-actions-share-form", className: "mt-4 space-y-4", onSubmit: handleShare, children: [
-                    /* @__PURE__ */ jsxs93("div", { className: "thread-export-dialog-box rounded-2xl border", children: [
-                      /* @__PURE__ */ jsxs93("div", { className: "thread-export-dialog-box-header flex items-center justify-between border-b px-3 py-2.5", children: [
-                        /* @__PURE__ */ jsxs93("p", { className: "thread-export-dialog-strong flex items-center gap-1 text-sm font-medium", children: [
-                          /* @__PURE__ */ jsx105("span", { children: translate("sharing.peopleWithAccess") }),
-                          shareState?.status === "failed" && shareState.error ? /* @__PURE__ */ jsx105(ErrorMark, { message: shareState.error }) : null
+                  ] }) : actionMode === "share" ? /* @__PURE__ */ jsxs94("form", { id: "thread-actions-share-form", className: "mt-4 space-y-4", onSubmit: handleShare, children: [
+                    /* @__PURE__ */ jsxs94("div", { className: "thread-export-dialog-box rounded-2xl border", children: [
+                      /* @__PURE__ */ jsxs94("div", { className: "thread-export-dialog-box-header flex items-center justify-between border-b px-3 py-2.5", children: [
+                        /* @__PURE__ */ jsxs94("p", { className: "thread-export-dialog-strong flex items-center gap-1 text-sm font-medium", children: [
+                          /* @__PURE__ */ jsx106("span", { children: translate("sharing.peopleWithAccess") }),
+                          shareState?.status === "failed" && shareState.error ? /* @__PURE__ */ jsx106(ErrorMark, { message: shareState.error }) : null
                         ] }),
-                        /* @__PURE__ */ jsx105("span", { className: "thread-export-dialog-status-pill rounded-full border px-2 py-0.5 text-[10px]", children: shareState?.shares.length ?? 0 })
+                        /* @__PURE__ */ jsx106("span", { className: "thread-export-dialog-status-pill rounded-full border px-2 py-0.5 text-[10px]", children: shareState?.shares.length ?? 0 })
                       ] }),
-                      shareState?.shares.length ? /* @__PURE__ */ jsx105("div", { className: "divide-y", children: shareState.shares.map((share) => /* @__PURE__ */ jsxs93("div", { className: "flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm", children: [
-                        /* @__PURE__ */ jsxs93("div", { className: "min-w-0", children: [
-                          /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-strong truncate font-medium", children: share.targetUsername }),
-                          /* @__PURE__ */ jsxs93("p", { className: "thread-export-dialog-subtitle mt-0.5 text-xs", children: [
+                      shareState?.shares.length ? /* @__PURE__ */ jsx106("div", { className: "divide-y", children: shareState.shares.map((share) => /* @__PURE__ */ jsxs94("div", { className: "flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm", children: [
+                        /* @__PURE__ */ jsxs94("div", { className: "min-w-0", children: [
+                          /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-strong truncate font-medium", children: share.targetUsername }),
+                          /* @__PURE__ */ jsxs94("p", { className: "thread-export-dialog-subtitle mt-0.5 text-xs", children: [
                             shareScopePrefix(share),
                             share.label ? `${share.label} \xB7 ` : "",
                             shareThreadAccessLabel(share.threadAccess),
@@ -35445,7 +35510,7 @@ function ThreadActionsDialog({
                           ] }),
                           share.trustContent
                         ] }),
-                        onUpdateShare && /* @__PURE__ */ jsxs93("button", { type: "button", "aria-label": translate("sharing.editPermissionsFor", { value1: share.targetUsername }), className: "thread-export-dialog-secondary-button ml-auto flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs", disabled: busy, onClick: () => {
+                        onUpdateShare && /* @__PURE__ */ jsxs94("button", { type: "button", "aria-label": translate("sharing.editPermissionsFor", { value1: share.targetUsername }), className: "thread-export-dialog-secondary-button ml-auto flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs", disabled: busy, onClick: () => {
                           setEditingShare(share.id);
                           setShareScope(share.scope ?? "thread");
                           setCanCreateThreads(Boolean(share.canCreateThreads));
@@ -35455,10 +35520,10 @@ function ThreadActionsDialog({
                           setWorkspaceAccess(share.workspaceAccess ?? "none");
                           setShareLabel(share.label ?? "");
                         }, children: [
-                          /* @__PURE__ */ jsx105(Pencil5, { size: 13 }),
+                          /* @__PURE__ */ jsx106(Pencil5, { size: 13 }),
                           translate("sharing.edit")
                         ] }),
-                        onRevokeShare ? /* @__PURE__ */ jsx105(
+                        onRevokeShare ? /* @__PURE__ */ jsx106(
                           "button",
                           {
                             type: "button",
@@ -35468,38 +35533,38 @@ function ThreadActionsDialog({
                             children: translate("sharing.revoke")
                           }
                         ) : null
-                      ] }, share.id)) }) : shareState?.status === "failed" ? null : /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-subtitle px-3 py-3 text-sm", children: translate(workspaceOnly ? "sharing.noActiveSharesForThisWorkspace" : "sharing.noActiveSharesForThisThread") })
+                      ] }, share.id)) }) : shareState?.status === "failed" ? null : /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-subtitle px-3 py-3 text-sm", children: translate(workspaceOnly ? "sharing.noActiveSharesForThisWorkspace" : "sharing.noActiveSharesForThisThread") })
                     ] }),
-                    shareAvailable && (scopeChoices.length > 1 || workspaceOnly) ? /* @__PURE__ */ jsxs93("fieldset", { className: "matter-share-scopes", children: [
-                      /* @__PURE__ */ jsx105("legend", { children: translate("sharing.shareScope") }),
-                      scopeChoices.map((choice) => /* @__PURE__ */ jsxs93("label", { className: "matter-share-scope", children: [
-                        /* @__PURE__ */ jsx105("input", { type: "radio", name: "thread-share-scope", checked: shareScope === choice.scope, disabled: busy || Boolean(editingShare), onChange: () => setShareScope(choice.scope) }),
-                        /* @__PURE__ */ jsxs93("span", { children: [
-                          /* @__PURE__ */ jsx105("strong", { children: choice.label }),
-                          /* @__PURE__ */ jsx105("small", { children: choice.hint })
+                    shareAvailable && (scopeChoices.length > 1 || workspaceOnly) ? /* @__PURE__ */ jsxs94("fieldset", { className: "matter-share-scopes", children: [
+                      /* @__PURE__ */ jsx106("legend", { children: translate("sharing.shareScope") }),
+                      scopeChoices.map((choice) => /* @__PURE__ */ jsxs94("label", { className: "matter-share-scope", children: [
+                        /* @__PURE__ */ jsx106("input", { type: "radio", name: "thread-share-scope", checked: shareScope === choice.scope, disabled: busy || Boolean(editingShare), onChange: () => setShareScope(choice.scope) }),
+                        /* @__PURE__ */ jsxs94("span", { children: [
+                          /* @__PURE__ */ jsx106("strong", { children: choice.label }),
+                          /* @__PURE__ */ jsx106("small", { children: choice.hint })
                         ] })
                       ] }, choice.scope)),
-                      shareScope !== "thread" ? /* @__PURE__ */ jsxs93("label", { className: "matter-share-scope matter-share-new-threads", children: [
-                        /* @__PURE__ */ jsx105("input", { type: "checkbox", checked: canCreateThreads, disabled: busy, onChange: (event) => setCanCreateThreads(event.target.checked) }),
-                        /* @__PURE__ */ jsxs93("span", { children: [
-                          /* @__PURE__ */ jsx105("strong", { children: translate("sharing.canCreateNewThreads") }),
-                          /* @__PURE__ */ jsx105("small", { children: shareScope === "workspace" ? translate("sharing.newThreadsInThisWorkspace") : translate("sharing.newThreadsAnywhere") })
+                      shareScope !== "thread" ? /* @__PURE__ */ jsxs94("label", { className: "matter-share-scope matter-share-new-threads", children: [
+                        /* @__PURE__ */ jsx106("input", { type: "checkbox", checked: canCreateThreads, disabled: busy, onChange: (event) => setCanCreateThreads(event.target.checked) }),
+                        /* @__PURE__ */ jsxs94("span", { children: [
+                          /* @__PURE__ */ jsx106("strong", { children: translate("sharing.canCreateNewThreads") }),
+                          /* @__PURE__ */ jsx106("small", { children: shareScope === "workspace" ? translate("sharing.newThreadsInThisWorkspace") : translate("sharing.newThreadsAnywhere") })
                         ] })
                       ] }) : null,
-                      ownProfileOffer && ownProfileEligible ? /* @__PURE__ */ jsxs93("label", { className: "matter-share-scope matter-share-new-threads", "data-testid": "share-own-profile", children: [
-                        /* @__PURE__ */ jsx105("input", { type: "checkbox", checked: ownProfile, disabled: busy || !ownProfileOffer.available && !ownProfile, onChange: (event) => setOwnProfile(event.target.checked) }),
-                        /* @__PURE__ */ jsxs93("span", { children: [
-                          /* @__PURE__ */ jsxs93("strong", { children: [
+                      ownProfileOffer && ownProfileEligible ? /* @__PURE__ */ jsxs94("label", { className: "matter-share-scope matter-share-new-threads", "data-testid": "share-own-profile", children: [
+                        /* @__PURE__ */ jsx106("input", { type: "checkbox", checked: ownProfile, disabled: busy || !ownProfileOffer.available && !ownProfile, onChange: (event) => setOwnProfile(event.target.checked) }),
+                        /* @__PURE__ */ jsxs94("span", { children: [
+                          /* @__PURE__ */ jsxs94("strong", { children: [
                             translate("profiles.shareOption"),
-                            !ownProfileOffer.available ? /* @__PURE__ */ jsx105(ErrorMark, { kind: "unavailable", message: ownProfileOffer.reason }) : null
+                            !ownProfileOffer.available ? /* @__PURE__ */ jsx106(ErrorMark, { kind: "unavailable", message: ownProfileOffer.reason }) : null
                           ] }),
-                          /* @__PURE__ */ jsx105("small", { children: translate("profiles.shareOptionHint") })
+                          /* @__PURE__ */ jsx106("small", { children: translate("profiles.shareOptionHint") })
                         ] })
                       ] }) : null
                     ] }) : null,
-                    /* @__PURE__ */ jsxs93("label", { className: "thread-export-dialog-body-text block text-sm", children: [
+                    /* @__PURE__ */ jsxs94("label", { className: "thread-export-dialog-body-text block text-sm", children: [
                       editingShare ? translate("sharing.editMemberPermissions") : translate("sharing.inviteSomeone"),
-                      /* @__PURE__ */ jsx105(
+                      /* @__PURE__ */ jsx106(
                         "input",
                         {
                           className: "thread-export-dialog-box mt-2 w-full rounded-xl border bg-transparent px-3 py-2 outline-none",
@@ -35511,7 +35576,7 @@ function ThreadActionsDialog({
                         }
                       )
                     ] }),
-                    editingShare && /* @__PURE__ */ jsx105("button", { type: "button", className: "thread-export-dialog-muted-action text-xs", onClick: () => {
+                    editingShare && /* @__PURE__ */ jsx106("button", { type: "button", className: "thread-export-dialog-muted-action text-xs", onClick: () => {
                       setEditingShare(null);
                       setOwnProfile(false);
                       setShareScope(defaultScope);
@@ -35520,13 +35585,13 @@ function ThreadActionsDialog({
                       setWorkspaceAccess("none");
                       setShareLabel("");
                     }, children: translate("sharing.cancelEditing") }),
-                    /* @__PURE__ */ jsxs93("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
-                      /* @__PURE__ */ jsx105("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.threadAccess") }),
-                      /* @__PURE__ */ jsx105("div", { className: "mt-2 grid gap-2 sm:grid-cols-2", children: [
+                    /* @__PURE__ */ jsxs94("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
+                      /* @__PURE__ */ jsx106("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.threadAccess") }),
+                      /* @__PURE__ */ jsx106("div", { className: "mt-2 grid gap-2 sm:grid-cols-2", children: [
                         ["read", translate("sharing.viewOnly")],
                         ["control", translate("sharing.collaborator")]
-                      ].map(([value, label]) => /* @__PURE__ */ jsxs93("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
-                        /* @__PURE__ */ jsx105(
+                      ].map(([value, label]) => /* @__PURE__ */ jsxs94("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
+                        /* @__PURE__ */ jsx106(
                           "input",
                           {
                             type: "radio",
@@ -35538,14 +35603,14 @@ function ThreadActionsDialog({
                         label
                       ] }, value)) })
                     ] }),
-                    /* @__PURE__ */ jsxs93("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
-                      /* @__PURE__ */ jsx105("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.workspace") }),
-                      /* @__PURE__ */ jsx105("div", { className: "mt-2 grid gap-2 sm:grid-cols-3", children: [
+                    /* @__PURE__ */ jsxs94("fieldset", { className: "thread-export-dialog-box rounded-2xl border p-3", children: [
+                      /* @__PURE__ */ jsx106("legend", { className: "thread-export-dialog-subtitle px-1 text-xs", children: translate("sharing.workspace") }),
+                      /* @__PURE__ */ jsx106("div", { className: "mt-2 grid gap-2 sm:grid-cols-3", children: [
                         ["none", translate("sharing.noAccess")],
                         ["read", translate("sharing.readFiles")],
                         ["write", translate("sharing.readAndEdit")]
-                      ].map(([value, label]) => /* @__PURE__ */ jsxs93("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
-                        /* @__PURE__ */ jsx105(
+                      ].map(([value, label]) => /* @__PURE__ */ jsxs94("label", { className: "thread-export-dialog-turn-row flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm", children: [
+                        /* @__PURE__ */ jsx106(
                           "input",
                           {
                             type: "radio",
@@ -35557,10 +35622,10 @@ function ThreadActionsDialog({
                         label
                       ] }, value)) })
                     ] }),
-                    /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-subtitle text-xs", children: translate("sharing.noTerminalForShares") }),
-                    /* @__PURE__ */ jsxs93("label", { className: "thread-export-dialog-body-text block text-sm", children: [
+                    /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-subtitle text-xs", children: translate("sharing.noTerminalForShares") }),
+                    /* @__PURE__ */ jsxs94("label", { className: "thread-export-dialog-body-text block text-sm", children: [
                       translate("sharing.label"),
-                      /* @__PURE__ */ jsx105(
+                      /* @__PURE__ */ jsx106(
                         "input",
                         {
                           className: "thread-export-dialog-box mt-2 w-full rounded-xl border bg-transparent px-3 py-2 outline-none",
@@ -35571,22 +35636,22 @@ function ThreadActionsDialog({
                         }
                       )
                     ] })
-                  ] }) : /* @__PURE__ */ jsxs93(Fragment39, { children: [
-                    /* @__PURE__ */ jsxs93("label", { className: "thread-export-dialog-body-text mt-4 block text-sm", children: [
+                  ] }) : /* @__PURE__ */ jsxs94(Fragment39, { children: [
+                    /* @__PURE__ */ jsxs94("label", { className: "thread-export-dialog-body-text mt-4 block text-sm", children: [
                       translate("sharing.turns_3037e1"),
-                      /* @__PURE__ */ jsx105(
+                      /* @__PURE__ */ jsx106(
                         Select,
                         {
                           className: "thread-export-dialog-box mt-2 w-full rounded-xl border bg-transparent px-3 py-2 outline-none",
                           value: turnSelection,
                           onValueChange: (selectedValue) => setTurnSelection(selectedValue),
-                          children: ["latest-3", "latest-10", "latest-20", "all-loaded", "custom"].map((entry) => /* @__PURE__ */ jsx105("option", { value: entry, children: turnSelectionLabel(entry) }, entry))
+                          children: ["latest-3", "latest-10", "latest-20", "all-loaded", "custom"].map((entry) => /* @__PURE__ */ jsx106("option", { value: entry, children: turnSelectionLabel(entry) }, entry))
                         }
                       )
                     ] }),
-                    turnSelection === "custom" ? /* @__PURE__ */ jsxs93("div", { className: "thread-export-dialog-box mt-4 rounded-2xl border", children: [
-                      /* @__PURE__ */ jsxs93("div", { className: "thread-export-dialog-box-header flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5", children: [
-                        /* @__PURE__ */ jsxs93("p", { className: "thread-export-dialog-subtitle text-xs", children: [
+                    turnSelection === "custom" ? /* @__PURE__ */ jsxs94("div", { className: "thread-export-dialog-box mt-4 rounded-2xl border", children: [
+                      /* @__PURE__ */ jsxs94("div", { className: "thread-export-dialog-box-header flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5", children: [
+                        /* @__PURE__ */ jsxs94("p", { className: "thread-export-dialog-subtitle text-xs", children: [
                           translate("sharing.selected_9a976f"),
                           " ",
                           selectedTurnIds.size,
@@ -35595,8 +35660,8 @@ function ThreadActionsDialog({
                           " ",
                           turnsState.data?.totalTurnCount ?? turns.length
                         ] }),
-                        /* @__PURE__ */ jsxs93("div", { className: "flex items-center gap-2", children: [
-                          /* @__PURE__ */ jsx105(
+                        /* @__PURE__ */ jsxs94("div", { className: "flex items-center gap-2", children: [
+                          /* @__PURE__ */ jsx106(
                             "button",
                             {
                               type: "button",
@@ -35605,7 +35670,7 @@ function ThreadActionsDialog({
                               children: translate("sharing.selectAll")
                             }
                           ),
-                          /* @__PURE__ */ jsx105(
+                          /* @__PURE__ */ jsx106(
                             "button",
                             {
                               type: "button",
@@ -35616,15 +35681,15 @@ function ThreadActionsDialog({
                           )
                         ] })
                       ] }),
-                      turnsState.status === "loading" ? /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-subtitle px-3 py-6 text-sm", children: translate("sharing.loadingTurns_3ea426") }) : turnsState.status === "failed" ? /* @__PURE__ */ jsxs93("p", { className: "thread-export-dialog-subtitle flex items-center gap-1 px-3 py-6 text-sm", children: [
-                        /* @__PURE__ */ jsx105("span", { children: translate("workbench.unableToLoadExportTurns") }),
-                        /* @__PURE__ */ jsx105(ErrorMark, { message: turnsState.error ?? translate("workbench.unableToLoadExportTurns"), onRetry: () => void onLoadTurns() })
-                      ] }) : /* @__PURE__ */ jsx105("div", { className: "max-h-80 overflow-auto p-2", children: turns.map((turn) => /* @__PURE__ */ jsxs93(
+                      turnsState.status === "loading" ? /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-subtitle px-3 py-6 text-sm", children: translate("sharing.loadingTurns_3ea426") }) : turnsState.status === "failed" ? /* @__PURE__ */ jsxs94("p", { className: "thread-export-dialog-subtitle flex items-center gap-1 px-3 py-6 text-sm", children: [
+                        /* @__PURE__ */ jsx106("span", { children: translate("workbench.unableToLoadExportTurns") }),
+                        /* @__PURE__ */ jsx106(ErrorMark, { message: turnsState.error ?? translate("workbench.unableToLoadExportTurns"), onRetry: () => void onLoadTurns() })
+                      ] }) : /* @__PURE__ */ jsx106("div", { className: "max-h-80 overflow-auto p-2", children: turns.map((turn) => /* @__PURE__ */ jsxs94(
                         "label",
                         {
                           className: "thread-export-dialog-turn-row flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition",
                           children: [
-                            /* @__PURE__ */ jsx105(
+                            /* @__PURE__ */ jsx106(
                               "input",
                               {
                                 type: "checkbox",
@@ -35633,22 +35698,22 @@ function ThreadActionsDialog({
                                 className: "thread-export-dialog-checkbox h-4 w-4"
                               }
                             ),
-                            /* @__PURE__ */ jsxs93("span", { className: "thread-export-dialog-strong shrink-0 text-xs font-medium", children: [
+                            /* @__PURE__ */ jsxs94("span", { className: "thread-export-dialog-strong shrink-0 text-xs font-medium", children: [
                               translate("sharing.turn"),
                               " ",
                               turn.turnNumber
                             ] }),
-                            /* @__PURE__ */ jsx105("span", { className: "thread-export-dialog-subtitle shrink-0 text-xs", children: formatTurnTime(turn.startedAt) }),
-                            /* @__PURE__ */ jsx105("span", { className: "thread-export-dialog-body-text min-w-0 flex-1 truncate text-left", children: turn.userPromptPreview }),
-                            /* @__PURE__ */ jsx105("span", { className: "thread-export-dialog-status-pill hidden shrink-0 rounded-full border px-2 py-0.5 text-[10px] sm:inline", children: statusLabel3(turn.status) })
+                            /* @__PURE__ */ jsx106("span", { className: "thread-export-dialog-subtitle shrink-0 text-xs", children: formatTurnTime(turn.startedAt) }),
+                            /* @__PURE__ */ jsx106("span", { className: "thread-export-dialog-body-text min-w-0 flex-1 truncate text-left", children: turn.userPromptPreview }),
+                            /* @__PURE__ */ jsx106("span", { className: "thread-export-dialog-status-pill hidden shrink-0 rounded-full border px-2 py-0.5 text-[10px] sm:inline", children: statusLabel3(turn.status) })
                           ]
                         },
                         turn.turnId
                       )) })
                     ] }) : null,
-                    /* @__PURE__ */ jsxs93("div", { className: `thread-export-dialog-body-text mt-4 ${matter ? "matter-export-options" : "grid gap-2 text-sm sm:grid-cols-2"}`, children: [
-                      /* @__PURE__ */ jsxs93("label", { className: "thread-export-dialog-box flex items-center gap-2 rounded-xl border px-3 py-2", children: [
-                        /* @__PURE__ */ jsx105(
+                    /* @__PURE__ */ jsxs94("div", { className: `thread-export-dialog-body-text mt-4 ${matter ? "matter-export-options" : "grid gap-2 text-sm sm:grid-cols-2"}`, children: [
+                      /* @__PURE__ */ jsxs94("label", { className: "thread-export-dialog-box flex items-center gap-2 rounded-xl border px-3 py-2", children: [
+                        /* @__PURE__ */ jsx106(
                           "input",
                           {
                             type: "checkbox",
@@ -35659,14 +35724,14 @@ function ThreadActionsDialog({
                         ),
                         translate("sharing.tokenAndPrice")
                       ] }),
-                      /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-box thread-export-dialog-subtitle flex items-center rounded-xl border px-3 py-2 text-xs", children: translate("sharing.hTMLKeepsTheChatStylingAndOmits") })
+                      /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-box thread-export-dialog-subtitle flex items-center rounded-xl border px-3 py-2 text-xs", children: translate("sharing.hTMLKeepsTheChatStylingAndOmits") })
                     ] })
                   ] })
                 ] }),
-                /* @__PURE__ */ jsxs93("div", { className: "thread-export-dialog-footer flex items-center justify-between gap-3 border-t px-5 py-4", children: [
-                  /* @__PURE__ */ jsx105("p", { className: "thread-export-dialog-subtitle min-w-0 text-xs", children: actionMode === "link" ? translate("sharing.readOnlyNoLoginRequired") : actionMode === "share" ? shareAvailable ? shareScope === "device" ? translate("sharing.accessAppliesToAllThreadsOnThis") : shareScope === "workspace" ? translate("sharing.accessAppliesToThisWorkspace") : translate("sharing.onlyInvitedMembersCanAccessThisThread") : translate("sharing.sharingIsUnavailableInThisConnection") : translate("sharing.selected_06be07", { value1: selectedCount, value2: selectedCount === 1 ? translate("sharing.turn_b09c73") : translate("sharing.turns_7cb1b2") }) }),
-                  /* @__PURE__ */ jsxs93("div", { className: "flex items-center gap-2", children: [
-                    /* @__PURE__ */ jsx105(
+                /* @__PURE__ */ jsxs94("div", { className: "thread-export-dialog-footer flex items-center justify-between gap-3 border-t px-5 py-4", children: [
+                  /* @__PURE__ */ jsx106("p", { className: "thread-export-dialog-subtitle min-w-0 text-xs", children: actionMode === "link" ? translate("sharing.readOnlyNoLoginRequired") : actionMode === "share" ? shareAvailable ? shareScope === "device" ? translate("sharing.accessAppliesToAllThreadsOnThis") : shareScope === "workspace" ? translate("sharing.accessAppliesToThisWorkspace") : translate("sharing.onlyInvitedMembersCanAccessThisThread") : translate("sharing.sharingIsUnavailableInThisConnection") : translate("sharing.selected_06be07", { value1: selectedCount, value2: selectedCount === 1 ? translate("sharing.turn_b09c73") : translate("sharing.turns_7cb1b2") }) }),
+                  /* @__PURE__ */ jsxs94("div", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsx106(
                       "button",
                       {
                         type: "button",
@@ -35676,8 +35741,8 @@ function ThreadActionsDialog({
                         children: matter ? translate("sharing.close") : translate("sharing.cancel")
                       }
                     ),
-                    actionMode === "link" || matter && actionMode === "share" && !shareAvailable ? null : actionMode === "share" ? /* @__PURE__ */ jsxs93(Fragment39, { children: [
-                      /* @__PURE__ */ jsx105(
+                    actionMode === "link" || matter && actionMode === "share" && !shareAvailable ? null : actionMode === "share" ? /* @__PURE__ */ jsxs94(Fragment39, { children: [
+                      /* @__PURE__ */ jsx106(
                         "button",
                         {
                           type: "submit",
@@ -35687,8 +35752,8 @@ function ThreadActionsDialog({
                           children: busy ? translate("sharing.saving") : editingShare ? translate("sharing.savePermissions") : shareScope === "device" ? translate("sharing.shareDevice") : shareScope === "workspace" ? translate("sharing.shareWorkspace") : translate("sharing.shareThisThread")
                         }
                       ),
-                      !shareAvailable ? /* @__PURE__ */ jsx105(ErrorMark, { kind: "unavailable", message: shareUnavailableMessage }) : null
-                    ] }) : /* @__PURE__ */ jsx105(
+                      !shareAvailable ? /* @__PURE__ */ jsx106(ErrorMark, { kind: "unavailable", message: shareUnavailableMessage }) : null
+                    ] }) : /* @__PURE__ */ jsx106(
                       "button",
                       {
                         type: "button",
@@ -35730,7 +35795,7 @@ import {
 // src/components/requests/RequestDock.tsx
 import { useEffect as useEffect61, useMemo as useMemo20, useRef as useRef67, useState as useState82 } from "react";
 import { ChevronDown as ChevronDown7, ChevronLeft as ChevronLeft2, ChevronRight as ChevronRight11, ChevronUp as ChevronUp5 } from "lucide-react";
-import { Fragment as Fragment40, jsx as jsx106, jsxs as jsxs94 } from "react/jsx-runtime";
+import { Fragment as Fragment40, jsx as jsx107, jsxs as jsxs95 } from "react/jsx-runtime";
 var SETTLE_MS2 = 450;
 var GONE_NOTE_MS = 6e3;
 function useRequestItem(request, items, load2) {
@@ -35774,8 +35839,8 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
     lastNewest.current = newest;
   }, [newest]);
   const item = useRequestItem(request, items, loadItemDetail);
-  const goneNote = gone ? /* @__PURE__ */ jsx106("p", { className: "request-dock-note", role: "status", children: translate("chat.requestGone") }) : null;
-  if (!request) return goneNote ? /* @__PURE__ */ jsx106("div", { className: "request-dock", children: goneNote }) : null;
+  const goneNote = gone ? /* @__PURE__ */ jsx107("p", { className: "request-dock-note", role: "status", children: translate("chat.requestGone") }) : null;
+  if (!request) return goneNote ? /* @__PURE__ */ jsx107("div", { className: "request-dock", children: goneNote }) : null;
   const topic = requestTopic(request, item);
   const many = requests.length > 1;
   const go = (step) => {
@@ -35783,20 +35848,20 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
     shown.current = { id: next, at: 0 };
     setChosen(next);
   };
-  return /* @__PURE__ */ jsxs94("div", { className: "request-dock", "data-folded": folded || void 0, role: "region", "aria-label": translate("chat.requestDock", { count: requests.length }), children: [
+  return /* @__PURE__ */ jsxs95("div", { className: "request-dock", "data-folded": folded || void 0, role: "region", "aria-label": translate("chat.requestDock", { count: requests.length }), children: [
     goneNote,
-    /* @__PURE__ */ jsxs94("p", { className: "sr-only", role: "status", children: [
+    /* @__PURE__ */ jsxs95("p", { className: "sr-only", role: "status", children: [
       requestTitle(topic),
       " ",
       requestSubject(request)
     ] }),
-    folded ? /* @__PURE__ */ jsxs94("button", { type: "button", className: "request-dock-folded", "aria-expanded": false, onClick: () => setFolded(false), children: [
-      /* @__PURE__ */ jsx106(StatusMark, { status: "waiting" }),
-      /* @__PURE__ */ jsx106("b", { children: requestTitle(topic) }),
-      /* @__PURE__ */ jsx106("span", { children: requestSubject(request) }),
-      many ? /* @__PURE__ */ jsx106("small", { children: requests.length }) : null,
-      /* @__PURE__ */ jsx106(ChevronUp5, { "aria-hidden": "true", "data-icon": "expand" })
-    ] }) : /* @__PURE__ */ jsx106(
+    folded ? /* @__PURE__ */ jsxs95("button", { type: "button", className: "request-dock-folded", "aria-expanded": false, onClick: () => setFolded(false), children: [
+      /* @__PURE__ */ jsx107(StatusMark, { status: "waiting" }),
+      /* @__PURE__ */ jsx107("b", { children: requestTitle(topic) }),
+      /* @__PURE__ */ jsx107("span", { children: requestSubject(request) }),
+      many ? /* @__PURE__ */ jsx107("small", { children: requests.length }) : null,
+      /* @__PURE__ */ jsx107(ChevronUp5, { "aria-hidden": "true", "data-icon": "expand" })
+    ] }) : /* @__PURE__ */ jsx107(
       PendingRequestCard,
       {
         request,
@@ -35805,17 +35870,17 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
         onRespond,
         armedAt: shown.current?.at ?? 0,
         onGone: () => setGone(true),
-        controls: /* @__PURE__ */ jsxs94("span", { className: "request-dock-controls", children: [
-          many ? /* @__PURE__ */ jsxs94(Fragment40, { children: [
-            /* @__PURE__ */ jsx106("button", { type: "button", "aria-label": translate("chat.requestPrevious"), title: translate("chat.requestPrevious"), onClick: () => go(-1), children: /* @__PURE__ */ jsx106(ChevronLeft2, { "aria-hidden": "true" }) }),
-            /* @__PURE__ */ jsxs94("span", { "aria-label": translate("chat.requestPosition", { index: at + 1, count: requests.length }), children: [
+        controls: /* @__PURE__ */ jsxs95("span", { className: "request-dock-controls", children: [
+          many ? /* @__PURE__ */ jsxs95(Fragment40, { children: [
+            /* @__PURE__ */ jsx107("button", { type: "button", "aria-label": translate("chat.requestPrevious"), title: translate("chat.requestPrevious"), onClick: () => go(-1), children: /* @__PURE__ */ jsx107(ChevronLeft2, { "aria-hidden": "true" }) }),
+            /* @__PURE__ */ jsxs95("span", { "aria-label": translate("chat.requestPosition", { index: at + 1, count: requests.length }), children: [
               at + 1,
               "/",
               requests.length
             ] }),
-            /* @__PURE__ */ jsx106("button", { type: "button", "aria-label": translate("chat.requestNext"), title: translate("chat.requestNext"), onClick: () => go(1), children: /* @__PURE__ */ jsx106(ChevronRight11, { "aria-hidden": "true" }) })
+            /* @__PURE__ */ jsx107("button", { type: "button", "aria-label": translate("chat.requestNext"), title: translate("chat.requestNext"), onClick: () => go(1), children: /* @__PURE__ */ jsx107(ChevronRight11, { "aria-hidden": "true" }) })
           ] }) : null,
-          /* @__PURE__ */ jsx106("button", { type: "button", "aria-expanded": true, "aria-label": translate("chat.requestFold"), title: translate("chat.requestFold"), onClick: () => setFolded(true), children: /* @__PURE__ */ jsx106(ChevronDown7, { "aria-hidden": "true" }) })
+          /* @__PURE__ */ jsx107("button", { type: "button", "aria-expanded": true, "aria-label": translate("chat.requestFold"), title: translate("chat.requestFold"), onClick: () => setFolded(true), children: /* @__PURE__ */ jsx107(ChevronDown7, { "aria-hidden": "true" }) })
         ] })
       },
       request.id
@@ -35824,20 +35889,20 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
 }
 
 // src/components/graph-chat/ThreadRelationBar.tsx
-import { CornerUpLeft, GitBranch } from "lucide-react";
-import { Fragment as Fragment41, jsx as jsx107, jsxs as jsxs95 } from "react/jsx-runtime";
+import { CornerUpLeft, GitBranch as GitBranch3 } from "lucide-react";
+import { Fragment as Fragment41, jsx as jsx108, jsxs as jsxs96 } from "react/jsx-runtime";
 function ThreadRelationBar({ parentThreadId, parent, currentWorkspaceId, href, onOpen }) {
   useI18n();
   const back = translate("chat.relationBack");
   const lead = translate("chat.relationSubThread");
   if (parent === null) {
-    return /* @__PURE__ */ jsx107("div", { className: "thread-relation-bar", "data-unavailable": "", children: /* @__PURE__ */ jsxs95("div", { className: "thread-relation-row", children: [
-      /* @__PURE__ */ jsx107(GitBranch, { className: "thread-relation-icon", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsxs95("span", { className: "thread-relation-lead", children: [
+    return /* @__PURE__ */ jsx108("div", { className: "thread-relation-bar", "data-unavailable": "", children: /* @__PURE__ */ jsxs96("div", { className: "thread-relation-row", children: [
+      /* @__PURE__ */ jsx108(GitBranch3, { className: "thread-relation-icon", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs96("span", { className: "thread-relation-lead", children: [
         lead,
         " \xB7"
       ] }),
-      /* @__PURE__ */ jsx107("span", { className: "thread-relation-missing", children: translate("chat.relationParentUnavailable") })
+      /* @__PURE__ */ jsx108("span", { className: "thread-relation-missing", children: translate("chat.relationParentUnavailable") })
     ] }) });
   }
   const title = parent?.title.trim() || parentThreadId.slice(0, 8);
@@ -35847,22 +35912,22 @@ function ThreadRelationBar({ parentThreadId, parent, currentWorkspaceId, href, o
     event.preventDefault();
     onOpen(parentThreadId);
   };
-  const link = (className, content, label) => href ? /* @__PURE__ */ jsx107("a", { className, href, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content }) : /* @__PURE__ */ jsx107("button", { type: "button", className, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content });
-  return /* @__PURE__ */ jsx107("div", { className: "thread-relation-bar", "data-loading": parent === void 0 ? "" : void 0, children: /* @__PURE__ */ jsxs95("div", { className: "thread-relation-row", children: [
-    /* @__PURE__ */ jsx107(GitBranch, { className: "thread-relation-icon", "aria-hidden": "true" }),
-    /* @__PURE__ */ jsxs95("span", { className: "thread-relation-lead", children: [
+  const link = (className, content, label) => href ? /* @__PURE__ */ jsx108("a", { className, href, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content }) : /* @__PURE__ */ jsx108("button", { type: "button", className, onClick: open, title: label ?? title, ...label ? { "aria-label": label } : {}, children: content });
+  return /* @__PURE__ */ jsx108("div", { className: "thread-relation-bar", "data-loading": parent === void 0 ? "" : void 0, children: /* @__PURE__ */ jsxs96("div", { className: "thread-relation-row", children: [
+    /* @__PURE__ */ jsx108(GitBranch3, { className: "thread-relation-icon", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsxs96("span", { className: "thread-relation-lead", children: [
       lead,
       " \xB7 ",
       translate("chat.relationFrom")
     ] }),
     link("thread-relation-parent", title),
-    place ? /* @__PURE__ */ jsxs95("span", { className: "thread-relation-place", title: place, children: [
+    place ? /* @__PURE__ */ jsxs96("span", { className: "thread-relation-place", title: place, children: [
       "\xB7 ",
       place
     ] }) : null,
-    link("thread-relation-back", /* @__PURE__ */ jsxs95(Fragment41, { children: [
-      /* @__PURE__ */ jsx107(CornerUpLeft, { "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx107("span", { className: "thread-relation-back-text", children: back })
+    link("thread-relation-back", /* @__PURE__ */ jsxs96(Fragment41, { children: [
+      /* @__PURE__ */ jsx108(CornerUpLeft, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx108("span", { className: "thread-relation-back-text", children: back })
     ] }), back)
   ] }) });
 }
@@ -35871,7 +35936,7 @@ function ThreadRelationBar({ parentThreadId, parent, currentWorkspaceId, href, o
 import { MessageCircleQuestion, MessageSquareText, Quote as Quote5 } from "lucide-react";
 import { useEffect as useEffect62, useRef as useRef68, useState as useState83 } from "react";
 import { createPortal as createPortal10 } from "react-dom";
-import { Fragment as Fragment42, jsx as jsx108, jsxs as jsxs96 } from "react/jsx-runtime";
+import { Fragment as Fragment42, jsx as jsx109, jsxs as jsxs97 } from "react/jsx-runtime";
 var MESSAGE = '[data-testid="chat-message"]';
 function selectedQuote(root, turnNumber) {
   const selection = window.getSelection();
@@ -35994,7 +36059,7 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
   } };
   const theme = shellThemeProps(root.current);
   return createPortal10(
-    /* @__PURE__ */ jsx108("div", { className: `thread-ui-shell quote-selection-layer ${theme.themeClass}`.trim(), "data-theme-effective": theme["data-theme-effective"], children: /* @__PURE__ */ jsxs96(
+    /* @__PURE__ */ jsx109("div", { className: `thread-ui-shell quote-selection-layer ${theme.themeClass}`.trim(), "data-theme-effective": theme["data-theme-effective"], children: /* @__PURE__ */ jsxs97(
       "div",
       {
         ref: pill,
@@ -36005,11 +36070,11 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
         style: { left: offer.left, top: offer.top },
         onKeyDown: keys,
         children: [
-          /* @__PURE__ */ jsxs96("button", { type: "button", className: "quote-selection-action", title: translate("chat.quoteSelectionHint"), ...hold, onClick: add, children: [
-            /* @__PURE__ */ jsx108(Quote5, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxs97("button", { type: "button", className: "quote-selection-action", title: translate("chat.quoteSelectionHint"), ...hold, onClick: add, children: [
+            /* @__PURE__ */ jsx109(Quote5, { "aria-hidden": "true" }),
             translate("chat.quoteSelection")
           ] }),
-          ask ? /* @__PURE__ */ jsx108(
+          ask ? /* @__PURE__ */ jsx109(
             "button",
             {
               type: "button",
@@ -36017,11 +36082,11 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
               ...hold,
               onClick: ask,
               title: quickAsk ? translate("chat.quoteQuickAskHint") : void 0,
-              children: quickAsk ? /* @__PURE__ */ jsxs96(Fragment42, { children: [
-                /* @__PURE__ */ jsx108(MessageCircleQuestion, { "aria-hidden": "true" }),
+              children: quickAsk ? /* @__PURE__ */ jsxs97(Fragment42, { children: [
+                /* @__PURE__ */ jsx109(MessageCircleQuestion, { "aria-hidden": "true" }),
                 translate("chat.quoteQuickAsk")
-              ] }) : /* @__PURE__ */ jsxs96(Fragment42, { children: [
-                /* @__PURE__ */ jsx108(MessageSquareText, { "aria-hidden": "true" }),
+              ] }) : /* @__PURE__ */ jsxs97(Fragment42, { children: [
+                /* @__PURE__ */ jsx109(MessageSquareText, { "aria-hidden": "true" }),
                 translate("chat.quoteAskSideChat")
               ] })
             }
@@ -36034,7 +36099,7 @@ function QuoteSelectionPill({ root, composerRef, turnNumber, onQuote }) {
 }
 
 // src/components/graph-chat/GraphChatThreadChatPanel.tsx
-import { jsx as jsx109, jsxs as jsxs97 } from "react/jsx-runtime";
+import { jsx as jsx110, jsxs as jsxs98 } from "react/jsx-runtime";
 var NO_REQUESTS = [];
 function GraphChatThreadChatPanel({
   detail,
@@ -36342,7 +36407,7 @@ function GraphChatThreadChatPanel({
   const timelineElement = useMemo21(() => {
     if (!detail) return null;
     const threadRunning = detail.thread.status === "running" || detail.thread.activeTurnId !== null;
-    return /* @__PURE__ */ jsx109(
+    return /* @__PURE__ */ jsx110(
       TimelineComponent,
       {
         threadId: detail.thread.id,
@@ -36395,7 +36460,7 @@ function GraphChatThreadChatPanel({
     const items = (detail?.pendingRequests ?? []).flatMap((request) => request.itemId ? [request.itemId] : []);
     return hasPendingRequests || asksFirst ? { waiting: hasPendingRequests, asksFirst, items } : NOT_AWAITING;
   }, [asksFirst, hasPendingRequests, detail?.pendingRequests]);
-  const requestDock = detail && !timelinePending ? /* @__PURE__ */ jsx109(
+  const requestDock = detail && !timelinePending ? /* @__PURE__ */ jsx110(
     RequestDock,
     {
       requests: detail.pendingRequests,
@@ -36405,14 +36470,14 @@ function GraphChatThreadChatPanel({
       loadItemDetail: adapter.loadHistoryItemDetail
     }
   ) : null;
-  return /* @__PURE__ */ jsx109(AwaitingReaderContext.Provider, { value: awaitingReader, children: /* @__PURE__ */ jsx109(QuoteScopeContext.Provider, { value: quoteScope, children: /* @__PURE__ */ jsxs97(
+  return /* @__PURE__ */ jsx110(AwaitingReaderContext.Provider, { value: awaitingReader, children: /* @__PURE__ */ jsx110(QuoteScopeContext.Provider, { value: quoteScope, children: /* @__PURE__ */ jsxs98(
     "div",
     {
       ref: panelRootRef,
       "data-testid": "chat-panel",
       className: "thread-graph-chat-panel relative flex h-full min-h-0 flex-col",
       children: [
-        !timelinePending && detail && parentThreadId && adapter.describeThread ? /* @__PURE__ */ jsx109(
+        !timelinePending && detail && parentThreadId && adapter.describeThread ? /* @__PURE__ */ jsx110(
           ThreadRelationBar,
           {
             parentThreadId,
@@ -36423,19 +36488,19 @@ function GraphChatThreadChatPanel({
           }
         ) : null,
         beforeTimelineContent,
-        timelinePending || !detail ? /* @__PURE__ */ jsx109("div", { className: "thread-timeline-surface thread-timeline-pending flex min-h-0 flex-1 flex-col", children: timelinePending }) : /* @__PURE__ */ jsx109(TranscriptAgentProvider, { agent: transcriptAgent, children: timelineElement }),
-        /* @__PURE__ */ jsx109("div", { className: `thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending || !detail ? "" : "sm:flex"}`, children: /* @__PURE__ */ jsxs97("span", { className: "min-w-0", children: [
+        timelinePending || !detail ? /* @__PURE__ */ jsx110("div", { className: "thread-timeline-surface thread-timeline-pending flex min-h-0 flex-1 flex-col", children: timelinePending }) : /* @__PURE__ */ jsx110(TranscriptAgentProvider, { agent: transcriptAgent, children: timelineElement }),
+        /* @__PURE__ */ jsx110("div", { className: `thread-chat-usage-footer hidden shrink-0 items-center px-4 py-1 text-[10px] leading-4 ${timelinePending || !detail ? "" : "sm:flex"}`, children: /* @__PURE__ */ jsxs98("span", { className: "min-w-0", children: [
           detail?.turns.length ?? 0,
           " ",
           translate("chat.turn_b09c73"),
           (detail?.turns.length ?? 0) !== 1 ? translate("chat.s") : "",
-          /* @__PURE__ */ jsx109("span", { className: "mx-1 text-[var(--theme-border-contrast)]", children: "|" }),
+          /* @__PURE__ */ jsx110("span", { className: "mx-1 text-[var(--theme-border-contrast)]", children: "|" }),
           transcriptItemCount,
           " ",
           translate("chat.item"),
           transcriptItemCount !== 1 ? translate("chat.s") : ""
         ] }) }),
-        resolvedComposerProps ? useFloatingMobileComposer ? /* @__PURE__ */ jsx109(
+        resolvedComposerProps ? useFloatingMobileComposer ? /* @__PURE__ */ jsx110(
           "div",
           {
             ref: setComposerHostRefs,
@@ -36444,7 +36509,7 @@ function GraphChatThreadChatPanel({
               bottom: `${floatingMobileComposerBottomOffset}px`,
               paddingBottom: "max(env(safe-area-inset-bottom), var(--android-safe-area-bottom, 0px))"
             },
-            children: /* @__PURE__ */ jsx109(
+            children: /* @__PURE__ */ jsx110(
               ThreadComposer,
               {
                 ...resolvedComposerProps,
@@ -36455,13 +36520,13 @@ function GraphChatThreadChatPanel({
               }
             )
           }
-        ) : /* @__PURE__ */ jsx109(
+        ) : /* @__PURE__ */ jsx110(
           "div",
           {
             ref: setComposerHostRefs,
             className: "thread-graph-composer-host shrink-0",
             style: { "--thread-composer-keyboard-inset": `${mobileComposerBottomOffset}px` },
-            children: /* @__PURE__ */ jsx109(
+            children: /* @__PURE__ */ jsx110(
               ThreadComposer,
               {
                 ...resolvedComposerProps,
@@ -36471,8 +36536,8 @@ function GraphChatThreadChatPanel({
               }
             )
           }
-        ) : requestDock ? /* @__PURE__ */ jsx109("div", { className: "request-dock-host", children: requestDock }) : null,
-        resolvedComposerProps && !timelinePending && detail ? /* @__PURE__ */ jsx109(
+        ) : requestDock ? /* @__PURE__ */ jsx110("div", { className: "request-dock-host", children: requestDock }) : null,
+        resolvedComposerProps && !timelinePending && detail ? /* @__PURE__ */ jsx110(
           QuoteSelectionPill,
           {
             root: panelRootRef,
@@ -36483,7 +36548,7 @@ function GraphChatThreadChatPanel({
             }
           }
         ) : null,
-        quoteMark?.message.isConnected ? /* @__PURE__ */ jsx109(
+        quoteMark?.message.isConnected ? /* @__PURE__ */ jsx110(
           QuoteMark,
           {
             message: quoteMark.message,
@@ -36496,7 +36561,7 @@ function GraphChatThreadChatPanel({
           },
           quoteMark.key
         ) : null,
-        quoteCard ? /* @__PURE__ */ jsx109(
+        quoteCard ? /* @__PURE__ */ jsx110(
           QuoteFallbackCard,
           {
             quote: quoteCard.quote,
@@ -36514,7 +36579,7 @@ function GraphChatThreadChatPanel({
 }
 
 // src/ThreadDetailSurface.tsx
-import { jsx as jsx110, jsxs as jsxs98 } from "react/jsx-runtime";
+import { jsx as jsx111, jsxs as jsxs99 } from "react/jsx-runtime";
 function summarizeThreadUsage(detail) {
   return detail.turns.reduce(
     (summary2, turn) => {
@@ -36709,11 +36774,13 @@ function ThreadDetailSurface({
       ...cancelPendingSteer ? { cancelPendingSteer } : {},
       ...adapter.editTurn ? { onEditTurn: adapter.editTurn } : {},
       ...adapter.forkTurn ? { onForkTurn: adapter.forkTurn } : {},
+      ...adapter.fileChanges ? { fileChanges: adapter.fileChanges } : {},
       onRetryPrompt: (prompt) => adapter.sendPrompt({ prompt })
     }),
     [
       adapter.editTurn,
       adapter.forkTurn,
+      adapter.fileChanges,
       adapter.sendPrompt,
       resolveWorkspacePath,
       detail?.workspace.absPath,
@@ -36747,7 +36814,7 @@ function ThreadDetailSurface({
     ) : 0,
     [detail]
   );
-  const resolvedWorkspaceContent = workspaceContent ?? (detail ? /* @__PURE__ */ jsx110(
+  const resolvedWorkspaceContent = workspaceContent ?? (detail ? /* @__PURE__ */ jsx111(
     ThreadGraphWorkspacePanel,
     {
       detail,
@@ -36762,7 +36829,7 @@ function ThreadDetailSurface({
     }
   ) : null);
   const pending = !detail && loading;
-  const pendingContent = loadingContent ?? /* @__PURE__ */ jsx110(ThreadOpeningSkeleton, { meta: openingMeta });
+  const pendingContent = loadingContent ?? /* @__PURE__ */ jsx111(ThreadOpeningSkeleton, { meta: openingMeta });
   const workspaceMissing = !pending && detail?.workspacePathStatus === "missing";
   const pageMark = [
     error && !loading && !errorContent ? error : null,
@@ -36776,16 +36843,16 @@ ${detail.workspace.absPath}` : null
 ${pageMark}` : pageMark } : composerProps,
     [composerProps, pageMark, pageMarkOnComposer]
   );
-  const defaultContent = detail || pending ? /* @__PURE__ */ jsxs98("div", { className, children: [
-    floatingPanel ? /* @__PURE__ */ jsx110("div", { className: "fixed right-3 top-20 z-50 lg:absolute lg:right-4 lg:top-16", children: floatingPanel }) : null,
+  const defaultContent = detail || pending ? /* @__PURE__ */ jsxs99("div", { className, children: [
+    floatingPanel ? /* @__PURE__ */ jsx111("div", { className: "fixed right-3 top-20 z-50 lg:absolute lg:right-4 lg:top-16", children: floatingPanel }) : null,
     error && !loading ? errorContent : null,
     workspaceMissing ? workspaceMissingContent : null,
-    pageMark && !pageMarkOnComposer ? /* @__PURE__ */ jsx110("div", { className: "thread-detail-error-mark flex shrink-0 justify-end px-4 py-1 sm:px-6", children: /* @__PURE__ */ jsx110(ErrorMark, { message: pageMark }) }) : null,
-    /* @__PURE__ */ jsx110(
+    pageMark && !pageMarkOnComposer ? /* @__PURE__ */ jsx111("div", { className: "thread-detail-error-mark flex shrink-0 justify-end px-4 py-1 sm:px-6", children: /* @__PURE__ */ jsx111(ErrorMark, { message: pageMark }) }) : null,
+    /* @__PURE__ */ jsx111(
       "div",
       {
         className: activeView === "chat" ? "flex min-h-0 flex-1 flex-col" : "hidden",
-        children: /* @__PURE__ */ jsx110(
+        children: /* @__PURE__ */ jsx111(
           GraphChatThreadChatPanel,
           {
             detail,
@@ -36806,11 +36873,11 @@ ${pageMark}` : pageMark } : composerProps,
         )
       }
     ),
-    /* @__PURE__ */ jsx110(
+    /* @__PURE__ */ jsx111(
       "div",
       {
         className: activeView === "shell" ? "flex min-h-0 flex-1 flex-col" : "hidden",
-        children: pending || !detail ? activeView === "shell" ? pendingContent : null : shellContent ?? (detail.thread.isLoaded && terminalPanelEnabled && adapter.shell ? /* @__PURE__ */ jsx110(
+        children: pending || !detail ? activeView === "shell" ? pendingContent : null : shellContent ?? (detail.thread.isLoaded && terminalPanelEnabled && adapter.shell ? /* @__PURE__ */ jsx111(
           ShellPanelComponent,
           {
             ref: shellPanelRef,
@@ -36823,18 +36890,18 @@ ${pageMark}` : pageMark } : composerProps,
             showFloatingToolbox: false,
             ...onShellStateChange ? { onStateChange: onShellStateChange } : {}
           }
-        ) : detail.thread.isLoaded && !terminalPanelEnabled ? shellUnavailableContent ?? /* @__PURE__ */ jsx110("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs98("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
-          /* @__PURE__ */ jsx110("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.terminalPluginDisabled") }),
-          /* @__PURE__ */ jsx110("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-muted)]", children: translate("workbench.enableTheTerminalPluginInSettingsTo") })
-        ] }) }) : shellDisconnectedContent ?? /* @__PURE__ */ jsx110("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs98("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
-          /* @__PURE__ */ jsx110("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.threadDisconnected") }),
-          /* @__PURE__ */ jsx110("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("workbench.reconnectThisThreadBeforeCreatingOrAttaching") })
+        ) : detail.thread.isLoaded && !terminalPanelEnabled ? shellUnavailableContent ?? /* @__PURE__ */ jsx111("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs99("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
+          /* @__PURE__ */ jsx111("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.terminalPluginDisabled") }),
+          /* @__PURE__ */ jsx111("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-muted)]", children: translate("workbench.enableTheTerminalPluginInSettingsTo") })
+        ] }) }) : shellDisconnectedContent ?? /* @__PURE__ */ jsx111("div", { className: "flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6", children: /* @__PURE__ */ jsxs99("div", { className: "thread-empty-surface max-w-md rounded-[1.6rem] border px-6 py-8 text-center", children: [
+          /* @__PURE__ */ jsx111("p", { className: "text-base font-medium text-[var(--theme-fg)]", children: translate("workbench.threadDisconnected") }),
+          /* @__PURE__ */ jsx111("p", { className: "mt-3 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("workbench.reconnectThisThreadBeforeCreatingOrAttaching") })
         ] }) }))
       }
     ),
     dialogs
-  ] }) : emptyContent ?? /* @__PURE__ */ jsx110("div", { className: "flex flex-1 items-center justify-center px-6 py-12 text-center text-[var(--theme-fg-muted)]", children: translate("workbench.selectAThreadToInspect") });
-  const surface = /* @__PURE__ */ jsx110(
+  ] }) : emptyContent ?? /* @__PURE__ */ jsx111("div", { className: "flex flex-1 items-center justify-center px-6 py-12 text-center text-[var(--theme-fg-muted)]", children: translate("workbench.selectAThreadToInspect") });
+  const surface = /* @__PURE__ */ jsx111(
     ThreadWorkspaceLayout,
     {
       deviceMonitor,
@@ -36894,7 +36961,7 @@ ${pageMark}` : pageMark } : composerProps,
     }
   );
   if (providedPlugins) {
-    return /* @__PURE__ */ jsx110(PluginContext.Provider, { value: plugins, children: surface });
+    return /* @__PURE__ */ jsx111(PluginContext.Provider, { value: plugins, children: surface });
   }
   return surface;
 }
@@ -36907,7 +36974,7 @@ import {
   useRef as useRef71,
   useState as useState85
 } from "react";
-import { jsx as jsx111 } from "react/jsx-runtime";
+import { jsx as jsx112 } from "react/jsx-runtime";
 var DEFAULT_PLUGIN_PROVIDER_ADAPTER = {};
 var DEFAULT_BUILTIN_PLUGINS = [];
 function PluginSettingsSection({ section, pluginId, plugin, adapter, onSaved }) {
@@ -37079,7 +37146,7 @@ function PluginProvider({
       id: `plugin:${module.manifest.id}:${section.id}`,
       label: section.label,
       description: section.description,
-      content: /* @__PURE__ */ jsx111(PluginSettingsSection, { section, pluginId: module.manifest.id, plugin: devicePlugin, adapter, onSaved: settingsSaved })
+      content: /* @__PURE__ */ jsx112(PluginSettingsSection, { section, pluginId: module.manifest.id, plugin: devicePlugin, adapter, onSaved: settingsSaved })
     }))];
   }), [adapter, builtinPlugins, plugins, settingsPluginIds, settingsSaved]);
   const value = useMemo23(
@@ -37116,11 +37183,11 @@ function PluginProvider({
       uninstallPlugin
     ]
   );
-  return /* @__PURE__ */ jsx111(PluginContext.Provider, { value, children: children2 });
+  return /* @__PURE__ */ jsx112(PluginContext.Provider, { value, children: children2 });
 }
 
 // src/plugins/PluginActionOutput.tsx
-import { Fragment as Fragment43, jsx as jsx112, jsxs as jsxs99 } from "react/jsx-runtime";
+import { Fragment as Fragment43, jsx as jsx113, jsxs as jsxs100 } from "react/jsx-runtime";
 var OUTPUT_LIMIT = 24e3;
 function PluginActionOutput({
   pluginId,
@@ -37136,14 +37203,14 @@ function PluginActionOutput({
   } catch {
     json = String(output);
   }
-  const raw = /* @__PURE__ */ jsxs99(Fragment43, { children: [
-    /* @__PURE__ */ jsx112("pre", { className: "plugin-report-pre", children: json.slice(0, OUTPUT_LIMIT) }),
-    json.length > OUTPUT_LIMIT && /* @__PURE__ */ jsx112("p", { className: "plugin-report-note", children: t2("automation.outputTruncated") })
+  const raw = /* @__PURE__ */ jsxs100(Fragment43, { children: [
+    /* @__PURE__ */ jsx113("pre", { className: "plugin-report-pre", children: json.slice(0, OUTPUT_LIMIT) }),
+    json.length > OUTPUT_LIMIT && /* @__PURE__ */ jsx113("p", { className: "plugin-report-note", children: t2("automation.outputTruncated") })
   ] });
-  return /* @__PURE__ */ jsxs99("section", { className: "plugin-action-output", "aria-label": t2("automation.pluginOutput"), children: [
+  return /* @__PURE__ */ jsxs100("section", { className: "plugin-action-output", "aria-label": t2("automation.pluginOutput"), children: [
     rendered2 ?? raw,
-    rendered2 && /* @__PURE__ */ jsxs99("details", { className: "plugin-report-disclosure", children: [
-      /* @__PURE__ */ jsx112("summary", { children: t2("automation.rawOutput") }),
+    rendered2 && /* @__PURE__ */ jsxs100("details", { className: "plugin-report-disclosure", children: [
+      /* @__PURE__ */ jsx113("summary", { children: t2("automation.rawOutput") }),
       raw
     ] })
   ] });
@@ -37156,7 +37223,7 @@ import { useRef as useRef72, useState as useState87 } from "react";
 // src/plugins/InstalledPluginPanel.tsx
 import { CircleAlert as CircleAlert2, CircleCheck, CircleDashed, RefreshCw, TriangleAlert as TriangleAlert4 } from "lucide-react";
 import { useCallback as useCallback31, useEffect as useEffect65, useState as useState86 } from "react";
-import { Fragment as Fragment44, jsx as jsx113, jsxs as jsxs100 } from "react/jsx-runtime";
+import { Fragment as Fragment44, jsx as jsx114, jsxs as jsxs101 } from "react/jsx-runtime";
 var HEALTH = {
   ok: { icon: CircleCheck, label: "settings.healthOk" },
   needs_reauth: { icon: TriangleAlert4, label: "settings.healthNeedsReauth" },
@@ -37167,9 +37234,9 @@ function HealthMark({ item }) {
   const { t: t2 } = useI18n();
   const known3 = HEALTH[item.status] ?? HEALTH.transient;
   const Icon = known3.icon;
-  return /* @__PURE__ */ jsxs100("span", { className: "installed-plugin-health", "data-status": HEALTH[item.status] ? item.status : "transient", children: [
-    /* @__PURE__ */ jsx113(Icon, { size: 15, "aria-hidden": "true" }),
-    /* @__PURE__ */ jsx113("span", { children: item.statusText || t2(known3.label) })
+  return /* @__PURE__ */ jsxs101("span", { className: "installed-plugin-health", "data-status": HEALTH[item.status] ? item.status : "transient", children: [
+    /* @__PURE__ */ jsx114(Icon, { size: 15, "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx114("span", { children: item.statusText || t2(known3.label) })
   ] });
 }
 function statusOf(output) {
@@ -37212,11 +37279,11 @@ function InstalledPluginPanel({ plugin }) {
   }, [refresh]);
   const install = plugin.capabilities.install;
   const permissions = plugin.capabilities.permissions ?? [];
-  return /* @__PURE__ */ jsxs100("div", { className: "installed-plugin-panel", children: [
-    canStatus && /* @__PURE__ */ jsxs100("section", { "aria-labelledby": "installed-plugin-status", children: [
-      /* @__PURE__ */ jsxs100("header", { className: "installed-plugin-heading", children: [
-        /* @__PURE__ */ jsx113("h3", { id: "installed-plugin-status", children: t2("settings.installedStatus") }),
-        /* @__PURE__ */ jsxs100(
+  return /* @__PURE__ */ jsxs101("div", { className: "installed-plugin-panel", children: [
+    canStatus && /* @__PURE__ */ jsxs101("section", { "aria-labelledby": "installed-plugin-status", children: [
+      /* @__PURE__ */ jsxs101("header", { className: "installed-plugin-heading", children: [
+        /* @__PURE__ */ jsx114("h3", { id: "installed-plugin-status", children: t2("settings.installedStatus") }),
+        /* @__PURE__ */ jsxs101(
           "button",
           {
             type: "button",
@@ -37225,59 +37292,59 @@ function InstalledPluginPanel({ plugin }) {
             disabled: loading,
             "aria-label": t2("settings.installedRefresh"),
             children: [
-              /* @__PURE__ */ jsx113(RefreshCw, { size: 14, "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx113("span", { children: loading ? t2("settings.installedLoading") : t2("settings.installedRefresh") })
+              /* @__PURE__ */ jsx114(RefreshCw, { size: 14, "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx114("span", { children: loading ? t2("settings.installedLoading") : t2("settings.installedRefresh") })
             ]
           }
         )
       ] }),
-      error && /* @__PURE__ */ jsx113(ErrorMark, { message: t2("settings.installedStatusFailed"), detail: error, onRetry: () => void refresh() }),
-      status3?.summary && /* @__PURE__ */ jsx113("p", { className: "installed-plugin-summary", children: status3.summary }),
-      status3?.sections?.map((section) => /* @__PURE__ */ jsxs100("div", { className: "installed-plugin-group", children: [
-        /* @__PURE__ */ jsx113("h4", { children: section.title }),
-        /* @__PURE__ */ jsx113("ul", { children: section.items.map((item) => /* @__PURE__ */ jsxs100("li", { children: [
-          /* @__PURE__ */ jsx113("span", { className: "installed-plugin-label", children: item.label }),
-          /* @__PURE__ */ jsx113(HealthMark, { item }),
-          item.detail && /* @__PURE__ */ jsx113("span", { className: "installed-plugin-detail", children: item.detail })
+      error && /* @__PURE__ */ jsx114(ErrorMark, { message: t2("settings.installedStatusFailed"), detail: error, onRetry: () => void refresh() }),
+      status3?.summary && /* @__PURE__ */ jsx114("p", { className: "installed-plugin-summary", children: status3.summary }),
+      status3?.sections?.map((section) => /* @__PURE__ */ jsxs101("div", { className: "installed-plugin-group", children: [
+        /* @__PURE__ */ jsx114("h4", { children: section.title }),
+        /* @__PURE__ */ jsx114("ul", { children: section.items.map((item) => /* @__PURE__ */ jsxs101("li", { children: [
+          /* @__PURE__ */ jsx114("span", { className: "installed-plugin-label", children: item.label }),
+          /* @__PURE__ */ jsx114(HealthMark, { item }),
+          item.detail && /* @__PURE__ */ jsx114("span", { className: "installed-plugin-detail", children: item.detail })
         ] }, item.label)) })
       ] }, section.title)),
-      /* @__PURE__ */ jsx113("p", { className: "plugin-settings-hint", children: t2("settings.installedReadOnly") })
+      /* @__PURE__ */ jsx114("p", { className: "plugin-settings-hint", children: t2("settings.installedReadOnly") })
     ] }),
-    /* @__PURE__ */ jsxs100("section", { "aria-labelledby": "installed-plugin-runs", children: [
-      /* @__PURE__ */ jsx113("h3", { id: "installed-plugin-runs", children: t2("settings.installedRuns") }),
-      runs && !runs.length && /* @__PURE__ */ jsx113("p", { className: "plugin-settings-hint", children: t2("settings.installedNoRuns") }),
-      !!runs?.length && /* @__PURE__ */ jsx113("ul", { className: "installed-plugin-runs", children: runs.slice(0, 6).map((run) => /* @__PURE__ */ jsxs100("li", { "data-state": run.state, children: [
-        /* @__PURE__ */ jsx113("span", { children: time(run.startedAt, locale) }),
-        /* @__PURE__ */ jsx113("span", { children: run.action }),
-        /* @__PURE__ */ jsx113("span", { children: t2(run.trigger === "schedule" ? "settings.runSchedule" : "settings.runManual") }),
-        /* @__PURE__ */ jsx113("span", { children: t2(run.state === "completed" ? "settings.runCompleted" : "settings.runFailed") }),
-        run.error && /* @__PURE__ */ jsx113("span", { className: "installed-plugin-run-error", children: run.error })
+    /* @__PURE__ */ jsxs101("section", { "aria-labelledby": "installed-plugin-runs", children: [
+      /* @__PURE__ */ jsx114("h3", { id: "installed-plugin-runs", children: t2("settings.installedRuns") }),
+      runs && !runs.length && /* @__PURE__ */ jsx114("p", { className: "plugin-settings-hint", children: t2("settings.installedNoRuns") }),
+      !!runs?.length && /* @__PURE__ */ jsx114("ul", { className: "installed-plugin-runs", children: runs.slice(0, 6).map((run) => /* @__PURE__ */ jsxs101("li", { "data-state": run.state, children: [
+        /* @__PURE__ */ jsx114("span", { children: time(run.startedAt, locale) }),
+        /* @__PURE__ */ jsx114("span", { children: run.action }),
+        /* @__PURE__ */ jsx114("span", { children: t2(run.trigger === "schedule" ? "settings.runSchedule" : "settings.runManual") }),
+        /* @__PURE__ */ jsx114("span", { children: t2(run.state === "completed" ? "settings.runCompleted" : "settings.runFailed") }),
+        run.error && /* @__PURE__ */ jsx114("span", { className: "installed-plugin-run-error", children: run.error })
       ] }, run.id)) })
     ] }),
-    /* @__PURE__ */ jsxs100("section", { "aria-labelledby": "installed-plugin-details", children: [
-      /* @__PURE__ */ jsx113("h3", { id: "installed-plugin-details", children: t2("settings.installedDetails") }),
-      /* @__PURE__ */ jsxs100("dl", { className: "installed-plugin-details", children: [
-        /* @__PURE__ */ jsx113("dt", { children: t2("settings.installedVersion") }),
-        /* @__PURE__ */ jsx113("dd", { children: plugin.version }),
-        /* @__PURE__ */ jsx113("dt", { children: t2("settings.installedPermissions") }),
-        /* @__PURE__ */ jsx113("dd", { children: permissions.length ? permissions.map((p) => /* @__PURE__ */ jsx113("span", { className: "installed-plugin-permission", children: p === "pockymoeCli" ? t2("settings.permissionPockymoeCli") : p }, p)) : t2("settings.installedNoPermissions") }),
-        install?.source && /* @__PURE__ */ jsxs100(Fragment44, { children: [
-          /* @__PURE__ */ jsx113("dt", { children: t2("settings.installedSource") }),
-          /* @__PURE__ */ jsxs100("dd", { className: "installed-plugin-source", children: [
-            /* @__PURE__ */ jsx113("span", { children: install.source }),
-            /* @__PURE__ */ jsx113(CopyButton, { value: install.source, label: t2("settings.installedCopySource") })
+    /* @__PURE__ */ jsxs101("section", { "aria-labelledby": "installed-plugin-details", children: [
+      /* @__PURE__ */ jsx114("h3", { id: "installed-plugin-details", children: t2("settings.installedDetails") }),
+      /* @__PURE__ */ jsxs101("dl", { className: "installed-plugin-details", children: [
+        /* @__PURE__ */ jsx114("dt", { children: t2("settings.installedVersion") }),
+        /* @__PURE__ */ jsx114("dd", { children: plugin.version }),
+        /* @__PURE__ */ jsx114("dt", { children: t2("settings.installedPermissions") }),
+        /* @__PURE__ */ jsx114("dd", { children: permissions.length ? permissions.map((p) => /* @__PURE__ */ jsx114("span", { className: "installed-plugin-permission", children: p === "pockymoeCli" ? t2("settings.permissionPockymoeCli") : p }, p)) : t2("settings.installedNoPermissions") }),
+        install?.source && /* @__PURE__ */ jsxs101(Fragment44, { children: [
+          /* @__PURE__ */ jsx114("dt", { children: t2("settings.installedSource") }),
+          /* @__PURE__ */ jsxs101("dd", { className: "installed-plugin-source", children: [
+            /* @__PURE__ */ jsx114("span", { children: install.source }),
+            /* @__PURE__ */ jsx114(CopyButton, { value: install.source, label: t2("settings.installedCopySource") })
           ] })
         ] }),
-        install?.commit && /* @__PURE__ */ jsxs100(Fragment44, { children: [
-          /* @__PURE__ */ jsx113("dt", { children: t2("settings.installedCommit") }),
-          /* @__PURE__ */ jsxs100("dd", { className: "installed-plugin-source", children: [
-            /* @__PURE__ */ jsx113("code", { children: install.commit.slice(0, 12) }),
-            /* @__PURE__ */ jsx113(CopyButton, { value: install.commit, label: t2("settings.installedCopyCommit") })
+        install?.commit && /* @__PURE__ */ jsxs101(Fragment44, { children: [
+          /* @__PURE__ */ jsx114("dt", { children: t2("settings.installedCommit") }),
+          /* @__PURE__ */ jsxs101("dd", { className: "installed-plugin-source", children: [
+            /* @__PURE__ */ jsx114("code", { children: install.commit.slice(0, 12) }),
+            /* @__PURE__ */ jsx114(CopyButton, { value: install.commit, label: t2("settings.installedCopyCommit") })
           ] })
         ] }),
-        install?.updatedAt && /* @__PURE__ */ jsxs100(Fragment44, { children: [
-          /* @__PURE__ */ jsx113("dt", { children: t2("settings.installedUpdated") }),
-          /* @__PURE__ */ jsx113("dd", { children: time(install.updatedAt, locale) })
+        install?.updatedAt && /* @__PURE__ */ jsxs101(Fragment44, { children: [
+          /* @__PURE__ */ jsx114("dt", { children: t2("settings.installedUpdated") }),
+          /* @__PURE__ */ jsx114("dd", { children: time(install.updatedAt, locale) })
         ] })
       ] })
     ] })
@@ -37285,7 +37352,7 @@ function InstalledPluginPanel({ plugin }) {
 }
 
 // src/plugins/PluginSettingsButton.tsx
-import { jsx as jsx114, jsxs as jsxs101 } from "react/jsx-runtime";
+import { jsx as jsx115, jsxs as jsxs102 } from "react/jsx-runtime";
 function PluginSettingsButton({ plugin, className }) {
   const { t: t2 } = useI18n();
   const plugins = useDevicePlugins();
@@ -37300,15 +37367,15 @@ function PluginSettingsButton({ plugin, className }) {
   if (!sections.length && !installed) return null;
   const label = t2("settings.pluginSettings", { value1: plugin.name });
   const single = sections.length === 1 ? sections[0] : null;
-  return /* @__PURE__ */ jsxs101(Dialog, { open, onOpenChange: (next) => {
+  return /* @__PURE__ */ jsxs102(Dialog, { open, onOpenChange: (next) => {
     if (next) {
       const host = trigger.current?.closest("[data-theme-effective]");
       setTheme({ effective: host?.dataset.themeEffective, mode: host?.dataset.themeMode });
     }
     setOpen(next);
   }, children: [
-    /* @__PURE__ */ jsx114(DialogTrigger, { asChild: true, children: /* @__PURE__ */ jsx114("button", { ref: trigger, type: "button", className: className ?? "plugin-settings-trigger", "aria-label": label, title: label, children: /* @__PURE__ */ jsx114(Settings2, { "data-icon": "settings", size: 15, "aria-hidden": "true" }) }) }),
-    /* @__PURE__ */ jsxs101(
+    /* @__PURE__ */ jsx115(DialogTrigger, { asChild: true, children: /* @__PURE__ */ jsx115("button", { ref: trigger, type: "button", className: className ?? "plugin-settings-trigger", "aria-label": label, title: label, children: /* @__PURE__ */ jsx115(Settings2, { "data-icon": "settings", size: 15, "aria-hidden": "true" }) }) }),
+    /* @__PURE__ */ jsxs102(
       DialogContent,
       {
         ref: content,
@@ -37322,16 +37389,16 @@ function PluginSettingsButton({ plugin, className }) {
           content.current?.focus();
         },
         children: [
-          /* @__PURE__ */ jsxs101(DialogHeader, { className: "plugin-settings-dialog-header", children: [
-            /* @__PURE__ */ jsx114(DialogTitle, { children: label }),
-            /* @__PURE__ */ jsx114(DialogDescription, { children: single?.description ?? plugin.description })
+          /* @__PURE__ */ jsxs102(DialogHeader, { className: "plugin-settings-dialog-header", children: [
+            /* @__PURE__ */ jsx115(DialogTitle, { children: label }),
+            /* @__PURE__ */ jsx115(DialogDescription, { children: single?.description ?? plugin.description })
           ] }),
-          /* @__PURE__ */ jsxs101("div", { className: "plugin-settings-dialog-body", children: [
-            off && /* @__PURE__ */ jsx114("p", { role: "note", className: "plugin-settings-off", children: t2("settings.pluginNotEnabled") }),
-            installed && !sections.length ? /* @__PURE__ */ jsx114(InstalledPluginPanel, { plugin: installed }) : single ? single.content : sections.map((section) => /* @__PURE__ */ jsxs101("section", { className: "plugin-settings-dialog-section", "aria-labelledby": `${section.id}-heading`, children: [
-              /* @__PURE__ */ jsxs101("header", { children: [
-                /* @__PURE__ */ jsx114("h3", { id: `${section.id}-heading`, children: section.label }),
-                section.description && /* @__PURE__ */ jsx114("p", { children: section.description })
+          /* @__PURE__ */ jsxs102("div", { className: "plugin-settings-dialog-body", children: [
+            off && /* @__PURE__ */ jsx115("p", { role: "note", className: "plugin-settings-off", children: t2("settings.pluginNotEnabled") }),
+            installed && !sections.length ? /* @__PURE__ */ jsx115(InstalledPluginPanel, { plugin: installed }) : single ? single.content : sections.map((section) => /* @__PURE__ */ jsxs102("section", { className: "plugin-settings-dialog-section", "aria-labelledby": `${section.id}-heading`, children: [
+              /* @__PURE__ */ jsxs102("header", { children: [
+                /* @__PURE__ */ jsx115("h3", { id: `${section.id}-heading`, children: section.label }),
+                section.description && /* @__PURE__ */ jsx115("p", { children: section.description })
               ] }),
               section.content
             ] }, section.id))
@@ -37345,7 +37412,7 @@ function PluginSettingsButton({ plugin, className }) {
 // src/plugins/ThreadPluginsControl.tsx
 import { Puzzle, RotateCcw as RotateCcw2, Settings as Settings3 } from "lucide-react";
 import { useEffect as useEffect66, useId as useId9, useMemo as useMemo24, useRef as useRef73, useState as useState88 } from "react";
-import { Fragment as Fragment45, jsx as jsx115, jsxs as jsxs102 } from "react/jsx-runtime";
+import { Fragment as Fragment45, jsx as jsx116, jsxs as jsxs103 } from "react/jsx-runtime";
 var choiceOf = (plugin) => plugin.enabledOverride === null ? "inherit" : plugin.enabledOverride ? "on" : "off";
 var overrideOf = (choice) => choice === "inherit" ? null : choice === "on";
 function threadScoped(plugin) {
@@ -37378,8 +37445,8 @@ function ThreadPluginsControl({
     (plugin) => plugin.enabledOverride !== null || plugin.settingsOverridden
   );
   const label = t2("settings.threadPluginsTitle");
-  return /* @__PURE__ */ jsxs102(Fragment45, { children: [
-    /* @__PURE__ */ jsxs102(
+  return /* @__PURE__ */ jsxs103(Fragment45, { children: [
+    /* @__PURE__ */ jsxs103(
       "button",
       {
         ref: trigger,
@@ -37391,12 +37458,12 @@ function ThreadPluginsControl({
         "aria-expanded": open,
         onClick: () => setOpen(true),
         children: [
-          /* @__PURE__ */ jsx115(Puzzle, { "data-icon": "plugins", size: 14 }),
-          customized && /* @__PURE__ */ jsx115("span", { className: "thread-plugins-dot", "aria-hidden": true })
+          /* @__PURE__ */ jsx116(Puzzle, { "data-icon": "plugins", size: 14 }),
+          customized && /* @__PURE__ */ jsx116("span", { className: "thread-plugins-dot", "aria-hidden": true })
         ]
       }
     ),
-    /* @__PURE__ */ jsx115(Dialog, { open, onOpenChange: setOpen, children: /* @__PURE__ */ jsxs102(
+    /* @__PURE__ */ jsx116(Dialog, { open, onOpenChange: setOpen, children: /* @__PURE__ */ jsxs103(
       DialogContent,
       {
         className: "thread-plugins-panel",
@@ -37410,11 +37477,11 @@ function ThreadPluginsControl({
           trigger.current?.focus();
         },
         children: [
-          /* @__PURE__ */ jsxs102(DialogHeader, { className: "thread-plugins-header", children: [
-            /* @__PURE__ */ jsx115(DialogTitle, { ref: title, tabIndex: -1, className: "outline-none", children: label }),
-            /* @__PURE__ */ jsx115(DialogDescription, { children: t2("settings.threadPluginsHint") })
+          /* @__PURE__ */ jsxs103(DialogHeader, { className: "thread-plugins-header", children: [
+            /* @__PURE__ */ jsx116(DialogTitle, { ref: title, tabIndex: -1, className: "outline-none", children: label }),
+            /* @__PURE__ */ jsx116(DialogDescription, { children: t2("settings.threadPluginsHint") })
           ] }),
-          /* @__PURE__ */ jsx115(
+          /* @__PURE__ */ jsx116(
             ScopeBody,
             {
               scope,
@@ -37433,7 +37500,7 @@ function ThreadPluginsControl({
         ]
       }
     ) }),
-    editing && /* @__PURE__ */ jsx115(
+    editing && /* @__PURE__ */ jsx116(
       ThreadPluginSettingsDialog,
       {
         scope,
@@ -37457,19 +37524,19 @@ function ScopeBody({
   const { t: t2 } = useI18n();
   if (scope.status !== "ready" && !scope.plugins.length) {
     const message2 = scope.status === "loading" ? t2("settings.threadPluginsLoading") : scope.status === "unsupported" ? t2("settings.threadPluginsUnsupported") : scope.status === "forbidden" ? t2("settings.threadPluginsForbidden") : t2("settings.threadPluginsLoadFailed");
-    return /* @__PURE__ */ jsxs102("div", { className: "thread-plugins-message", role: "status", children: [
-      /* @__PURE__ */ jsxs102("p", { className: "flex items-center gap-1", children: [
-        /* @__PURE__ */ jsx115("span", { children: message2 }),
-        scope.status === "error" && scope.error && scope.error !== message2 ? /* @__PURE__ */ jsx115(ErrorMark, { message: scope.error }) : null
+    return /* @__PURE__ */ jsxs103("div", { className: "thread-plugins-message", role: "status", children: [
+      /* @__PURE__ */ jsxs103("p", { className: "flex items-center gap-1", children: [
+        /* @__PURE__ */ jsx116("span", { children: message2 }),
+        scope.status === "error" && scope.error && scope.error !== message2 ? /* @__PURE__ */ jsx116(ErrorMark, { message: scope.error }) : null
       ] }),
-      scope.status === "error" && /* @__PURE__ */ jsx115("button", { type: "button", onClick: () => void scope.reload(), children: t2("settings.threadPluginsReload") })
+      scope.status === "error" && /* @__PURE__ */ jsx116("button", { type: "button", onClick: () => void scope.reload(), children: t2("settings.threadPluginsReload") })
     ] });
   }
   if (!plugins.length)
-    return /* @__PURE__ */ jsx115("p", { className: "thread-plugins-message", role: "status", children: t2("settings.threadPluginsEmpty") });
-  return /* @__PURE__ */ jsxs102("div", { className: "thread-plugins-body", children: [
-    readOnly && /* @__PURE__ */ jsx115("p", { className: "thread-plugins-note", role: "note", children: t2("settings.threadPluginsReadOnly") }),
-    /* @__PURE__ */ jsx115("ul", { className: "thread-plugins-list", children: plugins.map((plugin) => /* @__PURE__ */ jsx115(
+    return /* @__PURE__ */ jsx116("p", { className: "thread-plugins-message", role: "status", children: t2("settings.threadPluginsEmpty") });
+  return /* @__PURE__ */ jsxs103("div", { className: "thread-plugins-body", children: [
+    readOnly && /* @__PURE__ */ jsx116("p", { className: "thread-plugins-note", role: "note", children: t2("settings.threadPluginsReadOnly") }),
+    /* @__PURE__ */ jsx116("ul", { className: "thread-plugins-list", children: plugins.map((plugin) => /* @__PURE__ */ jsx116(
       PluginRow,
       {
         scope,
@@ -37518,11 +37585,11 @@ function PluginRow({
       aria: t2("settings.threadPluginsOffAria")
     }
   ];
-  return /* @__PURE__ */ jsxs102("li", { className: "thread-plugins-row", "aria-label": plugin.name, children: [
-    /* @__PURE__ */ jsxs102("div", { className: "thread-plugins-row-head", children: [
-      /* @__PURE__ */ jsxs102("span", { className: "flex min-w-0 items-center gap-1", children: [
-        /* @__PURE__ */ jsx115("strong", { children: plugin.name }),
-        failure ? /* @__PURE__ */ jsx115(
+  return /* @__PURE__ */ jsxs103("li", { className: "thread-plugins-row", "aria-label": plugin.name, children: [
+    /* @__PURE__ */ jsxs103("div", { className: "thread-plugins-row-head", children: [
+      /* @__PURE__ */ jsxs103("span", { className: "flex min-w-0 items-center gap-1", children: [
+        /* @__PURE__ */ jsx116("strong", { children: plugin.name }),
+        failure ? /* @__PURE__ */ jsx116(
           ErrorMark,
           {
             message: failure.message,
@@ -37531,7 +37598,7 @@ function PluginRow({
           }
         ) : null
       ] }),
-      /* @__PURE__ */ jsx115(
+      /* @__PURE__ */ jsx116(
         "span",
         {
           className: `thread-plugins-state ${plugin.enabled ? "is-on" : "is-off"}`,
@@ -37541,7 +37608,7 @@ function PluginRow({
         }
       )
     ] }),
-    /* @__PURE__ */ jsx115(
+    /* @__PURE__ */ jsx116(
       "div",
       {
         role: "radiogroup",
@@ -37551,13 +37618,13 @@ function PluginRow({
         className: "thread-plugins-choice",
         children: options.map((option) => {
           const blocked = option.value === "on" && !plugin.globalEnabled;
-          return /* @__PURE__ */ jsxs102(
+          return /* @__PURE__ */ jsxs103(
             "label",
             {
               className: blocked ? "is-blocked" : void 0,
               title: blocked ? t2("settings.threadPluginsGlobalOff") : void 0,
               children: [
-                /* @__PURE__ */ jsx115(
+                /* @__PURE__ */ jsx116(
                   "input",
                   {
                     type: "radio",
@@ -37572,7 +37639,7 @@ function PluginRow({
                     )
                   }
                 ),
-                /* @__PURE__ */ jsx115("span", { "aria-hidden": true, children: option.label })
+                /* @__PURE__ */ jsx116("span", { "aria-hidden": true, children: option.label })
               ]
             },
             option.value
@@ -37580,8 +37647,8 @@ function PluginRow({
         })
       }
     ),
-    !plugin.globalEnabled || unavailable && plugin.unavailableReason ? /* @__PURE__ */ jsxs102("div", { className: "flex flex-wrap items-center gap-1", children: [
-      /* @__PURE__ */ jsx115(
+    !plugin.globalEnabled || unavailable && plugin.unavailableReason ? /* @__PURE__ */ jsxs103("div", { className: "flex flex-wrap items-center gap-1", children: [
+      /* @__PURE__ */ jsx116(
         ErrorMark,
         {
           kind: "unavailable",
@@ -37591,23 +37658,23 @@ function PluginRow({
           ].filter(Boolean).join("\n")
         }
       ),
-      !plugin.globalEnabled && onOpenGlobal && /* @__PURE__ */ jsx115("p", { className: "thread-plugins-note", children: /* @__PURE__ */ jsx115("button", { type: "button", onClick: onOpenGlobal, children: t2("settings.threadPluginsOpenGlobal") }) })
+      !plugin.globalEnabled && onOpenGlobal && /* @__PURE__ */ jsx116("p", { className: "thread-plugins-note", children: /* @__PURE__ */ jsx116("button", { type: "button", onClick: onOpenGlobal, children: t2("settings.threadPluginsOpenGlobal") }) })
     ] }) : null,
-    (hasSettings || plugin.settingsOverridden) && /* @__PURE__ */ jsxs102("div", { className: "thread-plugins-actions", children: [
-      hasSettings && !readOnly && /* @__PURE__ */ jsxs102("button", { type: "button", disabled: busy, onClick: onEdit, children: [
-        /* @__PURE__ */ jsx115(Settings3, { size: 13, "aria-hidden": true }),
+    (hasSettings || plugin.settingsOverridden) && /* @__PURE__ */ jsxs103("div", { className: "thread-plugins-actions", children: [
+      hasSettings && !readOnly && /* @__PURE__ */ jsxs103("button", { type: "button", disabled: busy, onClick: onEdit, children: [
+        /* @__PURE__ */ jsx116(Settings3, { size: 13, "aria-hidden": true }),
         t2("settings.threadPluginsSettings")
       ] }),
-      plugin.settingsOverridden && /* @__PURE__ */ jsxs102(Fragment45, { children: [
-        /* @__PURE__ */ jsx115("span", { className: "thread-plugins-tag", children: t2("settings.threadPluginsCustom") }),
-        !readOnly && /* @__PURE__ */ jsxs102(
+      plugin.settingsOverridden && /* @__PURE__ */ jsxs103(Fragment45, { children: [
+        /* @__PURE__ */ jsx116("span", { className: "thread-plugins-tag", children: t2("settings.threadPluginsCustom") }),
+        !readOnly && /* @__PURE__ */ jsxs103(
           "button",
           {
             type: "button",
             disabled: busy,
             onClick: () => void scope.resetSettings(plugin.id),
             children: [
-              /* @__PURE__ */ jsx115(RotateCcw2, { size: 13, "aria-hidden": true }),
+              /* @__PURE__ */ jsx116(RotateCcw2, { size: 13, "aria-hidden": true }),
               t2("settings.threadPluginsReset")
             ]
           }
@@ -37669,20 +37736,20 @@ function ThreadPluginSettingsDialog({
     ]
   );
   const sections = module?.settingsSections ?? [];
-  return /* @__PURE__ */ jsx115(Dialog, { open: true, onOpenChange: (open) => !open && onClose(), children: /* @__PURE__ */ jsxs102(
+  return /* @__PURE__ */ jsx116(Dialog, { open: true, onOpenChange: (open) => !open && onClose(), children: /* @__PURE__ */ jsxs103(
     DialogContent,
     {
       className: "thread-graph-dialog matter-settings-dialog plugin-settings-dialog",
       overlayClassName: "plugin-settings-overlay",
       children: [
-        /* @__PURE__ */ jsxs102(DialogHeader, { className: "plugin-settings-dialog-header", children: [
-          /* @__PURE__ */ jsx115(DialogTitle, { children: t2("settings.threadPluginsSettingsTitle", { name: plugin.name }) }),
-          /* @__PURE__ */ jsx115(DialogDescription, { children: t2("settings.threadPluginsSettingsHint") })
+        /* @__PURE__ */ jsxs103(DialogHeader, { className: "plugin-settings-dialog-header", children: [
+          /* @__PURE__ */ jsx116(DialogTitle, { children: t2("settings.threadPluginsSettingsTitle", { name: plugin.name }) }),
+          /* @__PURE__ */ jsx116(DialogDescription, { children: t2("settings.threadPluginsSettingsHint") })
         ] }),
-        /* @__PURE__ */ jsxs102("div", { className: "plugin-settings-dialog-body", children: [
-          plugin.settingsOverridden && /* @__PURE__ */ jsxs102("p", { className: "thread-plugins-note", role: "note", children: [
+        /* @__PURE__ */ jsxs103("div", { className: "plugin-settings-dialog-body", children: [
+          plugin.settingsOverridden && /* @__PURE__ */ jsxs103("p", { className: "thread-plugins-note", role: "note", children: [
             t2("settings.threadPluginsCustom"),
-            /* @__PURE__ */ jsx115(
+            /* @__PURE__ */ jsx116(
               "button",
               {
                 type: "button",
@@ -37692,7 +37759,7 @@ function ThreadPluginSettingsDialog({
               }
             )
           ] }),
-          sections.map((section) => /* @__PURE__ */ jsx115("div", { children: section.render(context) }, `${section.id}:${generation}`))
+          sections.map((section) => /* @__PURE__ */ jsx116("div", { children: section.render(context) }, `${section.id}:${generation}`))
         ] })
       ]
     }
@@ -37700,15 +37767,15 @@ function ThreadPluginSettingsDialog({
 }
 
 // src/app-shell/PhoneHandChoice.tsx
-import { jsx as jsx116, jsxs as jsxs103 } from "react/jsx-runtime";
+import { jsx as jsx117, jsxs as jsxs104 } from "react/jsx-runtime";
 function PhoneHandChoice({ hand, onChange }) {
   useI18n();
-  return /* @__PURE__ */ jsxs103("div", { className: "mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2", children: [
-    /* @__PURE__ */ jsxs103("div", { className: "min-w-0", children: [
-      /* @__PURE__ */ jsx116("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneHand") }),
-      /* @__PURE__ */ jsx116("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneHandHint") })
+  return /* @__PURE__ */ jsxs104("div", { className: "mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2", children: [
+    /* @__PURE__ */ jsxs104("div", { className: "min-w-0", children: [
+      /* @__PURE__ */ jsx117("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneHand") }),
+      /* @__PURE__ */ jsx117("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneHandHint") })
     ] }),
-    /* @__PURE__ */ jsx116("div", { role: "radiogroup", "aria-label": translate("workbench.phoneHand"), className: "product-segmented is-compact shrink-0", children: ["left", "right"].map((value) => /* @__PURE__ */ jsx116(
+    /* @__PURE__ */ jsx117("div", { role: "radiogroup", "aria-label": translate("workbench.phoneHand"), className: "product-segmented is-compact shrink-0", children: ["left", "right"].map((value) => /* @__PURE__ */ jsx117(
       "button",
       {
         type: "button",
@@ -37725,14 +37792,14 @@ function PhoneHandChoice({ hand, onChange }) {
 
 // src/app-shell/AppShellNavigation.tsx
 import { useEffect as useEffect67, useRef as useRef74, useState as useState89 } from "react";
-import { jsx as jsx117, jsxs as jsxs104 } from "react/jsx-runtime";
+import { jsx as jsx118, jsxs as jsxs105 } from "react/jsx-runtime";
 function MenuIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx117("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx117("path", { d: "M2 3.25h12v1.5H2Zm0 4h12v1.5H2Zm0 4h12v1.5H2Z" }) });
+  return /* @__PURE__ */ jsx118("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx118("path", { d: "M2 3.25h12v1.5H2Zm0 4h12v1.5H2Zm0 4h12v1.5H2Z" }) });
 }
 function CloseIcon() {
   const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx117("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx117("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) });
+  return /* @__PURE__ */ jsx118("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx118("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) });
 }
 function menuItemClassName(disabled = false) {
   return `flex w-full items-center rounded-[0.95rem] px-3 py-2 text-left text-sm transition ${disabled ? "cursor-not-allowed bg-[var(--theme-muted)] text-[var(--theme-fg-muted)]" : "text-[var(--theme-fg)] hover:bg-[var(--theme-hover)]"}`;
@@ -37772,7 +37839,7 @@ function AppShellMenuButton({ className = "" }) {
   if (!shellNav) {
     return null;
   }
-  return /* @__PURE__ */ jsx117(
+  return /* @__PURE__ */ jsx118(
     "button",
     {
       type: "button",
@@ -37781,7 +37848,7 @@ function AppShellMenuButton({ className = "" }) {
       "aria-controls": "app-shell-navigation-menu",
       onClick: shellNav.toggleNav,
       className: `inline-flex h-10 w-10 shrink-0 items-center justify-center text-[var(--theme-fg)] transition hover:text-[var(--theme-fg-soft)] ${className}`.trim(),
-      children: shellNav.navOpen ? /* @__PURE__ */ jsx117(CloseIcon, {}) : /* @__PURE__ */ jsx117(MenuIcon, {})
+      children: shellNav.navOpen ? /* @__PURE__ */ jsx118(CloseIcon, {}) : /* @__PURE__ */ jsx118(MenuIcon, {})
     }
   );
 }
@@ -37822,7 +37889,7 @@ function AppShellNavigationMenu({
   if (!shellNav?.navOpen) {
     return null;
   }
-  return /* @__PURE__ */ jsxs104(
+  return /* @__PURE__ */ jsxs105(
     "div",
     {
       ref: menuRef,
@@ -37832,14 +37899,14 @@ function AppShellNavigationMenu({
       onTouchStart: (event) => event.stopPropagation(),
       className: `rounded-[1.8rem] border border-[var(--theme-border)] bg-[var(--theme-panel)] p-4 shadow-2xl shadow-black/15 backdrop-blur ${className}`.trim(),
       children: [
-        /* @__PURE__ */ jsxs104("div", { children: [
-          /* @__PURE__ */ jsx117("p", { className: "text-base font-semibold tracking-wide text-[var(--theme-accent-strong)]", children: "Pockymoe" }),
-          /* @__PURE__ */ jsx117("p", { className: "mt-1 text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.navigation") })
+        /* @__PURE__ */ jsxs105("div", { children: [
+          /* @__PURE__ */ jsx118("p", { className: "text-base font-semibold tracking-wide text-[var(--theme-accent-strong)]", children: "Pockymoe" }),
+          /* @__PURE__ */ jsx118("p", { className: "mt-1 text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.navigation") })
         ] }),
-        /* @__PURE__ */ jsxs104("nav", { className: "mt-4 flex flex-col gap-1.5 text-sm", children: [
+        /* @__PURE__ */ jsxs105("nav", { className: "mt-4 flex flex-col gap-1.5 text-sm", children: [
           items.map((item) => {
             const active = currentPath === item.href;
-            return /* @__PURE__ */ jsx117(
+            return /* @__PURE__ */ jsx118(
               "button",
               {
                 type: "button",
@@ -37857,7 +37924,7 @@ function AppShellNavigationMenu({
               item.href
             );
           }),
-          /* @__PURE__ */ jsx117(
+          /* @__PURE__ */ jsx118(
             "button",
             {
               type: "button",
@@ -37954,8 +38021,8 @@ function AppShellSettingsDialog({
   if (!shellNav?.settingsOpen) {
     return null;
   }
-  return /* @__PURE__ */ jsxs104("div", { className: "fixed inset-0 z-[70] flex items-start justify-center p-4 pt-[max(env(safe-area-inset-top),1rem)] sm:items-center", children: [
-    /* @__PURE__ */ jsx117(
+  return /* @__PURE__ */ jsxs105("div", { className: "fixed inset-0 z-[70] flex items-start justify-center p-4 pt-[max(env(safe-area-inset-top),1rem)] sm:items-center", children: [
+    /* @__PURE__ */ jsx118(
       "button",
       {
         type: "button",
@@ -37964,7 +38031,7 @@ function AppShellSettingsDialog({
         className: "ui-overlay-scrim absolute inset-0 backdrop-blur-sm"
       }
     ),
-    /* @__PURE__ */ jsxs104(
+    /* @__PURE__ */ jsxs105(
       "section",
       {
         role: "dialog",
@@ -37972,62 +38039,62 @@ function AppShellSettingsDialog({
         "aria-label": translate("files.settings"),
         className: "relative z-10 flex max-h-[calc(100vh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-[1.8rem] border border-[var(--theme-border)] bg-[var(--theme-panel)] shadow-2xl shadow-black/20",
         children: [
-          /* @__PURE__ */ jsx117("div", { className: "shrink-0 p-5 pb-0", children: /* @__PURE__ */ jsxs104("div", { className: "flex items-start justify-between gap-3", children: [
-            /* @__PURE__ */ jsxs104("div", { children: [
-              /* @__PURE__ */ jsx117("p", { className: "text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.settings") }),
-              /* @__PURE__ */ jsx117("h2", { className: "mt-2 text-xl font-semibold text-[var(--theme-fg)]", children: translate("files.settings") }),
-              /* @__PURE__ */ jsx117("p", { className: "mt-2 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("files.manageAppearanceAndThreadUIPlugins") })
+          /* @__PURE__ */ jsx118("div", { className: "shrink-0 p-5 pb-0", children: /* @__PURE__ */ jsxs105("div", { className: "flex items-start justify-between gap-3", children: [
+            /* @__PURE__ */ jsxs105("div", { children: [
+              /* @__PURE__ */ jsx118("p", { className: "text-xs uppercase tracking-[0.24em] text-[var(--theme-fg-muted)]", children: translate("files.settings") }),
+              /* @__PURE__ */ jsx118("h2", { className: "mt-2 text-xl font-semibold text-[var(--theme-fg)]", children: translate("files.settings") }),
+              /* @__PURE__ */ jsx118("p", { className: "mt-2 text-sm leading-6 text-[var(--theme-fg-soft)]", children: translate("files.manageAppearanceAndThreadUIPlugins") })
             ] }),
-            /* @__PURE__ */ jsx117(
+            /* @__PURE__ */ jsx118(
               "button",
               {
                 type: "button",
                 "aria-label": translate("files.closeSettings"),
                 onClick: shellNav.closeSettings,
                 className: "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface-strong)] text-[var(--theme-fg)] transition hover:border-[var(--theme-border-contrast)] hover:bg-[var(--theme-hover)]",
-                children: /* @__PURE__ */ jsx117(CloseIcon, {})
+                children: /* @__PURE__ */ jsx118(CloseIcon, {})
               }
             )
           ] }) }),
-          /* @__PURE__ */ jsx117("div", { className: "min-h-0 flex-1 overflow-y-auto p-5 pt-5", children: /* @__PURE__ */ jsxs104("div", { className: "space-y-2", children: [
-            /* @__PURE__ */ jsxs104("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
-              /* @__PURE__ */ jsx117("div", { className: "flex items-start justify-between gap-3", children: /* @__PURE__ */ jsxs104("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx117("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
-                /* @__PURE__ */ jsxs104("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
+          /* @__PURE__ */ jsx118("div", { className: "min-h-0 flex-1 overflow-y-auto p-5 pt-5", children: /* @__PURE__ */ jsxs105("div", { className: "space-y-2", children: [
+            /* @__PURE__ */ jsxs105("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
+              /* @__PURE__ */ jsx118("div", { className: "flex items-start justify-between gap-3", children: /* @__PURE__ */ jsxs105("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx118("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.appearance") }),
+                /* @__PURE__ */ jsxs105("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: [
                   translate("files.chooseLightDarkOrFollowTheSystem"),
                   " ",
                   effectiveTheme,
                   "."
                 ] })
               ] }) }),
-              /* @__PURE__ */ jsx117("div", { className: "mt-3 grid gap-2 sm:grid-cols-3", children: themeOptions.map((option) => {
+              /* @__PURE__ */ jsx118("div", { className: "mt-3 grid gap-2 sm:grid-cols-3", children: themeOptions.map((option) => {
                 const active = selectedThemeMode === option.value;
-                return /* @__PURE__ */ jsxs104(
+                return /* @__PURE__ */ jsxs105(
                   "button",
                   {
                     type: "button",
                     onClick: () => shellNav.setThemeMode(option.value),
                     className: `block rounded-[1rem] border px-3 py-2.5 text-left transition ${active ? "border-[var(--theme-accent-border)] bg-[var(--theme-accent-soft)]" : "border-[var(--theme-border)] bg-[var(--theme-surface-strong)] hover:bg-[var(--theme-hover)]"}`,
                     children: [
-                      /* @__PURE__ */ jsxs104("div", { className: "flex items-center justify-between gap-3", children: [
-                        /* @__PURE__ */ jsx117("span", { className: "text-sm font-medium text-[var(--theme-fg)]", children: option.label }),
-                        active ? /* @__PURE__ */ jsx117("span", { className: "rounded-full border border-[var(--theme-accent-border)] bg-[var(--theme-accent-soft)] px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-[var(--theme-accent-strong)]", children: translate("files.active") }) : null
+                      /* @__PURE__ */ jsxs105("div", { className: "flex items-center justify-between gap-3", children: [
+                        /* @__PURE__ */ jsx118("span", { className: "text-sm font-medium text-[var(--theme-fg)]", children: option.label }),
+                        active ? /* @__PURE__ */ jsx118("span", { className: "rounded-full border border-[var(--theme-accent-border)] bg-[var(--theme-accent-soft)] px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-[var(--theme-accent-strong)]", children: translate("files.active") }) : null
                       ] }),
-                      /* @__PURE__ */ jsx117("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: option.description })
+                      /* @__PURE__ */ jsx118("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: option.description })
                     ]
                   },
                   option.value
                 );
               }) })
             ] }),
-            shellNav?.setPhoneDock ? /* @__PURE__ */ jsxs104("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
-              /* @__PURE__ */ jsxs104("div", { className: "flex items-start justify-between gap-4", children: [
-                /* @__PURE__ */ jsxs104("div", { className: "min-w-0", children: [
-                  /* @__PURE__ */ jsx117("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneDockSetting") }),
-                  /* @__PURE__ */ jsx117("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneDockSettingHint") })
+            shellNav?.setPhoneDock ? /* @__PURE__ */ jsxs105("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
+              /* @__PURE__ */ jsxs105("div", { className: "flex items-start justify-between gap-4", children: [
+                /* @__PURE__ */ jsxs105("div", { className: "min-w-0", children: [
+                  /* @__PURE__ */ jsx118("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("workbench.phoneDockSetting") }),
+                  /* @__PURE__ */ jsx118("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("workbench.phoneDockSettingHint") })
                 ] }),
-                /* @__PURE__ */ jsxs104("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
-                  /* @__PURE__ */ jsx117(
+                /* @__PURE__ */ jsxs105("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
+                  /* @__PURE__ */ jsx118(
                     "input",
                     {
                       type: "checkbox",
@@ -38036,18 +38103,18 @@ function AppShellSettingsDialog({
                       className: "h-4 w-4 accent-[var(--theme-accent-solid)]"
                     }
                   ),
-                  /* @__PURE__ */ jsx117("span", { children: translate("workbench.phoneDockSettingToggle") })
+                  /* @__PURE__ */ jsx118("span", { children: translate("workbench.phoneDockSettingToggle") })
                 ] })
               ] }),
-              shellNav.setPhoneHand && (shellNav.phoneDock ?? true) ? /* @__PURE__ */ jsx117(PhoneHandChoice, { hand: shellNav.phoneHand ?? "right", onChange: shellNav.setPhoneHand }) : null
+              shellNav.setPhoneHand && (shellNav.phoneDock ?? true) ? /* @__PURE__ */ jsx118(PhoneHandChoice, { hand: shellNav.phoneHand ?? "right", onChange: shellNav.setPhoneHand }) : null
             ] }) : null,
-            shellNav?.setAutoCollapseCompletedTurns ? /* @__PURE__ */ jsx117("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: /* @__PURE__ */ jsxs104("div", { className: "flex items-start justify-between gap-4", children: [
-              /* @__PURE__ */ jsxs104("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx117("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.threadTimeline") }),
-                /* @__PURE__ */ jsx117("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.collapseCompletedTurnsIntoPromptElapsedWork") })
+            shellNav?.setAutoCollapseCompletedTurns ? /* @__PURE__ */ jsx118("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: /* @__PURE__ */ jsxs105("div", { className: "flex items-start justify-between gap-4", children: [
+              /* @__PURE__ */ jsxs105("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx118("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.threadTimeline") }),
+                /* @__PURE__ */ jsx118("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.collapseCompletedTurnsIntoPromptElapsedWork") })
               ] }),
-              /* @__PURE__ */ jsxs104("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
-                /* @__PURE__ */ jsx117(
+              /* @__PURE__ */ jsxs105("label", { className: "inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-medium text-[var(--theme-fg-soft)]", children: [
+                /* @__PURE__ */ jsx118(
                   "input",
                   {
                     type: "checkbox",
@@ -38058,17 +38125,17 @@ function AppShellSettingsDialog({
                     className: "h-4 w-4 accent-[var(--theme-accent-solid)]"
                   }
                 ),
-                /* @__PURE__ */ jsx117("span", { children: translate("files.autoCollapse") })
+                /* @__PURE__ */ jsx118("span", { children: translate("files.autoCollapse") })
               ] })
             ] }) }) : null,
-            /* @__PURE__ */ jsxs104("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
-              /* @__PURE__ */ jsxs104("div", { className: "flex items-start justify-between gap-3", children: [
-                /* @__PURE__ */ jsxs104("div", { className: "min-w-0", children: [
-                  /* @__PURE__ */ jsx117("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.plugins") }),
-                  /* @__PURE__ */ jsx117("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.enableRenderersAndThreadExtensionsLoadedBy") })
+            /* @__PURE__ */ jsxs105("div", { className: "rounded-[1.1rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-3", children: [
+              /* @__PURE__ */ jsxs105("div", { className: "flex items-start justify-between gap-3", children: [
+                /* @__PURE__ */ jsxs105("div", { className: "min-w-0", children: [
+                  /* @__PURE__ */ jsx118("p", { className: "text-sm font-medium text-[var(--theme-fg)]", children: translate("files.plugins") }),
+                  /* @__PURE__ */ jsx118("p", { className: "mt-1 text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.enableRenderersAndThreadExtensionsLoadedBy") })
                 ] }),
-                /* @__PURE__ */ jsxs104("span", { className: "flex shrink-0 items-center gap-1", children: [
-                  /* @__PURE__ */ jsx117(
+                /* @__PURE__ */ jsxs105("span", { className: "flex shrink-0 items-center gap-1", children: [
+                  /* @__PURE__ */ jsx118(
                     "button",
                     {
                       type: "button",
@@ -38078,26 +38145,26 @@ function AppShellSettingsDialog({
                       children: plugins.loading ? translate("files.loading") : translate("files.refresh")
                     }
                   ),
-                  plugins.error && !plugins.loading ? /* @__PURE__ */ jsx117(ErrorMark, { message: plugins.error, onRetry: () => void plugins.refresh() }) : null
+                  plugins.error && !plugins.loading ? /* @__PURE__ */ jsx118(ErrorMark, { message: plugins.error, onRetry: () => void plugins.refresh() }) : null
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs104("div", { className: "mt-3 grid gap-2", children: [
-                plugins.plugins.map((plugin) => /* @__PURE__ */ jsxs104(
+              /* @__PURE__ */ jsxs105("div", { className: "mt-3 grid gap-2", children: [
+                plugins.plugins.map((plugin) => /* @__PURE__ */ jsxs105(
                   "div",
                   {
                     className: "flex items-start justify-between gap-3 rounded-[1rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-2.5",
                     children: [
-                      /* @__PURE__ */ jsxs104("span", { className: "min-w-0", children: [
-                        /* @__PURE__ */ jsx117("span", { className: "block text-sm font-medium text-[var(--theme-fg)]", children: plugin.name }),
-                        /* @__PURE__ */ jsx117("span", { className: "mt-1 block text-xs leading-5 text-[var(--theme-fg-muted)]", children: plugin.description }),
-                        /* @__PURE__ */ jsx117("span", { className: "mt-2 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: [
+                      /* @__PURE__ */ jsxs105("span", { className: "min-w-0", children: [
+                        /* @__PURE__ */ jsx118("span", { className: "block text-sm font-medium text-[var(--theme-fg)]", children: plugin.name }),
+                        /* @__PURE__ */ jsx118("span", { className: "mt-1 block text-xs leading-5 text-[var(--theme-fg-muted)]", children: plugin.description }),
+                        /* @__PURE__ */ jsx118("span", { className: "mt-2 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: [
                           ...plugin.capabilities.artifactTypes.map((type) => type.type),
                           ...plugin.capabilities.threadPanels.map((panel) => panel.kind ?? panel.id)
                         ].join(", ") || translate("files.utility") }),
-                        /* @__PURE__ */ jsx117("span", { className: "mt-1 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: plugin.source === "imported" ? translate("files.importedManifest") : translate("files.builtInModule") })
+                        /* @__PURE__ */ jsx118("span", { className: "mt-1 block text-[10px] uppercase tracking-[0.16em] text-[var(--theme-fg-muted)]", children: plugin.source === "imported" ? translate("files.importedManifest") : translate("files.builtInModule") })
                       ] }),
-                      /* @__PURE__ */ jsxs104("span", { className: "flex shrink-0 items-center gap-2", children: [
-                        plugin.source === "imported" ? /* @__PURE__ */ jsx117(
+                      /* @__PURE__ */ jsxs105("span", { className: "flex shrink-0 items-center gap-2", children: [
+                        plugin.source === "imported" ? /* @__PURE__ */ jsx118(
                           "button",
                           {
                             type: "button",
@@ -38106,12 +38173,12 @@ function AppShellSettingsDialog({
                             children: translate("files.uninstall")
                           }
                         ) : null,
-                        /* @__PURE__ */ jsxs104("label", { className: "sr-only", htmlFor: `plugin-toggle-${plugin.id}`, children: [
+                        /* @__PURE__ */ jsxs105("label", { className: "sr-only", htmlFor: `plugin-toggle-${plugin.id}`, children: [
                           translate("files.toggle"),
                           " ",
                           plugin.name
                         ] }),
-                        /* @__PURE__ */ jsx117(
+                        /* @__PURE__ */ jsx118(
                           "input",
                           {
                             id: `plugin-toggle-${plugin.id}`,
@@ -38126,11 +38193,11 @@ function AppShellSettingsDialog({
                   },
                   plugin.id
                 )),
-                plugins.plugins.length === 0 && /* @__PURE__ */ jsx117("p", { className: "rounded-[1rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-3 text-xs text-[var(--theme-fg-muted)]", children: translate("files.noPluginsAreRegistered") })
+                plugins.plugins.length === 0 && /* @__PURE__ */ jsx118("p", { className: "rounded-[1rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-3 text-xs text-[var(--theme-fg-muted)]", children: translate("files.noPluginsAreRegistered") })
               ] }),
-              /* @__PURE__ */ jsxs104("div", { className: "mt-3 border-t border-[var(--theme-border)] pt-3", children: [
-                /* @__PURE__ */ jsx117("label", { className: "block text-xs font-medium text-[var(--theme-fg)]", children: translate("files.importPlugin") }),
-                /* @__PURE__ */ jsx117(
+              /* @__PURE__ */ jsxs105("div", { className: "mt-3 border-t border-[var(--theme-border)] pt-3", children: [
+                /* @__PURE__ */ jsx118("label", { className: "block text-xs font-medium text-[var(--theme-fg)]", children: translate("files.importPlugin") }),
+                /* @__PURE__ */ jsx118(
                   "textarea",
                   {
                     value: pluginImportDraft,
@@ -38145,10 +38212,10 @@ function AppShellSettingsDialog({
                     className: "mt-2 min-h-28 w-full resize-y rounded-[0.9rem] border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-3 py-2 font-mono text-xs leading-5 text-[var(--theme-fg)] outline-none transition placeholder:text-[var(--theme-fg-muted)] focus:border-[var(--theme-accent-border)]"
                   }
                 ),
-                /* @__PURE__ */ jsxs104("div", { className: "mt-2 flex flex-wrap items-center justify-between gap-2", children: [
-                  /* @__PURE__ */ jsx117("p", { className: "max-w-[42rem] text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.importsRegisterManifestDeclaredArtifactTypesRendering") }),
-                  /* @__PURE__ */ jsxs104("span", { className: "flex items-center gap-1", children: [
-                    /* @__PURE__ */ jsx117(
+                /* @__PURE__ */ jsxs105("div", { className: "mt-2 flex flex-wrap items-center justify-between gap-2", children: [
+                  /* @__PURE__ */ jsx118("p", { className: "max-w-[42rem] text-xs leading-5 text-[var(--theme-fg-muted)]", children: translate("files.importsRegisterManifestDeclaredArtifactTypesRendering") }),
+                  /* @__PURE__ */ jsxs105("span", { className: "flex items-center gap-1", children: [
+                    /* @__PURE__ */ jsx118(
                       "button",
                       {
                         type: "button",
@@ -38158,10 +38225,10 @@ function AppShellSettingsDialog({
                         children: pluginImportState.busy ? translate("files.importing") : translate("files.import")
                       }
                     ),
-                    pluginImportState.error ? /* @__PURE__ */ jsx117(ErrorMark, { message: pluginImportState.error }) : null
+                    pluginImportState.error ? /* @__PURE__ */ jsx118(ErrorMark, { message: pluginImportState.error }) : null
                   ] })
                 ] }),
-                pluginImportState.message && /* @__PURE__ */ jsx117("p", { className: "mt-2 text-xs text-emerald-300", children: pluginImportState.message })
+                pluginImportState.message && /* @__PURE__ */ jsx118("p", { className: "mt-2 text-xs text-emerald-300", children: pluginImportState.message })
               ] })
             ] }),
             extraContent
@@ -38403,7 +38470,7 @@ function phoneTileTier(box) {
 }
 
 // src/components/threadMap/ThreadTile.tsx
-import { Fragment as Fragment46, jsx as jsx118, jsxs as jsxs105 } from "react/jsx-runtime";
+import { Fragment as Fragment46, jsx as jsx119, jsxs as jsxs106 } from "react/jsx-runtime";
 var MINUTE2 = 6e4;
 var HOUR = 60 * MINUTE2;
 var DAY2 = 24 * HOUR;
@@ -38476,13 +38543,13 @@ function AgeGlyph({ tier }) {
   const fraction = (tier + 1) / 5;
   const angle = fraction * 2 * Math.PI;
   const x = 8 + 5 * Math.sin(angle), y = 8 - 5 * Math.cos(angle);
-  return /* @__PURE__ */ jsxs105("svg", { className: "thread-map-age-glyph", "data-age": tier, viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx118("circle", { cx: "8", cy: "8", r: "6.6", fill: "none", stroke: "currentColor", strokeWidth: "1.4" }),
-    fraction >= 1 ? /* @__PURE__ */ jsx118("circle", { cx: "8", cy: "8", r: "5", fill: "currentColor" }) : /* @__PURE__ */ jsx118("path", { d: `M8 8 L8 3 A5 5 0 ${fraction > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: "currentColor" })
+  return /* @__PURE__ */ jsxs106("svg", { className: "thread-map-age-glyph", "data-age": tier, viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx119("circle", { cx: "8", cy: "8", r: "6.6", fill: "none", stroke: "currentColor", strokeWidth: "1.4" }),
+    fraction >= 1 ? /* @__PURE__ */ jsx119("circle", { cx: "8", cy: "8", r: "5", fill: "currentColor" }) : /* @__PURE__ */ jsx119("path", { d: `M8 8 L8 3 A5 5 0 ${fraction > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: "currentColor" })
   ] });
 }
 function Spark({ hourly }) {
-  return /* @__PURE__ */ jsx118("span", { className: "thread-map-spark", "aria-hidden": "true", children: hourly.map((ms, hour) => /* @__PURE__ */ jsx118("i", { "data-zero": ms <= 0 || void 0, style: { "--h": Math.min(1, ms / HOUR).toFixed(3) } }, hour)) });
+  return /* @__PURE__ */ jsx119("span", { className: "thread-map-spark", "aria-hidden": "true", children: hourly.map((ms, hour) => /* @__PURE__ */ jsx119("i", { "data-zero": ms <= 0 || void 0, style: { "--h": Math.min(1, ms / HOUR).toFixed(3) } }, hour)) });
 }
 function tileTier(box) {
   const { width: w, height: h } = box;
@@ -38496,8 +38563,8 @@ function tileTier(box) {
 var FIT = { padding: 18, gap: 5, who: 14, grid: 32, column: 56, meta: 14, usage: 22, spark: 14, promptLine: 16 };
 function Usage({ thread }) {
   if (!thread.tokenUsage && !thread.priceEstimate) return null;
-  return /* @__PURE__ */ jsxs105("span", { className: "thread-map-usage", children: [
-    /* @__PURE__ */ jsx118(
+  return /* @__PURE__ */ jsxs106("span", { className: "thread-map-usage", children: [
+    /* @__PURE__ */ jsx119(
       TokenUsageCost,
       {
         usage: thread.tokenUsage,
@@ -38505,8 +38572,8 @@ function Usage({ thread }) {
         ...thread.pricePartial ? { detailsNote: translate("workbench.threadMapPricePartial") } : {}
       }
     ),
-    thread.tokenUsage ? /* @__PURE__ */ jsxs105("span", { className: "thread-map-tokens", title: translate("chat.totalTokens", { value1: thread.tokenUsage.totalTokens.toLocaleString(getLocale()) }), children: [
-      /* @__PURE__ */ jsx118(TokenMetricIcon, {}),
+    thread.tokenUsage ? /* @__PURE__ */ jsxs106("span", { className: "thread-map-tokens", title: translate("chat.totalTokens", { value1: thread.tokenUsage.totalTokens.toLocaleString(getLocale()) }), children: [
+      /* @__PURE__ */ jsx119(TokenMetricIcon, {}),
       formatCompactTokenCount(thread.tokenUsage.totalTokens)
     ] }) : null
   ] });
@@ -38520,7 +38587,7 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
   const tier = phone && phoneTier !== "label" ? phoneTier : tileTier(box);
   const details = threadDetails(node, hours);
   const age = ageTier(thread.createdAt);
-  const chip = phone && phoneTier === "icon" && (waiting || thread.unread || thread.failed || thread.interrupted) ? null : /* @__PURE__ */ jsx118(AgentChip, { agent: thread.agent });
+  const chip = phone && phoneTier === "icon" && (waiting || thread.unread || thread.failed || thread.interrupted) ? null : /* @__PURE__ */ jsx119(AgentChip, { agent: thread.agent });
   const titled = tier !== "icon" && tier !== "dot";
   const lineHeight = tier === "card" ? 19 : tier === "large" ? 17 : 16;
   const childCount = thread.children?.length ?? 0;
@@ -38550,16 +38617,16 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
   const sparkHeight = FIT.spark + Math.max(0, Math.min(28, Math.floor(left * 0.4)));
   const who = w >= 160 ? [thread.agent ? thread.agentName ?? themeAgentName(thread.agent) : null, thread.modelDisplayName?.trim() || thread.model].filter(Boolean).join(" \xB7 ") : "";
   const from = w >= 160 && thread.from ? translate("workbench.threadMapFrom", { title: thread.from }) : "";
-  const status3 = waiting ? /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-waiting", children: translate("workbench.waitingForYou") }) : thread.running ? /* @__PURE__ */ jsxs105("span", { className: "thread-map-tile-live", children: [
-    /* @__PURE__ */ jsx118("i", { className: "thread-map-running-dot" }),
+  const status3 = waiting ? /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-waiting", children: translate("workbench.waitingForYou") }) : thread.running ? /* @__PURE__ */ jsxs106("span", { className: "thread-map-tile-live", children: [
+    /* @__PURE__ */ jsx119("i", { className: "thread-map-running-dot" }),
     translate("workbench.threadMapRunning")
-  ] }) : thread.lastActiveAt ? /* @__PURE__ */ jsx118("span", { children: translate("workbench.threadMapActiveAgo", { ago: ago(thread.lastActiveAt) }) }) : null;
+  ] }) : thread.lastActiveAt ? /* @__PURE__ */ jsx119("span", { children: translate("workbench.threadMapActiveAgo", { ago: ago(thread.lastActiveAt) }) }) : null;
   const short = [
     translate("workbench.threadMapTurns", { count: thread.turns ?? 0 }),
     thread.totalMs && w >= 110 ? translate("workbench.threadMapTotalShort", { duration: formatShortDuration(thread.totalMs) }) : null,
     thread.priceEstimate && w >= 170 ? formatCompactUsd(thread.priceEstimate.totalUsd) : null
   ].filter(Boolean).join(" \xB7 ");
-  const childrenButton = (count) => /* @__PURE__ */ jsxs105(
+  const childrenButton = (count) => /* @__PURE__ */ jsxs106(
     "button",
     {
       type: "button",
@@ -38568,12 +38635,12 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
       "aria-label": translate("workbench.threadMapShowChildren", { count: childCount, title: thread.title }),
       title: translate("workbench.threadMapShowChildren", { count: childCount, title: thread.title }),
       children: [
-        /* @__PURE__ */ jsx118(Network, { "aria-hidden": "true" }),
-        count && /* @__PURE__ */ jsx118("span", { children: childCount })
+        /* @__PURE__ */ jsx119(Network, { "aria-hidden": "true" }),
+        count && /* @__PURE__ */ jsx119("span", { children: childCount })
       ]
     }
   );
-  return /* @__PURE__ */ jsxs105(
+  return /* @__PURE__ */ jsxs106(
     "div",
     {
       className: "thread-map-tile",
@@ -38592,7 +38659,7 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
       "aria-busy": opening || void 0,
       style: { left: box.x, top: box.y, width: w, height: h, "--lines": lines, "--prompt-lines": promptLines, "--spark-h": `${sparkHeight}px` },
       children: [
-        /* @__PURE__ */ jsx118(
+        /* @__PURE__ */ jsx119(
           "a",
           {
             href: thread.href,
@@ -38605,20 +38672,20 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
             ...hover
           }
         ),
-        tier !== "dot" ? /* @__PURE__ */ jsxs105("span", { className: "thread-map-tile-head", children: [
+        tier !== "dot" ? /* @__PURE__ */ jsxs106("span", { className: "thread-map-tile-head", children: [
           chip,
-          opening ? /* @__PURE__ */ jsx118("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsxs105(Fragment46, { children: [
-            waiting ? /* @__PURE__ */ jsx118(StatusMark, { status: "waiting" }) : (thread.failed || thread.interrupted) && !thread.running ? /* @__PURE__ */ jsx118(StatusMark, { status: thread.failed ? "failed" : "interrupted" }) : null,
-            thread.unread && /* @__PURE__ */ jsx118(StatusMark, { status: "unread" })
+          opening ? /* @__PURE__ */ jsx119("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsxs106(Fragment46, { children: [
+            waiting ? /* @__PURE__ */ jsx119(StatusMark, { status: "waiting" }) : (thread.failed || thread.interrupted) && !thread.running ? /* @__PURE__ */ jsx119(StatusMark, { status: thread.failed ? "failed" : "interrupted" }) : null,
+            thread.unread && /* @__PURE__ */ jsx119(StatusMark, { status: "unread" })
           ] }),
-          titled && /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-title", children: thread.title }),
+          titled && /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-title", children: thread.title }),
           showChildren && childrenButton(childrenWidth > 24),
-          showAge && /* @__PURE__ */ jsxs105("span", { className: "thread-map-age", title: thread.createdAt ? translate("workbench.threadMapCreated", { date: formatDate(thread.createdAt, { dateStyle: "medium" }) }) : void 0, children: [
-            /* @__PURE__ */ jsx118(AgeGlyph, { tier: age }),
-            showAgeText && /* @__PURE__ */ jsx118("span", { children: formatAge(thread.createdAt) })
+          showAge && /* @__PURE__ */ jsxs106("span", { className: "thread-map-age", title: thread.createdAt ? translate("workbench.threadMapCreated", { date: formatDate(thread.createdAt, { dateStyle: "medium" }) }) : void 0, children: [
+            /* @__PURE__ */ jsx119(AgeGlyph, { tier: age }),
+            showAgeText && /* @__PURE__ */ jsx119("span", { children: formatAge(thread.createdAt) })
           ] })
-        ] }) : opening ? /* @__PURE__ */ jsx118("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
-        onQuickLook && tier === "card" && /* @__PURE__ */ jsx118(
+        ] }) : opening ? /* @__PURE__ */ jsx119("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
+        onQuickLook && tier === "card" && /* @__PURE__ */ jsx119(
           "button",
           {
             type: "button",
@@ -38628,35 +38695,35 @@ function ThreadTileContent({ node, box, hours, current, opening = false, onOpen,
             children: "\u24D8"
           }
         ),
-        childrenRow && /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-children-row", children: childrenButton(true) }),
-        showWho && (who || from || status3 || thread.failed) && /* @__PURE__ */ jsxs105("span", { className: "thread-map-tile-sub", children: [
-          who && /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-who", children: who }),
-          from && /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-from", children: from }),
-          thread.failed && /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-failed", children: translate("workbench.threadMapFailedTurn") }),
+        childrenRow && /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-children-row", children: childrenButton(true) }),
+        showWho && (who || from || status3 || thread.failed) && /* @__PURE__ */ jsxs106("span", { className: "thread-map-tile-sub", children: [
+          who && /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-who", children: who }),
+          from && /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-from", children: from }),
+          thread.failed && /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-failed", children: translate("workbench.threadMapFailedTurn") }),
           status3
         ] }),
-        prompt && /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-prompt", children: prompt }),
-        (figures === "grid" || figures === "column") && /* @__PURE__ */ jsxs105("span", { className: "thread-map-stats", "data-layout": figures, children: [
-          /* @__PURE__ */ jsxs105("span", { children: [
-            /* @__PURE__ */ jsx118("b", { children: thread.turns }),
-            /* @__PURE__ */ jsx118("small", { children: translate("workbench.threadMapStatTurns") })
+        prompt && /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-prompt", children: prompt }),
+        (figures === "grid" || figures === "column") && /* @__PURE__ */ jsxs106("span", { className: "thread-map-stats", "data-layout": figures, children: [
+          /* @__PURE__ */ jsxs106("span", { children: [
+            /* @__PURE__ */ jsx119("b", { children: thread.turns }),
+            /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapStatTurns") })
           ] }),
-          /* @__PURE__ */ jsxs105("span", { children: [
-            /* @__PURE__ */ jsx118("b", { children: thread.totalMs ? formatShortDuration(thread.totalMs) : "\u2014" }),
-            /* @__PURE__ */ jsx118("small", { children: translate("workbench.threadMapStatTotal") })
+          /* @__PURE__ */ jsxs106("span", { children: [
+            /* @__PURE__ */ jsx119("b", { children: thread.totalMs ? formatShortDuration(thread.totalMs) : "\u2014" }),
+            /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapStatTotal") })
           ] }),
-          /* @__PURE__ */ jsxs105("span", { children: [
-            /* @__PURE__ */ jsx118("b", { children: thread.activeMs ? formatShortDuration(thread.activeMs) : "\u2014" }),
-            /* @__PURE__ */ jsx118("small", { children: translate("workbench.threadMapStatRecent", { hours }) })
+          /* @__PURE__ */ jsxs106("span", { children: [
+            /* @__PURE__ */ jsx119("b", { children: thread.activeMs ? formatShortDuration(thread.activeMs) : "\u2014" }),
+            /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapStatRecent", { hours }) })
           ] }),
-          usage === "cell" && /* @__PURE__ */ jsxs105("span", { className: "thread-map-stat-usage", children: [
-            /* @__PURE__ */ jsx118(Usage, { thread }),
-            /* @__PURE__ */ jsx118("small", { children: translate("workbench.threadMapStatCost") })
+          usage === "cell" && /* @__PURE__ */ jsxs106("span", { className: "thread-map-stat-usage", children: [
+            /* @__PURE__ */ jsx119(Usage, { thread }),
+            /* @__PURE__ */ jsx119("small", { children: translate("workbench.threadMapStatCost") })
           ] })
         ] }),
-        usage === "row" && /* @__PURE__ */ jsx118(Usage, { thread }),
-        figures === "line" && /* @__PURE__ */ jsx118("span", { className: "thread-map-tile-meta", children: short }),
-        showSpark && /* @__PURE__ */ jsx118(Spark, { hourly: thread.hourlyMs })
+        usage === "row" && /* @__PURE__ */ jsx119(Usage, { thread }),
+        figures === "line" && /* @__PURE__ */ jsx119("span", { className: "thread-map-tile-meta", children: short }),
+        showSpark && /* @__PURE__ */ jsx119(Spark, { hourly: thread.hourlyMs })
       ]
     }
   );
@@ -38665,7 +38732,7 @@ var ThreadTile = memo10(ThreadTileContent, (a, b) => a.node.thread === b.node.th
 
 // src/components/threadMap/MapScrollList.tsx
 import { useEffect as useEffect68, useRef as useRef75, useState as useState90 } from "react";
-import { jsx as jsx119, jsxs as jsxs106 } from "react/jsx-runtime";
+import { jsx as jsx120, jsxs as jsxs107 } from "react/jsx-runtime";
 function MapScrollList({ children: children2, label }) {
   const viewport = useRef75(null), track = useRef75(null);
   const [thumb, setThumb] = useState90({ height: 0, top: 0 });
@@ -38695,11 +38762,11 @@ function MapScrollList({ children: children2, label }) {
       if (frame.current !== null) cancelAnimationFrame(frame.current);
     };
   }, []);
-  return /* @__PURE__ */ jsxs106("div", { className: "thread-map-scroll-list", children: [
-    /* @__PURE__ */ jsx119("div", { ref: viewport, className: "thread-map-list-scroll", role: "region", "aria-label": label, onScroll: measure, onFocusCapture: (event) => {
+  return /* @__PURE__ */ jsxs107("div", { className: "thread-map-scroll-list", children: [
+    /* @__PURE__ */ jsx120("div", { ref: viewport, className: "thread-map-list-scroll", role: "region", "aria-label": label, onScroll: measure, onFocusCapture: (event) => {
       event.target.closest(".thread-map-list-row")?.scrollIntoView?.({ block: "nearest" });
     }, children: children2 }),
-    thumb.height > 0 && /* @__PURE__ */ jsx119("div", { ref: track, className: "thread-map-scroll-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx119("div", { className: "thread-map-scroll-thumb", style: { height: thumb.height, transform: `translateY(${thumb.top}px)` }, onPointerDown: (event) => {
+    thumb.height > 0 && /* @__PURE__ */ jsx120("div", { ref: track, className: "thread-map-scroll-track", "aria-hidden": "true", children: /* @__PURE__ */ jsx120("div", { className: "thread-map-scroll-thumb", style: { height: thumb.height, transform: `translateY(${thumb.top}px)` }, onPointerDown: (event) => {
       event.preventDefault();
       const el = viewport.current;
       const start = event.clientY, at = el.scrollTop, range = el.scrollHeight - el.clientHeight;
@@ -38725,7 +38792,7 @@ function MapScrollList({ children: children2, label }) {
 import { useRef as useRef76, useState as useState91 } from "react";
 import { createPortal as createPortal11 } from "react-dom";
 import { MoreHorizontal } from "lucide-react";
-import { Fragment as Fragment47, jsx as jsx120, jsxs as jsxs107 } from "react/jsx-runtime";
+import { Fragment as Fragment47, jsx as jsx121, jsxs as jsxs108 } from "react/jsx-runtime";
 function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinations, onGoTo }) {
   const [open, setOpen] = useState91(false), [goTo, setGoTo] = useState91(false);
   const menu = useRef76(null), trigger = useRef76(null);
@@ -38740,30 +38807,30 @@ function PhoneMapMenu({ scope, setScope, onRefresh, list, onToggleList, destinat
     setGoTo(true);
     requestAnimationFrame(() => menu.current?.querySelector('[role="menuitem"]')?.focus());
   };
-  return /* @__PURE__ */ jsxs107(Fragment47, { children: [
-    /* @__PURE__ */ jsx120("button", { ref: trigger, type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapActions"), "aria-haspopup": "menu", "aria-expanded": open, onClick: () => open ? close() : setOpen(true), children: /* @__PURE__ */ jsx120(MoreHorizontal, { "aria-hidden": "true" }) }),
-    open && createPortal11(/* @__PURE__ */ jsx120("div", { className: "thread-map-phone-menu-backdrop", onClick: (event) => {
+  return /* @__PURE__ */ jsxs108(Fragment47, { children: [
+    /* @__PURE__ */ jsx121("button", { ref: trigger, type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapActions"), "aria-haspopup": "menu", "aria-expanded": open, onClick: () => open ? close() : setOpen(true), children: /* @__PURE__ */ jsx121(MoreHorizontal, { "aria-hidden": "true" }) }),
+    open && createPortal11(/* @__PURE__ */ jsx121("div", { className: "thread-map-phone-menu-backdrop", onClick: (event) => {
       if (event.target === event.currentTarget) close();
-    }, children: /* @__PURE__ */ jsx120("div", { ref: menu, className: "thread-map-phone-menu", role: "menu", "aria-label": translate(goTo ? "workbench.threadMapGoTo" : "workbench.threadMapActions"), children: goTo ? /* @__PURE__ */ jsxs107(Fragment47, { children: [
-      /* @__PURE__ */ jsx120("button", { type: "button", role: "menuitem", onClick: () => {
+    }, children: /* @__PURE__ */ jsx121("div", { ref: menu, className: "thread-map-phone-menu", role: "menu", "aria-label": translate(goTo ? "workbench.threadMapGoTo" : "workbench.threadMapActions"), children: goTo ? /* @__PURE__ */ jsxs108(Fragment47, { children: [
+      /* @__PURE__ */ jsx121("button", { type: "button", role: "menuitem", onClick: () => {
         setGoTo(false);
         requestAnimationFrame(() => menu.current?.querySelector('[role^="menuitem"]')?.focus());
       }, children: translate("workbench.threadMapBack") }),
-      destinations.map((item) => /* @__PURE__ */ jsx120("button", { type: "button", role: "menuitem", onClick: () => {
+      destinations.map((item) => /* @__PURE__ */ jsx121("button", { type: "button", role: "menuitem", onClick: () => {
         onGoTo(item.id);
         close();
       }, children: item.label }, item.id))
-    ] }) : /* @__PURE__ */ jsxs107(Fragment47, { children: [
-      ["all", "active", "week"].map((value) => /* @__PURE__ */ jsx120("button", { type: "button", role: "menuitemradio", "aria-checked": value === scope, onClick: () => {
+    ] }) : /* @__PURE__ */ jsxs108(Fragment47, { children: [
+      ["all", "active", "week"].map((value) => /* @__PURE__ */ jsx121("button", { type: "button", role: "menuitemradio", "aria-checked": value === scope, onClick: () => {
         setScope(value);
         close();
       }, children: translate(value === "all" ? "workbench.threadMapScopeAll" : value === "active" ? "workbench.threadMapScopeActive" : "workbench.threadMapScopeWeek") }, value)),
-      /* @__PURE__ */ jsx120("button", { type: "button", role: "menuitem", onClick: showDestinations, children: translate("workbench.threadMapGoTo") }),
-      /* @__PURE__ */ jsx120("button", { type: "button", role: "menuitemcheckbox", "aria-checked": list, onClick: () => {
+      /* @__PURE__ */ jsx121("button", { type: "button", role: "menuitem", onClick: showDestinations, children: translate("workbench.threadMapGoTo") }),
+      /* @__PURE__ */ jsx121("button", { type: "button", role: "menuitemcheckbox", "aria-checked": list, onClick: () => {
         onToggleList();
         close();
       }, children: translate("workbench.threadMapListView") }),
-      /* @__PURE__ */ jsx120("button", { type: "button", role: "menuitem", onClick: () => {
+      /* @__PURE__ */ jsx121("button", { type: "button", role: "menuitem", onClick: () => {
         onRefresh();
         close();
       }, children: translate("workbench.threadMapRefreshLayout") })
@@ -38794,9 +38861,9 @@ import {
 import { useEffect as useEffect69, useRef as useRef77, useState as useState92 } from "react";
 import { createPortal as createPortal12 } from "react-dom";
 import { Ellipsis as Ellipsis3, Info as Info4 } from "lucide-react";
-import { Fragment as Fragment48, jsx as jsx121, jsxs as jsxs108 } from "react/jsx-runtime";
+import { Fragment as Fragment48, jsx as jsx122, jsxs as jsxs109 } from "react/jsx-runtime";
 function DeviceStateMark({ offline = false }) {
-  return /* @__PURE__ */ jsx121(
+  return /* @__PURE__ */ jsx122(
     "span",
     {
       className: "thread-map-device-state",
@@ -38839,8 +38906,8 @@ function DeviceMenu({ device, items }) {
       window.visualViewport?.removeEventListener("scroll", moved);
     };
   }, [anchor]);
-  return /* @__PURE__ */ jsxs108(Fragment48, { children: [
-    /* @__PURE__ */ jsx121(
+  return /* @__PURE__ */ jsxs109(Fragment48, { children: [
+    /* @__PURE__ */ jsx122(
       "button",
       {
         ref: trigger,
@@ -38857,10 +38924,10 @@ function DeviceMenu({ device, items }) {
           const box = trigger.current.getBoundingClientRect();
           setAnchor({ top: Math.max(8, Math.min(box.bottom + 4, window.innerHeight - items.length * 36 - 16)), left: Math.max(8, Math.min(box.right - 220, window.innerWidth - 228)) });
         },
-        children: /* @__PURE__ */ jsx121(Ellipsis3, { "aria-hidden": "true" })
+        children: /* @__PURE__ */ jsx122(Ellipsis3, { "aria-hidden": "true" })
       }
     ),
-    anchor && createPortal12(/* @__PURE__ */ jsx121(
+    anchor && createPortal12(/* @__PURE__ */ jsx122(
       "div",
       {
         ref: menu,
@@ -38869,9 +38936,9 @@ function DeviceMenu({ device, items }) {
         role: "menu",
         "aria-label": device.name,
         style: { position: "fixed", ...anchor },
-        children: items.map((item) => /* @__PURE__ */ jsxs108("div", { className: "thread-map-device-menu-row", "data-separated": item.separator || void 0, children: [
-          item.separator ? /* @__PURE__ */ jsx121("span", { role: "separator", className: "sr-only" }) : null,
-          /* @__PURE__ */ jsx121(
+        children: items.map((item) => /* @__PURE__ */ jsxs109("div", { className: "thread-map-device-menu-row", "data-separated": item.separator || void 0, children: [
+          item.separator ? /* @__PURE__ */ jsx122("span", { role: "separator", className: "sr-only" }) : null,
+          /* @__PURE__ */ jsx122(
             "button",
             {
               role: "menuitem",
@@ -38885,30 +38952,30 @@ function DeviceMenu({ device, items }) {
               children: item.label
             }
           ),
-          item.disabledReason ? /* @__PURE__ */ jsx121(ErrorMark, { kind: "unavailable", message: item.disabledReason }) : null
+          item.disabledReason ? /* @__PURE__ */ jsx122(ErrorMark, { kind: "unavailable", message: item.disabledReason }) : null
         ] }, item.id))
       }
     ), document.body)
   ] });
 }
 function DeviceReadings({ extra }) {
-  return /* @__PURE__ */ jsxs108("span", { className: "thread-map-device-readings", children: [
-    extra.syncing && /* @__PURE__ */ jsx121("i", { className: "thread-map-sync", role: "img", "aria-label": translate("workbench.threadMapSyncing") }),
-    extra.latencyMs != null && /* @__PURE__ */ jsxs108("span", { children: [
+  return /* @__PURE__ */ jsxs109("span", { className: "thread-map-device-readings", children: [
+    extra.syncing && /* @__PURE__ */ jsx122("i", { className: "thread-map-sync", role: "img", "aria-label": translate("workbench.threadMapSyncing") }),
+    extra.latencyMs != null && /* @__PURE__ */ jsxs109("span", { children: [
       Math.round(extra.latencyMs),
       " ms"
     ] }),
-    extra.runtimeVersion && /* @__PURE__ */ jsxs108("span", { children: [
+    extra.runtimeVersion && /* @__PURE__ */ jsxs109("span", { children: [
       "v",
       extra.runtimeVersion.replace(/^v/, "")
     ] }),
-    extra.updateAvailable && /* @__PURE__ */ jsx121("span", { className: "thread-map-update", children: translate("workbench.threadMapUpdate") }),
-    extra.runningCount != null && extra.runningCount > 0 && /* @__PURE__ */ jsx121("span", { children: translate("workbench.threadMapRunningCount", { count: extra.runningCount }) }),
-    extra.waitingCount != null && extra.waitingCount > 0 && /* @__PURE__ */ jsxs108("span", { className: "thread-map-waiting-count", "aria-label": translate("workbench.threadMapWaitingCount", { count: extra.waitingCount }), children: [
-      /* @__PURE__ */ jsx121(StatusMark, { status: "waiting" }),
+    extra.updateAvailable && /* @__PURE__ */ jsx122("span", { className: "thread-map-update", children: translate("workbench.threadMapUpdate") }),
+    extra.runningCount != null && extra.runningCount > 0 && /* @__PURE__ */ jsx122("span", { children: translate("workbench.threadMapRunningCount", { count: extra.runningCount }) }),
+    extra.waitingCount != null && extra.waitingCount > 0 && /* @__PURE__ */ jsxs109("span", { className: "thread-map-waiting-count", "aria-label": translate("workbench.threadMapWaitingCount", { count: extra.waitingCount }), children: [
+      /* @__PURE__ */ jsx122(StatusMark, { status: "waiting" }),
       extra.waitingCount
     ] }),
-    extra.todayCostUsd != null && /* @__PURE__ */ jsx121("span", { children: translate("workbench.threadMapTodayCost", { usd: formatCompactUsd(extra.todayCostUsd) }) })
+    extra.todayCostUsd != null && /* @__PURE__ */ jsx122("span", { children: translate("workbench.threadMapTodayCost", { usd: formatCompactUsd(extra.todayCostUsd) }) })
   ] });
 }
 function MapLegend({ compact, inline = false, children: children2 }) {
@@ -38930,17 +38997,17 @@ function MapLegend({ compact, inline = false, children: children2 }) {
       document.removeEventListener("pointerdown", outside);
     };
   }, [anchor]);
-  if (!compact) return /* @__PURE__ */ jsx121("div", { className: "thread-map-legend", children: children2 });
-  return /* @__PURE__ */ jsxs108("div", { className: "thread-map-legend-footer", children: [
-    /* @__PURE__ */ jsx121("button", { type: "button", ref: trigger, "aria-haspopup": "dialog", "aria-expanded": Boolean(anchor), onClick: () => {
+  if (!compact) return /* @__PURE__ */ jsx122("div", { className: "thread-map-legend", children: children2 });
+  return /* @__PURE__ */ jsxs109("div", { className: "thread-map-legend-footer", children: [
+    /* @__PURE__ */ jsx122("button", { type: "button", ref: trigger, "aria-haspopup": "dialog", "aria-expanded": Boolean(anchor), onClick: () => {
       if (anchor) {
         close();
         return;
       }
       const box = trigger.current.getBoundingClientRect();
       setAnchor({ left: Math.max(8, Math.min(box.left, window.innerWidth - 368)), bottom: inline ? Math.max(8, window.innerHeight - box.bottom - 210) : window.innerHeight - box.top + 6 });
-    }, "aria-label": translate("workbench.threadMapLegend"), title: translate("workbench.threadMapLegend"), children: inline ? /* @__PURE__ */ jsx121(Info4, { "aria-hidden": "true" }) : translate("workbench.threadMapLegend") }),
-    anchor && createPortal12(/* @__PURE__ */ jsxs108(
+    }, "aria-label": translate("workbench.threadMapLegend"), title: translate("workbench.threadMapLegend"), children: inline ? /* @__PURE__ */ jsx122(Info4, { "aria-hidden": "true" }) : translate("workbench.threadMapLegend") }),
+    anchor && createPortal12(/* @__PURE__ */ jsxs109(
       "div",
       {
         ref: dialog,
@@ -38951,8 +39018,8 @@ function MapLegend({ compact, inline = false, children: children2 }) {
         className: "thread-graph-dialog thread-map thread-map-legend-popover",
         style: { position: "fixed", ...anchor },
         children: [
-          /* @__PURE__ */ jsx121("div", { className: "thread-map-legend", children: children2 }),
-          /* @__PURE__ */ jsx121("button", { type: "button", onClick: close, children: translate("workbench.close") })
+          /* @__PURE__ */ jsx122("div", { className: "thread-map-legend", children: children2 }),
+          /* @__PURE__ */ jsx122("button", { type: "button", onClick: close, children: translate("workbench.close") })
         ]
       }
     ), document.body)
@@ -39239,7 +39306,7 @@ function mapTipData(node, hours = 24, extra) {
 }
 
 // src/components/threadMap/MapTooltip.tsx
-import { Fragment as Fragment49, jsx as jsx122, jsxs as jsxs109 } from "react/jsx-runtime";
+import { Fragment as Fragment49, jsx as jsx123, jsxs as jsxs110 } from "react/jsx-runtime";
 function placeMapTooltip(anchor, tip, viewport) {
   const gap = 8, left = viewport.x + gap, top = viewport.y + gap;
   const right = viewport.x + viewport.width - gap, bottom = viewport.y + viewport.height - gap;
@@ -39264,7 +39331,7 @@ var icons = {
 };
 function Metric({ metric }) {
   const Icon = icons[metric.kind];
-  return /* @__PURE__ */ jsxs109(
+  return /* @__PURE__ */ jsxs110(
     "span",
     {
       className: "thread-map-tip-metric",
@@ -39273,8 +39340,8 @@ function Metric({ metric }) {
       "aria-label": metric.label,
       title: metric.label,
       children: [
-        /* @__PURE__ */ jsx122(Icon, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx122("span", { children: metric.kind === "cost" ? metric.value.replace("$", "").trim() : metric.value })
+        /* @__PURE__ */ jsx123(Icon, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx123("span", { children: metric.kind === "cost" ? metric.value.replace("$", "").trim() : metric.value })
       ]
     }
   );
@@ -39284,39 +39351,39 @@ function MapTipContent({ data }) {
   const count = data.metrics.find((metric) => metric.kind === "threads");
   const metrics = data.metrics.filter((metric) => metric.kind !== "threads");
   const peak = Math.max(1, ...data.hourly ?? []);
-  return /* @__PURE__ */ jsxs109(Fragment49, { children: [
-    /* @__PURE__ */ jsxs109("div", { className: "thread-map-tip-header", children: [
-      data.status && /* @__PURE__ */ jsx122(StatusMark, { status: data.status }),
-      data.agent ? /* @__PURE__ */ jsx122(
+  return /* @__PURE__ */ jsxs110(Fragment49, { children: [
+    /* @__PURE__ */ jsxs110("div", { className: "thread-map-tip-header", children: [
+      data.status && /* @__PURE__ */ jsx123(StatusMark, { status: data.status }),
+      data.agent ? /* @__PURE__ */ jsx123(
         "span",
         {
           className: "thread-map-tip-agent",
           role: "img",
           "aria-label": data.agentLabel,
           title: data.agentLabel,
-          children: /* @__PURE__ */ jsx122(AgentChip, { agent: data.agent })
+          children: /* @__PURE__ */ jsx123(AgentChip, { agent: data.agent })
         }
-      ) : data.kind === "device" ? /* @__PURE__ */ jsx122(Monitor2, { "aria-hidden": "true" }) : data.kind === "workspace" ? /* @__PURE__ */ jsx122(Folder3, { "aria-hidden": "true" }) : null,
-      /* @__PURE__ */ jsx122("b", { title: data.title, children: data.title }),
-      count && /* @__PURE__ */ jsx122(Metric, { metric: count })
+      ) : data.kind === "device" ? /* @__PURE__ */ jsx123(Monitor2, { "aria-hidden": "true" }) : data.kind === "workspace" ? /* @__PURE__ */ jsx123(Folder3, { "aria-hidden": "true" }) : null,
+      /* @__PURE__ */ jsx123("b", { title: data.title, children: data.title }),
+      count && /* @__PURE__ */ jsx123(Metric, { metric: count })
     ] }),
-    data.subtitle && /* @__PURE__ */ jsx122("p", { className: "thread-map-tip-subtitle", title: data.subtitle, children: data.subtitle }),
-    metrics.length > 0 && /* @__PURE__ */ jsx122(
+    data.subtitle && /* @__PURE__ */ jsx123("p", { className: "thread-map-tip-subtitle", title: data.subtitle, children: data.subtitle }),
+    metrics.length > 0 && /* @__PURE__ */ jsx123(
       "div",
       {
         className: "thread-map-tip-metrics",
         style: { "--metrics": metrics.length },
-        children: metrics.map((metric) => /* @__PURE__ */ jsx122(Metric, { metric }, metric.kind))
+        children: metrics.map((metric) => /* @__PURE__ */ jsx123(Metric, { metric }, metric.kind))
       }
     ),
-    data.hourly && /* @__PURE__ */ jsx122(
+    data.hourly && /* @__PURE__ */ jsx123(
       "div",
       {
         className: "thread-map-tip-bars",
         "data-empty-series": data.hourly.every((value) => value === 0) || void 0,
         role: "img",
         "aria-label": `${translate("workbench.threadMapStatRecent", { hours: 24 })} \xB7 ${translate("workbench.threadMapLegendHourly")}`,
-        children: data.hourly.map((value, i) => /* @__PURE__ */ jsx122(
+        children: data.hourly.map((value, i) => /* @__PURE__ */ jsx123(
           "i",
           {
             "data-empty": value === 0 || void 0,
@@ -39327,9 +39394,9 @@ function MapTipContent({ data }) {
         ))
       }
     ),
-    data.prompt && /* @__PURE__ */ jsx122("p", { className: "thread-map-tip-prompt", children: data.prompt }),
-    data.details && /* @__PURE__ */ jsx122("p", { className: "thread-map-tip-footer", children: data.details }),
-    data.footer && /* @__PURE__ */ jsx122("p", { className: "thread-map-tip-footer", children: data.footer })
+    data.prompt && /* @__PURE__ */ jsx123("p", { className: "thread-map-tip-prompt", children: data.prompt }),
+    data.details && /* @__PURE__ */ jsx123("p", { className: "thread-map-tip-footer", children: data.details }),
+    data.footer && /* @__PURE__ */ jsx123("p", { className: "thread-map-tip-footer", children: data.footer })
   ] });
 }
 function MapTooltip({
@@ -39450,7 +39517,7 @@ function MapTooltip({
     return () => window.removeEventListener("keydown", key);
   }, []);
   return createPortal13(
-    /* @__PURE__ */ jsx122(
+    /* @__PURE__ */ jsx123(
       "div",
       {
         ref: element,
@@ -39468,9 +39535,9 @@ function MapTooltip({
           visibility: position ? "visible" : "hidden",
           width: Math.max(0, Math.min(300, viewportWidth - 16))
         },
-        children: data ? /* @__PURE__ */ jsx122(MapTipContent, { data }) : /* @__PURE__ */ jsxs109(Fragment49, { children: [
-          /* @__PURE__ */ jsx122("div", { className: "thread-map-tip-header", children: /* @__PURE__ */ jsx122("b", { children: lines[0] }) }),
-          lines.slice(1).map((line, i) => /* @__PURE__ */ jsx122("p", { className: "thread-map-tip-subtitle", children: line }, i))
+        children: data ? /* @__PURE__ */ jsx123(MapTipContent, { data }) : /* @__PURE__ */ jsxs110(Fragment49, { children: [
+          /* @__PURE__ */ jsx123("div", { className: "thread-map-tip-header", children: /* @__PURE__ */ jsx123("b", { children: lines[0] }) }),
+          lines.slice(1).map((line, i) => /* @__PURE__ */ jsx123("p", { className: "thread-map-tip-subtitle", children: line }, i))
         ] })
       }
     ),
@@ -39821,26 +39888,26 @@ var DenseLayout = class {
 // src/components/threadMap/ReadableMap.tsx
 import { memo as memo11, useRef as useRef79, useState as useState94 } from "react";
 import { ArrowUpRight, ChevronRight as ChevronRight12, Folder as Folder4, Layers as Layers2, Monitor as Monitor3 } from "lucide-react";
-import { Fragment as Fragment50, jsx as jsx123, jsxs as jsxs110 } from "react/jsx-runtime";
+import { Fragment as Fragment50, jsx as jsx124, jsxs as jsxs111 } from "react/jsx-runtime";
 var inset = (r) => ({ x: r.x + 3, y: r.y + 3, width: Math.max(0, r.width - 6), height: Math.max(0, r.height - 6) });
 var kindFor = (node) => node.kind === "workspace" || node.kind === "thread" ? "threads" : node.kind === "device" ? "workspaces" : "devices";
 var status = (node) => isWaiting(node.thread) ? "waiting" : isLive(node.thread) ? "running" : node.thread.failed ? "failed" : node.thread.interrupted ? "interrupted" : node.thread.unread ? "unread" : "idle";
 function OverflowMarks({ overflow }) {
-  return /* @__PURE__ */ jsxs110("span", { className: "thread-map-overflow-marks", children: [
-    overflow.waiting > 0 && /* @__PURE__ */ jsxs110("span", { children: [
-      /* @__PURE__ */ jsx123(StatusMark, { status: "waiting" }),
+  return /* @__PURE__ */ jsxs111("span", { className: "thread-map-overflow-marks", children: [
+    overflow.waiting > 0 && /* @__PURE__ */ jsxs111("span", { children: [
+      /* @__PURE__ */ jsx124(StatusMark, { status: "waiting" }),
       translate("workbench.threadMapWaitingCount", { count: overflow.waiting })
     ] }),
-    overflow.running > 0 && /* @__PURE__ */ jsxs110("span", { children: [
-      /* @__PURE__ */ jsx123(StatusMark, { status: "running" }),
+    overflow.running > 0 && /* @__PURE__ */ jsxs111("span", { children: [
+      /* @__PURE__ */ jsx124(StatusMark, { status: "running" }),
       translate("workbench.threadMapRunningCount", { count: overflow.running })
     ] }),
-    overflow.failed > 0 && /* @__PURE__ */ jsxs110("span", { children: [
-      /* @__PURE__ */ jsx123(StatusMark, { status: "failed" }),
+    overflow.failed > 0 && /* @__PURE__ */ jsxs111("span", { children: [
+      /* @__PURE__ */ jsx124(StatusMark, { status: "failed" }),
       overflow.failed
     ] }),
-    overflow.unread > 0 && /* @__PURE__ */ jsxs110("span", { children: [
-      /* @__PURE__ */ jsx123(StatusMark, { status: "unread" }),
+    overflow.unread > 0 && /* @__PURE__ */ jsxs111("span", { children: [
+      /* @__PURE__ */ jsx124(StatusMark, { status: "unread" }),
       overflow.unread
     ] })
   ] });
@@ -39857,7 +39924,7 @@ var ThreadRow = memo11(function ThreadRow2({ node, dimmed, current, opening, onO
     thread.priceEstimate ? formatCompactUsd(thread.priceEstimate.totalUsd) : null,
     at ? relativeCache(at) : null
   ].filter(Boolean).join(" \xB7 ");
-  return /* @__PURE__ */ jsxs110(
+  return /* @__PURE__ */ jsxs111(
     "div",
     {
       className: "thread-map-list-row",
@@ -39868,12 +39935,12 @@ var ThreadRow = memo11(function ThreadRow2({ node, dimmed, current, opening, onO
       "aria-busy": opening || void 0,
       "data-dimmed": dimmed || void 0,
       children: [
-        /* @__PURE__ */ jsx123("a", { className: "thread-map-tile-link", href: thread.href, "aria-label": [thread.title, opening ? translate("workbench.openingThread") : navigationStatusLabel(status(node)), metadata].filter(Boolean).join(" \xB7 "), "aria-current": current ? "page" : void 0, "aria-busy": opening || void 0, onClick: onOpen(thread), ...hover([thread.title]) }),
-        /* @__PURE__ */ jsx123("span", { className: "thread-map-list-agent-slot", children: /* @__PURE__ */ jsx123(AgentChip, { agent: thread.agent }) }),
-        /* @__PURE__ */ jsx123("span", { className: "thread-map-list-status-slot", children: opening ? /* @__PURE__ */ jsx123("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx123(StatusMark, { status: status(node) }) }),
-        /* @__PURE__ */ jsx123("b", { className: "thread-map-list-title", children: thread.title }),
-        /* @__PURE__ */ jsx123("span", { className: "thread-map-list-row-meta", title: metadata, children: metadata }),
-        onQuickLook && /* @__PURE__ */ jsx123("button", { type: "button", className: "thread-map-list-info", onClick: () => onQuickLook(thread.key), "aria-label": translate("workbench.threadMapQuickLook", { title: thread.title }), children: "\u24D8" })
+        /* @__PURE__ */ jsx124("a", { className: "thread-map-tile-link", href: thread.href, "aria-label": [thread.title, opening ? translate("workbench.openingThread") : navigationStatusLabel(status(node)), metadata].filter(Boolean).join(" \xB7 "), "aria-current": current ? "page" : void 0, "aria-busy": opening || void 0, onClick: onOpen(thread), ...hover([thread.title]) }),
+        /* @__PURE__ */ jsx124("span", { className: "thread-map-list-agent-slot", children: /* @__PURE__ */ jsx124(AgentChip, { agent: thread.agent }) }),
+        /* @__PURE__ */ jsx124("span", { className: "thread-map-list-status-slot", children: opening ? /* @__PURE__ */ jsx124("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx124(StatusMark, { status: status(node) }) }),
+        /* @__PURE__ */ jsx124("b", { className: "thread-map-list-title", children: thread.title }),
+        /* @__PURE__ */ jsx124("span", { className: "thread-map-list-row-meta", title: metadata, children: metadata }),
+        onQuickLook && /* @__PURE__ */ jsx124("button", { type: "button", className: "thread-map-list-info", onClick: () => onQuickLook(thread.key), "aria-label": translate("workbench.threadMapQuickLook", { title: thread.title }), children: "\u24D8" })
       ]
     }
   );
@@ -39900,13 +39967,13 @@ function ReadableMap(props) {
     const items = cache.current.ordered(`${version}:${node.id}`, node.children.filter((child) => child.kind !== "compressed"));
     const older = node.children.filter((child) => child.kind === "compressed");
     const threads = items.every((child) => child.kind === "thread");
-    return /* @__PURE__ */ jsxs110("section", { ref: listRef, className: "thread-map-readable-list", style: { left: rect.x, top: rect.y, width: rect.width, height: rect.height }, "aria-label": translate("workbench.threadMapAllThreads"), children: [
-      /* @__PURE__ */ jsxs110("div", { className: "thread-map-list-heading", children: [
-        /* @__PURE__ */ jsx123(Layers2, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx123("b", { children: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo") }),
-        /* @__PURE__ */ jsx123("span", { children: items.length })
+    return /* @__PURE__ */ jsxs111("section", { ref: listRef, className: "thread-map-readable-list", style: { left: rect.x, top: rect.y, width: rect.width, height: rect.height }, "aria-label": translate("workbench.threadMapAllThreads"), children: [
+      /* @__PURE__ */ jsxs111("div", { className: "thread-map-list-heading", children: [
+        /* @__PURE__ */ jsx124(Layers2, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx124("b", { children: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo") }),
+        /* @__PURE__ */ jsx124("span", { children: items.length })
       ] }),
-      /* @__PURE__ */ jsxs110(MapScrollList, { label: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo"), children: [
+      /* @__PURE__ */ jsxs111(MapScrollList, { label: translate(threads ? "workbench.threadMapAllThreads" : "workbench.threadMapGoTo"), children: [
         threads ? (() => {
           const groups = [
             { id: "waiting", label: translate("workbench.waitingForYou"), items: [] },
@@ -39921,30 +39988,30 @@ function ReadableMap(props) {
           let y = rect.y + 34;
           return groups.filter((group) => group.items.length > 0).map((group) => {
             y += 24;
-            return /* @__PURE__ */ jsxs110("div", { className: "thread-map-list-status-group", "data-list-group": group.id, role: "group", "aria-label": group.label, children: [
-              /* @__PURE__ */ jsxs110("h3", { className: "thread-map-list-status-heading", children: [
-                /* @__PURE__ */ jsx123("span", { children: group.label }),
-                /* @__PURE__ */ jsx123("small", { children: group.items.length })
+            return /* @__PURE__ */ jsxs111("div", { className: "thread-map-list-status-group", "data-list-group": group.id, role: "group", "aria-label": group.label, children: [
+              /* @__PURE__ */ jsxs111("h3", { className: "thread-map-list-status-heading", children: [
+                /* @__PURE__ */ jsx124("span", { children: group.label }),
+                /* @__PURE__ */ jsx124("small", { children: group.items.length })
               ] }),
               group.items.map((item) => {
                 addTarget(item.id, { x: rect.x + 8, y, width: rect.width - 16, height: 40 }, offset);
                 y += 40;
-                return /* @__PURE__ */ jsx123(ThreadRow, { node: item, dimmed: dim(item), current: item.thread.key === currentKey, opening: item.thread.key === openingKey, onOpen: rowOpen.current, onQuickLook, hover }, item.id);
+                return /* @__PURE__ */ jsx124(ThreadRow, { node: item, dimmed: dim(item), current: item.thread.key === currentKey, opening: item.thread.key === openingKey, onOpen: rowOpen.current, onQuickLook, hover }, item.id);
               })
             ] }, group.id);
           });
         })() : items.map((item, index) => {
           addTarget(item.id, { x: rect.x + 10, y: rect.y + 34 + index * 68, width: rect.width - 20, height: 64 }, offset);
-          return /* @__PURE__ */ jsxs110("button", { type: "button", className: "thread-map-list-group", "data-map-id": item.id, onClick: () => navigate(item), children: [
-            item.kind === "device" ? /* @__PURE__ */ jsx123(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx123(Folder4, { "aria-hidden": "true" }),
-            /* @__PURE__ */ jsx123("b", { children: item.label }),
-            /* @__PURE__ */ jsx123("span", { children: translate("workbench.threadMapThreads", { count: item.threads }) }),
-            /* @__PURE__ */ jsx123(ChevronRight12, { "aria-hidden": "true" })
+          return /* @__PURE__ */ jsxs111("button", { type: "button", className: "thread-map-list-group", "data-map-id": item.id, onClick: () => navigate(item), children: [
+            item.kind === "device" ? /* @__PURE__ */ jsx124(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx124(Folder4, { "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx124("b", { children: item.label }),
+            /* @__PURE__ */ jsx124("span", { children: translate("workbench.threadMapThreads", { count: item.threads }) }),
+            /* @__PURE__ */ jsx124(ChevronRight12, { "aria-hidden": "true" })
           ] }, item.id);
         }),
-        older.map((item) => /* @__PURE__ */ jsxs110("button", { type: "button", className: "thread-map-list-older", onClick: () => expand(item), children: [
+        older.map((item) => /* @__PURE__ */ jsxs111("button", { type: "button", className: "thread-map-list-older", onClick: () => expand(item), children: [
           item.label,
-          /* @__PURE__ */ jsx123(ChevronRight12, { "aria-hidden": "true" })
+          /* @__PURE__ */ jsx124(ChevronRight12, { "aria-hidden": "true" })
         ] }, item.id))
       ] })
     ] }, `list:${node.id}`);
@@ -39959,7 +40026,7 @@ function ReadableMap(props) {
       const box = inset(rect);
       if (node.thread) {
         addTarget(node.id, box, offset);
-        return /* @__PURE__ */ jsx123(
+        return /* @__PURE__ */ jsx124(
           ThreadTile,
           {
             node,
@@ -39982,7 +40049,7 @@ function ReadableMap(props) {
       const header2 = isDevice ? 36 : 28;
       const inner = { x: 3, y: header2, width: Math.max(0, box.width - 6), height: Math.max(0, box.height - header2 - 3) };
       const unlisted = isDevice && node.device.state !== "ready" && !node.children.length;
-      return /* @__PURE__ */ jsxs110(
+      return /* @__PURE__ */ jsxs111(
         "section",
         {
           className: "thread-map-section thread-map-readable-section",
@@ -39994,21 +40061,21 @@ function ReadableMap(props) {
           "data-dimmed": dim(node) || void 0,
           style: { left: box.x, top: box.y, width: box.width, height: box.height },
           children: [
-            /* @__PURE__ */ jsxs110("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
-              /* @__PURE__ */ jsxs110("button", { type: "button", className: "thread-map-section-head", onClick: (event) => navigate(node, event.currentTarget.closest("section")), ...hover([node.label]), children: [
-                isDevice ? /* @__PURE__ */ jsx123(DeviceStateMark, {}) : /* @__PURE__ */ jsx123(Folder4, { "aria-hidden": "true" }),
-                /* @__PURE__ */ jsx123("span", { className: "thread-map-section-label", children: node.label }),
-                isDevice && extra && box.width > 320 && /* @__PURE__ */ jsx123(DeviceReadings, { extra }),
-                /* @__PURE__ */ jsxs110("span", { className: "thread-map-section-count", children: [
-                  node.running > 0 && /* @__PURE__ */ jsx123("i", { className: "thread-map-running-dot" }),
+            /* @__PURE__ */ jsxs111("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
+              /* @__PURE__ */ jsxs111("button", { type: "button", className: "thread-map-section-head", onClick: (event) => navigate(node, event.currentTarget.closest("section")), ...hover([node.label]), children: [
+                isDevice ? /* @__PURE__ */ jsx124(DeviceStateMark, {}) : /* @__PURE__ */ jsx124(Folder4, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx124("span", { className: "thread-map-section-label", children: node.label }),
+                isDevice && extra && box.width > 320 && /* @__PURE__ */ jsx124(DeviceReadings, { extra }),
+                /* @__PURE__ */ jsxs111("span", { className: "thread-map-section-count", children: [
+                  node.running > 0 && /* @__PURE__ */ jsx124("i", { className: "thread-map-running-dot" }),
                   node.threads
                 ] }),
-                box.width > 220 && node.usd > 0 && /* @__PURE__ */ jsx123("span", { className: "thread-map-section-usd", children: formatCompactUsd(node.usd) })
+                box.width > 220 && node.usd > 0 && /* @__PURE__ */ jsx124("span", { className: "thread-map-section-usd", children: formatCompactUsd(node.usd) })
               ] }),
-              isDevice && extra?.menuItems?.length ? /* @__PURE__ */ jsx123(DeviceMenu, { device: node.device, items: extra.menuItems }) : null,
-              isDevice && extra?.metrics && /* @__PURE__ */ jsx123("span", { className: "thread-map-metrics", children: extra.metrics })
+              isDevice && extra?.menuItems?.length ? /* @__PURE__ */ jsx124(DeviceMenu, { device: node.device, items: extra.menuItems }) : null,
+              isDevice && extra?.metrics && /* @__PURE__ */ jsx124("span", { className: "thread-map-metrics", children: extra.metrics })
             ] }),
-            unlisted ? /* @__PURE__ */ jsx123("button", { type: "button", className: "thread-map-unlisted", onClick: () => props.onRetry?.(node.device.id), children: translate(node.device.state === "loading" ? "workbench.threadMapLoading" : "workbench.threadMapRetry") }) : /* @__PURE__ */ jsx123("div", { className: "thread-map-preview", children: render(node, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) })
+            unlisted ? /* @__PURE__ */ jsx124("button", { type: "button", className: "thread-map-unlisted", onClick: () => props.onRetry?.(node.device.id), children: translate(node.device.state === "loading" ? "workbench.threadMapLoading" : "workbench.threadMapRetry") }) : /* @__PURE__ */ jsx124("div", { className: "thread-map-preview", children: render(node, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) })
           ]
         },
         node.id
@@ -40025,17 +40092,17 @@ function ReadableMap(props) {
           setListFor(parent.id);
         }
       };
-      const header2 = /* @__PURE__ */ jsxs110(Fragment50, { children: [
-        /* @__PURE__ */ jsxs110("span", { className: "thread-map-overflow-title", children: [
-          /* @__PURE__ */ jsx123(Layers2, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx123("b", { children: label }),
-          /* @__PURE__ */ jsx123(ArrowUpRight, { "aria-hidden": "true" })
+      const header2 = /* @__PURE__ */ jsxs111(Fragment50, { children: [
+        /* @__PURE__ */ jsxs111("span", { className: "thread-map-overflow-title", children: [
+          /* @__PURE__ */ jsx124(Layers2, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx124("b", { children: label }),
+          /* @__PURE__ */ jsx124(ArrowUpRight, { "aria-hidden": "true" })
         ] }),
-        overflow.older > 0 && /* @__PURE__ */ jsx123("small", { children: translate("workbench.threadMapEarlier", { count: overflow.older }) }),
-        /* @__PURE__ */ jsx123(OverflowMarks, { overflow })
+        overflow.older > 0 && /* @__PURE__ */ jsx124("small", { children: translate("workbench.threadMapEarlier", { count: overflow.older }) }),
+        /* @__PURE__ */ jsx124(OverflowMarks, { overflow })
       ] });
       const roomy = box.width >= 160 && box.height >= 180;
-      result.push(roomy ? /* @__PURE__ */ jsxs110(
+      result.push(roomy ? /* @__PURE__ */ jsxs111(
         "section",
         {
           "data-map-id": id,
@@ -40047,8 +40114,8 @@ function ReadableMap(props) {
             if (!event.target.closest("button, a, .thread-map-scroll-track")) zoom();
           },
           children: [
-            /* @__PURE__ */ jsx123("button", { type: "button", className: "thread-map-overflow-open", onClick: zoom, "aria-label": label, ...hover([label]), children: header2 }),
-            /* @__PURE__ */ jsx123(MapScrollList, { label, children: /* @__PURE__ */ jsx123("div", { className: "thread-map-overflow-items", onKeyDown: (event) => {
+            /* @__PURE__ */ jsx124("button", { type: "button", className: "thread-map-overflow-open", onClick: zoom, "aria-label": label, ...hover([label]), children: header2 }),
+            /* @__PURE__ */ jsx124(MapScrollList, { label, children: /* @__PURE__ */ jsx124("div", { className: "thread-map-overflow-items", onKeyDown: (event) => {
               if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
               const controls = [...event.currentTarget.querySelectorAll("a, button")];
               const next = controls[controls.indexOf(document.activeElement) + (event.key === "ArrowDown" ? 1 : -1)];
@@ -40057,7 +40124,7 @@ function ReadableMap(props) {
                 event.stopPropagation();
                 next.focus();
               }
-            }, children: cache.current.ordered(`${version}:${parent.id}`, overflow.nodes).map((item) => item.thread ? /* @__PURE__ */ jsxs110(
+            }, children: cache.current.ordered(`${version}:${parent.id}`, overflow.nodes).map((item) => item.thread ? /* @__PURE__ */ jsxs111(
               "a",
               {
                 className: "thread-map-overflow-row",
@@ -40068,25 +40135,25 @@ function ReadableMap(props) {
                 onClick: onOpen(item.thread),
                 ...hover([item.label]),
                 children: [
-                  item.thread.key === openingKey ? /* @__PURE__ */ jsx123("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx123(StatusMark, { status: status(item) }),
-                  /* @__PURE__ */ jsx123("span", { children: item.label }),
-                  item.usd > 0 && /* @__PURE__ */ jsx123("small", { children: formatCompactUsd(item.usd) })
+                  item.thread.key === openingKey ? /* @__PURE__ */ jsx124("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx124(StatusMark, { status: status(item) }),
+                  /* @__PURE__ */ jsx124("span", { children: item.label }),
+                  item.usd > 0 && /* @__PURE__ */ jsx124("small", { children: formatCompactUsd(item.usd) })
                 ]
               },
               item.id
-            ) : /* @__PURE__ */ jsxs110("button", { type: "button", className: "thread-map-overflow-row", "data-map-id": item.id, onClick: () => {
+            ) : /* @__PURE__ */ jsxs111("button", { type: "button", className: "thread-map-overflow-row", "data-map-id": item.id, onClick: () => {
               for (const child of parent.children) if (child.kind === "compressed" && child.hiddenNodes?.some((hidden) => hidden.id === item.id)) expand(child);
               navigate(item);
             }, ...hover([item.label]), children: [
-              item.kind === "device" ? /* @__PURE__ */ jsx123(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx123(Folder4, { "aria-hidden": "true" }),
-              /* @__PURE__ */ jsx123("span", { children: item.label }),
-              /* @__PURE__ */ jsx123("small", { children: item.threads }),
-              /* @__PURE__ */ jsx123(ChevronRight12, { "aria-hidden": "true" })
+              item.kind === "device" ? /* @__PURE__ */ jsx124(Monitor3, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx124(Folder4, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx124("span", { children: item.label }),
+              /* @__PURE__ */ jsx124("small", { children: item.threads }),
+              /* @__PURE__ */ jsx124(ChevronRight12, { "aria-hidden": "true" })
             ] }, item.id)) }) })
           ]
         },
         id
-      ) : /* @__PURE__ */ jsxs110(
+      ) : /* @__PURE__ */ jsxs111(
         "button",
         {
           "data-map-id": id,
@@ -40100,7 +40167,7 @@ function ReadableMap(props) {
           ...hover([label, ...overflow.recent]),
           children: [
             header2,
-            box.height >= 110 && /* @__PURE__ */ jsx123("span", { className: "thread-map-overflow-preview", children: overflow.recent.slice(0, Math.min(3, Math.floor((box.height - 70) / 17))).map((title, i) => /* @__PURE__ */ jsx123("span", { children: title }, i)) })
+            box.height >= 110 && /* @__PURE__ */ jsx124("span", { className: "thread-map-overflow-preview", children: overflow.recent.slice(0, Math.min(3, Math.floor((box.height - 70) / 17))).map((title, i) => /* @__PURE__ */ jsx124("span", { children: title }, i)) })
           ]
         },
         id
@@ -40110,11 +40177,11 @@ function ReadableMap(props) {
   };
   const content = bounds.width > 0 && bounds.height > 0 ? render(current, bounds, 0, { x: 0, y: 0 }) : null;
   props.register(targets);
-  return /* @__PURE__ */ jsx123(Fragment50, { children: content });
+  return /* @__PURE__ */ jsx124(Fragment50, { children: content });
 }
 
 // src/components/threadMap/DenseMap.tsx
-import { Fragment as Fragment52, jsx as jsx124, jsxs as jsxs111 } from "react/jsx-runtime";
+import { Fragment as Fragment52, jsx as jsx125, jsxs as jsxs112 } from "react/jsx-runtime";
 function status2(n) {
   const t2 = n.thread;
   return isWaiting(t2) ? "waiting" : isLive(t2) ? "running" : t2.failed ? "failed" : t2.interrupted ? "interrupted" : t2.unread ? "unread" : "idle";
@@ -40133,8 +40200,8 @@ var DenseTileContent = memo12(
   }) {
     useI18n();
     const t2 = node.thread, mark = status2(node), detailed = contentTier > 0;
-    return /* @__PURE__ */ jsxs111(Fragment52, { children: [
-      /* @__PURE__ */ jsx124(
+    return /* @__PURE__ */ jsxs112(Fragment52, { children: [
+      /* @__PURE__ */ jsx125(
         "a",
         {
           href: t2.href,
@@ -40146,50 +40213,50 @@ var DenseTileContent = memo12(
           ...hover(() => threadDetails(node, hours))
         }
       ),
-      /* @__PURE__ */ jsxs111("span", { className: "thread-map-dense-head", children: [
-        opening ? /* @__PURE__ */ jsx124("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx124(StatusMark, { status: mark }),
-        /* @__PURE__ */ jsx124(AgentChip, { agent: t2.agent }),
-        /* @__PURE__ */ jsx124("span", { className: "thread-map-tile-title", children: t2.title })
+      /* @__PURE__ */ jsxs112("span", { className: "thread-map-dense-head", children: [
+        opening ? /* @__PURE__ */ jsx125("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx125(StatusMark, { status: mark }),
+        /* @__PURE__ */ jsx125(AgentChip, { agent: t2.agent }),
+        /* @__PURE__ */ jsx125("span", { className: "thread-map-tile-title", children: t2.title })
       ] }),
-      t2.unread && mark !== "unread" && /* @__PURE__ */ jsx124("span", { className: "thread-map-dense-unread", children: /* @__PURE__ */ jsx124(StatusMark, { status: "unread" }) }),
-      detailed && /* @__PURE__ */ jsxs111("span", { className: "thread-map-dense-stats", children: [
-        t2.turns != null && /* @__PURE__ */ jsxs111(
+      t2.unread && mark !== "unread" && /* @__PURE__ */ jsx125("span", { className: "thread-map-dense-unread", children: /* @__PURE__ */ jsx125(StatusMark, { status: "unread" }) }),
+      detailed && /* @__PURE__ */ jsxs112("span", { className: "thread-map-dense-stats", children: [
+        t2.turns != null && /* @__PURE__ */ jsxs112(
           "span",
           {
             title: translate("workbench.threadMapTurns", {
               count: t2.turns
             }),
             children: [
-              /* @__PURE__ */ jsx124(ListRestart2, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx125(ListRestart2, { "aria-hidden": "true" }),
               t2.turns
             ]
           }
         ),
-        !!t2.totalMs && contentTier >= 3 && /* @__PURE__ */ jsxs111(
+        !!t2.totalMs && contentTier >= 3 && /* @__PURE__ */ jsxs112(
           "span",
           {
             title: translate("workbench.threadMapTotalRan", {
               duration: formatShortDuration(t2.totalMs)
             }),
             children: [
-              /* @__PURE__ */ jsx124(Clock32, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx125(Clock32, { "aria-hidden": "true" }),
               formatShortDuration(t2.totalMs)
             ]
           }
         ),
-        t2.priceEstimate && contentTier >= 5 && /* @__PURE__ */ jsxs111(
+        t2.priceEstimate && contentTier >= 5 && /* @__PURE__ */ jsxs112(
           "span",
           {
             title: translate("workbench.threadMapCost", {
               usd: formatCompactUsd(t2.priceEstimate.totalUsd)
             }),
             children: [
-              /* @__PURE__ */ jsx124(DollarSign3, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx125(DollarSign3, { "aria-hidden": "true" }),
               formatCompactUsd(t2.priceEstimate.totalUsd).replace(/^\$/, "")
             ]
           }
         ),
-        !!t2.children?.length && contentTier >= 2 && /* @__PURE__ */ jsxs111(
+        !!t2.children?.length && contentTier >= 2 && /* @__PURE__ */ jsxs112(
           "button",
           {
             type: "button",
@@ -40203,13 +40270,13 @@ var DenseTileContent = memo12(
               title: t2.title
             }),
             children: [
-              /* @__PURE__ */ jsx124(Bot6, { "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx125(Bot6, { "aria-hidden": "true" }),
               t2.children.length
             ]
           }
         )
       ] }),
-      detailed && contentTier >= 4 && onQuickLook && /* @__PURE__ */ jsx124(
+      detailed && contentTier >= 4 && onQuickLook && /* @__PURE__ */ jsx125(
         "button",
         {
           type: "button",
@@ -40229,7 +40296,7 @@ var DenseTile = memo12(
   function DenseTile2(props) {
     const { box, node, current, opening, dimmed, ...content } = props, t2 = node.thread, mark = status2(node);
     const contentTier = box.height < 72 ? 0 : box.width < 110 ? 1 : box.width < 140 ? 2 : box.width < 160 ? 3 : box.width < 200 ? 4 : 5;
-    return /* @__PURE__ */ jsx124(
+    return /* @__PURE__ */ jsx125(
       "div",
       {
         className: "thread-map-tile thread-map-dense-tile",
@@ -40248,7 +40315,7 @@ var DenseTile = memo12(
           width: box.width,
           height: box.height
         },
-        children: /* @__PURE__ */ jsx124(
+        children: /* @__PURE__ */ jsx125(
           DenseTileContent,
           {
             ...content,
@@ -40302,8 +40369,8 @@ function OverflowCell({
     groups ? node.kind === "device" ? "workbench.threadMapOtherDevices" : "workbench.threadMapOtherWorkspaces" : "workbench.threadMapRemainingThreads",
     { count: items.length }
   );
-  return /* @__PURE__ */ jsxs111(Fragment52, { children: [
-    /* @__PURE__ */ jsxs111(
+  return /* @__PURE__ */ jsxs112(Fragment52, { children: [
+    /* @__PURE__ */ jsxs112(
       "button",
       {
         ref: trigger,
@@ -40342,8 +40409,8 @@ function OverflowCell({
         },
         ...hover([label, ...items.slice(0, 5).map((n) => n.label)]),
         children: [
-          /* @__PURE__ */ jsx124(Layers3, { "aria-hidden": "true" }),
-          /* @__PURE__ */ jsxs111("span", { children: [
+          /* @__PURE__ */ jsx125(Layers3, { "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxs112("span", { children: [
             "+",
             items.length
           ] })
@@ -40351,7 +40418,7 @@ function OverflowCell({
       }
     ),
     anchor && createPortal14(
-      /* @__PURE__ */ jsx124(
+      /* @__PURE__ */ jsx125(
         "div",
         {
           ref: menu,
@@ -40364,7 +40431,7 @@ function OverflowCell({
             ...anchor,
             height: Math.min(360, items.length * 36 + 8)
           },
-          children: /* @__PURE__ */ jsx124(MapScrollList, { label, children: items.map((item) => /* @__PURE__ */ jsxs111(
+          children: /* @__PURE__ */ jsx125(MapScrollList, { label, children: items.map((item) => /* @__PURE__ */ jsxs112(
             "button",
             {
               type: "button",
@@ -40374,7 +40441,7 @@ function OverflowCell({
                 navigate(item);
               },
               children: [
-                /* @__PURE__ */ jsx124(Folder5, { "aria-hidden": "true" }),
+                /* @__PURE__ */ jsx125(Folder5, { "aria-hidden": "true" }),
                 item.label
               ]
             },
@@ -40402,14 +40469,14 @@ function DenseMap(props) {
   } = props;
   const boxes = cache.current.layout(current, bounds, frozen, version);
   if ((current.kind === "workspace" || current.kind === "thread") && boxes.some((b) => b.overflow))
-    return /* @__PURE__ */ jsx124(ReadableMap, { ...props });
+    return /* @__PURE__ */ jsx125(ReadableMap, { ...props });
   const targets = [];
   const render = (items) => items.map((box) => {
     const { node, rect, overflow } = box;
     if (overflow) {
       const id = `overflow:${node.parent?.id ?? current.id}`;
       targets.push({ id, rect });
-      return /* @__PURE__ */ jsx124(
+      return /* @__PURE__ */ jsx125(
         OverflowCell,
         {
           box,
@@ -40422,7 +40489,7 @@ function DenseMap(props) {
     }
     if (node.thread) {
       targets.push({ id: node.id, rect });
-      return /* @__PURE__ */ jsx124(
+      return /* @__PURE__ */ jsx125(
         DenseTile,
         {
           box: rect,
@@ -40440,8 +40507,8 @@ function DenseMap(props) {
       );
     }
     const device = node.kind === "device", extra = device ? extras?.[node.device.id] : void 0;
-    return /* @__PURE__ */ jsxs111(Fragment51, { children: [
-      /* @__PURE__ */ jsx124(
+    return /* @__PURE__ */ jsxs112(Fragment51, { children: [
+      /* @__PURE__ */ jsx125(
         "section",
         {
           className: "thread-map-dense-section",
@@ -40453,7 +40520,7 @@ function DenseMap(props) {
             width: rect.width,
             height: rect.height
           },
-          children: /* @__PURE__ */ jsxs111(
+          children: /* @__PURE__ */ jsxs112(
             "div",
             {
               className: "thread-map-dense-header",
@@ -40464,7 +40531,7 @@ function DenseMap(props) {
                 height: device ? 21 : 17
               },
               children: [
-                /* @__PURE__ */ jsxs111(
+                /* @__PURE__ */ jsxs112(
                   "button",
                   {
                     type: "button",
@@ -40479,26 +40546,26 @@ function DenseMap(props) {
                       ...extra?.metrics ? [extra.metrics] : []
                     ]),
                     children: [
-                      device ? /* @__PURE__ */ jsx124(DeviceStateMark, {}) : /* @__PURE__ */ jsx124(Folder5, { "aria-hidden": "true" }),
-                      /* @__PURE__ */ jsx124("span", { className: "thread-map-section-label", children: node.label }),
-                      device && extra?.latencyMs != null && rect.width > 180 && /* @__PURE__ */ jsxs111("small", { children: [
+                      device ? /* @__PURE__ */ jsx125(DeviceStateMark, {}) : /* @__PURE__ */ jsx125(Folder5, { "aria-hidden": "true" }),
+                      /* @__PURE__ */ jsx125("span", { className: "thread-map-section-label", children: node.label }),
+                      device && extra?.latencyMs != null && rect.width > 180 && /* @__PURE__ */ jsxs112("small", { children: [
                         Math.round(extra.latencyMs),
                         " ms"
                       ] })
                     ]
                   }
                 ),
-                device && extra?.updateAvailable && /* @__PURE__ */ jsx124(
+                device && extra?.updateAvailable && /* @__PURE__ */ jsx125(
                   "span",
                   {
                     className: "thread-map-dense-update",
                     role: "img",
                     "aria-label": translate("workbench.threadMapUpdate"),
                     title: translate("workbench.threadMapUpdate"),
-                    children: /* @__PURE__ */ jsx124(ArrowUpCircle, { "aria-hidden": "true" })
+                    children: /* @__PURE__ */ jsx125(ArrowUpCircle, { "aria-hidden": "true" })
                   }
                 ),
-                device && extra?.menuItems?.length ? /* @__PURE__ */ jsx124(DeviceMenu, { device: node.device, items: extra.menuItems }) : null
+                device && extra?.menuItems?.length ? /* @__PURE__ */ jsx125(DeviceMenu, { device: node.device, items: extra.menuItems }) : null
               ]
             }
           )
@@ -40509,7 +40576,7 @@ function DenseMap(props) {
   });
   const content = render(boxes);
   props.register(targets);
-  return /* @__PURE__ */ jsx124(Fragment52, { children: content });
+  return /* @__PURE__ */ jsx125(Fragment52, { children: content });
 }
 
 // src/components/threadMap/useMapMotion.ts
@@ -40634,7 +40701,7 @@ function spatialNeighbor(items, from, direction) {
 }
 
 // src/components/threadMap/ThreadMap.tsx
-import { Fragment as Fragment53, jsx as jsx125, jsxs as jsxs112 } from "react/jsx-runtime";
+import { Fragment as Fragment53, jsx as jsx126, jsxs as jsxs113 } from "react/jsx-runtime";
 var HEADER = 26;
 function describe(node, hours) {
   if (node.thread) return threadDetails(node, hours);
@@ -41180,7 +41247,7 @@ function ThreadMap({
       tokens: child.tokenUsage?.totalTokens ?? 0
     })).sort((a, b) => b.weight - a.weight || a.label.localeCompare(b.label));
     const inner = { x: 3, y: HEADER, width: Math.max(0, box.width - 6), height: Math.max(0, box.height - HEADER - 3) };
-    return /* @__PURE__ */ jsxs112(
+    return /* @__PURE__ */ jsxs113(
       "section",
       {
         "data-map-id": item.id,
@@ -41190,8 +41257,8 @@ function ThreadMap({
         "aria-label": thread.title,
         style: { left: box.x, top: box.y, width: box.width, height: box.height },
         children: [
-          /* @__PURE__ */ jsxs112("div", { className: "thread-map-group-head", children: [
-            /* @__PURE__ */ jsxs112(
+          /* @__PURE__ */ jsxs113("div", { className: "thread-map-group-head", children: [
+            /* @__PURE__ */ jsxs113(
               "button",
               {
                 type: "button",
@@ -41200,17 +41267,17 @@ function ThreadMap({
                 "aria-label": translate("workbench.threadMapHideChildren", { title: thread.title }),
                 onClick: () => toggleGroup(thread.key),
                 children: [
-                  /* @__PURE__ */ jsx125(AgentChip, { agent: thread.agent }),
-                  /* @__PURE__ */ jsx125("span", { className: "thread-map-section-label", children: thread.title }),
-                  box.width >= 110 && /* @__PURE__ */ jsxs112("span", { className: "thread-map-section-count", children: [
-                    /* @__PURE__ */ jsx125(Network2, { "aria-hidden": "true" }),
+                  /* @__PURE__ */ jsx126(AgentChip, { agent: thread.agent }),
+                  /* @__PURE__ */ jsx126("span", { className: "thread-map-section-label", children: thread.title }),
+                  box.width >= 110 && /* @__PURE__ */ jsxs113("span", { className: "thread-map-section-count", children: [
+                    /* @__PURE__ */ jsx126(Network2, { "aria-hidden": "true" }),
                     children3.length
                   ] }),
-                  /* @__PURE__ */ jsx125(ChevronUp6, { "aria-hidden": "true" })
+                  /* @__PURE__ */ jsx126(ChevronUp6, { "aria-hidden": "true" })
                 ]
               }
             ),
-            box.width >= 80 && /* @__PURE__ */ jsx125(
+            box.width >= 80 && /* @__PURE__ */ jsx126(
               "a",
               {
                 className: "thread-map-group-open",
@@ -41220,7 +41287,7 @@ function ThreadMap({
                 "aria-busy": thread.key === openingKey || void 0,
                 "aria-label": translate("workbench.threadMapOpenThread", { title: thread.title }),
                 title: translate("workbench.threadMapOpenThread", { title: thread.title }),
-                children: thread.key === openingKey ? /* @__PURE__ */ jsx125("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx125(ArrowUpRight2, { "aria-hidden": "true" })
+                children: thread.key === openingKey ? /* @__PURE__ */ jsx126("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : /* @__PURE__ */ jsx126(ArrowUpRight2, { "aria-hidden": "true" })
               }
             )
           ] }),
@@ -41238,7 +41305,7 @@ function ThreadMap({
     const box = inset2(rect, depth ? 1.5 : 2.5);
     if (item.kind === "compressed") {
       spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
-      return /* @__PURE__ */ jsx125(
+      return /* @__PURE__ */ jsx126(
         "button",
         {
           type: "button",
@@ -41258,7 +41325,7 @@ function ThreadMap({
       spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
       const thread = item.thread;
       if (thread.children?.length && openGroups.has(thread.key)) return group(item, box, depth, offset);
-      return /* @__PURE__ */ jsx125(
+      return /* @__PURE__ */ jsx126(
         ThreadTile,
         {
           node: item,
@@ -41289,19 +41356,19 @@ function ThreadMap({
     const named = box.width >= 72;
     const Icon = item.kind === "device" ? Monitor4 : Folder6;
     const zoomable = !unlisted;
-    const head = /* @__PURE__ */ jsxs112(Fragment53, { children: [
-      named && (extra ? /* @__PURE__ */ jsx125(DeviceStateMark, {}) : /* @__PURE__ */ jsx125(Icon, { "aria-hidden": "true" })),
-      /* @__PURE__ */ jsx125("span", { className: "thread-map-section-label", children: item.label }),
-      extra && box.width >= 280 && /* @__PURE__ */ jsx125(DeviceReadings, { extra }),
-      unlisted ? named && /* @__PURE__ */ jsx125("span", { className: "thread-map-section-count", children: state === "error" ? /* @__PURE__ */ jsx125(RotateCw4, { "aria-hidden": "true" }) : translate(state === "offline" ? "workbench.threadMapOffline" : "workbench.threadMapLoading") }) : named && /* @__PURE__ */ jsxs112("span", { className: "thread-map-section-count", children: [
-        item.running > 0 && /* @__PURE__ */ jsx125("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+    const head = /* @__PURE__ */ jsxs113(Fragment53, { children: [
+      named && (extra ? /* @__PURE__ */ jsx126(DeviceStateMark, {}) : /* @__PURE__ */ jsx126(Icon, { "aria-hidden": "true" })),
+      /* @__PURE__ */ jsx126("span", { className: "thread-map-section-label", children: item.label }),
+      extra && box.width >= 280 && /* @__PURE__ */ jsx126(DeviceReadings, { extra }),
+      unlisted ? named && /* @__PURE__ */ jsx126("span", { className: "thread-map-section-count", children: state === "error" ? /* @__PURE__ */ jsx126(RotateCw4, { "aria-hidden": "true" }) : translate(state === "offline" ? "workbench.threadMapOffline" : "workbench.threadMapLoading") }) : named && /* @__PURE__ */ jsxs113("span", { className: "thread-map-section-count", children: [
+        item.running > 0 && /* @__PURE__ */ jsx126("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
         item.threads,
-        item.usd > 0 && box.width >= 150 && /* @__PURE__ */ jsx125("span", { className: "thread-map-section-usd", children: formatCompactUsd(item.usd) })
+        item.usd > 0 && box.width >= 150 && /* @__PURE__ */ jsx126("span", { className: "thread-map-section-usd", children: formatCompactUsd(item.usd) })
       ] })
     ] });
     if (!preview && !live.length && zoomable) spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
     const zoom = (event) => navigate(item, event.currentTarget.closest("section"));
-    return /* @__PURE__ */ jsxs112(
+    return /* @__PURE__ */ jsxs113(
       "section",
       {
         "data-map-id": item.id,
@@ -41320,8 +41387,8 @@ function ThreadMap({
         "aria-label": text,
         style: { left: box.x, top: box.y, width: box.width, height: box.height },
         children: [
-          /* @__PURE__ */ jsxs112("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
-            (preview || live.length > 0) && zoomable ? /* @__PURE__ */ jsx125(
+          /* @__PURE__ */ jsxs113("div", { className: "thread-map-section-header", style: { height: header2 }, children: [
+            (preview || live.length > 0) && zoomable ? /* @__PURE__ */ jsx126(
               "button",
               {
                 type: "button",
@@ -41331,15 +41398,15 @@ function ThreadMap({
                 ...hover(lines),
                 children: head
               }
-            ) : /* @__PURE__ */ jsx125("div", { className: "thread-map-section-head", children: head }),
-            extra?.menuItems?.length ? /* @__PURE__ */ jsx125(DeviceMenu, { device: item.device, items: extra.menuItems }) : null,
-            extra?.metrics && /* @__PURE__ */ jsx125("span", { className: "thread-map-metrics", children: extra.metrics })
+            ) : /* @__PURE__ */ jsx126("div", { className: "thread-map-section-head", children: head }),
+            extra?.menuItems?.length ? /* @__PURE__ */ jsx126(DeviceMenu, { device: item.device, items: extra.menuItems }) : null,
+            extra?.metrics && /* @__PURE__ */ jsx126("span", { className: "thread-map-metrics", children: extra.metrics })
           ] }),
-          preview && /* @__PURE__ */ jsx125("div", { className: "thread-map-preview", children: render(item.children, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
-          live.length > 0 && /* @__PURE__ */ jsx125("div", { className: "thread-map-preview", children: render(live, liveInner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
-          live.length > 0 && item.threads > live.length && /* @__PURE__ */ jsx125("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: translate("workbench.threadMapMoreThreads", { count: item.threads - live.length }) }),
-          !preview && !live.length && !unlisted && box.height >= HEADER + 18 && /* @__PURE__ */ jsx125("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: phone ? `+${item.threads}` : translate("workbench.threadMapThreads", { count: item.threads }) }),
-          !preview && !live.length && zoomable && /* @__PURE__ */ jsx125(
+          preview && /* @__PURE__ */ jsx126("div", { className: "thread-map-preview", children: render(item.children, inner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
+          live.length > 0 && /* @__PURE__ */ jsx126("div", { className: "thread-map-preview", children: render(live, liveInner, depth + 1, { x: offset.x + box.x, y: offset.y + box.y }) }),
+          live.length > 0 && item.threads > live.length && /* @__PURE__ */ jsx126("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: translate("workbench.threadMapMoreThreads", { count: item.threads - live.length }) }),
+          !preview && !live.length && !unlisted && box.height >= HEADER + 18 && /* @__PURE__ */ jsx126("span", { className: "thread-map-section-summary", "aria-hidden": "true", children: phone ? `+${item.threads}` : translate("workbench.threadMapThreads", { count: item.threads }) }),
+          !preview && !live.length && zoomable && /* @__PURE__ */ jsx126(
             "button",
             {
               type: "button",
@@ -41349,7 +41416,7 @@ function ThreadMap({
               ...hover(lines)
             }
           ),
-          unlisted && state === "error" && onRetry && /* @__PURE__ */ jsx125(
+          unlisted && state === "error" && onRetry && /* @__PURE__ */ jsx126(
             "button",
             {
               type: "button",
@@ -41368,79 +41435,79 @@ function ThreadMap({
   const bounds = { x: 0, y: 0, width: size.width, height: size.height };
   const [phoneList, setPhoneList] = useState96(false);
   const [legendOpen, setLegendOpen] = useState96(false);
-  const breadcrumb = /* @__PURE__ */ jsxs112(Fragment53, { children: [
-    /* @__PURE__ */ jsx125("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), disabled: current === root, onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx125(ArrowLeft5, { "aria-hidden": "true" }) }),
-    /* @__PURE__ */ jsx125("nav", { ref: crumbs, tabIndex: -1, className: "thread-map-crumbs", "aria-label": translate("workbench.threadMapPath"), children: chain.map((node, index) => {
+  const breadcrumb = /* @__PURE__ */ jsxs113(Fragment53, { children: [
+    /* @__PURE__ */ jsx126("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), disabled: current === root, onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx126(ArrowLeft5, { "aria-hidden": "true" }) }),
+    /* @__PURE__ */ jsx126("nav", { ref: crumbs, tabIndex: -1, className: "thread-map-crumbs", "aria-label": translate("workbench.threadMapPath"), children: chain.map((node, index) => {
       const href = page && node.kind === "thread" ? void 0 : node.workspace ? node.workspace.href : node.device?.href;
       const label = translate(node.workspace ? "workbench.threadMapOpenWorkspace" : "workbench.threadMapOpenDevice", { name: node.label });
-      return /* @__PURE__ */ jsxs112("span", { className: "thread-map-crumb", children: [
-        index > 0 && /* @__PURE__ */ jsx125(ChevronRight13, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx125("button", { type: "button", "aria-current": node === current ? "location" : void 0, onClick: () => navigate(node), "data-map-tip-id": node.id, ...hover(() => describe(node, hours)), children: node.label }),
-        href && /* @__PURE__ */ jsx125("a", { className: "thread-map-crumb-open", href, "aria-label": label, title: label, onClick: (event) => {
+      return /* @__PURE__ */ jsxs113("span", { className: "thread-map-crumb", children: [
+        index > 0 && /* @__PURE__ */ jsx126(ChevronRight13, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx126("button", { type: "button", "aria-current": node === current ? "location" : void 0, onClick: () => navigate(node), "data-map-tip-id": node.id, ...hover(() => describe(node, hours)), children: node.label }),
+        href && /* @__PURE__ */ jsx126("a", { className: "thread-map-crumb-open", href, "aria-label": label, title: label, onClick: (event) => {
           if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
           event.preventDefault();
           onNavigate(href);
-        }, children: /* @__PURE__ */ jsx125(ArrowUpRight2, { "data-icon": "open", "aria-hidden": "true" }) })
+        }, children: /* @__PURE__ */ jsx126(ArrowUpRight2, { "data-icon": "open", "aria-hidden": "true" }) })
       ] }, node.id);
     }) })
   ] });
-  return /* @__PURE__ */ jsxs112("div", { className: "thread-map", "data-presentation": presentation, "data-phone": phone || void 0, onKeyDown: keyboard, children: [
-    page && /* @__PURE__ */ jsxs112("div", { className: "thread-map-bar thread-map-dense-toolbar", children: [
+  return /* @__PURE__ */ jsxs113("div", { className: "thread-map", "data-presentation": presentation, "data-phone": phone || void 0, onKeyDown: keyboard, children: [
+    page && /* @__PURE__ */ jsxs113("div", { className: "thread-map-bar thread-map-dense-toolbar", children: [
       breadcrumb,
-      /* @__PURE__ */ jsxs112("span", { className: "thread-map-dense-summary", children: [
-        /* @__PURE__ */ jsxs112("span", { title: translate("workbench.threadMapThreads", { count: summary2.threads }), children: [
-          /* @__PURE__ */ jsx125(Layers4, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs113("span", { className: "thread-map-dense-summary", children: [
+        /* @__PURE__ */ jsxs113("span", { title: translate("workbench.threadMapThreads", { count: summary2.threads }), children: [
+          /* @__PURE__ */ jsx126(Layers4, { "aria-hidden": "true" }),
           summary2.threads === 0 && devices.some((device) => device.state === "loading") ? "\u2014" : summary2.threads
         ] }),
-        summary2.running > 0 && /* @__PURE__ */ jsxs112("span", { title: translate("workbench.threadMapRunningCount", { count: summary2.running }), children: [
-          /* @__PURE__ */ jsx125(Activity2, { "aria-hidden": "true" }),
+        summary2.running > 0 && /* @__PURE__ */ jsxs113("span", { title: translate("workbench.threadMapRunningCount", { count: summary2.running }), children: [
+          /* @__PURE__ */ jsx126(Activity2, { "aria-hidden": "true" }),
           summary2.running
         ] }),
-        summary2.usd > 0 && /* @__PURE__ */ jsxs112("span", { title: translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) }), children: [
-          /* @__PURE__ */ jsx125(DollarSign4, { "aria-hidden": "true" }),
+        summary2.usd > 0 && /* @__PURE__ */ jsxs113("span", { title: translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) }), children: [
+          /* @__PURE__ */ jsx126(DollarSign4, { "aria-hidden": "true" }),
           formatCompactUsd(summary2.usd).replace(/^\$/, "")
         ] })
       ] }),
-      /* @__PURE__ */ jsxs112("label", { className: "thread-map-filter", children: [
-        /* @__PURE__ */ jsx125("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
-        query.trim() ? /* @__PURE__ */ jsx125("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx125("kbd", { children: "/" })
+      /* @__PURE__ */ jsxs113("label", { className: "thread-map-filter", children: [
+        /* @__PURE__ */ jsx126("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
+        query.trim() ? /* @__PURE__ */ jsx126("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx126("kbd", { children: "/" })
       ] }),
-      /* @__PURE__ */ jsx125("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["all", "active"].map((value, index) => /* @__PURE__ */ jsx125("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), "aria-label": translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), title: translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), onClick: () => setScope(value), children: value === "all" ? /* @__PURE__ */ jsx125(Layers4, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx125(Activity2, { "aria-hidden": "true" }) }, value)) }),
-      /* @__PURE__ */ jsx125("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapRefreshLayout"), title: translate("workbench.threadMapRefreshLayout"), onClick: () => setLayoutRevision((n) => n + 1), children: /* @__PURE__ */ jsx125(RotateCw4, { "aria-hidden": "true" }) }),
-      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsx125("span", { className: "thread-map-cached-label", children: translate("workbench.threadMapCached") }),
-      /* @__PURE__ */ jsxs112(MapLegend, { compact: true, inline: true, children: [
-        /* @__PURE__ */ jsx125("span", { children: translate("workbench.threadMapLegendSize") }),
-        /* @__PURE__ */ jsx125("span", { children: translate("workbench.threadMapLegendColor", { hours }) }),
-        /* @__PURE__ */ jsxs112("span", { children: [
-          /* @__PURE__ */ jsx125(StatusMark, { status: "waiting" }),
+      /* @__PURE__ */ jsx126("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["all", "active"].map((value, index) => /* @__PURE__ */ jsx126("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), "aria-label": translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), title: translate(value === "all" ? "workbench.threadMapScopeAll" : "workbench.threadMapScopeActive"), onClick: () => setScope(value), children: value === "all" ? /* @__PURE__ */ jsx126(Layers4, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx126(Activity2, { "aria-hidden": "true" }) }, value)) }),
+      /* @__PURE__ */ jsx126("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapRefreshLayout"), title: translate("workbench.threadMapRefreshLayout"), onClick: () => setLayoutRevision((n) => n + 1), children: /* @__PURE__ */ jsx126(RotateCw4, { "aria-hidden": "true" }) }),
+      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsx126("span", { className: "thread-map-cached-label", children: translate("workbench.threadMapCached") }),
+      /* @__PURE__ */ jsxs113(MapLegend, { compact: true, inline: true, children: [
+        /* @__PURE__ */ jsx126("span", { children: translate("workbench.threadMapLegendSize") }),
+        /* @__PURE__ */ jsx126("span", { children: translate("workbench.threadMapLegendColor", { hours }) }),
+        /* @__PURE__ */ jsxs113("span", { children: [
+          /* @__PURE__ */ jsx126(StatusMark, { status: "waiting" }),
           translate("workbench.waitingForYou")
         ] }),
-        /* @__PURE__ */ jsxs112("span", { children: [
-          /* @__PURE__ */ jsx125(StatusMark, { status: "running" }),
+        /* @__PURE__ */ jsxs113("span", { children: [
+          /* @__PURE__ */ jsx126(StatusMark, { status: "running" }),
           translate("workbench.threadMapRunning")
         ] })
       ] }),
       actions
     ] }),
-    phone && /* @__PURE__ */ jsxs112(Fragment53, { children: [
-      /* @__PURE__ */ jsxs112("div", { className: "thread-map-phone-header", children: [
-        current !== root ? /* @__PURE__ */ jsx125("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx125(ArrowLeft5, { "aria-hidden": "true" }) }) : actions,
-        /* @__PURE__ */ jsxs112("span", { className: "thread-map-phone-title", children: [
-          /* @__PURE__ */ jsx125("span", { children: current === root ? heading : current.label }),
-          /* @__PURE__ */ jsxs112("small", { children: [
+    phone && /* @__PURE__ */ jsxs113(Fragment53, { children: [
+      /* @__PURE__ */ jsxs113("div", { className: "thread-map-phone-header", children: [
+        current !== root ? /* @__PURE__ */ jsx126("button", { type: "button", className: "thread-map-icon-button", "aria-label": translate("workbench.threadMapBack"), onClick: () => navigate(current.parent), children: /* @__PURE__ */ jsx126(ArrowLeft5, { "aria-hidden": "true" }) }) : actions,
+        /* @__PURE__ */ jsxs113("span", { className: "thread-map-phone-title", children: [
+          /* @__PURE__ */ jsx126("span", { children: current === root ? heading : current.label }),
+          /* @__PURE__ */ jsxs113("small", { children: [
             translate("workbench.threadMapThreads", { count: summary2.threads }),
-            summary2.running > 0 && /* @__PURE__ */ jsxs112(Fragment53, { children: [
+            summary2.running > 0 && /* @__PURE__ */ jsxs113(Fragment53, { children: [
               " \xB7 ",
-              /* @__PURE__ */ jsx125("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+              /* @__PURE__ */ jsx126("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
               translate("workbench.threadMapRunningCount", { count: summary2.running })
             ] }),
-            summary2.usd > 0 && /* @__PURE__ */ jsxs112(Fragment53, { children: [
+            summary2.usd > 0 && /* @__PURE__ */ jsxs113(Fragment53, { children: [
               " \xB7 ",
               translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsx125(
+        /* @__PURE__ */ jsx126(
           PhoneMapMenu,
           {
             scope,
@@ -41458,30 +41525,30 @@ function ThreadMap({
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs112("label", { className: "thread-map-filter thread-map-phone-search", children: [
-        /* @__PURE__ */ jsx125("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
-        query.trim() && /* @__PURE__ */ jsxs112(Fragment53, { children: [
-          /* @__PURE__ */ jsx125("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }),
-          /* @__PURE__ */ jsx125("button", { type: "button", "aria-label": translate("workbench.threadMapClearSearch"), onClick: () => setFilter(""), children: /* @__PURE__ */ jsx125(X17, { "aria-hidden": "true" }) })
+      /* @__PURE__ */ jsxs113("label", { className: "thread-map-filter thread-map-phone-search", children: [
+        /* @__PURE__ */ jsx126("input", { ref: filter, type: "search", value: query, placeholder: translate("workbench.threadMapFilter"), "aria-label": translate("workbench.threadMapFilter"), onChange: (event) => setFilter(event.target.value) }),
+        query.trim() && /* @__PURE__ */ jsxs113(Fragment53, { children: [
+          /* @__PURE__ */ jsx126("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }),
+          /* @__PURE__ */ jsx126("button", { type: "button", "aria-label": translate("workbench.threadMapClearSearch"), onClick: () => setFilter(""), children: /* @__PURE__ */ jsx126(X17, { "aria-hidden": "true" }) })
         ] })
       ] })
     ] }),
-    !page && !phone && /* @__PURE__ */ jsxs112("div", { className: "thread-map-bar", children: [
+    !page && !phone && /* @__PURE__ */ jsxs113("div", { className: "thread-map-bar", children: [
       heading,
-      /* @__PURE__ */ jsxs112("span", { className: "thread-map-summary", children: [
+      /* @__PURE__ */ jsxs113("span", { className: "thread-map-summary", children: [
         translate("workbench.threadMapThreads", { count: summary2.threads }),
-        summary2.running > 0 && /* @__PURE__ */ jsxs112(Fragment53, { children: [
+        summary2.running > 0 && /* @__PURE__ */ jsxs113(Fragment53, { children: [
           " \xB7 ",
-          /* @__PURE__ */ jsx125("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx126("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
           translate("workbench.threadMapRunningCount", { count: summary2.running })
         ] }),
-        summary2.usd > 0 && /* @__PURE__ */ jsxs112(Fragment53, { children: [
+        summary2.usd > 0 && /* @__PURE__ */ jsxs113(Fragment53, { children: [
           " \xB7 ",
           translate("workbench.threadMapCost", { usd: formatCompactUsd(summary2.usd) })
         ] })
       ] }),
-      (enhanced || onFilterChange) && /* @__PURE__ */ jsxs112("label", { className: "thread-map-filter", children: [
-        /* @__PURE__ */ jsx125(
+      (enhanced || onFilterChange) && /* @__PURE__ */ jsxs113("label", { className: "thread-map-filter", children: [
+        /* @__PURE__ */ jsx126(
           "input",
           {
             ref: filter,
@@ -41492,44 +41559,44 @@ function ThreadMap({
             onChange: (event) => setFilter(event.target.value)
           }
         ),
-        query.trim() ? /* @__PURE__ */ jsx125("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx125("kbd", { children: "/" })
+        query.trim() ? /* @__PURE__ */ jsx126("span", { role: "status", children: translate("workbench.threadMapMatches", { count: matches.size }) }) : /* @__PURE__ */ jsx126("kbd", { children: "/" })
       ] }),
-      enhanced && /* @__PURE__ */ jsx125("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["active", "week", "all"].map((value, index) => /* @__PURE__ */ jsx125("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), onClick: () => setScope(value), children: translate(value === "active" ? "workbench.threadMapScopeActive" : value === "week" ? "workbench.threadMapScopeWeek" : "workbench.threadMapScopeAll") }, value)) }),
+      enhanced && /* @__PURE__ */ jsx126("div", { className: "thread-map-scope", role: "group", "aria-label": translate("workbench.threadMapScope"), children: ["active", "week", "all"].map((value, index) => /* @__PURE__ */ jsx126("button", { type: "button", "aria-pressed": scope === value, "aria-keyshortcuts": String(index + 1), onClick: () => setScope(value), children: translate(value === "active" ? "workbench.threadMapScopeActive" : value === "week" ? "workbench.threadMapScopeWeek" : "workbench.threadMapScopeAll") }, value)) }),
       actions
     ] }),
-    !page && !phone && /* @__PURE__ */ jsxs112("div", { className: "thread-map-bar thread-map-path", children: [
+    !page && !phone && /* @__PURE__ */ jsxs113("div", { className: "thread-map-bar thread-map-path", children: [
       breadcrumb,
-      stableLayout && /* @__PURE__ */ jsx125(
+      stableLayout && /* @__PURE__ */ jsx126(
         "button",
         {
           type: "button",
           className: "thread-map-icon-button",
           "aria-label": translate("workbench.threadMapRefreshLayout"),
           onClick: () => setLayoutRevision((revision) => revision + 1),
-          children: /* @__PURE__ */ jsx125(RotateCw4, { "data-icon": "refresh", "aria-hidden": "true" })
+          children: /* @__PURE__ */ jsx126(RotateCw4, { "data-icon": "refresh", "aria-hidden": "true" })
         }
       ),
-      children2.length > 0 && /* @__PURE__ */ jsxs112("label", { className: "thread-map-goto", title: translate("workbench.threadMapGoTo"), children: [
-        /* @__PURE__ */ jsx125(List, { "aria-hidden": "true" }),
-        /* @__PURE__ */ jsxs112(Select, { "aria-label": translate("workbench.threadMapGoTo"), value: "", onValueChange: (value) => {
+      children2.length > 0 && /* @__PURE__ */ jsxs113("label", { className: "thread-map-goto", title: translate("workbench.threadMapGoTo"), children: [
+        /* @__PURE__ */ jsx126(List, { "aria-hidden": "true" }),
+        /* @__PURE__ */ jsxs113(Select, { "aria-label": translate("workbench.threadMapGoTo"), value: "", onValueChange: (value) => {
           const node = nodes.get(value);
           if (node?.thread) {
             if (latest.current.openingKey !== node.thread.key) onOpen(node.thread);
           } else if (node) navigate(node);
         }, children: [
-          /* @__PURE__ */ jsx125("option", { value: "", children: translate("workbench.threadMapGoTo") }),
-          children2.map((node) => /* @__PURE__ */ jsx125("option", { value: node.id, disabled: node.kind === "device" && node.device?.state !== "ready", children: describe(node, hours).join(" \xB7 ") }, node.id))
+          /* @__PURE__ */ jsx126("option", { value: "", children: translate("workbench.threadMapGoTo") }),
+          children2.map((node) => /* @__PURE__ */ jsx126("option", { value: node.id, disabled: node.kind === "device" && node.device?.state !== "ready", children: describe(node, hours).join(" \xB7 ") }, node.id))
         ] })
       ] }),
-      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsxs112("span", { className: "thread-map-cached-label", children: [
+      current.device && cachedDevices.has(current.device.id) && /* @__PURE__ */ jsxs113("span", { className: "thread-map-cached-label", children: [
         translate("workbench.threadMapCached"),
-        current.device.cachedAt && /* @__PURE__ */ jsxs112(Fragment53, { children: [
+        current.device.cachedAt && /* @__PURE__ */ jsxs113(Fragment53, { children: [
           " \xB7 ",
           relativeCache(current.device.cachedAt)
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs112(
+    /* @__PURE__ */ jsxs113(
       "div",
       {
         ref: canvas,
@@ -41556,7 +41623,7 @@ function ThreadMap({
           }
         },
         children: [
-          children2.length ? /* @__PURE__ */ jsx125("div", { ref: stage, className: "thread-map-stage", children: page ? /* @__PURE__ */ jsx125(
+          children2.length ? /* @__PURE__ */ jsx126("div", { ref: stage, className: "thread-map-stage", children: page ? /* @__PURE__ */ jsx126(
             DenseMap,
             {
               current,
@@ -41580,24 +41647,24 @@ function ThreadMap({
               },
               onRetry
             }
-          ) : phone && phoneList ? /* @__PURE__ */ jsx125(MapScrollList, { label: current.label, children: /* @__PURE__ */ jsx125("div", { className: "thread-map-phone-list", children: children2.map((node) => {
+          ) : phone && phoneList ? /* @__PURE__ */ jsx126(MapScrollList, { label: current.label, children: /* @__PURE__ */ jsx126("div", { className: "thread-map-phone-list", children: children2.map((node) => {
             const isOpening = Boolean(node.thread && node.thread.key === openingKey);
-            return /* @__PURE__ */ jsxs112("button", { type: "button", "data-opening": isOpening || void 0, "aria-busy": isOpening || void 0, onClick: () => {
+            return /* @__PURE__ */ jsxs113("button", { type: "button", "data-opening": isOpening || void 0, "aria-busy": isOpening || void 0, onClick: () => {
               if (node.thread) {
                 if (!isOpening) onOpen(node.thread);
               } else navigate(node);
             }, children: [
-              isOpening ? /* @__PURE__ */ jsx125("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
-              /* @__PURE__ */ jsx125("span", { children: describe(node, hours).join(" \xB7 ") })
+              isOpening ? /* @__PURE__ */ jsx126("span", { className: "thread-opening-ring", "aria-hidden": "true" }) : null,
+              /* @__PURE__ */ jsx126("span", { children: describe(node, hours).join(" \xB7 ") })
             ] }, node.id);
-          }) }) }) : size.width > 0 && render(children2, bounds, 0) }) : phone && query.trim() ? /* @__PURE__ */ jsxs112("div", { className: "thread-map-empty", role: "status", children: [
+          }) }) }) : size.width > 0 && render(children2, bounds, 0) }) : phone && query.trim() ? /* @__PURE__ */ jsxs113("div", { className: "thread-map-empty", role: "status", children: [
             translate("workbench.threadMapNoMatches", { query }),
-            /* @__PURE__ */ jsx125("button", { type: "button", onClick: () => setFilter(""), children: translate("workbench.threadMapClearSearch") })
-          ] }) : !(current.device && cachedDevices.has(current.device.id)) && devices.some((device) => device.state === "loading") ? /* @__PURE__ */ jsxs112("div", { className: "thread-map-skeleton", role: "status", "aria-label": translate("workbench.threadMapLoading"), children: [
-            Array.from({ length: 9 }, (_, index) => /* @__PURE__ */ jsx125("span", { className: "request-pulse", "aria-hidden": "true" }, index)),
-            /* @__PURE__ */ jsx125("p", { children: translate("workbench.threadMapLoading") })
-          ] }) : /* @__PURE__ */ jsx125("p", { className: "thread-map-empty", role: "status", children: current.device && cachedDevices.has(current.device.id) ? translate("workbench.threadMapNoCache") : translate("workbench.threadMapEmpty") }),
-          tip && /* @__PURE__ */ jsx125(
+            /* @__PURE__ */ jsx126("button", { type: "button", onClick: () => setFilter(""), children: translate("workbench.threadMapClearSearch") })
+          ] }) : !(current.device && cachedDevices.has(current.device.id)) && devices.some((device) => device.state === "loading") ? /* @__PURE__ */ jsxs113("div", { className: "thread-map-skeleton", role: "status", "aria-label": translate("workbench.threadMapLoading"), children: [
+            Array.from({ length: 9 }, (_, index) => /* @__PURE__ */ jsx126("span", { className: "request-pulse", "aria-hidden": "true" }, index)),
+            /* @__PURE__ */ jsx126("p", { children: translate("workbench.threadMapLoading") })
+          ] }) : /* @__PURE__ */ jsx126("p", { className: "thread-map-empty", role: "status", children: current.device && cachedDevices.has(current.device.id) ? translate("workbench.threadMapNoCache") : translate("workbench.threadMapEmpty") }),
+          tip && /* @__PURE__ */ jsx126(
             MapTooltip,
             {
               anchor: tip.target,
@@ -41614,49 +41681,49 @@ function ThreadMap({
         ]
       }
     ),
-    enhanced && devices.some(stripped) && /* @__PURE__ */ jsx125("div", { className: "thread-map-offline-strip", children: devices.filter(stripped).map((device) => /* @__PURE__ */ jsxs112("button", { type: "button", onClick: () => {
+    enhanced && devices.some(stripped) && /* @__PURE__ */ jsx126("div", { className: "thread-map-offline-strip", children: devices.filter(stripped).map((device) => /* @__PURE__ */ jsxs113("button", { type: "button", onClick: () => {
       setLayoutRevision((revision) => revision + 1);
       if (device.state === "offline") setCachedDevices((previous) => /* @__PURE__ */ new Set([...previous, device.id]));
       setFocusId(`device:${device.id}`);
     }, title: [device.name, device.state === "offline" ? translate("workbench.threadMapOffline") : translate("workbench.threadMapEmpty"), device.cachedAt ? relativeCache(device.cachedAt) : ""].filter(Boolean).join(" \xB7 "), children: [
-      /* @__PURE__ */ jsx125(DeviceStateMark, { offline: device.state === "offline" }),
-      /* @__PURE__ */ jsx125("b", { children: device.name }),
-      /* @__PURE__ */ jsx125("span", { children: translate("workbench.threadMapOffline") }),
-      device.cachedAt && /* @__PURE__ */ jsx125("span", { children: relativeCache(device.cachedAt) }),
-      /* @__PURE__ */ jsx125("small", { children: translate(device.workspaces.length ? "workbench.threadMapCached" : "workbench.threadMapNoCache") })
+      /* @__PURE__ */ jsx126(DeviceStateMark, { offline: device.state === "offline" }),
+      /* @__PURE__ */ jsx126("b", { children: device.name }),
+      /* @__PURE__ */ jsx126("span", { children: translate("workbench.threadMapOffline") }),
+      device.cachedAt && /* @__PURE__ */ jsx126("span", { children: relativeCache(device.cachedAt) }),
+      /* @__PURE__ */ jsx126("small", { children: translate(device.workspaces.length ? "workbench.threadMapCached" : "workbench.threadMapNoCache") })
     ] }, device.id)) }),
-    phone && /* @__PURE__ */ jsxs112("button", { type: "button", className: "thread-map-phone-legend-toggle", "aria-expanded": legendOpen, onClick: () => setLegendOpen((value) => !value), children: [
+    phone && /* @__PURE__ */ jsxs113("button", { type: "button", className: "thread-map-phone-legend-toggle", "aria-expanded": legendOpen, onClick: () => setLegendOpen((value) => !value), children: [
       translate("workbench.threadMapLegend"),
       " \xB7 ",
       translate("workbench.threadMapLegendSize"),
       " \xB7 ",
       translate("workbench.threadMapLegendColor", { hours })
     ] }),
-    !page && (!phone || legendOpen) && /* @__PURE__ */ jsxs112(MapLegend, { compact: false, children: [
-      /* @__PURE__ */ jsx125("span", { children: translate("workbench.threadMapLegendSize") }),
-      /* @__PURE__ */ jsxs112("span", { className: "thread-map-scale", children: [
+    !page && (!phone || legendOpen) && /* @__PURE__ */ jsxs113(MapLegend, { compact: false, children: [
+      /* @__PURE__ */ jsx126("span", { children: translate("workbench.threadMapLegendSize") }),
+      /* @__PURE__ */ jsxs113("span", { className: "thread-map-scale", children: [
         translate("workbench.threadMapLegendColor", { hours }),
-        /* @__PURE__ */ jsx125("small", { children: translate("workbench.threadMapLess") }),
-        [0, 1, 2, 3, 4].map((level) => /* @__PURE__ */ jsx125("i", { "data-heat": level, "aria-hidden": "true" }, level)),
-        /* @__PURE__ */ jsx125("small", { children: translate("workbench.threadMapMore") })
+        /* @__PURE__ */ jsx126("small", { children: translate("workbench.threadMapLess") }),
+        [0, 1, 2, 3, 4].map((level) => /* @__PURE__ */ jsx126("i", { "data-heat": level, "aria-hidden": "true" }, level)),
+        /* @__PURE__ */ jsx126("small", { children: translate("workbench.threadMapMore") })
       ] }),
-      /* @__PURE__ */ jsxs112("span", { className: "thread-map-scale thread-map-ages", children: [
+      /* @__PURE__ */ jsxs113("span", { className: "thread-map-scale thread-map-ages", children: [
         translate("workbench.threadMapLegendAge"),
-        /* @__PURE__ */ jsx125("small", { children: translate("workbench.threadMapNewer") }),
-        [0, 1, 2, 3, 4].map((tier) => /* @__PURE__ */ jsx125(AgeGlyph, { tier }, tier)),
-        /* @__PURE__ */ jsx125("small", { children: translate("workbench.threadMapOlder") })
+        /* @__PURE__ */ jsx126("small", { children: translate("workbench.threadMapNewer") }),
+        [0, 1, 2, 3, 4].map((tier) => /* @__PURE__ */ jsx126(AgeGlyph, { tier }, tier)),
+        /* @__PURE__ */ jsx126("small", { children: translate("workbench.threadMapOlder") })
       ] }),
-      /* @__PURE__ */ jsxs112("span", { className: "thread-map-legend-item", children: [
-        /* @__PURE__ */ jsxs112("span", { className: "thread-map-legend-spark", "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsx125("i", {}),
-          /* @__PURE__ */ jsx125("i", {}),
-          /* @__PURE__ */ jsx125("i", {}),
-          /* @__PURE__ */ jsx125("i", {})
+      /* @__PURE__ */ jsxs113("span", { className: "thread-map-legend-item", children: [
+        /* @__PURE__ */ jsxs113("span", { className: "thread-map-legend-spark", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx126("i", {}),
+          /* @__PURE__ */ jsx126("i", {}),
+          /* @__PURE__ */ jsx126("i", {}),
+          /* @__PURE__ */ jsx126("i", {})
         ] }),
         translate("workbench.threadMapLegendHourly")
       ] }),
-      /* @__PURE__ */ jsxs112("span", { className: "thread-map-legend-item", children: [
-        /* @__PURE__ */ jsx125("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs113("span", { className: "thread-map-legend-item", children: [
+        /* @__PURE__ */ jsx126("i", { className: "thread-map-running-dot", "aria-hidden": "true" }),
         translate("workbench.threadMapLegendRunning")
       ] })
     ] })
@@ -41666,7 +41733,7 @@ function ThreadMap({
 // src/components/threadMap/ThreadMapDialog.tsx
 import { useSyncExternalStore as useSyncExternalStore5 } from "react";
 import { X as X18 } from "lucide-react";
-import { jsx as jsx126, jsxs as jsxs113 } from "react/jsx-runtime";
+import { jsx as jsx127, jsxs as jsxs114 } from "react/jsx-runtime";
 function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSurface, ...map }) {
   useI18n();
   const narrow = useSyncExternalStore5((callback) => {
@@ -41676,7 +41743,7 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
   }, () => window.matchMedia("(max-width: 639px)").matches, () => false);
   const presentation = mapPresentation(narrow ? 639 : 640, hostSurface);
   const phone = presentation === "dialog";
-  return /* @__PURE__ */ jsx126(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs113(
+  return /* @__PURE__ */ jsx127(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs114(
     DialogContent,
     {
       showCloseButton: false,
@@ -41701,17 +41768,17 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
       className: "thread-graph-dialog matter-settings-dialog thread-map-dialog",
       overlayClassName: "matter-settings-overlay",
       children: [
-        /* @__PURE__ */ jsx126(DialogTitle, { className: "sr-only", children: translate("workbench.threadMap") }),
-        /* @__PURE__ */ jsx126(ThreadOpeningBar, { active: Boolean(map.openingKey) }),
-        /* @__PURE__ */ jsx126(
+        /* @__PURE__ */ jsx127(DialogTitle, { className: "sr-only", children: translate("workbench.threadMap") }),
+        /* @__PURE__ */ jsx127(ThreadOpeningBar, { active: Boolean(map.openingKey) }),
+        /* @__PURE__ */ jsx127(
           ThreadMap,
           {
             ...map,
             presentation,
             phone,
-            heading: phone ? /* @__PURE__ */ jsx126("span", { className: "thread-map-title", children: translate("workbench.threadMap") }) : void 0,
+            heading: phone ? /* @__PURE__ */ jsx127("span", { className: "thread-map-title", children: translate("workbench.threadMap") }) : void 0,
             onDismiss: () => onOpenChange(false),
-            actions: /* @__PURE__ */ jsx126(DialogClose, { className: "thread-map-icon-button thread-map-close", "aria-label": translate("workbench.close"), children: /* @__PURE__ */ jsx126(X18, { "aria-hidden": "true" }) })
+            actions: /* @__PURE__ */ jsx127(DialogClose, { className: "thread-map-icon-button thread-map-close", "aria-label": translate("workbench.close"), children: /* @__PURE__ */ jsx127(X18, { "aria-hidden": "true" }) })
           }
         )
       ]
@@ -41722,7 +41789,7 @@ function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSu
 // src/components/PublicTranscript.tsx
 import { ChevronRight as ChevronRight14 } from "lucide-react";
 import { Fragment as Fragment54, useCallback as useCallback33, useEffect as useEffect73, useLayoutEffect as useLayoutEffect31, useMemo as useMemo26, useRef as useRef83, useState as useState97 } from "react";
-import { Fragment as Fragment55, jsx as jsx127, jsxs as jsxs114 } from "react/jsx-runtime";
+import { Fragment as Fragment55, jsx as jsx128, jsxs as jsxs115 } from "react/jsx-runtime";
 var WORK_KEYS = ["commands", "fileChanges", "changedFiles", "addedLines", "removedLines", "reads", "searches", "tools", "agents", "failed"];
 function publicWork(items) {
   const stretch = stretchFromItems(items, null);
@@ -41825,10 +41892,10 @@ function proseBlocks(messages, from, workAfter) {
 function StretchBody({ block, render }) {
   const line = (work) => {
     const part = segmentOf2([work]);
-    return part ? /* @__PURE__ */ jsx127(RunPlaceholder, { segment: part }) : null;
+    return part ? /* @__PURE__ */ jsx128(RunPlaceholder, { segment: part }) : null;
   };
-  return /* @__PURE__ */ jsxs114("div", { className: "thread-stretch-work tlog-run-body", children: [
-    block.notes.map(({ index, message: message2 }) => /* @__PURE__ */ jsxs114(Fragment54, { children: [
+  return /* @__PURE__ */ jsxs115("div", { className: "thread-stretch-work tlog-run-body", children: [
+    block.notes.map(({ index, message: message2 }) => /* @__PURE__ */ jsxs115(Fragment54, { children: [
       line(message2.work),
       render(message2, index)
     ] }, index)),
@@ -41840,9 +41907,9 @@ function Stretch({ block, render, total }) {
   const [open, setOpen] = useState97(false);
   const segment = segmentOf2([...block.notes.map((note) => note.message.work), block.tail]);
   const countsShown = Boolean(segment && total && sameCounts(segmentCounts(segment), total));
-  if (!block.notes.length) return segment ? /* @__PURE__ */ jsx127(RunPlaceholder, { segment, countsShown }) : null;
-  return /* @__PURE__ */ jsxs114("div", { className: "thread-execution-timeline", children: [
-    /* @__PURE__ */ jsx127(
+  if (!block.notes.length) return segment ? /* @__PURE__ */ jsx128(RunPlaceholder, { segment, countsShown }) : null;
+  return /* @__PURE__ */ jsxs115("div", { className: "thread-execution-timeline", children: [
+    /* @__PURE__ */ jsx128(
       RunPlaceholder,
       {
         segment: segment ?? { before: null },
@@ -41852,7 +41919,7 @@ function Stretch({ block, render, total }) {
         note: translate("sharing.notes", { count: block.notes.length })
       }
     ),
-    open ? /* @__PURE__ */ jsx127(StretchBody, { block, render }) : null
+    open ? /* @__PURE__ */ jsx128(StretchBody, { block, render }) : null
   ] });
 }
 function ProseTurn({ turn, turnKey, render, worked }) {
@@ -41885,17 +41952,17 @@ function ProseTurn({ turn, turnKey, render, worked }) {
   const total = totalSegment ? segmentCounts(totalSegment) : null;
   const parts = total ? activityParts(total) : [];
   const headNotes = Boolean(head?.notes.length);
-  return /* @__PURE__ */ jsxs114(MessagePreviewContext.Provider, { value: preview, children: [
+  return /* @__PURE__ */ jsxs115(MessagePreviewContext.Provider, { value: preview, children: [
     leading.map((message2, index) => render(message2, index)),
-    worked(/* @__PURE__ */ jsx127(ActivitySummary, { parts }), headNotes ? { open: headOpen, onToggle: () => setHeadOpen((value) => !value) } : void 0),
-    head && headNotes && headOpen ? /* @__PURE__ */ jsx127("div", { className: "thread-execution-timeline", children: /* @__PURE__ */ jsx127(StretchBody, { block: head, render }) }) : null,
-    /* @__PURE__ */ jsxs114("div", { className: "thread-answer-sequence", children: [
-      cut > 0 ? /* @__PURE__ */ jsxs114("button", { type: "button", className: "thread-earlier-answers", "aria-expanded": earlierOpen, onClick: () => setEarlierOpen((value) => !value), children: [
-        /* @__PURE__ */ jsx127(ChevronRight14, { className: "tlog-chev", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx127("span", { children: translate("chat.earlierAnswers", { count: earlier.filter((block) => block.kind === "shown" && block.message.answer).length }) }),
-        /* @__PURE__ */ jsx127("span", { className: "tlog-rule", "aria-hidden": "true" })
+    worked(/* @__PURE__ */ jsx128(ActivitySummary, { parts }), headNotes ? { open: headOpen, onToggle: () => setHeadOpen((value) => !value) } : void 0),
+    head && headNotes && headOpen ? /* @__PURE__ */ jsx128("div", { className: "thread-execution-timeline", children: /* @__PURE__ */ jsx128(StretchBody, { block: head, render }) }) : null,
+    /* @__PURE__ */ jsxs115("div", { className: "thread-answer-sequence", children: [
+      cut > 0 ? /* @__PURE__ */ jsxs115("button", { type: "button", className: "thread-earlier-answers", "aria-expanded": earlierOpen, onClick: () => setEarlierOpen((value) => !value), children: [
+        /* @__PURE__ */ jsx128(ChevronRight14, { className: "tlog-chev", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx128("span", { children: translate("chat.earlierAnswers", { count: earlier.filter((block) => block.kind === "shown" && block.message.answer).length }) }),
+        /* @__PURE__ */ jsx128("span", { className: "tlog-rule", "aria-hidden": "true" })
       ] }) : null,
-      shown.map((block) => block.kind === "shown" ? /* @__PURE__ */ jsx127("div", { className: "thread-answer-section", children: render(block.message, block.index) }, `m${block.index}`) : /* @__PURE__ */ jsx127(Stretch, { block, render, total }, block.key))
+      shown.map((block) => block.kind === "shown" ? /* @__PURE__ */ jsx128("div", { className: "thread-answer-section", children: render(block.message, block.index) }, `m${block.index}`) : /* @__PURE__ */ jsx128(Stretch, { block, render, total }, block.key))
     ] })
   ] });
 }
@@ -41946,7 +42013,7 @@ function PublicTranscriptNavigation({ contentKey }) {
     window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - 8, behavior: "smooth" });
     update();
   };
-  return /* @__PURE__ */ jsx127("div", { className: "public-transcript-navigation", children: /* @__PURE__ */ jsx127("div", { className: "public-transcript-navigation-anchor", children: /* @__PURE__ */ jsx127(
+  return /* @__PURE__ */ jsx128("div", { className: "public-transcript-navigation", children: /* @__PURE__ */ jsx128("div", { className: "public-transcript-navigation-anchor", children: /* @__PURE__ */ jsx128(
     ComposerJumpLatestButton,
     {
       activeView: "chat",
@@ -41969,20 +42036,20 @@ function PublicTranscript({ snapshot, navigation = false }) {
   useI18n();
   const scrollRoot = useRef83(null);
   const prose = snapshot.projection === "prose";
-  const message2 = (item, index, id) => /* @__PURE__ */ jsx127(
+  const message2 = (item, index, id) => /* @__PURE__ */ jsx128(
     GraphChatMessageFrame,
     {
       kind: item.role === "user" ? "userMessage" : "agentMessage",
       timeLabel: item.createdAt ? formatMessageTimestamp(item.createdAt) : void 0,
-      children: item.role === "user" ? /* @__PURE__ */ jsx127(GraphChatUserMessageBody, { text: item.text, attachmentPreviewUrls: snapshot.images }) : prose ? /* @__PURE__ */ jsx127("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx127(GraphChatAgentMessageBody, { messageId: id, text: item.text, scrollRootRef: scrollRoot }) }) : /* @__PURE__ */ jsx127("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx127(GraphChatMessageContent, { readOnly: true, content: item.text }) })
+      children: item.role === "user" ? /* @__PURE__ */ jsx128(GraphChatUserMessageBody, { text: item.text, attachmentPreviewUrls: snapshot.images }) : prose ? /* @__PURE__ */ jsx128("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx128(GraphChatAgentMessageBody, { messageId: id, text: item.text, scrollRootRef: scrollRoot }) }) : /* @__PURE__ */ jsx128("div", { className: "thread-graph-message-prose", children: /* @__PURE__ */ jsx128(GraphChatMessageContent, { readOnly: true, content: item.text }) })
     },
     index
   );
-  return /* @__PURE__ */ jsx127(TranscriptImages.Provider, { value: snapshot, children: /* @__PURE__ */ jsxs114("main", { className: "public-transcript thread-ui-shell", "data-theme-effective": snapshot.theme ?? "dark", children: [
-    /* @__PURE__ */ jsxs114("div", { className: "public-transcript-content", children: [
-      /* @__PURE__ */ jsxs114("header", { className: "public-transcript-header", children: [
-        /* @__PURE__ */ jsx127("h1", { children: snapshot.title }),
-        /* @__PURE__ */ jsxs114("p", { children: [
+  return /* @__PURE__ */ jsx128(TranscriptImages.Provider, { value: snapshot, children: /* @__PURE__ */ jsxs115("main", { className: "public-transcript thread-ui-shell", "data-theme-effective": snapshot.theme ?? "dark", children: [
+    /* @__PURE__ */ jsxs115("div", { className: "public-transcript-content", children: [
+      /* @__PURE__ */ jsxs115("header", { className: "public-transcript-header", children: [
+        /* @__PURE__ */ jsx128("h1", { children: snapshot.title }),
+        /* @__PURE__ */ jsxs115("p", { children: [
           snapshot.live ? translate("sharing.liveReadOnlyThread") : translate("sharing.readOnlySnapshot"),
           " \xB7 ",
           snapshot.turnCount,
@@ -41990,64 +42057,64 @@ function PublicTranscript({ snapshot, navigation = false }) {
           translate("sharing.turns_7cb1b2"),
           snapshot.live && snapshot.updatedAt ? translate("sharing.updated", { value1: new Date(snapshot.updatedAt).toLocaleString(getLocale()) }) : ""
         ] }),
-        snapshot.stale && /* @__PURE__ */ jsx127("p", { role: "status", children: translate("sharing.theDeviceIsUnavailableShowingTheLast") })
+        snapshot.stale && /* @__PURE__ */ jsx128("p", { role: "status", children: translate("sharing.theDeviceIsUnavailableShowingTheLast") })
       ] }),
-      snapshot.harnessSwitches?.filter((entry) => !entry.afterTurnId).map((entry) => /* @__PURE__ */ jsx127(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null } }, entry.id)),
+      snapshot.harnessSwitches?.filter((entry) => !entry.afterTurnId).map((entry) => /* @__PURE__ */ jsx128(HarnessSwitchDivider, { entry, turn: { id: entry.id, items: [], status: "completed", startedAt: null, error: null } }, entry.id)),
       snapshot.turns.map((turn, index) => {
         const displayTurn = { id: `snapshot-${index}`, status: "completed", error: null, items: [], startedAt: turn.startedAt ?? null, completedAt: turn.completedAt ?? null, model: turn.model ?? null, reasoningEffort: turn.reasoningEffort ?? null, tokenUsage: turn.tokenUsage ?? null, priceEstimate: turn.priceEstimate ?? null };
         const worked = (activity, toggle) => {
-          const label = /* @__PURE__ */ jsxs114(Fragment55, { children: [
-            /* @__PURE__ */ jsx127("span", { className: "thread-graph-worked-label shrink-0", children: formatWorkedDuration(turn.startedAt, turn.completedAt, []) }),
+          const label = /* @__PURE__ */ jsxs115(Fragment55, { children: [
+            /* @__PURE__ */ jsx128("span", { className: "thread-graph-worked-label shrink-0", children: formatWorkedDuration(turn.startedAt, turn.completedAt, []) }),
             activity
           ] });
-          return /* @__PURE__ */ jsxs114("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", "aria-label": translate("sharing.turnSummary"), children: [
-            toggle ? /* @__PURE__ */ jsxs114("button", { type: "button", className: "thread-worked-toggle group flex min-w-0 items-center gap-2 text-left transition", "aria-expanded": toggle.open, onClick: toggle.onToggle, children: [
-              /* @__PURE__ */ jsx127(ChevronRight14, { className: `thread-worked-chevron h-4 w-4 shrink-0 transition ${toggle.open ? "rotate-90" : ""}`, "aria-hidden": "true" }),
+          return /* @__PURE__ */ jsxs115("div", { className: "thread-graph-worked-summary flex w-full items-center gap-2 py-2 text-sm", "aria-label": translate("sharing.turnSummary"), children: [
+            toggle ? /* @__PURE__ */ jsxs115("button", { type: "button", className: "thread-worked-toggle group flex min-w-0 items-center gap-2 text-left transition", "aria-expanded": toggle.open, onClick: toggle.onToggle, children: [
+              /* @__PURE__ */ jsx128(ChevronRight14, { className: `thread-worked-chevron h-4 w-4 shrink-0 transition ${toggle.open ? "rotate-90" : ""}`, "aria-hidden": "true" }),
               label
             ] }) : label,
-            turn.model || turn.tokenUsage ? /* @__PURE__ */ jsx127(TurnUsageInline, { turn: displayTurn, readOnly: true }) : null,
-            /* @__PURE__ */ jsx127("span", { className: "thread-graph-worked-rule h-px min-w-0 flex-1", "aria-hidden": "true" })
+            turn.model || turn.tokenUsage ? /* @__PURE__ */ jsx128(TurnUsageInline, { turn: displayTurn, readOnly: true }) : null,
+            /* @__PURE__ */ jsx128("span", { className: "thread-graph-worked-rule h-px min-w-0 flex-1", "aria-hidden": "true" })
           ] });
         };
         const key = `turn-${index}`;
-        return /* @__PURE__ */ jsxs114("section", { className: "thread-graph-turn public-transcript-turn", "data-timeline-turn": "", "data-turn-id": key, children: [
-          prose ? /* @__PURE__ */ jsx127(MessageExpansionScope, { turnId: key, children: /* @__PURE__ */ jsx127(ProseTurn, { turn, turnKey: key, worked, render: (item, at) => message2(item, at, `${key}:${at}`) }) }) : /* @__PURE__ */ jsxs114(Fragment55, { children: [
+        return /* @__PURE__ */ jsxs115("section", { className: "thread-graph-turn public-transcript-turn", "data-timeline-turn": "", "data-turn-id": key, children: [
+          prose ? /* @__PURE__ */ jsx128(MessageExpansionScope, { turnId: key, children: /* @__PURE__ */ jsx128(ProseTurn, { turn, turnKey: key, worked, render: (item, at) => message2(item, at, `${key}:${at}`) }) }) : /* @__PURE__ */ jsxs115(Fragment55, { children: [
             turn.messages.filter((item) => item.role === "user").map((item, at) => message2(item, at)),
             worked(),
             turn.messages.filter((item) => item.role === "assistant").map((item, at) => message2(item, at))
           ] }),
-          snapshot.harnessSwitches?.filter((entry) => entry.afterTurnId === turn.id).map((entry) => /* @__PURE__ */ jsx127(HarnessSwitchDivider, { entry, turn: displayTurn }, entry.id))
+          snapshot.harnessSwitches?.filter((entry) => entry.afterTurnId === turn.id).map((entry) => /* @__PURE__ */ jsx128(HarnessSwitchDivider, { entry, turn: displayTurn }, entry.id))
         ] }, index);
       })
     ] }),
-    navigation ? /* @__PURE__ */ jsx127(PublicTranscriptNavigation, { contentKey: snapshot.updatedAt ?? snapshot.turns }) : null
+    navigation ? /* @__PURE__ */ jsx128(PublicTranscriptNavigation, { contentKey: snapshot.updatedAt ?? snapshot.turns }) : null
   ] }) });
 }
 
 // src/components/ThreadLoadingIndicator.tsx
-import { jsx as jsx128, jsxs as jsxs115 } from "react/jsx-runtime";
+import { jsx as jsx129, jsxs as jsxs116 } from "react/jsx-runtime";
 function ThreadLoadingIndicator({ inline = false, label }) {
   useI18n();
-  return /* @__PURE__ */ jsxs115("span", { className: `thread-loading-indicator${inline ? " is-inline" : ""}`, role: "status", "aria-live": "polite", "aria-busy": "true", children: [
-    /* @__PURE__ */ jsxs115("span", { className: "thread-loading-caption", children: [
-      /* @__PURE__ */ jsx128("span", { className: "thread-loading-ring", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx128("span", { children: label ?? translate("workbench.loadingThreadDetail") })
+  return /* @__PURE__ */ jsxs116("span", { className: `thread-loading-indicator${inline ? " is-inline" : ""}`, role: "status", "aria-live": "polite", "aria-busy": "true", children: [
+    /* @__PURE__ */ jsxs116("span", { className: "thread-loading-caption", children: [
+      /* @__PURE__ */ jsx129("span", { className: "thread-loading-ring", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx129("span", { children: label ?? translate("workbench.loadingThreadDetail") })
     ] }),
-    !inline && /* @__PURE__ */ jsxs115("span", { className: "thread-loading-lines", "aria-hidden": "true", children: [
-      /* @__PURE__ */ jsx128("i", {}),
-      /* @__PURE__ */ jsx128("i", {}),
-      /* @__PURE__ */ jsx128("i", {})
+    !inline && /* @__PURE__ */ jsxs116("span", { className: "thread-loading-lines", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsx129("i", {}),
+      /* @__PURE__ */ jsx129("i", {}),
+      /* @__PURE__ */ jsx129("i", {})
     ] })
   ] });
 }
 
 // src/components/timeline/TurnNotificationButton.tsx
 import { Bell as Bell2, Loader2 as Loader28 } from "lucide-react";
-import { jsx as jsx129, jsxs as jsxs116 } from "react/jsx-runtime";
+import { jsx as jsx130, jsxs as jsxs117 } from "react/jsx-runtime";
 function TurnNotificationButton({ subscribed, busy = false, error, onToggle, onRetry }) {
   useI18n();
-  return /* @__PURE__ */ jsxs116("span", { className: "turn-notification-control", children: [
-    /* @__PURE__ */ jsx129(
+  return /* @__PURE__ */ jsxs117("span", { className: "turn-notification-control", children: [
+    /* @__PURE__ */ jsx130(
       "button",
       {
         type: "button",
@@ -42057,11 +42124,11 @@ function TurnNotificationButton({ subscribed, busy = false, error, onToggle, onR
         title: translate(subscribed ? "chat.turnNotificationOn" : "chat.turnNotificationOff"),
         disabled: busy,
         onClick: onToggle,
-        children: busy ? /* @__PURE__ */ jsx129(Loader28, { size: 15, className: "is-spinning", "aria-hidden": "true" }) : /* @__PURE__ */ jsx129(Bell2, { size: 15, fill: subscribed ? "currentColor" : "none", "aria-hidden": "true" })
+        children: busy ? /* @__PURE__ */ jsx130(Loader28, { size: 15, className: "is-spinning", "aria-hidden": "true" }) : /* @__PURE__ */ jsx130(Bell2, { size: 15, fill: subscribed ? "currentColor" : "none", "aria-hidden": "true" })
       }
     ),
-    /* @__PURE__ */ jsx129("span", { className: "turn-notification-feedback", role: "status", children: subscribed ? translate("chat.turnNotificationOn") : "" }),
-    error && /* @__PURE__ */ jsx129(ErrorMark, { message: error, onRetry, retryLabel: translate("settings.retry") })
+    /* @__PURE__ */ jsx130("span", { className: "turn-notification-feedback", role: "status", children: subscribed ? translate("chat.turnNotificationOn") : "" }),
+    error && /* @__PURE__ */ jsx130(ErrorMark, { message: error, onRetry, retryLabel: translate("settings.retry") })
   ] });
 }
 
@@ -42075,7 +42142,7 @@ styleInject(".request-dock {\n  --request-edge: color-mix(in srgb, #b77915 46%, 
 styleInject(":root {\n  --diff-word-add: light-dark(color-mix(in oklch, var(--status-success-fg, #1a7f37) 18%, transparent), color-mix(in oklch, var(--status-success-fg, #3fb950) 11%, transparent));\n  --diff-word-remove: light-dark(color-mix(in oklch, var(--status-danger-fg, #cf222e) 16%, transparent), color-mix(in oklch, var(--status-danger-fg, #f85149) 12%, transparent));\n}\n.diff-word {\n  border-radius: 2px;\n}\n.diff-word[data-side=add] {\n  background: var(--diff-word-add);\n}\n.diff-word[data-side=remove] {\n  background: var(--diff-word-remove);\n}\n");
 
 // src/styles/changes.css
-styleInject('.change-letter {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n  font: 600 10.5px/1 var(--font-mono, ui-monospace, monospace);\n}\n.change-letter[data-change=added],\n.change-letter[data-change=untracked] {\n  background: var(--status-success-bg);\n  color: var(--status-success-fg);\n}\n.change-letter[data-change=modified],\n.change-letter[data-change=typeChanged] {\n  background: var(--status-warning-bg);\n  color: var(--status-warning-fg);\n}\n.change-letter[data-change=deleted],\n.change-letter[data-change=conflicted] {\n  background: var(--status-danger-bg);\n  color: var(--status-danger-fg);\n}\n.change-letter[data-change=renamed],\n.change-letter[data-change=copied] {\n  background: var(--status-info-bg, var(--theme-surface-strong));\n  color: var(--status-info-fg, var(--theme-fg-soft));\n}\n:root[data-theme-preset=terminal] .change-letter {\n  border-radius: 0;\n}\n.change-dot {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 16px;\n}\n.change-dot::before {\n  content: "";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--status-warning-fg);\n}\n.workspace-node-change {\n  flex: none;\n  margin-inline: 4px 8px;\n}\n@media (hover: none), (max-width: 639px) {\n  .workspace-node-change {\n    margin-right: 0;\n  }\n}\n');
+styleInject('.change-letter {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n  font: 600 10.5px/1 var(--font-mono, ui-monospace, monospace);\n}\n.change-letter[data-change=added],\n.change-letter[data-change=untracked] {\n  background: var(--status-success-bg);\n  color: var(--status-success-fg);\n}\n.change-letter[data-change=modified],\n.change-letter[data-change=typeChanged] {\n  background: var(--status-warning-bg);\n  color: var(--status-warning-fg);\n}\n.change-letter[data-change=deleted],\n.change-letter[data-change=conflicted] {\n  background: var(--status-danger-bg);\n  color: var(--status-danger-fg);\n}\n.change-letter[data-change=renamed],\n.change-letter[data-change=copied] {\n  background: var(--status-info-bg, var(--theme-surface-strong));\n  color: var(--status-info-fg, var(--theme-fg-soft));\n}\n:root[data-theme-preset=terminal] .change-letter {\n  border-radius: 0;\n}\n.change-dot {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 16px;\n}\n.change-dot::before {\n  content: "";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--status-warning-fg);\n}\n.changes-figure {\n  display: inline-flex;\n  gap: 5px;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n.changes-figure .is-add {\n  color: var(--tlog-add);\n}\n.changes-figure .is-remove {\n  color: var(--tlog-remove);\n}\n.thread-ui-shell .matter-workbench .matter-tabs-end > .changes-button {\n  width: auto;\n  padding: 0 8px;\n  font-size: 12px;\n}\n.thread-ui-shell .matter-phone-sheet-tools > .changes-tile > .changes-figure {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 0 5px;\n  font-weight: 600;\n}\n.matter-thread-tools-panels .changes-figure {\n  display: none;\n}\n.workspace-node-change {\n  flex: none;\n  margin-inline: 4px 8px;\n}\n@media (hover: hover) and (min-width: 640px) {\n  .thread-graph-tree-row:is(:hover, :focus-visible, :has(:focus-visible), :has([aria-expanded=true])) > .workspace-node-change {\n    opacity: 0;\n  }\n}\n@media (hover: none), (max-width: 639px) {\n  .workspace-node-change {\n    margin-right: 0;\n  }\n}\n');
 
 // src/styles/request-animations.css
 styleInject(".request-spin {\n  animation: request-spin 1s linear infinite;\n}\n.request-pulse {\n  animation: request-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n@keyframes request-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes request-pulse {\n  50% {\n    opacity: .5;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .request-spin,\n  .request-pulse,\n  .workbench-thread-picker-popover .is-spinning {\n    animation: none;\n  }\n}\n");
@@ -42088,6 +42155,7 @@ export {
   CHANGE_LETTER,
   CSS_VARIABLES_SYNTAX_THEME,
   ChangeLetter,
+  ChangesButton,
   ConfirmDialog,
   ConversationSearchExcerpt,
   ConversationSearchScopePicker,

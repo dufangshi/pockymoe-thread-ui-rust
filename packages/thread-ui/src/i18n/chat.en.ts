@@ -747,6 +747,7 @@ export const chatEn = {
   'chat.envelopeResume': 'Resumed after a Supervisor restart',
   'chat.logCopyCommand': 'Copy command',
   'chat.logMoreFiles': { one: '{{count}} more file in the work', other: '{{count}} more files in the work' },
+  'chat.logOpenChange': 'View in the Git panel',
   'chat.logShowFiles': 'Show changed files',
   "chat.envelopeOpenSender": "Open the sending thread {{id}}",
   "chat.relationSubThread": "Sub-thread",

@@ -103,7 +103,7 @@ describe('ComposerFrame', () => {
     windows: [{ id: '5h', durationMinutes: 300, label: '5h', usedPercent: 10, resetsAt: null }],
   };
 
-  it.each(['classic', 'plum-pocket'])('anchors usage to the shell in %s without a footer row', (preset) => {
+  it.each(['studio', 'terminal'])('anchors usage to the shell in %s without a footer row', (preset) => {
     document.documentElement.dataset.themePreset = preset;
     const container = renderFrame({ ...baseProps(), subscriptionUsage });
     expect(container.querySelector('.shell .thread-composer-usage-tag .thread-subscription-usage')).toBeTruthy();

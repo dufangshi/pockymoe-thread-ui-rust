@@ -2467,7 +2467,7 @@
 /* Headings and list markers. Tailwind's preflight turns h1–h6 into body text
    and removes list markers; answers and Markdown previews get them back, sized
    for the transcript (relative to its body text). Low specificity (:where), so
-   a theme pack restyles them freely (Plum Pocket draws its own). */
+   a theme pack restyles them freely. */
 .thread-ui-shell :is(.thread-graph-markdown, .thread-graph-markdown-preview) :where(h1, h2, h3, h4, h5, h6) {
   margin: 1.1em 0 0.4em;
   color: var(--theme-fg);

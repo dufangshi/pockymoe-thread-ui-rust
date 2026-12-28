@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 
 // Tailwind's preflight makes h1–h6 body text and removes list markers. Answers
-// and Markdown previews must get both back in every theme (Classic lost them).
+// and Markdown previews must get both back in every theme.
 const css = readFileSync(fileURLToPath(new URL('./styles/history-markdown.css', import.meta.url)), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '');
 const rule = (selector: RegExp) => {

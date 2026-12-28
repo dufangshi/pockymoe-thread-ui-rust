@@ -26,7 +26,7 @@ export function renderAgentArtCss(dir = ASSETS_DIR) {
   }
   const lines = [
     '/* Generated from src/assets/agents/*.svg by src/assets/agents/generate.mjs. Do not edit by hand. */',
-    '/* Built-in harness tiles for Classic and any host without pack art.',
+    '/* Built-in harness tiles for any theme or host without pack art.',
     '   Specificity stays at (0,1,0) so a theme pack\'s :root[data-theme-preset="..."] [data-agent]',
     '   rules (0,3,0) always win regardless of stylesheet order. */',
   ];

@@ -42,4 +42,3 @@
   .option-chip-input > .option-chip-value { font-size: 16px; }
 }
 [data-theme-preset=terminal] :is(.option-chip, .option-chip-input) { border-radius: 0; }
-[data-theme-preset=plum-pocket] :is(.option-chip, .option-chip-input) { border-radius: 10px; }

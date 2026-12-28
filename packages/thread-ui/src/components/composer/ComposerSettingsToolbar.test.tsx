@@ -211,7 +211,7 @@ describe('ComposerSettingsToolbar', () => {
     expect(document.querySelector('.model-picker-applies')).toBeNull();
   });
 
-  it('shows the send intent in every theme; Plum Pocket adds the mascot, chevron and a paper plane', () => {
+  it('shows the send intent in every theme; pack flags add the mascot, chevron and a paper plane', () => {
     const classic = renderToolbar({ agent: 'claude', queueing: true });
     expect(classic.querySelector('.composer-model-avatar')).toBeNull();
     expect(classic.querySelector('.composer-model-chevron')).toBeNull();

@@ -43,8 +43,6 @@
   .pm-select-menu:hover .pm-select-scroll-thumb { background: var(--scrollbar-thumb, var(--theme-fg-muted)); }
 }
 [data-theme-preset=terminal] :is(.pm-select, .pm-select-menu, .pm-select-menu [role=option]) { border-radius: 0; }
-[data-theme-preset=plum-pocket] .pm-select { border-radius: 10px; }
-[data-theme-preset=plum-pocket] .pm-select-menu { border-radius: 12px; }
 
 :where(input[type=checkbox], input[type=radio]) {
   appearance: none; -webkit-appearance: none; box-sizing: border-box; display: inline-grid; place-content: center; width: 15px; height: 15px;

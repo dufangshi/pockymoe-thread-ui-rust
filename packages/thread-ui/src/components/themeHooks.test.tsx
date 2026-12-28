@@ -47,15 +47,15 @@ describe('theme features', () => {
     const output = mount('composer.modelAvatar');
     expect(output().dataset.enabled).toBe('false');
     await act(async () => {
-      document.documentElement.dataset.themePreset = 'plum-pocket';
+      document.documentElement.dataset.themePreset = 'demo-pack';
       document.documentElement.dataset.themeFeatures = 'composer.modelAvatar';
       await Promise.resolve();
     });
     expect(output().dataset.enabled).toBe('true');
-    expect(output().dataset.revision).toBe('plum-pocket|composer.modelAvatar');
+    expect(output().dataset.revision).toBe('demo-pack|composer.modelAvatar');
     await act(async () => { document.documentElement.dataset.themeFeatures = ''; await Promise.resolve(); });
     expect(output().dataset.enabled).toBe('false');
-    expect(output().dataset.revision).toBe('plum-pocket|');
+    expect(output().dataset.revision).toBe('demo-pack|');
   });
 });
 

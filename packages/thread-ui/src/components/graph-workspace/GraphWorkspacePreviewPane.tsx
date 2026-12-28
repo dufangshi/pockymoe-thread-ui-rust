@@ -913,7 +913,7 @@ export function GraphWorkspacePreviewPane({
       {!mobileNavigation && selectedTarget?.kind !== 'workspace-file' ? (
         <div className="thread-graph-viewer-header flex h-9 shrink-0 items-center justify-between gap-2 border-b px-2.5">
           <span className="min-w-0 truncate text-xs font-medium text-[var(--theme-fg)]">
-            {title ?? translate("files.preview_f1fbb2")}
+            {title ?? translate("files.editor")}
           </span>
           {viewerPaneToggle}
         </div>

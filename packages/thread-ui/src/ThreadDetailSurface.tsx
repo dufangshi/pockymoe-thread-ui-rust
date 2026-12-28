@@ -388,11 +388,13 @@ export function ThreadDetailSurface({
       ...(cancelPendingSteer ? { cancelPendingSteer } : {}),
       ...(adapter.editTurn ? { onEditTurn: adapter.editTurn } : {}),
       ...(adapter.forkTurn ? { onForkTurn: adapter.forkTurn } : {}),
+      ...(adapter.fileChanges ? { fileChanges: adapter.fileChanges } : {}),
       onRetryPrompt: (prompt: string) => adapter.sendPrompt({ prompt }),
     }),
     [
       adapter.editTurn,
       adapter.forkTurn,
+      adapter.fileChanges,
       adapter.sendPrompt,
       resolveWorkspacePath,
       detail?.workspace.absPath,

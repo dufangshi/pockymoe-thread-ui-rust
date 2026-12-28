@@ -1,4 +1,6 @@
-import type { QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+import type { PromptQuote } from './components/composer/promptQuotes';
+import type { FileChangesLink } from './components/changes/fileChanges';
+import type { QuoteMenu, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 import type {
   ShellEventEnvelope,
   ShellSessionDto,
@@ -66,6 +68,8 @@ export interface ThreadTimelineAdapter {
   /** Forks a new thread keeping history through this finished turn, then opens
       it. Set only where the harness can fork at a chosen turn. */
   onForkTurn?: (turnId: string) => Promise<void>;
+  /** The thread's uncommitted changes, and the way to one of them. */
+  fileChanges?: FileChangesLink | undefined;
   /** Sends a failed turn's prompt again, as the composer would. */
   onRetryPrompt?: (prompt: string) => Promise<unknown> | unknown;
 }
@@ -237,9 +241,15 @@ export interface ThreadDetailUiAdapter {
    * quote from it can be shown where it was. Without it such a quote shows its card.
    */
   revealTurn?: (turnId: string) => Promise<void> | void;
+  /** The ⋯ menu of annotations not sent yet. */
+  quoteMenu?: QuoteMenu;
+  /** Shows the lines a file quote is about in a panel of the host; false when it cannot. */
+  revealFileQuote?: (quote: PromptQuote) => boolean;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
   forkTurn?: (turnId: string) => Promise<void>;
+  /** Offers a finished turn's still uncommitted files in the host's Git panel. */
+  fileChanges?: FileChangesLink;
   getThreadHref?: (threadId: string) => string;
   /**
    * Names linked threads by their titles. With it, a sub-thread (one with a

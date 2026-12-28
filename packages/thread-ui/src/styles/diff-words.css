@@ -1,0 +1,11 @@
+/* Changed words inside a removed or added line (components/diff/wordMarks.ts):
+   the line's own colour once more on top of it, so a mark is deeper than its
+   line in every theme. Weaker in the dark, where it lightens the ground under
+   light text. A theme may change the two colours, nothing else. */
+:root {
+  --diff-word-add: light-dark(color-mix(in oklch, var(--status-success-fg, #1a7f37) 18%, transparent), color-mix(in oklch, var(--status-success-fg, #3fb950) 11%, transparent));
+  --diff-word-remove: light-dark(color-mix(in oklch, var(--status-danger-fg, #cf222e) 16%, transparent), color-mix(in oklch, var(--status-danger-fg, #f85149) 12%, transparent));
+}
+.diff-word { border-radius: 2px; }
+.diff-word[data-side='add'] { background: var(--diff-word-add); }
+.diff-word[data-side='remove'] { background: var(--diff-word-remove); }

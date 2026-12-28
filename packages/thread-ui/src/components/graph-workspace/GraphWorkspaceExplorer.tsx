@@ -519,6 +519,7 @@ export function GraphWorkspaceExplorer({
       selectedNodeId={activeNode?.id ?? null}
       revealRequestKey={focusPathRequest?.requestId}
       tree={tree}
+      rootPath={detail.workspace.absPath}
       liveNodes={liveNodes}
     />
   );

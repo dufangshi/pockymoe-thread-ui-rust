@@ -46,4 +46,10 @@ describe('DiffDetail compact mode', () => {
     expect(removal.querySelector('.thread-diff-number')?.textContent).toBe('7');
     expect(el.querySelector('.is-context .thread-diff-number')?.textContent).toBe('8');
   });
+
+  it('marks the words that changed between a removed line and its replacement', async () => {
+    const el = await render('--- a/app.ts\n+++ b/app.ts\n@@ -1,1 +1,1 @@\n-const limit = total * 100;\n+const limit = total * 50;');
+    expect([...el.querySelectorAll('.diff-word')].map(node => [node.getAttribute('data-side'), node.textContent])).toEqual([['remove', '100'], ['add', '50']]);
+    expect(el.querySelector('.is-remove code')?.textContent).toBe('const limit = total * 100;');
+  });
 });

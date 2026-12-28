@@ -7,7 +7,7 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-YU4K5XVU.js";
+} from "./chunk-RDMQNFXK.js";
 import {
   ErrorMark,
   getLocale,
@@ -16,7 +16,7 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-PCHQYPAJ.js";
+} from "./chunk-M4GA7HFU.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -992,6 +992,53 @@ function DialogDescription({
   );
 }
 
+// src/components/changes/fileChanges.ts
+import { createContext as createContext2, useContext as useContext2, useSyncExternalStore } from "react";
+var CHANGE_LETTER = {
+  untracked: "U",
+  added: "A",
+  modified: "M",
+  deleted: "D",
+  renamed: "R",
+  copied: "C",
+  conflicted: "!",
+  typeChanged: "T",
+  changed: "\u2022"
+};
+function buildFileChanges(root, entries, additions = 0, deletions = 0) {
+  const base = normalizeFileSystemPath(root).replace(/\/+$/, "");
+  const files = /* @__PURE__ */ new Map();
+  const folders = /* @__PURE__ */ new Map();
+  for (const { path, change } of entries) {
+    const file = `${base}/${path.replace(/\/+$/, "")}`;
+    files.set(file, change);
+    for (let end = file.lastIndexOf("/"); end > base.length; end = file.lastIndexOf("/", end - 1)) {
+      const folder = file.slice(0, end);
+      folders.set(folder, (folders.get(folder) ?? 0) + 1);
+    }
+  }
+  return { root: base, files, folders, additions, deletions };
+}
+function changePath(path, root) {
+  const name = normalizeFileSystemPath(path);
+  return name.startsWith("/") || /^[a-z]:\//i.test(name) ? name : `${normalizeFileSystemPath(root).replace(/\/+$/, "")}/${name.replace(/^\.\//, "")}`;
+}
+var FileChangesContext = createContext2(null);
+var never = () => () => {
+};
+var nothing = () => null;
+function useFileChanges(given) {
+  const nearest = useContext2(FileChangesContext);
+  const source = given === void 0 ? nearest : given;
+  return useSyncExternalStore(source?.subscribe ?? never, source?.get ?? nothing, nothing);
+}
+
+// src/components/changes/ChangeLetter.tsx
+import { jsx as jsx5 } from "react/jsx-runtime";
+function ChangeLetter({ change, letter }) {
+  return /* @__PURE__ */ jsx5("span", { className: "change-letter", "data-change": change, "aria-hidden": "true", children: letter ?? CHANGE_LETTER[change] });
+}
+
 // src/components/graph-workspace/explorer/workspaceDocuments.ts
 var storeKey = /* @__PURE__ */ Symbol.for("remote-codex.workspace-documents");
 var documentGlobal = globalThis;
@@ -1156,7 +1203,7 @@ function downloadDraft(doc, disk = false) {
 // src/components/graph-workspace/GraphHtmlPreview.tsx
 import DOMPurify from "dompurify";
 import { useEffect as useEffect2, useState as useState4 } from "react";
-import { jsx as jsx5 } from "react/jsx-runtime";
+import { jsx as jsx6 } from "react/jsx-runtime";
 var POLICY = "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:";
 var MAX_ASSETS = 32;
 var MAX_ASSET_BYTES = 12 * 1024 * 1024;
@@ -1253,9 +1300,9 @@ function GraphHtmlPreview({ content, name, path, truncated: truncated2, readAsse
     return () => abort.abort();
   }, [content, path, readAsset, truncated2]);
   if (truncated2 || !srcDoc) {
-    return /* @__PURE__ */ jsx5("p", { role: "status", className: "p-5 text-sm", children: translate(truncated2 ? "files.htmlNeedsCompleteFile" : srcDoc === null ? "files.htmlUnavailable" : "files.loadingFilePreview") });
+    return /* @__PURE__ */ jsx6("p", { role: "status", className: "p-5 text-sm", children: translate(truncated2 ? "files.htmlNeedsCompleteFile" : srcDoc === null ? "files.htmlUnavailable" : "files.loadingFilePreview") });
   }
-  return /* @__PURE__ */ jsx5(
+  return /* @__PURE__ */ jsx6(
     "iframe",
     {
       title: translate("files.htmlPreview", { value1: name }),
@@ -1269,12 +1316,12 @@ function GraphHtmlPreview({ content, name, path, truncated: truncated2, readAsse
 
 // src/components/graph-ui/Tooltip.tsx
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
 function TooltipProvider({
   delayDuration = 0,
   ...props
 }) {
-  return /* @__PURE__ */ jsx6(
+  return /* @__PURE__ */ jsx7(
     TooltipPrimitive.Provider,
     {
       "data-slot": "tooltip-provider",
@@ -1284,12 +1331,12 @@ function TooltipProvider({
   );
 }
 function Tooltip({ ...props }) {
-  return /* @__PURE__ */ jsx6(TooltipProvider, { children: /* @__PURE__ */ jsx6(TooltipPrimitive.Root, { "data-slot": "tooltip", ...props }) });
+  return /* @__PURE__ */ jsx7(TooltipProvider, { children: /* @__PURE__ */ jsx7(TooltipPrimitive.Root, { "data-slot": "tooltip", ...props }) });
 }
 function TooltipTrigger({
   ...props
 }) {
-  return /* @__PURE__ */ jsx6(TooltipPrimitive.Trigger, { "data-slot": "tooltip-trigger", ...props });
+  return /* @__PURE__ */ jsx7(TooltipPrimitive.Trigger, { "data-slot": "tooltip-trigger", ...props });
 }
 function TooltipContent({
   children,
@@ -1298,7 +1345,7 @@ function TooltipContent({
   arrowStyle,
   ...props
 }) {
-  return /* @__PURE__ */ jsx6(TooltipPrimitive.Portal, { children: /* @__PURE__ */ jsxs5(
+  return /* @__PURE__ */ jsx7(TooltipPrimitive.Portal, { children: /* @__PURE__ */ jsxs5(
     TooltipPrimitive.Content,
     {
       "data-slot": "tooltip-content",
@@ -1310,7 +1357,7 @@ function TooltipContent({
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsx6(TooltipPrimitive.Arrow, { "data-slot": "tooltip-arrow", width: 10, height: 5, className: "fill-foreground", style: arrowStyle })
+        /* @__PURE__ */ jsx7(TooltipPrimitive.Arrow, { "data-slot": "tooltip-arrow", width: 10, height: 5, className: "fill-foreground", style: arrowStyle })
       ]
     }
   ) });
@@ -1414,7 +1461,7 @@ function useRevealSelectedTab(ref, edges, itemSelector, selectedSelector, select
 // src/components/RenameDialog.tsx
 import { useRef as useRef4 } from "react";
 import { createPortal } from "react-dom";
-import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 function RenameDialog({
   open,
   title,
@@ -1440,7 +1487,7 @@ function RenameDialog({
   }
   return createPortal(
     /* @__PURE__ */ jsxs6("div", { className: "fixed inset-0 z-[95] flex items-end justify-center p-0 sm:items-center sm:p-6", children: [
-      /* @__PURE__ */ jsx7(
+      /* @__PURE__ */ jsx8(
         "button",
         {
           type: "button",
@@ -1468,10 +1515,10 @@ function RenameDialog({
           children: [
             /* @__PURE__ */ jsxs6("div", { className: "flex items-start justify-between gap-3", children: [
               /* @__PURE__ */ jsxs6("div", { className: "min-w-0 flex-1", children: [
-                /* @__PURE__ */ jsx7("p", { className: "text-sm font-medium", children: title }),
-                description ? /* @__PURE__ */ jsx7("p", { className: "mt-1 text-sm text-[var(--theme-fg-muted)]", children: description }) : null
+                /* @__PURE__ */ jsx8("p", { className: "text-sm font-medium", children: title }),
+                description ? /* @__PURE__ */ jsx8("p", { className: "mt-1 text-sm text-[var(--theme-fg-muted)]", children: description }) : null
               ] }),
-              /* @__PURE__ */ jsx7(
+              /* @__PURE__ */ jsx8(
                 "button",
                 {
                   type: "button",
@@ -1479,13 +1526,13 @@ function RenameDialog({
                   onClick: onCancel,
                   disabled: busy,
                   className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--theme-border)] text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] disabled:cursor-not-allowed disabled:opacity-60",
-                  children: /* @__PURE__ */ jsx7("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx7("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
+                  children: /* @__PURE__ */ jsx8("svg", { "aria-hidden": "true", viewBox: "0 0 16 16", className: "h-4 w-4 fill-current", children: /* @__PURE__ */ jsx8("path", { d: "M3.22 2.47 8 7.25l4.78-4.78 1.06 1.06L9.06 8.31l4.78 4.78-1.06 1.06L8 9.37l-4.78 4.78-1.06-1.06 4.78-4.78-4.78-4.78 1.06-1.06Z" }) })
                 }
               )
             ] }),
             /* @__PURE__ */ jsxs6("div", { className: "mt-5", children: [
-              /* @__PURE__ */ jsx7("label", { htmlFor: "rename-dialog-input", className: "text-sm font-medium", children: label }),
-              /* @__PURE__ */ jsx7(
+              /* @__PURE__ */ jsx8("label", { htmlFor: "rename-dialog-input", className: "text-sm font-medium", children: label }),
+              /* @__PURE__ */ jsx8(
                 "input",
                 {
                   id: "rename-dialog-input",
@@ -1498,7 +1545,7 @@ function RenameDialog({
               )
             ] }),
             /* @__PURE__ */ jsxs6("div", { className: "mt-5 flex items-center justify-end gap-2", children: [
-              /* @__PURE__ */ jsx7(
+              /* @__PURE__ */ jsx8(
                 "button",
                 {
                   type: "button",
@@ -1508,7 +1555,7 @@ function RenameDialog({
                   children: translate("workbench.cancel")
                 }
               ),
-              /* @__PURE__ */ jsx7(
+              /* @__PURE__ */ jsx8(
                 "button",
                 {
                   type: "submit",
@@ -1517,7 +1564,7 @@ function RenameDialog({
                   children: submitLabel ?? translate("workbench.save")
                 }
               ),
-              error ? /* @__PURE__ */ jsx7(ErrorMark, { message: error }) : null
+              error ? /* @__PURE__ */ jsx8(ErrorMark, { message: error }) : null
             ] })
           ]
         }
@@ -1557,7 +1604,7 @@ function useTabCloseFocus(ref, itemSelector, focusSelector, count) {
 
 // src/components/TabScrollButtons.tsx
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Fragment, jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
 function TabScrollButtons({ targetRef, edges }) {
   useI18n();
   const page = (direction) => {
@@ -1567,7 +1614,7 @@ function TabScrollButtons({ targetRef, edges }) {
     strip.scrollBy({ left: direction * Math.max(80, strip.clientWidth * 0.8), behavior: smooth ? "smooth" : "auto" });
   };
   return /* @__PURE__ */ jsxs7(Fragment, { children: [
-    edges["data-overflow-start"] ? /* @__PURE__ */ jsx8(
+    edges["data-overflow-start"] ? /* @__PURE__ */ jsx9(
       "button",
       {
         type: "button",
@@ -1577,10 +1624,10 @@ function TabScrollButtons({ targetRef, edges }) {
         "aria-label": translate("workbench.scrollTabsBack"),
         title: translate("workbench.scrollTabsBack"),
         onClick: () => page(-1),
-        children: /* @__PURE__ */ jsx8(ChevronLeft, { "aria-hidden": "true" })
+        children: /* @__PURE__ */ jsx9(ChevronLeft, { "aria-hidden": "true" })
       }
     ) : null,
-    edges["data-overflow-end"] ? /* @__PURE__ */ jsx8(
+    edges["data-overflow-end"] ? /* @__PURE__ */ jsx9(
       "button",
       {
         type: "button",
@@ -1590,7 +1637,7 @@ function TabScrollButtons({ targetRef, edges }) {
         "aria-label": translate("workbench.scrollTabsForward"),
         title: translate("workbench.scrollTabsForward"),
         onClick: () => page(1),
-        children: /* @__PURE__ */ jsx8(ChevronRight, { "aria-hidden": "true" })
+        children: /* @__PURE__ */ jsx9(ChevronRight, { "aria-hidden": "true" })
       }
     ) : null
   ] });
@@ -1599,7 +1646,7 @@ function TabScrollButtons({ targetRef, edges }) {
 // src/components/graph-workspace/GraphResizablePanels.tsx
 import { GripVerticalIcon } from "lucide-react";
 import * as ResizablePrimitive from "react-resizable-panels";
-import { jsx as jsx9 } from "react/jsx-runtime";
+import { jsx as jsx10 } from "react/jsx-runtime";
 function classNames(...values) {
   return values.filter(Boolean).join(" ");
 }
@@ -1607,7 +1654,7 @@ function ResizablePanelGroup({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     ResizablePrimitive.PanelGroup,
     {
       "data-slot": "resizable-panel-group",
@@ -1622,14 +1669,14 @@ function ResizablePanelGroup({
 function ResizablePanel({
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(ResizablePrimitive.Panel, { "data-slot": "resizable-panel", ...props });
+  return /* @__PURE__ */ jsx10(ResizablePrimitive.Panel, { "data-slot": "resizable-panel", ...props });
 }
 function ResizableHandle({
   withHandle,
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     ResizablePrimitive.PanelResizeHandle,
     {
       "data-slot": "resizable-handle",
@@ -1638,13 +1685,13 @@ function ResizableHandle({
         className
       ),
       ...props,
-      children: withHandle ? /* @__PURE__ */ jsx9("div", { className: "bg-border z-10 flex h-4 w-3 items-center justify-center rounded-xs border", children: /* @__PURE__ */ jsx9(GripVerticalIcon, { className: "size-2.5" }) }) : null
+      children: withHandle ? /* @__PURE__ */ jsx10("div", { className: "bg-border z-10 flex h-4 w-3 items-center justify-center rounded-xs border", children: /* @__PURE__ */ jsx10(GripVerticalIcon, { className: "size-2.5" }) }) : null
     }
   );
 }
 
 // src/components/ZoomableImage.tsx
-import { createContext as createContext2, useContext as useContext2, useEffect as useEffect4, useRef as useRef7, useState as useState7 } from "react";
+import { createContext as createContext3, useContext as useContext3, useEffect as useEffect4, useRef as useRef7, useState as useState7 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 
 // src/components/useImageViewport.ts
@@ -1750,8 +1797,8 @@ function useImageViewport() {
 
 // src/components/ZoomableImage.tsx
 import { ChevronLeft as ChevronLeft2, ChevronRight as ChevronRight2, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
-import { Fragment as Fragment2, jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
-var MarkdownImageLinkContext = createContext2(false);
+import { Fragment as Fragment2, jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
+var MarkdownImageLinkContext = createContext3(false);
 function galleryAround(image) {
   const scope = image?.closest("[data-image-gallery]");
   if (!image || !scope) return void 0;
@@ -1858,10 +1905,10 @@ function GraphWorkspaceImageLightbox({
               "aria-label": translate("files.imageZoomControls"),
               children: [
                 gallery ? /* @__PURE__ */ jsxs8(Fragment2, { children: [
-                  /* @__PURE__ */ jsx10("span", { className: "thread-graph-image-lightbox-position", "aria-live": "polite", children: translate("files.imagePosition", { value1: position + 1, value2: count }) }),
-                  /* @__PURE__ */ jsx10("span", { className: "thread-graph-image-lightbox-divider", "aria-hidden": "true" })
+                  /* @__PURE__ */ jsx11("span", { className: "thread-graph-image-lightbox-position", "aria-live": "polite", children: translate("files.imagePosition", { value1: position + 1, value2: count }) }),
+                  /* @__PURE__ */ jsx11("span", { className: "thread-graph-image-lightbox-divider", "aria-hidden": "true" })
                 ] }) : null,
-                /* @__PURE__ */ jsx10(
+                /* @__PURE__ */ jsx11(
                   "button",
                   {
                     type: "button",
@@ -1869,7 +1916,7 @@ function GraphWorkspaceImageLightbox({
                     disabled: scale <= IMAGE_LIGHTBOX_MIN_SCALE,
                     title: translate("files.zoomOut"),
                     "aria-label": translate("files.zoomOut"),
-                    children: /* @__PURE__ */ jsx10(Minus, { className: "h-4 w-4" })
+                    children: /* @__PURE__ */ jsx11(Minus, { className: "h-4 w-4" })
                   }
                 ),
                 /* @__PURE__ */ jsxs8(
@@ -1881,12 +1928,12 @@ function GraphWorkspaceImageLightbox({
                     title: translate("files.resetZoom"),
                     "aria-label": translate("files.resetZoomCurrently", { value1: zoomLabel(scale, fit) }),
                     children: [
-                      /* @__PURE__ */ jsx10(RotateCcw, { className: "h-3.5 w-3.5" }),
-                      /* @__PURE__ */ jsx10("span", { children: zoomLabel(scale, fit) })
+                      /* @__PURE__ */ jsx11(RotateCcw, { className: "h-3.5 w-3.5" }),
+                      /* @__PURE__ */ jsx11("span", { children: zoomLabel(scale, fit) })
                     ]
                   }
                 ),
-                /* @__PURE__ */ jsx10(
+                /* @__PURE__ */ jsx11(
                   "button",
                   {
                     type: "button",
@@ -1894,17 +1941,17 @@ function GraphWorkspaceImageLightbox({
                     disabled: scale >= IMAGE_LIGHTBOX_MAX_SCALE,
                     title: translate("files.zoomIn"),
                     "aria-label": translate("files.zoomIn"),
-                    children: /* @__PURE__ */ jsx10(Plus, { className: "h-4 w-4" })
+                    children: /* @__PURE__ */ jsx11(Plus, { className: "h-4 w-4" })
                   }
                 ),
-                /* @__PURE__ */ jsx10(
+                /* @__PURE__ */ jsx11(
                   "span",
                   {
                     className: "thread-graph-image-lightbox-divider",
                     "aria-hidden": "true"
                   }
                 ),
-                /* @__PURE__ */ jsx10(
+                /* @__PURE__ */ jsx11(
                   "button",
                   {
                     ref: closeButtonRef,
@@ -1912,13 +1959,13 @@ function GraphWorkspaceImageLightbox({
                     onClick: onClose,
                     title: translate("files.closeImagePreview"),
                     "aria-label": translate("files.closeImagePreview"),
-                    children: /* @__PURE__ */ jsx10(X, { className: "h-4 w-4" })
+                    children: /* @__PURE__ */ jsx11(X, { className: "h-4 w-4" })
                   }
                 )
               ]
             }
           ),
-          /* @__PURE__ */ jsx10(
+          /* @__PURE__ */ jsx11(
             "div",
             {
               ref: viewportRef,
@@ -1933,7 +1980,7 @@ function GraphWorkspaceImageLightbox({
                 backdropPointer.current = event.target === event.currentTarget;
                 handlers.onPointerDown(event);
               },
-              children: /* @__PURE__ */ jsx10(
+              children: /* @__PURE__ */ jsx11(
                 RecoverableImage,
                 {
                   resolveSrc: gallery && position !== gallery.index ? void 0 : resolveSrc,
@@ -1949,7 +1996,7 @@ function GraphWorkspaceImageLightbox({
             }
           ),
           gallery ? /* @__PURE__ */ jsxs8(Fragment2, { children: [
-            /* @__PURE__ */ jsx10(
+            /* @__PURE__ */ jsx11(
               "button",
               {
                 type: "button",
@@ -1959,10 +2006,10 @@ function GraphWorkspaceImageLightbox({
                 onClick: () => step(-1),
                 "aria-label": translate("files.previousImage"),
                 title: translate("files.previousImage"),
-                children: /* @__PURE__ */ jsx10(ChevronLeft2, { "aria-hidden": "true" })
+                children: /* @__PURE__ */ jsx11(ChevronLeft2, { "aria-hidden": "true" })
               }
             ),
-            /* @__PURE__ */ jsx10(
+            /* @__PURE__ */ jsx11(
               "button",
               {
                 type: "button",
@@ -1972,7 +2019,7 @@ function GraphWorkspaceImageLightbox({
                 onClick: () => step(1),
                 "aria-label": translate("files.nextImage"),
                 title: translate("files.nextImage"),
-                children: /* @__PURE__ */ jsx10(ChevronRight2, { "aria-hidden": "true" })
+                children: /* @__PURE__ */ jsx11(ChevronRight2, { "aria-hidden": "true" })
               }
             )
           ] }) : null
@@ -1996,7 +2043,7 @@ function ZoomableImage({
   const triggerRef = useRef7(null);
   const [open, setOpen] = useState7(false);
   const [gallery, setGallery] = useState7();
-  const insideLink = useContext2(MarkdownImageLinkContext);
+  const insideLink = useContext3(MarkdownImageLinkContext);
   const dimension = (value) => typeof value === "number" ? value : value && /^\d+(?:\.\d+)?%?$/.test(value) ? value.endsWith("%") ? value : Number(value) : void 0;
   const imageStyle = { width: dimension(width), height: dimension(height) };
   const imageProps = { src, resolveSrc, alt, className, loading: loading2, style: imageStyle };
@@ -2004,9 +2051,9 @@ function ZoomableImage({
     setOpen(false);
     window.requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
   }
-  if (insideLink) return /* @__PURE__ */ jsx10(RecoverableImage, { ...imageProps });
+  if (insideLink) return /* @__PURE__ */ jsx11(RecoverableImage, { ...imageProps });
   return /* @__PURE__ */ jsxs8(Fragment2, { children: [
-    /* @__PURE__ */ jsx10(RecoverableImage, { ...imageProps, renderImage: (image) => /* @__PURE__ */ jsx10(
+    /* @__PURE__ */ jsx11(RecoverableImage, { ...imageProps, renderImage: (image) => /* @__PURE__ */ jsx11(
       "button",
       {
         ref: triggerRef,
@@ -2022,7 +2069,7 @@ function ZoomableImage({
         children: image
       }
     ) }),
-    open ? /* @__PURE__ */ jsx10(
+    open ? /* @__PURE__ */ jsx11(
       GraphWorkspaceImageLightbox,
       {
         src: fullSrc || src,
@@ -2041,13 +2088,13 @@ function WorkspaceImagePreview({ src, alt }) {
   const [open, setOpen] = useState7(false);
   return /* @__PURE__ */ jsxs8("div", { className: "workspace-image-preview", children: [
     /* @__PURE__ */ jsxs8("div", { className: "workspace-image-controls", role: "toolbar", "aria-label": translate("files.imageZoomControls"), children: [
-      /* @__PURE__ */ jsx10("button", { type: "button", onClick: () => updateScale(scale - 0.25), disabled: scale <= IMAGE_LIGHTBOX_MIN_SCALE, "aria-label": translate("files.zoomOut"), children: /* @__PURE__ */ jsx10(Minus, { size: 14 }) }),
-      /* @__PURE__ */ jsx10("button", { type: "button", onClick: reset, "aria-label": translate("files.resetZoomCurrently", { value1: zoomLabel(scale, fit) }), title: translate("files.resetZoom"), children: /* @__PURE__ */ jsx10("span", { children: zoomLabel(scale, fit) }) }),
-      /* @__PURE__ */ jsx10("button", { type: "button", onClick: () => updateScale(scale + 0.25), disabled: scale >= IMAGE_LIGHTBOX_MAX_SCALE, "aria-label": translate("files.zoomIn"), children: /* @__PURE__ */ jsx10(Plus, { size: 14 }) }),
-      /* @__PURE__ */ jsx10("button", { type: "button", onClick: () => setOpen(true), "aria-label": translate("files.openImagePreview"), children: /* @__PURE__ */ jsx10(Maximize2, { size: 14 }) })
+      /* @__PURE__ */ jsx11("button", { type: "button", onClick: () => updateScale(scale - 0.25), disabled: scale <= IMAGE_LIGHTBOX_MIN_SCALE, "aria-label": translate("files.zoomOut"), children: /* @__PURE__ */ jsx11(Minus, { size: 14 }) }),
+      /* @__PURE__ */ jsx11("button", { type: "button", onClick: reset, "aria-label": translate("files.resetZoomCurrently", { value1: zoomLabel(scale, fit) }), title: translate("files.resetZoom"), children: /* @__PURE__ */ jsx11("span", { children: zoomLabel(scale, fit) }) }),
+      /* @__PURE__ */ jsx11("button", { type: "button", onClick: () => updateScale(scale + 0.25), disabled: scale >= IMAGE_LIGHTBOX_MAX_SCALE, "aria-label": translate("files.zoomIn"), children: /* @__PURE__ */ jsx11(Plus, { size: 14 }) }),
+      /* @__PURE__ */ jsx11("button", { type: "button", onClick: () => setOpen(true), "aria-label": translate("files.openImagePreview"), children: /* @__PURE__ */ jsx11(Maximize2, { size: 14 }) })
     ] }),
-    /* @__PURE__ */ jsx10("div", { ref: viewportRef, className: "workspace-image-viewport", ...handlers, children: /* @__PURE__ */ jsx10(RecoverableImage, { src, alt, draggable: false, className: dragging ? "is-dragging" : "", style: { transform }, labelledPlaceholder: true }) }),
-    open && /* @__PURE__ */ jsx10(GraphWorkspaceImageLightbox, { src, alt, onClose: () => setOpen(false) })
+    /* @__PURE__ */ jsx11("div", { ref: viewportRef, className: "workspace-image-viewport", ...handlers, children: /* @__PURE__ */ jsx11(RecoverableImage, { src, alt, draggable: false, className: dragging ? "is-dragging" : "", style: { transform }, labelledPlaceholder: true }) }),
+    open && /* @__PURE__ */ jsx11(GraphWorkspaceImageLightbox, { src, alt, onClose: () => setOpen(false) })
   ] });
 }
 
@@ -2094,7 +2141,7 @@ var transcriptHtmlPlugins = [rehypeRaw, [rehypeSanitize, {
 import { useEffect as useEffect5, useRef as useRef8, useState as useState8 } from "react";
 import { createPortal as createPortal3 } from "react-dom";
 import { Check, TriangleAlert } from "lucide-react";
-import { Fragment as Fragment3, jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
 function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-inline-link" }) {
   useI18n();
   const [menu, setMenu] = useState8(null);
@@ -2131,7 +2178,7 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
     onOpen({ path, ...line ? { line } : {} });
   };
   return /* @__PURE__ */ jsxs9(Fragment3, { children: [
-    /* @__PURE__ */ jsx11(
+    /* @__PURE__ */ jsx12(
       "a",
       {
         ref: linkRef,
@@ -2152,16 +2199,16 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
       }
     ),
     menu && createPortal3(/* @__PURE__ */ jsxs9("div", { ref: menuRef, role: "menu", "aria-label": translate("files.fileLink"), className: "thread-workspace-link-menu", style: { left: Math.max(8, menu.x), top: Math.max(8, menu.y) }, children: [
-      /* @__PURE__ */ jsx11("button", { type: "button", role: "menuitem", onClick: open, children: translate("files.openFile") }),
+      /* @__PURE__ */ jsx12("button", { type: "button", role: "menuitem", onClick: open, children: translate("files.openFile") }),
       /* @__PURE__ */ jsxs9("button", { type: "button", role: "menuitem", "data-copy-state": copy ?? void 0, onClick: async () => {
         const ok = await copyText(copyValue);
         setCopy(ok ? "copied" : "failed");
         if (ok) window.setTimeout(() => close(true), 700);
       }, children: [
-        copy === "copied" ? /* @__PURE__ */ jsx11(Check, { "aria-hidden": "true" }) : copy === "failed" ? /* @__PURE__ */ jsx11(TriangleAlert, { "aria-hidden": "true" }) : null,
+        copy === "copied" ? /* @__PURE__ */ jsx12(Check, { "aria-hidden": "true" }) : copy === "failed" ? /* @__PURE__ */ jsx12(TriangleAlert, { "aria-hidden": "true" }) : null,
         copy === "copied" ? translate("common.copied") : copy === "failed" ? translate("common.copyFailed") : translate("common.copyPath")
       ] }),
-      /* @__PURE__ */ jsx11("span", { className: "copy-button-status", role: "status", children: copy === "copied" ? translate("common.copied") : copy === "failed" ? translate("common.copyFailed") : "" })
+      /* @__PURE__ */ jsx12("span", { className: "copy-button-status", role: "status", children: copy === "copied" ? translate("common.copied") : copy === "failed" ? translate("common.copyFailed") : "" })
     ] }), linkRef.current?.closest(".thread-ui-shell") ?? document.body)
   ] });
 }
@@ -2196,7 +2243,7 @@ import { createPortal as createPortal4 } from "react-dom";
 
 // src/components/graph-workspace/explorer/WorkspaceNodeProperties.tsx
 import { File, Folder, X as X2 } from "lucide-react";
-import { Fragment as Fragment4, jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx13, jsxs as jsxs10 } from "react/jsx-runtime";
 var bytes = (size) => {
   const units = ["B", "KB", "MB", "GB", "TB"];
   let value = size, unit = 0;
@@ -2221,32 +2268,32 @@ function WorkspaceNodeProperties({ node, open, onOpenChange }) {
   const loaded = directory && node.childrenLoaded ? node.children.length : null;
   const rows = [
     [translate("files.propertiesKind"), directory ? translate("files.propertiesFolder") : extension ? translate("files.propertiesFileOf", { kind: extension }) : translate("files.propertiesFile")],
-    [translate("files.propertiesLocation"), node.path.includes("/") ? /* @__PURE__ */ jsx12(PathChip, { path: folder }) : folder],
+    [translate("files.propertiesLocation"), node.path.includes("/") ? /* @__PURE__ */ jsx13(PathChip, { path: folder }) : folder],
     ...size !== void 0 ? [[translate("files.propertiesSize"), bytes(size)]] : [],
     ...loaded !== null ? [[translate("files.propertiesContains"), translate("files.propertiesItems", { count: loaded })]] : [],
     ...[["files.propertiesCreated", info?.createdAt], ["files.propertiesModified", info?.modifiedAt], ["files.propertiesAccessed", info?.accessedAt]].flatMap(([label, at]) => when(at) ? [[translate(label), when(at)]] : []),
     ...info?.mode || info?.readonly !== void 0 ? [[translate("files.propertiesPermissions"), /* @__PURE__ */ jsxs10(Fragment4, { children: [
-      info?.mode ? /* @__PURE__ */ jsx12("code", { children: info.mode }) : null,
-      info?.readonly ? /* @__PURE__ */ jsx12("span", { className: "workspace-properties-tag", children: translate("files.propertiesReadonly") }) : null
+      info?.mode ? /* @__PURE__ */ jsx13("code", { children: info.mode }) : null,
+      info?.readonly ? /* @__PURE__ */ jsx13("span", { className: "workspace-properties-tag", children: translate("files.propertiesReadonly") }) : null
     ] })]] : [],
     ...info?.symlink ? [[translate("files.propertiesLink"), translate("files.propertiesLinkYes")]] : []
   ];
-  return /* @__PURE__ */ jsx12(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs10(DialogContent, { showCloseButton: false, "aria-describedby": void 0, className: "workspace-properties", overlayClassName: "workspace-properties-overlay", children: [
+  return /* @__PURE__ */ jsx13(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs10(DialogContent, { showCloseButton: false, "aria-describedby": void 0, className: "workspace-properties", overlayClassName: "workspace-properties-overlay", children: [
     /* @__PURE__ */ jsxs10("header", { children: [
-      directory ? /* @__PURE__ */ jsx12(Folder, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx12(File, { "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx12(DialogTitle, { className: "workspace-properties-title", title: node.name, children: node.name }),
-      /* @__PURE__ */ jsx12(DialogClose, { className: "workspace-properties-close", "aria-label": translate("files.propertiesClose"), children: /* @__PURE__ */ jsx12(X2, { "aria-hidden": "true" }) })
+      directory ? /* @__PURE__ */ jsx13(Folder, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx13(File, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx13(DialogTitle, { className: "workspace-properties-title", title: node.name, children: node.name }),
+      /* @__PURE__ */ jsx13(DialogClose, { className: "workspace-properties-close", "aria-label": translate("files.propertiesClose"), children: /* @__PURE__ */ jsx13(X2, { "aria-hidden": "true" }) })
     ] }),
-    /* @__PURE__ */ jsx12("dl", { children: rows.map(([label, value]) => /* @__PURE__ */ jsxs10("div", { children: [
-      /* @__PURE__ */ jsx12("dt", { children: label }),
-      /* @__PURE__ */ jsx12("dd", { children: value })
+    /* @__PURE__ */ jsx13("dl", { children: rows.map(([label, value]) => /* @__PURE__ */ jsxs10("div", { children: [
+      /* @__PURE__ */ jsx13("dt", { children: label }),
+      /* @__PURE__ */ jsx13("dd", { children: value })
     ] }, label)) }),
-    !info?.modifiedAt ? /* @__PURE__ */ jsx12("p", { className: "workspace-properties-note", children: translate("files.propertiesOlderDevice") }) : null
+    !info?.modifiedAt ? /* @__PURE__ */ jsx13("p", { className: "workspace-properties-note", children: translate("files.propertiesOlderDevice") }) : null
   ] }) });
 }
 
 // src/components/graph-workspace/explorer/WorkspaceNodeActions.tsx
-import { Fragment as Fragment5, jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx14, jsxs as jsxs11 } from "react/jsx-runtime";
 function WorkspaceNodeActions({
   node,
   onCopyPath,
@@ -2316,7 +2363,7 @@ function WorkspaceNodeActions({
       onKeyDown: (event) => event.stopPropagation(),
       children: [
         onCopyPath && /* @__PURE__ */ jsxs11(Fragment5, { children: [
-          /* @__PURE__ */ jsx13(
+          /* @__PURE__ */ jsx14(
             "button",
             {
               type: "button",
@@ -2324,10 +2371,10 @@ function WorkspaceNodeActions({
               className: `${actionClass} workspace-node-quick-action`,
               title: translate("files.copyRelativePathFor", { value1: node.name }),
               "aria-label": translate("files.copyRelativePathFor", { value1: node.name }),
-              children: /* @__PURE__ */ jsx13(Copy, { "data-icon": "copy-path", size: 14 })
+              children: /* @__PURE__ */ jsx14(Copy, { "data-icon": "copy-path", size: 14 })
             }
           ),
-          /* @__PURE__ */ jsx13(
+          /* @__PURE__ */ jsx14(
             "button",
             {
               type: "button",
@@ -2335,11 +2382,11 @@ function WorkspaceNodeActions({
               className: `${actionClass} workspace-node-quick-action`,
               title: translate("files.copyAbsolutePathFor", { value1: node.name }),
               "aria-label": translate("files.copyAbsolutePathFor", { value1: node.name }),
-              children: /* @__PURE__ */ jsx13(Copy, { "data-icon": "copy-absolute-path", size: 14 })
+              children: /* @__PURE__ */ jsx14(Copy, { "data-icon": "copy-absolute-path", size: 14 })
             }
           )
         ] }),
-        (onRename || onDelete || onCopyPath || onDownload) && /* @__PURE__ */ jsx13(
+        (onRename || onDelete || onCopyPath || onDownload) && /* @__PURE__ */ jsx14(
           "button",
           {
             ref: trigger,
@@ -2363,7 +2410,7 @@ function WorkspaceNodeActions({
                 }
               );
             },
-            children: /* @__PURE__ */ jsx13(MoreHorizontal, { "data-icon": "more", size: 14 })
+            children: /* @__PURE__ */ jsx14(MoreHorizontal, { "data-icon": "more", size: 14 })
           }
         ),
         menu && createPortal4(
@@ -2398,10 +2445,10 @@ function WorkspaceNodeActions({
                   onDownload(node);
                   close();
                 }, children: [
-                  /* @__PURE__ */ jsx13(Download, { "data-icon": "download", size: 14 }),
+                  /* @__PURE__ */ jsx14(Download, { "data-icon": "download", size: 14 }),
                   translate("files.downloadFile")
                 ] }),
-                onCopyPath && /* @__PURE__ */ jsx13(Fragment5, { children: ["relative", "absolute"].map((kind) => /* @__PURE__ */ jsxs11(
+                onCopyPath && /* @__PURE__ */ jsx14(Fragment5, { children: ["relative", "absolute"].map((kind) => /* @__PURE__ */ jsxs11(
                   "button",
                   {
                     role: "menuitem",
@@ -2417,7 +2464,7 @@ function WorkspaceNodeActions({
                       }, 700);
                     },
                     children: [
-                      copied?.kind === kind ? copied.state === "copied" ? /* @__PURE__ */ jsx13(Check2, { size: 14 }) : /* @__PURE__ */ jsx13(TriangleAlert2, { size: 14 }) : /* @__PURE__ */ jsx13(Copy, { "data-icon": kind === "relative" ? "copy-path" : "copy-absolute-path", size: 14 }),
+                      copied?.kind === kind ? copied.state === "copied" ? /* @__PURE__ */ jsx14(Check2, { size: 14 }) : /* @__PURE__ */ jsx14(TriangleAlert2, { size: 14 }) : /* @__PURE__ */ jsx14(Copy, { "data-icon": kind === "relative" ? "copy-path" : "copy-absolute-path", size: 14 }),
                       copied?.kind === kind ? translate(copied.state === "copied" ? "common.copied" : "common.copyFailed") : translate(kind === "relative" ? "files.copyRelativePath" : "files.copyAbsolutePath")
                     ]
                   },
@@ -2435,13 +2482,13 @@ function WorkspaceNodeActions({
                       setMenu(null);
                     },
                     children: [
-                      /* @__PURE__ */ jsx13(Pencil, { "data-icon": "rename", size: 14 }),
+                      /* @__PURE__ */ jsx14(Pencil, { "data-icon": "rename", size: 14 }),
                       " ",
                       translate("files.rename_d3f4cb")
                     ]
                   }
                 ),
-                onDelete && /* @__PURE__ */ jsx13("div", { role: "separator", className: "workspace-node-menu-separator" }),
+                onDelete && /* @__PURE__ */ jsx14("div", { role: "separator", className: "workspace-node-menu-separator" }),
                 onDelete && /* @__PURE__ */ jsxs11(
                   "button",
                   {
@@ -2454,18 +2501,18 @@ function WorkspaceNodeActions({
                       setMenu(null);
                     },
                     children: [
-                      /* @__PURE__ */ jsx13(Trash2, { "data-icon": "delete", size: 14 }),
+                      /* @__PURE__ */ jsx14(Trash2, { "data-icon": "delete", size: 14 }),
                       " ",
                       translate("files.delete")
                     ]
                   }
                 ),
-                /* @__PURE__ */ jsx13("div", { role: "separator", className: "workspace-node-menu-separator" }),
+                /* @__PURE__ */ jsx14("div", { role: "separator", className: "workspace-node-menu-separator" }),
                 /* @__PURE__ */ jsxs11("button", { role: "menuitem", type: "button", onClick: () => {
                   setDialog("properties");
                   setMenu(null);
                 }, children: [
-                  /* @__PURE__ */ jsx13(Info, { "data-icon": "properties", size: 14 }),
+                  /* @__PURE__ */ jsx14(Info, { "data-icon": "properties", size: 14 }),
                   translate("files.propertiesMenu")
                 ] })
               ]
@@ -2473,13 +2520,13 @@ function WorkspaceNodeActions({
           ),
           document.body
         ),
-        /* @__PURE__ */ jsx13(WorkspaceNodeProperties, { node, open: dialog === "properties", onOpenChange: (next) => {
+        /* @__PURE__ */ jsx14(WorkspaceNodeProperties, { node, open: dialog === "properties", onOpenChange: (next) => {
           if (!next) {
             setDialog(null);
             trigger.current?.focus();
           }
         } }),
-        /* @__PURE__ */ jsx13(
+        /* @__PURE__ */ jsx14(
           RenameDialog,
           {
             open: dialog === "rename",
@@ -2493,7 +2540,7 @@ function WorkspaceNodeActions({
             error
           }
         ),
-        /* @__PURE__ */ jsx13(
+        /* @__PURE__ */ jsx14(
           ConfirmDialog,
           {
             open: dialog === "delete",
@@ -2513,7 +2560,7 @@ function WorkspaceNodeActions({
 // src/components/graph-workspace/explorer/ExplorerNameBubble.tsx
 import { useCallback as useCallback2, useEffect as useEffect7, useRef as useRef10, useState as useState10 } from "react";
 import { createPortal as createPortal5 } from "react-dom";
-import { jsx as jsx14 } from "react/jsx-runtime";
+import { jsx as jsx15 } from "react/jsx-runtime";
 var HOVER_DELAY_MS = 400;
 var PRESS_DELAY_MS = 400;
 var MOVE_SLOP_PX = 10;
@@ -2625,7 +2672,7 @@ function useExplorerNameBubble(name) {
     }
   };
   const bubble = place ? createPortal5(
-    /* @__PURE__ */ jsx14(
+    /* @__PURE__ */ jsx15(
       "div",
       {
         role: "tooltip",
@@ -2698,17 +2745,17 @@ function linkedDirectoryNodes(files) {
 }
 
 // src/components/graph-workspace/explorer/WorkspaceExplorerRow.tsx
-import { jsx as jsx15, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 function iconForNode(node, expanded) {
   if (node.kind === "directory") {
-    return expanded ? /* @__PURE__ */ jsx15(FolderOpen, { "data-icon": "folder-open", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" }) : /* @__PURE__ */ jsx15(Folder2, { "data-icon": "folder", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" });
+    return expanded ? /* @__PURE__ */ jsx16(FolderOpen, { "data-icon": "folder-open", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" }) : /* @__PURE__ */ jsx16(Folder2, { "data-icon": "folder", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" });
   }
   const extension = extensionOf(node.name);
   if (extension === "zip") {
-    return /* @__PURE__ */ jsx15(FileArchive, { "data-icon": "archive", className: "workspace-node-icon is-archive h-4 w-4 text-amber-600" });
+    return /* @__PURE__ */ jsx16(FileArchive, { "data-icon": "archive", className: "workspace-node-icon is-archive h-4 w-4 text-amber-600" });
   }
   if (node.kind === "file" && ["png", "jpg", "jpeg", "gif", "webp", "svg"].includes(extension)) {
-    return /* @__PURE__ */ jsx15(FileImage, { "data-icon": "image", className: "workspace-node-icon is-image h-4 w-4 text-sky-500" });
+    return /* @__PURE__ */ jsx16(FileImage, { "data-icon": "image", className: "workspace-node-icon is-image h-4 w-4 text-sky-500" });
   }
   if (node.kind === "artifact" || [
     "xyz",
@@ -2725,9 +2772,9 @@ function iconForNode(node, expanded) {
     "yml",
     "py"
   ].includes(extension)) {
-    return /* @__PURE__ */ jsx15(FileCode2, { "data-icon": "code", className: "workspace-node-icon is-code h-4 w-4 text-emerald-600" });
+    return /* @__PURE__ */ jsx16(FileCode2, { "data-icon": "code", className: "workspace-node-icon is-code h-4 w-4 text-emerald-600" });
   }
-  return /* @__PURE__ */ jsx15(File2, { "data-icon": "file", className: "workspace-node-icon is-file h-4 w-4 text-slate-400 dark:text-slate-500" });
+  return /* @__PURE__ */ jsx16(File2, { "data-icon": "file", className: "workspace-node-icon is-file h-4 w-4 text-slate-400 dark:text-slate-500" });
 }
 function workspaceFileIcon(name) {
   return iconForNode({ id: name, name, path: name, kind: "file", children: [] }, false);
@@ -2744,6 +2791,8 @@ function WorkspaceExplorerRow({
   focused,
   loading: loading2,
   error,
+  change,
+  changesInside = 0,
   rowRef,
   onFocus,
   onKeyDown,
@@ -2769,12 +2818,13 @@ function WorkspaceExplorerRow({
   const expanded = Boolean(row.expanded);
   const paddingLeft = `${row.depth * 0.5 + 0.5}rem`;
   const displayName = row.compactPathSegments?.join("/") ?? node.name;
+  const changeLabel = change ? translate(`files.change.${change}`) : changesInside ? translate("files.changesInside", { count: changesInside }) : "";
   return /* @__PURE__ */ jsxs12(
     "div",
     {
       ref: rowRef,
       role: "treeitem",
-      "aria-label": displayName,
+      "aria-label": changeLabel ? `${displayName}, ${changeLabel}` : displayName,
       "aria-level": row.depth + 1,
       "aria-posinset": row.posInSet,
       "aria-setsize": row.setSize,
@@ -2804,12 +2854,12 @@ function WorkspaceExplorerRow({
         if (!isDirectory) onPin?.(node);
       },
       children: [
-        row.depth > 0 ? /* @__PURE__ */ jsx15(
+        row.depth > 0 ? /* @__PURE__ */ jsx16(
           "span",
           {
             className: "thread-graph-tree-indent-guides pointer-events-none absolute inset-y-0 left-0",
             "aria-hidden": "true",
-            children: Array.from({ length: row.depth }, (_, index) => /* @__PURE__ */ jsx15(
+            children: Array.from({ length: row.depth }, (_, index) => /* @__PURE__ */ jsx16(
               "span",
               {
                 className: "absolute inset-y-0 border-l",
@@ -2819,7 +2869,7 @@ function WorkspaceExplorerRow({
             ))
           }
         ) : null,
-        canToggleDirectory ? /* @__PURE__ */ jsx15(
+        canToggleDirectory ? /* @__PURE__ */ jsx16(
           "button",
           {
             type: "button",
@@ -2831,9 +2881,9 @@ function WorkspaceExplorerRow({
                 onToggle(node.path);
               }
             },
-            children: loading2 ? /* @__PURE__ */ jsx15(LoaderCircle, { className: "h-3.5 w-3.5 request-spin text-slate-400 motion-reduce:animate-none" }) : expanded ? /* @__PURE__ */ jsx15(ChevronDown, { className: "h-3.5 w-3.5 text-slate-400" }) : /* @__PURE__ */ jsx15(ChevronRight3, { className: "h-3.5 w-3.5 text-slate-400" })
+            children: loading2 ? /* @__PURE__ */ jsx16(LoaderCircle, { className: "h-3.5 w-3.5 request-spin text-slate-400 motion-reduce:animate-none" }) : expanded ? /* @__PURE__ */ jsx16(ChevronDown, { className: "h-3.5 w-3.5 text-slate-400" }) : /* @__PURE__ */ jsx16(ChevronRight3, { className: "h-3.5 w-3.5 text-slate-400" })
           }
-        ) : /* @__PURE__ */ jsx15("span", { className: "h-7 w-7 shrink-0 sm:h-6 sm:w-6", "aria-hidden": "true" }),
+        ) : /* @__PURE__ */ jsx16("span", { className: "h-7 w-7 shrink-0 sm:h-6 sm:w-6", "aria-hidden": "true" }),
         /* @__PURE__ */ jsxs12(
           "button",
           {
@@ -2845,16 +2895,16 @@ function WorkspaceExplorerRow({
               if (canToggleDirectory && event.detail < 2) onToggle(node.path);
             },
             children: [
-              linkedDirectory ? /* @__PURE__ */ jsx15(FolderSymlink, { "data-icon": "folder-link", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400", "aria-hidden": "true" }) : iconForNode(node, expanded),
+              linkedDirectory ? /* @__PURE__ */ jsx16(FolderSymlink, { "data-icon": "folder-link", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400", "aria-hidden": "true" }) : iconForNode(node, expanded),
               linkedDirectory ? (
                 // Long host paths keep their meaningful tail visible.
-                /* @__PURE__ */ jsx15("span", { className: "workspace-linked-directory-label min-w-0 flex-1", title: `${displayName}
-${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */ jsx15("bdi", { children: displayName }) })
-              ) : /* @__PURE__ */ jsx15("span", { ref: nameBubble.label, className: "explorer-name flex min-w-0 flex-1", ...nameBubble.handlers, children: /* @__PURE__ */ jsx15(MiddleName, { name: displayName, ranges: row.matchRanges }) })
+                /* @__PURE__ */ jsx16("span", { className: "workspace-linked-directory-label min-w-0 flex-1", title: `${displayName}
+${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */ jsx16("bdi", { children: displayName }) })
+              ) : /* @__PURE__ */ jsx16("span", { ref: nameBubble.label, className: "explorer-name flex min-w-0 flex-1", ...nameBubble.handlers, children: /* @__PURE__ */ jsx16(MiddleName, { name: displayName, ranges: row.matchRanges }) })
             ]
           }
         ),
-        isDirectory && error ? /* @__PURE__ */ jsx15(
+        isDirectory && error ? /* @__PURE__ */ jsx16(
           ErrorMark,
           {
             className: "mr-1",
@@ -2864,7 +2914,8 @@ ${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */
             retryLabel: translate("files.retryLoading", { value1: node.name })
           }
         ) : null,
-        !linkedDirectory && node.path ? /* @__PURE__ */ jsx15(
+        change ? /* @__PURE__ */ jsx16("span", { className: "workspace-node-change", title: changeLabel, children: /* @__PURE__ */ jsx16(ChangeLetter, { change }) }) : changesInside ? /* @__PURE__ */ jsx16("span", { className: "workspace-node-change change-dot", title: changeLabel, "aria-hidden": "true" }) : null,
+        !linkedDirectory && node.path ? /* @__PURE__ */ jsx16(
           WorkspaceNodeActions,
           {
             node,
@@ -2881,14 +2932,14 @@ ${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */
 }
 
 // src/components/workbench/FilePanelContext.tsx
-import { createContext as createContext3, useContext as useContext3 } from "react";
-var FilePanelContext = createContext3(null);
-var useFilePanel = () => useContext3(FilePanelContext);
+import { createContext as createContext4, useContext as useContext4 } from "react";
+var FilePanelContext = createContext4(null);
+var useFilePanel = () => useContext4(FilePanelContext);
 
 // src/components/graph-ui/Button.tsx
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
-import { jsx as jsx16 } from "react/jsx-runtime";
+import { jsx as jsx17 } from "react/jsx-runtime";
 var buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
   {
@@ -2922,7 +2973,7 @@ function Button({
   ...props
 }) {
   const Comp = asChild ? Slot : "button";
-  return /* @__PURE__ */ jsx16(
+  return /* @__PURE__ */ jsx17(
     Comp,
     {
       "data-slot": "button",
@@ -2992,6 +3043,12 @@ export {
   DialogDescription,
   linkedParentDirectory,
   linkedDirectoryNodes,
+  CHANGE_LETTER,
+  buildFileChanges,
+  changePath,
+  FileChangesContext,
+  useFileChanges,
+  ChangeLetter,
   workspaceFileIcon,
   WorkspaceExplorerRow,
   FilePanelContext,

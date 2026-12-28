@@ -8,6 +8,7 @@ import type { ComposerQuoteDraft } from './composerUtils';
 import { removeEditorAttachment } from './contentEditablePrompt';
 import { guardPromptRewrites } from './promptRewrite';
 import type { PromptQuote } from './promptQuotes';
+import type { QuoteNote } from '../quotes/quoteNotes';
 import { ComposerQuoteStack } from '../quotes/ComposerQuoteStack';
 import { QuoteFallbackCard } from '../quotes/QuoteReveal';
 import { useQuoteScope } from '../quotes/QuoteScope';
@@ -136,9 +137,20 @@ export function ComposerPromptEditor({
   // Outside a conversation pane there is nowhere to go: the quote's card opens.
   const [cardQuote, setCardQuote] = useState<{ item: ComposerQuoteDraft; from: HTMLElement } | null>(null);
   const annotationFor = (item: ComposerQuoteDraft) => ({
+    id: item.clientId,
     save: (comment: string) => onQuoteComment?.(item.clientId, comment),
     remove: () => onRemoveQuote?.(item.clientId),
   });
+  const noteActions = useRef(annotationFor);
+  noteActions.current = annotationFor;
+  const notes = quotes.map((item): QuoteNote => ({
+    id: item.clientId, n: item.placeholder.match(/\d+/)?.[0] ?? '', quote: item.quote,
+    save: (comment) => noteActions.current(item).save(comment), remove: () => noteActions.current(item).remove(),
+  }));
+  // The diffs beside this composer show the comments on their lines.
+  const noteStore = quoteScope?.notes;
+  useEffect(() => { noteStore?.publish(notes); });
+  useEffect(() => () => noteStore?.publish([]), [noteStore]);
   const revealQuote = (item: ComposerQuoteDraft, from: HTMLElement) => {
     if (!quoteScope) { setCardQuote({ item, from }); return; }
     quoteScope.reveal(item.quote, item.placeholder.match(/\d+/)?.[0] ?? '', from, annotationFor(item));
@@ -164,7 +176,7 @@ export function ComposerPromptEditor({
       className={`${composerPromptRegionClassName} relative w-full`}
     >
       {quotes.length > 0 && onRemoveQuote && onQuoteComment && onClearQuotes ? (
-        <ComposerQuoteStack quotes={quotes} arrivedClientId={arrivedQuote?.clientId ?? null}
+        <ComposerQuoteStack quotes={quotes} notes={notes} menu={quoteScope?.menu} arrivedClientId={arrivedQuote?.clientId ?? null}
           onReveal={revealQuote} onComment={onQuoteComment} onRemove={onRemoveQuote} onClearAll={onClearQuotes} />
       ) : null}
       {arrivedQuote ? <span className="sr-only" role="status">{arrivedQuote.label}</span> : null}

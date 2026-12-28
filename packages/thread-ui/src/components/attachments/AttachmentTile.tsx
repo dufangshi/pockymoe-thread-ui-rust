@@ -129,11 +129,14 @@ export function FloatingCard({ anchor, onClose, children, focusFirst = true, pla
   // The card's first action takes focus, so Tab continues inside it.
   useEffect(() => { if (focusFirst) card.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); }, [focusFirst]);
   useEffect(() => {
+    // A menu opened from the card is drawn beside it: what happens there stays with the menu.
+    const inOwnMenu = (target: EventTarget | null) => Boolean(card.current?.querySelector('[aria-haspopup="menu"][aria-expanded="true"]')) && target instanceof Element && Boolean(target.closest('[role="menu"]'));
     const outside = (event: PointerEvent) => {
+      if (inOwnMenu(event.target)) return;
       if (!card.current?.contains(event.target as Node) && !anchor.contains(event.target as Node)) close.current();
     };
     // A field that owns Esc (a comment being written) cancels itself first.
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !(event.target instanceof Element && event.target.closest('[data-owns-escape]'))) { event.stopPropagation(); close.current(); anchor.focus({ preventScroll: true }); } };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !inOwnMenu(event.target) && !(event.target instanceof Element && event.target.closest('[data-owns-escape]'))) { event.stopPropagation(); close.current(); anchor.focus({ preventScroll: true }); } };
     document.addEventListener('pointerdown', outside, true);
     document.addEventListener('keydown', escape, true);
     return () => {

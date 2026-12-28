@@ -6,6 +6,7 @@ import { setLocale } from '../../i18n';
 import { GraphChatUserMessageBody } from '../graph-chat/GraphChatMessageBody';
 import { composeQuotedPrompt } from '../composer/promptQuotes';
 import { QuoteScopeContext, type QuoteScope } from './QuoteScope';
+import { QuoteNotes } from './quoteNotes';
 
 let root: Root;
 let host: HTMLDivElement;
@@ -22,7 +23,7 @@ it('shows a quoting prompt as its own words with a mark where each quote is, goi
   const quote = { text: 'Use a queue per device.', from: 'assistant' as const, turn: 4, turnId: 't4', itemId: 'm1', comment: 'why?' };
   const text = composeQuotedPrompt('Why [QUOTE 1]?', new Map([['[QUOTE 1]', quote]]));
   const reveal = vi.fn();
-  const scope: QuoteScope = { connect: () => () => {}, insert: () => false, reveal };
+  const scope: QuoteScope = { connect: () => () => {}, insert: () => false, reveal, notes: new QuoteNotes() };
   act(() => root.render(<QuoteScopeContext.Provider value={scope}><GraphChatUserMessageBody text={text} /></QuoteScopeContext.Provider>));
   expect(host.textContent).toBe('Why 1?');
   expect(host.textContent).not.toContain('pockymoe-quotes');

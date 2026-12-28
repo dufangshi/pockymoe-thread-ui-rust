@@ -4657,7 +4657,29 @@ declare const en: {
     readonly "files.editFile": "Edit file";
     readonly "files.showExplorer": "Show Explorer";
     readonly "files.hideEditor": "Hide Editor";
-    readonly "files.preview_f1fbb2": "Preview";
+    readonly "files.editor": "Editor";
+    readonly "files.change.untracked": "new, untracked";
+    readonly "files.change.added": "added";
+    readonly "files.change.modified": "modified";
+    readonly "files.change.deleted": "deleted";
+    readonly "files.change.renamed": "renamed";
+    readonly "files.change.copied": "copied";
+    readonly "files.change.conflicted": "conflicted";
+    readonly "files.change.typeChanged": "type changed";
+    readonly "files.change.changed": "changed";
+    readonly "files.uncommitted": {
+        readonly one: "{{count}} file with uncommitted changes";
+        readonly other: "{{count}} files with uncommitted changes";
+    };
+    readonly "files.changedCount": {
+        readonly one: "{{count}} file";
+        readonly other: "{{count}} files";
+    };
+    readonly "files.openChanges": "Review in the Git panel";
+    readonly "files.changesInside": {
+        readonly one: "{{count}} changed file inside";
+        readonly other: "{{count}} changed files inside";
+    };
     readonly "files.pickALiveMoleculeWorkspaceFileArtifact": "Choose a file to view.";
     readonly "files.loadingFilePreview": "Loading file preview...";
     readonly "files.pyMOLStylePDBCIF": "PyMOL-style (PDB/CIF)";
@@ -5510,6 +5532,14 @@ declare const en: {
     readonly "chat.diagramLoadFailed": "The diagram renderer did not load. This page may be older than the latest update; reload it to fetch the current version.";
     readonly "chat.diagramInvalid": "Mermaid could not read this diagram.";
     readonly "chat.reloadPage": "Reload page";
+    readonly "chat.lineNoteAdd": "Comment on line {{line}}";
+    readonly "chat.lineNoteSave": "Add";
+    readonly "chat.lineNoteQuoted": "Quoted, no comment";
+    readonly "chat.quoteSendToThread": "Send to another thread…";
+    readonly "chat.quoteSendAllToThread": {
+        readonly one: "Send {{count}} to another thread…";
+        readonly other: "Send all {{count}} to another thread…";
+    };
     readonly "chat.quoteDetails": "Quote {{n}}";
     readonly "chat.quoteSelection": "Add to chat";
     readonly "chat.quoteSelectionHint": "Quote the selected text in the prompt";
@@ -6289,6 +6319,7 @@ declare const en: {
         readonly one: "{{count}} more file in the work";
         readonly other: "{{count}} more files in the work";
     };
+    readonly 'chat.logOpenChange': "View in the Git panel";
     readonly 'chat.logShowFiles': "Show changed files";
     readonly "chat.envelopeOpenSender": "Open the sending thread {{id}}";
     readonly "chat.relationSubThread": "Sub-thread";
@@ -15691,7 +15722,29 @@ declare const zhCN: {
     "files.editFile": "编辑文件";
     "files.showExplorer": "显示文件浏览器";
     "files.hideEditor": "隐藏编辑器";
-    "files.preview_f1fbb2": "预览";
+    "files.editor": "编辑器";
+    "files.change.untracked": "新文件，未跟踪";
+    "files.change.added": "已新增";
+    "files.change.modified": "已修改";
+    "files.change.deleted": "已删除";
+    "files.change.renamed": "已重命名";
+    "files.change.copied": "已复制";
+    "files.change.conflicted": "有冲突";
+    "files.change.typeChanged": "类型已变";
+    "files.change.changed": "已改动";
+    "files.uncommitted": {
+        readonly one: "{{count}} 个文件有未提交改动";
+        readonly other: "{{count}} 个文件有未提交改动";
+    };
+    "files.changedCount": {
+        readonly one: "{{count}} 个文件";
+        readonly other: "{{count}} 个文件";
+    };
+    "files.openChanges": "在 Git 面板查看";
+    "files.changesInside": {
+        readonly one: "里面有 {{count}} 个文件改动";
+        readonly other: "里面有 {{count}} 个文件改动";
+    };
     "files.pickALiveMoleculeWorkspaceFileArtifact": "选择一个文件查看。";
     "files.loadingFilePreview": "正在加载文件预览…";
     "files.pyMOLStylePDBCIF": "PyMOL 风格（PDB/CIF）";
@@ -16544,6 +16597,14 @@ declare const zhCN: {
     "chat.diagramLoadFailed": "图表渲染组件没有加载成功。这个页面可能早于最近一次更新，重新加载页面即可获取当前版本。";
     "chat.diagramInvalid": "Mermaid 无法解析这个图表。";
     "chat.reloadPage": "重新加载页面";
+    "chat.lineNoteAdd": "批注第 {{line}} 行";
+    "chat.lineNoteSave": "添加";
+    "chat.lineNoteQuoted": "已引用，没有写批注";
+    "chat.quoteSendToThread": "发到其他线程…";
+    "chat.quoteSendAllToThread": {
+        readonly one: "{{count}} 条发到其他线程…";
+        readonly other: "全部 {{count}} 条发到其他线程…";
+    };
     "chat.quoteDetails": "引用 {{n}}";
     "chat.quoteSelection": "添加到对话";
     "chat.quoteSelectionHint": "把选中的文字作为引用放进输入框";
@@ -17323,6 +17384,7 @@ declare const zhCN: {
         readonly one: "过程中还改了 {{count}} 个文件";
         readonly other: "过程中还改了 {{count}} 个文件";
     };
+    'chat.logOpenChange': "在 Git 面板查看";
     'chat.logShowFiles': "查看改动的文件";
     "chat.envelopeOpenSender": "打开发送方线程 {{id}}";
     "chat.relationSubThread": "子线程";
@@ -23882,7 +23944,29 @@ declare const resources: {
         readonly "files.editFile": "Edit file";
         readonly "files.showExplorer": "Show Explorer";
         readonly "files.hideEditor": "Hide Editor";
-        readonly "files.preview_f1fbb2": "Preview";
+        readonly "files.editor": "Editor";
+        readonly "files.change.untracked": "new, untracked";
+        readonly "files.change.added": "added";
+        readonly "files.change.modified": "modified";
+        readonly "files.change.deleted": "deleted";
+        readonly "files.change.renamed": "renamed";
+        readonly "files.change.copied": "copied";
+        readonly "files.change.conflicted": "conflicted";
+        readonly "files.change.typeChanged": "type changed";
+        readonly "files.change.changed": "changed";
+        readonly "files.uncommitted": {
+            readonly one: "{{count}} file with uncommitted changes";
+            readonly other: "{{count}} files with uncommitted changes";
+        };
+        readonly "files.changedCount": {
+            readonly one: "{{count}} file";
+            readonly other: "{{count}} files";
+        };
+        readonly "files.openChanges": "Review in the Git panel";
+        readonly "files.changesInside": {
+            readonly one: "{{count}} changed file inside";
+            readonly other: "{{count}} changed files inside";
+        };
         readonly "files.pickALiveMoleculeWorkspaceFileArtifact": "Choose a file to view.";
         readonly "files.loadingFilePreview": "Loading file preview...";
         readonly "files.pyMOLStylePDBCIF": "PyMOL-style (PDB/CIF)";
@@ -24735,6 +24819,14 @@ declare const resources: {
         readonly "chat.diagramLoadFailed": "The diagram renderer did not load. This page may be older than the latest update; reload it to fetch the current version.";
         readonly "chat.diagramInvalid": "Mermaid could not read this diagram.";
         readonly "chat.reloadPage": "Reload page";
+        readonly "chat.lineNoteAdd": "Comment on line {{line}}";
+        readonly "chat.lineNoteSave": "Add";
+        readonly "chat.lineNoteQuoted": "Quoted, no comment";
+        readonly "chat.quoteSendToThread": "Send to another thread…";
+        readonly "chat.quoteSendAllToThread": {
+            readonly one: "Send {{count}} to another thread…";
+            readonly other: "Send all {{count}} to another thread…";
+        };
         readonly "chat.quoteDetails": "Quote {{n}}";
         readonly "chat.quoteSelection": "Add to chat";
         readonly "chat.quoteSelectionHint": "Quote the selected text in the prompt";
@@ -25514,6 +25606,7 @@ declare const resources: {
             readonly one: "{{count}} more file in the work";
             readonly other: "{{count}} more files in the work";
         };
+        readonly 'chat.logOpenChange': "View in the Git panel";
         readonly 'chat.logShowFiles': "Show changed files";
         readonly "chat.envelopeOpenSender": "Open the sending thread {{id}}";
         readonly "chat.relationSubThread": "Sub-thread";
@@ -34915,7 +35008,29 @@ declare const resources: {
         "files.editFile": "编辑文件";
         "files.showExplorer": "显示文件浏览器";
         "files.hideEditor": "隐藏编辑器";
-        "files.preview_f1fbb2": "预览";
+        "files.editor": "编辑器";
+        "files.change.untracked": "新文件，未跟踪";
+        "files.change.added": "已新增";
+        "files.change.modified": "已修改";
+        "files.change.deleted": "已删除";
+        "files.change.renamed": "已重命名";
+        "files.change.copied": "已复制";
+        "files.change.conflicted": "有冲突";
+        "files.change.typeChanged": "类型已变";
+        "files.change.changed": "已改动";
+        "files.uncommitted": {
+            readonly one: "{{count}} 个文件有未提交改动";
+            readonly other: "{{count}} 个文件有未提交改动";
+        };
+        "files.changedCount": {
+            readonly one: "{{count}} 个文件";
+            readonly other: "{{count}} 个文件";
+        };
+        "files.openChanges": "在 Git 面板查看";
+        "files.changesInside": {
+            readonly one: "里面有 {{count}} 个文件改动";
+            readonly other: "里面有 {{count}} 个文件改动";
+        };
         "files.pickALiveMoleculeWorkspaceFileArtifact": "选择一个文件查看。";
         "files.loadingFilePreview": "正在加载文件预览…";
         "files.pyMOLStylePDBCIF": "PyMOL 风格（PDB/CIF）";
@@ -35768,6 +35883,14 @@ declare const resources: {
         "chat.diagramLoadFailed": "图表渲染组件没有加载成功。这个页面可能早于最近一次更新，重新加载页面即可获取当前版本。";
         "chat.diagramInvalid": "Mermaid 无法解析这个图表。";
         "chat.reloadPage": "重新加载页面";
+        "chat.lineNoteAdd": "批注第 {{line}} 行";
+        "chat.lineNoteSave": "添加";
+        "chat.lineNoteQuoted": "已引用，没有写批注";
+        "chat.quoteSendToThread": "发到其他线程…";
+        "chat.quoteSendAllToThread": {
+            readonly one: "{{count}} 条发到其他线程…";
+            readonly other: "全部 {{count}} 条发到其他线程…";
+        };
         "chat.quoteDetails": "引用 {{n}}";
         "chat.quoteSelection": "添加到对话";
         "chat.quoteSelectionHint": "把选中的文字作为引用放进输入框";
@@ -36547,6 +36670,7 @@ declare const resources: {
             readonly one: "过程中还改了 {{count}} 个文件";
             readonly other: "过程中还改了 {{count}} 个文件";
         };
+        'chat.logOpenChange': "在 Git 面板查看";
         'chat.logShowFiles': "查看改动的文件";
         "chat.envelopeOpenSender": "打开发送方线程 {{id}}";
         "chat.relationSubThread": "子线程";

@@ -19,6 +19,8 @@ import { WorkspaceNodeActions, type WorkspaceNodeActionProps } from './Workspace
 import { useExplorerNameBubble } from './ExplorerNameBubble';
 import { LINKED_DIRECTORY_ID_PREFIX } from './workspaceLinkedFiles';
 import { MiddleName } from '../../copy/MiddleName';
+import { ChangeLetter } from '../../changes/ChangeLetter';
+import type { FileChange } from '../../changes/fileChanges';
 import { ErrorMark } from '../../copy/ErrorMark';
 
 function iconForNode(node: WorkspaceTreeNode, expanded: boolean) {
@@ -81,6 +83,8 @@ export function WorkspaceExplorerRow({
   focused,
   loading,
   error,
+  change,
+  changesInside = 0,
   rowRef,
   onFocus,
   onKeyDown,
@@ -99,6 +103,10 @@ export function WorkspaceExplorerRow({
   focused: boolean;
   loading: boolean;
   error?: string;
+  /** The file's uncommitted change, in the Git panel's letter and colour. */
+  change?: FileChange | undefined;
+  /** Changed files somewhere inside this folder. */
+  changesInside?: number;
   rowRef?: Ref<HTMLDivElement>;
   onFocus: () => void;
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
@@ -124,12 +132,13 @@ export function WorkspaceExplorerRow({
   const expanded = Boolean(row.expanded);
   const paddingLeft = `${row.depth * 0.5 + 0.5}rem`;
   const displayName = row.compactPathSegments?.join('/') ?? node.name;
+  const changeLabel = change ? translate(`files.change.${change}`) : changesInside ? translate('files.changesInside', { count: changesInside }) : '';
 
   return (
     <div
       ref={rowRef}
       role="treeitem"
-      aria-label={displayName}
+      aria-label={changeLabel ? `${displayName}, ${changeLabel}` : displayName}
       aria-level={row.depth + 1}
       aria-posinset={row.posInSet}
       aria-setsize={row.setSize}
@@ -223,6 +232,11 @@ export function WorkspaceExplorerRow({
           onRetry={onRetry ? () => onRetry(node.path) : undefined}
           retryLabel={translate("files.retryLoading", { value1: node.name })}
         />
+      ) : null}
+      {change ? (
+        <span className="workspace-node-change" title={changeLabel}><ChangeLetter change={change} /></span>
+      ) : changesInside ? (
+        <span className="workspace-node-change change-dot" title={changeLabel} aria-hidden="true" />
       ) : null}
       {!linkedDirectory && node.path ? <WorkspaceNodeActions node={node}
         {...(onDownload ? {onDownload} : {})} {...(onCopyPath ? {onCopyPath} : {})}

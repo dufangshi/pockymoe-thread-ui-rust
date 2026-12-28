@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { setLocale } from '../../i18n';
 import { QuoteMark } from './QuoteReveal';
 import { QuoteScopeContext, type QuoteScope } from './QuoteScope';
+import { QuoteNotes } from './quoteNotes';
 import { QuoteSelectionPill } from './QuoteSelectionPill';
 
 let root: Root;
@@ -43,7 +44,7 @@ function renderPill(scope: Partial<QuoteScope>) {
   const pane = createRef<HTMLElement>();
   (pane as { current: HTMLElement }).current = host;
   const composer = { current: host.querySelector<HTMLElement>('.composer') };
-  const full: QuoteScope = { connect: () => () => {}, insert: () => true, reveal: vi.fn(), ...scope };
+  const full: QuoteScope = { connect: () => () => {}, insert: () => true, reveal: vi.fn(), notes: new QuoteNotes(), ...scope };
   act(() => root.render(
     <QuoteScopeContext.Provider value={full}>
       <QuoteSelectionPill root={pane} composerRef={composer} turnNumber={() => 7} onQuote={onQuote} />

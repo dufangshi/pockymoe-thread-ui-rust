@@ -1,4 +1,4 @@
-export { M as MemoizedThreadGraphWorkspacePanel, f as ThreadGraphWorkspaceFeatures, E as ThreadGraphWorkspacePanel, c as ThreadGraphWorkspacePanelProps, w as WorkspaceTab } from './workspace-panel-DPKcVgvu.js';
+export { Z as MemoizedThreadGraphWorkspacePanel, f as ThreadGraphWorkspaceFeatures, _ as ThreadGraphWorkspacePanel, c as ThreadGraphWorkspacePanelProps, G as WorkspaceTab } from './workspace-panel-DDdiu1dA.js';
 import 'react';
 import '@pockymoe/shared';
 import './plugin-types-Bdu-3UkT.js';

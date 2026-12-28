@@ -26,6 +26,7 @@ import {
 import type { WorkspaceTreeNode } from '../workspaceTree';
 import { WorkspaceExplorerTree } from './WorkspaceExplorerTree';
 import type { WorkspaceNodeActionProps } from './WorkspaceNodeActions';
+import { isGitStore } from './workspaceExplorerProjection';
 import { useMenuKeyboard } from '../../menu/useMenuKeyboard';
 import { ErrorMark } from '../../copy/ErrorMark';
 
@@ -73,6 +74,7 @@ export function WorkspaceExplorerPanel({
   selectedNodeId,
   revealRequestKey,
   tree,
+  rootPath,
   rootError,
 }: {
   canEmptyGarbage?: boolean;
@@ -110,6 +112,8 @@ export function WorkspaceExplorerPanel({
   selectedNodeId: string | null;
   revealRequestKey?: number | undefined;
   tree: WorkspaceTreeNode;
+  /** The listed folder's own path on the device. */
+  rootPath?: string | undefined;
   rootError?: string | null;
 } & WorkspaceNodeActionProps) {
   useI18n();
@@ -117,7 +121,7 @@ export function WorkspaceExplorerPanel({
   const visibleTree = useMemo(
     () => ({
       ...tree,
-      children: tree.children.filter((node) => node.path !== 'live'),
+      children: tree.children.filter((node) => node.path !== 'live' && !isGitStore(node)),
     }),
     [tree],
   );
@@ -367,6 +371,7 @@ export function WorkspaceExplorerPanel({
       ) : (
         <WorkspaceExplorerTree
           tree={visibleTree}
+          rootPath={rootPath}
           expandedPaths={expandedPaths}
           filterMode={filterMode}
           filterQuery={filterQuery}

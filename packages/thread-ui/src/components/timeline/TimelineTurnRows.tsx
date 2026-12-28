@@ -1002,7 +1002,6 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       aria-label={fileParts.map(part => part.text).join(' ')}
       onClick={(event) => { onBeforeMessageResize?.(event.currentTarget); setFilesOpen(value => !value); }}
     >
-      <span className="tlog-sep tlog-files-lead-sep" aria-hidden="true">·</span>
       <ChevronRight className="tlog-files-chev" aria-hidden="true" />
       <span className="tlog-files-full"><Parts parts={fileParts} /></span>
       {/* A phone keeps the line to one row: the edits shrink to "±N" like the other counts. */}

@@ -82,7 +82,13 @@
   .quote-icon-button.is-danger:hover { color: var(--theme-danger, #dc2626); }
 }
 .quote-icon-button:active { background: var(--theme-hover); }
-@media (pointer: coarse) { .quote-icon-button { width: 36px; height: 36px; } .quote-icon-button::after { content: ''; position: absolute; inset: -2px; } }
+@media (pointer: coarse) {
+  .thread-ui-shell .quote-icon-button, .quote-icon-button { width: 36px; height: 36px; }
+  /* A host's menu button has a hit area of its own; one of the two counts. */
+  .quote-icon-button.quote-icon-button::after { content: ''; position: absolute; inset: -2px; width: auto; height: auto; transform: none; }
+  /* Removing stays clear of its neighbours. */
+  .quote-icon-button.is-danger { margin-inline: 8px; }
+}
 .quote-comment-editor { display: grid; gap: 6px; min-width: 0; }
 .thread-ui-shell .quote-comment-editor textarea, .quote-comment-editor textarea {
   box-sizing: border-box; width: 100%; min-height: 32px; max-height: 120px; margin: 0; padding: 6px 9px; resize: none;
@@ -102,7 +108,7 @@
 .quote-text-button.is-primary { border-color: transparent; background: var(--theme-accent-solid, var(--theme-accent)); color: var(--theme-accent-solid-fg, #fff); }
 @media (hover: hover) { .quote-text-button:not(.is-primary):hover { background: var(--theme-hover); } .quote-text-button.is-primary:hover { filter: brightness(1.08); } }
 .quote-text-button:active { filter: brightness(0.94); }
-@media (pointer: coarse) { .quote-text-button { height: 36px; padding: 0 16px; } }
+@media (pointer: coarse) { .quote-text-button { position: relative; height: 36px; padding: 0 16px; } .quote-text-button::after { content: ''; position: absolute; inset: -2px; } }
 
 .quote-card { display: grid; gap: 8px; min-width: 0; padding: 10px; }
 .quote-card-head { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; }
@@ -166,3 +172,51 @@
 .quote-card-note { margin: 10px 10px 0; color: var(--theme-fg-muted); font-size: 12px; }
 .quote-card-comment-editor { padding: 0 10px 10px; }
 ::highlight(pockymoe-quote) { background: color-mix(in srgb, #f5c542 45%, transparent); color: inherit; }
+
+/* Comments on lines of a diff, under their line: the diff scrolls sideways, the
+   comments stay in view and as wide as its box. */
+.tlog-diff { container-type: inline-size; }
+.line-notes {
+  position: sticky; left: 0; display: grid; gap: 4px; box-sizing: border-box; width: 100cqw; padding: 6px 8px;
+  background: var(--theme-panel); font-family: var(--workbench-font, system-ui, sans-serif); white-space: normal;
+}
+.line-note {
+  display: flex; align-items: flex-start; gap: 8px; min-width: 0; max-width: 560px; padding: 4px 4px 4px 8px;
+  border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-surface); color: var(--theme-fg);
+  font-size: 13px; line-height: 1.45; outline: none;
+}
+.line-note:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 1px; }
+.line-note > .quote-stack-n { margin-top: 5px; }
+.line-note > .quote-comment-editor { flex: 1; padding: 4px 4px 4px 0; }
+.line-note-text { flex: 1; min-width: 0; margin: 0; padding: 5px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.line-note-text[data-empty] { color: var(--theme-fg-muted); }
+.line-note-actions { display: inline-flex; flex: none; gap: 2px; }
+.quote-text-button:disabled { opacity: 0.5; }
+
+/* The place a quote points at, for a moment after going to it. */
+[data-quote-flash] { outline: 2px solid var(--theme-accent-solid, var(--theme-accent)) !important; outline-offset: -2px !important; }
+
+/* The conversation's diffs: the "+" on the line under the mouse or in focus, on
+   touch the line's number itself. */
+.thread-diff-line { position: relative; }
+/* Over the line's own color: a removed line stays a removed one. */
+.thread-diff-line[data-quoting] { background-image: linear-gradient(color-mix(in srgb, var(--theme-fg) 9%, transparent) 0 0); }
+.thread-diff-add {
+  position: absolute; top: 0; left: 2px; z-index: 1; display: grid; place-items: center; width: 18px; height: 18px;
+  border: 1px solid var(--theme-border); border-radius: 4px; background: var(--theme-panel); color: var(--theme-fg-soft); opacity: 0;
+}
+.thread-diff-add > svg { width: 12px; height: 12px; }
+.thread-diff-add:focus-visible { opacity: 1; outline: 2px solid var(--theme-accent-solid, var(--theme-accent)); outline-offset: -1px; }
+.thread-diff[data-quoting] .thread-diff-number { cursor: pointer; }
+@media (hover: hover) {
+  .thread-diff-line:hover > .thread-diff-add { opacity: 1; }
+  .thread-diff-add:hover { border-color: transparent; background: var(--theme-accent-solid, var(--theme-accent)); color: var(--theme-accent-solid-fg, #fff); }
+}
+@media (pointer: coarse) {
+  /* The "+" is the line's whole number column, unseen: a finger needs no mark over the number. */
+  .thread-diff-add { inset: 0 auto 0 0; width: 9ch; height: auto; border: 0; background: none; color: transparent; opacity: 1; }
+  .thread-diff[data-quoting] .thread-diff-number { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .thread-diff-line:active > .thread-diff-add { background: color-mix(in oklch, var(--theme-accent-solid) 24%, transparent); }
+  .line-note > .quote-stack-n { margin-top: 9px; }
+  .line-note-text { padding: 9px 0; }
+}

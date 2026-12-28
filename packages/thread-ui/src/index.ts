@@ -248,6 +248,8 @@ export { ThreadOpeningBar, ThreadOpeningSkeleton, ThreadRefreshingBanner, type T
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';
 import './styles/notifications.css';
 import './styles/requests.css';
+import './styles/diff-words.css';
+import './styles/changes.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 
 export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } from './components/RecoverableImage';
@@ -263,6 +265,18 @@ export type { ComposerFileMatch, ComposerFileSearch } from './components/compose
 export type { ComposerBranch } from './components/composer/ComposerBranchLine';
 export { promptHistoryFromTurns } from './components/composer/promptHistory';
 export { clipQuote, composeQuotedPrompt } from './components/composer/promptQuotes';
-export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+export type { InsertQuoteOptions, QuoteAnnotation, QuoteMenu, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+export { flashPlace, notesAtLine, QuoteNotes, useQuoteNotes, type QuoteNote } from './components/quotes/quoteNotes';
+export { LineNote, LineNoteEditor } from './components/quotes/LineNote';
+export { QuoteCommentEditor } from './components/quotes/QuoteCommentEditor';
 export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';
 export { pendingRequestOf } from './components/requests/waitingFor';
+
+export { diffTokenColor, diffWordMarks, markTokens, type DiffLineSide, type MarkedToken, type WordRange } from './components/diff/wordMarks';
+
+export { ChangesButton } from './components/changes/ChangesFigure';
+export { ChangeLetter } from './components/changes/ChangeLetter';
+export {
+  buildFileChanges, CHANGE_LETTER, changePath, FileChangesContext, useFileChanges,
+  type FileChange, type FileChanges, type FileChangesLink, type FileChangesSource,
+} from './components/changes/fileChanges';

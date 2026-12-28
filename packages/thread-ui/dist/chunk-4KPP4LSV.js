@@ -439,12 +439,13 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
     const now = Date.now(), previous = now - typeahead.current.at < 700 ? typeahead.current.text : "";
     const text = (previous + key).toLocaleLowerCase();
     typeahead.current = { text, at: now };
+    const words = (option) => rows.find((row) => String(row.value) === option.dataset.value)?.text ?? option.textContent ?? "";
     const query = [...text].every((char) => char === text[0]) ? text[0] : text;
     const candidates = [...menu.current?.querySelectorAll('[role="option"]:not([disabled])') ?? []];
     const currentIndex = candidates.indexOf(document.activeElement);
     for (let step = query.length > 1 ? 0 : 1; step <= candidates.length; step++) {
       const option = candidates[(Math.max(0, currentIndex) + step) % candidates.length];
-      if (option?.textContent?.trim().toLocaleLowerCase().startsWith(query)) {
+      if (option && words(option).trim().toLocaleLowerCase().startsWith(query)) {
         option.focus();
         option.scrollIntoView?.({ block: "nearest" });
         break;
@@ -495,7 +496,7 @@ function Select({ value, defaultValue, onValueChange, options, children, name, r
           }
         },
         children: [
-          /* @__PURE__ */ jsx2("span", { className: "pm-select-value-label", title: plainText(current?.label ?? placeholder), children: current?.label ?? placeholder ?? (selected || "\u2014") }),
+          /* @__PURE__ */ jsx2("span", { className: "pm-select-value-label", title: current?.text ?? plainText(current?.label ?? placeholder), children: current?.label ?? placeholder ?? (selected || "\u2014") }),
           /* @__PURE__ */ jsx2(ChevronDown, { size: 14, "data-icon": "chevron-down", "aria-hidden": "true" })
         ]
       }
@@ -6445,6 +6446,20 @@ var workbenchEn = {
   "workbench.hasUnsentDraft": "Has an unsent draft",
   "workbench.firstPrompt": "First prompt (optional)",
   "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty",
+  "workbench.moreOptions": "More",
+  "workbench.agentNotInstalled": "Not installed",
+  "workbench.agentSignInFirst": "{{agent}} is not signed in.",
+  "workbench.agentCliMissing": "{{agent}} cannot start yet: {{command}} is not installed on this device.",
+  "workbench.agentAdapterMissing": "{{agent}} still needs its adapter.",
+  "workbench.agentUnreachable": "{{agent}} cannot start right now.",
+  "workbench.agentNoModels": "{{agent}} returned no models. Check its sign-in and settings.",
+  "workbench.agentModelsFailed": "Could not read the models of {{agent}}.",
+  "workbench.noAgentsOnDevice": "This device has no agents yet.",
+  "workbench.askDeviceOwner": "Ask the device's owner.",
+  "workbench.loadingModels": "Loading models\u2026",
+  "workbench.closeNewThreadTitle": "Close the new thread?",
+  "workbench.closeNewThreadBody": "The prompt you wrote will be lost.",
+  "workbench.closeNewThreadConfirm": "Close",
   "workbench.createAndSend": "Create and send",
   "workbench.openingThread": "Opening\u2026",
   "workbench.openingThreadTitle": "Opening {{title}}\u2026",
@@ -11283,7 +11298,7 @@ var chatZhCN = {
   "chat.outlineLoading": "\u6B63\u5728\u52A0\u8F7D\u2026",
   "chat.outlineAdded": "\u63D2\u8BDD",
   "chat.outlineNoText": "\uFF08\u53EA\u6709\u9644\u4EF6\uFF09",
-  "chat.gapTurns": "\u4E2D\u95F4 {{count}} \u8F6E\u672A\u52A0\u8F7D",
+  "chat.gapTurns": { one: "\u4E2D\u95F4 {{count}} \u8F6E\u672A\u52A0\u8F7D", other: "\u4E2D\u95F4 {{count}} \u8F6E\u672A\u52A0\u8F7D" },
   "chat.gapNext": "\u52A0\u8F7D\u63A5\u4E0B\u6765\u7684 {{count}} \u8F6E",
   "chat.gapPrevious": "\u52A0\u8F7D\u524D\u9762\u7684 {{count}} \u8F6E",
   "chat.earlierTurns": "\u66F4\u65E9\u7684 {{count}} \u8F6E",
@@ -14317,6 +14332,20 @@ var workbenchZhCN = {
   "workbench.hasUnsentDraft": "\u6709\u672A\u53D1\u9001\u7684\u8349\u7A3F",
   "workbench.firstPrompt": "\u9996\u6761\u63D0\u793A\u8BCD\uFF08\u53EF\u9009\uFF09",
   "workbench.firstPromptPlaceholder": "\u5199\u4E0B\u7B2C\u4E00\u6761\u63D0\u793A\u8BCD\uFF0C\u521B\u5EFA\u540E\u7ACB\u5373\u53D1\u9001\uFF1B\u4E5F\u53EF\u4EE5\u7559\u7A7A",
+  "workbench.moreOptions": "\u66F4\u591A",
+  "workbench.agentNotInstalled": "\u672A\u5B89\u88C5",
+  "workbench.agentSignInFirst": "{{agent}} \u8FD8\u6CA1\u6709\u767B\u5F55\u3002",
+  "workbench.agentCliMissing": "{{agent}} \u8FD8\u4E0D\u80FD\u7528\uFF1A\u8FD9\u53F0\u8BBE\u5907\u6CA1\u6709\u5B89\u88C5 {{command}}\u3002",
+  "workbench.agentAdapterMissing": "{{agent}} \u8FD8\u9700\u8981\u5B89\u88C5\u9002\u914D\u5668\u3002",
+  "workbench.agentUnreachable": "{{agent}} \u73B0\u5728\u542F\u52A8\u4E0D\u4E86\u3002",
+  "workbench.agentNoModels": "{{agent}} \u6CA1\u6709\u8FD4\u56DE\u53EF\u7528\u7684\u6A21\u578B\uFF0C\u8BF7\u68C0\u67E5\u5B83\u7684\u767B\u5F55\u548C\u8BBE\u7F6E\u3002",
+  "workbench.agentModelsFailed": "\u8BFB\u53D6 {{agent}} \u7684\u6A21\u578B\u5931\u8D25\u3002",
+  "workbench.noAgentsOnDevice": "\u8FD9\u53F0\u8BBE\u5907\u8FD8\u6CA1\u6709\u667A\u80FD\u4F53\u3002",
+  "workbench.askDeviceOwner": "\u8BF7\u8BBE\u5907\u7684\u4E3B\u4EBA\u5904\u7406\u3002",
+  "workbench.loadingModels": "\u6B63\u5728\u8BFB\u53D6\u6A21\u578B\u2026",
+  "workbench.closeNewThreadTitle": "\u5173\u95ED\u65B0\u5EFA\u7EBF\u7A0B\uFF1F",
+  "workbench.closeNewThreadBody": "\u5199\u597D\u7684\u63D0\u793A\u8BCD\u4F1A\u4E22\u5931\u3002",
+  "workbench.closeNewThreadConfirm": "\u5173\u95ED",
   "workbench.createAndSend": "\u521B\u5EFA\u5E76\u53D1\u9001",
   "workbench.openingThread": "\u6B63\u5728\u6253\u5F00\u2026",
   "workbench.openingThreadTitle": "\u6B63\u5728\u6253\u5F00 {{title}}\u2026",

@@ -75,6 +75,8 @@ export {
   type ModelFacts,
   type ModelPickerAgent,
 } from './components/composer/modelPicker/modelPickerLogic';
+export { ModelChip, PermissionChip } from './components/composer/OptionChips';
+export { ComposerSheetWindow, useIsPhone, useTouchKeyboard } from './components/composer/ComposerSheet';
 export { TokenUsageCost, type TokenUsageCostProps } from './components/timeline/TokenUsageCost';
 export {
   ThreadCards,
@@ -250,6 +252,7 @@ export { TurnNotificationButton } from './components/timeline/TurnNotificationBu
 import './styles/notifications.css';
 import './styles/requests.css';
 import './styles/turn-outline.css';
+import './styles/option-chips.css';
 import './styles/thread-glance.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 

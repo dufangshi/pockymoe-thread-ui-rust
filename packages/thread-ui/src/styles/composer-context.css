@@ -366,6 +366,9 @@
   align-items: stretch;
   background: transparent;
 }
+/* Opened from a modal window (ComposerSheetWindow): the top layer, without the
+   browser's own popover box. */
+.thread-context-sheet-layer[popover] { width: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; }
 .thread-context-scrim { position: absolute; inset: 0; background: var(--overlay-scrim, rgb(0 0 0 / 0.45)); backdrop-filter: blur(4px); }
 .thread-context-surface.is-sheet {
   position: relative;

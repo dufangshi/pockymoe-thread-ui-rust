@@ -1,4 +1,4 @@
-import { Check, Eye, Hand, LockOpen } from 'lucide-react';
+import { Check, ChevronDown, Eye, Hand, LockOpen } from 'lucide-react';
 import { translate, useI18n } from '../../i18n';
 import { InputGroupButton } from '../graph-ui/InputGroup';
 import { appliesNextTurn, PERMISSION_LABEL, permissionHint, type PermissionMode } from '../permission/permissionMode';
@@ -7,7 +7,7 @@ import { ComposerMenuSurface } from './ComposerMenuSurface';
 const ICONS = { full: LockOpen, ask: Hand, read: Eye } as const;
 
 /** What the agent may do without asking, and changing it. */
-export function ComposerPermissionMenu({ value, agent, turnRunning = false, open, busy, iconButtonClassName, menuClassName, menuItemClassName, onToggle, onClose, onChange }: {
+export function ComposerPermissionMenu({ value, agent, turnRunning = false, open, busy, iconButtonClassName, menuClassName, menuItemClassName, showValue = false, onToggle, onClose, onChange }: {
   value: PermissionMode;
   /** The thread's agent: what "ask first" covers differs per agent. */
   agent: string | null | undefined;
@@ -17,6 +17,8 @@ export function ComposerPermissionMenu({ value, agent, turnRunning = false, open
   iconButtonClassName: string;
   menuClassName: string;
   menuItemClassName: string;
+  /** A form's button writes the mode beside the lock; the composer's key is the lock alone. */
+  showValue?: boolean;
   onToggle: () => void;
   onClose: () => void;
   onChange: (mode: PermissionMode) => void;
@@ -29,9 +31,10 @@ export function ComposerPermissionMenu({ value, agent, turnRunning = false, open
   return (
     <div className="relative">
       <InputGroupButton type="button" variant="ghost" size="icon-xs" data-composer-menu-trigger="true" data-permission={value}
-        aria-label={name} title={name} aria-haspopup="menu" aria-expanded={open} onClick={onToggle}
-        className={`${iconButtonClassName} h-9 w-9 rounded-full sm:h-8 sm:w-8`}>
+        aria-label={name} title={name} aria-haspopup="menu" aria-expanded={open} disabled={showValue && busy} onClick={onToggle}
+        className={showValue ? iconButtonClassName : `${iconButtonClassName} h-9 w-9 rounded-full sm:h-8 sm:w-8`}>
         <Icon data-icon="permission" aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+        {showValue ? <><span>{translate(PERMISSION_LABEL[value])}</span><ChevronDown data-icon="chevron-down" aria-hidden="true" /></> : null}
       </InputGroupButton>
       {open ? (
         <ComposerMenuSurface align="start" menu={{ onClose }} aria-label={translate('chat.permission')}

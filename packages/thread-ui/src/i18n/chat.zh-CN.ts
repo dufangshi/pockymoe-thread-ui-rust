@@ -854,7 +854,7 @@ export const chatZhCN = {
   "chat.outlineLoading": "正在加载…",
   "chat.outlineAdded": "插话",
   "chat.outlineNoText": "（只有附件）",
-  "chat.gapTurns": "中间 {{count}} 轮未加载",
+  "chat.gapTurns": { one: "中间 {{count}} 轮未加载", other: "中间 {{count}} 轮未加载" },
   "chat.gapNext": "加载接下来的 {{count}} 轮",
   "chat.gapPrevious": "加载前面的 {{count}} 轮",
   "chat.earlierTurns": "更早的 {{count}} 轮",

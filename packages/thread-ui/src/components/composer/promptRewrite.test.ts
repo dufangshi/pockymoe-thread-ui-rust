@@ -2,6 +2,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { restoreEditorSelection, serializeEditorPrompt, snapshotEditorSelection } from './contentEditablePrompt';
 import { guardPromptRewrites } from './promptRewrite';
+import { clearInputTrace, inputTraceReport } from './inputTrace';
 
 afterEach(() => document.body.replaceChildren());
 
@@ -75,12 +76,11 @@ it.each(['[QUOTE 1]', '[PHOTO x.png]', '[FILE a.txt]', ''])('contains overlappin
   expect(snapshotEditorSelection(editor)?.start).toBe(start + '开头开头，修改后'.length);
 });
 
-function overlappingDictation() {
+function overlappingDictation(first = '新输入区有个问题', pending = '。有时文字会重复。请看看', lead = '') {
   const controls = setup('上文', '[QUOTE 1]', '后文');
   const { key, insert, erase, start, text } = controls;
-  const prefix = text().slice(0, start);
-  const first = '新输入区有个问题';
-  const pending = '。有时文字会重复。请看看';
+  const prefix = text().slice(0, start) + lead;
+  if (lead) insert(lead);
   insert(first);
   key(pending);
   key('Backspace');
@@ -90,6 +90,68 @@ function overlappingDictation() {
   key('Backspace', 'keyup');
   return { ...controls, first, pending, prefix };
 }
+
+it.each([
+  ['。自动去做那个review', '，自动去做 review。'],
+  ['，自动去做review', '，自动去做 review。'],
+  ['，自动去做审核', '，自动去做审核。'],
+])('reconciles a rewrite of just the last clause: %s', (candidate, polished) => {
+  const { key, insert, editor, text, first, prefix } = overlappingDictation('自动审批就是调一个小模型', candidate, '是不是应当把它也加上啊？');
+  const final = first + polished;
+  key(final);
+  insert(first);
+  expect(text()).toBe(prefix + candidate + first + '后文');
+  insert(polished);
+  expect(text()).toBe(prefix + final + '后文');
+  expect(snapshotEditorSelection(editor)?.start).toBe(prefix.length + final.length);
+});
+
+it.each(['，不要自动去做review', '，自动去做review2', '，自动去做re view'])('keeps meaningful differences in an interim clause: %s', candidate => {
+  const { key, insert, text, first, prefix } = overlappingDictation('调用一个小模型', candidate, '前一句。');
+  const final = first + '，自动去做 review。';
+  key(final);
+  insert(final);
+  expect(text()).toBe(prefix + candidate + final + '后文');
+});
+
+it('does not infer a keyboard commit from a second insertText alone', () => {
+  const { insert, text, first, prefix, pending } = overlappingDictation();
+  insert(first + pending);
+  expect(text()).toBe(prefix + pending + first + pending + '后文');
+});
+
+it('handles the final key arriving before the interim input, without logging either phrase', () => {
+  const { key, insert, erase, text } = setup('上文');
+  const pending = '，候选词';
+  const final = '需要保留，候选词。';
+  sessionStorage.setItem('pockymoe-input-trace', '1');
+  try {
+    insert('前一句。需要保留');
+    key(pending);
+    key('Backspace');
+    for (let count = 0; count < 4; count++) erase(1);
+    key('Backspace', 'keyup');
+    key(final);
+    insert(pending);
+    key(pending, 'keyup');
+    insert(final);
+    expect(text()).toBe('上文前一句。' + final);
+    expect(inputTraceReport()).toContain('rewrite-commit');
+    expect(inputTraceReport()).not.toMatch(/上文|需要保留|候选词/);
+  } finally {
+    sessionStorage.removeItem('pockymoe-input-trace');
+    clearInputTrace();
+  }
+});
+
+it('abandons the rewrite if the text after the caret changed', () => {
+  const { key, insert, text, first, prefix, pending, editor } = overlappingDictation();
+  const final = first + pending;
+  key(final);
+  editor.append('更新');
+  insert(final);
+  expect(text()).toBe(prefix + pending + final + '后文更新');
+});
 
 it('waits for the entire multiline keyboard commit before removing the interim candidate', () => {
   const { key, insert, paragraph, editor, start, text, first, pending, prefix } = overlappingDictation();

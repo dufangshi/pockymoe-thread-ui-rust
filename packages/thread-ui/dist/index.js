@@ -16110,9 +16110,21 @@ import { AlertTriangle as AlertTriangle2, X as X7 } from "lucide-react";
 // src/components/composer/promptRewrite.ts
 var DELETE_BATCH_GAP_MS = 100;
 var REPLACEMENT_WINDOW_MS = 1e3;
-function matchesDictationCommit(expected, key) {
+function normalizeClause(text) {
+  return text.replace(/^[。，,]/, "").replace(/([\p{Script=Han}]) +(?=[a-zA-Z])/gu, "$1").replace(/([a-zA-Z]) +(?=\p{Script=Han})/gu, "$1");
+}
+function matchesDictationCommit(removed, pending, key) {
   const joined = key.replace(/\n/g, "");
-  return joined === expected || /[。！？.!?]$/.test(joined) && joined.slice(0, -1) === expected;
+  if (!joined.startsWith(removed)) return false;
+  const rest = joined.slice(removed.length);
+  const clause = rest.replace(/[。！？.!?]$/, "");
+  if (rest === pending || clause === pending) return true;
+  const before = normalizeClause(pending);
+  const after = normalizeClause(clause);
+  if (after.length < 4) return false;
+  if (before === after) return true;
+  const filler = /^(.{2,}?)(?:那个|嗯|呃)(.{2,})$/u.exec(before);
+  return !!filler && filler[1] + filler[2] === after;
 }
 function caret(editor) {
   const selection = snapshotEditorSelection(editor);
@@ -16156,22 +16168,32 @@ function guardPromptRewrites(editor) {
     }
     if (event.key === "Backspace") {
       const offset = pendingKey ? caret(editor) : null;
-      overlap = offset === null ? null : { pending: pendingKey, prefix: serializeEditorPrompt(editor).slice(0, offset) };
-      if (offset !== null) rememberBoundary(offset, event.timeStamp);
+      overlap = null;
+      if (offset !== null) {
+        const prompt = serializeEditorPrompt(editor);
+        overlap = { pending: pendingKey, prefix: prompt.slice(0, offset), suffix: prompt.slice(offset), offset, time: event.timeStamp };
+        rememberBoundary(offset, event.timeStamp);
+        traceInput(editor, "rewrite-overlap", `pending=${pendingKey.length}`);
+      }
       pendingKey = "";
       replay = null;
     } else {
       pendingKey = event.key.length > 1 && !/^(Shift|Alt|Enter|CapsLock|Process|Unidentified|Dead)$/.test(event.key) ? event.key : "";
-      if (replay) {
-        const key = pendingKey.replace(/\r\n?/g, "\n");
-        if (replay.received || !matchesDictationCommit(replay.text, key)) replay = null;
-        else replay.text = key;
-      }
+      if (replay) acceptCommitKey();
     }
   }
+  function acceptCommitKey() {
+    if (!replay) return;
+    const key = pendingKey.replace(/\r\n?/g, "\n");
+    if (replay.text || !matchesDictationCommit(replay.removed, replay.previous, key)) {
+      traceInput(editor, "rewrite-skip", `key=${key.length}`);
+      replay = null;
+    } else replay.text = key;
+  }
   function keyup(event) {
-    if (event.key === "Backspace") boundary = overlap = null;
-    if (replay?.received) replay = null;
+    if (event.key === "Backspace") boundary = null;
+    if (event.key === overlap?.pending) overlap = null;
+    if (replay?.received && event.key === replay.text) replay = null;
     if (event.key === pendingKey) pendingKey = "";
   }
   function beforeInput(event) {
@@ -16179,6 +16201,7 @@ function guardPromptRewrites(editor) {
     if (event.inputType === "insertText") {
       if (origin === null) origin = caret(editor);
     } else if (event.inputType === "deleteContentBackward") {
+      if (overlap && caret(editor) !== overlap.offset) overlap = null;
       if (!boundary) {
         const target = event.getTargetRanges?.()[0];
         if (!target || !editor.contains(target.startContainer) || !editor.contains(target.endContainer)) return;
@@ -16213,6 +16236,10 @@ function guardPromptRewrites(editor) {
       return;
     }
     boundary = null;
+    if (overlap) {
+      if (offset === null || offset >= overlap.offset || time2 - overlap.time >= REPLACEMENT_WINDOW_MS) overlap = null;
+      else overlap.offset = offset;
+    }
     if (offset !== null) rememberBoundary(offset, time2);
   }
   function insertion(data, time2) {
@@ -16225,29 +16252,32 @@ function guardPromptRewrites(editor) {
         return;
       }
       const committed = echo.prefix + echo.previous + echo.text;
-      if (caret(editor) === committed.length && serializeEditorPrompt(editor).startsWith(committed)) {
+      if (caret(editor) === committed.length && serializeEditorPrompt(editor) === committed + echo.suffix) {
         deleteRange(editor, echo.prefix.length, echo.prefix.length + echo.previous.length);
         const offset = echo.prefix.length + echo.text.length;
         restoreEditorSelection(editor, { start: offset, end: offset });
-      }
-    }
-    if (overlap && boundary && data === overlap.pending) {
-      const start = boundary.offset;
+        traceInput(editor, "rewrite-commit", `replaced=${echo.previous.length}:final=${echo.text.length}`);
+      } else traceInput(editor, "rewrite-skip", "position");
+    } else if (echo) traceInput(editor, "rewrite-skip", time2 - echo.time >= REPLACEMENT_WINDOW_MS ? "timeout" : "input");
+    if (overlap && time2 - overlap.time < REPLACEMENT_WINDOW_MS && data === overlap.pending) {
+      const { offset: start, suffix } = overlap;
       const removed = overlap.prefix.slice(start);
       const prefix = overlap.prefix.slice(0, start);
-      if (removed && caret(editor) === start + data.length && serializeEditorPrompt(editor).startsWith(prefix + data)) {
-        replay = { text: removed + data, prefix, previous: data, time: time2, received: 0 };
+      if (removed && caret(editor) === start + data.length && serializeEditorPrompt(editor) === prefix + data + suffix) {
+        replay = { removed, text: "", prefix, suffix, previous: data, time: time2, received: 0 };
+        traceInput(editor, "rewrite-candidate", `deleted=${removed.length}`);
+        if (pendingKey) acceptCommitKey();
       }
     }
   }
   function input(event) {
     const { inputType, data, isComposing } = event;
     if (isComposing) return reset();
-    pendingKey = "";
     if (inputType === "deleteContentBackward") return deletion(event.timeStamp);
     if (inputType === "insertText" && data) insertion(data, event.timeStamp);
     else if (replay && (inputType === "insertParagraph" || inputType === "insertLineBreak")) insertion("\n", event.timeStamp);
     else replay = null;
+    pendingKey = "";
     boundary = overlap = null;
   }
   const controller = new AbortController();

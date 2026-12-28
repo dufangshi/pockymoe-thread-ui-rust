@@ -293,6 +293,19 @@ export function ContextStats({ data, inspectionOff = false, openSettings }: {
   useI18n();
   const stats = useMemo(() => contextStatistics(data), [data]);
   const time = stats.modelMs + stats.otherMs;
+  const breakdownOff = inspectionOff ? (
+    <div className="thread-context-note" data-context-note="disabled">
+      <span>{translate('chat.contextCumulativeOff')}</span>
+      {openSettings ? <button type="button" className="thread-context-link" onClick={openSettings}>{translate('chat.contextOpenSettings')}</button> : null}
+    </div>
+  ) : null;
+  // Nothing was asked of the model yet: no zeros, only when the figures begin.
+  if (!stats.inputTokens && !stats.outputTokens && !stats.cumulativeTotal && time <= 0) {
+    return <>
+      <p className="thread-context-note" data-context-note="empty">{translate('chat.contextTrendEmpty')}</p>
+      {breakdownOff}
+    </>;
+  }
   return (
     <section className="thread-context-stats" aria-label={translate('chat.contextTabStats')}>
       <div className="thread-context-stat">
@@ -335,12 +348,7 @@ export function ContextStats({ data, inspectionOff = false, openSettings }: {
           <p className="thread-context-footnote">{translate('chat.contextCumulativeNote', { steps: stats.cumulativeSteps, total: formatContextTokens(stats.cumulativeTotal) })}</p>
         </div>
       ) : (
-        inspectionOff ? (
-          <div className="thread-context-note" data-context-note="disabled">
-            <span>{translate('chat.contextCumulativeOff')}</span>
-            {openSettings ? <button type="button" className="thread-context-link" onClick={openSettings}>{translate('chat.contextOpenSettings')}</button> : null}
-          </div>
-        ) : <p className="thread-context-note">{translate('chat.contextCumulativeEmpty')}</p>
+        breakdownOff ?? <p className="thread-context-note">{translate('chat.contextCumulativeEmpty')}</p>
       )}
       {time > 0 ? (
         <div className="thread-context-stat">

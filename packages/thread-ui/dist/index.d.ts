@@ -324,6 +324,8 @@ interface ThreadContextInspector {
     loadSteps?: (() => Promise<ThreadContextStepsDto | null>) | undefined;
     /** Opens the setting that turns the analysis on; absent where it cannot be reached. */
     openSettings?: (() => void) | undefined;
+    /** Opens where this device's Supervisor is updated; only for who administers it. */
+    openUpdate?: (() => void) | undefined;
 }
 
 /** An agent the model picker can show: its id on the device and its name. */

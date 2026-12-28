@@ -766,7 +766,7 @@ export const settingsEn = {
   "settings.deviceSettingsTitle": "Device settings",
   "settings.deviceSettingsLink": "Device settings · {{device}}",
   "settings.openDevicePage": "Open device page",
-  "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.",
+  "settings.windowDescriptionRelay": "Preferences, notifications and plugins.",
   "settings.outsideAgents.title": "Outside agents",
   "settings.outsideAgents.allow": "Allow",
   "settings.outsideAgents.deny": "Deny",

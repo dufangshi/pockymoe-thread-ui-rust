@@ -228,7 +228,9 @@ describe('ComposerContextControl', () => {
     await render({ inspector: null, contextUsage: null });
     expect(meter().getAttribute('data-empty')).toBe('true');
     await openPanel();
-    expect(document.querySelector('.thread-context-amount')?.textContent).toBe('No usage reported yet');
+    expect(note()?.textContent).toBe('No usage yet. After a message, the model reports how much it read.');
+    // The sentence stands alone: no dash for a figure that does not exist.
+    expect(document.querySelector('.thread-context-percent')).toBeNull();
   });
 
   it('says a read failed, offers a retry and keeps the last result', async () => {
@@ -293,12 +295,27 @@ describe('context views', () => {
   });
 
   it('says the device needs an update when its Supervisor keeps no record', async () => {
-    await render({ inspector: { load: async () => available(claudeSummary), loadSteps: async () => null } });
+    const openUpdate = vi.fn();
+    await render({ inspector: { load: async () => available(claudeSummary), loadSteps: async () => null, openUpdate } });
     await act(async () => { meter().click(); });
     await act(async () => { tab('Trend').click(); });
     await settle();
-    expect(document.querySelector('[data-context-note="unsupported"]')?.textContent).toContain('Update it in Settings');
+    expect(document.querySelector('[data-context-note="unsupported"]')?.textContent).toContain('does not record requests yet');
     expect(document.querySelector('.thread-context-column')).toBeNull();
+    act(() => button('Update')!.click());
+    expect(openUpdate).toHaveBeenCalledTimes(1);
+  });
+
+  it('says when the figures begin instead of zeros in a thread without requests', async () => {
+    const totals = Object.fromEntries(Object.keys(record.totals).map((key) => [key, 0])) as typeof record.totals;
+    await render({ contextUsage: null, inspector: { load: async () => available(claudeSummary), loadSteps: async () => ({ turnCount: 0, totals, steps: [] }) } });
+    await act(async () => { meter().click(); });
+    for (const view of ['Trend', 'Statistics']) {
+      await act(async () => { tab(view).click(); });
+      await settle();
+      expect(document.querySelector('.thread-context-note')?.textContent).toContain('Nothing recorded yet');
+      expect(document.querySelector('.thread-context-facts')).toBeNull();
+    }
   });
 
   it('draws one bar per request or per turn, and lists the selected one with what changed', async () => {

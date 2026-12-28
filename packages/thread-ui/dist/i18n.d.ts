@@ -88,7 +88,7 @@ declare const en: {
         readonly other: "{{count}} devices are running older versions and are not included";
     };
     readonly "desktopDevices.systemGenerated": "System generated";
-    readonly "desktopDevices.noDeviceModels": "This device has no model breakdown";
+    readonly "desktopDevices.noDeviceModels": "This device has only a running total, no model breakdown: it is offline, or its Supervisor is too old.";
     readonly "desktopDevices.fullModelName": "Full model name";
     readonly "desktopDevices.model": "Model";
     readonly "desktopDevices.usageMissingDevices": {
@@ -96,9 +96,22 @@ declare const en: {
         readonly other: "{{count}} devices have no statistics for this range";
     };
     readonly "desktopDevices.usageMissingHint": "They are offline, or their Supervisor is too old to count usage by time. They appear here once updated.";
-    readonly "desktopDevices.usageNeedsUpdate": "Your Supervisors are too old to count usage by time. It appears here once they are updated";
+    readonly "desktopDevices.usageNeedsUpdate": "No usage can be read: the devices are offline, or their Supervisor is too old to count usage by time.";
+    readonly "desktopDevices.usageEmptyRange": "No turns ran in this time.";
+    readonly "desktopDevices.usageEmptyEver": "No turns yet. Each one’s usage is counted here.";
+    readonly "desktopDevices.usageEmptyOrigin": "No turns started by “{{origin}}” in this time.";
+    readonly "desktopDevices.usageOffline": {
+        readonly one: "The device is offline. Its usage can be read once it is back.";
+        readonly other: "The devices are offline. Their usage can be read once they are back.";
+    };
+    readonly "desktopDevices.usageNoPrices": "None of the models used has a price, so there is no cost.";
+    readonly "desktopDevices.setPrices": "Set model prices";
+    readonly "desktopDevices.usageNoTokens": "These turns reported no token usage.";
+    readonly "desktopDevices.usageNoRows": {
+        readonly one: "{{count}} turn has no recorded {{group}}.";
+        readonly other: "{{count}} turns have no recorded {{group}}.";
+    };
     readonly "desktopDevices.usageShowAll": "Show all time";
-    readonly "desktopDevices.usageNoneInRange": "No usage in this range";
     readonly "desktopDevices.usagePrevious": "Previous page";
     readonly "desktopDevices.usageNext": "Next page";
     readonly "desktopDevices.usagePage": "{{page}} / {{pages}}";
@@ -112,7 +125,6 @@ declare const en: {
     readonly "desktopDevices.originUnavailable": "This runtime does not break usage down by origin.";
     readonly "desktopDevices.usagePartial": "Some devices provide partial or cached data. Runtime activity has lifetime usage only; it is included only in All time.";
     readonly "desktopDevices.usageBreakdown": "Input (including cache) {{input}} · cache read {{read}} · cache write {{write}} · output {{output}} · reasoning {{reasoning}}";
-    readonly "desktopDevices.noUsage": "No recorded usage in this range";
     readonly "desktopDevices.turnOrigins": "Owner {{owner}} · guest {{guest}} · agent {{agent}} · automation {{automation}} · unknown {{unknown}}";
     readonly "desktopDevices.usageDefinition": "Default turns include every origin. A turn can touch several models; model row counts can overlap. Token totals include cache use; reasoning is part of output. Costs sum known model prices. Undated turns are included in All time totals, without a daily bucket.";
     readonly "desktopDevices.workspaceUsage": "Workspace usage";
@@ -197,7 +209,7 @@ declare const en: {
     readonly "desktopDevices.usageMetric": "Usage metric";
     readonly "desktopDevices.tokens": "Tokens";
     readonly "desktopDevices.cost": "Cost";
-    readonly "desktopDevices.noRangeUsage": "No usage data in this range";
+    readonly "desktopDevices.usageNoTimes": "These turns have no recorded time.";
     readonly "desktopDevices.hourlyUnavailable": "Some devices do not report hourly usage. Select another device to view it.";
     readonly "desktopDevices.models": "Model distribution";
     readonly "desktopDevices.byTurns": "By turns";
@@ -264,7 +276,6 @@ declare const en: {
     readonly "desktopDevices.updating": "Updating";
     readonly "desktopDevices.readingPendingDevices": "Reading {{devices}}…";
     readonly "desktopDevices.cachedUpdatingNote": "Showing cached data while fresh answers load.";
-    readonly "desktopDevices.emptyRangeHint": "Try another time range, or run a turn on an online device.";
     readonly "desktopDevices.equivalentCost": "Equivalent cost";
     readonly "desktopDevices.succeededRate": "{{pct}} succeeded";
     readonly "desktopDevices.cacheHitRate": "Cache hit rate";
@@ -4216,7 +4227,7 @@ declare const en: {
     readonly "settings.deviceSettingsTitle": "Device settings";
     readonly "settings.deviceSettingsLink": "Device settings · {{device}}";
     readonly "settings.openDevicePage": "Open device page";
-    readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
+    readonly "settings.windowDescriptionRelay": "Preferences, notifications and plugins.";
     readonly "settings.outsideAgents.title": "Outside agents";
     readonly "settings.outsideAgents.allow": "Allow";
     readonly "settings.outsideAgents.deny": "Deny";
@@ -6014,7 +6025,7 @@ declare const en: {
     readonly "chat.contextBarLabel": "{{percent}} used: {{parts}}";
     readonly "chat.contextEstimatedValue": "about";
     readonly "chat.contextClose": "Close context panel";
-    readonly "chat.contextNoData": "No usage reported yet";
+    readonly "chat.contextNoData": "No usage yet. After a message, the model reports how much it read.";
     readonly "chat.contextRemaining": "{{value1}} left";
     readonly "chat.contextMakeup": "What the used part holds";
     readonly "chat.contextOutsideWindow": "Outside the window · not counted as used";
@@ -6102,7 +6113,8 @@ declare const en: {
     readonly "chat.contextCumulativeOff": "Turn on detailed context analysis to record the breakdown from the next turn.";
     readonly "chat.contextTimeTitle": "Time";
     readonly "chat.contextTimeBarLabel": "Model {{model}}, tools and waits {{other}}";
-    readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. Update it in Settings and new requests will appear here.";
+    readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. After an update, new requests appear here.";
+    readonly "chat.contextUpdateDevice": "Update";
     readonly "chat.contextStepsFailed": "Could not load the record.";
     readonly "chat.contextCategoryMessages": "Messages";
     readonly "chat.contextCategoryProviderOverhead": "Provider overhead";
@@ -8241,8 +8253,21 @@ declare const zhCN: {
     };
     "desktopDevices.usageMissingHint": string;
     "desktopDevices.usageNeedsUpdate": string;
+    "desktopDevices.usageEmptyRange": string;
+    "desktopDevices.usageEmptyEver": string;
+    "desktopDevices.usageEmptyOrigin": string;
+    "desktopDevices.usageOffline": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.usageNoPrices": string;
+    "desktopDevices.setPrices": string;
+    "desktopDevices.usageNoTokens": string;
+    "desktopDevices.usageNoRows": {
+        one: string;
+        other: string;
+    };
     "desktopDevices.usageShowAll": string;
-    "desktopDevices.usageNoneInRange": string;
     "desktopDevices.usagePrevious": string;
     "desktopDevices.usageNext": string;
     "desktopDevices.usagePage": string;
@@ -8256,7 +8281,6 @@ declare const zhCN: {
     "desktopDevices.originUnavailable": string;
     "desktopDevices.usagePartial": string;
     "desktopDevices.usageBreakdown": string;
-    "desktopDevices.noUsage": string;
     "desktopDevices.turnOrigins": string;
     "desktopDevices.usageDefinition": string;
     "desktopDevices.workspaceUsage": string;
@@ -8341,7 +8365,7 @@ declare const zhCN: {
     "desktopDevices.usageMetric": string;
     "desktopDevices.tokens": string;
     "desktopDevices.cost": string;
-    "desktopDevices.noRangeUsage": string;
+    "desktopDevices.usageNoTimes": string;
     "desktopDevices.hourlyUnavailable": string;
     "desktopDevices.models": string;
     "desktopDevices.byTurns": string;
@@ -8408,7 +8432,6 @@ declare const zhCN: {
     "desktopDevices.updating": string;
     "desktopDevices.readingPendingDevices": string;
     "desktopDevices.cachedUpdatingNote": string;
-    "desktopDevices.emptyRangeHint": string;
     "desktopDevices.equivalentCost": string;
     "desktopDevices.succeededRate": string;
     "desktopDevices.cacheHitRate": string;
@@ -15225,7 +15248,7 @@ declare const zhCN: {
     "settings.deviceSettingsTitle": "设备设置";
     "settings.deviceSettingsLink": "设备设置 · {{device}}";
     "settings.openDevicePage": "在设备页打开";
-    "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
+    "settings.windowDescriptionRelay": "偏好、通知与插件。";
     "settings.outsideAgents.title": "外部智能体";
     "settings.outsideAgents.allow": "允许";
     "settings.outsideAgents.deny": "拒绝";
@@ -17023,7 +17046,7 @@ declare const zhCN: {
     "chat.contextBarLabel": "已用 {{percent}}：{{parts}}";
     "chat.contextEstimatedValue": "约";
     "chat.contextClose": "关闭上下文面板";
-    "chat.contextNoData": "还没有用量数据";
+    "chat.contextNoData": "还没有用量。发出消息后，模型会报告它读取了多少。";
     "chat.contextRemaining": "剩余 {{value1}}";
     "chat.contextMakeup": "已用部分的构成";
     "chat.contextOutsideWindow": "窗口外 · 不计入占用";
@@ -17111,7 +17134,8 @@ declare const zhCN: {
     "chat.contextCumulativeOff": "开启「详细上下文分析」后，下一轮起记录构成。";
     "chat.contextTimeTitle": "耗时";
     "chat.contextTimeBarLabel": "模型 {{model}}，工具与等待 {{other}}";
-    "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求。在设置里更新它之后，新的请求会出现在这里。";
+    "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求，更新后新的请求会出现在这里。";
+    "chat.contextUpdateDevice": "更新";
     "chat.contextStepsFailed": "无法加载记录。";
     "chat.contextCategoryMessages": "消息";
     "chat.contextCategoryProviderOverhead": "模型侧开销";
@@ -19263,7 +19287,7 @@ declare const resources: {
             readonly other: "{{count}} devices are running older versions and are not included";
         };
         readonly "desktopDevices.systemGenerated": "System generated";
-        readonly "desktopDevices.noDeviceModels": "This device has no model breakdown";
+        readonly "desktopDevices.noDeviceModels": "This device has only a running total, no model breakdown: it is offline, or its Supervisor is too old.";
         readonly "desktopDevices.fullModelName": "Full model name";
         readonly "desktopDevices.model": "Model";
         readonly "desktopDevices.usageMissingDevices": {
@@ -19271,9 +19295,22 @@ declare const resources: {
             readonly other: "{{count}} devices have no statistics for this range";
         };
         readonly "desktopDevices.usageMissingHint": "They are offline, or their Supervisor is too old to count usage by time. They appear here once updated.";
-        readonly "desktopDevices.usageNeedsUpdate": "Your Supervisors are too old to count usage by time. It appears here once they are updated";
+        readonly "desktopDevices.usageNeedsUpdate": "No usage can be read: the devices are offline, or their Supervisor is too old to count usage by time.";
+        readonly "desktopDevices.usageEmptyRange": "No turns ran in this time.";
+        readonly "desktopDevices.usageEmptyEver": "No turns yet. Each one’s usage is counted here.";
+        readonly "desktopDevices.usageEmptyOrigin": "No turns started by “{{origin}}” in this time.";
+        readonly "desktopDevices.usageOffline": {
+            readonly one: "The device is offline. Its usage can be read once it is back.";
+            readonly other: "The devices are offline. Their usage can be read once they are back.";
+        };
+        readonly "desktopDevices.usageNoPrices": "None of the models used has a price, so there is no cost.";
+        readonly "desktopDevices.setPrices": "Set model prices";
+        readonly "desktopDevices.usageNoTokens": "These turns reported no token usage.";
+        readonly "desktopDevices.usageNoRows": {
+            readonly one: "{{count}} turn has no recorded {{group}}.";
+            readonly other: "{{count}} turns have no recorded {{group}}.";
+        };
         readonly "desktopDevices.usageShowAll": "Show all time";
-        readonly "desktopDevices.usageNoneInRange": "No usage in this range";
         readonly "desktopDevices.usagePrevious": "Previous page";
         readonly "desktopDevices.usageNext": "Next page";
         readonly "desktopDevices.usagePage": "{{page}} / {{pages}}";
@@ -19287,7 +19324,6 @@ declare const resources: {
         readonly "desktopDevices.originUnavailable": "This runtime does not break usage down by origin.";
         readonly "desktopDevices.usagePartial": "Some devices provide partial or cached data. Runtime activity has lifetime usage only; it is included only in All time.";
         readonly "desktopDevices.usageBreakdown": "Input (including cache) {{input}} · cache read {{read}} · cache write {{write}} · output {{output}} · reasoning {{reasoning}}";
-        readonly "desktopDevices.noUsage": "No recorded usage in this range";
         readonly "desktopDevices.turnOrigins": "Owner {{owner}} · guest {{guest}} · agent {{agent}} · automation {{automation}} · unknown {{unknown}}";
         readonly "desktopDevices.usageDefinition": "Default turns include every origin. A turn can touch several models; model row counts can overlap. Token totals include cache use; reasoning is part of output. Costs sum known model prices. Undated turns are included in All time totals, without a daily bucket.";
         readonly "desktopDevices.workspaceUsage": "Workspace usage";
@@ -19372,7 +19408,7 @@ declare const resources: {
         readonly "desktopDevices.usageMetric": "Usage metric";
         readonly "desktopDevices.tokens": "Tokens";
         readonly "desktopDevices.cost": "Cost";
-        readonly "desktopDevices.noRangeUsage": "No usage data in this range";
+        readonly "desktopDevices.usageNoTimes": "These turns have no recorded time.";
         readonly "desktopDevices.hourlyUnavailable": "Some devices do not report hourly usage. Select another device to view it.";
         readonly "desktopDevices.models": "Model distribution";
         readonly "desktopDevices.byTurns": "By turns";
@@ -19439,7 +19475,6 @@ declare const resources: {
         readonly "desktopDevices.updating": "Updating";
         readonly "desktopDevices.readingPendingDevices": "Reading {{devices}}…";
         readonly "desktopDevices.cachedUpdatingNote": "Showing cached data while fresh answers load.";
-        readonly "desktopDevices.emptyRangeHint": "Try another time range, or run a turn on an online device.";
         readonly "desktopDevices.equivalentCost": "Equivalent cost";
         readonly "desktopDevices.succeededRate": "{{pct}} succeeded";
         readonly "desktopDevices.cacheHitRate": "Cache hit rate";
@@ -23391,7 +23426,7 @@ declare const resources: {
         readonly "settings.deviceSettingsTitle": "Device settings";
         readonly "settings.deviceSettingsLink": "Device settings · {{device}}";
         readonly "settings.openDevicePage": "Open device page";
-        readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
+        readonly "settings.windowDescriptionRelay": "Preferences, notifications and plugins.";
         readonly "settings.outsideAgents.title": "Outside agents";
         readonly "settings.outsideAgents.allow": "Allow";
         readonly "settings.outsideAgents.deny": "Deny";
@@ -25189,7 +25224,7 @@ declare const resources: {
         readonly "chat.contextBarLabel": "{{percent}} used: {{parts}}";
         readonly "chat.contextEstimatedValue": "about";
         readonly "chat.contextClose": "Close context panel";
-        readonly "chat.contextNoData": "No usage reported yet";
+        readonly "chat.contextNoData": "No usage yet. After a message, the model reports how much it read.";
         readonly "chat.contextRemaining": "{{value1}} left";
         readonly "chat.contextMakeup": "What the used part holds";
         readonly "chat.contextOutsideWindow": "Outside the window · not counted as used";
@@ -25277,7 +25312,8 @@ declare const resources: {
         readonly "chat.contextCumulativeOff": "Turn on detailed context analysis to record the breakdown from the next turn.";
         readonly "chat.contextTimeTitle": "Time";
         readonly "chat.contextTimeBarLabel": "Model {{model}}, tools and waits {{other}}";
-        readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. Update it in Settings and new requests will appear here.";
+        readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. After an update, new requests appear here.";
+        readonly "chat.contextUpdateDevice": "Update";
         readonly "chat.contextStepsFailed": "Could not load the record.";
         readonly "chat.contextCategoryMessages": "Messages";
         readonly "chat.contextCategoryProviderOverhead": "Provider overhead";
@@ -27415,8 +27451,21 @@ declare const resources: {
         };
         "desktopDevices.usageMissingHint": string;
         "desktopDevices.usageNeedsUpdate": string;
+        "desktopDevices.usageEmptyRange": string;
+        "desktopDevices.usageEmptyEver": string;
+        "desktopDevices.usageEmptyOrigin": string;
+        "desktopDevices.usageOffline": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.usageNoPrices": string;
+        "desktopDevices.setPrices": string;
+        "desktopDevices.usageNoTokens": string;
+        "desktopDevices.usageNoRows": {
+            one: string;
+            other: string;
+        };
         "desktopDevices.usageShowAll": string;
-        "desktopDevices.usageNoneInRange": string;
         "desktopDevices.usagePrevious": string;
         "desktopDevices.usageNext": string;
         "desktopDevices.usagePage": string;
@@ -27430,7 +27479,6 @@ declare const resources: {
         "desktopDevices.originUnavailable": string;
         "desktopDevices.usagePartial": string;
         "desktopDevices.usageBreakdown": string;
-        "desktopDevices.noUsage": string;
         "desktopDevices.turnOrigins": string;
         "desktopDevices.usageDefinition": string;
         "desktopDevices.workspaceUsage": string;
@@ -27515,7 +27563,7 @@ declare const resources: {
         "desktopDevices.usageMetric": string;
         "desktopDevices.tokens": string;
         "desktopDevices.cost": string;
-        "desktopDevices.noRangeUsage": string;
+        "desktopDevices.usageNoTimes": string;
         "desktopDevices.hourlyUnavailable": string;
         "desktopDevices.models": string;
         "desktopDevices.byTurns": string;
@@ -27582,7 +27630,6 @@ declare const resources: {
         "desktopDevices.updating": string;
         "desktopDevices.readingPendingDevices": string;
         "desktopDevices.cachedUpdatingNote": string;
-        "desktopDevices.emptyRangeHint": string;
         "desktopDevices.equivalentCost": string;
         "desktopDevices.succeededRate": string;
         "desktopDevices.cacheHitRate": string;
@@ -34399,7 +34446,7 @@ declare const resources: {
         "settings.deviceSettingsTitle": "设备设置";
         "settings.deviceSettingsLink": "设备设置 · {{device}}";
         "settings.openDevicePage": "在设备页打开";
-        "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
+        "settings.windowDescriptionRelay": "偏好、通知与插件。";
         "settings.outsideAgents.title": "外部智能体";
         "settings.outsideAgents.allow": "允许";
         "settings.outsideAgents.deny": "拒绝";
@@ -36197,7 +36244,7 @@ declare const resources: {
         "chat.contextBarLabel": "已用 {{percent}}：{{parts}}";
         "chat.contextEstimatedValue": "约";
         "chat.contextClose": "关闭上下文面板";
-        "chat.contextNoData": "还没有用量数据";
+        "chat.contextNoData": "还没有用量。发出消息后，模型会报告它读取了多少。";
         "chat.contextRemaining": "剩余 {{value1}}";
         "chat.contextMakeup": "已用部分的构成";
         "chat.contextOutsideWindow": "窗口外 · 不计入占用";
@@ -36285,7 +36332,8 @@ declare const resources: {
         "chat.contextCumulativeOff": "开启「详细上下文分析」后，下一轮起记录构成。";
         "chat.contextTimeTitle": "耗时";
         "chat.contextTimeBarLabel": "模型 {{model}}，工具与等待 {{other}}";
-        "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求。在设置里更新它之后，新的请求会出现在这里。";
+        "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求，更新后新的请求会出现在这里。";
+        "chat.contextUpdateDevice": "更新";
         "chat.contextStepsFailed": "无法加载记录。";
         "chat.contextCategoryMessages": "消息";
         "chat.contextCategoryProviderOverhead": "模型侧开销";

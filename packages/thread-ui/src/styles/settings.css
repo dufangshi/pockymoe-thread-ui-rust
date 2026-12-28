@@ -123,7 +123,7 @@ details[open] > summary.settings-summary::before, .settings-detail[open] > summa
   .settings-navigation button { flex-shrink: 0; min-height: 34px; padding: 6px 11px; font-size: 12.5px; white-space: nowrap; }
   /* In the row a heading stands before its tabs, behind a hairline; the window's title or
      the tab itself names the device, so the row says only 「设备」. */
-  .settings-group-label { align-items: center; padding: 0 2px 0 6px; font-size: 11px; }
+  .settings-group-label { align-items: center; padding: 0 6px; font-size: 11px; }
   .settings-group-label:not(:first-child) { margin: 6px 0 6px 8px; padding-left: 12px; border-left: 1px solid var(--theme-border); }
   .settings-group-name { display: none; }
   /* Tabs past the edge fade out, and a chip says how many are left (+N). */

@@ -12,6 +12,7 @@ import {
   TerminalIcon,
   WrenchScrewdriverIcon,
 } from './composerPresentation';
+import { ComposerBranchLine, type ComposerBranch } from './ComposerBranchLine';
 import { ComposerAttachmentMenu } from './ComposerAttachmentMenu';
 import { ComposerPermissionMenu } from './ComposerPermissionMenu';
 import { ComposerSettingsToolbar } from './ComposerSettingsToolbar';
@@ -52,6 +53,8 @@ export interface ComposerToolbarProps {
   attachmentMenuProps: ComposerAttachmentMenuProps | null;
   permissionMenuProps?: ComposerPermissionMenuProps | null;
   settingsToolbarProps: ComposerSettingsToolbarProps | null;
+  /** The checkout the thread works in; drawn only in an open desktop composer. */
+  branch?: ComposerBranch | null | undefined;
   shellToolsPanelProps: ComposerShellToolsPanelProps | null;
   shellControlState: ThreadShellControlState | null;
   onToggleView?: () => void;
@@ -75,6 +78,7 @@ export function ComposerToolbar({
   attachmentMenuProps,
   permissionMenuProps = null,
   settingsToolbarProps,
+  branch = null,
   shellToolsPanelProps,
   onToggleView,
   onDismissPromptFocus,
@@ -114,6 +118,8 @@ export function ComposerToolbar({
           </InputGroupButton>
         )}
       </div>
+
+      {branch ? <ComposerBranchLine branch={branch} /> : null}
 
       <div className="composer-settings flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5">
         {!isShellView && settingsToolbarProps ? (

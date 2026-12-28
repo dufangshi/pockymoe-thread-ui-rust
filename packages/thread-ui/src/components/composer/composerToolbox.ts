@@ -1,11 +1,39 @@
-import { translate, useI18n } from '../../i18n';
+import { translate, type TranslationKey } from '../../i18n';
 import type {
+  AgentBackendToolboxActionDto,
   AgentBackendToolboxItemSchemaDto,
   ThreadGoalStatusDto,
 } from '@pockymoe/shared';
 
 import { goalStatusLabel } from './composerPresentation';
 import type { SlashPanelView } from './types';
+
+/** Commands the composer adds itself: each opens a control it already has. */
+export type ComposerCommandAction = 'model' | 'effort' | 'permission' | 'side';
+export type ComposerToolboxItem = Omit<AgentBackendToolboxItemSchemaDto, 'action'> & {
+  action: AgentBackendToolboxActionDto | ComposerCommandAction;
+};
+
+const COMPOSER_COMMANDS: Array<{ action: ComposerCommandAction; description: TranslationKey }> = [
+  { action: 'model', description: 'chat.toolboxModelDescription' },
+  { action: 'effort', description: 'chat.toolboxEffortDescription' },
+  { action: 'permission', description: 'chat.toolboxPermissionDescription' },
+  { action: 'side', description: 'chat.toolboxSideDescription' },
+];
+
+/** The toolbox with the composer's own commands after the device's tools and
+    before the agent's prompts. A command the agent (or the device) has under the
+    same name keeps the name: typing it must reach the agent, and ours is one
+    press away on its own key. */
+export function withComposerCommands(items: AgentBackendToolboxItemSchemaDto[], available: Record<ComposerCommandAction, boolean>): ComposerToolboxItem[] {
+  const taken = new Set(items.map((item) => item.command.trim().toLowerCase()));
+  const own = COMPOSER_COMMANDS
+    .filter(({ action }) => available[action] && !taken.has(`/${action}`))
+    .map(({ action, description }): ComposerToolboxItem => ({ action, command: `/${action}`, label: action, description: translate(description) }));
+  const firstPrompt = items.findIndex((item) => item.action === 'prompt' || item.action === 'unsupported');
+  const at = firstPrompt < 0 ? items.length : firstPrompt;
+  return [...items.slice(0, at), ...own, ...items.slice(at)];
+}
 
 export type ToolboxActionDecision =
   | { type: 'toggleFast'; fastMode: boolean }
@@ -15,6 +43,8 @@ export type ToolboxActionDecision =
   | { type: 'openPanel'; panel: Exclude<SlashPanelView, 'root' | 'forkTurns'> }
   | { type: 'insertPrompt'; text: string }
   | { type: 'openHarness' }
+  | { type: 'openMenu'; menu: 'model' | 'effort' | 'permission' }
+  | { type: 'openSideChat' }
   | { type: 'noop' };
 
 export interface ToolboxItemCapabilities {
@@ -61,7 +91,7 @@ export function filterToolboxItemsForCapabilities(
 }
 
 export function toolboxItemActionDecision(
-  item: AgentBackendToolboxItemSchemaDto,
+  item: ComposerToolboxItem,
   {
     fastMode,
     goalComposeMode,
@@ -86,6 +116,12 @@ export function toolboxItemActionDecision(
       return { type: 'openPanel', panel: item.action };
     case 'harness':
       return { type: 'openHarness' };
+    case 'model':
+    case 'effort':
+    case 'permission':
+      return { type: 'openMenu', menu: item.action };
+    case 'side':
+      return { type: 'openSideChat' };
     case 'prompt':
       return { type: 'insertPrompt', text: `${item.command} ` };
     default:
@@ -103,7 +139,7 @@ export type ToolboxItemStatus =
   | null;
 
 export function toolboxItemStatus(
-  item: AgentBackendToolboxItemSchemaDto,
+  item: ComposerToolboxItem,
   {
     fastMode,
     compactBusy,
@@ -135,6 +171,9 @@ export function toolboxItemStatus(
     case 'mcp':
     case 'hooks':
     case 'harness':
+    case 'model':
+    case 'effort':
+    case 'permission':
       return { kind: 'more' };
     case 'prompt':
       return null;
@@ -146,7 +185,7 @@ export function toolboxItemStatus(
 }
 
 export function toolboxItemDisabled(
-  item: AgentBackendToolboxItemSchemaDto,
+  item: ComposerToolboxItem,
   {
     settingsBusy,
     compactBusy,
@@ -161,6 +200,9 @@ export function toolboxItemDisabled(
 ) {
   switch (item.action) {
     case 'fast':
+    case 'model':
+    case 'effort':
+    case 'permission':
       return settingsBusy;
     case 'compact':
       return compactBusy || busy;
@@ -176,7 +218,7 @@ export function toolboxItemDisabled(
 /** True for an active toggle or goal; the row says so with data-active and its
     switch or state, not with a warning colour (being on is not a problem). */
 export function toolboxItemActive(
-  item: AgentBackendToolboxItemSchemaDto,
+  item: ComposerToolboxItem,
   {
     fastMode,
     goalComposeMode,

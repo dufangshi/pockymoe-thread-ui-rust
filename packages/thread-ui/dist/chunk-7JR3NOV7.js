@@ -1,4 +1,5 @@
 import {
+  ConfirmDialog,
   CopyButton,
   copyText,
   inPromptLayer,
@@ -6,13 +7,16 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-T3FLCROL.js";
+} from "./chunk-DGQAHPSP.js";
 import {
   ErrorMark,
+  getLocale,
+  shellThemeProps,
+  surfaceBehind,
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-NOJVTVXZ.js";
+} from "./chunk-KULE3U4N.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -528,186 +532,6 @@ ${code}`;
   return html;
 }
 
-// src/components/graph-ui/Dialog.tsx
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { XIcon } from "lucide-react";
-import { useState as useState3 } from "react";
-
-// src/components/graph-ui/utils.ts
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-function cn(...inputs) {
-  return twMerge(clsx(inputs));
-}
-
-// src/components/graph-ui/Dialog.tsx
-import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
-function Dialog({ ...props }) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Root, { "data-slot": "dialog", ...props });
-}
-function DialogTrigger({
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Trigger, { "data-slot": "dialog-trigger", ...props });
-}
-function DialogPortal({
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Portal, { "data-slot": "dialog-portal", ...props });
-}
-function DialogClose({
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(DialogPrimitive.Close, { "data-slot": "dialog-close", ...props });
-}
-function DialogOverlay({
-  className,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    DialogPrimitive.Overlay,
-    {
-      "data-slot": "dialog-overlay",
-      className: cn(
-        "fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
-        className
-      ),
-      ...props
-    }
-  );
-}
-function hasOpenConfirmDialog(target) {
-  return typeof document !== "undefined" && Boolean(
-    document.querySelector("[data-confirm-dialog]") || target instanceof Element && target.closest("[data-confirm-dialog]") || inPromptLayer(target)
-  );
-}
-function DialogContent({
-  children,
-  className,
-  showCloseButton = true,
-  overlayClassName,
-  onPointerDownOutside,
-  onFocusOutside,
-  onInteractOutside,
-  onEscapeKeyDown,
-  onCloseAutoFocus,
-  prompt = false,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  const generation = usePromptGeneration(prompt);
-  const [container] = useState3(() => prompt && typeof document !== "undefined" ? promptLayerRoot() : void 0);
-  const guarded = (target) => !prompt && hasOpenConfirmDialog(target);
-  return /* @__PURE__ */ jsxs4(DialogPortal, { "data-slot": "dialog-portal", ...container ? { container } : {}, children: [
-    /* @__PURE__ */ jsx4(DialogOverlay, { className: overlayClassName }),
-    /* @__PURE__ */ jsxs4(
-      DialogPrimitive.Content,
-      {
-        "data-slot": "dialog-content",
-        className: cn(
-          "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg",
-          className
-        ),
-        onPointerDownOutside: (event) => {
-          if (guarded(event.target)) {
-            event.preventDefault();
-            return;
-          }
-          onPointerDownOutside?.(event);
-        },
-        onFocusOutside: (event) => {
-          if (guarded(event.target)) {
-            event.preventDefault();
-            return;
-          }
-          onFocusOutside?.(event);
-        },
-        onInteractOutside: (event) => {
-          if (guarded(event.target)) {
-            event.preventDefault();
-            return;
-          }
-          onInteractOutside?.(event);
-        },
-        onEscapeKeyDown: (event) => {
-          if (guarded(event.target)) {
-            event.preventDefault();
-            return;
-          }
-          onEscapeKeyDown?.(event);
-        },
-        onCloseAutoFocus: (event) => {
-          if (prompt && promptGeneration() !== generation) {
-            event.preventDefault();
-            return;
-          }
-          onCloseAutoFocus?.(event);
-        },
-        ...props,
-        children: [
-          children,
-          showCloseButton ? /* @__PURE__ */ jsxs4(
-            DialogPrimitive.Close,
-            {
-              "data-slot": "dialog-close",
-              className: "absolute right-4 top-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-              children: [
-                /* @__PURE__ */ jsx4(XIcon, { "data-icon": "close" }),
-                /* @__PURE__ */ jsx4("span", { className: "sr-only", children: translate("workbench.close") })
-              ]
-            }
-          ) : null
-        ]
-      },
-      generation
-    )
-  ] });
-}
-function DialogHeader({ className, ...props }) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    "div",
-    {
-      "data-slot": "dialog-header",
-      className: cn("flex flex-col gap-2 text-center sm:text-left", className),
-      ...props
-    }
-  );
-}
-function DialogTitle({
-  className,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    DialogPrimitive.Title,
-    {
-      "data-slot": "dialog-title",
-      className: cn("text-lg font-semibold leading-none", className),
-      ...props
-    }
-  );
-}
-function DialogDescription({
-  className,
-  ...props
-}) {
-  const { locale: i18nLocale } = useI18n();
-  return /* @__PURE__ */ jsx4(
-    DialogPrimitive.Description,
-    {
-      "data-slot": "dialog-description",
-      className: cn("text-sm text-muted-foreground", className),
-      ...props
-    }
-  );
-}
-
 // src/components/graph-workspace/workspaceTree.ts
 var MOLECULAR_EXTENSIONS = /* @__PURE__ */ new Set(["xyz", "extxyz", "cif", "pdb"]);
 var IMAGE_EXTENSIONS = /* @__PURE__ */ new Set([
@@ -988,6 +812,186 @@ function collectAncestorPaths(path) {
   return paths;
 }
 
+// src/components/graph-ui/Dialog.tsx
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { XIcon } from "lucide-react";
+import { useState as useState3 } from "react";
+
+// src/components/graph-ui/utils.ts
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+function cn(...inputs) {
+  return twMerge(clsx(inputs));
+}
+
+// src/components/graph-ui/Dialog.tsx
+import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+function Dialog({ ...props }) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Root, { "data-slot": "dialog", ...props });
+}
+function DialogTrigger({
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Trigger, { "data-slot": "dialog-trigger", ...props });
+}
+function DialogPortal({
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Portal, { "data-slot": "dialog-portal", ...props });
+}
+function DialogClose({
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(DialogPrimitive.Close, { "data-slot": "dialog-close", ...props });
+}
+function DialogOverlay({
+  className,
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    DialogPrimitive.Overlay,
+    {
+      "data-slot": "dialog-overlay",
+      className: cn(
+        "fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+        className
+      ),
+      ...props
+    }
+  );
+}
+function hasOpenConfirmDialog(target) {
+  return typeof document !== "undefined" && Boolean(
+    document.querySelector("[data-confirm-dialog]") || target instanceof Element && target.closest("[data-confirm-dialog]") || inPromptLayer(target)
+  );
+}
+function DialogContent({
+  children,
+  className,
+  showCloseButton = true,
+  overlayClassName,
+  onPointerDownOutside,
+  onFocusOutside,
+  onInteractOutside,
+  onEscapeKeyDown,
+  onCloseAutoFocus,
+  prompt = false,
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  const generation = usePromptGeneration(prompt);
+  const [container] = useState3(() => prompt && typeof document !== "undefined" ? promptLayerRoot() : void 0);
+  const guarded = (target) => !prompt && hasOpenConfirmDialog(target);
+  return /* @__PURE__ */ jsxs4(DialogPortal, { "data-slot": "dialog-portal", ...container ? { container } : {}, children: [
+    /* @__PURE__ */ jsx4(DialogOverlay, { className: overlayClassName }),
+    /* @__PURE__ */ jsxs4(
+      DialogPrimitive.Content,
+      {
+        "data-slot": "dialog-content",
+        className: cn(
+          "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg",
+          className
+        ),
+        onPointerDownOutside: (event) => {
+          if (guarded(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onPointerDownOutside?.(event);
+        },
+        onFocusOutside: (event) => {
+          if (guarded(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onFocusOutside?.(event);
+        },
+        onInteractOutside: (event) => {
+          if (guarded(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onInteractOutside?.(event);
+        },
+        onEscapeKeyDown: (event) => {
+          if (guarded(event.target)) {
+            event.preventDefault();
+            return;
+          }
+          onEscapeKeyDown?.(event);
+        },
+        onCloseAutoFocus: (event) => {
+          if (prompt && promptGeneration() !== generation) {
+            event.preventDefault();
+            return;
+          }
+          onCloseAutoFocus?.(event);
+        },
+        ...props,
+        children: [
+          children,
+          showCloseButton ? /* @__PURE__ */ jsxs4(
+            DialogPrimitive.Close,
+            {
+              "data-slot": "dialog-close",
+              className: "absolute right-4 top-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              children: [
+                /* @__PURE__ */ jsx4(XIcon, { "data-icon": "close" }),
+                /* @__PURE__ */ jsx4("span", { className: "sr-only", children: translate("workbench.close") })
+              ]
+            }
+          ) : null
+        ]
+      },
+      generation
+    )
+  ] });
+}
+function DialogHeader({ className, ...props }) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    "div",
+    {
+      "data-slot": "dialog-header",
+      className: cn("flex flex-col gap-2 text-center sm:text-left", className),
+      ...props
+    }
+  );
+}
+function DialogTitle({
+  className,
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    DialogPrimitive.Title,
+    {
+      "data-slot": "dialog-title",
+      className: cn("text-lg font-semibold leading-none", className),
+      ...props
+    }
+  );
+}
+function DialogDescription({
+  className,
+  ...props
+}) {
+  const { locale: i18nLocale } = useI18n();
+  return /* @__PURE__ */ jsx4(
+    DialogPrimitive.Description,
+    {
+      "data-slot": "dialog-description",
+      className: cn("text-sm text-muted-foreground", className),
+      ...props
+    }
+  );
+}
+
 // src/components/graph-workspace/explorer/workspaceDocuments.ts
 var storeKey = /* @__PURE__ */ Symbol.for("remote-codex.workspace-documents");
 var documentGlobal = globalThis;
@@ -1231,12 +1235,12 @@ async function previewDocument(content, path, read, signal) {
   }
   return `<!doctype html>${root.outerHTML}`;
 }
-function GraphHtmlPreview({ content, name, path, truncated, readAsset }) {
+function GraphHtmlPreview({ content, name, path, truncated: truncated2, readAsset }) {
   useI18n();
   const [srcDoc, setSrcDoc] = useState4();
   useEffect2(() => {
     setSrcDoc(void 0);
-    if (truncated) return;
+    if (truncated2) return;
     const abort = new AbortController();
     void previewDocument(content, path, readAsset, abort.signal).then(
       (result) => {
@@ -1247,9 +1251,9 @@ function GraphHtmlPreview({ content, name, path, truncated, readAsset }) {
       }
     );
     return () => abort.abort();
-  }, [content, path, readAsset, truncated]);
-  if (truncated || !srcDoc) {
-    return /* @__PURE__ */ jsx5("p", { role: "status", className: "p-5 text-sm", children: translate(truncated ? "files.htmlNeedsCompleteFile" : srcDoc === null ? "files.htmlUnavailable" : "files.loadingFilePreview") });
+  }, [content, path, readAsset, truncated2]);
+  if (truncated2 || !srcDoc) {
+    return /* @__PURE__ */ jsx5("p", { role: "status", className: "p-5 text-sm", children: translate(truncated2 ? "files.htmlNeedsCompleteFile" : srcDoc === null ? "files.htmlUnavailable" : "files.loadingFilePreview") });
   }
   return /* @__PURE__ */ jsx5(
     "iframe",
@@ -2162,6 +2166,720 @@ function WorkspaceFileLink({ path, line, children, onOpen, className = "thread-i
   ] });
 }
 
+// src/components/graph-workspace/explorer/WorkspaceExplorerRow.tsx
+import {
+  ChevronDown,
+  ChevronRight as ChevronRight3,
+  File as File2,
+  FileArchive,
+  FileCode2,
+  FileImage,
+  Folder as Folder2,
+  FolderOpen,
+  FolderSymlink,
+  LoaderCircle
+} from "lucide-react";
+
+// src/components/graph-workspace/explorer/WorkspaceNodeActions.tsx
+import {
+  Copy,
+  Check as Check2,
+  Download,
+  Info,
+  MoreHorizontal,
+  Pencil,
+  Trash2,
+  TriangleAlert as TriangleAlert2
+} from "lucide-react";
+import { useEffect as useEffect6, useRef as useRef9, useState as useState9 } from "react";
+import { createPortal as createPortal4 } from "react-dom";
+
+// src/components/graph-workspace/explorer/WorkspaceNodeProperties.tsx
+import { File, Folder, X as X2 } from "lucide-react";
+import { Fragment as Fragment4, jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+var bytes = (size) => {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let value = size, unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  const short = `${value.toLocaleString(getLocale(), { maximumFractionDigits: unit ? 1 : 0 })} ${units[unit]}`;
+  return unit ? translate("files.propertiesBytes", { size: short, bytes: size.toLocaleString(getLocale()) }) : short;
+};
+var when = (at) => {
+  const date = at ? new Date(at) : null;
+  return date && Number.isFinite(date.getTime()) ? date.toLocaleString(getLocale(), { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : null;
+};
+function WorkspaceNodeProperties({ node, open, onOpenChange }) {
+  useI18n();
+  const info = node.workspaceNode;
+  const directory = node.kind === "directory";
+  const extension = !directory && node.name.includes(".") && !node.name.startsWith(".") ? node.name.split(".").pop().toUpperCase() : null;
+  const folder = node.path.includes("/") ? node.path.slice(0, node.path.lastIndexOf("/")) : translate("files.propertiesRoot");
+  const size = node.size ?? info?.size;
+  const loaded = directory && node.childrenLoaded ? node.children.length : null;
+  const rows = [
+    [translate("files.propertiesKind"), directory ? translate("files.propertiesFolder") : extension ? translate("files.propertiesFileOf", { kind: extension }) : translate("files.propertiesFile")],
+    [translate("files.propertiesLocation"), node.path.includes("/") ? /* @__PURE__ */ jsx12(PathChip, { path: folder }) : folder],
+    ...size !== void 0 ? [[translate("files.propertiesSize"), bytes(size)]] : [],
+    ...loaded !== null ? [[translate("files.propertiesContains"), translate("files.propertiesItems", { count: loaded })]] : [],
+    ...[["files.propertiesCreated", info?.createdAt], ["files.propertiesModified", info?.modifiedAt], ["files.propertiesAccessed", info?.accessedAt]].flatMap(([label, at]) => when(at) ? [[translate(label), when(at)]] : []),
+    ...info?.mode || info?.readonly !== void 0 ? [[translate("files.propertiesPermissions"), /* @__PURE__ */ jsxs10(Fragment4, { children: [
+      info?.mode ? /* @__PURE__ */ jsx12("code", { children: info.mode }) : null,
+      info?.readonly ? /* @__PURE__ */ jsx12("span", { className: "workspace-properties-tag", children: translate("files.propertiesReadonly") }) : null
+    ] })]] : [],
+    ...info?.symlink ? [[translate("files.propertiesLink"), translate("files.propertiesLinkYes")]] : []
+  ];
+  return /* @__PURE__ */ jsx12(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs10(DialogContent, { showCloseButton: false, "aria-describedby": void 0, className: "workspace-properties", overlayClassName: "workspace-properties-overlay", children: [
+    /* @__PURE__ */ jsxs10("header", { children: [
+      directory ? /* @__PURE__ */ jsx12(Folder, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx12(File, { "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx12(DialogTitle, { className: "workspace-properties-title", title: node.name, children: node.name }),
+      /* @__PURE__ */ jsx12(DialogClose, { className: "workspace-properties-close", "aria-label": translate("files.propertiesClose"), children: /* @__PURE__ */ jsx12(X2, { "aria-hidden": "true" }) })
+    ] }),
+    /* @__PURE__ */ jsx12("dl", { children: rows.map(([label, value]) => /* @__PURE__ */ jsxs10("div", { children: [
+      /* @__PURE__ */ jsx12("dt", { children: label }),
+      /* @__PURE__ */ jsx12("dd", { children: value })
+    ] }, label)) }),
+    !info?.modifiedAt ? /* @__PURE__ */ jsx12("p", { className: "workspace-properties-note", children: translate("files.propertiesOlderDevice") }) : null
+  ] }) });
+}
+
+// src/components/graph-workspace/explorer/WorkspaceNodeActions.tsx
+import { Fragment as Fragment5, jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+function WorkspaceNodeActions({
+  node,
+  onCopyPath,
+  onDownload,
+  onRename,
+  onDelete
+}) {
+  useI18n();
+  const [menu, setMenu] = useState9(null);
+  const [copied, setCopied] = useState9(null);
+  useEffect6(() => {
+    if (!menu) setCopied(null);
+  }, [menu]);
+  const [dialog, setDialog] = useState9(null);
+  const [name, setName] = useState9(node.name);
+  const [error, setError] = useState9(null);
+  const [busy, setBusy] = useState9(false);
+  const trigger = useRef9(null);
+  const popup = useRef9(null);
+  const close = () => {
+    setMenu(null);
+    trigger.current?.focus();
+  };
+  useMenuKeyboard(popup, Boolean(menu), (restore) => restore ? close() : setMenu(null));
+  useEffect6(() => {
+    if (!menu) return;
+    const outside = (event) => {
+      if (!popup.current?.contains(event.target) && !trigger.current?.contains(event.target))
+        setMenu(null);
+    };
+    const escape = (event) => {
+      if (event.key === "Escape") close();
+    };
+    const resize = () => setMenu(null);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape, true);
+    window.addEventListener("resize", resize);
+    popup.current?.querySelector("button")?.focus();
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape, true);
+      window.removeEventListener("resize", resize);
+    };
+  }, [menu]);
+  const actionClass = "thread-graph-tree-action flex shrink-0 items-center justify-center rounded transition";
+  const mutate = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      if (dialog === "rename") await onRename?.(node, name);
+      else await onDelete?.(node);
+      setDialog(null);
+      trigger.current?.focus();
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : translate("files.fileOperationFailed")
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+  return /* @__PURE__ */ jsxs11(
+    "div",
+    {
+      className: "thread-graph-tree-actions flex shrink-0 items-center gap-0.5",
+      onDoubleClick: (event) => event.stopPropagation(),
+      onKeyDown: (event) => event.stopPropagation(),
+      children: [
+        onCopyPath && /* @__PURE__ */ jsxs11(Fragment5, { children: [
+          /* @__PURE__ */ jsx13(
+            "button",
+            {
+              type: "button",
+              onClick: () => onCopyPath(node, "relative"),
+              className: `${actionClass} workspace-node-quick-action`,
+              title: translate("files.copyRelativePathFor", { value1: node.name }),
+              "aria-label": translate("files.copyRelativePathFor", { value1: node.name }),
+              children: /* @__PURE__ */ jsx13(Copy, { "data-icon": "copy-path", size: 14 })
+            }
+          ),
+          /* @__PURE__ */ jsx13(
+            "button",
+            {
+              type: "button",
+              onClick: () => onCopyPath(node, "absolute"),
+              className: `${actionClass} workspace-node-quick-action`,
+              title: translate("files.copyAbsolutePathFor", { value1: node.name }),
+              "aria-label": translate("files.copyAbsolutePathFor", { value1: node.name }),
+              children: /* @__PURE__ */ jsx13(Copy, { "data-icon": "copy-absolute-path", size: 14 })
+            }
+          )
+        ] }),
+        (onRename || onDelete || onCopyPath || onDownload) && /* @__PURE__ */ jsx13(
+          "button",
+          {
+            ref: trigger,
+            type: "button",
+            "aria-label": translate("files.moreActionsFor", { value1: node.name }),
+            "aria-haspopup": "menu",
+            "aria-expanded": !!menu,
+            className: actionClass,
+            onClick: () => {
+              const box = trigger.current.getBoundingClientRect();
+              setMenu(
+                menu ? null : {
+                  left: Math.max(
+                    8,
+                    Math.min(box.right - 208, window.innerWidth - 216)
+                  ),
+                  top: Math.max(
+                    8,
+                    Math.min(box.bottom + 4, window.innerHeight - 260)
+                  )
+                }
+              );
+            },
+            children: /* @__PURE__ */ jsx13(MoreHorizontal, { "data-icon": "more", size: 14 })
+          }
+        ),
+        menu && createPortal4(
+          /* @__PURE__ */ jsxs11(
+            "div",
+            {
+              ref: popup,
+              role: "menu",
+              "aria-label": translate("files.actionsFor", { value1: node.name }),
+              className: `thread-ui-shell workspace-node-menu ${shellThemeProps(trigger.current).themeClass}`,
+              "data-theme-effective": shellThemeProps(trigger.current)["data-theme-effective"],
+              "data-theme-mode": shellThemeProps(trigger.current)["data-theme-mode"],
+              style: {
+                position: "fixed",
+                left: menu.left,
+                top: menu.top,
+                zIndex: 1e3,
+                minWidth: 176,
+                maxWidth: 260,
+                maxHeight: "calc(100dvh - 16px)",
+                overflowX: "hidden",
+                overflowY: "auto",
+                background: "var(--theme-panel)",
+                color: "var(--theme-fg)",
+                border: "1px solid var(--theme-border)",
+                borderRadius: 8,
+                padding: 4,
+                boxShadow: "0 8px 24px #0004"
+              },
+              children: [
+                onDownload && /* @__PURE__ */ jsxs11("button", { role: "menuitem", type: "button", onClick: () => {
+                  onDownload(node);
+                  close();
+                }, children: [
+                  /* @__PURE__ */ jsx13(Download, { "data-icon": "download", size: 14 }),
+                  translate("files.downloadFile")
+                ] }),
+                onCopyPath && /* @__PURE__ */ jsx13(Fragment5, { children: ["relative", "absolute"].map((kind) => /* @__PURE__ */ jsxs11(
+                  "button",
+                  {
+                    role: "menuitem",
+                    type: "button",
+                    "data-copy-state": copied?.kind === kind ? copied.state : void 0,
+                    "aria-label": translate(kind === "relative" ? "files.copyRelativePathFor" : "files.copyAbsolutePathFor", { value1: node.name }),
+                    onClick: async () => {
+                      const ok = await onCopyPath(node, kind) !== false;
+                      setCopied({ kind, state: ok ? "copied" : "failed" });
+                      if (ok) window.setTimeout(() => {
+                        setCopied(null);
+                        close();
+                      }, 700);
+                    },
+                    children: [
+                      copied?.kind === kind ? copied.state === "copied" ? /* @__PURE__ */ jsx13(Check2, { size: 14 }) : /* @__PURE__ */ jsx13(TriangleAlert2, { size: 14 }) : /* @__PURE__ */ jsx13(Copy, { "data-icon": kind === "relative" ? "copy-path" : "copy-absolute-path", size: 14 }),
+                      copied?.kind === kind ? translate(copied.state === "copied" ? "common.copied" : "common.copyFailed") : translate(kind === "relative" ? "files.copyRelativePath" : "files.copyAbsolutePath")
+                    ]
+                  },
+                  kind
+                )) }),
+                onRename && /* @__PURE__ */ jsxs11(
+                  "button",
+                  {
+                    role: "menuitem",
+                    type: "button",
+                    onClick: () => {
+                      setName(node.name);
+                      setError(null);
+                      setDialog("rename");
+                      setMenu(null);
+                    },
+                    children: [
+                      /* @__PURE__ */ jsx13(Pencil, { "data-icon": "rename", size: 14 }),
+                      " ",
+                      translate("files.rename_d3f4cb")
+                    ]
+                  }
+                ),
+                onDelete && /* @__PURE__ */ jsx13("div", { role: "separator", className: "workspace-node-menu-separator" }),
+                onDelete && /* @__PURE__ */ jsxs11(
+                  "button",
+                  {
+                    role: "menuitem",
+                    type: "button",
+                    className: "is-danger",
+                    onClick: () => {
+                      setError(null);
+                      setDialog("delete");
+                      setMenu(null);
+                    },
+                    children: [
+                      /* @__PURE__ */ jsx13(Trash2, { "data-icon": "delete", size: 14 }),
+                      " ",
+                      translate("files.delete")
+                    ]
+                  }
+                ),
+                /* @__PURE__ */ jsx13("div", { role: "separator", className: "workspace-node-menu-separator" }),
+                /* @__PURE__ */ jsxs11("button", { role: "menuitem", type: "button", onClick: () => {
+                  setDialog("properties");
+                  setMenu(null);
+                }, children: [
+                  /* @__PURE__ */ jsx13(Info, { "data-icon": "properties", size: 14 }),
+                  translate("files.propertiesMenu")
+                ] })
+              ]
+            }
+          ),
+          document.body
+        ),
+        /* @__PURE__ */ jsx13(WorkspaceNodeProperties, { node, open: dialog === "properties", onOpenChange: (next) => {
+          if (!next) {
+            setDialog(null);
+            trigger.current?.focus();
+          }
+        } }),
+        /* @__PURE__ */ jsx13(
+          RenameDialog,
+          {
+            open: dialog === "rename",
+            title: translate("files.rename", { value1: node.name }),
+            label: translate("files.name"),
+            value: name,
+            onChange: setName,
+            onCancel: () => setDialog(null),
+            onSubmit: mutate,
+            busy,
+            error
+          }
+        ),
+        /* @__PURE__ */ jsx13(
+          ConfirmDialog,
+          {
+            open: dialog === "delete",
+            title: translate("files.delete_c93ae0", { value1: node.name }),
+            description: translate(node.kind === "directory" ? "files.deleteFolderCannotUndo" : "files.deleteFileCannotUndo", { value1: node.path }),
+            onCancel: () => setDialog(null),
+            onConfirm: mutate,
+            busy,
+            error
+          }
+        )
+      ]
+    }
+  );
+}
+
+// src/components/graph-workspace/explorer/ExplorerNameBubble.tsx
+import { useCallback as useCallback2, useEffect as useEffect7, useRef as useRef10, useState as useState10 } from "react";
+import { createPortal as createPortal5 } from "react-dom";
+import { jsx as jsx14 } from "react/jsx-runtime";
+var HOVER_DELAY_MS = 400;
+var PRESS_DELAY_MS = 400;
+var MOVE_SLOP_PX = 10;
+var hideShown = null;
+var cancelWaiting = null;
+function useExplorerNameBubble(name) {
+  const label = useRef10(null);
+  const timer = useRef10(void 0);
+  const press = useRef10(null);
+  const shown = useRef10(false);
+  const [place, setPlace] = useState10(null);
+  const clear = () => window.clearTimeout(timer.current);
+  const hide = useCallback2(() => {
+    clear();
+    press.current = null;
+    shown.current = false;
+    setPlace(null);
+    if (hideShown === hide) hideShown = null;
+    if (cancelWaiting === hide) cancelWaiting = null;
+  }, []);
+  const held = useRef10(void 0);
+  const release = useCallback2(() => {
+    if (shown.current) {
+      window.clearTimeout(held.current);
+      held.current = window.setTimeout(() => {
+        held.current = void 0;
+      }, 600);
+    }
+    hide();
+  }, [hide]);
+  useEffect7(() => () => window.clearTimeout(held.current), []);
+  useEffect7(() => hide, [hide]);
+  const show = () => {
+    const element = label.current;
+    if (!element) return;
+    const row = element.closest('[role="treeitem"]');
+    const menu = row?.querySelector(".thread-graph-tree-actions") ?? null;
+    if (!truncated(element) && !underMenu(element, menu)) return;
+    const rowBox = (row ?? element).getBoundingClientRect();
+    const start = element.getBoundingClientRect().left;
+    const actions = menu?.getBoundingClientRect();
+    const end = Math.min(actions && actions.width > 0 ? actions.left : rowBox.right, window.innerWidth) - 6;
+    const left = Math.max(6, Math.min(start - 6, end - 160));
+    const above = rowBox.top > 64;
+    const ink = getComputedStyle(element).color;
+    if (hideShown && hideShown !== hide) hideShown();
+    if (cancelWaiting && cancelWaiting !== hide) cancelWaiting();
+    hideShown = hide;
+    cancelWaiting = null;
+    shown.current = true;
+    setPlace({
+      theme: shellThemeProps(element),
+      style: {
+        color: ink,
+        background: surfaceBehind(element),
+        borderColor: `color-mix(in srgb, ${ink} 22%, transparent)`,
+        position: "fixed",
+        left,
+        maxWidth: Math.max(160, end - left),
+        zIndex: 1e3,
+        ...above ? { bottom: window.innerHeight - rowBox.top + 4 } : { top: rowBox.bottom + 4 }
+      }
+    });
+  };
+  const handlers = {
+    onMouseEnter: () => {
+      clear();
+      timer.current = window.setTimeout(show, HOVER_DELAY_MS);
+      cancelWaiting = hide;
+    },
+    onMouseLeave: hide,
+    onTouchStart: (event) => {
+      const touch = event.touches[0];
+      if (!touch || event.touches.length > 1) return;
+      press.current = { x: touch.clientX, y: touch.clientY };
+      clear();
+      timer.current = window.setTimeout(() => {
+        if (press.current) show();
+      }, PRESS_DELAY_MS);
+      cancelWaiting = hide;
+    },
+    onTouchMove: (event) => {
+      const touch = event.touches[0];
+      if (press.current && touch && Math.hypot(touch.clientX - press.current.x, touch.clientY - press.current.y) > MOVE_SLOP_PX) hide();
+    },
+    onTouchEnd: release,
+    onTouchCancel: release,
+    // A hold that showed the name is only a look: no tap, no system menu.
+    onClickCapture: (event) => {
+      if (!shown.current && held.current === void 0) return;
+      window.clearTimeout(held.current);
+      held.current = void 0;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    onContextMenu: (event) => {
+      if (press.current) event.preventDefault();
+    }
+  };
+  const rowFocus = {
+    onFocus: (event) => {
+      if (event.target === event.currentTarget && focusVisible(event.currentTarget)) {
+        clear();
+        show();
+      }
+    },
+    onBlur: (event) => {
+      if (event.target === event.currentTarget) hide();
+    }
+  };
+  const bubble = place ? createPortal5(
+    /* @__PURE__ */ jsx14(
+      "div",
+      {
+        role: "tooltip",
+        className: `thread-ui-shell explorer-name-bubble ${place.theme.themeClass}`,
+        "data-theme-effective": place.theme["data-theme-effective"],
+        style: place.style,
+        children: name
+      }
+    ),
+    document.body
+  ) : null;
+  return { label, handlers, rowFocus, bubble };
+}
+function focusVisible(element) {
+  try {
+    return element.matches(":focus-visible");
+  } catch {
+    return false;
+  }
+}
+function underMenu(label, menu) {
+  if (!menu) return false;
+  const box = menu.getBoundingClientRect();
+  if (box.width <= 0) return false;
+  let last = null;
+  const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.length) last = node;
+  if (!last) return false;
+  const range = document.createRange();
+  if (typeof range.getBoundingClientRect !== "function") return false;
+  range.setStart(last, Math.max(0, last.length - (/[\udc00-\udfff]/.test(last.data[last.length - 1] ?? "") ? 2 : 1)));
+  range.setEnd(last, last.length);
+  const solid = box.left + (parseFloat(getComputedStyle(menu).paddingLeft) || 0);
+  return range.getBoundingClientRect().right > solid + 0.5;
+}
+function truncated(element) {
+  return [element, ...element.querySelectorAll("*")].some((node) => {
+    if (node.scrollWidth > node.clientWidth) return true;
+    if (!/^(?:hidden|clip|auto|scroll)$/.test(getComputedStyle(node).overflowX)) return false;
+    const range = document.createRange();
+    if (typeof range.getBoundingClientRect !== "function") return false;
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect().width > node.getBoundingClientRect().width + 0.01;
+  });
+}
+
+// src/components/graph-workspace/explorer/workspaceLinkedFiles.ts
+var LINKED_DIRECTORY_ID_PREFIX = "linked-dir:";
+function linkedParentDirectory(path) {
+  const index = path.lastIndexOf("/");
+  const parent = index >= 0 ? path.slice(0, index) : "";
+  if (/^[a-z]:$/i.test(parent)) return `${parent}/`;
+  return parent || "/";
+}
+function linkedDirectoryNodes(files) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const file of files) {
+    const parent = linkedParentDirectory(file.path);
+    groups.set(parent, [...groups.get(parent) ?? [], file]);
+  }
+  return [...groups].map(([parent, children]) => ({
+    id: `${LINKED_DIRECTORY_ID_PREFIX}${parent}`,
+    name: parent,
+    path: parent,
+    kind: "directory",
+    children: [...children].sort((left, right) => left.name.localeCompare(right.name)),
+    childrenLoaded: true,
+    hasChildren: true
+  }));
+}
+
+// src/components/graph-workspace/explorer/WorkspaceExplorerRow.tsx
+import { jsx as jsx15, jsxs as jsxs12 } from "react/jsx-runtime";
+function iconForNode(node, expanded) {
+  if (node.kind === "directory") {
+    return expanded ? /* @__PURE__ */ jsx15(FolderOpen, { "data-icon": "folder-open", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" }) : /* @__PURE__ */ jsx15(Folder2, { "data-icon": "folder", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" });
+  }
+  const extension = extensionOf(node.name);
+  if (extension === "zip") {
+    return /* @__PURE__ */ jsx15(FileArchive, { "data-icon": "archive", className: "workspace-node-icon is-archive h-4 w-4 text-amber-600" });
+  }
+  if (node.kind === "file" && ["png", "jpg", "jpeg", "gif", "webp", "svg"].includes(extension)) {
+    return /* @__PURE__ */ jsx15(FileImage, { "data-icon": "image", className: "workspace-node-icon is-image h-4 w-4 text-sky-500" });
+  }
+  if (node.kind === "artifact" || [
+    "xyz",
+    "extxyz",
+    "cif",
+    "pdf",
+    "json",
+    "ts",
+    "tsx",
+    "js",
+    "jsx",
+    "md",
+    "yaml",
+    "yml",
+    "py"
+  ].includes(extension)) {
+    return /* @__PURE__ */ jsx15(FileCode2, { "data-icon": "code", className: "workspace-node-icon is-code h-4 w-4 text-emerald-600" });
+  }
+  return /* @__PURE__ */ jsx15(File2, { "data-icon": "file", className: "workspace-node-icon is-file h-4 w-4 text-slate-400 dark:text-slate-500" });
+}
+function workspaceFileIcon(name) {
+  return iconForNode({ id: name, name, path: name, kind: "file", children: [] }, false);
+}
+function openRowMenu(row) {
+  const trigger = row.querySelector('button[aria-haspopup="menu"]');
+  if (!trigger) return false;
+  trigger.click();
+  return true;
+}
+function WorkspaceExplorerRow({
+  row,
+  selected,
+  focused,
+  loading: loading2,
+  error,
+  rowRef,
+  onFocus,
+  onKeyDown,
+  onSelect,
+  onToggle,
+  onPreview,
+  onPin,
+  onRetry,
+  onDownload,
+  onCopyPath,
+  onRename,
+  onDelete
+}) {
+  useI18n();
+  const nameBubble = useExplorerNameBubble(row.compactPathSegments?.join("/") ?? row.node.source.name);
+  const node = {
+    ...row.node.source,
+    children: []
+  };
+  const isDirectory = node.kind === "directory";
+  const linkedDirectory = node.id.startsWith(LINKED_DIRECTORY_ID_PREFIX);
+  const canToggleDirectory = isDirectory && Boolean(node.path);
+  const expanded = Boolean(row.expanded);
+  const paddingLeft = `${row.depth * 0.5 + 0.5}rem`;
+  const displayName = row.compactPathSegments?.join("/") ?? node.name;
+  return /* @__PURE__ */ jsxs12(
+    "div",
+    {
+      ref: rowRef,
+      role: "treeitem",
+      "aria-label": displayName,
+      "aria-level": row.depth + 1,
+      "aria-posinset": row.posInSet,
+      "aria-setsize": row.setSize,
+      "aria-selected": selected,
+      ...isDirectory ? { "aria-expanded": expanded } : {},
+      tabIndex: focused ? 0 : -1,
+      "data-explorer-node-id": node.id,
+      "data-explorer-path": node.path,
+      className: `thread-graph-tree-row group relative flex min-w-0 items-center text-sm transition ${selected ? "is-selected" : ""} ${focused ? "is-focused" : ""}`,
+      style: { paddingLeft },
+      onFocus: (event) => {
+        onFocus();
+        nameBubble.rowFocus.onFocus(event);
+      },
+      onBlur: nameBubble.rowFocus.onBlur,
+      onKeyDown: (event) => {
+        if ((event.key === "ContextMenu" || event.key === "F10" && event.shiftKey) && openRowMenu(event.currentTarget)) {
+          event.preventDefault();
+          return;
+        }
+        onKeyDown(event);
+      },
+      onContextMenu: (event) => {
+        if (openRowMenu(event.currentTarget)) event.preventDefault();
+      },
+      onDoubleClick: () => {
+        if (!isDirectory) onPin?.(node);
+      },
+      children: [
+        row.depth > 0 ? /* @__PURE__ */ jsx15(
+          "span",
+          {
+            className: "thread-graph-tree-indent-guides pointer-events-none absolute inset-y-0 left-0",
+            "aria-hidden": "true",
+            children: Array.from({ length: row.depth }, (_, index) => /* @__PURE__ */ jsx15(
+              "span",
+              {
+                className: "absolute inset-y-0 border-l",
+                style: { left: `${index * 0.5 + 0.75}rem` }
+              },
+              index
+            ))
+          }
+        ) : null,
+        canToggleDirectory ? /* @__PURE__ */ jsx15(
+          "button",
+          {
+            type: "button",
+            tabIndex: -1,
+            "aria-label": `${expanded ? translate("files.collapse") : translate("files.expand")} ${node.name}`,
+            className: "thread-graph-tree-toggle inline-flex h-7 w-7 shrink-0 items-center justify-center sm:h-6 sm:w-6",
+            onClick: () => {
+              if (node.path) {
+                onToggle(node.path);
+              }
+            },
+            children: loading2 ? /* @__PURE__ */ jsx15(LoaderCircle, { className: "h-3.5 w-3.5 request-spin text-slate-400 motion-reduce:animate-none" }) : expanded ? /* @__PURE__ */ jsx15(ChevronDown, { className: "h-3.5 w-3.5 text-slate-400" }) : /* @__PURE__ */ jsx15(ChevronRight3, { className: "h-3.5 w-3.5 text-slate-400" })
+          }
+        ) : /* @__PURE__ */ jsx15("span", { className: "h-7 w-7 shrink-0 sm:h-6 sm:w-6", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsxs12(
+          "button",
+          {
+            type: "button",
+            tabIndex: -1,
+            className: "flex min-h-11 min-w-0 flex-1 items-center gap-2 py-2 pr-2 text-left sm:min-h-7 sm:py-1",
+            onClick: (event) => {
+              onSelect(node);
+              if (canToggleDirectory && event.detail < 2) onToggle(node.path);
+            },
+            children: [
+              linkedDirectory ? /* @__PURE__ */ jsx15(FolderSymlink, { "data-icon": "folder-link", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400", "aria-hidden": "true" }) : iconForNode(node, expanded),
+              linkedDirectory ? (
+                // Long host paths keep their meaningful tail visible.
+                /* @__PURE__ */ jsx15("span", { className: "workspace-linked-directory-label min-w-0 flex-1", title: `${displayName}
+${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */ jsx15("bdi", { children: displayName }) })
+              ) : /* @__PURE__ */ jsx15("span", { ref: nameBubble.label, className: "explorer-name flex min-w-0 flex-1", ...nameBubble.handlers, children: /* @__PURE__ */ jsx15(MiddleName, { name: displayName, ranges: row.matchRanges }) })
+            ]
+          }
+        ),
+        isDirectory && error ? /* @__PURE__ */ jsx15(
+          ErrorMark,
+          {
+            className: "mr-1",
+            tabIndex: -1,
+            message: error,
+            onRetry: onRetry ? () => onRetry(node.path) : void 0,
+            retryLabel: translate("files.retryLoading", { value1: node.name })
+          }
+        ) : null,
+        !linkedDirectory && node.path ? /* @__PURE__ */ jsx15(
+          WorkspaceNodeActions,
+          {
+            node,
+            ...onDownload ? { onDownload } : {},
+            ...onCopyPath ? { onCopyPath } : {},
+            ...onRename && !node.path.startsWith("/") && !/^[a-z]:/i.test(node.path) ? { onRename } : {},
+            ...onDelete && !node.path.startsWith("/") && !/^[a-z]:/i.test(node.path) ? { onDelete } : {}
+          }
+        ) : null,
+        nameBubble.bubble
+      ]
+    }
+  );
+}
+
 // src/components/workbench/FilePanelContext.tsx
 import { createContext as createContext3, useContext as useContext3 } from "react";
 var FilePanelContext = createContext3(null);
@@ -2170,7 +2888,7 @@ var useFilePanel = () => useContext3(FilePanelContext);
 // src/components/graph-ui/Button.tsx
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
-import { jsx as jsx12 } from "react/jsx-runtime";
+import { jsx as jsx16 } from "react/jsx-runtime";
 var buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
   {
@@ -2204,7 +2922,7 @@ function Button({
   ...props
 }) {
   const Comp = asChild ? Slot : "button";
-  return /* @__PURE__ */ jsx12(
+  return /* @__PURE__ */ jsx16(
     Comp,
     {
       "data-slot": "button",
@@ -2249,21 +2967,6 @@ export {
   highlightCode,
   useTabScrollEdges,
   useRevealSelectedTab,
-  Dialog,
-  DialogTrigger,
-  DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  RenameDialog,
-  FilePanelContext,
-  useFilePanel,
-  useTabCloseFocus,
-  TabScrollButtons,
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
   MOLECULAR_EXTENSIONS,
   IMAGE_EXTENSIONS,
   PDF_EXTENSIONS,
@@ -2279,6 +2982,25 @@ export {
   flattenWorkspaceNodes,
   findFirstPreviewNode,
   collectAncestorPaths,
+  RenameDialog,
+  Dialog,
+  DialogTrigger,
+  DialogClose,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  linkedParentDirectory,
+  linkedDirectoryNodes,
+  workspaceFileIcon,
+  WorkspaceExplorerRow,
+  FilePanelContext,
+  useFilePanel,
+  useTabCloseFocus,
+  TabScrollButtons,
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
   documentStores,
   documentListeners,
   getDirtyWorkspaceDocumentCount,

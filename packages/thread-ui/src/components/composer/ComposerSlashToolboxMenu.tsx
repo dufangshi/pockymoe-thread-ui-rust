@@ -1,7 +1,6 @@
 import { translate, useI18n, type TranslationKey } from '../../i18n';
 import { ComposerMenuSurface } from './ComposerMenuSurface';
 import type {
-  AgentBackendToolboxItemSchemaDto,
   AgentHookDto,
   AgentHookEventNameDto,
   CollaborationModeDto,
@@ -18,10 +17,14 @@ import { useEffect, useRef, type ComponentType, type MouseEvent, type SVGProps }
 import {
   ChevronRight,
   CircleSlash,
+  Cpu,
+  Gauge,
   GitFork,
   History,
+  KeyRound,
   ListChecks,
   MessageSquarePlus,
+  MessagesSquare,
   Plug,
   Shrink,
   SlidersHorizontal,
@@ -44,7 +47,7 @@ import { ComposerGoalsPanel } from './ComposerGoalsPanel';
 import { ComposerMcpPanel } from './ComposerMcpPanel';
 import { ComposerSkillsPanel } from './ComposerSkillsPanel';
 import { ErrorMark } from '../copy/ErrorMark';
-import type { ToolboxItemStatus } from './composerToolbox';
+import type { ComposerToolboxItem, ToolboxItemStatus } from './composerToolbox';
 import type {
   HookScope,
   HooksPanelMode,
@@ -65,6 +68,10 @@ const toolboxIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   mcp: Plug,
   hooks: Webhook,
   harness: SlidersHorizontal,
+  model: Cpu,
+  effort: Gauge,
+  permission: KeyRound,
+  side: MessagesSquare,
   prompt: MessageSquarePlus,
   unsupported: CircleSlash,
 };
@@ -173,6 +180,7 @@ export function ComposerSlashToolboxMenu({
   onToggle,
   onClose,
   onToolboxItemClick,
+  onRunTyped,
   onUpdateSettings,
   toolboxItemDisabled,
   toolboxItemClassName,
@@ -214,7 +222,7 @@ export function ComposerSlashToolboxMenu({
   slashQuery?: string | null;
   /** The row Enter would run, among the shown ones. */
   slashActive?: number;
-  availableToolboxItems: AgentBackendToolboxItemSchemaDto[];
+  availableToolboxItems: ComposerToolboxItem[];
   planModeAvailable: boolean;
   forkFromTurnAvailable: boolean;
   /** The fork panel's agent row, when forks can go to another agent. */
@@ -262,14 +270,17 @@ export function ComposerSlashToolboxMenu({
   onToggle: () => void;
   onClose?: () => void;
   onToolboxItemClick: (
-    item: AgentBackendToolboxItemSchemaDto,
+    item: ComposerToolboxItem,
     event: MouseEvent<HTMLButtonElement>,
   ) => void;
+  /** A row of the list typed `/` opened runs: the typed command was a request
+      for the tool, so it leaves the prompt first. */
+  onRunTyped?: (() => void) | undefined;
   onUpdateSettings: (input: UpdateThreadSettingsInput) => void;
-  toolboxItemDisabled: (item: AgentBackendToolboxItemSchemaDto) => boolean;
-  toolboxItemClassName: (item: AgentBackendToolboxItemSchemaDto) => string;
-  toolboxItemActive?: (item: AgentBackendToolboxItemSchemaDto) => boolean;
-  toolboxItemStatus: (item: AgentBackendToolboxItemSchemaDto) => ToolboxItemStatus;
+  toolboxItemDisabled: (item: ComposerToolboxItem) => boolean;
+  toolboxItemClassName: (item: ComposerToolboxItem) => string;
+  toolboxItemActive?: (item: ComposerToolboxItem) => boolean;
+  toolboxItemStatus: (item: ComposerToolboxItem) => ToolboxItemStatus;
   onSetSlashPanelView: (view: SlashPanelView) => void;
   onViewGoals?: () => Promise<void> | void;
   onUpdateGoal?: (input: UpdateThreadGoalInput) => Promise<void> | void;
@@ -309,10 +320,17 @@ export function ComposerSlashToolboxMenu({
   const shownItems = availableToolboxItems.filter(item => matches(item.command));
   // Rows in the order Enter cycles through them.
   const activeCommand = [...(planShown ? ['/plan'] : []), ...shownItems.map(item => item.command)][slashActive];
-  const activeProps = (command: string) => ({
+  const activeProps = (command: string, on?: boolean) => ({
     'data-slash-row': true,
-    'data-active': slashQuery !== null && command === activeCommand ? true : undefined,
+    // In the typed list only the row Enter would run is marked.
+    'data-active': (slashQuery !== null ? command === activeCommand : on) || undefined,
+    // The prompt keeps focus and its caret while a typed list's row is pressed.
+    ...(slashQuery !== null ? { onMouseDown: (event: MouseEvent) => event.preventDefault() } : {}),
   });
+  const run = (action: () => void) => {
+    if (slashQuery !== null) onRunTyped?.();
+    action();
+  };
   const panelCommand: Partial<Record<SlashPanelView, string>> = { fork: '/fork', forkTurns: '/fork', skills: '/skills', hooks: '/hooks', mcp: '/mcp' };
   // Opened with the button, the root list is a menu (focus, arrows, Esc). The
   // list typed `/` opens keeps focus in the prompt; panels are forms.
@@ -325,7 +343,7 @@ export function ComposerSlashToolboxMenu({
       ?.querySelector<HTMLElement>('[data-slash-surface] button:not([disabled])')
       ?.focus({ preventScroll: true });
   }, [open, slashPanelView, slashQuery]);
-  const rowClass = (item: AgentBackendToolboxItemSchemaDto) => toolboxItemClassName(item);
+  const rowClass = (item: ComposerToolboxItem) => toolboxItemClassName(item);
   return (
     <div className="relative" ref={surfaceRef}>
       <InputGroupButton
@@ -374,13 +392,13 @@ export function ComposerSlashToolboxMenu({
                   aria-checked={displayedCollaborationMode === 'plan'}
                   data-on={displayedCollaborationMode === 'plan' || undefined}
                   disabled={settingsBusy}
-                  onClick={() =>
+                  onClick={() => run(() =>
                     onUpdateSettings({
                       collaborationMode:
                         displayedCollaborationMode === 'plan'
                           ? 'default'
                           : 'plan',
-                    })
+                    }))
                   }
                   className={`${menuItemClassName} block w-full rounded-xl px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-60`}
                 >
@@ -409,7 +427,7 @@ export function ComposerSlashToolboxMenu({
                       role="menuitem"
                       {...activeProps(item.command)}
                       disabled={toolboxItemDisabled(item)}
-                      onClick={(event) => onToolboxItemClick(item, event)}
+                      onClick={(event) => run(() => onToolboxItemClick(item, event))}
                       className={`${rowClass(item)} mt-0 min-w-0 flex-1`}
                       aria-label={translate("chat.openGoalComposer")}
                     >
@@ -439,12 +457,11 @@ export function ComposerSlashToolboxMenu({
                     type="button"
                     role={toggle ? 'menuitemcheckbox' : 'menuitem'}
                     {...(toggle ? { 'aria-checked': status.on } : {})}
-                    {...activeProps(item.command)}
+                    {...activeProps(item.command, active)}
                     data-toolbox-action={item.action}
-                    data-active={active}
                     data-on={toggle && status.on ? true : undefined}
                     disabled={toolboxItemDisabled(item)}
-                    onClick={(event) => onToolboxItemClick(item, event)}
+                    onClick={(event) => run(() => onToolboxItemClick(item, event))}
                     className={`${rowClass(item)} ${index === 0 && !planShown ? 'mt-0' : ''}`}
                   >
                     <div className="flex items-center justify-between gap-3">

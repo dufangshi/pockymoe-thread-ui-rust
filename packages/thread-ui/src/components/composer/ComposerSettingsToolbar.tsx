@@ -8,6 +8,7 @@ import type {
 import type { CSSProperties, ReactNode } from 'react';
 
 import { InputGroupButton } from '../graph-ui/InputGroup';
+import type { PermissionMode } from '../permission/permissionMode';
 import type { SettingsMenu } from './types';
 import { formatReasoningEffortLabel, reasoningEffortColor } from './composerUtils';
 import { ComposerContextControl, type ThreadContextInspector } from './ComposerContextControl';
@@ -61,6 +62,7 @@ export function ComposerSettingsToolbar({
   beforeSend,
   onSetOpenMenu,
   onUpdateSettings,
+  permission = null,
 }: {
   beforeSend?: ReactNode;
   openMenu: SettingsMenu;
@@ -109,6 +111,8 @@ export function ComposerSettingsToolbar({
   sendButtonBaseClassName: string;
   onSetOpenMenu: (updater: (current: SettingsMenu) => SettingsMenu) => void;
   onUpdateSettings: (input: UpdateThreadSettingsInput) => void;
+  /** The permission modes a phone's model sheet lists at its foot. */
+  permission?: { value: PermissionMode; onChange: (mode: PermissionMode) => void } | null;
 }) {
   useI18n();
   // Theme flags: the harness avatar and a chevron on the model chip, and a
@@ -128,6 +132,8 @@ export function ComposerSettingsToolbar({
     modelOptions.find((entry) => entry.model === model)?.displayName ||
     model ||
     translate('chat.selectModel');
+  // `/effort` opens the same picker at its slider.
+  const modelMenuOpen = openMenu === 'model' || openMenu === 'effort';
   const supportsEffort = supportedEfforts.length > 0;
   const effortLabel = formatReasoningEffortLabel(reasoningEffort);
 
@@ -146,12 +152,12 @@ export function ComposerSettingsToolbar({
               : selectedModelLabel
           }
           aria-haspopup="menu"
-          aria-expanded={openMenu === 'model'}
+          aria-expanded={modelMenuOpen}
           disabled={
             settingsBusy || (!onOpenHarness && (modelControlsDisabled || modelOptions.length === 0))
           }
           onClick={() =>
-            onSetOpenMenu((current) => (current === 'model' ? null : 'model'))
+            onSetOpenMenu((current) => (current === 'model' || current === 'effort' ? null : 'model'))
           }
           data-testid="composer-model-label"
           title={`${selectedModelLabel}${supportsEffort ? ` · ${effortLabel}` : ''}`}
@@ -181,8 +187,10 @@ export function ComposerSettingsToolbar({
             onClose={() => onSetOpenMenu(() => null)}
           />
         ) : null}
-        {openMenu === 'model' && (
+        {modelMenuOpen && (
           <ComposerModelPicker
+            startAtEffort={openMenu === 'effort'}
+            permission={permission ? { ...permission, agent: agent ?? null } : null}
             model={model}
             modelOptions={modelOptions}
             reasoningEffort={reasoningEffort}

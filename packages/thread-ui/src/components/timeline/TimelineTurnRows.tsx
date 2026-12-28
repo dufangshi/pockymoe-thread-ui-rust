@@ -439,6 +439,8 @@ interface ThreadTurnRowProps {
   absoluteIndex: number;
   isCollapsed: boolean;
   livePlan: LivePlan | null;
+  /** The composer shows the running plan, so the transcript does not repeat it. */
+  planInComposer?: boolean | undefined;
   liveItems: ThreadHistoryItemDto[] | null;
   liveActivityAt?: string | null;
   liveOutput: string;
@@ -689,6 +691,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   onBeforeMessageResize,
   scrollRootRef,
   articleRef,
+  planInComposer = false,
 }: ThreadTurnRowProps) {
   const { locale: i18nLocale } = useI18n();
   const showReasoningSummaries = useAppShellNav()?.showReasoningSummaries ?? false;
@@ -720,7 +723,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     [liveActivityAt, mergedItems, turn.startedAt],
   );
   // The plan reads as the agent last reported it; the transcript does not guess progress.
-  const displayedLivePlan = livePlan;
+  const displayedLivePlan = planInComposer ? null : livePlan;
+  // Its checklist row stays out of the running turn too; it is in the finished work.
+  const planRowInComposer = planInComposer && livePlan && activeForRendering ? `${livePlan.turnId}:plan` : null;
   const visibleLiveOutput = useMemo(
     () => getLiveOutputTailForTurn(liveOutput, mergedItems),
     [liveOutput, mergedItems],
@@ -733,8 +738,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       // A wake turn hides only the wake prompt the system wrote; the reader's own
       // prompts in it are kept (they render outside the wake's fold).
       !(nestedPeerWork && isWakeEnvelope(item)) && item.id !== omitAgentId && !omitItemIds?.has(item.id) &&
+      item.id !== planRowInComposer &&
       !(failedWith && item.kind === 'agentMessage' && echoesFailure(failedWith, item.text))),
-    [activeForRendering, mergedItems, showReasoningSummaries, nestedPeerWork, omitAgentId, omitItemIds, failedWith],
+    [activeForRendering, mergedItems, showReasoningSummaries, nestedPeerWork, omitAgentId, omitItemIds, failedWith, planRowInComposer],
   );
   // The first prompt started the turn; any later one was added while it worked.
   const prompts = preparedItems.filter(item => item.kind === 'userMessage');

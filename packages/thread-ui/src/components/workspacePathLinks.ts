@@ -69,6 +69,10 @@ export function parseWorkspacePathText(value: string, root?: string) {
 const pathPattern = /(?<![\p{L}\p{N}_:/.-])(?:[a-zA-Z]:[\\/]|\.{1,2}\/|\/)?[\p{L}\p{N}_.-]+(?:[\\/][\p{L}\p{N}_.-]+)+(?:[\\/])?(?:(?:#L|:)\d+(?::\d+)?)?/gu;
 export const hasWorkspacePathSyntax = (text: string) => new RegExp(pathPattern).test(text);
 
+/** Written plainly, the whole path reads and links as one path (`pathPattern`);
+    others, such as names with a space or brackets, need code marks. */
+export const isPlainWorkspacePath = (path: string) => /^(?:\.\/)?[\p{L}\p{N}_.-]+(?:\/[\p{L}\p{N}_.-]+)*$/u.test(path);
+
 interface MarkdownNode { type: string; value?: string; children?: MarkdownNode[]; url?: string; }
 /** Leave code fences, existing links, images, HTML and math untouched. */
 export function remarkWorkspacePaths() {

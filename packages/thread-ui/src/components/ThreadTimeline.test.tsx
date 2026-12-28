@@ -983,6 +983,18 @@ describe('ThreadTimeline', () => {
     expect(element.textContent).toContain('Finished');
   });
 
+  it('leaves the running plan to the composer, and lists it with the finished work', () => {
+    const plan = { id: 'turn-1:plan', kind: 'plan' as const, text: '- [x] Read report\n- [ ] Write summary', status: 'inProgress' };
+    const turn = { ...completedTurn([{ id: 'prompt', kind: 'userMessage' as const, text: 'Check' },
+      { ...plan, id: `${completedTurn([]).id}:plan` }, { id: 'reply', kind: 'agentMessage' as const, text: 'Working' }]), status: 'inProgress' as const };
+    const livePlan = { turnId: turn.id, explanation: null, plan: [{ step: 'Read report', status: 'completed' as const }, { step: 'Write summary', status: 'pending' as const }] };
+    const element = render(<ThreadTimeline liveOutput="" threadRunning activeTurnId={turn.id} turns={[turn]} livePlan={livePlan} planInComposer />);
+    expect(element.textContent).toContain('Working');
+    expect(element.textContent).not.toContain('Write summary');
+    flushSync(() => root?.render(<ThreadTimeline liveOutput="" threadRunning activeTurnId={turn.id} turns={[turn]} livePlan={livePlan} />));
+    expect(element.textContent).toContain('Write summary');
+  });
+
   it('uses hydrated deferred flags so an empty expansion cannot show a stale step count', async () => {
     const summary: ThreadTurnDto = {
       ...completedTurn([

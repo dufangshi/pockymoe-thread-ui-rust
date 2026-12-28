@@ -7,20 +7,20 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type {
-  AgentBackendToolboxItemSchemaDto,
   ThreadForkTurnOptionDto,
   ThreadHooksDto,
   ThreadMcpServersDto,
   ThreadSkillsDto,
 } from '@pockymoe/shared';
 
+import type { ComposerToolboxItem } from './composerToolbox';
 import type { SlashPanelState, SlashPanelView } from './types';
 import { ComposerSlashToolboxMenu } from './ComposerSlashToolboxMenu';
 
 let root: Root | null = null;
 let container: HTMLDivElement | null = null;
 
-const toolboxItems: AgentBackendToolboxItemSchemaDto[] = [
+const toolboxItems: ComposerToolboxItem[] = [
   {
     action: 'fast',
     command: '/fast',
@@ -124,11 +124,11 @@ function renderMenu({
 }: {
   open?: boolean;
   initialView?: SlashPanelView;
-  items?: AgentBackendToolboxItemSchemaDto[];
+  items?: ComposerToolboxItem[];
   skills?: SlashPanelState<ThreadSkillsDto>;
   onToggle?: () => void;
   onToolboxItemClick?: (
-    item: AgentBackendToolboxItemSchemaDto,
+    item: ComposerToolboxItem,
     event: React.MouseEvent<HTMLButtonElement>,
   ) => void;
   planModeAvailable?: boolean;
@@ -315,7 +315,7 @@ describe('ComposerSlashToolboxMenu', () => {
   });
 
   it('splits goal list navigation from opening the goal composer', () => {
-    const goalItem: AgentBackendToolboxItemSchemaDto = {
+    const goalItem: ComposerToolboxItem = {
       action: 'goal',
       command: '/goal',
       label: 'Goal',
@@ -334,7 +334,7 @@ describe('ComposerSlashToolboxMenu', () => {
   });
 
   it('opens goal compose mode only from the trailing Open action', () => {
-    const goalItem: AgentBackendToolboxItemSchemaDto = {
+    const goalItem: ComposerToolboxItem = {
       action: 'goal',
       command: '/goal',
       label: 'Goal',

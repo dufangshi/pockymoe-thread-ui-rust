@@ -1,8 +1,10 @@
 import { getLocale } from '../../i18n';
 import { translate, useI18n } from '../../i18n';
 import { useEffect, useId, useRef, useState } from 'react';
+import { TriangleAlert } from 'lucide-react';
 import { useVisibleClock } from '../../visibleClock';
 import { ComposerMenuSurface } from './ComposerMenuSurface';
+import { paceTime, subscriptionRunOut } from './subscriptionPace';
 import type {
   AgentSubscriptionUsageDto,
   AgentSubscriptionUsageWindowDto,
@@ -203,6 +205,8 @@ export function ComposerSubscriptionUsage({
   const now = useVisibleClock(open, 60_000);
   const detailsId = useId();
   const ref = useRef<HTMLButtonElement>(null);
+  // The windows already warned about, so a warning does not blink on and off.
+  const warned = useRef(new Set<string>());
   useEffect(() => {
     if (!open) return;
     const close = () => { setDetailsVisible(false); setHovered(false); setKeyboardFocused(false); };
@@ -218,17 +222,32 @@ export function ComposerSubscriptionUsage({
   const activeGroup = groups?.[0] ?? null;
   const providerName = providerDisplayName(usage.provider);
   const subject = activeGroup ? `${providerName} · ${activeGroup.label}` : providerName;
+  // A last known reading says nothing about the pace now.
+  const paceNote = (window: AgentSubscriptionUsageWindowDto) => {
+    const runsOut = usage.stale ? null : subscriptionRunOut(window, { observedAt: usage.observedAt, now, warned: warned.current.has(window.id) });
+    if (runsOut === null) { warned.current.delete(window.id); return null; }
+    warned.current.add(window.id);
+    return translate("chat.subscriptionPace", {
+      time: paceTime(runsOut, now, getLocale()),
+      reset: paceTime(Date.parse(window.resetsAt!), now, getLocale()),
+    });
+  };
   const description = windows
     .map((window) => {
       const remaining = Math.max(0, Math.round(100 - window.usedPercent));
-      return `${window.label}: ${translate("chat.remainingPercentage", { value1: remaining })}, ${resetLabel(window.resetsAt, false, now, window.usedPercent)}`;
+      return [
+        `${window.label}: ${translate("chat.remainingPercentage", { value1: remaining })}, ${resetLabel(window.resetsAt, false, now, window.usedPercent)}`,
+        paceNote(window),
+      ].filter(Boolean).join(translate("chat.listSeparator"));
     })
     .join(translate("chat.listSeparator"));
   const observed = new Date(usage.observedAt);
   const updated = Number.isNaN(observed.getTime()) ? translate("chat.updateTimeUnavailable") : translate("chat.updated", { value1: observed.toLocaleString(getLocale()) });
   const freshness = `${usage.stale ? translate("chat.lastKnown") : ''}${updated}`;
 
-  const renderDetailWindow = (window: AgentSubscriptionUsageWindowDto) => (
+  const renderDetailWindow = (window: AgentSubscriptionUsageWindowDto) => {
+    const pace = paceNote(window);
+    return (
     <div key={window.id} className="thread-subscription-usage-detail-window">
       <div className="thread-subscription-usage-detail-heading">
         <span>{window.label}</span>
@@ -249,8 +268,10 @@ export function ComposerSubscriptionUsage({
           {resetLabel(window.resetsAt, absoluteReset, now, window.usedPercent)}
         </div>
       )}
+      {pace ? <p className="thread-subscription-usage-detail-pace"><TriangleAlert aria-hidden="true" />{pace}</p> : null}
     </div>
-  );
+    );
+  };
 
   return (
     <>
@@ -272,8 +293,10 @@ export function ComposerSubscriptionUsage({
       {windows.map((window) => {
         const remaining = Math.max(0, Math.min(100, 100 - window.usedPercent));
         const hue = Math.round(18 + (remaining / 100) * 190);
+        const short = paceNote(window) !== null;
         return (
-          <span key={window.id} className="thread-subscription-usage-window inline-flex items-center gap-0.5">
+          <span key={window.id} className="thread-subscription-usage-window inline-flex items-center gap-0.5" data-pace={short ? 'short' : undefined}>
+            {short ? <TriangleAlert aria-hidden="true" className="thread-subscription-usage-pace-mark" /> : null}
             <span className="font-normal tracking-[-0.01em]">{window.label}</span>
             <span
               data-subscription-window-track="true"
@@ -283,7 +306,7 @@ export function ComposerSubscriptionUsage({
                 className="block h-full rounded-full transition-[width] duration-500 ease-out"
                 style={{
                   width: `${remaining}%`,
-                  backgroundImage: `linear-gradient(90deg, oklch(68% 0.17 ${hue}), oklch(82% 0.13 ${Math.min(hue + 18, 235)}))`,
+                  backgroundImage: short ? 'none' : `linear-gradient(90deg, oklch(68% 0.17 ${hue}), oklch(82% 0.13 ${Math.min(hue + 18, 235)}))`,
                 }}
               />
             </span>

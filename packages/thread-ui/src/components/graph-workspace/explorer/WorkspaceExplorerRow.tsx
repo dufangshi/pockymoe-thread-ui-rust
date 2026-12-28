@@ -62,6 +62,11 @@ function iconForNode(node: WorkspaceTreeNode, expanded: boolean) {
   return <File data-icon="file" className="workspace-node-icon is-file h-4 w-4 text-slate-400 dark:text-slate-500" />;
 }
 
+/** The tree's icon for a file, where another list names files (the composer's `@` list). */
+export function workspaceFileIcon(name: string) {
+  return iconForNode({ id: name, name, path: name, kind: 'file', children: [] }, false);
+}
+
 /** Opens a row's ⋯ menu; false when the row has none. */
 function openRowMenu(row: HTMLElement) {
   const trigger = row.querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]');

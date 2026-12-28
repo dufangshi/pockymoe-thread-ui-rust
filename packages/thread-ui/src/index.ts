@@ -259,6 +259,9 @@ export { createSubagentDirectory, SubagentDirectoryContext, type SubagentDirecto
 import './styles/request-animations.css';
 
 export type { PromptQuote } from './components/composer/promptQuotes';
+export type { ComposerFileMatch, ComposerFileSearch } from './components/composer/fileMentions';
+export type { ComposerBranch } from './components/composer/ComposerBranchLine';
+export { promptHistoryFromTurns } from './components/composer/promptHistory';
 export { clipQuote, composeQuotedPrompt } from './components/composer/promptQuotes';
 export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';

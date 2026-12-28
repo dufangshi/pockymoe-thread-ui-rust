@@ -11,6 +11,7 @@ import type { PermissionMode } from '../permission/permissionMode';
 import { ComposerPromptEditor } from './ComposerPromptEditor';
 import { ComposerShellPromptInput } from './ComposerShellPromptInput';
 import type { ComposerQuoteDraft } from './composerUtils';
+import type { GraphChatLivePlan } from '../graph-chat/GraphChatTurnBody';
 
 export interface UseComposerPromptSlotsInput {
   isShellView: boolean;
@@ -34,6 +35,10 @@ export interface UseComposerPromptSlotsInput {
   graphChatInputClassName: string;
   promptInputClassName: string;
   goalComposeMode: boolean;
+  /** The running turn's plan, shown as a chip above the prompt. */
+  livePlan?: GraphChatLivePlan | null;
+  /** The `@` list that follows the prompt, for screen readers. */
+  mention?: { listId: string; activeId: string } | null;
   /** Plan mode is on: a chip above the prompt says so and turns it off. */
   planMode?: boolean;
   permissionMode?: PermissionMode | null;
@@ -88,6 +93,8 @@ export function useComposerPromptSlots({
   graphChatInputClassName,
   promptInputClassName,
   goalComposeMode,
+  livePlan = null,
+  mention = null,
   planMode = false,
   permissionMode = null,
   onRestoreFullAccess,
@@ -131,6 +138,7 @@ export function useComposerPromptSlots({
         hasUnsupportedImage={hasUnsupportedImage}
         imageSupported={imageSupported}
         disabled={disabled}
+        mention={mention}
         promptPlaceholder={promptPlaceholder}
         promptPlaceholderHint={promptPlaceholderHint}
         canInterrupt={canInterrupt}
@@ -160,6 +168,7 @@ export function useComposerPromptSlots({
     ) : !isShellView ? (
       <ComposerModeChips
         busy={settingsBusy || goalBusy}
+        livePlan={livePlan}
         plan={planMode && onExitPlanMode ? { onExit: onExitPlanMode } : null}
         permission={permissionMode && permissionMode !== 'full' && onRestoreFullAccess ? { mode: permissionMode, onExit: onRestoreFullAccess } : null}
         fast={fastMode && onExitFastMode ? { onExit: onExitFastMode } : null}

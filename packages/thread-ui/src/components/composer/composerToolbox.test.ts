@@ -9,6 +9,7 @@ import {
   toolboxItemClassName,
   toolboxItemDisabled,
   toolboxItemStatus,
+  withComposerCommands,
 } from './composerToolbox';
 
 function item(
@@ -232,5 +233,19 @@ describe('composerToolbox', () => {
     expect(toolboxItemActive(item('goal'), { fastMode: false, goalComposeMode: false, goalStatus: 'paused' })).toBe(false);
     expect(toolboxItemClassName('menu-item')).toContain('menu-item');
     expect(toolboxItemClassName('menu-item')).not.toContain('ui-status-warning');
+  });
+
+  it('adds the composer\'s own commands before the agent\'s prompts, never over one of the same name', () => {
+    const all = { model: true, effort: true, permission: true, side: true };
+    const items: AgentBackendToolboxItemSchemaDto[] = [
+      item('compact'),
+      { action: 'prompt', command: ' /Model ', label: 'the agent\'s own' },
+      { action: 'prompt', command: '/review', label: 'review' },
+    ];
+    const merged = withComposerCommands(items, all);
+    expect(merged.map((entry) => entry.command.trim())).toEqual(['/compact', '/effort', '/permission', '/side', '/Model', '/review']);
+    expect(merged.find((entry) => entry.command.includes('Model'))?.action).toBe('prompt');
+    expect(withComposerCommands(items, { model: false, effort: false, permission: false, side: false })).toEqual(items);
+    expect(toolboxItemActionDecision({ ...merged[1]! } as never, {} as never)).toEqual({ type: 'openMenu', menu: 'effort' });
   });
 });

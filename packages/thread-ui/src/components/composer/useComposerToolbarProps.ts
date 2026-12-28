@@ -1,5 +1,4 @@
 import type {
-  AgentBackendToolboxItemSchemaDto,
   CollaborationModeDto,
   ModelOptionDto,
   ReasoningEffortDto,
@@ -21,6 +20,7 @@ import {
   toolboxItemActive,
   toolboxItemDisabled,
   toolboxItemStatus,
+  type ComposerToolboxItem,
 } from './composerToolbox';
 import { PERMISSION_SANDBOX, type PermissionMode } from '../permission/permissionMode';
 import type {
@@ -70,7 +70,7 @@ export interface UseComposerToolbarPropsInput {
   inlineToggleClassName: string;
   sendButtonBaseClassName: string;
   slashPanelView: SlashPanelView;
-  availableToolboxItems: AgentBackendToolboxItemSchemaDto[];
+  availableToolboxItems: ComposerToolboxItem[];
   busy: boolean;
   settingsBusy: boolean;
   compactBusy: boolean;
@@ -139,6 +139,8 @@ export interface UseComposerToolbarPropsInput {
   onDismissPromptFocus: () => void;
   onSetOpenMenu: ComposerToolbarProps['onSetOpenMenu'];
   onToolboxItemClick: ComposerSlashToolboxProps['onToolboxItemClick'];
+  onRunTyped?: ComposerSlashToolboxProps['onRunTyped'];
+  branch?: ComposerToolbarProps['branch'];
   onSetSlashPanelView: ComposerSlashToolboxProps['onSetSlashPanelView'];
   onViewGoals?: ComposerSlashToolboxProps['onViewGoals'];
   onUpdateGoal: ComposerSlashToolboxProps['onUpdateGoal'];
@@ -296,6 +298,8 @@ export function useComposerToolbarProps({
   onShellControl,
   sendProgress = null,
   sendUnavailable = null,
+  onRunTyped,
+  branch = null,
 }: UseComposerToolbarPropsInput): ComposerToolbarProps {
   const slashToolboxProps: ComposerSlashToolboxProps | null = isShellView
     ? null
@@ -354,6 +358,7 @@ export function useComposerToolbarProps({
           ),
         onClose: () => onSetOpenMenu(() => null),
         onToolboxItemClick,
+        onRunTyped,
         onUpdateSettings,
         toolboxItemDisabled: (item) =>
           toolboxItemDisabled(item, {
@@ -477,6 +482,7 @@ export function useComposerToolbarProps({
         sendButtonBaseClassName,
         onSetOpenMenu,
         onUpdateSettings,
+        permission: permissionMode ? { value: permissionMode, onChange: (mode) => onUpdateSettings({ sandboxMode: PERMISSION_SANDBOX[mode] }) } : null,
       };
 
   const shellToolsPanelProps: ComposerShellToolsPanelProps | null =
@@ -503,6 +509,7 @@ export function useComposerToolbarProps({
     attachmentMenuProps,
     permissionMenuProps,
     settingsToolbarProps,
+    branch: isShellView ? null : branch,
     shellToolsPanelProps,
     shellControlState,
     onToggleView,

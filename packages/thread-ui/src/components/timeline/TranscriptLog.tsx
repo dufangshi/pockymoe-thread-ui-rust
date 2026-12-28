@@ -474,7 +474,7 @@ function SubagentRow({ item }: { item: ThreadHistoryItemDto }) {
         </button>
         {openWindow ? <button type="button" className="tlog-agent-name is-link" title={translate('chat.logOpenAgent', { name })} aria-label={translate('chat.logOpenAgent', { name })} onClick={openWindow}>{name}</button> : null}
         {/* The rest of the line opens the row too; the button before it says so to assistive technology. */}
-        <span className="tlog-agent-rest" aria-hidden="true" onClick={(event) => { actions?.anchor?.(event.currentTarget); setChosen(!open); }}>
+        <span className={`tlog-agent-rest${doing ? '' : ' is-counts'}`} aria-hidden="true" onClick={(event) => { actions?.anchor?.(event.currentTarget); setChosen(!open); }}>
           <span className={`tlog-agent-doing${doing?.mono ? ' is-mono' : ''}`}>{doing ? doing.text : <Parts parts={parts} />}</span>
           <SubagentTime item={item} info={info} work={work} running={running} />
         </span>

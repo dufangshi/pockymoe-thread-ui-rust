@@ -1,6 +1,8 @@
 import { Eye, Hand, Pause, Target, X, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { translate, useI18n } from '../../i18n';
+import type { GraphChatLivePlan } from '../graph-chat/GraphChatTurnBody';
+import { ComposerPlanChip, planProgress } from './ComposerPlanChip';
 
 /** One mode the next prompts run in, shown where the goal card sits, with its
     own way out (docs/ui-principles.md §12: a current mode is always visible in
@@ -50,18 +52,21 @@ function ModeChip({ mode, icon, label, detail, busy, exitLabel, exitIcon, onExit
 }
 
 /** The modes in force: an active goal, plan mode, fast mode and a permission
-    below full access, in one row. */
-export function ComposerModeChips({ busy, plan, fast, goal, permission }: {
+    below full access, in one row, after the plan the running turn follows. */
+export function ComposerModeChips({ busy, livePlan, plan, fast, goal, permission }: {
   busy: boolean;
+  livePlan?: GraphChatLivePlan | null;
   plan?: { onExit: () => void } | null;
   fast?: { onExit: () => void } | null;
   permission?: { mode: 'ask' | 'read'; onExit: () => void } | null;
   goal?: { objective: string; onPause: () => void; onOpen?: () => void } | null;
 }) {
   useI18n();
-  if (!plan && !fast && !goal && !permission) return null;
+  const steps = livePlan && planProgress(livePlan.plan) ? livePlan : null;
+  if (!plan && !fast && !goal && !permission && !steps) return null;
   return (
     <div className="composer-mode-chips mb-1.5 flex min-w-0 flex-wrap items-center gap-1.5" role="group" aria-label={translate('chat.composerModes')}>
+      {steps ? <ComposerPlanChip livePlan={steps} /> : null}
       {goal ? (
         <ModeChip
           mode="goal"

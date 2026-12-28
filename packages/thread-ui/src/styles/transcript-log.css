@@ -472,7 +472,7 @@
 .tlog-plan-count { font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .tlog-plan-note { margin: 0 0 4px; font-size: 12.5px; color: var(--theme-fg-soft); }
 .tlog-plan-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.thread-ui-shell .tlog-plan .tlog-plan-step { padding: 0; border: 0; border-radius: 0; background: none; }
+.thread-ui-shell :is(.tlog-plan, .composer-plan-chip) .tlog-plan-step { padding: 0; border: 0; border-radius: 0; background: none; }
 .tlog-plan-step { display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--theme-fg); }
 .tlog-plan-mark { flex: none; width: 1.6ch; font: 700 12px/1 var(--tlog-font-mono); text-align: center; }
 .tlog-plan-mark::before { content: '○'; color: var(--theme-fg-muted); }
@@ -945,7 +945,7 @@
 
 /* A native sub-agent: robot, name, what it does now, its time and mark. The
    name keeps its room and the action gives way; both cut to one line. */
-.thread-ui-shell .tlog-agent-head { flex: 0 0 auto; max-width: 60%; padding-right: 0; }
+.thread-ui-shell .tlog-agent-head { flex: 0 1 auto; padding-right: 0; }
 .thread-ui-shell .tlog-agent-icon { width: 13px; height: 13px; }
 .thread-ui-shell .tlog-agent-name {
   flex: 0 1 auto;
@@ -960,6 +960,8 @@
   white-space: nowrap;
 }
 .thread-ui-shell .tlog-agent-head .tlog-agent-name { max-width: none; }
+.thread-ui-shell .tlog-agent-head { max-width: 72%; }
+.thread-ui-shell .tlog-agent-head:has(+ .tlog-agent-name) { flex: none; }
 .thread-ui-shell .tlog-agent-name.is-link { min-height: var(--tlog-row-height); padding-left: 8px; }
 .thread-ui-shell .tlog-agent-name.is-link:active { text-decoration: underline; text-underline-offset: 2px; }
 @media (hover: hover) {
@@ -979,5 +981,17 @@
 }
 .thread-ui-shell .tlog-agent-doing { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-ui-shell .tlog-agent-doing.is-mono { font-family: var(--tlog-font-mono); font-size: 11px; }
+/* Counts are read whole; a long name gives way to them. */
+.thread-ui-shell .tlog-agent-rest.is-counts { flex: 1 0 auto; }
+.thread-ui-shell .is-counts > .tlog-agent-doing { flex: 1 0 auto; }
 .thread-ui-shell .tlog-agent-time { flex: none; font-variant-numeric: tabular-nums; }
 .thread-ui-shell .tlog-agent-mark { display: inline-flex; flex: none; align-items: center; min-width: 14px; margin-right: 6px; }
+
+/* Words of an answer being written come in softly (useStreamingFade): painted
+   lighter for a moment, one step after the other, never moved. currentColor keeps
+   links and code in their own colour; Chrome applies the share twice (50% shows
+   as 25%), other browsers once, so the steps are chosen to read well as both. */
+::highlight(stream-fade-1) { color: color-mix(in srgb, currentColor 50%, transparent); }
+::highlight(stream-fade-2) { color: color-mix(in srgb, currentColor 70%, transparent); }
+::highlight(stream-fade-3) { color: color-mix(in srgb, currentColor 84%, transparent); }
+::highlight(stream-fade-4) { color: color-mix(in srgb, currentColor 94%, transparent); }

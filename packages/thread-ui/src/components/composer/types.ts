@@ -17,6 +17,7 @@ export type SettingsMenu =
   | 'context'
   | 'effort'
   | 'shellTools'
+  | 'mention'
   | null;
 export type SlashPanelView =
   | 'root'

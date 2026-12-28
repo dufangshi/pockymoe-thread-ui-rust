@@ -22,6 +22,7 @@ import { MessageAttachment } from '../attachments/AttachmentTile';
 import type { ThreadTimelineAdapter } from '../../adapters';
 import { hasLikelyMarkdownSyntax } from '../markdownHeuristics';
 import { GraphChatMessageContent } from './GraphChatMessageContent';
+import { useStreamingFade } from './useStreamingFade';
 import { parseQuotedPrompt, type PromptQuote } from '../composer/promptQuotes';
 import { SentQuoteMark } from '../quotes/SentQuoteMark';
 
@@ -245,6 +246,7 @@ export const GraphChatMarkdownAwareBody = memo(
     const messageRef = useRef<HTMLDivElement | null>(null);
     const toggleRef = useRef<HTMLButtonElement | null>(null);
     const scrollAnchorRef = useRef<ScrollAnchor | null>(null);
+    useStreamingFade(messageRef, streaming);
     const [expanded, setExpanded] = useMessageExpansion(messageId, text, streaming);
     const isAnchorMessage = useIsSavedAnchorMessage(messageId);
     const shouldRenderMarkdown = hasLikelyMarkdownSyntax(text) || Boolean(resolveWorkspacePath && hasWorkspacePathSyntax(text));

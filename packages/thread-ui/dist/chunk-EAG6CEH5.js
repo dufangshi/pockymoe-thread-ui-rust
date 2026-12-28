@@ -3411,7 +3411,7 @@ var chatEn = {
   "chat.outlineLoading": "Loading\u2026",
   "chat.outlineAdded": "Added",
   "chat.outlineNoText": "(attachments only)",
-  "chat.gapTurns": "{{count}} turns not loaded",
+  "chat.gapTurns": { one: "{{count}} turn not loaded", other: "{{count}} turns not loaded" },
   "chat.gapNext": "Load the next {{count}} turns",
   "chat.gapPrevious": "Load the previous {{count}} turns",
   "chat.earlierTurns": "{{count}} earlier turns",
@@ -5707,6 +5707,7 @@ var sharingEn = {
 
 // src/i18n/workbench.en.ts
 var workbenchEn = {
+  "workbench.glanceChanges": "{{files}} files changed most recently, {{added}} lines added, {{removed}} removed",
   "workbench.gitOpen": "View Git changes",
   "workbench.gitRefresh": "Refresh Git status",
   "workbench.gitWorkingCopy": "Working directory",
@@ -13578,6 +13579,7 @@ var sharingZhCN = {
 
 // src/i18n/workbench.zh-CN.ts
 var workbenchZhCN = {
+  "workbench.glanceChanges": "\u6700\u8FD1\u6539\u4E86 {{files}} \u4E2A\u6587\u4EF6\uFF0C\u52A0 {{added}} \u884C\uFF0C\u51CF {{removed}} \u884C",
   "workbench.gitOpen": "\u67E5\u770B Git \u6539\u52A8",
   "workbench.gitRefresh": "\u5237\u65B0 Git \u72B6\u6001",
   "workbench.gitWorkingCopy": "\u5DE5\u4F5C\u76EE\u5F55",

@@ -1,4 +1,5 @@
 export const workbenchEn = {
+  "workbench.glanceChanges": "{{files}} files changed most recently, {{added}} lines added, {{removed}} removed",
   "workbench.gitOpen": "View Git changes",
   "workbench.gitRefresh": "Refresh Git status",
   "workbench.gitWorkingCopy": "Working directory",

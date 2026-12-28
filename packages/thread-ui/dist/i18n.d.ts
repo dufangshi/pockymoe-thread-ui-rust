@@ -2392,6 +2392,7 @@ declare const en: {
     readonly "vscode.openTunnel": "Open vscode.dev";
     readonly "vscode.openInVsCode": "Open in VS Code";
     readonly "vscode.openInVsCodeTitle": "Open {{value1}} in VS Code (vscode.dev, new tab)";
+    readonly "workbench.glanceChanges": "{{files}} files changed most recently, {{added}} lines added, {{removed}} removed";
     readonly "workbench.gitOpen": "View Git changes";
     readonly "workbench.gitRefresh": "Refresh Git status";
     readonly "workbench.gitWorkingCopy": "Working directory";
@@ -6387,7 +6388,10 @@ declare const en: {
     readonly "chat.outlineLoading": "Loading…";
     readonly "chat.outlineAdded": "Added";
     readonly "chat.outlineNoText": "(attachments only)";
-    readonly "chat.gapTurns": "{{count}} turns not loaded";
+    readonly "chat.gapTurns": {
+        readonly one: "{{count}} turn not loaded";
+        readonly other: "{{count}} turns not loaded";
+    };
     readonly "chat.gapNext": "Load the next {{count}} turns";
     readonly "chat.gapPrevious": "Load the previous {{count}} turns";
     readonly "chat.earlierTurns": "{{count}} earlier turns";
@@ -13365,6 +13369,7 @@ declare const zhCN: {
     "vscode.openTunnel": string;
     "vscode.openInVsCode": string;
     "vscode.openInVsCodeTitle": string;
+    "workbench.glanceChanges": "最近改了 {{files}} 个文件，加 {{added}} 行，减 {{removed}} 行";
     "workbench.gitOpen": "查看 Git 改动";
     "workbench.gitRefresh": "刷新 Git 状态";
     "workbench.gitWorkingCopy": "工作目录";
@@ -21495,6 +21500,7 @@ declare const resources: {
         readonly "vscode.openTunnel": "Open vscode.dev";
         readonly "vscode.openInVsCode": "Open in VS Code";
         readonly "vscode.openInVsCodeTitle": "Open {{value1}} in VS Code (vscode.dev, new tab)";
+        readonly "workbench.glanceChanges": "{{files}} files changed most recently, {{added}} lines added, {{removed}} removed";
         readonly "workbench.gitOpen": "View Git changes";
         readonly "workbench.gitRefresh": "Refresh Git status";
         readonly "workbench.gitWorkingCopy": "Working directory";
@@ -25490,7 +25496,10 @@ declare const resources: {
         readonly "chat.outlineLoading": "Loading…";
         readonly "chat.outlineAdded": "Added";
         readonly "chat.outlineNoText": "(attachments only)";
-        readonly "chat.gapTurns": "{{count}} turns not loaded";
+        readonly "chat.gapTurns": {
+            readonly one: "{{count}} turn not loaded";
+            readonly other: "{{count}} turns not loaded";
+        };
         readonly "chat.gapNext": "Load the next {{count}} turns";
         readonly "chat.gapPrevious": "Load the previous {{count}} turns";
         readonly "chat.earlierTurns": "{{count}} earlier turns";
@@ -32467,6 +32476,7 @@ declare const resources: {
         "vscode.openTunnel": string;
         "vscode.openInVsCode": string;
         "vscode.openInVsCodeTitle": string;
+        "workbench.glanceChanges": "最近改了 {{files}} 个文件，加 {{added}} 行，减 {{removed}} 行";
         "workbench.gitOpen": "查看 Git 改动";
         "workbench.gitRefresh": "刷新 Git 状态";
         "workbench.gitWorkingCopy": "工作目录";

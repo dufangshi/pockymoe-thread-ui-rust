@@ -854,7 +854,7 @@ export const chatEn = {
   "chat.outlineLoading": "Loading…",
   "chat.outlineAdded": "Added",
   "chat.outlineNoText": "(attachments only)",
-  "chat.gapTurns": "{{count}} turns not loaded",
+  "chat.gapTurns": { one: "{{count}} turn not loaded", other: "{{count}} turns not loaded" },
   "chat.gapNext": "Load the next {{count}} turns",
   "chat.gapPrevious": "Load the previous {{count}} turns",
   "chat.earlierTurns": "{{count}} earlier turns",

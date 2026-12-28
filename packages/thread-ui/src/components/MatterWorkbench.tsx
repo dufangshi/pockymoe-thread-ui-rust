@@ -34,6 +34,7 @@ import { WorkbenchContext } from './WorkbenchContext';
 import { homeRelativePath } from './WorkbenchPath';
 import { PathChip } from './copy/PathChip';
 import { ThreadToolsMenu } from './workbench/ThreadToolsMenu';
+import { ThreadGlanceCards, type LoadThreadGlance } from './workbench/ThreadGlance';
 import { StatusMark } from './StatusMark';
 import { ThreadOpeningBar } from './ThreadOpeningIndicator';
 import { ErrorMark } from './copy/ErrorMark';
@@ -203,6 +204,9 @@ export interface MatterWorkbenchOptions {
   /** Warm a thread's detail before it is opened (a row is pressed, or it is a
       dock swipe away), so opening it shows the conversation at once. */
   onPrefetchThread?: (href: string) => void;
+  /** What a row's hover card says beyond the row (`ThreadGlance`), by thread key and
+      its status now; the host keeps answers. Without it rows keep a plain tooltip. */
+  loadThreadGlance?: LoadThreadGlance;
   /** Store a new shortcut order (thread keys, first to last). */
   onReorderShortcuts?: (keys: string[]) => void;
   /** Store a new order of this workspace's conversations (root thread keys,
@@ -954,7 +958,10 @@ export function MatterWorkbench({
       aria-current={thread.key === o.currentKey ? 'page' : undefined}
       data-opening={isOpening || undefined}
       aria-busy={isOpening || undefined}
-      title={`${thread.title}\n${thread.subtitle} · ${isOpening ? translate('workbench.openingThread') : activity.label}`}
+      data-thread-key={thread.key}
+      {...(o.loadThreadGlance && !mobile
+        ? { 'data-thread-title': thread.title, 'data-thread-place': thread.subtitle === place ? undefined : thread.subtitle }
+        : { title: `${thread.title}\n${thread.subtitle} · ${isOpening ? translate('workbench.openingThread') : activity.label}` })}
     >
       {thread.agent && <span className="matter-thread-avatar" data-agent={thread.agent} aria-hidden="true" />}
       {isOpening ? (
@@ -1442,6 +1449,7 @@ export function MatterWorkbench({
           </div>
         </PhoneSheet>
       </>}
+      {!mobile && o.loadThreadGlance ? <ThreadGlanceCards root={rootRef} load={o.loadThreadGlance} /> : null}
       {contextMenu && o.renderThreadMenu && <Fragment key={contextMenu.id}>{o.renderThreadMenu(contextMenu.thread, {
         x: contextMenu.x, y: contextMenu.y, returnFocus: contextMenu.returnFocus,
         ...(contextMenu.fromTab ? { tab: tabMenuActions(contextMenu.thread) } : {}),

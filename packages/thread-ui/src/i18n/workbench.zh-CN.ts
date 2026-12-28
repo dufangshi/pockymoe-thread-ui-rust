@@ -1,4 +1,5 @@
 export const workbenchZhCN = {
+  "workbench.glanceChanges": "最近改了 {{files}} 个文件，加 {{added}} 行，减 {{removed}} 行",
   "workbench.gitOpen": "查看 Git 改动",
   "workbench.gitRefresh": "刷新 Git 状态",
   "workbench.gitWorkingCopy": "工作目录",

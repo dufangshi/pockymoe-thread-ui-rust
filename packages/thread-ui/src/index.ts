@@ -193,6 +193,7 @@ export {
   type AppShellNavigationMenuProps,
   type AppShellSettingsDialogProps,
 } from './app-shell/AppShellNavigation';
+export { ThreadGlanceDetails, type LoadThreadGlance } from './components/workbench/ThreadGlance';
 export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
 export { MatterWorkbench } from './components/MatterWorkbench';
 export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } from './components/threadMap/types';
@@ -249,6 +250,7 @@ export { TurnNotificationButton } from './components/timeline/TurnNotificationBu
 import './styles/notifications.css';
 import './styles/requests.css';
 import './styles/turn-outline.css';
+import './styles/thread-glance.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 
 export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } from './components/RecoverableImage';

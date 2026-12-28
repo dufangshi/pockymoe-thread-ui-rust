@@ -1,0 +1,13 @@
+/* A thread row's hover card, and the same lines under the title of a phone's menu. */
+.thread-graph-dialog.thread-map-tip.thread-glance { width: min(300px, calc(100vw - 16px)); gap: 6px; font-size: 12px; pointer-events: none; }
+.thread-glance-title { font-size: 13px; font-weight: 650; line-height: 18px; overflow-wrap: anywhere; }
+.thread-glance-line { display: flex; align-items: center; gap: 6px 12px; min-width: 0; color: var(--theme-fg-soft); font-size: 12px; line-height: 17px; }
+.thread-glance-line > .matter-status-dot { flex: none; margin-right: -5px; }
+.thread-glance-line > span { min-width: 0; }
+.thread-glance-branch, .thread-glance-changes { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-variant-numeric: tabular-nums; }
+.thread-glance-changes { flex: none; }
+.thread-glance-line svg { flex: none; width: 13px; height: 13px; color: var(--theme-fg-muted); }
+.thread-glance-changes > b { font-weight: 500; }
+.thread-glance-changes > b[data-kind='add'] { color: var(--status-success-fg); }
+.thread-glance-changes > b[data-kind='remove'] { color: var(--status-danger-fg); }
+.thread-glance-answer { display: -webkit-box; overflow: hidden; margin: 0; padding-top: 6px; border-top: 1px solid var(--theme-border); color: var(--theme-fg); font-size: 12px; line-height: 18px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere; }

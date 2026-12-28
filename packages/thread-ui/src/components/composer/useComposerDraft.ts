@@ -15,7 +15,9 @@ import {
   type ComposerDraft,
 } from './composerUtils';
 
-export type DraftSyncMode = 'deferred' | 'immediate';
+/** `held` keeps text the reader did not write (a recalled prompt) out of the host's
+    draft until the first edit or send. */
+export type DraftSyncMode = 'deferred' | 'immediate' | 'held';
 
 export const DRAFT_SYNC_DELAY_MS = 180;
 
@@ -40,7 +42,8 @@ export interface UseComposerDraftResult {
   attachments: ComposerAttachmentDraft[];
   isDraftControlled: boolean;
   updateDraft: (updater: DraftUpdater, syncMode?: DraftSyncMode) => void;
-  flushControlledDraftToHost: (nextDraft?: ComposerDraft) => void;
+  /** Hands the draft to the host now; a held one only when it is being sent. */
+  flushControlledDraftToHost: (includeHeld?: boolean) => void;
   captureSubmission: (snapshot: ComposerDraft) => { complete: () => void; cancel: () => void };
 }
 
@@ -71,6 +74,7 @@ export function useComposerDraft({
   const latestLocalDraftRef = useRef<ComposerDraft>(localControlledDraft);
   const lastSentDraftSignatureRef = useRef(draftSignature(localControlledDraft));
   const pendingHostEchoesRef = useRef(new Set<string>());
+  const heldRef = useRef(false);
   const isDraftControlled =
     !isShellView &&
     draftPrompt !== undefined &&
@@ -119,6 +123,7 @@ export function useComposerDraft({
     pendingHostEchoesRef.current.clear();
     lastSentDraftSignatureRef.current = hostSignature;
     latestLocalDraftRef.current = hostDraft;
+    heldRef.current = false;
     if (draftSyncTimerRef.current !== null) {
       window.clearTimeout(draftSyncTimerRef.current);
       draftSyncTimerRef.current = null;
@@ -149,7 +154,7 @@ export function useComposerDraft({
 
   useEffect(() => {
     return () => {
-      sendDraftToHost(latestLocalDraftRef.current);
+      if (!heldRef.current) sendDraftToHost(latestLocalDraftRef.current);
       if (draftSyncTimerRef.current !== null) {
         window.clearTimeout(draftSyncTimerRef.current);
       }
@@ -169,6 +174,8 @@ export function useComposerDraft({
       draftSyncTimerRef.current = null;
     }
 
+    heldRef.current = mode === 'held';
+    if (mode === 'held') return;
     if (mode === 'immediate') {
       sendDraftToHost(nextDraft);
       return;
@@ -181,8 +188,9 @@ export function useComposerDraft({
   }, [isDraftControlled, sendDraftToHost]);
 
   const flushControlledDraftToHost = useCallback(
-    (nextDraft = latestLocalDraftRef.current) => {
-      syncControlledDraftToHost(nextDraft, 'immediate');
+    (includeHeld = false) => {
+      if (heldRef.current && !includeHeld) return;
+      syncControlledDraftToHost(latestLocalDraftRef.current, 'immediate');
     },
     [syncControlledDraftToHost],
   );

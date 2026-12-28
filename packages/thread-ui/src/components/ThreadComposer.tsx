@@ -7,6 +7,7 @@ import {
   KeyboardEvent,
   useCallback,
   useEffect,
+  useId,
   type ReactNode,
   type SetStateAction,
   useMemo,
@@ -74,6 +75,8 @@ import {
 import {
   filterToolboxItemsForCapabilities,
   toolboxItemActionDecision,
+  withComposerCommands,
+  type ComposerToolboxItem,
 } from './composer/composerToolbox';
 import {
   restoreEditorSelection,
@@ -98,6 +101,12 @@ import { orderPickerAgents, type ComposerModelPickerSource } from './composer/mo
 import { useComposerGoal } from './composer/useComposerGoal';
 import { useComposerHookConfig } from './composer/useComposerHookConfig';
 import { useComposerMcpConfig } from './composer/useComposerMcpConfig';
+import { ComposerMentionList, mentionOptionId } from './composer/ComposerMentionList';
+import type { ComposerFileSearch } from './composer/fileMentions';
+import { useComposerMentions } from './composer/useComposerMentions';
+import { usePromptHistory } from './composer/usePromptHistory';
+import type { ComposerBranch } from './composer/ComposerBranchLine';
+import type { GraphChatLivePlan } from './graph-chat/GraphChatTurnBody';
 import { useComposerMenuLifecycle } from './composer/useComposerMenuLifecycle';
 import { useComposerPromptDomSync } from './composer/useComposerPromptDomSync';
 import { useComposerPromptSlots } from './composer/useComposerPromptSlots';
@@ -245,6 +254,17 @@ export interface ThreadComposerProps {
   /** A small control beside the turn navigation above the composer (the
       Web's Ask aside chip); chat view only. */
   navSlot?: ReactNode;
+  /** Finds files of the thread's directory for the `@` list; it answers null
+      where the device has no such search or this caller may not read files. */
+  onSearchFiles?: ComposerFileSearch | undefined;
+  /** The prompts this reader sent in the thread, oldest first (↑ in an empty prompt). */
+  promptHistory?: (() => string[]) | undefined;
+  /** The checkout the thread works in, beside the tools of an open composer. */
+  branch?: ComposerBranch | null | undefined;
+  /** Opens a side chat (`/side`); absent where the thread cannot have one. */
+  onOpenSideChat?: (() => void) | undefined;
+  /** The running turn's plan, as a chip above the prompt. */
+  livePlan?: GraphChatLivePlan | null | undefined;
 }
 
 export function ThreadComposer({
@@ -347,6 +367,11 @@ export function ThreadComposer({
   onCancelPendingPrompt,
   pendingWakes = [],
   navSlot,
+  onSearchFiles,
+  promptHistory,
+  branch = null,
+  onOpenSideChat,
+  livePlan = null,
 }: ThreadComposerProps) {
   const { locale: composerLocale } = useI18n();
   const [openMenu, setOpenMenu] = useState<SettingsMenu>(null);
@@ -361,7 +386,7 @@ export function ThreadComposer({
   const modelMenuOpened = useRef(onModelMenuOpen);
   modelMenuOpened.current = onModelMenuOpen;
   useEffect(() => {
-    if (openMenu === 'model') modelMenuOpened.current?.();
+    if (openMenu === 'model' || openMenu === 'effort') modelMenuOpened.current?.();
   }, [openMenu]);
   const submitInFlightRef = useRef(false);
   // The last send that did not go out: its mark sits by the send key with a
@@ -403,9 +428,22 @@ export function ThreadComposer({
       onWriteProviderConfig,
     ],
   );
+  const currentModel = useMemo(
+    () => modelOptions.find((entry) => entry.model === model) ?? null,
+    [model, modelOptions],
+  );
+  const supportedEfforts = currentModel?.supportedReasoningEfforts ?? [];
+  // Our own commands open controls this composer shows; each is listed only with them.
+  const ownCommands = {
+    model: Boolean(onUpdateSettings) && (modelOptions.length > 0 || Boolean(onOpenHarness)),
+    effort: Boolean(onUpdateSettings) && supportedEfforts.length > 0,
+    permission: Boolean(onUpdateSettings && permissionMode),
+    side: Boolean(onOpenSideChat),
+  };
   const availableToolboxItems = useMemo(
-    () => filterToolboxItemsForCapabilities(toolboxItems, slashCapabilities),
-    [slashCapabilities, toolboxItems],
+    () => withComposerCommands(filterToolboxItemsForCapabilities(toolboxItems, slashCapabilities), ownCommands),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the four flags stand for the object
+    [slashCapabilities, toolboxItems, composerLocale, ownCommands.model, ownCommands.effort, ownCommands.permission, ownCommands.side],
   );
   const menuRef = useRef<HTMLFormElement | null>(null);
   const promptRef = useRef<HTMLDivElement | null>(null);
@@ -580,10 +618,6 @@ export function ThreadComposer({
     });
   }, [updateDraft]);
 
-  const currentModel = useMemo(
-    () => modelOptions.find((entry) => entry.model === model) ?? null,
-    [model, modelOptions],
-  );
   const effectiveModelOption = useMemo(
     () =>
       currentModel ??
@@ -608,7 +642,6 @@ export function ThreadComposer({
     [model, currentModel?.displayName],
   );
   const agent = composerAgentKey(agentLabel);
-  const supportedEfforts = currentModel?.supportedReasoningEfforts ?? [];
   const promptSegments = useMemo(
     () => tokenizePrompt(prompt, attachments),
     [attachments, prompt],
@@ -623,7 +656,7 @@ export function ThreadComposer({
   );
 
   function handleToolboxItemClick(
-    item: AgentBackendToolboxItemSchemaDto,
+    item: ComposerToolboxItem,
     event: React.MouseEvent<HTMLButtonElement>,
   ) {
     event.stopPropagation();
@@ -666,6 +699,13 @@ export function ThreadComposer({
       case 'openHarness':
         setOpenMenu(null);
         void onOpenHarness?.(menuRef.current?.dataset.composerFocusOwner);
+        break;
+      case 'openMenu':
+        setOpenMenu(decision.menu);
+        break;
+      case 'openSideChat':
+        setOpenMenu(null);
+        onOpenSideChat?.();
         break;
       case 'noop':
         break;
@@ -772,13 +812,32 @@ export function ThreadComposer({
     promptRef.current?.focus();
   }
 
+  // The typed `/command` was a request for the tool, not prompt text. The editor
+  // still holds it until the next render, so what a tool inserts starts afresh.
+  const typedCommandTaken = useRef(false);
+  function takeTypedCommand() {
+    updateDraft((current) => ({ ...current, prompt: '' }));
+    setSlashQuery(null);
+    typedCommandTaken.current = true;
+    queueMicrotask(() => { typedCommandTaken.current = false; });
+  }
+
+  function replacePrompt(text: string, caret: number, mode?: 'held') {
+    updateDraft((current) => ({
+      prompt: text,
+      attachments: current.attachments.filter((attachment) => text.includes(attachment.placeholder)),
+    }), mode);
+    pendingSelectionRef.current = { start: caret, end: caret };
+    selectionSnapshotRef.current = { start: caret, end: caret };
+  }
+
   function insertPlainTextIntoPrompt(text: string) {
     if (!text) {
       return;
     }
 
-    const livePrompt = serializeEditorPrompt();
-    const selection = snapshotSelection() ?? selectionSnapshotRef.current;
+    const livePrompt = typedCommandTaken.current ? '' : serializeEditorPrompt();
+    const selection = typedCommandTaken.current ? null : snapshotSelection() ?? selectionSnapshotRef.current;
     const start = selection?.start ?? livePrompt.length;
     const end = selection?.end ?? start;
     const normalizedText = normalizePromptText(text);
@@ -867,7 +926,7 @@ export function ThreadComposer({
 
     try {
       if (isDraftControlled) {
-        flushControlledDraftToHost();
+        flushControlledDraftToHost(true);
       }
 
       if (goalComposeMode && !isShellView) {
@@ -926,7 +985,35 @@ export function ThreadComposer({
     if (openMenu === 'slash') setOpenMenu(null);
   }
 
+  const mentionListId = useId();
+  const mentions = useComposerMentions({
+    promptRef,
+    onSearchFiles,
+    enabled: !isShellView && !disabled && Boolean(onSearchFiles),
+    touchKeyboard,
+    openMenu,
+    setOpenMenu,
+    replacePrompt,
+  });
+  const followSelection = useRef(mentions.onSelection);
+  followSelection.current = mentions.onSelection;
+  useEffect(() => {
+    const follow = () => followSelection.current();
+    document.addEventListener('selectionchange', follow);
+    return () => document.removeEventListener('selectionchange', follow);
+  }, []);
+  const history = usePromptHistory({
+    getHistory: promptHistory,
+    readText: serializeEditorPrompt,
+    caretAtEnd: (text) => {
+      const caret = snapshotSelection();
+      return caret?.start === text.length && caret.end === text.length;
+    },
+    show: (text) => replacePrompt(text, text.length, 'held'),
+  });
+
   function handlePromptInput() {
+    mentions.onInput();
     // The browser owns the composition text and selection until it commits.
     if (promptRef.current?.dataset.imeComposing === 'true') return;
     const nextPrompt = serializeEditorPrompt();
@@ -936,6 +1023,7 @@ export function ThreadComposer({
       if (query === null || slashCommands(query).length === 0) closeSlashQuery();
       else { setSlashQuery(query); setSlashActive(0); }
     }
+    history.forget();
     rememberSelection();
     editorTextRef.current = nextPrompt;
     updateDraft((current) => ({
@@ -1028,6 +1116,8 @@ export function ThreadComposer({
       event.preventDefault();
       return;
     }
+    if (mentions.onKeyDown(event)) return;
+    if (!openMenu && !isShellView && !disabled && !goalComposeMode && attachments.length === 0 && history.onKeyDown(event)) return;
     if (
       activeView === 'chat' &&
       event.key === '/' &&
@@ -1062,12 +1152,7 @@ export function ThreadComposer({
       if (event.key === 'Enter' && !event.shiftKey && count) {
         event.preventDefault();
         const row = document.querySelectorAll<HTMLButtonElement>('[data-slash-row]:not([disabled])')[slashActive];
-        if (row) {
-          // The typed `/command` was a request for the tool, not prompt text.
-          updateDraft((current) => ({ ...current, prompt: '' }));
-          setSlashQuery(null);
-          row.click();
-        }
+        row?.click();
         return;
       }
     }
@@ -1231,6 +1316,8 @@ export function ThreadComposer({
     onDismissPromptFocus: dismissPromptFocus,
     onSetOpenMenu: setOpenMenu,
     onToolboxItemClick: handleToolboxItemClick,
+    onRunTyped: takeTypedCommand,
+    branch,
     onSetSlashPanelView: setSlashPanelView,
     onViewGoals: onOpenGoal,
     onUpdateGoal,
@@ -1303,6 +1390,8 @@ export function ThreadComposer({
     graphChatInputClassName,
     promptInputClassName,
     goalComposeMode,
+    livePlan,
+    mention: mentions.open ? { listId: mentionListId, activeId: mentionOptionId(mentionListId, mentions.active) } : null,
     planMode: displayedCollaborationMode === 'plan',
     permissionMode: onUpdateSettings ? permissionMode : null,
     onRestoreFullAccess: () => { void handleUpdateSettings({ sandboxMode: 'danger-full-access' }); },
@@ -1327,6 +1416,7 @@ export function ThreadComposer({
     onPromptMouseUp: rememberSelection,
     onPromptBlur: () => {
       rememberSelection();
+      mentions.onBlur();
       setIsDragTargetActive(false);
       if (isDraftControlled) {
         flushControlledDraftToHost();
@@ -1365,7 +1455,14 @@ export function ThreadComposer({
       subscriptionUsageModel={subscriptionUsageModel}
       onSubmit={handleSubmit}
       formRef={menuRef}
-      promptSlot={promptSlot}
+      promptSlot={<>
+        {promptSlot}
+        {mentions.open ? (
+          <ComposerMentionList id={mentionListId} files={mentions.files} query={mentions.query} active={mentions.active}
+            menuClassName={composerMenuClassName} menuItemClassName={composerMenuItemClassName}
+            onActive={mentions.setActive} onPick={mentions.pick} />
+        ) : null}
+      </>}
       cornerSlot={!isShellView && pendingWakes.length > 0 ? <ComposerPendingWakes wakes={pendingWakes} /> : null}
       navSlot={isShellView ? null : navSlot}
       pendingQueueSlot={

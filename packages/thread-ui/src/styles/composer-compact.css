@@ -152,6 +152,14 @@
   height: 3px;
   background: color-mix(in srgb, var(--theme-fg-muted) 25%, transparent);
 }
+/* This pace uses the window up before it resets: an amber line and a mark; the
+   details say when. */
+.thread-subscription-usage-window { --usage-pace-short: #b77915; }
+:root[data-theme-effective='dark'] .thread-subscription-usage-window { --usage-pace-short: #edb75d; }
+.thread-subscription-usage-window[data-pace='short'] [data-subscription-window-track] > span { background: var(--usage-pace-short); }
+.thread-ui-shell .thread-subscription-usage .thread-subscription-usage-window > .thread-subscription-usage-pace-mark { flex: none; width: 9px; height: 9px; color: var(--usage-pace-short); }
+.thread-subscription-usage-detail-pace { display: flex; align-items: flex-start; gap: 5px; margin: 3px 0 0; color: var(--status-warning-fg); font-size: 11px; }
+.thread-ui-shell .thread-subscription-usage-details .thread-subscription-usage-detail-pace > svg { flex: none; width: 12px; height: 12px; margin-top: 2px; }
 .thread-subscription-usage[data-usage-stale] > span { opacity: .6; }
 
 /* Usage details live in the browser top layer, outside the trigger's opacity
@@ -264,6 +272,45 @@ button.thread-subscription-usage-detail-reset { cursor: pointer; }
 .composer-permission-option b { display: block; font-weight: 500; }
 .composer-permission-option small { display: block; color: var(--theme-fg-muted); font-size: 12px; text-wrap: pretty; }
 [data-composer-layout] .composer-tools button[data-permission]:not([data-permission='full']) { color: var(--theme-accent-strong); }
+
+/* The running turn's plan: a chip that opens its steps in place. */
+.thread-ui-shell .composer-mode-chips .composer-plan-chip { flex: 1 1 11rem; padding: 0; }
+.thread-ui-shell .composer-mode-chips .composer-plan-chip[data-open] { flex-basis: 100%; }
+.composer-plan-chip-head { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 34px; padding: 4px 12px; border-radius: inherit; color: inherit; font: inherit; text-align: left; }
+.composer-plan-chip-head:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: -2px; }
+.composer-plan-chip-icon, .composer-plan-chip-chevron { flex: none; width: 14px; height: 14px; }
+.composer-plan-chip-count { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.composer-plan-chip-chevron { color: var(--theme-fg-muted); transition: transform 140ms ease; }
+/* Closed it points up, where the steps go; open it points down, to fold them. */
+.composer-plan-chip-head[aria-expanded='false'] .composer-plan-chip-chevron { transform: rotate(180deg); }
+.composer-plan-chip-steps { max-height: min(40dvh, 18rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 10px; }
+@media (prefers-reduced-motion: reduce) { .composer-plan-chip-chevron { transition: none; } }
+@media (pointer: coarse) { .composer-plan-chip-head { min-height: 40px; } }
+
+/* The files a typed `@` offers: one line each, the name first. */
+.composer-mention-anchor { display: contents; }
+.thread-ui-shell .composer-mention-surface.thread-composer-menu-surface { width: min(30rem, calc(100vw - 16px)); box-sizing: border-box; padding: 4px; overflow: hidden; }
+.composer-mention-list { max-height: min(17.5rem, 45dvh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.composer-mention-row { display: flex; align-items: center; gap: 8px; min-height: 34px; box-sizing: border-box; padding: 4px 8px; border-radius: 8px; font-size: 13px; line-height: 18px; cursor: pointer; user-select: none; }
+.composer-mention-row > svg { flex: none; width: 15px; height: 15px; }
+.composer-mention-row > .composer-mention-name { flex: 0 1 auto; max-width: 72%; color: var(--theme-fg); }
+.composer-mention-row > .composer-mention-directory { flex: 1 1 0; color: var(--theme-fg-muted); font-size: 12px; }
+.thread-ui-shell .composer-mention-row[data-active] { background: var(--theme-hover); box-shadow: inset 0 0 0 1px var(--theme-accent-border, var(--theme-border-strong)); }
+@media (pointer: coarse) { .composer-mention-row { min-height: 44px; } }
+
+/* The checkout the thread works in, between the tools and the model. */
+.composer-branch-line { display: none; }
+@media (min-width: 640px) {
+  [data-composer-layout='expanded'] .composer-branch-line { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 5px; min-width: 0; max-width: 20rem; min-height: 28px; margin-right: auto; padding: 0 6px; border-radius: 8px; color: var(--theme-fg-muted); font-size: 12px; line-height: 16px; }
+}
+/* A narrow split leaves room for one letter of it. */
+@container (max-width: 380px) { [data-composer-layout='expanded'] .composer-branch-line { display: none; } }
+.composer-branch-line > svg { flex: none; width: 13px; height: 13px; }
+.composer-branch-line > .composer-branch-name { flex: 0 1 auto; }
+.composer-branch-line > .composer-branch-worktree { flex: 0 2 auto; opacity: .8; }
+.composer-branch-line > .composer-branch-worktree::before { content: '·'; margin-right: 5px; }
+.composer-branch-line:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: -2px; }
+@media (hover: hover) { .composer-branch-line:hover { background: var(--theme-hover); color: var(--theme-fg); } }
 
 /* Two layers (docs/ui-principles.md §12). Folded it is one line with only stop
    and send beside the text; the tools and the model wait for editing. Open, the

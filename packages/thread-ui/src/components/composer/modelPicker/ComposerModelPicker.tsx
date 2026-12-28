@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from 'react';
-import { ArrowLeft, Check, Loader2, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from 'react';
+import { ArrowLeft, Check, ChevronRight, Loader2, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { ModelOptionDto, ReasoningEffortDto, UpdateThreadSettingsInput } from '@pockymoe/shared';
 import { translate, useI18n } from '../../../i18n';
 import { AgentChip, useAgentArt } from '../../AgentChip';
@@ -10,7 +10,10 @@ import { isAcpAgentKey, themeAgentKey, themeAgentName } from '../../themeAgent';
 import { formatCompactTokenCount } from '../../timeline/tokenFormatting';
 import { ComposerMenuSurface } from '../ComposerMenuSurface';
 import { ComposerSheet, useIsPhone } from '../ComposerSheet';
+import { ComposerPermissionOptions } from '../ComposerPermissionMenu';
+import type { PermissionMode } from '../../permission/permissionMode';
 import { EffortSlider } from './EffortSlider';
+import { splitOlderModels } from './modelAge';
 import {
   adjacentPickerAgent,
   defaultPickerModel,
@@ -48,6 +51,10 @@ export interface ComposerModelPickerProps {
   modelDisabled: boolean;
   effortDisabled: boolean;
   source?: ComposerModelPickerSource | undefined;
+  /** `/effort`: open with the effort slider focused. */
+  startAtEffort?: boolean;
+  /** On a phone the sheet ends with what the agent may do without asking. */
+  permission?: { value: PermissionMode; agent: string | null; onChange: (mode: PermissionMode) => void } | null;
   onUpdateSettings: (input: UpdateThreadSettingsInput) => void;
   onOpenHarness?: (() => void) | undefined;
   onClose: () => void;
@@ -63,6 +70,7 @@ export interface ComposerModelPickerProps {
 export function ComposerModelPicker(props: ComposerModelPickerProps) {
   useI18n();
   const phone = useIsPhone();
+  const permissionLabel = useId();
   const switching = props.source?.switching;
   const currentAgentId = switching?.currentAgentId ?? '';
   const agents = useMemo(() => (switching ? orderPickerAgents(switching.agents, currentAgentId) : []), [switching, currentAgentId]);
@@ -75,6 +83,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
   const [busy, setBusy] = useState<Pick | null>(null);
   const [switchError, setSwitchError] = useState<string | null>(null);
   const [showPreview, setShowPreview] = useState(false);
+  const [olderOpen, setOlderOpen] = useState(false);
   // The effort for another agent's model, applied with the switch; null is the model's default.
   const [targetEffort, setTargetEffort] = useState<ReasoningEffortDto | null>(null);
   const live = useRef(true);
@@ -140,6 +149,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     if (agentId !== view) {
       setPending(null);
       setTargetEffort(null);
+      setOlderOpen(false);
     }
     setView(agentId);
     setShowPreview(false);
@@ -220,6 +230,14 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     const frame = requestAnimationFrame(reveal);
     return () => cancelAnimationFrame(frame);
   }, [view, viewReady, showPreview]);
+  const startAtEffort = useRef(props.startAtEffort && !phone);
+  useEffect(() => {
+    if (!startAtEffort.current) return;
+    startAtEffort.current = false;
+    // After the menu has put focus on its first item.
+    const frame = requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.model-picker-effort-thumb')?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const focusRow = () => requestAnimationFrame(() => {
     const rows = root.current?.querySelectorAll<HTMLElement>('.model-picker-row:not([disabled])');
     const checked = root.current?.querySelector<HTMLElement>('.model-picker-row[aria-checked="true"]:not([disabled])');
@@ -305,6 +323,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
   const crossView = Boolean(switching) && view !== currentAgentId && !searching;
   const preview = previews[view];
 
+  const listed = splitOlderModels(viewModels?.status === 'ready' ? viewModels.data : [], view === currentAgentId ? props.model : pending?.model);
   let list: ReactNode;
   if (searching) {
     list = groups.length ? groups.map((group) => (
@@ -326,7 +345,15 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
       </p>
     );
   } else if (viewModels?.status === 'ready') {
-    list = viewModels.data.length ? viewModels.data.map((option) => row(view, option)) : <p className="model-picker-status">{translate('chat.modelPickerEmpty')}</p>;
+    list = viewModels.data.length ? <>
+      {listed.shown.map((option) => row(view, option))}
+      {listed.older.length ? (
+        <button type="button" role="menuitem" aria-expanded={olderOpen} className="model-picker-row model-picker-older" onClick={() => setOlderOpen((open) => !open)}>
+          <span className="model-picker-row-name"><ChevronRight aria-hidden="true" />{translate('chat.modelPickerOlder', { count: listed.older.length })}</span>
+        </button>
+      ) : null}
+      {olderOpen ? listed.older.map((option) => row(view, option)) : null}
+    </> : <p className="model-picker-status">{translate('chat.modelPickerEmpty')}</p>;
   } else {
     list = <p className="model-picker-status request-pulse">{translate('chat.modelPickerLoading')}</p>;
   }
@@ -414,6 +441,17 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     <p className="model-picker-note-muted model-picker-applies">
       {translate(props.liveModelSwitch ? 'chat.modelSwitchNextCall' : 'chat.modelSwitchNextTurn')}
     </p>
+  ) : null;
+
+  // The thread's own setting, so it leaves while another agent or a search is in view.
+  const permission = phone && props.permission && !crossView && !searching ? (
+    <section className="model-picker-permission">
+      <h4 id={permissionLabel}>{translate('chat.permission')}</h4>
+      <div role="radiogroup" aria-labelledby={permissionLabel}>
+        <ComposerPermissionOptions role="radio" value={props.permission.value} agent={props.permission.agent} turnRunning={props.running}
+          busy={props.modelDisabled} onChange={props.permission.onChange} />
+      </div>
+    </section>
   ) : null;
 
   const column = showPreview && preview?.status === 'ready' ? (
@@ -508,18 +546,19 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
         {rail}
         {column}
       </div>
-      {!showPreview && (handoffNote || effort || applies || stopButton) ? (
+      {!showPreview && (handoffNote || effort || applies || stopButton || permission) ? (
         <div className="model-picker-foot">
           {handoffNote}
           {effort}
           {stopButton}
           {applies}
+          {permission}
         </div>
       ) : null}
     </div>
   );
 
-  if (phone) return <PhonePicker onClose={props.onClose} root={root}>{body}</PhonePicker>;
+  if (phone) return <PhonePicker onClose={props.onClose} root={root} startAtEffort={Boolean(props.startAtEffort)}>{body}</PhonePicker>;
   return (
     <ComposerMenuSurface
       align="end"
@@ -534,10 +573,10 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
 }
 
 /** Phones get the picker as a bottom sheet that keeps focus inside. */
-function PhonePicker({ onClose, root, children }: { onClose: () => void; root: RefObject<HTMLDivElement | null>; children: ReactNode }) {
+function PhonePicker({ onClose, root, startAtEffort, children }: { onClose: () => void; root: RefObject<HTMLDivElement | null>; startAtEffort: boolean; children: ReactNode }) {
   const trigger = useRef<HTMLElement | null>(typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null));
   // The keyboard stays down until the search is tapped: focus starts on the current model.
-  useModalFocus(root, true, onClose, '.model-picker-row[aria-checked="true"]');
+  useModalFocus(root, true, onClose, startAtEffort ? '.model-picker-effort-thumb' : '.model-picker-row[aria-checked="true"]');
   return (
     <ComposerSheet label={translate('chat.model')} closeLabel={translate('chat.modelPickerClose')} trigger={trigger.current} onClose={onClose} className="model-picker-sheet composer-model-menu">
       {children}

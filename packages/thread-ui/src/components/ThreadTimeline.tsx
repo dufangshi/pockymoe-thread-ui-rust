@@ -86,6 +86,8 @@ export interface ThreadTimelineProps {
     plan: Array<{ step: string; status: string }>;
     updatedAt?: string | null;
   } | null;
+  /** The composer shows the running plan (`ThreadComposerProps.livePlan`). */
+  planInComposer?: boolean;
   liveItems?: {
     turnId: string;
     items: ThreadHistoryItemDto[];
@@ -329,6 +331,7 @@ function ThreadTimelineComponent({
   renderDeliveries,
   pendingSteers = [],
   livePlan = null,
+  planInComposer = false,
   liveItems = null,
   backendProgress = null,
   respondingRequestId = null,
@@ -1132,6 +1135,7 @@ function ThreadTimelineComponent({
         absoluteIndex={visibleTurnAbsoluteOffset + visibleIndex + 1}
         isCollapsed={rowCollapsed}
         livePlan={rowLivePlan}
+        planInComposer={planInComposer}
         liveItems={rowEndedItems ?? rowLiveItems}
         liveActivityAt={rowLiveActivityAt}
         liveOutput={rowLiveOutput}
@@ -1451,6 +1455,7 @@ function ThreadTimelineComponent({
               absoluteIndex={unattachedLiveTurnIndex}
               isCollapsed={collapsedTurnOverrides[unattachedLiveTurn.id] ?? false}
               livePlan={livePlan?.turnId === unattachedLiveTurn.id ? livePlan : null}
+              planInComposer={planInComposer}
               liveItems={unattachedLiveItems}
               liveActivityAt={latestTimestamp(
                 backendProgress?.turnId === unattachedLiveTurn.id ? backendProgress.receivedAt : null,

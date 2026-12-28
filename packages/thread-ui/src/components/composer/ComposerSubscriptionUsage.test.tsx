@@ -49,6 +49,48 @@ async function renderUsage(authKind: 'subscription' | 'apiKey', stale = false, r
   return host;
 }
 
+describe('a pace that does not last', () => {
+  const window = (usedPercent: number, stale = false) => ({
+    provider: 'codex' as const, authKind: 'subscription' as const, stale, observedAt: new Date().toISOString(),
+    windows: [{ id: 'primary', durationMinutes: 300, label: '5h', usedPercent, resetsAt: new Date(Date.now() + 150 * 60_000).toISOString() }],
+  });
+  async function show(usage: AgentSubscriptionUsageDto) {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    roots.push(root);
+    await act(async () => { root.render(<ComposerSubscriptionUsage usage={usage} />); });
+    return { host, rerender: (next: AgentSubscriptionUsageDto) => act(async () => { root.render(<ComposerSubscriptionUsage usage={next} />); }) };
+  }
+
+  it('marks the line, says so to a screen reader and when in the details', async () => {
+    const { host } = await show(window(75));
+    expect(host.querySelector('[data-pace=short] svg')).not.toBeNull();
+    const control = host.querySelector<HTMLButtonElement>('.thread-subscription-usage')!;
+    expect(control.getAttribute('aria-label')).toMatch(/runs out around \d\d:\d\d/);
+    await act(async () => control.click());
+    expect(document.querySelector('.thread-subscription-usage-detail-pace')?.textContent).toMatch(/runs out around .* back at/);
+  });
+
+  it('is quiet when it lasts and on a last known reading', async () => {
+    const lasting = await show(window(40));
+    expect(lasting.host.querySelector('[data-pace]')).toBeNull();
+    const old = await show(window(75, true));
+    expect(old.host.querySelector('[data-pace]')).toBeNull();
+  });
+
+  it('does not blink as the percentage moves around the limit', async () => {
+    const { host, rerender } = await show(window(60));
+    expect(host.querySelector('[data-pace=short]')).not.toBeNull();
+    await rerender(window(51));
+    expect(host.querySelector('[data-pace=short]')).not.toBeNull();
+    await rerender(window(49));
+    expect(host.querySelector('[data-pace]')).toBeNull();
+    await rerender(window(51));
+    expect(host.querySelector('[data-pace]')).toBeNull();
+  });
+});
+
 describe('ComposerSubscriptionUsage', () => {
   it('shows the remaining subscription window compactly', async () => {
     const host = await renderUsage('subscription');

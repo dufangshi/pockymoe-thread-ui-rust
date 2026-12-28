@@ -242,6 +242,11 @@
 .model-picker-row[aria-checked='true'] { background: var(--theme-accent-soft, var(--theme-hover)); }
 .model-picker-row[data-pending] { box-shadow: inset 0 0 0 1.5px var(--theme-accent-border, var(--theme-accent-solid)); }
 .model-picker-row:disabled { cursor: not-allowed; opacity: 0.55; }
+/* Older versions: one row at the end that opens in place. */
+.model-picker-older .model-picker-row-name { display: flex; align-items: center; gap: 4px; color: var(--theme-fg-muted); }
+.model-picker-older svg { flex: none; width: 13px; height: 13px; transition: transform 140ms ease; }
+.model-picker-older[aria-expanded='true'] svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .model-picker-older svg { transition: none; } }
 .model-picker-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .model-picker-fact {
   overflow: hidden;
@@ -436,6 +441,11 @@
   font-size: 13px;
   line-height: 18px;
 }
+/* A short page (landscape, a keyboard) scrolls the whole sheet: the models keep
+   room to choose from and the foot stays below them, never over them. */
+.model-picker[data-phone] { overflow-y: auto; overscroll-behavior: contain; }
+.model-picker[data-phone] .model-picker-main { flex: 1 0 17rem; }
+.model-picker[data-phone] .model-picker-sheet-head { position: sticky; top: 0; z-index: 1; background: var(--theme-panel); }
 .model-picker-sheet-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 4px 16px; }
 .model-picker-sheet-title { margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; }
 .model-picker-close { display: inline-grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 8px; color: var(--theme-fg-muted); }
@@ -462,6 +472,14 @@
 .model-picker[data-phone] .model-picker-back,
 .thread-ui-shell .model-picker[data-phone] .model-picker-copy { width: 40px; height: 40px; }
 .model-picker[data-phone] .model-picker-preview { height: auto; min-height: 14rem; }
+
+/* What the agent may do without asking, so a phone needs no second window. */
+.model-picker-permission { padding-top: 6px; border-top: 1px solid var(--theme-border); }
+.model-picker-permission h4 { margin: 0; padding: 2px 2px 4px; color: var(--theme-fg-muted); font-size: 12px; font-weight: 400; line-height: 16px; }
+.model-picker-permission .composer-permission-option { padding: 6px 8px; color: var(--theme-fg); background: transparent; }
+.model-picker-permission .composer-permission-option[aria-checked='true'] { background: var(--theme-accent-soft, var(--theme-hover)); }
+.model-picker-permission .composer-permission-option:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: -2px; }
+.model-picker-permission .composer-permission-option:disabled { opacity: 0.55; }
 
 /* ── Fork panel: which agent the fork goes to ─────────────────────────────── */
 .composer-fork-agents { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 2px 4px 8px; }

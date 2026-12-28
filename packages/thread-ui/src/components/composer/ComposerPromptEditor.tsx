@@ -34,6 +34,8 @@ interface ComposerPromptEditorProps {
   /** Whether the active model accepts image attachments. */
   imageSupported?: boolean;
   disabled: boolean;
+  /** The open `@` list: focus stays here, the list names its active row. */
+  mention?: { listId: string; activeId: string } | null;
   promptPlaceholder: string;
   /** How to send, shown after the placeholder where there is a keyboard. */
   promptPlaceholderHint?: string;
@@ -88,6 +90,7 @@ export function ComposerPromptEditor({
   hasUnsupportedImage = false,
   imageSupported = true,
   disabled,
+  mention = null,
   promptPlaceholder,
   promptPlaceholderHint = '',
   composerPromptRegionClassName,
@@ -199,6 +202,7 @@ export function ComposerPromptEditor({
           role="textbox"
           aria-label={translate("chat.prompt")}
           aria-multiline="true"
+          {...(mention ? { 'aria-autocomplete': 'list' as const, 'aria-controls': mention.listId, 'aria-activedescendant': mention.activeId } : {})}
           contentEditable={disabled ? false : 'plaintext-only'}
           inputMode="text"
           suppressContentEditableWarning

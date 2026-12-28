@@ -1,16 +1,11 @@
 import {
   Button,
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTitle,
   GraphHtmlPreview,
   IMAGE_EXTENSIONS,
   MOLECULAR_EXTENSIONS,
   MarkdownImageLinkContext,
   MiddleName,
   PDF_EXTENSIONS,
-  PathChip,
   RenameDialog,
   ResizableHandle,
   ResizablePanel,
@@ -19,6 +14,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  WorkspaceExplorerRow,
   WorkspaceFileLink,
   WorkspaceImagePreview,
   ZoomableImage,
@@ -40,6 +36,8 @@ import {
   hasWorkspacePath,
   isProtected,
   languageForPath,
+  linkedDirectoryNodes,
+  linkedParentDirectory,
   localFileHref,
   markdownHtmlPlugins,
   newDraft,
@@ -53,35 +51,33 @@ import {
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-YHD37AQI.js";
+} from "./chunk-P3ETM4ZW.js";
 import {
   ConfirmDialog,
   CopyButton,
   confirmAsync,
   copyText,
   matchesModKey
-} from "./chunk-LEROFFZZ.js";
+} from "./chunk-43472F4G.js";
 import {
   ErrorMark,
   Select,
   en,
   getLocale,
-  shellThemeProps,
-  surfaceBehind,
   translate,
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-NYIQ4RQI.js";
+} from "./chunk-3OREFTYH.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
-import { lazy as lazy2, memo as memo2, Suspense as Suspense2, useEffect as useEffect11, useMemo as useMemo10, useState as useState13 } from "react";
+import { lazy as lazy2, memo as memo2, Suspense as Suspense2, useEffect as useEffect9, useMemo as useMemo10, useState as useState11 } from "react";
 import {
   GitBranch,
   Paperclip,
   Terminal,
-  Trash2 as Trash24,
+  Trash2 as Trash23,
   Wrench
 } from "lucide-react";
 
@@ -336,7 +332,7 @@ function useWorkspaceDocuments(adapter, identity) {
 }
 
 // src/components/graph-workspace/GraphWorkspaceExplorer.tsx
-import { useEffect as useEffect10, useLayoutEffect as useLayoutEffect3, useMemo as useMemo9, useRef as useRef11, useState as useState12 } from "react";
+import { useEffect as useEffect8, useLayoutEffect as useLayoutEffect3, useMemo as useMemo9, useRef as useRef9, useState as useState10 } from "react";
 
 // src/components/graph-workspace/explorer/useWorkspaceExplorerController.ts
 import { useCallback as useCallback2, useEffect as useEffect2, useMemo as useMemo2, useRef, useState } from "react";
@@ -542,31 +538,6 @@ function useWorkspaceExplorerPersistence(identity) {
     }),
     [identity]
   );
-}
-
-// src/components/graph-workspace/explorer/workspaceLinkedFiles.ts
-var LINKED_DIRECTORY_ID_PREFIX = "linked-dir:";
-function linkedParentDirectory(path) {
-  const index = path.lastIndexOf("/");
-  const parent = index >= 0 ? path.slice(0, index) : "";
-  if (/^[a-z]:$/i.test(parent)) return `${parent}/`;
-  return parent || "/";
-}
-function linkedDirectoryNodes(files) {
-  const groups = /* @__PURE__ */ new Map();
-  for (const file of files) {
-    const parent = linkedParentDirectory(file.path);
-    groups.set(parent, [...groups.get(parent) ?? [], file]);
-  }
-  return [...groups].map(([parent, children]) => ({
-    id: `${LINKED_DIRECTORY_ID_PREFIX}${parent}`,
-    name: parent,
-    path: parent,
-    kind: "directory",
-    children: [...children].sort((left, right) => left.name.localeCompare(right.name)),
-    childrenLoaded: true,
-    hasChildren: true
-  }));
 }
 
 // src/components/graph-workspace/explorer/useWorkspaceExplorerController.ts
@@ -1551,34 +1522,34 @@ function useWorkspaceFilePreview({
 
 // src/components/graph-workspace/explorer/WorkspaceExplorerPanel.tsx
 import {
-  FileCode2 as FileCode22,
+  FileCode2,
   FilePlus2,
   ListCollapse,
-  MoreHorizontal as MoreHorizontal2,
+  MoreHorizontal,
   RefreshCw,
   Search,
   PanelLeftClose,
   PanelRightOpen,
-  Trash2 as Trash22,
+  Trash2,
   Upload,
-  X as X2
+  X
 } from "lucide-react";
 import {
-  useCallback as useCallback5,
-  useEffect as useEffect6,
+  useCallback as useCallback4,
+  useEffect as useEffect4,
   useMemo as useMemo4,
-  useRef as useRef6,
-  useState as useState7
+  useRef as useRef4,
+  useState as useState5
 } from "react";
 
 // src/components/graph-workspace/explorer/WorkspaceExplorerTree.tsx
 import { measureElement, useVirtualizer } from "@tanstack/react-virtual";
 import {
-  useCallback as useCallback4,
-  useEffect as useEffect5,
+  useCallback as useCallback3,
+  useEffect as useEffect3,
   useMemo as useMemo3,
-  useRef as useRef5,
-  useState as useState6
+  useRef as useRef3,
+  useState as useState4
 } from "react";
 
 // src/components/graph-workspace/explorer/workspaceExplorerFilter.ts
@@ -1765,694 +1736,8 @@ function workspaceExplorerCommandForKey(input) {
   }
 }
 
-// src/components/graph-workspace/explorer/WorkspaceExplorerRow.tsx
-import {
-  ChevronDown,
-  ChevronRight,
-  File as File2,
-  FileArchive,
-  FileCode2,
-  FileImage,
-  Folder as Folder2,
-  FolderOpen,
-  FolderSymlink,
-  LoaderCircle
-} from "lucide-react";
-
-// src/components/graph-workspace/explorer/WorkspaceNodeActions.tsx
-import {
-  Copy,
-  Check,
-  Download,
-  Info,
-  MoreHorizontal,
-  Pencil,
-  Trash2,
-  TriangleAlert
-} from "lucide-react";
-import { useEffect as useEffect3, useRef as useRef3, useState as useState4 } from "react";
-import { createPortal } from "react-dom";
-
-// src/components/graph-workspace/explorer/WorkspaceNodeProperties.tsx
-import { File, Folder, X } from "lucide-react";
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-var bytes = (size) => {
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  let value = size, unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  const short = `${value.toLocaleString(getLocale(), { maximumFractionDigits: unit ? 1 : 0 })} ${units[unit]}`;
-  return unit ? translate("files.propertiesBytes", { size: short, bytes: size.toLocaleString(getLocale()) }) : short;
-};
-var when = (at) => {
-  const date = at ? new Date(at) : null;
-  return date && Number.isFinite(date.getTime()) ? date.toLocaleString(getLocale(), { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : null;
-};
-function WorkspaceNodeProperties({ node, open, onOpenChange }) {
-  useI18n();
-  const info = node.workspaceNode;
-  const directory = node.kind === "directory";
-  const extension = !directory && node.name.includes(".") && !node.name.startsWith(".") ? node.name.split(".").pop().toUpperCase() : null;
-  const folder = node.path.includes("/") ? node.path.slice(0, node.path.lastIndexOf("/")) : translate("files.propertiesRoot");
-  const size = node.size ?? info?.size;
-  const loaded = directory && node.childrenLoaded ? node.children.length : null;
-  const rows = [
-    [translate("files.propertiesKind"), directory ? translate("files.propertiesFolder") : extension ? translate("files.propertiesFileOf", { kind: extension }) : translate("files.propertiesFile")],
-    [translate("files.propertiesLocation"), node.path.includes("/") ? /* @__PURE__ */ jsx(PathChip, { path: folder }) : folder],
-    ...size !== void 0 ? [[translate("files.propertiesSize"), bytes(size)]] : [],
-    ...loaded !== null ? [[translate("files.propertiesContains"), translate("files.propertiesItems", { count: loaded })]] : [],
-    ...[["files.propertiesCreated", info?.createdAt], ["files.propertiesModified", info?.modifiedAt], ["files.propertiesAccessed", info?.accessedAt]].flatMap(([label, at]) => when(at) ? [[translate(label), when(at)]] : []),
-    ...info?.mode || info?.readonly !== void 0 ? [[translate("files.propertiesPermissions"), /* @__PURE__ */ jsxs(Fragment, { children: [
-      info?.mode ? /* @__PURE__ */ jsx("code", { children: info.mode }) : null,
-      info?.readonly ? /* @__PURE__ */ jsx("span", { className: "workspace-properties-tag", children: translate("files.propertiesReadonly") }) : null
-    ] })]] : [],
-    ...info?.symlink ? [[translate("files.propertiesLink"), translate("files.propertiesLinkYes")]] : []
-  ];
-  return /* @__PURE__ */ jsx(Dialog, { open, onOpenChange, children: /* @__PURE__ */ jsxs(DialogContent, { showCloseButton: false, "aria-describedby": void 0, className: "workspace-properties", overlayClassName: "workspace-properties-overlay", children: [
-    /* @__PURE__ */ jsxs("header", { children: [
-      directory ? /* @__PURE__ */ jsx(Folder, { "aria-hidden": "true" }) : /* @__PURE__ */ jsx(File, { "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx(DialogTitle, { className: "workspace-properties-title", title: node.name, children: node.name }),
-      /* @__PURE__ */ jsx(DialogClose, { className: "workspace-properties-close", "aria-label": translate("files.propertiesClose"), children: /* @__PURE__ */ jsx(X, { "aria-hidden": "true" }) })
-    ] }),
-    /* @__PURE__ */ jsx("dl", { children: rows.map(([label, value]) => /* @__PURE__ */ jsxs("div", { children: [
-      /* @__PURE__ */ jsx("dt", { children: label }),
-      /* @__PURE__ */ jsx("dd", { children: value })
-    ] }, label)) }),
-    !info?.modifiedAt ? /* @__PURE__ */ jsx("p", { className: "workspace-properties-note", children: translate("files.propertiesOlderDevice") }) : null
-  ] }) });
-}
-
-// src/components/graph-workspace/explorer/WorkspaceNodeActions.tsx
-import { Fragment as Fragment2, jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
-function WorkspaceNodeActions({
-  node,
-  onCopyPath,
-  onDownload,
-  onRename,
-  onDelete
-}) {
-  useI18n();
-  const [menu, setMenu] = useState4(null);
-  const [copied, setCopied] = useState4(null);
-  useEffect3(() => {
-    if (!menu) setCopied(null);
-  }, [menu]);
-  const [dialog, setDialog] = useState4(null);
-  const [name, setName] = useState4(node.name);
-  const [error, setError] = useState4(null);
-  const [busy, setBusy] = useState4(false);
-  const trigger = useRef3(null);
-  const popup = useRef3(null);
-  const close = () => {
-    setMenu(null);
-    trigger.current?.focus();
-  };
-  useMenuKeyboard(popup, Boolean(menu), (restore) => restore ? close() : setMenu(null));
-  useEffect3(() => {
-    if (!menu) return;
-    const outside = (event) => {
-      if (!popup.current?.contains(event.target) && !trigger.current?.contains(event.target))
-        setMenu(null);
-    };
-    const escape = (event) => {
-      if (event.key === "Escape") close();
-    };
-    const resize = () => setMenu(null);
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", escape, true);
-    window.addEventListener("resize", resize);
-    popup.current?.querySelector("button")?.focus();
-    return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("keydown", escape, true);
-      window.removeEventListener("resize", resize);
-    };
-  }, [menu]);
-  const actionClass = "thread-graph-tree-action flex shrink-0 items-center justify-center rounded transition";
-  const mutate = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      if (dialog === "rename") await onRename?.(node, name);
-      else await onDelete?.(node);
-      setDialog(null);
-      trigger.current?.focus();
-    } catch (caught) {
-      setError(
-        caught instanceof Error ? caught.message : translate("files.fileOperationFailed")
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
-  return /* @__PURE__ */ jsxs2(
-    "div",
-    {
-      className: "thread-graph-tree-actions flex shrink-0 items-center gap-0.5",
-      onDoubleClick: (event) => event.stopPropagation(),
-      onKeyDown: (event) => event.stopPropagation(),
-      children: [
-        onCopyPath && /* @__PURE__ */ jsxs2(Fragment2, { children: [
-          /* @__PURE__ */ jsx2(
-            "button",
-            {
-              type: "button",
-              onClick: () => onCopyPath(node, "relative"),
-              className: `${actionClass} workspace-node-quick-action`,
-              title: translate("files.copyRelativePathFor", { value1: node.name }),
-              "aria-label": translate("files.copyRelativePathFor", { value1: node.name }),
-              children: /* @__PURE__ */ jsx2(Copy, { "data-icon": "copy-path", size: 14 })
-            }
-          ),
-          /* @__PURE__ */ jsx2(
-            "button",
-            {
-              type: "button",
-              onClick: () => onCopyPath(node, "absolute"),
-              className: `${actionClass} workspace-node-quick-action`,
-              title: translate("files.copyAbsolutePathFor", { value1: node.name }),
-              "aria-label": translate("files.copyAbsolutePathFor", { value1: node.name }),
-              children: /* @__PURE__ */ jsx2(Copy, { "data-icon": "copy-absolute-path", size: 14 })
-            }
-          )
-        ] }),
-        (onRename || onDelete || onCopyPath || onDownload) && /* @__PURE__ */ jsx2(
-          "button",
-          {
-            ref: trigger,
-            type: "button",
-            "aria-label": translate("files.moreActionsFor", { value1: node.name }),
-            "aria-haspopup": "menu",
-            "aria-expanded": !!menu,
-            className: actionClass,
-            onClick: () => {
-              const box = trigger.current.getBoundingClientRect();
-              setMenu(
-                menu ? null : {
-                  left: Math.max(
-                    8,
-                    Math.min(box.right - 208, window.innerWidth - 216)
-                  ),
-                  top: Math.max(
-                    8,
-                    Math.min(box.bottom + 4, window.innerHeight - 260)
-                  )
-                }
-              );
-            },
-            children: /* @__PURE__ */ jsx2(MoreHorizontal, { "data-icon": "more", size: 14 })
-          }
-        ),
-        menu && createPortal(
-          /* @__PURE__ */ jsxs2(
-            "div",
-            {
-              ref: popup,
-              role: "menu",
-              "aria-label": translate("files.actionsFor", { value1: node.name }),
-              className: `thread-ui-shell workspace-node-menu ${shellThemeProps(trigger.current).themeClass}`,
-              "data-theme-effective": shellThemeProps(trigger.current)["data-theme-effective"],
-              "data-theme-mode": shellThemeProps(trigger.current)["data-theme-mode"],
-              style: {
-                position: "fixed",
-                left: menu.left,
-                top: menu.top,
-                zIndex: 1e3,
-                minWidth: 176,
-                maxWidth: 260,
-                maxHeight: "calc(100dvh - 16px)",
-                overflowX: "hidden",
-                overflowY: "auto",
-                background: "var(--theme-panel)",
-                color: "var(--theme-fg)",
-                border: "1px solid var(--theme-border)",
-                borderRadius: 8,
-                padding: 4,
-                boxShadow: "0 8px 24px #0004"
-              },
-              children: [
-                onDownload && /* @__PURE__ */ jsxs2("button", { role: "menuitem", type: "button", onClick: () => {
-                  onDownload(node);
-                  close();
-                }, children: [
-                  /* @__PURE__ */ jsx2(Download, { "data-icon": "download", size: 14 }),
-                  translate("files.downloadFile")
-                ] }),
-                onCopyPath && /* @__PURE__ */ jsx2(Fragment2, { children: ["relative", "absolute"].map((kind) => /* @__PURE__ */ jsxs2(
-                  "button",
-                  {
-                    role: "menuitem",
-                    type: "button",
-                    "data-copy-state": copied?.kind === kind ? copied.state : void 0,
-                    "aria-label": translate(kind === "relative" ? "files.copyRelativePathFor" : "files.copyAbsolutePathFor", { value1: node.name }),
-                    onClick: async () => {
-                      const ok = await onCopyPath(node, kind) !== false;
-                      setCopied({ kind, state: ok ? "copied" : "failed" });
-                      if (ok) window.setTimeout(() => {
-                        setCopied(null);
-                        close();
-                      }, 700);
-                    },
-                    children: [
-                      copied?.kind === kind ? copied.state === "copied" ? /* @__PURE__ */ jsx2(Check, { size: 14 }) : /* @__PURE__ */ jsx2(TriangleAlert, { size: 14 }) : /* @__PURE__ */ jsx2(Copy, { "data-icon": kind === "relative" ? "copy-path" : "copy-absolute-path", size: 14 }),
-                      copied?.kind === kind ? translate(copied.state === "copied" ? "common.copied" : "common.copyFailed") : translate(kind === "relative" ? "files.copyRelativePath" : "files.copyAbsolutePath")
-                    ]
-                  },
-                  kind
-                )) }),
-                onRename && /* @__PURE__ */ jsxs2(
-                  "button",
-                  {
-                    role: "menuitem",
-                    type: "button",
-                    onClick: () => {
-                      setName(node.name);
-                      setError(null);
-                      setDialog("rename");
-                      setMenu(null);
-                    },
-                    children: [
-                      /* @__PURE__ */ jsx2(Pencil, { "data-icon": "rename", size: 14 }),
-                      " ",
-                      translate("files.rename_d3f4cb")
-                    ]
-                  }
-                ),
-                onDelete && /* @__PURE__ */ jsx2("div", { role: "separator", className: "workspace-node-menu-separator" }),
-                onDelete && /* @__PURE__ */ jsxs2(
-                  "button",
-                  {
-                    role: "menuitem",
-                    type: "button",
-                    className: "is-danger",
-                    onClick: () => {
-                      setError(null);
-                      setDialog("delete");
-                      setMenu(null);
-                    },
-                    children: [
-                      /* @__PURE__ */ jsx2(Trash2, { "data-icon": "delete", size: 14 }),
-                      " ",
-                      translate("files.delete")
-                    ]
-                  }
-                ),
-                /* @__PURE__ */ jsx2("div", { role: "separator", className: "workspace-node-menu-separator" }),
-                /* @__PURE__ */ jsxs2("button", { role: "menuitem", type: "button", onClick: () => {
-                  setDialog("properties");
-                  setMenu(null);
-                }, children: [
-                  /* @__PURE__ */ jsx2(Info, { "data-icon": "properties", size: 14 }),
-                  translate("files.propertiesMenu")
-                ] })
-              ]
-            }
-          ),
-          document.body
-        ),
-        /* @__PURE__ */ jsx2(WorkspaceNodeProperties, { node, open: dialog === "properties", onOpenChange: (next) => {
-          if (!next) {
-            setDialog(null);
-            trigger.current?.focus();
-          }
-        } }),
-        /* @__PURE__ */ jsx2(
-          RenameDialog,
-          {
-            open: dialog === "rename",
-            title: translate("files.rename", { value1: node.name }),
-            label: translate("files.name"),
-            value: name,
-            onChange: setName,
-            onCancel: () => setDialog(null),
-            onSubmit: mutate,
-            busy,
-            error
-          }
-        ),
-        /* @__PURE__ */ jsx2(
-          ConfirmDialog,
-          {
-            open: dialog === "delete",
-            title: translate("files.delete_c93ae0", { value1: node.name }),
-            description: translate(node.kind === "directory" ? "files.deleteFolderCannotUndo" : "files.deleteFileCannotUndo", { value1: node.path }),
-            onCancel: () => setDialog(null),
-            onConfirm: mutate,
-            busy,
-            error
-          }
-        )
-      ]
-    }
-  );
-}
-
-// src/components/graph-workspace/explorer/ExplorerNameBubble.tsx
-import { useCallback as useCallback3, useEffect as useEffect4, useRef as useRef4, useState as useState5 } from "react";
-import { createPortal as createPortal2 } from "react-dom";
-import { jsx as jsx3 } from "react/jsx-runtime";
-var HOVER_DELAY_MS = 400;
-var PRESS_DELAY_MS = 400;
-var MOVE_SLOP_PX = 10;
-var hideShown = null;
-var cancelWaiting = null;
-function useExplorerNameBubble(name) {
-  const label = useRef4(null);
-  const timer = useRef4(void 0);
-  const press = useRef4(null);
-  const shown = useRef4(false);
-  const [place, setPlace] = useState5(null);
-  const clear = () => window.clearTimeout(timer.current);
-  const hide = useCallback3(() => {
-    clear();
-    press.current = null;
-    shown.current = false;
-    setPlace(null);
-    if (hideShown === hide) hideShown = null;
-    if (cancelWaiting === hide) cancelWaiting = null;
-  }, []);
-  const held = useRef4(void 0);
-  const release = useCallback3(() => {
-    if (shown.current) {
-      window.clearTimeout(held.current);
-      held.current = window.setTimeout(() => {
-        held.current = void 0;
-      }, 600);
-    }
-    hide();
-  }, [hide]);
-  useEffect4(() => () => window.clearTimeout(held.current), []);
-  useEffect4(() => hide, [hide]);
-  const show = () => {
-    const element = label.current;
-    if (!element) return;
-    const row = element.closest('[role="treeitem"]');
-    const menu = row?.querySelector(".thread-graph-tree-actions") ?? null;
-    if (!truncated(element) && !underMenu(element, menu)) return;
-    const rowBox = (row ?? element).getBoundingClientRect();
-    const start = element.getBoundingClientRect().left;
-    const actions = menu?.getBoundingClientRect();
-    const end = Math.min(actions && actions.width > 0 ? actions.left : rowBox.right, window.innerWidth) - 6;
-    const left = Math.max(6, Math.min(start - 6, end - 160));
-    const above = rowBox.top > 64;
-    const ink = getComputedStyle(element).color;
-    if (hideShown && hideShown !== hide) hideShown();
-    if (cancelWaiting && cancelWaiting !== hide) cancelWaiting();
-    hideShown = hide;
-    cancelWaiting = null;
-    shown.current = true;
-    setPlace({
-      theme: shellThemeProps(element),
-      style: {
-        color: ink,
-        background: surfaceBehind(element),
-        borderColor: `color-mix(in srgb, ${ink} 22%, transparent)`,
-        position: "fixed",
-        left,
-        maxWidth: Math.max(160, end - left),
-        zIndex: 1e3,
-        ...above ? { bottom: window.innerHeight - rowBox.top + 4 } : { top: rowBox.bottom + 4 }
-      }
-    });
-  };
-  const handlers = {
-    onMouseEnter: () => {
-      clear();
-      timer.current = window.setTimeout(show, HOVER_DELAY_MS);
-      cancelWaiting = hide;
-    },
-    onMouseLeave: hide,
-    onTouchStart: (event) => {
-      const touch = event.touches[0];
-      if (!touch || event.touches.length > 1) return;
-      press.current = { x: touch.clientX, y: touch.clientY };
-      clear();
-      timer.current = window.setTimeout(() => {
-        if (press.current) show();
-      }, PRESS_DELAY_MS);
-      cancelWaiting = hide;
-    },
-    onTouchMove: (event) => {
-      const touch = event.touches[0];
-      if (press.current && touch && Math.hypot(touch.clientX - press.current.x, touch.clientY - press.current.y) > MOVE_SLOP_PX) hide();
-    },
-    onTouchEnd: release,
-    onTouchCancel: release,
-    // A hold that showed the name is only a look: no tap, no system menu.
-    onClickCapture: (event) => {
-      if (!shown.current && held.current === void 0) return;
-      window.clearTimeout(held.current);
-      held.current = void 0;
-      event.preventDefault();
-      event.stopPropagation();
-    },
-    onContextMenu: (event) => {
-      if (press.current) event.preventDefault();
-    }
-  };
-  const rowFocus = {
-    onFocus: (event) => {
-      if (event.target === event.currentTarget && focusVisible(event.currentTarget)) {
-        clear();
-        show();
-      }
-    },
-    onBlur: (event) => {
-      if (event.target === event.currentTarget) hide();
-    }
-  };
-  const bubble = place ? createPortal2(
-    /* @__PURE__ */ jsx3(
-      "div",
-      {
-        role: "tooltip",
-        className: `thread-ui-shell explorer-name-bubble ${place.theme.themeClass}`,
-        "data-theme-effective": place.theme["data-theme-effective"],
-        style: place.style,
-        children: name
-      }
-    ),
-    document.body
-  ) : null;
-  return { label, handlers, rowFocus, bubble };
-}
-function focusVisible(element) {
-  try {
-    return element.matches(":focus-visible");
-  } catch {
-    return false;
-  }
-}
-function underMenu(label, menu) {
-  if (!menu) return false;
-  const box = menu.getBoundingClientRect();
-  if (box.width <= 0) return false;
-  let last = null;
-  const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.length) last = node;
-  if (!last) return false;
-  const range = document.createRange();
-  if (typeof range.getBoundingClientRect !== "function") return false;
-  range.setStart(last, Math.max(0, last.length - (/[\udc00-\udfff]/.test(last.data[last.length - 1] ?? "") ? 2 : 1)));
-  range.setEnd(last, last.length);
-  const solid = box.left + (parseFloat(getComputedStyle(menu).paddingLeft) || 0);
-  return range.getBoundingClientRect().right > solid + 0.5;
-}
-function truncated(element) {
-  return [element, ...element.querySelectorAll("*")].some((node) => {
-    if (node.scrollWidth > node.clientWidth) return true;
-    if (!/^(?:hidden|clip|auto|scroll)$/.test(getComputedStyle(node).overflowX)) return false;
-    const range = document.createRange();
-    if (typeof range.getBoundingClientRect !== "function") return false;
-    range.selectNodeContents(node);
-    return range.getBoundingClientRect().width > node.getBoundingClientRect().width + 0.01;
-  });
-}
-
-// src/components/graph-workspace/explorer/WorkspaceExplorerRow.tsx
-import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
-function iconForNode(node, expanded) {
-  if (node.kind === "directory") {
-    return expanded ? /* @__PURE__ */ jsx4(FolderOpen, { "data-icon": "folder-open", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" }) : /* @__PURE__ */ jsx4(Folder2, { "data-icon": "folder", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400" });
-  }
-  const extension = extensionOf(node.name);
-  if (extension === "zip") {
-    return /* @__PURE__ */ jsx4(FileArchive, { "data-icon": "archive", className: "workspace-node-icon is-archive h-4 w-4 text-amber-600" });
-  }
-  if (node.kind === "file" && ["png", "jpg", "jpeg", "gif", "webp", "svg"].includes(extension)) {
-    return /* @__PURE__ */ jsx4(FileImage, { "data-icon": "image", className: "workspace-node-icon is-image h-4 w-4 text-sky-500" });
-  }
-  if (node.kind === "artifact" || [
-    "xyz",
-    "extxyz",
-    "cif",
-    "pdf",
-    "json",
-    "ts",
-    "tsx",
-    "js",
-    "jsx",
-    "md",
-    "yaml",
-    "yml",
-    "py"
-  ].includes(extension)) {
-    return /* @__PURE__ */ jsx4(FileCode2, { "data-icon": "code", className: "workspace-node-icon is-code h-4 w-4 text-emerald-600" });
-  }
-  return /* @__PURE__ */ jsx4(File2, { "data-icon": "file", className: "workspace-node-icon is-file h-4 w-4 text-slate-400 dark:text-slate-500" });
-}
-function openRowMenu(row) {
-  const trigger = row.querySelector('button[aria-haspopup="menu"]');
-  if (!trigger) return false;
-  trigger.click();
-  return true;
-}
-function WorkspaceExplorerRow({
-  row,
-  selected,
-  focused,
-  loading,
-  error,
-  rowRef,
-  onFocus,
-  onKeyDown,
-  onSelect,
-  onToggle,
-  onPreview,
-  onPin,
-  onRetry,
-  onDownload,
-  onCopyPath,
-  onRename,
-  onDelete
-}) {
-  useI18n();
-  const nameBubble = useExplorerNameBubble(row.compactPathSegments?.join("/") ?? row.node.source.name);
-  const node = {
-    ...row.node.source,
-    children: []
-  };
-  const isDirectory = node.kind === "directory";
-  const linkedDirectory = node.id.startsWith(LINKED_DIRECTORY_ID_PREFIX);
-  const canToggleDirectory = isDirectory && Boolean(node.path);
-  const expanded = Boolean(row.expanded);
-  const paddingLeft = `${row.depth * 0.5 + 0.5}rem`;
-  const displayName = row.compactPathSegments?.join("/") ?? node.name;
-  return /* @__PURE__ */ jsxs3(
-    "div",
-    {
-      ref: rowRef,
-      role: "treeitem",
-      "aria-label": displayName,
-      "aria-level": row.depth + 1,
-      "aria-posinset": row.posInSet,
-      "aria-setsize": row.setSize,
-      "aria-selected": selected,
-      ...isDirectory ? { "aria-expanded": expanded } : {},
-      tabIndex: focused ? 0 : -1,
-      "data-explorer-node-id": node.id,
-      "data-explorer-path": node.path,
-      className: `thread-graph-tree-row group relative flex min-w-0 items-center text-sm transition ${selected ? "is-selected" : ""} ${focused ? "is-focused" : ""}`,
-      style: { paddingLeft },
-      onFocus: (event) => {
-        onFocus();
-        nameBubble.rowFocus.onFocus(event);
-      },
-      onBlur: nameBubble.rowFocus.onBlur,
-      onKeyDown: (event) => {
-        if ((event.key === "ContextMenu" || event.key === "F10" && event.shiftKey) && openRowMenu(event.currentTarget)) {
-          event.preventDefault();
-          return;
-        }
-        onKeyDown(event);
-      },
-      onContextMenu: (event) => {
-        if (openRowMenu(event.currentTarget)) event.preventDefault();
-      },
-      onDoubleClick: () => {
-        if (!isDirectory) onPin?.(node);
-      },
-      children: [
-        row.depth > 0 ? /* @__PURE__ */ jsx4(
-          "span",
-          {
-            className: "thread-graph-tree-indent-guides pointer-events-none absolute inset-y-0 left-0",
-            "aria-hidden": "true",
-            children: Array.from({ length: row.depth }, (_, index) => /* @__PURE__ */ jsx4(
-              "span",
-              {
-                className: "absolute inset-y-0 border-l",
-                style: { left: `${index * 0.5 + 0.75}rem` }
-              },
-              index
-            ))
-          }
-        ) : null,
-        canToggleDirectory ? /* @__PURE__ */ jsx4(
-          "button",
-          {
-            type: "button",
-            tabIndex: -1,
-            "aria-label": `${expanded ? translate("files.collapse") : translate("files.expand")} ${node.name}`,
-            className: "thread-graph-tree-toggle inline-flex h-7 w-7 shrink-0 items-center justify-center sm:h-6 sm:w-6",
-            onClick: () => {
-              if (node.path) {
-                onToggle(node.path);
-              }
-            },
-            children: loading ? /* @__PURE__ */ jsx4(LoaderCircle, { className: "h-3.5 w-3.5 request-spin text-slate-400 motion-reduce:animate-none" }) : expanded ? /* @__PURE__ */ jsx4(ChevronDown, { className: "h-3.5 w-3.5 text-slate-400" }) : /* @__PURE__ */ jsx4(ChevronRight, { className: "h-3.5 w-3.5 text-slate-400" })
-          }
-        ) : /* @__PURE__ */ jsx4("span", { className: "h-7 w-7 shrink-0 sm:h-6 sm:w-6", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsxs3(
-          "button",
-          {
-            type: "button",
-            tabIndex: -1,
-            className: "flex min-h-11 min-w-0 flex-1 items-center gap-2 py-2 pr-2 text-left sm:min-h-7 sm:py-1",
-            onClick: (event) => {
-              onSelect(node);
-              if (canToggleDirectory && event.detail < 2) onToggle(node.path);
-            },
-            children: [
-              linkedDirectory ? /* @__PURE__ */ jsx4(FolderSymlink, { "data-icon": "folder-link", className: "workspace-node-icon is-folder h-4 w-4 text-slate-500 dark:text-slate-400", "aria-hidden": "true" }) : iconForNode(node, expanded),
-              linkedDirectory ? (
-                // Long host paths keep their meaningful tail visible.
-                /* @__PURE__ */ jsx4("span", { className: "workspace-linked-directory-label min-w-0 flex-1", title: `${displayName}
-${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */ jsx4("bdi", { children: displayName }) })
-              ) : /* @__PURE__ */ jsx4("span", { ref: nameBubble.label, className: "explorer-name flex min-w-0 flex-1", ...nameBubble.handlers, children: /* @__PURE__ */ jsx4(MiddleName, { name: displayName, ranges: row.matchRanges }) })
-            ]
-          }
-        ),
-        isDirectory && error ? /* @__PURE__ */ jsx4(
-          ErrorMark,
-          {
-            className: "mr-1",
-            tabIndex: -1,
-            message: error,
-            onRetry: onRetry ? () => onRetry(node.path) : void 0,
-            retryLabel: translate("files.retryLoading", { value1: node.name })
-          }
-        ) : null,
-        !linkedDirectory && node.path ? /* @__PURE__ */ jsx4(
-          WorkspaceNodeActions,
-          {
-            node,
-            ...onDownload ? { onDownload } : {},
-            ...onCopyPath ? { onCopyPath } : {},
-            ...onRename && !node.path.startsWith("/") && !/^[a-z]:/i.test(node.path) ? { onRename } : {},
-            ...onDelete && !node.path.startsWith("/") && !/^[a-z]:/i.test(node.path) ? { onDelete } : {}
-          }
-        ) : null,
-        nameBubble.bubble
-      ]
-    }
-  );
-}
-
 // src/components/graph-workspace/explorer/WorkspaceExplorerTree.tsx
-import { jsx as jsx5 } from "react/jsx-runtime";
+import { jsx } from "react/jsx-runtime";
 function WorkspaceExplorerTree({
   tree,
   expandedPaths,
@@ -2489,10 +1774,10 @@ function WorkspaceExplorerTree({
     [compactFolders, expandedPaths, filterMode, filterQuery, model]
   );
   const { rows } = projection;
-  const [focusedId, setFocusedId] = useState6(
+  const [focusedId, setFocusedId] = useState4(
     () => selectedNodeId ?? rows[0]?.id ?? null
   );
-  const rowElementsRef = useRef5(/* @__PURE__ */ new Map());
+  const rowElementsRef = useRef3(/* @__PURE__ */ new Map());
   const canVirtualize = virtualize && typeof window !== "undefined" && "ResizeObserver" in window;
   const virtualizer = useVirtualizer({
     count: rows.length,
@@ -2511,8 +1796,8 @@ function WorkspaceExplorerTree({
       return instance.measurementsCache[index]?.size ?? instance.options.estimateSize(index);
     }
   });
-  const lastVisibleScrollTopRef = useRef5(0);
-  useEffect5(() => {
+  const lastVisibleScrollTopRef = useRef3(0);
+  useEffect3(() => {
     const scroller = scrollerRef.current;
     if (!canVirtualize || !scroller) return;
     let hidden = scroller.clientHeight === 0;
@@ -2528,7 +1813,7 @@ function WorkspaceExplorerTree({
     observer.observe(scroller);
     return () => observer.disconnect();
   }, [canVirtualize, scrollerRef]);
-  useEffect5(() => {
+  useEffect3(() => {
     onFilterResultsChange?.({
       matchCount: projection.matchCount,
       hasUnresolvedDirectories: projection.hasUnresolvedDirectories
@@ -2538,7 +1823,7 @@ function WorkspaceExplorerTree({
     projection.hasUnresolvedDirectories,
     projection.matchCount
   ]);
-  useEffect5(() => {
+  useEffect3(() => {
     if (focusedId && projection.indexById.has(focusedId)) {
       return;
     }
@@ -2546,7 +1831,7 @@ function WorkspaceExplorerTree({
       selectedNodeId && projection.indexById.has(selectedNodeId) ? selectedNodeId : rows[0]?.id ?? null
     );
   }, [focusedId, projection.indexById, rows, selectedNodeId]);
-  const focusRow = useCallback4(
+  const focusRow = useCallback3(
     (id) => {
       setFocusedId(id);
       const index = projection.indexById.get(id);
@@ -2559,9 +1844,9 @@ function WorkspaceExplorerTree({
     },
     [canVirtualize, projection.indexById, virtualizer]
   );
-  const revealedSelectionRef = useRef5(null);
-  const revealUntilRef = useRef5(0);
-  const revealTarget = useCallback4((id, toTop) => {
+  const revealedSelectionRef = useRef3(null);
+  const revealUntilRef = useRef3(0);
+  const revealTarget = useCallback3((id, toTop) => {
     const index = projection.indexById.get(id);
     if (index === void 0) return false;
     if (!toTop) {
@@ -2579,8 +1864,8 @@ function WorkspaceExplorerTree({
     }
     return true;
   }, [projection.indexById, canVirtualize, virtualizer, scrollerRef]);
-  const revealedRequestRef = useRef5(void 0);
-  useEffect5(() => {
+  const revealedRequestRef = useRef3(void 0);
+  useEffect3(() => {
     const key = `${selectedNodeId}:${revealRequestKey ?? 0}`;
     if (!selectedNodeId || revealedSelectionRef.current === key) return;
     const requested = revealRequestKey !== void 0 && revealRequestKey !== revealedRequestRef.current;
@@ -2590,12 +1875,12 @@ function WorkspaceExplorerTree({
     setFocusedId(selectedNodeId);
     revealUntilRef.current = requested ? performance.now() + 1500 : 0;
   }, [selectedNodeId, revealRequestKey, revealTarget]);
-  useEffect5(() => {
+  useEffect3(() => {
     if (!selectedNodeId || performance.now() > revealUntilRef.current) return;
     const frame = window.requestAnimationFrame(() => revealTarget(selectedNodeId, true));
     return () => window.cancelAnimationFrame(frame);
   }, [projection, selectedNodeId, revealTarget]);
-  useEffect5(() => {
+  useEffect3(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
     const stop = () => {
@@ -2610,7 +1895,7 @@ function WorkspaceExplorerTree({
       scroller.removeEventListener("keydown", stop);
     };
   }, [scrollerRef]);
-  const handleKeyDown = useCallback4(
+  const handleKeyDown = useCallback3(
     (event) => {
       const command = workspaceExplorerCommandForKey({
         key: event.key,
@@ -2665,7 +1950,7 @@ function WorkspaceExplorerTree({
     key: item.key,
     start: item.start
   })) : rows.map((row, index) => ({ index, key: row.id, start: 0 }));
-  return /* @__PURE__ */ jsx5(
+  return /* @__PURE__ */ jsx(
     "div",
     {
       ref: scrollerRef,
@@ -2681,7 +1966,7 @@ function WorkspaceExplorerTree({
           scrollTopRef.current = event.currentTarget.scrollTop;
         }
       },
-      children: /* @__PURE__ */ jsx5(
+      children: /* @__PURE__ */ jsx(
         "div",
         {
           style: canVirtualize ? {
@@ -2694,7 +1979,7 @@ function WorkspaceExplorerTree({
             if (!row) {
               return null;
             }
-            return /* @__PURE__ */ jsx5(
+            return /* @__PURE__ */ jsx(
               "div",
               {
                 role: "none",
@@ -2707,7 +1992,7 @@ function WorkspaceExplorerTree({
                   transform: `translateY(${rendered.start}px)`,
                   width: "100%"
                 } : void 0,
-                children: /* @__PURE__ */ jsx5(
+                children: /* @__PURE__ */ jsx(
                   WorkspaceExplorerRow,
                   {
                     row,
@@ -2746,7 +2031,7 @@ function WorkspaceExplorerTree({
 }
 
 // src/components/graph-workspace/explorer/WorkspaceExplorerPanel.tsx
-import { Fragment as Fragment3, jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx2, jsxs } from "react/jsx-runtime";
 var iconButtonClassName = "thread-graph-explorer-icon-button flex h-6 w-6 items-center justify-center rounded transition disabled:cursor-not-allowed disabled:opacity-40";
 var collapseButtonClassName = "thread-graph-explorer-collapse-button flex h-6 w-6 items-center justify-center rounded text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-[#222733] dark:hover:text-slate-100";
 function WorkspaceExplorerPanel({
@@ -2799,18 +2084,18 @@ function WorkspaceExplorerPanel({
     }),
     [tree]
   );
-  const [filterOpen, setFilterOpen] = useState7(Boolean(filterQuery));
-  const [filterResult, setFilterResult] = useState7({
+  const [filterOpen, setFilterOpen] = useState5(Boolean(filterQuery));
+  const [filterResult, setFilterResult] = useState5({
     matchCount: 0,
     hasUnresolvedDirectories: false
   });
-  const filterInputRef = useRef6(null);
-  const openFilter = useCallback5(() => setFilterOpen(true), []);
-  const handleFilterResultsChange = useCallback5(
+  const filterInputRef = useRef4(null);
+  const openFilter = useCallback4(() => setFilterOpen(true), []);
+  const handleFilterResultsChange = useCallback4(
     (result) => setFilterResult(result),
     []
   );
-  useEffect6(() => {
+  useEffect4(() => {
     if (filterOpen) {
       window.requestAnimationFrame(() => filterInputRef.current?.focus());
     }
@@ -2820,11 +2105,11 @@ function WorkspaceExplorerPanel({
     onFilterQueryChange("");
     setFilterOpen(false);
   }
-  return /* @__PURE__ */ jsxs4("aside", { className: "thread-graph-explorer flex h-full min-h-0 flex-col overflow-hidden rounded-md", children: [
-    /* @__PURE__ */ jsxs4("div", { title: filePanel?.label, className: "thread-graph-explorer-header flex h-9 shrink-0 items-center justify-between border-b px-2", children: [
-      /* @__PURE__ */ jsx6("h2", { className: "min-w-0 truncate text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300", title: translate("files.explorer"), children: translate("files.explorer") }),
-      /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-toolbar flex shrink-0 items-center gap-1", children: [
-        onCreateFile && /* @__PURE__ */ jsx6(
+  return /* @__PURE__ */ jsxs("aside", { className: "thread-graph-explorer flex h-full min-h-0 flex-col overflow-hidden rounded-md", children: [
+    /* @__PURE__ */ jsxs("div", { title: filePanel?.label, className: "thread-graph-explorer-header flex h-9 shrink-0 items-center justify-between border-b px-2", children: [
+      /* @__PURE__ */ jsx2("h2", { className: "min-w-0 truncate text-[11px] font-semibold uppercase text-slate-600 dark:text-slate-300", title: translate("files.explorer"), children: translate("files.explorer") }),
+      /* @__PURE__ */ jsxs("div", { className: "thread-graph-explorer-toolbar flex shrink-0 items-center gap-1", children: [
+        onCreateFile && /* @__PURE__ */ jsx2(
           "button",
           {
             type: "button",
@@ -2832,10 +2117,10 @@ function WorkspaceExplorerPanel({
             className: iconButtonClassName,
             title: translate("files.newFile"),
             "aria-label": translate("files.newFile"),
-            children: /* @__PURE__ */ jsx6(FilePlus2, { "data-icon": "new-file", className: "h-4 w-4" })
+            children: /* @__PURE__ */ jsx2(FilePlus2, { "data-icon": "new-file", className: "h-4 w-4" })
           }
         ),
-        /* @__PURE__ */ jsx6(
+        /* @__PURE__ */ jsx2(
           "button",
           {
             type: "button",
@@ -2844,10 +2129,10 @@ function WorkspaceExplorerPanel({
             title: translate("files.filterWorkspace"),
             "aria-label": translate("files.filterWorkspace"),
             "aria-pressed": filterOpen,
-            children: /* @__PURE__ */ jsx6(Search, { "data-icon": "filter", className: "h-4 w-4" })
+            children: /* @__PURE__ */ jsx2(Search, { "data-icon": "filter", className: "h-4 w-4" })
           }
         ),
-        /* @__PURE__ */ jsx6(
+        /* @__PURE__ */ jsx2(
           "button",
           {
             type: "button",
@@ -2855,10 +2140,10 @@ function WorkspaceExplorerPanel({
             className: iconButtonClassName,
             title: translate("files.collapseFolders"),
             "aria-label": translate("files.collapseFolders"),
-            children: /* @__PURE__ */ jsx6(ListCollapse, { "data-icon": "collapse-folders", className: "h-4 w-4" })
+            children: /* @__PURE__ */ jsx2(ListCollapse, { "data-icon": "collapse-folders", className: "h-4 w-4" })
           }
         ),
-        /* @__PURE__ */ jsx6(
+        /* @__PURE__ */ jsx2(
           "button",
           {
             type: "button",
@@ -2867,7 +2152,7 @@ function WorkspaceExplorerPanel({
             className: iconButtonClassName,
             title: translate("files.refreshWorkspace"),
             "aria-label": translate("files.refreshWorkspace"),
-            children: /* @__PURE__ */ jsx6(
+            children: /* @__PURE__ */ jsx2(
               RefreshCw,
               {
                 "data-icon": "refresh",
@@ -2876,8 +2161,8 @@ function WorkspaceExplorerPanel({
             )
           }
         ),
-        canUpload || onEmptyGarbage ? /* @__PURE__ */ jsx6(ExplorerMoreMenu, { triggerClassName: iconButtonClassName, children: (close) => /* @__PURE__ */ jsxs4(Fragment3, { children: [
-          canUpload ? /* @__PURE__ */ jsxs4(
+        canUpload || onEmptyGarbage ? /* @__PURE__ */ jsx2(ExplorerMoreMenu, { triggerClassName: iconButtonClassName, children: (close) => /* @__PURE__ */ jsxs(Fragment, { children: [
+          canUpload ? /* @__PURE__ */ jsxs(
             "button",
             {
               type: "button",
@@ -2888,12 +2173,12 @@ function WorkspaceExplorerPanel({
               },
               className: "flex h-9 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[var(--theme-hover)] focus-visible:bg-[var(--theme-hover)] focus-visible:outline-none",
               children: [
-                /* @__PURE__ */ jsx6(Upload, { "data-icon": "upload", className: "h-4 w-4" }),
+                /* @__PURE__ */ jsx2(Upload, { "data-icon": "upload", className: "h-4 w-4" }),
                 translate("files.uploadFile")
               ]
             }
           ) : null,
-          onEmptyGarbage ? /* @__PURE__ */ jsxs4(
+          onEmptyGarbage ? /* @__PURE__ */ jsxs(
             "button",
             {
               type: "button",
@@ -2905,13 +2190,13 @@ function WorkspaceExplorerPanel({
               disabled: !canEmptyGarbage,
               className: "flex h-9 w-full items-center gap-2 rounded px-2 text-left text-sm text-rose-600 hover:bg-rose-500/10 focus-visible:bg-rose-500/10 focus-visible:outline-none disabled:opacity-50 dark:text-rose-300",
               children: [
-                /* @__PURE__ */ jsx6(Trash22, { "data-icon": "delete", className: "h-4 w-4" }),
+                /* @__PURE__ */ jsx2(Trash2, { "data-icon": "delete", className: "h-4 w-4" }),
                 translate("files.emptyGarbage_b701de")
               ]
             }
           ) : null
         ] }) }) : null,
-        onExpandViewer ? expandViewerAvailable ? /* @__PURE__ */ jsx6(
+        onExpandViewer ? expandViewerAvailable ? /* @__PURE__ */ jsx2(
           "button",
           {
             type: "button",
@@ -2920,9 +2205,9 @@ function WorkspaceExplorerPanel({
             className: collapseButtonClassName,
             title: translate("files.showEditor"),
             "aria-label": translate("files.showEditor"),
-            children: /* @__PURE__ */ jsx6(PanelRightOpen, { "data-icon": "expand-viewer", className: "h-4 w-4" })
+            children: /* @__PURE__ */ jsx2(PanelRightOpen, { "data-icon": "expand-viewer", className: "h-4 w-4" })
           }
-        ) : null : onCollapse ? /* @__PURE__ */ jsx6(
+        ) : null : onCollapse ? /* @__PURE__ */ jsx2(
           "button",
           {
             type: "button",
@@ -2931,16 +2216,16 @@ function WorkspaceExplorerPanel({
             className: collapseButtonClassName,
             title: translate("files.hideExplorer"),
             "aria-label": translate("files.hideExplorer"),
-            children: /* @__PURE__ */ jsx6(PanelLeftClose, { "data-icon": "collapse-explorer", className: "h-4 w-4" })
+            children: /* @__PURE__ */ jsx2(PanelLeftClose, { "data-icon": "collapse-explorer", className: "h-4 w-4" })
           }
         ) : null
       ] })
     ] }),
-    filterOpen ? /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-filter shrink-0 border-b border-[var(--theme-border)] px-3 py-2", children: [
-      /* @__PURE__ */ jsxs4("div", { className: "flex flex-col gap-1.5", children: [
-        /* @__PURE__ */ jsxs4("div", { className: "flex w-full min-w-0 items-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-2", children: [
-          /* @__PURE__ */ jsx6(Search, { className: "h-3.5 w-3.5 shrink-0 text-[var(--theme-fg-muted)]" }),
-          /* @__PURE__ */ jsx6(
+    filterOpen ? /* @__PURE__ */ jsxs("div", { className: "thread-graph-explorer-filter shrink-0 border-b border-[var(--theme-border)] px-3 py-2", children: [
+      /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-1.5", children: [
+        /* @__PURE__ */ jsxs("div", { className: "flex w-full min-w-0 items-center gap-2 rounded-md border border-[var(--theme-border)] bg-[var(--theme-surface-strong)] px-2", children: [
+          /* @__PURE__ */ jsx2(Search, { className: "h-3.5 w-3.5 shrink-0 text-[var(--theme-fg-muted)]" }),
+          /* @__PURE__ */ jsx2(
             "input",
             {
               ref: filterInputRef,
@@ -2961,7 +2246,7 @@ function WorkspaceExplorerPanel({
               "aria-label": translate("files.filterWorkspaceFiles")
             }
           ),
-          /* @__PURE__ */ jsx6(
+          /* @__PURE__ */ jsx2(
             "button",
             {
               type: "button",
@@ -2969,17 +2254,17 @@ function WorkspaceExplorerPanel({
               className: "inline-flex h-7 w-7 items-center justify-center rounded text-[var(--theme-fg-muted)] hover:bg-[var(--theme-hover)] hover:text-[var(--theme-fg)]",
               title: translate("files.closeFilter"),
               "aria-label": translate("files.closeFilter"),
-              children: /* @__PURE__ */ jsx6(X2, { className: "h-3.5 w-3.5" })
+              children: /* @__PURE__ */ jsx2(X, { className: "h-3.5 w-3.5" })
             }
           )
         ] }),
-        /* @__PURE__ */ jsx6(
+        /* @__PURE__ */ jsx2(
           "div",
           {
             className: "thread-graph-explorer-filter-mode inline-flex shrink-0 self-end rounded-md border border-[var(--theme-border)] p-0.5",
             role: "group",
             "aria-label": translate("files.explorerFilterMode"),
-            children: ["filter", "highlight"].map((mode) => /* @__PURE__ */ jsx6(
+            children: ["filter", "highlight"].map((mode) => /* @__PURE__ */ jsx2(
               "button",
               {
                 type: "button",
@@ -2994,18 +2279,18 @@ function WorkspaceExplorerPanel({
           }
         )
       ] }),
-      filterQuery ? /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-filter-result mt-1.5 text-xs text-[var(--theme-fg-muted)]", "aria-live": "polite", children: [
+      filterQuery ? /* @__PURE__ */ jsxs("div", { className: "thread-graph-explorer-filter-result mt-1.5 text-xs text-[var(--theme-fg-muted)]", "aria-live": "polite", children: [
         filterResult.matchCount === 0 ? translate(partial ? "files.noMatchesInOpenedFolders" : "files.noMatches", { query: filterQuery }) : translate(partial ? "files.matchesInOpenedFolders" : "files.matchCount", { count: filterResult.matchCount }),
-        workspaceSearch === "limited" ? /* @__PURE__ */ jsx6("span", { className: "block", children: translate("files.workspaceSearchLimited") }) : null
+        workspaceSearch === "limited" ? /* @__PURE__ */ jsx2("span", { className: "block", children: translate("files.workspaceSearchLimited") }) : null
       ] }) : null,
-      filterQuery && onSearchWholeWorkspace && (partial || workspaceSearch === "loading") ? /* @__PURE__ */ jsxs4("button", { type: "button", className: "thread-graph-explorer-search-all", disabled: workspaceSearch === "loading", onClick: onSearchWholeWorkspace, children: [
-        /* @__PURE__ */ jsx6(Search, { "aria-hidden": "true", className: "h-3.5 w-3.5" }),
+      filterQuery && onSearchWholeWorkspace && (partial || workspaceSearch === "loading") ? /* @__PURE__ */ jsxs("button", { type: "button", className: "thread-graph-explorer-search-all", disabled: workspaceSearch === "loading", onClick: onSearchWholeWorkspace, children: [
+        /* @__PURE__ */ jsx2(Search, { "aria-hidden": "true", className: "h-3.5 w-3.5" }),
         translate(workspaceSearch === "loading" ? "files.searchingWorkspace" : "files.searchWholeWorkspace")
       ] }) : null
     ] }) : null,
-    liveNodes.length > 0 ? /* @__PURE__ */ jsxs4("div", { className: "shrink-0 border-b border-slate-200 py-2 dark:border-[#2a2f3a]", children: [
-      /* @__PURE__ */ jsx6("div", { className: "thread-graph-workspace-label px-3 pb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400", children: translate("files.live") }),
-      liveNodes.map((node) => /* @__PURE__ */ jsxs4(
+    liveNodes.length > 0 ? /* @__PURE__ */ jsxs("div", { className: "shrink-0 border-b border-slate-200 py-2 dark:border-[#2a2f3a]", children: [
+      /* @__PURE__ */ jsx2("div", { className: "thread-graph-workspace-label px-3 pb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400", children: translate("files.live") }),
+      liveNodes.map((node) => /* @__PURE__ */ jsxs(
         "button",
         {
           type: "button",
@@ -3014,20 +2299,20 @@ function WorkspaceExplorerPanel({
           onClick: () => onSelect(node.id),
           className: `thread-graph-tree-row flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-sm transition sm:min-h-7 sm:py-1 ${selectedNodeId === node.id ? "is-selected" : ""}`,
           children: [
-            /* @__PURE__ */ jsx6(FileCode22, { className: "h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" }),
-            /* @__PURE__ */ jsx6("span", { className: "min-w-0 flex-1 truncate", children: node.name })
+            /* @__PURE__ */ jsx2(FileCode2, { className: "h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" }),
+            /* @__PURE__ */ jsx2("span", { className: "min-w-0 flex-1 truncate", children: node.name })
           ]
         },
         node.id
       ))
     ] }) : null,
-    initialLoading ? /* @__PURE__ */ jsx6(
+    initialLoading ? /* @__PURE__ */ jsx2(
       "div",
       {
         className: "workspace-loading-skeleton flex-1 space-y-1 px-3 py-2",
         role: "status",
         "aria-label": translate("files.loadingWorkspaceFiles"),
-        children: [0, 1, 2, 3, 4].map((index) => /* @__PURE__ */ jsx6(
+        children: [0, 1, 2, 3, 4].map((index) => /* @__PURE__ */ jsx2(
           "div",
           {
             className: "h-7 request-pulse rounded bg-[var(--theme-surface-strong)] motion-reduce:animate-none",
@@ -3039,11 +2324,11 @@ function WorkspaceExplorerPanel({
     ) : rootError ? (
       // Nothing loaded yet: a short line in the tree's place, the reason (and
       // Retry) behind its mark; Refresh in the toolbar stays the way out too.
-      /* @__PURE__ */ jsxs4("p", { className: "thread-graph-workspace-failed mx-4 my-3 flex items-center gap-1 text-sm text-[var(--theme-fg-muted)]", children: [
-        /* @__PURE__ */ jsx6("span", { className: "min-w-0", children: translate("files.failedToLoadWorkspace") }),
-        /* @__PURE__ */ jsx6(ErrorMark, { message: rootError, onRetry: onRefresh, retryLabel: translate("files.retry") })
+      /* @__PURE__ */ jsxs("p", { className: "thread-graph-workspace-failed mx-4 my-3 flex items-center gap-1 text-sm text-[var(--theme-fg-muted)]", children: [
+        /* @__PURE__ */ jsx2("span", { className: "min-w-0", children: translate("files.failedToLoadWorkspace") }),
+        /* @__PURE__ */ jsx2(ErrorMark, { message: rootError, onRetry: onRefresh, retryLabel: translate("files.retry") })
       ] })
-    ) : /* @__PURE__ */ jsx6(
+    ) : /* @__PURE__ */ jsx2(
       WorkspaceExplorerTree,
       {
         tree: visibleTree,
@@ -3073,19 +2358,19 @@ function WorkspaceExplorerPanel({
         onToggle
       }
     ),
-    !rootError && !filterQuery && visibleTree.children.length === 0 ? /* @__PURE__ */ jsx6("p", { className: "thread-graph-workspace-empty mx-4 mb-4 rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-sm text-slate-500 dark:border-[#303642] dark:bg-[#1b1f29] dark:text-slate-400", children: translate("files.thisWorkspaceIsEmptyAgentToolRuns") }) : null
+    !rootError && !filterQuery && visibleTree.children.length === 0 ? /* @__PURE__ */ jsx2("p", { className: "thread-graph-workspace-empty mx-4 mb-4 rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-sm text-slate-500 dark:border-[#303642] dark:bg-[#1b1f29] dark:text-slate-400", children: translate("files.thisWorkspaceIsEmptyAgentToolRuns") }) : null
   ] });
 }
 function ExplorerMoreMenu({ triggerClassName, children }) {
-  const [open, setOpen] = useState7(false);
-  const trigger = useRef6(null);
-  const menu = useRef6(null);
+  const [open, setOpen] = useState5(false);
+  const trigger = useRef4(null);
+  const menu = useRef4(null);
   const close = (restore = false) => {
     setOpen(false);
     if (restore) trigger.current?.focus();
   };
   useMenuKeyboard(menu, open, close);
-  useEffect6(() => {
+  useEffect4(() => {
     if (!open) return;
     const outside = (event) => {
       if (!menu.current?.contains(event.target) && !trigger.current?.contains(event.target)) setOpen(false);
@@ -3093,8 +2378,8 @@ function ExplorerMoreMenu({ triggerClassName, children }) {
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
-  return /* @__PURE__ */ jsxs4("div", { className: "thread-graph-explorer-more relative", children: [
-    /* @__PURE__ */ jsx6(
+  return /* @__PURE__ */ jsxs("div", { className: "thread-graph-explorer-more relative", children: [
+    /* @__PURE__ */ jsx2(
       "button",
       {
         ref: trigger,
@@ -3105,10 +2390,10 @@ function ExplorerMoreMenu({ triggerClassName, children }) {
         title: translate("files.moreExplorerActions"),
         "aria-label": translate("files.moreExplorerActions"),
         onClick: () => setOpen((value) => !value),
-        children: /* @__PURE__ */ jsx6(MoreHorizontal2, { "data-icon": "more", className: "h-4 w-4" })
+        children: /* @__PURE__ */ jsx2(MoreHorizontal, { "data-icon": "more", className: "h-4 w-4" })
       }
     ),
-    open ? /* @__PURE__ */ jsx6(
+    open ? /* @__PURE__ */ jsx2(
       "div",
       {
         ref: menu,
@@ -3128,41 +2413,41 @@ import {
   lazy,
   memo,
   Suspense,
-  useCallback as useCallback7,
-  useEffect as useEffect9,
+  useCallback as useCallback6,
+  useEffect as useEffect7,
   useLayoutEffect as useLayoutEffect2,
   useMemo as useMemo8,
-  useRef as useRef10,
-  useState as useState11
+  useRef as useRef8,
+  useState as useState9
 } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
   Code2,
-  Download as Download4,
+  Download as Download3,
   ExternalLink,
   FileQuestion,
   FileText,
-  Pencil as Pencil2,
+  Pencil,
   PanelLeftOpen,
-  MoreHorizontal as MoreHorizontal3,
+  MoreHorizontal as MoreHorizontal2,
   PanelRightClose,
   Save,
-  X as X4
+  X as X3
 } from "lucide-react";
 
 // src/components/graph-workspace/WorkspaceFileMenu.tsx
-import { Download as Download2, RefreshCw as RefreshCw2 } from "lucide-react";
-import { useEffect as useEffect7, useRef as useRef7, useState as useState8 } from "react";
-import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
+import { Download, RefreshCw as RefreshCw2 } from "lucide-react";
+import { useEffect as useEffect5, useRef as useRef5, useState as useState6 } from "react";
+import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
 function WorkspaceFileActions({ children, metadata, path, relativePath, onDownload, onRefresh }) {
   useI18n();
-  const [busy, setBusy] = useState8(false);
-  const [feedback, setFeedback] = useState8(null);
-  const [error, setError] = useState8(null);
-  const generation = useRef7(0);
-  useEffect7(() => () => {
+  const [busy, setBusy] = useState6(false);
+  const [feedback, setFeedback] = useState6(null);
+  const [error, setError] = useState6(null);
+  const generation = useRef5(0);
+  useEffect5(() => () => {
     generation.current++;
   }, []);
   const reload = onRefresh ? async () => {
@@ -3179,13 +2464,13 @@ function WorkspaceFileActions({ children, metadata, path, relativePath, onDownlo
       if (current === generation.current) setBusy(false);
     }
   } : void 0;
-  return /* @__PURE__ */ jsxs5("div", { className: "workspace-file-actions", role: "toolbar", "aria-label": translate("files.fileActions"), title: metadata, children: [
+  return /* @__PURE__ */ jsxs2("div", { className: "workspace-file-actions", role: "toolbar", "aria-label": translate("files.fileActions"), title: metadata, children: [
     children,
-    reload && /* @__PURE__ */ jsx7("button", { type: "button", className: "thread-graph-editor-toolbar-button", disabled: busy, title: translate("files.reloadFile"), "aria-label": translate("files.reloadFile"), onClick: () => void reload(), children: /* @__PURE__ */ jsx7(RefreshCw2, { size: 15, className: busy ? "request-spin motion-reduce:animate-none" : "" }) }),
-    reload && error && /* @__PURE__ */ jsx7(ErrorMark, { message: error, onRetry: () => void reload() }),
-    onDownload && /* @__PURE__ */ jsx7("button", { type: "button", className: "thread-graph-editor-toolbar-button", title: translate("files.downloadFile"), "aria-label": translate("files.downloadFile"), onClick: onDownload, children: /* @__PURE__ */ jsx7(Download2, { size: 15 }) }),
-    /* @__PURE__ */ jsx7(CopyButton, { value: relativePath || path, label: translate("common.copyPath") }),
-    feedback && /* @__PURE__ */ jsx7("span", { role: "status", className: "workspace-file-action-feedback", title: feedback, children: feedback })
+    reload && /* @__PURE__ */ jsx3("button", { type: "button", className: "thread-graph-editor-toolbar-button", disabled: busy, title: translate("files.reloadFile"), "aria-label": translate("files.reloadFile"), onClick: () => void reload(), children: /* @__PURE__ */ jsx3(RefreshCw2, { size: 15, className: busy ? "request-spin motion-reduce:animate-none" : "" }) }),
+    reload && error && /* @__PURE__ */ jsx3(ErrorMark, { message: error, onRetry: () => void reload() }),
+    onDownload && /* @__PURE__ */ jsx3("button", { type: "button", className: "thread-graph-editor-toolbar-button", title: translate("files.downloadFile"), "aria-label": translate("files.downloadFile"), onClick: onDownload, children: /* @__PURE__ */ jsx3(Download, { size: 15 }) }),
+    /* @__PURE__ */ jsx3(CopyButton, { value: relativePath || path, label: translate("common.copyPath") }),
+    feedback && /* @__PURE__ */ jsx3("span", { role: "status", className: "workspace-file-action-feedback", title: feedback, children: feedback })
   ] });
 }
 
@@ -3194,20 +2479,20 @@ import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 // src/components/graph-workspace/GraphWorkspaceCards.tsx
-import { jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 function WorkspaceInfoCard({
   label,
   children
 }) {
-  return /* @__PURE__ */ jsxs6("section", { className: "thread-workspace-card rounded-lg border p-3", children: [
-    /* @__PURE__ */ jsx8("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: label }),
-    /* @__PURE__ */ jsx8("div", { className: "mt-2 text-sm text-[var(--theme-fg)]", children })
+  return /* @__PURE__ */ jsxs3("section", { className: "thread-workspace-card rounded-lg border p-3", children: [
+    /* @__PURE__ */ jsx4("p", { className: "text-xs font-medium uppercase tracking-[0.14em] text-[var(--theme-fg-muted)]", children: label }),
+    /* @__PURE__ */ jsx4("div", { className: "mt-2 text-sm text-[var(--theme-fg)]", children })
   ] });
 }
 
 // src/components/graph-workspace/GraphMoleculeViewer.tsx
 import { Pause, Play } from "lucide-react";
-import { useCallback as useCallback6, useEffect as useEffect8, useMemo as useMemo6, useRef as useRef8, useState as useState9 } from "react";
+import { useCallback as useCallback5, useEffect as useEffect6, useMemo as useMemo6, useRef as useRef6, useState as useState7 } from "react";
 
 // src/components/graph-workspace/GraphMoleculeViewerLowerButtonGroup.tsx
 import {
@@ -3222,7 +2507,7 @@ import {
   Send,
   Share2,
   Spline,
-  Trash2 as Trash23,
+  Trash2 as Trash22,
   Waypoints
 } from "lucide-react";
 
@@ -3232,14 +2517,14 @@ import { cva } from "class-variance-authority";
 
 // src/components/graph-ui/Separator.tsx
 import * as SeparatorPrimitive from "@radix-ui/react-separator";
-import { jsx as jsx9 } from "react/jsx-runtime";
+import { jsx as jsx5 } from "react/jsx-runtime";
 function Separator({
   className,
   decorative = true,
   orientation = "horizontal",
   ...props
 }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx5(
     SeparatorPrimitive.Root,
     {
       "data-slot": "separator",
@@ -3255,7 +2540,7 @@ function Separator({
 }
 
 // src/components/graph-ui/ButtonGroup.tsx
-import { jsx as jsx10 } from "react/jsx-runtime";
+import { jsx as jsx6 } from "react/jsx-runtime";
 var buttonGroupVariants = cva(
   "flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md",
   {
@@ -3275,7 +2560,7 @@ function ButtonGroup({
   orientation,
   ...props
 }) {
-  return /* @__PURE__ */ jsx10(
+  return /* @__PURE__ */ jsx6(
     "div",
     {
       role: "group",
@@ -3291,7 +2576,7 @@ function ButtonGroupSeparator({
   orientation = "vertical",
   ...props
 }) {
-  return /* @__PURE__ */ jsx10(
+  return /* @__PURE__ */ jsx6(
     Separator,
     {
       "data-slot": "button-group-separator",
@@ -3306,7 +2591,7 @@ function ButtonGroupSeparator({
 }
 
 // src/components/graph-workspace/GraphMoleculeViewerControls.tsx
-import { jsx as jsx11, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs4 } from "react/jsx-runtime";
 function moleculeSlug(value) {
   const normalized = value?.trim().replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
   return normalized || "molecule";
@@ -3326,8 +2611,8 @@ function GraphMoleculeIconButton({
   label,
   onClick
 }) {
-  return /* @__PURE__ */ jsxs7(Tooltip, { children: [
-    /* @__PURE__ */ jsx11(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx11(
+  return /* @__PURE__ */ jsxs4(Tooltip, { children: [
+    /* @__PURE__ */ jsx7(TooltipTrigger, { asChild: true, children: /* @__PURE__ */ jsx7(
       Button,
       {
         type: "button",
@@ -3341,18 +2626,18 @@ function GraphMoleculeIconButton({
         children
       }
     ) }),
-    /* @__PURE__ */ jsx11(TooltipContent, { children: /* @__PURE__ */ jsx11("p", { children: label }) })
+    /* @__PURE__ */ jsx7(TooltipContent, { children: /* @__PURE__ */ jsx7("p", { children: label }) })
   ] });
 }
 function GraphMoleculeButtonGroup({
   children,
   className = ""
 }) {
-  return /* @__PURE__ */ jsx11(ButtonGroup, { className: `thread-graph-molecule-button-group ${className}`, children });
+  return /* @__PURE__ */ jsx7(ButtonGroup, { className: `thread-graph-molecule-button-group ${className}`, children });
 }
 
 // src/components/graph-workspace/GraphMoleculeViewerLowerButtonGroup.tsx
-import { Fragment as Fragment4, jsx as jsx12, jsxs as jsxs8 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx8, jsxs as jsxs5 } from "react/jsx-runtime";
 function GraphMoleculeViewerLowerButtonGroup({
   cameraInfo,
   onClearSelection,
@@ -3371,85 +2656,85 @@ function GraphMoleculeViewerLowerButtonGroup({
   useI18n();
   const hasSelection = selectedSerials.length > 0;
   const hasStaged = stagedAtoms > 0;
-  return /* @__PURE__ */ jsxs8(Fragment4, { children: [
-    /* @__PURE__ */ jsxs8("div", { className: "flex w-full justify-between gap-2 overflow-x-auto", children: [
-      /* @__PURE__ */ jsxs8(GraphMoleculeButtonGroup, { children: [
-        /* @__PURE__ */ jsx12(GraphMoleculeIconButton, { label: translate("files.distance"), children: /* @__PURE__ */ jsx12(AlignVerticalDistributeCenter, { className: "size-4" }) }),
-        /* @__PURE__ */ jsx12(GraphMoleculeIconButton, { label: translate("files.connectivity"), children: /* @__PURE__ */ jsx12(Share2, { className: "size-4" }) }),
-        /* @__PURE__ */ jsx12(GraphMoleculeIconButton, { label: translate("files.angle"), children: /* @__PURE__ */ jsx12(Waypoints, { className: "size-4" }) }),
-        /* @__PURE__ */ jsx12(GraphMoleculeIconButton, { label: translate("files.dihedral"), children: /* @__PURE__ */ jsx12(Spline, { className: "size-4" }) }),
-        /* @__PURE__ */ jsx12(GraphMoleculeIconButton, { label: translate("files.addDummyAtoms"), children: /* @__PURE__ */ jsx12(Bubbles, { className: "size-4" }) }),
-        /* @__PURE__ */ jsx12(GraphMoleculeIconButton, { label: translate("files.deleteAtoms"), children: /* @__PURE__ */ jsx12(CircleX, { className: "size-4" }) }),
-        /* @__PURE__ */ jsx12(GraphMoleculeIconButton, { label: translate("files.rotate"), children: /* @__PURE__ */ jsx12(Rotate3d, { className: "size-4" }) })
+  return /* @__PURE__ */ jsxs5(Fragment2, { children: [
+    /* @__PURE__ */ jsxs5("div", { className: "flex w-full justify-between gap-2 overflow-x-auto", children: [
+      /* @__PURE__ */ jsxs5(GraphMoleculeButtonGroup, { children: [
+        /* @__PURE__ */ jsx8(GraphMoleculeIconButton, { label: translate("files.distance"), children: /* @__PURE__ */ jsx8(AlignVerticalDistributeCenter, { className: "size-4" }) }),
+        /* @__PURE__ */ jsx8(GraphMoleculeIconButton, { label: translate("files.connectivity"), children: /* @__PURE__ */ jsx8(Share2, { className: "size-4" }) }),
+        /* @__PURE__ */ jsx8(GraphMoleculeIconButton, { label: translate("files.angle"), children: /* @__PURE__ */ jsx8(Waypoints, { className: "size-4" }) }),
+        /* @__PURE__ */ jsx8(GraphMoleculeIconButton, { label: translate("files.dihedral"), children: /* @__PURE__ */ jsx8(Spline, { className: "size-4" }) }),
+        /* @__PURE__ */ jsx8(GraphMoleculeIconButton, { label: translate("files.addDummyAtoms"), children: /* @__PURE__ */ jsx8(Bubbles, { className: "size-4" }) }),
+        /* @__PURE__ */ jsx8(GraphMoleculeIconButton, { label: translate("files.deleteAtoms"), children: /* @__PURE__ */ jsx8(CircleX, { className: "size-4" }) }),
+        /* @__PURE__ */ jsx8(GraphMoleculeIconButton, { label: translate("files.rotate"), children: /* @__PURE__ */ jsx8(Rotate3d, { className: "size-4" }) })
       ] }),
-      /* @__PURE__ */ jsxs8(GraphMoleculeButtonGroup, { children: [
-        /* @__PURE__ */ jsx12(
+      /* @__PURE__ */ jsxs5(GraphMoleculeButtonGroup, { children: [
+        /* @__PURE__ */ jsx8(
           GraphMoleculeIconButton,
           {
             label: unitCellVisible ? translate("files.hideUnitCell") : translate("files.showUnitCell"),
             disabled: !unitCellAvailable,
             onClick: onToggleUnitCell,
-            children: /* @__PURE__ */ jsx12(Boxes, { className: "size-4" })
+            children: /* @__PURE__ */ jsx8(Boxes, { className: "size-4" })
           }
         ),
-        /* @__PURE__ */ jsx12(
+        /* @__PURE__ */ jsx8(
           GraphMoleculeIconButton,
           {
             label: translate("files.clearSelection"),
             disabled: !hasSelection,
             onClick: onClearSelection,
-            children: /* @__PURE__ */ jsx12(Trash23, { className: "size-4" })
+            children: /* @__PURE__ */ jsx8(Trash22, { className: "size-4" })
           }
         ),
-        /* @__PURE__ */ jsx12(
+        /* @__PURE__ */ jsx8(
           GraphMoleculeIconButton,
           {
             label: translate("files.sendSelection"),
             disabled: !hasSelection,
             onClick: onSendSelection,
-            children: /* @__PURE__ */ jsx12(Send, { className: "size-4" })
+            children: /* @__PURE__ */ jsx8(Send, { className: "size-4" })
           }
         ),
-        /* @__PURE__ */ jsx12(
+        /* @__PURE__ */ jsx8(
           GraphMoleculeIconButton,
           {
             label: translate("files.stageCurrentSelection"),
             disabled: !hasSelection,
             onClick: onStageSelection,
-            children: /* @__PURE__ */ jsx12(Box, { className: "size-4" })
+            children: /* @__PURE__ */ jsx8(Box, { className: "size-4" })
           }
         ),
-        /* @__PURE__ */ jsx12(
+        /* @__PURE__ */ jsx8(
           GraphMoleculeIconButton,
           {
             label: translate("files.clearStagedSelections"),
             disabled: !hasStaged,
             onClick: onClearStaged,
-            children: /* @__PURE__ */ jsx12(Eraser, { className: "size-4" })
+            children: /* @__PURE__ */ jsx8(Eraser, { className: "size-4" })
           }
         ),
-        /* @__PURE__ */ jsx12(
+        /* @__PURE__ */ jsx8(
           GraphMoleculeIconButton,
           {
             label: translate("files.sendStagedSelections"),
             disabled: !hasStaged,
             onClick: onSendStaged,
-            children: /* @__PURE__ */ jsx12(ArrowUpRight, { className: "size-4" })
+            children: /* @__PURE__ */ jsx8(ArrowUpRight, { className: "size-4" })
           }
         )
       ] })
     ] }),
-    cameraInfo ? /* @__PURE__ */ jsxs8("div", { className: "thread-graph-molecule-camera", children: [
-      /* @__PURE__ */ jsxs8("div", { children: [
-        /* @__PURE__ */ jsx12("strong", { children: "XYZ: " }),
+    cameraInfo ? /* @__PURE__ */ jsxs5("div", { className: "thread-graph-molecule-camera", children: [
+      /* @__PURE__ */ jsxs5("div", { children: [
+        /* @__PURE__ */ jsx8("strong", { children: "XYZ: " }),
         "x=",
         cameraInfo.position.x.toFixed(1),
         " y=",
         cameraInfo.position.y.toFixed(1),
         " z=",
         cameraInfo.position.z.toFixed(1),
-        /* @__PURE__ */ jsx12("br", {}),
-        /* @__PURE__ */ jsx12("strong", { children: "Quat: " }),
+        /* @__PURE__ */ jsx8("br", {}),
+        /* @__PURE__ */ jsx8("strong", { children: "Quat: " }),
         "qx=",
         cameraInfo.position.qx.toFixed(2),
         " qy=",
@@ -3459,16 +2744,16 @@ function GraphMoleculeViewerLowerButtonGroup({
         " qw=",
         cameraInfo.position.qw.toFixed(2)
       ] }),
-      /* @__PURE__ */ jsx12("div", { className: "thread-graph-molecule-camera-divider" }),
-      /* @__PURE__ */ jsxs8("div", { className: "flex flex-col gap-1 text-[10px]", children: [
-        /* @__PURE__ */ jsxs8("div", { children: [
+      /* @__PURE__ */ jsx8("div", { className: "thread-graph-molecule-camera-divider" }),
+      /* @__PURE__ */ jsxs5("div", { className: "flex flex-col gap-1 text-[10px]", children: [
+        /* @__PURE__ */ jsxs5("div", { children: [
           translate("files.selectedAtoms"),
           " ",
           selectedSerials.length > 0 ? selectedSerials.map(
             (serial) => `${selectedAtomLabels[serial] ?? "Atom"}(${serial})`
           ).join(", ") : translate("files.none")
         ] }),
-        /* @__PURE__ */ jsxs8("div", { children: [
+        /* @__PURE__ */ jsxs5("div", { children: [
           translate("files.staged"),
           " ",
           stagedMolecules,
@@ -3485,8 +2770,8 @@ function GraphMoleculeViewerLowerButtonGroup({
 }
 
 // src/components/graph-workspace/GraphMoleculeViewerUpperButtonGroup.tsx
-import { Box as Box2, Camera, Copy as Copy2, Download as Download3, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
-import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
+import { Box as Box2, Camera, Copy, Download as Download2, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { jsx as jsx9, jsxs as jsxs6 } from "react/jsx-runtime";
 function GraphMoleculeViewerUpperButtonGroup({
   currentIndex,
   exportContent,
@@ -3541,69 +2826,69 @@ function GraphMoleculeViewerUpperButtonGroup({
     viewerRef.current.setCameraParameters({});
     viewerRef.current.render();
   }
-  return /* @__PURE__ */ jsxs9(GraphMoleculeButtonGroup, { className: "ml-auto justify-end", children: [
-    /* @__PURE__ */ jsx13(
+  return /* @__PURE__ */ jsxs6(GraphMoleculeButtonGroup, { className: "ml-auto justify-end", children: [
+    /* @__PURE__ */ jsx9(
       GraphMoleculeIconButton,
       {
         label: translate("files.copyCurrentStructure"),
         onClick: () => void handleCopyXYZ(),
         disabled: !xyzContent,
-        children: /* @__PURE__ */ jsx13(Copy2, { className: "size-3.5" })
+        children: /* @__PURE__ */ jsx9(Copy, { className: "size-3.5" })
       }
     ),
-    /* @__PURE__ */ jsx13(
+    /* @__PURE__ */ jsx9(
       GraphMoleculeIconButton,
       {
         label: translate("files.downloadCurrentStructure"),
         onClick: handleDownloadXYZ,
         disabled: !xyzContent,
-        children: /* @__PURE__ */ jsx13(Download3, { className: "size-3.5" })
+        children: /* @__PURE__ */ jsx9(Download2, { className: "size-3.5" })
       }
     ),
-    /* @__PURE__ */ jsx13(
+    /* @__PURE__ */ jsx9(
       GraphMoleculeIconButton,
       {
         label: translate("files.downloadFullTrajectory"),
         onClick: handleDownloadAllXYZ,
         disabled: !exportContent,
-        children: /* @__PURE__ */ jsx13(Box2, { className: "size-3.5" })
+        children: /* @__PURE__ */ jsx9(Box2, { className: "size-3.5" })
       }
     ),
-    /* @__PURE__ */ jsx13(
+    /* @__PURE__ */ jsx9(
       GraphMoleculeIconButton,
       {
         label: translate("files.copyScreenshot"),
         onClick: onScreenshot,
         disabled: !viewerRef.current || !xyzContent,
-        children: /* @__PURE__ */ jsx13(Camera, { className: "size-3.5" })
+        children: /* @__PURE__ */ jsx9(Camera, { className: "size-3.5" })
       }
     ),
-    /* @__PURE__ */ jsx13(ButtonGroupSeparator, { className: "thread-graph-molecule-button-divider" }),
-    /* @__PURE__ */ jsx13(
+    /* @__PURE__ */ jsx9(ButtonGroupSeparator, { className: "thread-graph-molecule-button-divider" }),
+    /* @__PURE__ */ jsx9(
       GraphMoleculeIconButton,
       {
         label: translate("files.zoomIn"),
         onClick: handleZoomIn,
         disabled: !viewerRef.current || !xyzContent,
-        children: /* @__PURE__ */ jsx13(ZoomIn, { className: "size-3.5" })
+        children: /* @__PURE__ */ jsx9(ZoomIn, { className: "size-3.5" })
       }
     ),
-    /* @__PURE__ */ jsx13(
+    /* @__PURE__ */ jsx9(
       GraphMoleculeIconButton,
       {
         label: translate("files.zoomOut"),
         onClick: handleZoomOut,
         disabled: !viewerRef.current || !xyzContent,
-        children: /* @__PURE__ */ jsx13(ZoomOut, { className: "size-3.5" })
+        children: /* @__PURE__ */ jsx9(ZoomOut, { className: "size-3.5" })
       }
     ),
-    /* @__PURE__ */ jsx13(
+    /* @__PURE__ */ jsx9(
       GraphMoleculeIconButton,
       {
         label: translate("files.resetCamera"),
         onClick: handleReset,
         disabled: !viewerRef.current || !xyzContent,
-        children: /* @__PURE__ */ jsx13(RotateCcw, { className: "size-3.5" })
+        children: /* @__PURE__ */ jsx9(RotateCcw, { className: "size-3.5" })
       }
     )
   ] });
@@ -3658,7 +2943,7 @@ async function load3Dmol() {
 // src/components/graph-ui/Slider.tsx
 import * as SliderPrimitive from "@radix-ui/react-slider";
 import { useMemo as useMemo5 } from "react";
-import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
 function Slider({
   className,
   defaultValue,
@@ -3671,7 +2956,7 @@ function Slider({
     () => Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max],
     [defaultValue, max, min, value]
   );
-  return /* @__PURE__ */ jsxs10(
+  return /* @__PURE__ */ jsxs7(
     SliderPrimitive.Root,
     {
       "data-slot": "slider",
@@ -3685,12 +2970,12 @@ function Slider({
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsx14(
+        /* @__PURE__ */ jsx10(
           SliderPrimitive.Track,
           {
             "data-slot": "slider-track",
             className: "relative grow overflow-hidden rounded-full bg-muted data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
-            children: /* @__PURE__ */ jsx14(
+            children: /* @__PURE__ */ jsx10(
               SliderPrimitive.Range,
               {
                 "data-slot": "slider-range",
@@ -3699,7 +2984,7 @@ function Slider({
             )
           }
         ),
-        Array.from({ length: values.length }, (_, index) => /* @__PURE__ */ jsx14(
+        Array.from({ length: values.length }, (_, index) => /* @__PURE__ */ jsx10(
           SliderPrimitive.Thumb,
           {
             "data-slot": "slider-thumb",
@@ -3782,7 +3067,7 @@ function readGraphMoleculeViewerData(source) {
 }
 
 // src/components/graph-workspace/GraphMoleculeViewer.tsx
-import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
 var webGlProbe;
 function webGlAvailable() {
   if (webGlProbe === void 0) {
@@ -3802,23 +3087,23 @@ function GraphMoleculeViewer({
   title = translate("files.pyMOLStylePDBCIF")
 }) {
   useI18n();
-  const viewerHostRef = useRef8(null);
-  const viewerRef = useRef8(null);
-  const modelRef = useRef8(null);
-  const zoomedRef = useRef8(false);
-  const unitCellPreferenceRef = useRef8(true);
-  const [cameraInfo, setCameraInfo] = useState9(
+  const viewerHostRef = useRef6(null);
+  const viewerRef = useRef6(null);
+  const modelRef = useRef6(null);
+  const zoomedRef = useRef6(false);
+  const unitCellPreferenceRef = useRef6(true);
+  const [cameraInfo, setCameraInfo] = useState7(
     null
   );
-  const [currentIndex, setCurrentIndex] = useState9(0);
-  const [hoveredAtom, setHoveredAtom] = useState9(null);
-  const [isPlaying, setIsPlaying] = useState9(false);
-  const [selectedAtomLabels, setSelectedAtomLabels] = useState9({});
-  const [selectedSerials, setSelectedSerials] = useState9([]);
-  const [stagedSelections, setStagedSelections] = useState9({});
-  const [unitCellAvailable, setUnitCellAvailable] = useState9(false);
-  const [unitCellVisible, setUnitCellVisible] = useState9(false);
-  const [viewerInitError, setViewerInitError] = useState9(null);
+  const [currentIndex, setCurrentIndex] = useState7(0);
+  const [hoveredAtom, setHoveredAtom] = useState7(null);
+  const [isPlaying, setIsPlaying] = useState7(false);
+  const [selectedAtomLabels, setSelectedAtomLabels] = useState7({});
+  const [selectedSerials, setSelectedSerials] = useState7([]);
+  const [stagedSelections, setStagedSelections] = useState7({});
+  const [unitCellAvailable, setUnitCellAvailable] = useState7(false);
+  const [unitCellVisible, setUnitCellVisible] = useState7(false);
+  const [viewerInitError, setViewerInitError] = useState7(null);
   const viewerData = useMemo6(() => readGraphMoleculeViewerData(source), [source]);
   const xyzArray = viewerData.frames;
   const xyzFormat = viewerData.format;
@@ -3830,14 +3115,14 @@ function GraphMoleculeViewer({
     0
   );
   const stagedMolecules = Object.keys(stagedSelections).length;
-  useEffect8(() => {
+  useEffect6(() => {
     if (xyzArray.length === 0) {
       setCurrentIndex(0);
       return;
     }
     setCurrentIndex(xyzArray.length - 1);
   }, [xyzArray.length]);
-  useEffect8(() => {
+  useEffect6(() => {
     if (!isPlaying || xyzArray.length <= 1) {
       return;
     }
@@ -3853,7 +3138,7 @@ function GraphMoleculeViewer({
     }, 200);
     return () => window.clearInterval(interval);
   }, [isPlaying, xyzArray.length]);
-  const updateCameraInfo = useCallback6(() => {
+  const updateCameraInfo = useCallback5(() => {
     const view = viewerRef.current?.getView?.();
     if (Array.isArray(view) && view.length >= 8) {
       const [x, y, z, zoom, qx, qy, qz, qw] = view;
@@ -3868,7 +3153,7 @@ function GraphMoleculeViewer({
       }
     }
   }, []);
-  useEffect8(() => {
+  useEffect6(() => {
     const host = viewerHostRef.current;
     if (!host || viewerRef.current) {
       return;
@@ -3927,7 +3212,7 @@ function GraphMoleculeViewer({
       modelRef.current = null;
     };
   }, [updateCameraInfo]);
-  useEffect8(() => {
+  useEffect6(() => {
     const viewer = viewerRef.current;
     if (!viewer || !xyzContent) {
       return;
@@ -4006,7 +3291,7 @@ function GraphMoleculeViewer({
       setViewerInitError(translate("files.unableToRenderThisMolecularStructure"));
     }
   }, [xyzContent, xyzFormat]);
-  useEffect8(() => {
+  useEffect6(() => {
     const viewer = viewerRef.current;
     const model = modelRef.current;
     if (!viewer || !model) {
@@ -4034,7 +3319,7 @@ function GraphMoleculeViewer({
     }
     viewer.render();
   }, [unitCellAvailable, unitCellVisible, xyzContent, xyzFormat]);
-  useEffect8(() => {
+  useEffect6(() => {
     const viewer = viewerRef.current;
     const model = modelRef.current;
     if (!viewer || !model || !xyzContent) {
@@ -4053,7 +3338,7 @@ function GraphMoleculeViewer({
     viewer.render();
     onSelectionChange?.({ moleculeId, atoms: selectedSerials });
   }, [moleculeId, onSelectionChange, selectedSerials, xyzContent]);
-  const handleScreenshot = useCallback6(async () => {
+  const handleScreenshot = useCallback5(async () => {
     const viewer = viewerRef.current;
     if (!viewer?.pngURI) {
       return;
@@ -4096,55 +3381,55 @@ function GraphMoleculeViewer({
       };
     });
   }
-  return /* @__PURE__ */ jsxs11(
+  return /* @__PURE__ */ jsxs8(
     "div",
     {
       className: `thread-graph-molecule-viewer flex h-full min-h-0 flex-col bg-white ${className}`,
       children: [
-        /* @__PURE__ */ jsxs11("div", { className: "thread-graph-molecule-header flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 sm:px-4 sm:py-3", children: [
-          /* @__PURE__ */ jsxs11("div", { className: "min-w-0", children: [
-            /* @__PURE__ */ jsx15("h2", { className: "truncate text-sm font-semibold text-slate-900", children: title }),
-            /* @__PURE__ */ jsx15("p", { className: "mt-1 hidden text-[11px] text-slate-400 sm:block", children: translate("files.cartoonSurface") })
+        /* @__PURE__ */ jsxs8("div", { className: "thread-graph-molecule-header flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 sm:px-4 sm:py-3", children: [
+          /* @__PURE__ */ jsxs8("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ jsx11("h2", { className: "truncate text-sm font-semibold text-slate-900", children: title }),
+            /* @__PURE__ */ jsx11("p", { className: "mt-1 hidden text-[11px] text-slate-400 sm:block", children: translate("files.cartoonSurface") })
           ] }),
-          /* @__PURE__ */ jsx15("span", { className: "shrink-0 text-[11px] text-slate-400", children: translate("files.workspacePreview") })
+          /* @__PURE__ */ jsx11("span", { className: "shrink-0 text-[11px] text-slate-400", children: translate("files.workspacePreview") })
         ] }),
-        /* @__PURE__ */ jsxs11("div", { className: "thread-graph-molecule-body min-h-0 flex-1", children: [
-          /* @__PURE__ */ jsxs11(
+        /* @__PURE__ */ jsxs8("div", { className: "thread-graph-molecule-body min-h-0 flex-1", children: [
+          /* @__PURE__ */ jsxs8(
             "div",
             {
               ref: viewerHostRef,
               "data-testid": "molecule-viewer",
               className: "thread-graph-molecule-stage relative min-h-0 flex-1 overflow-hidden",
               children: [
-                viewerInitError ? /* @__PURE__ */ jsxs11(
+                viewerInitError ? /* @__PURE__ */ jsxs8(
                   "div",
                   {
                     "data-testid": "molecule-viewer-error",
                     className: "thread-graph-molecule-empty thread-graph-molecule-failed absolute inset-0 flex items-center justify-center gap-1 p-4 text-sm text-slate-400",
                     children: [
-                      /* @__PURE__ */ jsx15("span", { children: translate("files.unableToRenderThisMolecularStructure") }),
-                      /* @__PURE__ */ jsx15(ErrorMark, { message: viewerInitError })
+                      /* @__PURE__ */ jsx11("span", { children: translate("files.unableToRenderThisMolecularStructure") }),
+                      /* @__PURE__ */ jsx11(ErrorMark, { message: viewerInitError })
                     ]
                   }
                 ) : null,
-                !viewerInitError && !xyzContent ? /* @__PURE__ */ jsx15("div", { className: "thread-graph-molecule-empty absolute inset-0 flex items-center justify-center p-4 text-sm text-slate-400", children: translate("files.noMoleculeDataAvailable") }) : null,
-                hoveredAtom ? /* @__PURE__ */ jsxs11(
+                !viewerInitError && !xyzContent ? /* @__PURE__ */ jsx11("div", { className: "thread-graph-molecule-empty absolute inset-0 flex items-center justify-center p-4 text-sm text-slate-400", children: translate("files.noMoleculeDataAvailable") }) : null,
+                hoveredAtom ? /* @__PURE__ */ jsxs8(
                   "div",
                   {
                     className: "thread-graph-molecule-tooltip pointer-events-none fixed z-[1000] rounded-md border border-gray-300 bg-white/95 px-2 py-1.5 text-[10px] text-gray-800 shadow-md",
                     style: { left: hoveredAtom.x - 20, top: hoveredAtom.y - 50 },
                     children: [
-                      /* @__PURE__ */ jsx15("div", { className: "mb-0.5 font-semibold text-gray-900", children: hoveredAtom.label }),
-                      /* @__PURE__ */ jsxs11("div", { className: "space-x-2 text-gray-600", children: [
-                        /* @__PURE__ */ jsxs11("span", { children: [
+                      /* @__PURE__ */ jsx11("div", { className: "mb-0.5 font-semibold text-gray-900", children: hoveredAtom.label }),
+                      /* @__PURE__ */ jsxs8("div", { className: "space-x-2 text-gray-600", children: [
+                        /* @__PURE__ */ jsxs8("span", { children: [
                           "x: ",
                           hoveredAtom.coords.x
                         ] }),
-                        /* @__PURE__ */ jsxs11("span", { children: [
+                        /* @__PURE__ */ jsxs8("span", { children: [
                           "y: ",
                           hoveredAtom.coords.y
                         ] }),
-                        /* @__PURE__ */ jsxs11("span", { children: [
+                        /* @__PURE__ */ jsxs8("span", { children: [
                           "z: ",
                           hoveredAtom.coords.z
                         ] })
@@ -4155,13 +3440,13 @@ function GraphMoleculeViewer({
               ]
             }
           ),
-          /* @__PURE__ */ jsxs11("div", { className: "thread-graph-molecule-controls shrink-0", children: [
-            /* @__PURE__ */ jsxs11("div", { className: "thread-graph-molecule-control-row", children: [
-              /* @__PURE__ */ jsxs11("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsx15("p", { className: "thread-graph-molecule-control-title", children: translate("files.ballStick") }),
-                /* @__PURE__ */ jsx15("p", { className: "thread-graph-molecule-control-subtitle", children: translate("files.xYZPDBCIFPreview") })
+          /* @__PURE__ */ jsxs8("div", { className: "thread-graph-molecule-controls shrink-0", children: [
+            /* @__PURE__ */ jsxs8("div", { className: "thread-graph-molecule-control-row", children: [
+              /* @__PURE__ */ jsxs8("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsx11("p", { className: "thread-graph-molecule-control-title", children: translate("files.ballStick") }),
+                /* @__PURE__ */ jsx11("p", { className: "thread-graph-molecule-control-subtitle", children: translate("files.xYZPDBCIFPreview") })
               ] }),
-              /* @__PURE__ */ jsx15(
+              /* @__PURE__ */ jsx11(
                 GraphMoleculeViewerUpperButtonGroup,
                 {
                   currentIndex,
@@ -4174,15 +3459,15 @@ function GraphMoleculeViewer({
                 }
               )
             ] }),
-            xyzArray.length > 1 ? /* @__PURE__ */ jsxs11("div", { className: "thread-graph-molecule-trajectory", children: [
-              /* @__PURE__ */ jsxs11("div", { className: "mb-2 flex justify-between gap-3 text-xs", children: [
-                /* @__PURE__ */ jsxs11("span", { className: "flex min-w-0 items-center gap-2", children: [
+            xyzArray.length > 1 ? /* @__PURE__ */ jsxs8("div", { className: "thread-graph-molecule-trajectory", children: [
+              /* @__PURE__ */ jsxs8("div", { className: "mb-2 flex justify-between gap-3 text-xs", children: [
+                /* @__PURE__ */ jsxs8("span", { className: "flex min-w-0 items-center gap-2", children: [
                   translate("files.trajectory"),
                   " ",
                   currentIndex + 1,
                   " / ",
                   xyzArray.length,
-                  /* @__PURE__ */ jsx15(
+                  /* @__PURE__ */ jsx11(
                     Button,
                     {
                       type: "button",
@@ -4200,11 +3485,11 @@ function GraphMoleculeViewer({
                       },
                       "aria-label": isPlaying ? translate("files.pauseTrajectory") : translate("files.playTrajectory"),
                       title: isPlaying ? translate("files.pauseTrajectory") : translate("files.playTrajectory"),
-                      children: isPlaying && currentIndex !== xyzArray.length - 1 ? /* @__PURE__ */ jsx15(Pause, { className: "h-3 w-3" }) : /* @__PURE__ */ jsx15(Play, { className: "h-3 w-3" })
+                      children: isPlaying && currentIndex !== xyzArray.length - 1 ? /* @__PURE__ */ jsx11(Pause, { className: "h-3 w-3" }) : /* @__PURE__ */ jsx11(Play, { className: "h-3 w-3" })
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsxs11(
+                /* @__PURE__ */ jsxs8(
                   Button,
                   {
                     type: "button",
@@ -4212,7 +3497,7 @@ function GraphMoleculeViewer({
                     onClick: () => setCurrentIndex(xyzArray.length - 1),
                     className: "thread-graph-molecule-live-button",
                     children: [
-                      /* @__PURE__ */ jsx15(
+                      /* @__PURE__ */ jsx11(
                         "span",
                         {
                           className: `h-2.5 w-2.5 rounded-full ${isLive ? "bg-red-600" : "bg-gray-300"}`
@@ -4223,7 +3508,7 @@ function GraphMoleculeViewer({
                   }
                 )
               ] }),
-              /* @__PURE__ */ jsx15(
+              /* @__PURE__ */ jsx11(
                 Slider,
                 {
                   value: [currentIndex],
@@ -4234,7 +3519,7 @@ function GraphMoleculeViewer({
                 }
               )
             ] }) : null,
-            /* @__PURE__ */ jsx15(
+            /* @__PURE__ */ jsx11(
               GraphMoleculeViewerLowerButtonGroup,
               {
                 cameraInfo,
@@ -4268,7 +3553,7 @@ function GraphMoleculeViewer({
 
 // src/components/graph-workspace/GraphDrawioPreview.tsx
 import { useMemo as useMemo7 } from "react";
-import { jsx as jsx16 } from "react/jsx-runtime";
+import { jsx as jsx12 } from "react/jsx-runtime";
 var DRAWIO_VIEWER_PATH = "/vendor/drawio/viewer-static.v32.3.0.min.js";
 var DRAWIO_BOOTSTRAP_PATH = "/vendor/drawio/bootstrap.v2.js";
 function drawioPreviewDocument(xml, origin) {
@@ -4282,11 +3567,11 @@ function drawioPreviewDocument(xml, origin) {
 <script id="diagram-data" type="application/json">${data}</script>
 <script src="${bootstrapUrl}"></script></body></html>`;
 }
-function GraphDrawioPreview({ content, name, truncated: truncated2 }) {
+function GraphDrawioPreview({ content, name, truncated }) {
   const { locale } = useI18n();
   const srcDoc = useMemo7(() => drawioPreviewDocument(content, typeof window === "undefined" ? "http://localhost" : window.location.origin), [content, locale]);
-  if (truncated2) return /* @__PURE__ */ jsx16("p", { role: "status", className: "p-5 text-sm", children: translate("files.diagramPreviewRequiresTheCompleteFileLoad") });
-  return /* @__PURE__ */ jsx16(
+  if (truncated) return /* @__PURE__ */ jsx12("p", { role: "status", className: "p-5 text-sm", children: translate("files.diagramPreviewRequiresTheCompleteFileLoad") });
+  return /* @__PURE__ */ jsx12(
     "iframe",
     {
       title: translate("files.drawIoPreview", { value1: name }),
@@ -4300,9 +3585,9 @@ function GraphDrawioPreview({ content, name, truncated: truncated2 }) {
 }
 
 // src/components/graph-workspace/WorkspaceFileTabs.tsx
-import { Circle, FileCode2 as FileCode23, X as X3 } from "lucide-react";
-import { useRef as useRef9, useState as useState10 } from "react";
-import { jsx as jsx17, jsxs as jsxs12 } from "react/jsx-runtime";
+import { Circle, FileCode2 as FileCode22, X as X2 } from "lucide-react";
+import { useRef as useRef7, useState as useState8 } from "react";
+import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
 function WorkspaceFileTabs({
   activePath,
   dirtyPaths,
@@ -4315,12 +3600,12 @@ function WorkspaceFileTabs({
   blockedClosePaths = /* @__PURE__ */ new Set()
 }) {
   useI18n();
-  const tabsRef = useRef9(null);
+  const tabsRef = useRef7(null);
   const scrollEdges = useTabScrollEdges(tabsRef);
   useRevealSelectedTab(tabsRef, scrollEdges, ".thread-graph-editor-tab", ".thread-graph-editor-tab.is-active", `${activePath}:${tabs.length}`);
   const closeFocus = useTabCloseFocus(tabsRef, ".thread-graph-editor-tab", '[role="tab"]', tabs.length);
-  const [pendingClosePath, setPendingClosePath] = useState10(null);
-  const [savingClose, setSavingClose] = useState10(false);
+  const [pendingClosePath, setPendingClosePath] = useState8(null);
+  const [savingClose, setSavingClose] = useState8(false);
   const pendingTab = tabs.find((tab) => tab.path === pendingClosePath) ?? null;
   if (tabs.length === 0) {
     return null;
@@ -4333,11 +3618,11 @@ function WorkspaceFileTabs({
     }
     onClose(path);
   }
-  return /* @__PURE__ */ jsxs12("div", { className: "thread-graph-editor-tabs-shell shrink-0", children: [
-    /* @__PURE__ */ jsxs12("div", { className: "workspace-file-toolbar flex min-w-0 border-b border-[var(--theme-border)]", children: [
-      leadingAction && /* @__PURE__ */ jsx17("div", { className: "workspace-file-navigation flex shrink-0 items-center", children: leadingAction }),
-      /* @__PURE__ */ jsxs12("div", { className: "tab-scroll-surface workspace-tab-scroll", ...scrollEdges, children: [
-        /* @__PURE__ */ jsx17(
+  return /* @__PURE__ */ jsxs9("div", { className: "thread-graph-editor-tabs-shell shrink-0", children: [
+    /* @__PURE__ */ jsxs9("div", { className: "workspace-file-toolbar flex min-w-0 border-b border-[var(--theme-border)]", children: [
+      leadingAction && /* @__PURE__ */ jsx13("div", { className: "workspace-file-navigation flex shrink-0 items-center", children: leadingAction }),
+      /* @__PURE__ */ jsxs9("div", { className: "tab-scroll-surface workspace-tab-scroll", ...scrollEdges, children: [
+        /* @__PURE__ */ jsx13(
           "div",
           {
             ref: tabsRef,
@@ -4347,13 +3632,13 @@ function WorkspaceFileTabs({
             children: tabs.map((tab) => {
               const active = tab.path === activePath;
               const dirty = dirtyPaths.has(tab.path);
-              return /* @__PURE__ */ jsxs12(
+              return /* @__PURE__ */ jsxs9(
                 "div",
                 {
                   className: `thread-graph-editor-tab group/tab flex h-8 min-w-0 max-w-52 shrink-0 items-center border-r ${active ? "is-active" : ""} ${tab.pinned ? "is-pinned" : "is-preview"}`,
                   role: "presentation",
                   children: [
-                    /* @__PURE__ */ jsxs12(
+                    /* @__PURE__ */ jsxs9(
                       "button",
                       {
                         type: "button",
@@ -4363,12 +3648,12 @@ function WorkspaceFileTabs({
                         onClick: () => onSelect(tab.path),
                         className: `flex h-full min-w-0 flex-1 items-center gap-1.5 px-2.5 text-left text-xs ${tab.pinned ? "" : "italic"}`,
                         children: [
-                          /* @__PURE__ */ jsx17(FileCode23, { "data-icon": "code", className: "h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" }),
-                          /* @__PURE__ */ jsx17(MiddleName, { name: tab.name, className: "workspace-file-tab-name" })
+                          /* @__PURE__ */ jsx13(FileCode22, { "data-icon": "code", className: "h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" }),
+                          /* @__PURE__ */ jsx13(MiddleName, { name: tab.name, className: "workspace-file-tab-name" })
                         ]
                       }
                     ),
-                    /* @__PURE__ */ jsx17(
+                    /* @__PURE__ */ jsx13(
                       "button",
                       {
                         type: "button",
@@ -4376,7 +3661,7 @@ function WorkspaceFileTabs({
                         className: "thread-graph-editor-tab-close mr-1 flex h-5 w-5 shrink-0 items-center justify-center rounded",
                         title: translate("files.close_069e97", { value1: tab.name }),
                         "aria-label": translate("files.close_069e97", { value1: tab.name }),
-                        children: dirty ? /* @__PURE__ */ jsx17(Circle, { "data-icon": "unsaved", className: "h-2.5 w-2.5 fill-current" }) : /* @__PURE__ */ jsx17(X3, { "data-icon": "close", className: "h-3.5 w-3.5" })
+                        children: dirty ? /* @__PURE__ */ jsx13(Circle, { "data-icon": "unsaved", className: "h-2.5 w-2.5 fill-current" }) : /* @__PURE__ */ jsx13(X2, { "data-icon": "close", className: "h-3.5 w-3.5" })
                       }
                     )
                   ]
@@ -4386,11 +3671,11 @@ function WorkspaceFileTabs({
             })
           }
         ),
-        /* @__PURE__ */ jsx17(TabScrollButtons, { targetRef: tabsRef, edges: scrollEdges })
+        /* @__PURE__ */ jsx13(TabScrollButtons, { targetRef: tabsRef, edges: scrollEdges })
       ] }),
-      trailingAction ? /* @__PURE__ */ jsx17("div", { className: "thread-graph-editor-tabs-action flex h-8 shrink-0 items-center px-1", children: trailingAction }) : null
+      trailingAction ? /* @__PURE__ */ jsx13("div", { className: "thread-graph-editor-tabs-action flex h-8 shrink-0 items-center px-1", children: trailingAction }) : null
     ] }),
-    /* @__PURE__ */ jsx17(
+    /* @__PURE__ */ jsx13(
       ConfirmDialog,
       {
         open: Boolean(pendingTab),
@@ -4426,9 +3711,9 @@ function WorkspaceFileTabs({
 }
 
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
-import { Fragment as Fragment5, jsx as jsx18, jsxs as jsxs13 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-HP2BBJOC.js")
+  () => import("./GraphWorkspaceMonacoEditor-NW7G32KB.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -4445,21 +3730,21 @@ function WorkspacePdfPreview({ src, node }) {
   useI18n();
   const name = node.name || node.path.split("/").pop() || node.path;
   if (canShowInlinePdf()) {
-    return /* @__PURE__ */ jsx18("div", { className: "thread-graph-file-preview-frame min-h-0 flex-1 overflow-hidden", children: /* @__PURE__ */ jsx18("iframe", { src, title: translate("files.pDFPreview", { value1: node.path || node.name }), className: "h-full w-full border-0" }) });
+    return /* @__PURE__ */ jsx14("div", { className: "thread-graph-file-preview-frame min-h-0 flex-1 overflow-hidden", children: /* @__PURE__ */ jsx14("iframe", { src, title: translate("files.pDFPreview", { value1: node.path || node.name }), className: "h-full w-full border-0" }) });
   }
   const sizeLabel = fileSizeLabel(node.size);
-  return /* @__PURE__ */ jsxs13("div", { className: "thread-graph-download-preview", "data-testid": "workspace-pdf-actions", children: [
-    /* @__PURE__ */ jsx18(FileText, { "aria-hidden": "true", className: "thread-graph-download-preview-icon" }),
-    /* @__PURE__ */ jsx18("strong", { children: name }),
-    sizeLabel ? /* @__PURE__ */ jsx18("span", { children: sizeLabel }) : null,
-    /* @__PURE__ */ jsx18("p", { children: translate("files.pdfOpenOrDownload") }),
-    /* @__PURE__ */ jsxs13("div", { className: "thread-graph-download-preview-actions", children: [
-      /* @__PURE__ */ jsxs13("a", { href: src, target: "_blank", rel: "noopener", "aria-label": translate("files.openPdfInNewTab", { value1: name }), children: [
-        /* @__PURE__ */ jsx18(ExternalLink, { "aria-hidden": "true", size: 16 }),
+  return /* @__PURE__ */ jsxs10("div", { className: "thread-graph-download-preview", "data-testid": "workspace-pdf-actions", children: [
+    /* @__PURE__ */ jsx14(FileText, { "aria-hidden": "true", className: "thread-graph-download-preview-icon" }),
+    /* @__PURE__ */ jsx14("strong", { children: name }),
+    sizeLabel ? /* @__PURE__ */ jsx14("span", { children: sizeLabel }) : null,
+    /* @__PURE__ */ jsx14("p", { children: translate("files.pdfOpenOrDownload") }),
+    /* @__PURE__ */ jsxs10("div", { className: "thread-graph-download-preview-actions", children: [
+      /* @__PURE__ */ jsxs10("a", { href: src, target: "_blank", rel: "noopener", "aria-label": translate("files.openPdfInNewTab", { value1: name }), children: [
+        /* @__PURE__ */ jsx14(ExternalLink, { "aria-hidden": "true", size: 16 }),
         translate("files.openPdf")
       ] }),
-      /* @__PURE__ */ jsxs13("a", { href: src, download: name, "aria-label": translate("files.download", { value1: name }), children: [
-        /* @__PURE__ */ jsx18(Download4, { "aria-hidden": "true", size: 16 }),
+      /* @__PURE__ */ jsxs10("a", { href: src, download: name, "aria-label": translate("files.download", { value1: name }), children: [
+        /* @__PURE__ */ jsx14(Download3, { "aria-hidden": "true", size: 16 }),
         translate("files.downloadFile")
       ] })
     ] })
@@ -4467,20 +3752,20 @@ function WorkspacePdfPreview({ src, node }) {
 }
 function DownloadFilePreview({ node, onDownload, readOnlyReason }) {
   const { locale: i18nLocale } = useI18n();
-  const [pending, setPending] = useState11(false);
-  const [error, setError] = useState11(null);
-  const [progress, setProgress] = useState11(null);
+  const [pending, setPending] = useState9(false);
+  const [error, setError] = useState9(null);
+  const [progress, setProgress] = useState9(null);
   const total = progress?.total ?? node.size ?? null;
   const percent = progress && total ? Math.min(100, Math.round(progress.loaded / total * 100)) : null;
   const sizeLabel = fileSizeLabel(node.size);
-  return /* @__PURE__ */ jsxs13("div", { className: "thread-graph-download-preview", children: [
-    /* @__PURE__ */ jsx18(Download4, { "aria-hidden": "true", className: "thread-graph-download-preview-icon" }),
-    /* @__PURE__ */ jsx18("strong", { children: node.name }),
-    sizeLabel ? /* @__PURE__ */ jsx18("span", { children: sizeLabel }) : null,
-    /* @__PURE__ */ jsx18("p", { children: translate("files.thisFileIsAvailableToDownload") }),
-    readOnlyReason ? /* @__PURE__ */ jsx18("p", { children: translateReadOnly(readOnlyReason) }) : null,
-    /* @__PURE__ */ jsxs13("span", { className: "inline-flex items-center gap-1", children: [
-      /* @__PURE__ */ jsxs13(
+  return /* @__PURE__ */ jsxs10("div", { className: "thread-graph-download-preview", children: [
+    /* @__PURE__ */ jsx14(Download3, { "aria-hidden": "true", className: "thread-graph-download-preview-icon" }),
+    /* @__PURE__ */ jsx14("strong", { children: node.name }),
+    sizeLabel ? /* @__PURE__ */ jsx14("span", { children: sizeLabel }) : null,
+    /* @__PURE__ */ jsx14("p", { children: translate("files.thisFileIsAvailableToDownload") }),
+    readOnlyReason ? /* @__PURE__ */ jsx14("p", { children: translateReadOnly(readOnlyReason) }) : null,
+    /* @__PURE__ */ jsxs10("span", { className: "inline-flex items-center gap-1", children: [
+      /* @__PURE__ */ jsxs10(
         "button",
         {
           type: "button",
@@ -4501,15 +3786,15 @@ function DownloadFilePreview({ node, onDownload, readOnlyReason }) {
             }
           },
           children: [
-            /* @__PURE__ */ jsx18(Download4, { "aria-hidden": "true", size: 16 }),
+            /* @__PURE__ */ jsx14(Download3, { "aria-hidden": "true", size: 16 }),
             pending ? translate("files.downloading") : translate("files.downloadFile")
           ]
         }
       ),
-      !onDownload ? /* @__PURE__ */ jsx18(ErrorMark, { kind: "unavailable", message: translate("files.downloadsAreUnavailableForThisConnection") }) : error ? /* @__PURE__ */ jsx18(ErrorMark, { message: error }) : null
+      !onDownload ? /* @__PURE__ */ jsx14(ErrorMark, { kind: "unavailable", message: translate("files.downloadsAreUnavailableForThisConnection") }) : error ? /* @__PURE__ */ jsx14(ErrorMark, { message: error }) : null
     ] }),
-    pending && progress ? /* @__PURE__ */ jsxs13("div", { className: "thread-graph-download-progress", children: [
-      /* @__PURE__ */ jsx18(
+    pending && progress ? /* @__PURE__ */ jsxs10("div", { className: "thread-graph-download-progress", children: [
+      /* @__PURE__ */ jsx14(
         "div",
         {
           role: "progressbar",
@@ -4518,10 +3803,10 @@ function DownloadFilePreview({ node, onDownload, readOnlyReason }) {
           "aria-valuemax": total ?? void 0,
           "aria-valuenow": total ? Math.min(progress.loaded, total) : void 0,
           "data-indeterminate": percent === null || void 0,
-          children: /* @__PURE__ */ jsx18("span", { style: percent === null ? void 0 : { width: `${percent}%` } })
+          children: /* @__PURE__ */ jsx14("span", { style: percent === null ? void 0 : { width: `${percent}%` } })
         }
       ),
-      /* @__PURE__ */ jsxs13("small", { children: [
+      /* @__PURE__ */ jsxs10("small", { children: [
         fileSizeLabel(progress.loaded),
         total ? ` / ${fileSizeLabel(total)} \xB7 ${percent}%` : ""
       ] })
@@ -4529,8 +3814,8 @@ function DownloadFilePreview({ node, onDownload, readOnlyReason }) {
   ] });
 }
 function AlertDownloadButton({ name, onDownload }) {
-  const [pending, setPending] = useState11(false);
-  return /* @__PURE__ */ jsxs13(
+  const [pending, setPending] = useState9(false);
+  return /* @__PURE__ */ jsxs10(
     "button",
     {
       type: "button",
@@ -4547,7 +3832,7 @@ function AlertDownloadButton({ name, onDownload }) {
         }
       },
       children: [
-        /* @__PURE__ */ jsx18(Download4, { "aria-hidden": "true", size: 14 }),
+        /* @__PURE__ */ jsx14(Download3, { "aria-hidden": "true", size: 14 }),
         pending ? translate("files.downloading") : translate("files.downloadShort")
       ]
     }
@@ -4557,7 +3842,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-NOOMCOBU.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-NDEKABVP.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -4637,10 +3922,10 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
   language = "text"
 }) {
   const { locale: i18nLocale } = useI18n();
-  const rootRef = useRef10(null);
-  const [highlighter, setHighlighter] = useState11(null);
-  const [dark, setDark] = useState11(false);
-  useEffect9(() => {
+  const rootRef = useRef8(null);
+  const [highlighter, setHighlighter] = useState9(null);
+  const [dark, setDark] = useState9(false);
+  useEffect7(() => {
     let alive = true;
     getGraphChatHighlighter().then((loadedHighlighter) => {
       if (alive) {
@@ -4651,7 +3936,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
       alive = false;
     };
   }, []);
-  useEffect9(() => {
+  useEffect7(() => {
     const shell = rootRef.current?.closest(".thread-ui-shell");
     const readDark = () => shell ? shell.getAttribute("data-theme-effective") === "dark" || shell.classList.contains("dark") || shell.classList.contains("thread-ui-theme-dark") : document.documentElement.classList.contains("dark");
     setDark(readDark());
@@ -4689,7 +3974,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
       );
     }
   }, [content, highlighter, language, syntaxTheme]);
-  useEffect9(() => {
+  useEffect7(() => {
     const root = rootRef.current;
     root?.querySelectorAll(".is-focused-line").forEach((element) => element.classList.remove("is-focused-line"));
     if (!root || !focusLine || focusLine < 1) {
@@ -4700,26 +3985,26 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
     target?.scrollIntoView?.({ block: "center" });
   }, [focusLine, highlightedHtml]);
   const lines = content.split("\n");
-  return /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsx14(
     "div",
     {
       ref: rootRef,
       className: "thread-graph-code-preview min-h-0 flex-1 overflow-auto",
       role: "region",
       "aria-label": translate("files.sourceCode"),
-      children: highlightedHtml ? /* @__PURE__ */ jsx18(
+      children: highlightedHtml ? /* @__PURE__ */ jsx14(
         "div",
         {
           className: "thread-graph-highlighted-code-preview",
           dangerouslySetInnerHTML: { __html: highlightedHtml }
         }
-      ) : /* @__PURE__ */ jsx18("pre", { className: "thread-graph-plain-code-preview", children: /* @__PURE__ */ jsx18("code", { children: lines.map((line, index) => /* @__PURE__ */ jsxs13(
+      ) : /* @__PURE__ */ jsx14("pre", { className: "thread-graph-plain-code-preview", children: /* @__PURE__ */ jsx14("code", { children: lines.map((line, index) => /* @__PURE__ */ jsxs10(
         "span",
         {
           className: `thread-graph-code-line ${focusLine === index + 1 ? "is-focused-line" : ""}`,
           "data-line": index + 1,
           children: [
-            /* @__PURE__ */ jsx18(
+            /* @__PURE__ */ jsx14(
               "span",
               {
                 className: "thread-graph-code-line-number",
@@ -4727,7 +4012,7 @@ var GraphWorkspaceCodePreview = memo(function GraphWorkspaceCodePreview2({
                 children: index + 1
               }
             ),
-            /* @__PURE__ */ jsx18("span", { children: line || " " })
+            /* @__PURE__ */ jsx14("span", { children: line || " " })
           ]
         },
         index
@@ -4747,19 +4032,19 @@ var workspaceMarkdownComponents = {
     const image = content.length === 1 && content[0]?.type === "element" && content[0].tagName === "img" ? content[0] : null;
     const imageSrc = typeof image?.properties?.src === "string" ? image.properties.src : null;
     if (href && imageSrc && (imageSrc === href || workspacePath !== null && markdownResourcePath(markdownPath, imageSrc, workspaceRootPath) === workspacePath)) {
-      return /* @__PURE__ */ jsx18(Fragment5, { children: originalChildren });
+      return /* @__PURE__ */ jsx14(Fragment3, { children: originalChildren });
     }
-    const children = /* @__PURE__ */ jsx18(MarkdownImageLinkContext.Provider, { value: true, children: originalChildren });
+    const children = /* @__PURE__ */ jsx14(MarkdownImageLinkContext.Provider, { value: true, children: originalChildren });
     if (workspacePath && onOpenWorkspaceFile) {
-      return /* @__PURE__ */ jsx18(WorkspaceFileLink, { path: workspacePath, onOpen: ({ path }) => onOpenWorkspaceFile(path), children });
+      return /* @__PURE__ */ jsx14(WorkspaceFileLink, { path: workspacePath, onOpen: ({ path }) => onOpenWorkspaceFile(path), children });
     }
-    return /* @__PURE__ */ jsx18("a", { ...props, ...externalLinkProps(href), href, children });
+    return /* @__PURE__ */ jsx14("a", { ...props, ...externalLinkProps(href), href, children });
   },
   img({ src, alt, ...props }) {
     const { markdownPath, workspaceRootPath, resolveWorkspaceFileUrl } = useContext(MarkdownResourceContext);
     const workspacePath = src ? markdownResourcePath(markdownPath, src, workspaceRootPath) : null;
     const resolvedSrc = workspacePath ? resolveWorkspaceFileUrl?.(workspacePath) ?? src : src;
-    return resolvedSrc ? /* @__PURE__ */ jsx18(
+    return resolvedSrc ? /* @__PURE__ */ jsx14(
       ZoomableImage,
       {
         src: resolvedSrc,
@@ -4782,8 +4067,8 @@ var GraphWorkspaceMarkdownPreview = memo(
     workspaceRootPath
   }) {
     const { locale: i18nLocale } = useI18n();
-    const scrollRef = useRef10(null);
-    const lastScrollTop = useRef10(0);
+    const scrollRef = useRef8(null);
+    const lastScrollTop = useRef8(0);
     useLayoutEffect2(() => {
       const element = scrollRef.current;
       if (!element) return;
@@ -4809,10 +4094,10 @@ var GraphWorkspaceMarkdownPreview = memo(
         element.removeEventListener("load", restore, true);
       };
     }, [markdownPath, readingPositions]);
-    return /* @__PURE__ */ jsx18("div", { ref: scrollRef, onScroll: (event) => {
+    return /* @__PURE__ */ jsx14("div", { ref: scrollRef, onScroll: (event) => {
       lastScrollTop.current = event.currentTarget.scrollTop;
       readingPositions?.set(markdownPath, lastScrollTop.current);
-    }, className: "thread-graph-markdown thread-graph-markdown-preview min-h-0 flex-1 overflow-auto px-5 py-4 sm:px-7 sm:py-6", children: /* @__PURE__ */ jsx18("div", { className: "thread-graph-markdown-document", "data-image-gallery": "", children: /* @__PURE__ */ jsx18(MarkdownResourceContext.Provider, { value: { markdownPath, workspaceRootPath, onOpenWorkspaceFile, resolveWorkspaceFileUrl }, children: /* @__PURE__ */ jsx18(
+    }, className: "thread-graph-markdown thread-graph-markdown-preview min-h-0 flex-1 overflow-auto px-5 py-4 sm:px-7 sm:py-6", children: /* @__PURE__ */ jsx14("div", { className: "thread-graph-markdown-document", "data-image-gallery": "", children: /* @__PURE__ */ jsx14(MarkdownResourceContext.Provider, { value: { markdownPath, workspaceRootPath, onOpenWorkspaceFile, resolveWorkspaceFileUrl }, children: /* @__PURE__ */ jsx14(
       ReactMarkdown,
       {
         urlTransform: (url) => localFileHref(url, typeof window === "undefined" ? void 0 : window.location.origin) ? url : defaultUrlTransform(url),
@@ -4825,14 +4110,14 @@ var GraphWorkspaceMarkdownPreview = memo(
   }
 );
 function MissingLinkedFile({ path }) {
-  const [copied, setCopied] = useState11(false);
+  const [copied, setCopied] = useState9(false);
   const name = path.replace(/[\\/]+$/, "").split(/[\\/]/).at(-1) || path;
-  return /* @__PURE__ */ jsxs13("div", { className: "workspace-missing-file", role: "status", children: [
-    /* @__PURE__ */ jsx18(FileQuestion, { className: "workspace-missing-file-icon", "aria-hidden": "true" }),
-    /* @__PURE__ */ jsx18("p", { className: "workspace-missing-file-title", children: translate("files.linkMissingTitle", { name }) }),
-    /* @__PURE__ */ jsx18("p", { className: "workspace-missing-file-hint", children: translate("files.linkMissingHint") }),
-    /* @__PURE__ */ jsx18("code", { className: "workspace-missing-file-path", children: path }),
-    /* @__PURE__ */ jsx18("button", { type: "button", className: "workspace-missing-file-copy", onClick: () => {
+  return /* @__PURE__ */ jsxs10("div", { className: "workspace-missing-file", role: "status", children: [
+    /* @__PURE__ */ jsx14(FileQuestion, { className: "workspace-missing-file-icon", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx14("p", { className: "workspace-missing-file-title", children: translate("files.linkMissingTitle", { name }) }),
+    /* @__PURE__ */ jsx14("p", { className: "workspace-missing-file-hint", children: translate("files.linkMissingHint") }),
+    /* @__PURE__ */ jsx14("code", { className: "workspace-missing-file-path", children: path }),
+    /* @__PURE__ */ jsx14("button", { type: "button", className: "workspace-missing-file-copy", onClick: () => {
       void navigator.clipboard?.writeText(path).then(() => {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1500);
@@ -4882,7 +4167,7 @@ function GraphWorkspacePreviewPane({
 }) {
   const { locale: i18nLocale } = useI18n();
   const filePanel = useFilePanel();
-  const surfaceRef = useRef10(null);
+  const surfaceRef = useRef8(null);
   const document2 = previewFile ? documents?.documents.get(previewFile.path) : void 0;
   const editing = document2?.editing ?? false;
   const draftContent = document2?.content ?? previewFile?.content ?? "";
@@ -4894,15 +4179,15 @@ function GraphWorkspacePreviewPane({
   const setEditing = (value) => {
     if (previewFile) documents?.setEditing(previewFile.path, value);
   };
-  const actionTrigger = useRef10(null);
-  const [actionsOpen, setActionsOpen] = useState11(false);
-  const [showConflict, setShowConflict] = useState11(true);
-  const [diffMode, setDiffMode] = useState11("draftDisk");
-  const [fileView, setFileView] = useState11("preview");
-  const [compactViewer, setCompactViewer] = useState11(
+  const actionTrigger = useRef8(null);
+  const [actionsOpen, setActionsOpen] = useState9(false);
+  const [showConflict, setShowConflict] = useState9(true);
+  const [diffMode, setDiffMode] = useState9("draftDisk");
+  const [fileView, setFileView] = useState9("preview");
+  const [compactViewer, setCompactViewer] = useState9(
     () => typeof window === "undefined" || typeof window.matchMedia !== "function" || window.matchMedia("(max-width: 639px)").matches
   );
-  const [dark, setDark] = useState11(false);
+  const [dark, setDark] = useState9(false);
   const activeNode = selectedTarget?.node ?? null;
   const renderedArtifact = activeNode?.artifact ? plugins.renderArtifact({
     artifact: activeNode.artifact,
@@ -4924,7 +4209,7 @@ function GraphWorkspacePreviewPane({
   const isLiveArtifactPreview = selectedTarget?.kind === "live-molecule";
   const isArtifactPreview = Boolean(activeNode?.artifact && renderedArtifact);
   const isMoleculePreview = Boolean(moleculeSnapshot) || isArtifactPreview;
-  useEffect9(() => {
+  useEffect7(() => {
     if (typeof window.matchMedia !== "function") {
       return;
     }
@@ -4934,7 +4219,7 @@ function GraphWorkspacePreviewPane({
     mediaQuery.addEventListener?.("change", update);
     return () => mediaQuery.removeEventListener?.("change", update);
   }, []);
-  useEffect9(() => {
+  useEffect7(() => {
     const shell = surfaceRef.current?.closest(".thread-ui-shell");
     const update = () => setDark(
       shell?.getAttribute("data-theme-effective") === "dark" || shell?.classList.contains("dark") || shell?.classList.contains("thread-ui-theme-dark") || false
@@ -4950,13 +4235,13 @@ function GraphWorkspacePreviewPane({
     });
     return () => observer.disconnect();
   }, []);
-  useEffect9(() => {
+  useEffect7(() => {
     setFileView(sourceRequest ? "source" : "preview");
     setShowConflict(true);
     setDiffMode("draftDisk");
     setActionsOpen(false);
   }, [activeNode?.path, sourceRequest]);
-  useEffect9(() => {
+  useEffect7(() => {
     if (!actionsOpen) return;
     const escape = (event) => {
       if (event.key !== "Escape" || event.target instanceof HTMLElement && event.target.closest(".monaco-editor")) return;
@@ -4968,10 +4253,10 @@ function GraphWorkspacePreviewPane({
     window.addEventListener("keydown", escape, true);
     return () => window.removeEventListener("keydown", escape, true);
   }, [actionsOpen]);
-  const [savedFlash, setSavedFlash] = useState11(false);
-  const [readOnlyHint, setReadOnlyHint] = useState11(false);
-  const previousPhase = useRef10(document2?.phase);
-  useEffect9(() => {
+  const [savedFlash, setSavedFlash] = useState9(false);
+  const [readOnlyHint, setReadOnlyHint] = useState9(false);
+  const previousPhase = useRef8(document2?.phase);
+  useEffect7(() => {
     const before = previousPhase.current;
     previousPhase.current = document2?.phase;
     if (before !== "saving" || document2?.phase !== "clean") return;
@@ -4979,23 +4264,23 @@ function GraphWorkspacePreviewPane({
     const timer = window.setTimeout(() => setSavedFlash(false), 1500);
     return () => window.clearTimeout(timer);
   }, [document2?.phase]);
-  const hintTimer = useRef10(void 0);
-  const showReadOnlyHint = useCallback7(() => {
+  const hintTimer = useRef8(void 0);
+  const showReadOnlyHint = useCallback6(() => {
     setReadOnlyHint(true);
     window.clearTimeout(hintTimer.current);
     hintTimer.current = window.setTimeout(() => setReadOnlyHint(false), 2500);
   }, []);
-  useEffect9(() => () => window.clearTimeout(hintTimer.current), []);
-  useEffect9(() => {
+  useEffect7(() => () => window.clearTimeout(hintTimer.current), []);
+  useEffect7(() => {
     if (editing) setReadOnlyHint(false);
   }, [editing]);
   async function handleSaveFile() {
     if (previewFile) await documents?.save(previewFile.path);
   }
-  const fileToolbar = previewFile && (renderedViewLabel || canEditFile) ? /* @__PURE__ */ jsxs13("div", { className: "flex shrink-0 items-center gap-1", children: [
-    renderedViewLabel && !editing ? /* @__PURE__ */ jsx18("button", { type: "button", className: "thread-graph-editor-toolbar-button workspace-mobile-view-toggle", "aria-label": toggleLabel, title: toggleLabel, onClick: () => setFileView(showPreview ? "source" : "preview"), children: showPreview ? /* @__PURE__ */ jsx18(Code2, { "data-icon": "source", size: 16 }) : /* @__PURE__ */ jsx18(BookOpen, { "data-icon": "preview", size: 16 }) }) : null,
-    canEditFile ? /* @__PURE__ */ jsx18("div", { className: "flex shrink-0 items-center gap-0.5", children: editing ? /* @__PURE__ */ jsxs13(Fragment5, { children: [
-      /* @__PURE__ */ jsx18(
+  const fileToolbar = previewFile && (renderedViewLabel || canEditFile) ? /* @__PURE__ */ jsxs10("div", { className: "flex shrink-0 items-center gap-1", children: [
+    renderedViewLabel && !editing ? /* @__PURE__ */ jsx14("button", { type: "button", className: "thread-graph-editor-toolbar-button workspace-mobile-view-toggle", "aria-label": toggleLabel, title: toggleLabel, onClick: () => setFileView(showPreview ? "source" : "preview"), children: showPreview ? /* @__PURE__ */ jsx14(Code2, { "data-icon": "source", size: 16 }) : /* @__PURE__ */ jsx14(BookOpen, { "data-icon": "preview", size: 16 }) }) : null,
+    canEditFile ? /* @__PURE__ */ jsx14("div", { className: "flex shrink-0 items-center gap-0.5", children: editing ? /* @__PURE__ */ jsxs10(Fragment3, { children: [
+      /* @__PURE__ */ jsx14(
         "button",
         {
           type: "button",
@@ -5008,10 +4293,10 @@ function GraphWorkspacePreviewPane({
           className: "thread-graph-editor-toolbar-button flex h-6 w-6 items-center justify-center rounded transition disabled:cursor-not-allowed disabled:opacity-40",
           title: translate("files.cancelEdits"),
           "aria-label": translate("files.cancelEdits"),
-          children: /* @__PURE__ */ jsx18(X4, { "data-icon": "close", className: "h-3.5 w-3.5" })
+          children: /* @__PURE__ */ jsx14(X3, { "data-icon": "close", className: "h-3.5 w-3.5" })
         }
       ),
-      /* @__PURE__ */ jsx18(
+      /* @__PURE__ */ jsx14(
         "button",
         {
           type: "button",
@@ -5020,10 +4305,10 @@ function GraphWorkspacePreviewPane({
           className: "thread-graph-editor-toolbar-button flex h-6 w-6 items-center justify-center rounded transition disabled:cursor-not-allowed disabled:opacity-40",
           title: translate("files.saveFile"),
           "aria-label": translate("files.saveFile"),
-          children: /* @__PURE__ */ jsx18(Save, { "data-icon": "save", className: "h-3.5 w-3.5" })
+          children: /* @__PURE__ */ jsx14(Save, { "data-icon": "save", className: "h-3.5 w-3.5" })
         }
       )
-    ] }) : /* @__PURE__ */ jsx18(
+    ] }) : /* @__PURE__ */ jsx14(
       "button",
       {
         type: "button",
@@ -5034,17 +4319,17 @@ function GraphWorkspacePreviewPane({
         className: "thread-graph-editor-toolbar-button flex h-6 w-6 items-center justify-center rounded transition",
         title: translate("files.editFile"),
         "aria-label": translate("files.editFile"),
-        children: /* @__PURE__ */ jsx18(Pencil2, { "data-icon": "edit", className: "h-3.5 w-3.5" })
+        children: /* @__PURE__ */ jsx14(Pencil, { "data-icon": "edit", className: "h-3.5 w-3.5" })
       }
     ) }) : null
   ] }) : null;
   const documentState = document2 ? translate(document2.snapshot.readOnlyReason ? "files.safeReadOnly" : document2.needsVerification && document2.phase === "clean" ? "files.safeAdoptedSnapshot" : `files.safePhase.${document2.phase}`, { reason: document2.snapshot.readOnlyReason ? translateReadOnly(document2.snapshot.readOnlyReason) : "" }) : null;
   const documentMetadata = document2 && documentState ? documentFacts(document2.snapshot, documentState) : void 0;
-  const inlineStatus = document2 && /* @__PURE__ */ jsx18("span", { role: "status", "data-testid": "workspace-document-status", className: "sr-only", "data-phase": document2.phase, children: documentState });
+  const inlineStatus = document2 && /* @__PURE__ */ jsx14("span", { role: "status", "data-testid": "workspace-document-status", className: "sr-only", "data-phase": document2.phase, children: documentState });
   const backLabel = previousFilePath ? translate("files.backToDocument", { name: previousFilePath.split("/").pop() ?? previousFilePath }) : translate("workbench.goBack");
-  const navigationControls = /* @__PURE__ */ jsx18(Fragment5, { children: onNavigateForward && /* @__PURE__ */ jsx18("button", { type: "button", onClick: onNavigateForward, "aria-label": translate("files.goForward"), title: translate("files.goForward"), className: "thread-graph-editor-toolbar-button flex h-6 w-6 shrink-0 items-center justify-center rounded", children: /* @__PURE__ */ jsx18(ArrowRight, { "data-icon": "forward", size: 14 }) }) });
+  const navigationControls = /* @__PURE__ */ jsx14(Fragment3, { children: onNavigateForward && /* @__PURE__ */ jsx14("button", { type: "button", onClick: onNavigateForward, "aria-label": translate("files.goForward"), title: translate("files.goForward"), className: "thread-graph-editor-toolbar-button flex h-6 w-6 shrink-0 items-center justify-center rounded", children: /* @__PURE__ */ jsx14(ArrowRight, { "data-icon": "forward", size: 14 }) }) });
   const copyPath = activeNode?.path && !/^(?:\/|[a-z]:[\\/])/i.test(activeNode.path) && workspaceRootPath ? `${workspaceRootPath.replace(/[\\/]+$/, "")}/${activeNode.path}` : activeNode?.path ?? "";
-  const fileActions = activeNode && /* @__PURE__ */ jsxs13(
+  const fileActions = activeNode && /* @__PURE__ */ jsxs10(
     WorkspaceFileActions,
     {
       path: copyPath,
@@ -5068,7 +4353,7 @@ function GraphWorkspacePreviewPane({
     },
     activeNode.path
   );
-  const viewerPaneToggle = onExpandExplorer ? /* @__PURE__ */ jsx18(
+  const viewerPaneToggle = onExpandExplorer ? /* @__PURE__ */ jsx14(
     "button",
     {
       type: "button",
@@ -5077,9 +4362,9 @@ function GraphWorkspacePreviewPane({
       className: "flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] hover:text-[var(--theme-fg)]",
       title: translate("files.showExplorer"),
       "aria-label": translate("files.showExplorer"),
-      children: /* @__PURE__ */ jsx18(PanelLeftOpen, { "data-icon": "expand-explorer", className: "h-3.5 w-3.5" })
+      children: /* @__PURE__ */ jsx14(PanelLeftOpen, { "data-icon": "expand-explorer", className: "h-3.5 w-3.5" })
     }
-  ) : onCollapse ? /* @__PURE__ */ jsx18(
+  ) : onCollapse ? /* @__PURE__ */ jsx14(
     "button",
     {
       type: "button",
@@ -5088,17 +4373,17 @@ function GraphWorkspacePreviewPane({
       className: "flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--theme-fg-muted)] transition hover:bg-[var(--theme-hover)] hover:text-[var(--theme-fg)]",
       title: translate("files.hideEditor"),
       "aria-label": translate("files.hideEditor"),
-      children: /* @__PURE__ */ jsx18(PanelRightClose, { "data-icon": "collapse-viewer", className: "h-3.5 w-3.5" })
+      children: /* @__PURE__ */ jsx14(PanelRightClose, { "data-icon": "collapse-viewer", className: "h-3.5 w-3.5" })
     }
   ) : null;
-  const previewNavigation = (onNavigateBack || onReturnToFiles || onExpandExplorer) && /* @__PURE__ */ jsx18("button", { type: "button", className: "workspace-preview-back", onClick: onNavigateBack ?? onReturnToFiles ?? onExpandExplorer, "aria-label": onNavigateBack ? backLabel : translate("files.backToFiles"), title: onNavigateBack ? backLabel : translate("files.backToFiles"), "data-testid": "expand-explorer", children: /* @__PURE__ */ jsx18(ArrowLeft, { "data-icon": "back", size: 18 }) });
-  const failureMarks = error || saveError ? /* @__PURE__ */ jsxs13(Fragment5, { children: [
-    error ? /* @__PURE__ */ jsx18(ErrorMark, { message: translateReadOnly(error) }) : null,
-    saveError && saveError !== error ? /* @__PURE__ */ jsx18(ErrorMark, { message: saveError }) : null,
-    error && onDownloadFile && selectedTarget?.kind === "workspace-file" ? /* @__PURE__ */ jsx18(AlertDownloadButton, { name: selectedTarget.node.name, onDownload: onDownloadFile }) : null
+  const previewNavigation = (onNavigateBack || onReturnToFiles || onExpandExplorer) && /* @__PURE__ */ jsx14("button", { type: "button", className: "workspace-preview-back", onClick: onNavigateBack ?? onReturnToFiles ?? onExpandExplorer, "aria-label": onNavigateBack ? backLabel : translate("files.backToFiles"), title: onNavigateBack ? backLabel : translate("files.backToFiles"), "data-testid": "expand-explorer", children: /* @__PURE__ */ jsx14(ArrowLeft, { "data-icon": "back", size: 18 }) });
+  const failureMarks = error || saveError ? /* @__PURE__ */ jsxs10(Fragment3, { children: [
+    error ? /* @__PURE__ */ jsx14(ErrorMark, { message: translateReadOnly(error) }) : null,
+    saveError && saveError !== error ? /* @__PURE__ */ jsx14(ErrorMark, { message: saveError }) : null,
+    error && onDownloadFile && selectedTarget?.kind === "workspace-file" ? /* @__PURE__ */ jsx14(AlertDownloadButton, { name: selectedTarget.node.name, onDownload: onDownloadFile }) : null
   ] }) : null;
   const content = renderPreview ? draftContent : previewFile?.content ?? "";
-  const renderedDocument = !previewFile ? null : isHtmlFile ? /* @__PURE__ */ jsx18(
+  const renderedDocument = !previewFile ? null : isHtmlFile ? /* @__PURE__ */ jsx14(
     GraphHtmlPreview,
     {
       content,
@@ -5108,7 +4393,7 @@ function GraphWorkspacePreviewPane({
       readAsset: readHtmlAsset
     },
     previewFile.path
-  ) : isDrawioFile ? /* @__PURE__ */ jsx18(GraphDrawioPreview, { content, name: previewFile.name, truncated: previewFile.truncated }) : isMarkdownFile ? /* @__PURE__ */ jsx18(
+  ) : isDrawioFile ? /* @__PURE__ */ jsx14(GraphDrawioPreview, { content, name: previewFile.name, truncated: previewFile.truncated }) : isMarkdownFile ? /* @__PURE__ */ jsx14(
     GraphWorkspaceMarkdownPreview,
     {
       content,
@@ -5122,7 +4407,7 @@ function GraphWorkspacePreviewPane({
   ) : null;
   if (renderPreview) {
     const node = selectedTarget?.kind === "workspace-file" ? selectedTarget.node : null;
-    const visual = !node || missingPath ? null : previewLoading ? /* @__PURE__ */ jsx18("p", { role: "status", children: translate("files.loadingFilePreview") }) : imageUrl ? /* @__PURE__ */ jsx18(WorkspaceImagePreview, { src: imageUrl, alt: node.path || node.name }, imageUrl) : pdfUrl ? /* @__PURE__ */ jsx18(WorkspacePdfPreview, { src: pdfUrl, node }, pdfUrl) : previewFile?.path === node.path ? renderedDocument : null;
+    const visual = !node || missingPath ? null : previewLoading ? /* @__PURE__ */ jsx14("p", { role: "status", children: translate("files.loadingFilePreview") }) : imageUrl ? /* @__PURE__ */ jsx14(WorkspaceImagePreview, { src: imageUrl, alt: node.path || node.name }, imageUrl) : pdfUrl ? /* @__PURE__ */ jsx14(WorkspacePdfPreview, { src: pdfUrl, node }, pdfUrl) : previewFile?.path === node.path ? renderedDocument : null;
     const html = isHtmlFile && previewFile && !previewFile.truncated && previewFile.path === node?.path && !previewLoading ? {
       source: content,
       ...canEditFile && document2?.phase === "clean" ? { edit: (text) => {
@@ -5131,13 +4416,13 @@ function GraphWorkspacePreviewPane({
         setEditing(true);
       } } : {}
     } : void 0;
-    return /* @__PURE__ */ jsxs13(Fragment5, { children: [
+    return /* @__PURE__ */ jsxs10(Fragment3, { children: [
       failureMarks,
       renderPreview(visual, node?.path ?? null, html)
     ] });
   }
   const fileHeaderShown = fileTabs.length === 0 || Boolean(onCloseFileTab && onSelectFileTab);
-  const editEntry = previewFile && canEditFile ? editing ? /* @__PURE__ */ jsxs13(
+  const editEntry = previewFile && canEditFile ? editing ? /* @__PURE__ */ jsxs10(
     "button",
     {
       type: "button",
@@ -5145,39 +4430,39 @@ function GraphWorkspacePreviewPane({
       onClick: () => void handleSaveFile(),
       disabled: saving || document2?.phase === "unknown" || draftContent === document2?.baseContent,
       children: [
-        /* @__PURE__ */ jsx18(Save, { "aria-hidden": "true", size: 13 }),
+        /* @__PURE__ */ jsx14(Save, { "aria-hidden": "true", size: 13 }),
         translate(savedFlash ? "files.savedShort" : "files.saveShort")
       ]
     }
-  ) : /* @__PURE__ */ jsxs13("button", { type: "button", className: "workspace-edit-entry", onClick: () => {
+  ) : /* @__PURE__ */ jsxs10("button", { type: "button", className: "workspace-edit-entry", onClick: () => {
     setFileView("source");
     setEditing(true);
   }, children: [
-    /* @__PURE__ */ jsx18(Pencil2, { "aria-hidden": "true", size: 13 }),
+    /* @__PURE__ */ jsx14(Pencil, { "aria-hidden": "true", size: 13 }),
     translate(savedFlash ? "files.savedShort" : "files.editShort")
   ] }) : null;
-  const previewActions = /* @__PURE__ */ jsxs13(Fragment5, { children: [
+  const previewActions = /* @__PURE__ */ jsxs10(Fragment3, { children: [
     failureMarks,
     editEntry,
-    /* @__PURE__ */ jsx18("button", { ref: actionTrigger, type: "button", className: "thread-graph-editor-toolbar-button workspace-file-more", "aria-label": translate("files.fileActions"), title: translate("files.fileActions"), "aria-expanded": actionsOpen, onClick: () => setActionsOpen((open) => !open), children: /* @__PURE__ */ jsx18(MoreHorizontal3, { "data-icon": "more", size: 18 }) })
+    /* @__PURE__ */ jsx14("button", { ref: actionTrigger, type: "button", className: "thread-graph-editor-toolbar-button workspace-file-more", "aria-label": translate("files.fileActions"), title: translate("files.fileActions"), "aria-expanded": actionsOpen, onClick: () => setActionsOpen((open) => !open), children: /* @__PURE__ */ jsx14(MoreHorizontal2, { "data-icon": "more", size: 18 }) })
   ] });
-  return /* @__PURE__ */ jsxs13(
+  return /* @__PURE__ */ jsxs10(
     "section",
     {
       ref: surfaceRef,
       className: "thread-graph-viewer flex h-full min-h-0 flex-col overflow-hidden rounded-md",
       "data-preview-target-kind": selectedTarget?.kind ?? "none",
       children: [
-        !mobileNavigation && selectedTarget?.kind !== "workspace-file" ? /* @__PURE__ */ jsxs13("div", { className: "thread-graph-viewer-header flex h-9 shrink-0 items-center justify-between gap-2 border-b px-2.5", children: [
-          /* @__PURE__ */ jsx18("span", { className: "min-w-0 truncate text-xs font-medium text-[var(--theme-fg)]", children: title ?? translate("files.preview_f1fbb2") }),
+        !mobileNavigation && selectedTarget?.kind !== "workspace-file" ? /* @__PURE__ */ jsxs10("div", { className: "thread-graph-viewer-header flex h-9 shrink-0 items-center justify-between gap-2 border-b px-2.5", children: [
+          /* @__PURE__ */ jsx14("span", { className: "min-w-0 truncate text-xs font-medium text-[var(--theme-fg)]", children: title ?? translate("files.preview_f1fbb2") }),
           viewerPaneToggle
         ] }) : null,
-        fileTabs.length === 0 && (selectedTarget || mobileNavigation) && /* @__PURE__ */ jsxs13("div", { className: "workspace-file-toolbar flex min-h-9 shrink-0 items-center justify-between border-b px-1", children: [
-          /* @__PURE__ */ jsx18("div", { className: "workspace-file-navigation flex items-center", children: previewNavigation }),
-          /* @__PURE__ */ jsx18("span", { className: "min-w-0 flex-1 truncate text-xs", title: filePanel?.label, children: title }),
-          /* @__PURE__ */ jsx18("div", { className: "flex shrink-0 items-center", children: previewActions })
+        fileTabs.length === 0 && (selectedTarget || mobileNavigation) && /* @__PURE__ */ jsxs10("div", { className: "workspace-file-toolbar flex min-h-9 shrink-0 items-center justify-between border-b px-1", children: [
+          /* @__PURE__ */ jsx14("div", { className: "workspace-file-navigation flex items-center", children: previewNavigation }),
+          /* @__PURE__ */ jsx14("span", { className: "min-w-0 flex-1 truncate text-xs", title: filePanel?.label, children: title }),
+          /* @__PURE__ */ jsx14("div", { className: "flex shrink-0 items-center", children: previewActions })
         ] }),
-        fileTabs.length > 0 && onCloseFileTab && onSelectFileTab ? /* @__PURE__ */ jsx18(
+        fileTabs.length > 0 && onCloseFileTab && onSelectFileTab ? /* @__PURE__ */ jsx14(
           WorkspaceFileTabs,
           {
             activePath: activeFilePath ?? null,
@@ -5192,52 +4477,52 @@ function GraphWorkspacePreviewPane({
           }
         ) : null,
         actionsOpen && fileActions,
-        /* @__PURE__ */ jsxs13("div", { className: "flex min-h-0 flex-1 flex-col overflow-hidden", children: [
-          failureMarks && !fileHeaderShown ? /* @__PURE__ */ jsx18("div", { className: "workspace-file-alert flex shrink-0 items-center justify-end gap-2 border-b border-[var(--theme-border)] px-3 py-1", children: failureMarks }) : null,
-          !selectedTarget && missingPath ? /* @__PURE__ */ jsx18(MissingLinkedFile, { path: missingPath }) : !selectedTarget ? /* @__PURE__ */ jsx18("div", { className: "flex min-h-0 flex-1 items-center justify-center px-5 text-center text-sm text-slate-400 dark:text-slate-500", children: translate("files.pickALiveMoleculeWorkspaceFileArtifact") }) : selectedTarget.kind === "workspace-file" && previewLoading ? /* @__PURE__ */ jsx18("div", { className: "flex min-h-0 flex-1 items-center justify-center px-5 text-center text-sm text-slate-400 dark:text-slate-500", children: translate("files.loadingFilePreview") }) : selectedTarget.kind === "workspace-file" && downloadOnly ? /* @__PURE__ */ jsx18(DownloadFilePreview, { node: selectedTarget.node, onDownload: onDownloadFile, ...downloadReason ? { readOnlyReason: downloadReason } : activeFilePath && documents?.documents.get(activeFilePath)?.snapshot.readOnlyReason ? { readOnlyReason: documents.documents.get(activeFilePath).snapshot.readOnlyReason } : {} }, selectedTarget.node.path) : selectedTarget.kind === "workspace-file" && moleculeSnapshot ? /* @__PURE__ */ jsx18("div", { className: "thread-graph-molecule-preview min-h-0 flex-1 overflow-hidden", children: /* @__PURE__ */ jsx18(
+        /* @__PURE__ */ jsxs10("div", { className: "flex min-h-0 flex-1 flex-col overflow-hidden", children: [
+          failureMarks && !fileHeaderShown ? /* @__PURE__ */ jsx14("div", { className: "workspace-file-alert flex shrink-0 items-center justify-end gap-2 border-b border-[var(--theme-border)] px-3 py-1", children: failureMarks }) : null,
+          !selectedTarget && missingPath ? /* @__PURE__ */ jsx14(MissingLinkedFile, { path: missingPath }) : !selectedTarget ? /* @__PURE__ */ jsx14("div", { className: "flex min-h-0 flex-1 items-center justify-center px-5 text-center text-sm text-slate-400 dark:text-slate-500", children: translate("files.pickALiveMoleculeWorkspaceFileArtifact") }) : selectedTarget.kind === "workspace-file" && previewLoading ? /* @__PURE__ */ jsx14("div", { className: "flex min-h-0 flex-1 items-center justify-center px-5 text-center text-sm text-slate-400 dark:text-slate-500", children: translate("files.loadingFilePreview") }) : selectedTarget.kind === "workspace-file" && downloadOnly ? /* @__PURE__ */ jsx14(DownloadFilePreview, { node: selectedTarget.node, onDownload: onDownloadFile, ...downloadReason ? { readOnlyReason: downloadReason } : activeFilePath && documents?.documents.get(activeFilePath)?.snapshot.readOnlyReason ? { readOnlyReason: documents.documents.get(activeFilePath).snapshot.readOnlyReason } : {} }, selectedTarget.node.path) : selectedTarget.kind === "workspace-file" && moleculeSnapshot ? /* @__PURE__ */ jsx14("div", { className: "thread-graph-molecule-preview min-h-0 flex-1 overflow-hidden", children: /* @__PURE__ */ jsx14(
             GraphMoleculeViewer,
             {
               source: moleculeSnapshot,
               moleculeId: moleculeSnapshot.uuid ?? selectedTarget.node.path,
               title: translate("files.pyMOLStylePDBCIF")
             }
-          ) }) : selectedTarget.kind === "workspace-file" && imageUrl ? /* @__PURE__ */ jsx18(WorkspaceImagePreview, { src: imageUrl, alt: selectedTarget.node.path || selectedTarget.node.name }, imageUrl) : selectedTarget.kind === "workspace-file" && pdfUrl ? /* @__PURE__ */ jsx18(WorkspacePdfPreview, { src: pdfUrl, node: selectedTarget.node }, pdfUrl) : selectedTarget.kind === "workspace-file" && previewFile ? /* @__PURE__ */ jsxs13("div", { className: "relative flex min-h-0 flex-1 flex-col", children: [
-            readOnlyHint ? /* @__PURE__ */ jsx18("div", { className: "workspace-readonly-hint", role: "status", children: translate("files.readOnlyEditHint") }) : null,
-            document2 && (document2.snapshot.readOnlyReason || ["conflict", "unknown", "error"].includes(document2.phase)) ? /* @__PURE__ */ jsxs13("div", { className: "workspace-document-status", role: "status", children: [
-              /* @__PURE__ */ jsx18("span", { children: documentFacts(document2.snapshot, document2.snapshot.readOnlyReason ? translate("files.safeReadOnly", { reason: translateReadOnly(document2.snapshot.readOnlyReason) }) : translate(document2.needsVerification && document2.phase === "clean" ? "files.safeAdoptedSnapshot" : `files.safePhase.${document2.phase}`)) }),
-              /* @__PURE__ */ jsxs13("div", { className: "workspace-document-actions", children: [
-                document2.phase === "unknown" ? /* @__PURE__ */ jsx18("button", { type: "button", onClick: () => void documents?.reconcile(document2.snapshot.path), children: translate("files.safeVerifySave") }) : null,
-                document2.phase === "unknown" && document2.conflict ? /* @__PURE__ */ jsx18("button", { type: "button", disabled: document2.operationPending, onClick: async () => {
+          ) }) : selectedTarget.kind === "workspace-file" && imageUrl ? /* @__PURE__ */ jsx14(WorkspaceImagePreview, { src: imageUrl, alt: selectedTarget.node.path || selectedTarget.node.name }, imageUrl) : selectedTarget.kind === "workspace-file" && pdfUrl ? /* @__PURE__ */ jsx14(WorkspacePdfPreview, { src: pdfUrl, node: selectedTarget.node }, pdfUrl) : selectedTarget.kind === "workspace-file" && previewFile ? /* @__PURE__ */ jsxs10("div", { className: "relative flex min-h-0 flex-1 flex-col", children: [
+            readOnlyHint ? /* @__PURE__ */ jsx14("div", { className: "workspace-readonly-hint", role: "status", children: translate("files.readOnlyEditHint") }) : null,
+            document2 && (document2.snapshot.readOnlyReason || ["conflict", "unknown", "error"].includes(document2.phase)) ? /* @__PURE__ */ jsxs10("div", { className: "workspace-document-status", role: "status", children: [
+              /* @__PURE__ */ jsx14("span", { children: documentFacts(document2.snapshot, document2.snapshot.readOnlyReason ? translate("files.safeReadOnly", { reason: translateReadOnly(document2.snapshot.readOnlyReason) }) : translate(document2.needsVerification && document2.phase === "clean" ? "files.safeAdoptedSnapshot" : `files.safePhase.${document2.phase}`)) }),
+              /* @__PURE__ */ jsxs10("div", { className: "workspace-document-actions", children: [
+                document2.phase === "unknown" ? /* @__PURE__ */ jsx14("button", { type: "button", onClick: () => void documents?.reconcile(document2.snapshot.path), children: translate("files.safeVerifySave") }) : null,
+                document2.phase === "unknown" && document2.conflict ? /* @__PURE__ */ jsx14("button", { type: "button", disabled: document2.operationPending, onClick: async () => {
                   if (await confirmAsync({ title: translate("files.safeUseCheckedBase"), description: translate("files.safeManualRebase"), confirmLabel: translate("files.safeUseCheckedBase") })) documents?.acceptVerifiedDisk(document2.snapshot.path);
                 }, children: translate("files.safeUseCheckedBase") }) : null,
-                document2.phase === "conflict" && !showConflict ? /* @__PURE__ */ jsx18("button", { type: "button", onClick: () => setShowConflict(true), children: translate("files.safeViewConflict") }) : null
+                document2.phase === "conflict" && !showConflict ? /* @__PURE__ */ jsx14("button", { type: "button", onClick: () => setShowConflict(true), children: translate("files.safeViewConflict") }) : null
               ] })
-            ] }) : !document2 && canSaveDocument ? /* @__PURE__ */ jsx18("div", { className: "workspace-document-status", children: translate(isDrawioFile ? "files.drawioReadOnly" : isHostFilePath(previewFile.path) ? "files.linkedFileReadOnly" : "files.safeUnavailable") }) : null,
-            document2 && (document2.phase === "conflict" || document2.phase === "unknown" && document2.conflict) && showConflict ? /* @__PURE__ */ jsxs13("div", { className: "workspace-document-conflict", "data-testid": "workspace-document-conflict", children: [
-              /* @__PURE__ */ jsx18("strong", { children: translate(document2.phase === "unknown" ? "files.safePhase.unknown" : "files.safeConflictTitle") }),
-              /* @__PURE__ */ jsx18("p", { children: translate(document2.phase === "unknown" ? "files.safeUnknown" : document2.conflictFrom === "check" ? "files.safeChangedBody" : "files.safeConflictBody") }),
-              /* @__PURE__ */ jsxs13("div", { className: "workspace-document-actions", children: [
-                /* @__PURE__ */ jsx18("button", { type: "button", onClick: () => setShowConflict(false), children: translate("files.safeKeepDraft") }),
-                /* @__PURE__ */ jsx18("button", { type: "button", disabled: document2.phase === "unknown" || document2.conflict?.content == null, onClick: async () => {
+            ] }) : !document2 && canSaveDocument ? /* @__PURE__ */ jsx14("div", { className: "workspace-document-status", children: translate(isDrawioFile ? "files.drawioReadOnly" : isHostFilePath(previewFile.path) ? "files.linkedFileReadOnly" : "files.safeUnavailable") }) : null,
+            document2 && (document2.phase === "conflict" || document2.phase === "unknown" && document2.conflict) && showConflict ? /* @__PURE__ */ jsxs10("div", { className: "workspace-document-conflict", "data-testid": "workspace-document-conflict", children: [
+              /* @__PURE__ */ jsx14("strong", { children: translate(document2.phase === "unknown" ? "files.safePhase.unknown" : "files.safeConflictTitle") }),
+              /* @__PURE__ */ jsx14("p", { children: translate(document2.phase === "unknown" ? "files.safeUnknown" : document2.conflictFrom === "check" ? "files.safeChangedBody" : "files.safeConflictBody") }),
+              /* @__PURE__ */ jsxs10("div", { className: "workspace-document-actions", children: [
+                /* @__PURE__ */ jsx14("button", { type: "button", onClick: () => setShowConflict(false), children: translate("files.safeKeepDraft") }),
+                /* @__PURE__ */ jsx14("button", { type: "button", disabled: document2.phase === "unknown" || document2.conflict?.content == null, onClick: async () => {
                   const revision = document2.revision;
                   if (await confirmAsync({ title: translate("files.safeAdoptDisk"), description: translate("files.safeDiscard"), confirmLabel: translate("files.safeAdoptDisk") })) documents?.adoptDisk(document2.snapshot.path, revision);
                 }, children: translate("files.safeAdoptDisk") }),
-                /* @__PURE__ */ jsx18("button", { type: "button", disabled: document2.phase === "unknown" || !document2.conflict?.contentHash || Boolean(document2.conflict.readOnlyReason), onClick: async () => {
+                /* @__PURE__ */ jsx14("button", { type: "button", disabled: document2.phase === "unknown" || !document2.conflict?.contentHash || Boolean(document2.conflict.readOnlyReason), onClick: async () => {
                   if (await confirmAsync({ title: translate("files.safeOverwriteShown"), description: translate("files.safeOverwriteConfirm"), confirmLabel: translate("files.safeOverwriteShown") })) void documents?.save(document2.snapshot.path, true);
                 }, children: translate("files.safeOverwriteShown") }),
-                /* @__PURE__ */ jsx18("button", { type: "button", disabled: document2.conflict?.content == null, onClick: () => downloadDraft(document2, true), children: translate("files.safeDownloadDisk") })
+                /* @__PURE__ */ jsx14("button", { type: "button", disabled: document2.conflict?.content == null, onClick: () => downloadDraft(document2, true), children: translate("files.safeDownloadDisk") })
               ] }),
-              document2.conflict?.content != null ? /* @__PURE__ */ jsxs13(Fragment5, { children: [
-                /* @__PURE__ */ jsxs13("label", { children: [
+              document2.conflict?.content != null ? /* @__PURE__ */ jsxs10(Fragment3, { children: [
+                /* @__PURE__ */ jsxs10("label", { children: [
                   translate("files.safeCompare"),
                   " ",
-                  /* @__PURE__ */ jsxs13(Select, { value: diffMode, onValueChange: (selectedValue) => setDiffMode(selectedValue), children: [
-                    /* @__PURE__ */ jsx18("option", { value: "draftDisk", children: translate("files.safeDraftDisk") }),
-                    /* @__PURE__ */ jsx18("option", { value: "baseDraft", children: translate("files.safeBaseDraft") }),
-                    /* @__PURE__ */ jsx18("option", { value: "baseDisk", children: translate("files.safeBaseDisk") })
+                  /* @__PURE__ */ jsxs10(Select, { value: diffMode, onValueChange: (selectedValue) => setDiffMode(selectedValue), children: [
+                    /* @__PURE__ */ jsx14("option", { value: "draftDisk", children: translate("files.safeDraftDisk") }),
+                    /* @__PURE__ */ jsx14("option", { value: "baseDraft", children: translate("files.safeBaseDraft") }),
+                    /* @__PURE__ */ jsx14("option", { value: "baseDisk", children: translate("files.safeBaseDisk") })
                   ] })
                 ] }),
-                /* @__PURE__ */ jsx18("div", { className: "workspace-document-diff", children: /* @__PURE__ */ jsx18(Suspense, { fallback: /* @__PURE__ */ jsx18("span", { children: translate("files.loadingEditor") }), children: /* @__PURE__ */ jsx18(
+                /* @__PURE__ */ jsx14("div", { className: "workspace-document-diff", children: /* @__PURE__ */ jsx14(Suspense, { fallback: /* @__PURE__ */ jsx14("span", { children: translate("files.loadingEditor") }), children: /* @__PURE__ */ jsx14(
                   WorkspaceDocumentDiff,
                   {
                     original: diffMode === "draftDisk" ? document2.content : document2.baseContent,
@@ -5247,14 +4532,14 @@ function GraphWorkspacePreviewPane({
                     compact: compactViewer
                   }
                 ) }) }),
-                /* @__PURE__ */ jsxs13("p", { className: "workspace-document-snapshot", children: [
+                /* @__PURE__ */ jsxs10("p", { className: "workspace-document-snapshot", children: [
                   translate("files.safeFixedSnapshot"),
                   " \xB7 ",
                   document2.conflict.contentHash?.slice(0, 23)
                 ] })
-              ] }) : /* @__PURE__ */ jsx18("p", { children: translate("files.safeMissing") })
+              ] }) : /* @__PURE__ */ jsx14("p", { children: translate("files.safeMissing") })
             ] }) : null,
-            editing && compactViewer ? /* @__PURE__ */ jsx18(
+            editing && compactViewer ? /* @__PURE__ */ jsx14(
               "textarea",
               {
                 value: draftContent,
@@ -5263,18 +4548,18 @@ function GraphWorkspacePreviewPane({
                 "aria-label": translate("files.workspaceFileEditor"),
                 className: "thread-graph-file-editor min-h-0 flex-1 resize-none border-0 bg-transparent p-4 font-mono text-[12px] leading-5 text-slate-900 outline-none dark:text-slate-100"
               }
-            ) : renderedDocument && showPreview ? renderedDocument : compactViewer ? /* @__PURE__ */ jsx18(
+            ) : renderedDocument && showPreview ? renderedDocument : compactViewer ? /* @__PURE__ */ jsx14(
               GraphWorkspaceCodePreview,
               {
                 content: previewFile.content,
                 focusLine,
                 language: fileLanguage
               }
-            ) : /* @__PURE__ */ jsx18(
+            ) : /* @__PURE__ */ jsx14(
               Suspense,
               {
-                fallback: /* @__PURE__ */ jsx18("div", { className: "flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--theme-fg-muted)]", children: translate("files.loadingEditor") }),
-                children: /* @__PURE__ */ jsx18(
+                fallback: /* @__PURE__ */ jsx14("div", { className: "flex min-h-0 flex-1 items-center justify-center text-sm text-[var(--theme-fg-muted)]", children: translate("files.loadingEditor") }),
+                children: /* @__PURE__ */ jsx14(
                   GraphWorkspaceMonacoEditor,
                   {
                     resourceKey: document2?.key ?? `${resourceScopeKey}:${previewFile.path}`,
@@ -5293,14 +4578,14 @@ function GraphWorkspacePreviewPane({
                 )
               }
             ),
-            previewFile.truncated && !onLoadMore ? /* @__PURE__ */ jsxs13("div", { className: "workspace-document-status workspace-preview-partial", children: [
-              /* @__PURE__ */ jsx18("span", { children: translate("files.previewFirstPart") }),
-              onDownloadFile ? /* @__PURE__ */ jsxs13("button", { type: "button", className: "workspace-edit-entry", onClick: () => void onDownloadFile(), children: [
-                /* @__PURE__ */ jsx18(Download4, { "aria-hidden": "true", size: 13 }),
+            previewFile.truncated && !onLoadMore ? /* @__PURE__ */ jsxs10("div", { className: "workspace-document-status workspace-preview-partial", children: [
+              /* @__PURE__ */ jsx14("span", { children: translate("files.previewFirstPart") }),
+              onDownloadFile ? /* @__PURE__ */ jsxs10("button", { type: "button", className: "workspace-edit-entry", onClick: () => void onDownloadFile(), children: [
+                /* @__PURE__ */ jsx14(Download3, { "aria-hidden": "true", size: 13 }),
                 translate("files.downloadWholeFile")
               ] }) : null
             ] }) : null,
-            previewFile.truncated && onLoadMore ? /* @__PURE__ */ jsx18("div", { className: "thread-graph-file-preview-footer flex justify-center border-t px-4 py-3", children: /* @__PURE__ */ jsx18(
+            previewFile.truncated && onLoadMore ? /* @__PURE__ */ jsx14("div", { className: "thread-graph-file-preview-footer flex justify-center border-t px-4 py-3", children: /* @__PURE__ */ jsx14(
               "button",
               {
                 type: "button",
@@ -5312,20 +4597,20 @@ function GraphWorkspacePreviewPane({
                 children: loadingMore ? translate("files.loading") : translate("files.loadMoreBytesRemaining", { value1: (previewFile.size - previewFile.nextOffset).toLocaleString(getLocale()) })
               }
             ) }) : null
-          ] }) : (selectedTarget.kind === "live-molecule" || selectedTarget.kind === "artifact") && selectedTarget.node.artifact ? /* @__PURE__ */ jsx18(
+          ] }) : (selectedTarget.kind === "live-molecule" || selectedTarget.kind === "artifact") && selectedTarget.node.artifact ? /* @__PURE__ */ jsx14(
             "div",
             {
               className: isMoleculePreview || isLiveArtifactPreview ? "min-h-0 flex-1 overflow-hidden" : "min-h-0 flex-1 overflow-auto p-3",
               children: renderedArtifact
             }
-          ) : selectedTarget.kind === "meta" ? /* @__PURE__ */ jsx18("div", { className: "min-h-0 flex-1 overflow-auto p-3", children: /* @__PURE__ */ jsx18("div", { className: "grid gap-3", children: /* @__PURE__ */ jsx18(WorkspaceInfoCard, { label: translate("files.workspaceData"), children: /* @__PURE__ */ jsx18(
+          ) : selectedTarget.kind === "meta" ? /* @__PURE__ */ jsx14("div", { className: "min-h-0 flex-1 overflow-auto p-3", children: /* @__PURE__ */ jsx14("div", { className: "grid gap-3", children: /* @__PURE__ */ jsx14(WorkspaceInfoCard, { label: translate("files.workspaceData"), children: /* @__PURE__ */ jsx14(
             GraphWorkspaceCodePreview,
             {
               content: selectedTarget.node.detail ?? ""
             }
-          ) }) }) }) : /* @__PURE__ */ jsxs13("div", { className: "flex min-h-0 flex-1 flex-col", children: [
-            /* @__PURE__ */ jsx18("div", { className: "thread-graph-file-preview-header border-b px-4 py-3 text-xs uppercase tracking-[0.12em]", children: selectedTarget.node.kind }),
-            /* @__PURE__ */ jsx18(
+          ) }) }) }) : /* @__PURE__ */ jsxs10("div", { className: "flex min-h-0 flex-1 flex-col", children: [
+            /* @__PURE__ */ jsx14("div", { className: "thread-graph-file-preview-header border-b px-4 py-3 text-xs uppercase tracking-[0.12em]", children: selectedTarget.node.kind }),
+            /* @__PURE__ */ jsx14(
               GraphWorkspaceCodePreview,
               {
                 content: selectedTarget.node.detail ?? selectedTarget.node.preview ?? selectedTarget.node.name
@@ -5339,25 +4624,25 @@ function GraphWorkspacePreviewPane({
 }
 
 // src/components/graph-workspace/GraphEmptyGarbageDialog.tsx
-import { jsx as jsx19, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 function GraphEmptyGarbageDialog({
   files,
   onCancel,
   onConfirm
 }) {
   useI18n();
-  return /* @__PURE__ */ jsx19("div", { className: "thread-graph-dialog-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4", children: /* @__PURE__ */ jsxs14("div", { className: "thread-graph-dialog w-full max-w-sm rounded-xl border bg-[var(--theme-panel)] p-6 shadow-xl", children: [
-    /* @__PURE__ */ jsx19("h3", { className: "text-base font-semibold text-[var(--theme-fg)]", children: translate("files.emptyGarbage") }),
-    /* @__PURE__ */ jsxs14("p", { className: "mt-1 text-sm leading-5 text-[var(--theme-fg-muted)]", children: [
+  return /* @__PURE__ */ jsx15("div", { className: "thread-graph-dialog-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4", children: /* @__PURE__ */ jsxs11("div", { className: "thread-graph-dialog w-full max-w-sm rounded-xl border bg-[var(--theme-panel)] p-6 shadow-xl", children: [
+    /* @__PURE__ */ jsx15("h3", { className: "text-base font-semibold text-[var(--theme-fg)]", children: translate("files.emptyGarbage") }),
+    /* @__PURE__ */ jsxs11("p", { className: "mt-1 text-sm leading-5 text-[var(--theme-fg-muted)]", children: [
       translate("files.permanentlyDeleteAllFilesInThe"),
       " ",
-      /* @__PURE__ */ jsx19("code", { className: "rounded bg-[var(--theme-muted)] px-1 text-xs text-[var(--theme-fg-soft)]", children: "garbage/" }),
+      /* @__PURE__ */ jsx15("code", { className: "rounded bg-[var(--theme-muted)] px-1 text-xs text-[var(--theme-fg-soft)]", children: "garbage/" }),
       " ",
       translate("files.folder")
     ] }),
-    files.length === 0 ? /* @__PURE__ */ jsx19("p", { className: "mt-3 text-sm text-[var(--theme-fg-muted)]", children: translate("files.garbageIsEmpty") }) : /* @__PURE__ */ jsx19("ul", { className: "mt-3 max-h-40 overflow-y-auto rounded-md border border-[var(--theme-border)] bg-[var(--theme-surface)] p-2 text-xs text-[var(--theme-fg-soft)]", children: files.map((file) => /* @__PURE__ */ jsx19("li", { className: "truncate py-0.5", title: file, children: file }, file)) }),
-    /* @__PURE__ */ jsxs14("div", { className: "mt-4 flex justify-end gap-2", children: [
-      /* @__PURE__ */ jsx19(
+    files.length === 0 ? /* @__PURE__ */ jsx15("p", { className: "mt-3 text-sm text-[var(--theme-fg-muted)]", children: translate("files.garbageIsEmpty") }) : /* @__PURE__ */ jsx15("ul", { className: "mt-3 max-h-40 overflow-y-auto rounded-md border border-[var(--theme-border)] bg-[var(--theme-surface)] p-2 text-xs text-[var(--theme-fg-soft)]", children: files.map((file) => /* @__PURE__ */ jsx15("li", { className: "truncate py-0.5", title: file, children: file }, file)) }),
+    /* @__PURE__ */ jsxs11("div", { className: "mt-4 flex justify-end gap-2", children: [
+      /* @__PURE__ */ jsx15(
         "button",
         {
           type: "button",
@@ -5366,7 +4651,7 @@ function GraphEmptyGarbageDialog({
           children: translate("files.cancel")
         }
       ),
-      files.length > 0 ? /* @__PURE__ */ jsx19(
+      files.length > 0 ? /* @__PURE__ */ jsx15(
         "button",
         {
           type: "button",
@@ -5380,7 +4665,7 @@ function GraphEmptyGarbageDialog({
 }
 
 // src/components/graph-workspace/GraphWorkspaceExplorer.tsx
-import { Fragment as Fragment6, jsx as jsx20, jsxs as jsxs15 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 var TREE_MIN_PX = 220;
 function GraphWorkspaceExplorer({
   activeView,
@@ -5428,33 +4713,33 @@ function GraphWorkspaceExplorer({
     focusPathRequest,
     workspaceAdapter
   });
-  const [collapsedPanel, setCollapsedPanel] = useState12(
+  const [collapsedPanel, setCollapsedPanel] = useState10(
     () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 639px)").matches ? "viewer" : null
   );
-  const [focusedLine, setFocusedLine] = useState12(null);
-  const [fileTabs, setFileTabs] = useState12([]);
+  const [focusedLine, setFocusedLine] = useState10(null);
+  const [fileTabs, setFileTabs] = useState10([]);
   const documents = useWorkspaceDocuments(workspaceAdapter, workspaceIdentity);
   const readHtmlAsset = useMemo9(() => {
     if (!workspaceAdapter?.readRawFile) return void 0;
     return (path, signal) => workspaceAdapter.readRawFile({ ...workspaceIdentity, path, signal });
   }, [workspaceAdapter, workspaceIdentity]);
   const readingPositions = useMemo9(() => /* @__PURE__ */ new Map(), [documents.source]);
-  const [navigation, setNavigation] = useState12({ scope: documents.source, paths: [], index: -1 });
+  const [navigation, setNavigation] = useState10({ scope: documents.source, paths: [], index: -1 });
   const selectedFilePath = activeNode?.kind === "file" ? activeNode.path : null;
-  const workspacePanelRef = useRef11(null);
-  const treePanelRef = useRef11(null);
+  const workspacePanelRef = useRef9(null);
+  const treePanelRef = useRef9(null);
   useLayoutEffect3(() => {
     const width = workspacePanelRef.current?.clientWidth ?? 0;
     const tree2 = treePanelRef.current;
     if (!tree2 || width <= 0 || tree2.getSize() / 100 * width >= TREE_MIN_PX) return;
     tree2.resize(Math.min(50, TREE_MIN_PX / width * 100));
   }, []);
-  const activeFileChange = useRef11(onActiveFileChange);
+  const activeFileChange = useRef9(onActiveFileChange);
   activeFileChange.current = onActiveFileChange;
-  useEffect10(() => {
+  useEffect8(() => {
     activeFileChange.current?.(selectedFilePath ? relativeWorkspacePath(selectedFilePath, detail.workspace.absPath) : null);
   }, [selectedFilePath, detail.workspace.absPath]);
-  useEffect10(() => () => activeFileChange.current?.(null), []);
+  useEffect8(() => () => activeFileChange.current?.(null), []);
   useLayoutEffect3(() => {
     setNavigation((current) => {
       if (current.scope !== documents.source) return { scope: documents.source, paths: selectedFilePath ? [selectedFilePath] : [], index: selectedFilePath ? 0 : -1 };
@@ -5472,13 +4757,13 @@ function GraphWorkspaceExplorer({
     setCollapsedPanel(isMobileViewport ? "explorer" : null);
     void focusWorkspacePath(path);
   }
-  const [newFilePath, setNewFilePath] = useState12(null);
-  const [createError, setCreateError] = useState12(null);
-  const [creatingFile, setCreatingFile] = useState12(false);
+  const [newFilePath, setNewFilePath] = useState10(null);
+  const [createError, setCreateError] = useState10(null);
+  const [creatingFile, setCreatingFile] = useState10(false);
   const createSource = JSON.stringify([workspaceAdapter?.resourceScopeKey, workspaceIdentity.workspaceId, workspaceIdentity.threadId]);
-  const createOwnerRef = useRef11({ source: createSource, busy: false });
+  const createOwnerRef = useRef9({ source: createSource, busy: false });
   if (createOwnerRef.current.source !== createSource) createOwnerRef.current = { source: createSource, busy: false };
-  useEffect10(() => {
+  useEffect8(() => {
     setNewFilePath(null);
     setCreateError(null);
     setCreatingFile(false);
@@ -5535,7 +4820,7 @@ function GraphWorkspaceExplorer({
       if (createOwnerRef.current === owner) setCreatingFile(false);
     }
   }
-  const createDialog = /* @__PURE__ */ jsx20(
+  const createDialog = /* @__PURE__ */ jsx16(
     RenameDialog,
     {
       open: newFilePath !== null,
@@ -5555,21 +4840,21 @@ function GraphWorkspaceExplorer({
   );
   const dirtyFilePaths = new Set([...documents.documents].filter(([, doc]) => isProtected(doc)).map(([path]) => path));
   const dirtyKey = [...dirtyFilePaths].join("\0");
-  useEffect10(() => {
+  useEffect8(() => {
     setFileTabs((tabs) => tabs.map((tab) => dirtyFilePaths.has(tab.path) ? { ...tab, pinned: true } : tab));
   }, [dirtyKey]);
-  const [isMobileViewport, setIsMobileViewport] = useState12(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 639px)").matches);
-  const explorerScrollerRef = useRef11(null);
-  const explorerScrollTopRef = useRef11(0);
-  const restoredRevealRef = useRef11(null);
-  const scrollRestoreGenerationRef = useRef11(0);
+  const [isMobileViewport, setIsMobileViewport] = useState10(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 639px)").matches);
+  const explorerScrollerRef = useRef9(null);
+  const explorerScrollTopRef = useRef9(0);
+  const restoredRevealRef = useRef9(null);
+  const scrollRestoreGenerationRef = useRef9(0);
   useLayoutEffect3(() => {
     ++scrollRestoreGenerationRef.current;
     return () => {
       ++scrollRestoreGenerationRef.current;
     };
   }, [focusPathRequest]);
-  const pendingExplorerScrollRestoreRef = useRef11(null);
+  const pendingExplorerScrollRestoreRef = useRef9(null);
   const request = focusPathRequest && selectedFilePath && (relativeWorkspacePath(focusPathRequest.path, detail.workspace.absPath) ?? focusPathRequest.path) === selectedFilePath ? focusPathRequest : null;
   const {
     downloadOnly,
@@ -5610,12 +4895,12 @@ function GraphWorkspaceExplorer({
     refreshTree: refreshWorkspaceTree,
     workspaceRootPath: detail.workspace.absPath
   });
-  useEffect10(() => {
+  useEffect8(() => {
     explorerScrollTopRef.current = 0;
     pendingExplorerScrollRestoreRef.current = null;
     setFileTabs([]);
   }, [workspaceIdentity.threadId, workspaceIdentity.workspaceId]);
-  useEffect10(() => {
+  useEffect8(() => {
     if (activeNode?.kind !== "file" || !activeNode.path) {
       return;
     }
@@ -5628,14 +4913,14 @@ function GraphWorkspaceExplorer({
   }, [activeNode]);
   const filePanel = useFilePanel();
   const minimized = Boolean(filePanel?.minimized);
-  const pathWhenMinimized = useRef11(null);
-  useEffect10(() => {
+  const pathWhenMinimized = useRef9(null);
+  useEffect8(() => {
     if (minimized) pathWhenMinimized.current = activeNode?.path ?? null;
   }, [minimized]);
-  useEffect10(() => {
+  useEffect8(() => {
     if (minimized && activeNode?.kind === "file" && activeNode.path !== pathWhenMinimized.current) filePanel?.setMinimized?.(false);
   }, [activeNode?.path]);
-  useEffect10(() => {
+  useEffect8(() => {
     if (focusPathRequest) {
       setFocusedLine(focusPathRequest.line ?? null);
       setCollapsedPanel(isMobileViewport && activeNode?.kind !== "directory" ? "explorer" : null);
@@ -5688,7 +4973,7 @@ function GraphWorkspaceExplorer({
     };
     window.requestAnimationFrame(restore);
   }
-  const treeShownForRevealRef = useRef11(null);
+  const treeShownForRevealRef = useRef9(null);
   useLayoutEffect3(() => {
     if (collapsedPanel === "explorer" || focusPathRequest && restoredRevealRef.current !== focusPathRequest.requestId) {
       return;
@@ -5704,7 +4989,7 @@ function GraphWorkspaceExplorer({
       restoredRevealRef.current = focusPathRequest.requestId;
     }
   }, [focusPathRequest, loadingTree, activeNode]);
-  useEffect10(() => {
+  useEffect8(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return;
     }
@@ -5787,7 +5072,7 @@ function GraphWorkspaceExplorer({
     ...workspaceAdapter?.uploadFile ? { onUpload: pickUploadFile } : {},
     ...workspaceAdapter?.createFile ? { onCreateFile: openCreateFile } : {}
   };
-  const explorerPanel = /* @__PURE__ */ jsx20(
+  const explorerPanel = /* @__PURE__ */ jsx16(
     WorkspaceExplorerPanel,
     {
       canEmptyGarbage: Boolean(workspaceAdapter?.emptyGarbage),
@@ -5845,7 +5130,7 @@ function GraphWorkspaceExplorer({
       liveNodes
     }
   );
-  const viewerPanel = /* @__PURE__ */ jsx20(
+  const viewerPanel = /* @__PURE__ */ jsx16(
     GraphWorkspacePreviewPane,
     {
       sourceRequest: request?.source ? request.requestId : 0,
@@ -5911,19 +5196,19 @@ function GraphWorkspaceExplorer({
       workspaceRootPath: detail.workspace.absPath
     }
   );
-  const overlays = /* @__PURE__ */ jsxs15(Fragment6, { children: [
-    /* @__PURE__ */ jsx20("input", { ref: fileInputRef, type: "file", "aria-label": translate("files.workspaceUploadFileInput"), "data-testid": "workspace-upload-file-input", className: "hidden", onChange: (event) => void handleUpload(event) }),
-    showGarbageDialog && /* @__PURE__ */ jsx20(GraphEmptyGarbageDialog, { files: garbageFiles, onCancel: () => setShowGarbageDialog(false), onConfirm: () => void handleConfirmEmptyGarbage() }),
+  const overlays = /* @__PURE__ */ jsxs12(Fragment4, { children: [
+    /* @__PURE__ */ jsx16("input", { ref: fileInputRef, type: "file", "aria-label": translate("files.workspaceUploadFileInput"), "data-testid": "workspace-upload-file-input", className: "hidden", onChange: (event) => void handleUpload(event) }),
+    showGarbageDialog && /* @__PURE__ */ jsx16(GraphEmptyGarbageDialog, { files: garbageFiles, onCancel: () => setShowGarbageDialog(false), onConfirm: () => void handleConfirmEmptyGarbage() }),
     createDialog
   ] });
   if (minimized) {
-    return /* @__PURE__ */ jsxs15("div", { "data-testid": "workspace-panel", "data-minimized": "true", className: "relative h-full min-h-0 w-full overflow-hidden p-1", children: [
+    return /* @__PURE__ */ jsxs12("div", { "data-testid": "workspace-panel", "data-minimized": "true", className: "relative h-full min-h-0 w-full overflow-hidden p-1", children: [
       explorerPanel,
       overlays
     ] });
   }
   if (renderPreview || collapsedPanel === "explorer" || isMobileViewport && collapsedPanel === null && activeNode?.kind === "file") {
-    return /* @__PURE__ */ jsxs15(
+    return /* @__PURE__ */ jsxs12(
       "div",
       {
         "data-testid": "workspace-panel",
@@ -5936,7 +5221,7 @@ function GraphWorkspaceExplorer({
     );
   }
   if (collapsedPanel === "viewer" || isMobileViewport) {
-    return /* @__PURE__ */ jsxs15(
+    return /* @__PURE__ */ jsxs12(
       "div",
       {
         "data-testid": "workspace-panel",
@@ -5948,22 +5233,22 @@ function GraphWorkspaceExplorer({
       }
     );
   }
-  return /* @__PURE__ */ jsxs15(
+  return /* @__PURE__ */ jsxs12(
     "div",
     {
       ref: workspacePanelRef,
       "data-testid": "workspace-panel",
       className: "flex h-full min-h-0 w-full overflow-hidden bg-transparent p-1",
       children: [
-        /* @__PURE__ */ jsxs15(
+        /* @__PURE__ */ jsxs12(
           ResizablePanelGroup,
           {
             direction: "horizontal",
             className: "thread-graph-workspace-resizable",
             children: [
-              /* @__PURE__ */ jsx20(ResizablePanel, { ref: treePanelRef, defaultSize: 28, minSize: 18, children: /* @__PURE__ */ jsx20("div", { className: "thread-graph-workspace-explorer-pane h-full min-h-0 overflow-hidden", children: explorerPanel }) }),
-              /* @__PURE__ */ jsx20(ResizableHandle, { className: "thread-graph-workspace-resize-handle w-1 bg-transparent after:w-px after:bg-slate-200/80 after:transition-colors hover:after:bg-slate-300 dark:after:bg-[#303642] dark:hover:after:bg-[#475063]" }),
-              /* @__PURE__ */ jsx20(ResizablePanel, { defaultSize: 72, minSize: 40, children: /* @__PURE__ */ jsx20("div", { className: "thread-graph-workspace-viewer-pane h-full min-h-0 overflow-hidden", children: viewerPanel }) })
+              /* @__PURE__ */ jsx16(ResizablePanel, { ref: treePanelRef, defaultSize: 28, minSize: 18, children: /* @__PURE__ */ jsx16("div", { className: "thread-graph-workspace-explorer-pane h-full min-h-0 overflow-hidden", children: explorerPanel }) }),
+              /* @__PURE__ */ jsx16(ResizableHandle, { className: "thread-graph-workspace-resize-handle w-1 bg-transparent after:w-px after:bg-slate-200/80 after:transition-colors hover:after:bg-slate-300 dark:after:bg-[#303642] dark:hover:after:bg-[#475063]" }),
+              /* @__PURE__ */ jsx16(ResizablePanel, { defaultSize: 72, minSize: 40, children: /* @__PURE__ */ jsx16("div", { className: "thread-graph-workspace-viewer-pane h-full min-h-0 overflow-hidden", children: viewerPanel }) })
             ]
           }
         ),
@@ -5974,8 +5259,8 @@ function GraphWorkspaceExplorer({
 }
 
 // src/components/ThreadGraphWorkspacePanel.tsx
-import { jsx as jsx21, jsxs as jsxs16 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-D3UAU3CW.js").then((module) => ({ default: module.GraphVisualization })));
+import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
+var GraphVisualization = lazy2(() => import("./GraphVisualization-KCQK5YLX.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,
@@ -6194,7 +5479,7 @@ function ThreadGraphWorkspacePanel({
     [featureConfig]
   );
   const initialTab = firstEnabledWorkspaceTab(features, featureConfig?.defaultTab);
-  const [activeTab, setActiveTab] = useState13(initialTab);
+  const [activeTab, setActiveTab] = useState11(initialTab);
   const artifacts = useMemo10(() => collectArtifacts(detail), [detail]);
   const toolEvents = useMemo10(() => collectToolEvents(detail), [detail, i18nLocale]);
   const threadPanels = plugins.getThreadPanels();
@@ -6219,12 +5504,12 @@ function ThreadGraphWorkspacePanel({
     }
     return tabs;
   }, [features.extensions, features.threadGraph, i18nLocale]);
-  useEffect11(() => {
+  useEffect9(() => {
     if (!activeTab || !isWorkspaceTabEnabled(features, activeTab)) {
       setActiveTab(firstEnabledWorkspaceTab(features, featureConfig?.defaultTab));
     }
   }, [activeTab, featureConfig?.defaultTab, features]);
-  useEffect11(() => {
+  useEffect9(() => {
     if (focusPathRequest && features.workspace) {
       setActiveTab("workspace");
     }
@@ -6232,32 +5517,32 @@ function ThreadGraphWorkspacePanel({
   if (!activeTab) {
     return null;
   }
-  return /* @__PURE__ */ jsxs16("div", { className: "thread-graph-right-panel flex h-full min-h-0 flex-col overflow-hidden", children: [
-    primaryTabs.length + secondaryTabs.length > 1 && /* @__PURE__ */ jsxs16("div", { className: "thread-graph-right-tabs flex h-9 shrink-0 items-center gap-0 overflow-hidden border-b px-1", children: [
+  return /* @__PURE__ */ jsxs13("div", { className: "thread-graph-right-panel flex h-full min-h-0 flex-col overflow-hidden", children: [
+    primaryTabs.length + secondaryTabs.length > 1 && /* @__PURE__ */ jsxs13("div", { className: "thread-graph-right-tabs flex h-9 shrink-0 items-center gap-0 overflow-hidden border-b px-1", children: [
       primaryTabs.map((tab) => {
         const Icon = tab.icon;
-        return /* @__PURE__ */ jsxs16(
+        return /* @__PURE__ */ jsxs13(
           "button",
           {
             type: "button",
             onClick: () => setActiveTab(tab.id),
             className: `thread-graph-right-tab inline-flex h-9 shrink-0 items-center gap-1.5 px-2.5 text-xs font-medium transition ${activeTab === tab.id ? "is-active" : ""}`,
             children: [
-              Icon ? /* @__PURE__ */ jsx21(Icon, { className: "h-3.5 w-3.5" }) : null,
+              Icon ? /* @__PURE__ */ jsx17(Icon, { className: "h-3.5 w-3.5" }) : null,
               tab.label
             ]
           },
           tab.id
         );
       }),
-      secondaryTabs.length ? /* @__PURE__ */ jsx21(
+      secondaryTabs.length ? /* @__PURE__ */ jsx17(
         "div",
         {
           className: "thread-graph-right-tab-secondary ml-auto flex h-6 min-w-0 shrink items-center gap-0.5 border-l pl-1",
           "aria-label": translate("files.pockymoeWorkspaceExtensions"),
           children: secondaryTabs.map((tab) => {
             const Icon = tab.icon;
-            return /* @__PURE__ */ jsx21(
+            return /* @__PURE__ */ jsx17(
               "button",
               {
                 type: "button",
@@ -6265,7 +5550,7 @@ function ThreadGraphWorkspacePanel({
                 className: `thread-graph-right-tab inline-flex h-8 w-8 shrink-0 items-center justify-center text-xs font-medium transition ${activeTab === tab.id ? "is-active" : ""}`,
                 title: tab.label,
                 "aria-label": tab.label,
-                children: /* @__PURE__ */ jsx21(Icon, { className: "h-3.5 w-3.5" })
+                children: /* @__PURE__ */ jsx17(Icon, { className: "h-3.5 w-3.5" })
               },
               tab.id
             );
@@ -6273,8 +5558,8 @@ function ThreadGraphWorkspacePanel({
         }
       ) : null
     ] }),
-    /* @__PURE__ */ jsxs16("div", { className: "min-h-0 flex-1 overflow-hidden", children: [
-      activeTab === "workspace" ? /* @__PURE__ */ jsx21(
+    /* @__PURE__ */ jsxs13("div", { className: "min-h-0 flex-1 overflow-hidden", children: [
+      activeTab === "workspace" ? /* @__PURE__ */ jsx17(
         GraphWorkspaceExplorer,
         {
           activeView,
@@ -6288,17 +5573,17 @@ function ThreadGraphWorkspacePanel({
           ...onActiveFileChange ? { onActiveFileChange } : {}
         }
       ) : null,
-      activeTab === "graph" ? /* @__PURE__ */ jsx21("div", { className: "thread-graph-visualization-panel h-full min-h-0 p-3", children: /* @__PURE__ */ jsx21(Suspense2, { fallback: null, children: /* @__PURE__ */ jsx21(GraphVisualization, { nodes: graphNodes }) }) }) : null,
-      activeTab === "extensions" ? /* @__PURE__ */ jsx21("div", { className: "h-full min-h-0 overflow-y-auto p-3", children: /* @__PURE__ */ jsxs16("div", { className: "grid gap-3", children: [
-        /* @__PURE__ */ jsx21(WorkspaceInfoCard, { label: translate("files.pluginPanels"), children: threadPanels.length ? /* @__PURE__ */ jsx21("div", { className: "flex flex-wrap gap-2", children: threadPanels.map((panel) => /* @__PURE__ */ jsx21(
+      activeTab === "graph" ? /* @__PURE__ */ jsx17("div", { className: "thread-graph-visualization-panel h-full min-h-0 p-3", children: /* @__PURE__ */ jsx17(Suspense2, { fallback: null, children: /* @__PURE__ */ jsx17(GraphVisualization, { nodes: graphNodes }) }) }) : null,
+      activeTab === "extensions" ? /* @__PURE__ */ jsx17("div", { className: "h-full min-h-0 overflow-y-auto p-3", children: /* @__PURE__ */ jsxs13("div", { className: "grid gap-3", children: [
+        /* @__PURE__ */ jsx17(WorkspaceInfoCard, { label: translate("files.pluginPanels"), children: threadPanels.length ? /* @__PURE__ */ jsx17("div", { className: "flex flex-wrap gap-2", children: threadPanels.map((panel) => /* @__PURE__ */ jsx17(
           "span",
           {
             className: "rounded-full border border-[var(--theme-border)] px-2 py-1 text-xs text-[var(--theme-fg-soft)]",
             children: panel.label
           },
           panel.id
-        )) }) : /* @__PURE__ */ jsx21("p", { className: "text-[var(--theme-fg-muted)]", children: translate("files.noThreadPanelsAreEnabled") }) }),
-        /* @__PURE__ */ jsx21(WorkspaceInfoCard, { label: translate("files.enabledRenderers"), children: /* @__PURE__ */ jsx21("div", { className: "flex flex-wrap gap-2", children: plugins.plugins.filter((plugin) => plugin.enabled).map((plugin) => /* @__PURE__ */ jsx21(
+        )) }) : /* @__PURE__ */ jsx17("p", { className: "text-[var(--theme-fg-muted)]", children: translate("files.noThreadPanelsAreEnabled") }) }),
+        /* @__PURE__ */ jsx17(WorkspaceInfoCard, { label: translate("files.enabledRenderers"), children: /* @__PURE__ */ jsx17("div", { className: "flex flex-wrap gap-2", children: plugins.plugins.filter((plugin) => plugin.enabled).map((plugin) => /* @__PURE__ */ jsx17(
           "span",
           {
             className: "rounded-full border border-[var(--theme-border)] px-2 py-1 text-xs text-[var(--theme-fg-soft)]",
@@ -6306,22 +5591,22 @@ function ThreadGraphWorkspacePanel({
           },
           plugin.id
         )) }) }),
-        /* @__PURE__ */ jsx21(WorkspaceInfoCard, { label: translate("files.pockymoeTools"), children: /* @__PURE__ */ jsxs16("div", { className: "grid gap-2 text-[var(--theme-fg-muted)]", children: [
-          /* @__PURE__ */ jsxs16("div", { className: "flex items-start gap-2", children: [
-            /* @__PURE__ */ jsx21(Terminal, { className: "mt-0.5 h-4 w-4 shrink-0" }),
-            /* @__PURE__ */ jsx21("p", { children: translate("files.terminalStaysAvailableWhenTheTerminalPlugin") })
+        /* @__PURE__ */ jsx17(WorkspaceInfoCard, { label: translate("files.pockymoeTools"), children: /* @__PURE__ */ jsxs13("div", { className: "grid gap-2 text-[var(--theme-fg-muted)]", children: [
+          /* @__PURE__ */ jsxs13("div", { className: "flex items-start gap-2", children: [
+            /* @__PURE__ */ jsx17(Terminal, { className: "mt-0.5 h-4 w-4 shrink-0" }),
+            /* @__PURE__ */ jsx17("p", { children: translate("files.terminalStaysAvailableWhenTheTerminalPlugin") })
           ] }),
-          /* @__PURE__ */ jsxs16("div", { className: "flex items-start gap-2", children: [
-            /* @__PURE__ */ jsx21(Paperclip, { className: "mt-0.5 h-4 w-4 shrink-0" }),
-            /* @__PURE__ */ jsx21("p", { children: translate("files.composerAttachmentsSlashPanelsHooksMCPGoals") })
+          /* @__PURE__ */ jsxs13("div", { className: "flex items-start gap-2", children: [
+            /* @__PURE__ */ jsx17(Paperclip, { className: "mt-0.5 h-4 w-4 shrink-0" }),
+            /* @__PURE__ */ jsx17("p", { children: translate("files.composerAttachmentsSlashPanelsHooksMCPGoals") })
           ] }),
-          /* @__PURE__ */ jsxs16("div", { className: "flex items-start gap-2", children: [
-            /* @__PURE__ */ jsx21(Trash24, { className: "mt-0.5 h-4 w-4 shrink-0" }),
-            /* @__PURE__ */ jsx21("p", { children: translate("files.destructiveActionsStayExplicitDeleteThreadInterrupt") })
+          /* @__PURE__ */ jsxs13("div", { className: "flex items-start gap-2", children: [
+            /* @__PURE__ */ jsx17(Trash23, { className: "mt-0.5 h-4 w-4 shrink-0" }),
+            /* @__PURE__ */ jsx17("p", { children: translate("files.destructiveActionsStayExplicitDeleteThreadInterrupt") })
           ] })
         ] }) }),
-        metaContent ? /* @__PURE__ */ jsx21(WorkspaceInfoCard, { label: translate("files.threadMeta"), children: metaContent }) : null,
-        settingsContent ? /* @__PURE__ */ jsx21(WorkspaceInfoCard, { label: translate("files.settings"), children: settingsContent }) : null
+        metaContent ? /* @__PURE__ */ jsx17(WorkspaceInfoCard, { label: translate("files.threadMeta"), children: metaContent }) : null,
+        settingsContent ? /* @__PURE__ */ jsx17(WorkspaceInfoCard, { label: translate("files.settings"), children: settingsContent }) : null
       ] }) }) : null
     ] })
   ] });

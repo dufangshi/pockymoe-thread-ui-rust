@@ -339,4 +339,61 @@ describe('ComposerModelPicker', () => {
     expect(shown).not.toContain('"files"');
     expect(shown).toContain('Turn 1');
   });
+
+  describe('older models', () => {
+    const many = ['claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-haiku-4-5', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.2-luna']
+      .map((id) => option(id, id));
+    const older = () => document.querySelector<HTMLButtonElement>('.model-picker-older');
+
+    it('fold into one row at the end that opens in place', async () => {
+      await render({ model: 'claude-opus-5-5', modelOptions: many });
+      expect(rowNames()).toEqual(['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-4-5', 'gpt-6.2-sol', 'gpt-6.2-luna', 'Older models (4)']);
+      expect(older()!.getAttribute('aria-expanded')).toBe('false');
+      await click(older()!);
+      expect(older()!.getAttribute('aria-expanded')).toBe('true');
+      expect(rowNames().slice(6)).toEqual(['claude-opus-5', 'claude-opus-4-8', 'claude-sonnet-5', 'gpt-6.1-sol']);
+    });
+
+    it('are reached with the arrow keys', async () => {
+      await render({ model: 'claude-opus-5-5', modelOptions: many });
+      const at = () => document.activeElement?.textContent;
+      await act(async () => rows()[4]!.focus());
+      await key(document.activeElement!, 'ArrowDown');
+      expect(document.activeElement).toBe(older());
+      await click(older()!);
+      await key(older()!, 'ArrowDown');
+      expect(at()).toContain('claude-opus-5');
+    });
+
+    it('keep the current model in view and are all searched', async () => {
+      await render({ model: 'claude-opus-4-8', modelOptions: many });
+      expect(rowNames()).toContain('claude-opus-4-8');
+      const search = document.querySelector<HTMLInputElement>('.model-picker-search')!;
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(search, '6.1');
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      expect(rowNames()).toEqual(['gpt-6.1-sol']);
+    });
+  });
+
+  describe('permission on a phone', () => {
+    const permission = () => ({ value: 'full' as const, agent: 'claude', onChange: vi.fn() });
+
+    it('ends the sheet with the same modes and applies one', async () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+      const value = permission();
+      await render({ permission: value });
+      const modes = [...document.querySelectorAll<HTMLButtonElement>('.model-picker-permission [role=radio]')];
+      expect(modes.map((mode) => mode.querySelector('b')!.textContent)).toEqual(['Full access', 'Ask first']);
+      expect(modes.map((mode) => mode.getAttribute('aria-checked'))).toEqual(['true', 'false']);
+      await click(modes[1]!);
+      expect(value.onChange).toHaveBeenCalledExactlyOnceWith('ask');
+    });
+
+    it('is not in the desktop menu, which has its own key beside it', async () => {
+      await render({ permission: permission() });
+      expect(document.querySelector('.model-picker-permission')).toBeNull();
+    });
+  });
 });

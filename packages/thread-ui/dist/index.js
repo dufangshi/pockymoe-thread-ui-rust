@@ -7,10 +7,12 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-CW3RXTQI.js";
+} from "./chunk-73E65FSO.js";
 import {
   Button,
+  CHANGE_LETTER,
   CSS_VARIABLES_SYNTAX_THEME,
+  ChangeLetter,
   Dialog,
   DialogClose,
   DialogContent,
@@ -18,6 +20,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  FileChangesContext,
   FilePanelContext,
   GraphHtmlPreview,
   GraphWorkspaceImageLightbox,
@@ -40,6 +43,8 @@ import {
   WorkspaceFileLink,
   ZoomableImage,
   approveWorkspaceDocumentUnloadOnce,
+  buildFileChanges,
+  changePath,
   cn,
   confirmWorkspaceDocumentLeave,
   externalLinkProps,
@@ -58,11 +63,12 @@ import {
   splitPath,
   syntaxThemeFor,
   transcriptHtmlPlugins,
+  useFileChanges,
   useLongPress,
   useRevealSelectedTab,
   useTabCloseFocus,
   useTabScrollEdges
-} from "./chunk-YHD37AQI.js";
+} from "./chunk-4BN6I4IG.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -82,7 +88,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-LEROFFZZ.js";
+} from "./chunk-QBX44MDD.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -112,7 +118,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-NYIQ4RQI.js";
+} from "./chunk-FCGQQS3Z.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -42068,6 +42074,9 @@ styleInject(".request-dock {\n  --request-edge: color-mix(in srgb, #b77915 46%, 
 // src/styles/diff-words.css
 styleInject(":root {\n  --diff-word-add: light-dark(color-mix(in oklch, var(--status-success-fg, #1a7f37) 18%, transparent), color-mix(in oklch, var(--status-success-fg, #3fb950) 11%, transparent));\n  --diff-word-remove: light-dark(color-mix(in oklch, var(--status-danger-fg, #cf222e) 16%, transparent), color-mix(in oklch, var(--status-danger-fg, #f85149) 12%, transparent));\n}\n.diff-word {\n  border-radius: 2px;\n}\n.diff-word[data-side=add] {\n  background: var(--diff-word-add);\n}\n.diff-word[data-side=remove] {\n  background: var(--diff-word-remove);\n}\n");
 
+// src/styles/changes.css
+styleInject('.change-letter {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n  font: 600 10.5px/1 var(--font-mono, ui-monospace, monospace);\n}\n.change-letter[data-change=added],\n.change-letter[data-change=untracked] {\n  background: var(--status-success-bg);\n  color: var(--status-success-fg);\n}\n.change-letter[data-change=modified],\n.change-letter[data-change=typeChanged] {\n  background: var(--status-warning-bg);\n  color: var(--status-warning-fg);\n}\n.change-letter[data-change=deleted],\n.change-letter[data-change=conflicted] {\n  background: var(--status-danger-bg);\n  color: var(--status-danger-fg);\n}\n.change-letter[data-change=renamed],\n.change-letter[data-change=copied] {\n  background: var(--status-info-bg, var(--theme-surface-strong));\n  color: var(--status-info-fg, var(--theme-fg-soft));\n}\n:root[data-theme-preset=terminal] .change-letter {\n  border-radius: 0;\n}\n.change-dot {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 16px;\n}\n.change-dot::before {\n  content: "";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--status-warning-fg);\n}\n.workspace-node-change {\n  flex: none;\n  margin-inline: 4px 8px;\n}\n@media (hover: none), (max-width: 639px) {\n  .workspace-node-change {\n    margin-right: 0;\n  }\n}\n');
+
 // src/styles/request-animations.css
 styleInject(".request-spin {\n  animation: request-spin 1s linear infinite;\n}\n.request-pulse {\n  animation: request-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n@keyframes request-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes request-pulse {\n  50% {\n    opacity: .5;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .request-spin,\n  .request-pulse,\n  .workbench-thread-picker-popover .is-spinning {\n    animation: none;\n  }\n}\n");
 export {
@@ -42076,7 +42085,9 @@ export {
   AppShellNavContext,
   AppShellNavigationMenu,
   AppShellSettingsDialog,
+  CHANGE_LETTER,
   CSS_VARIABLES_SYNTAX_THEME,
+  ChangeLetter,
   ConfirmDialog,
   ConversationSearchExcerpt,
   ConversationSearchScopePicker,
@@ -42090,6 +42101,7 @@ export {
   DialogTitle,
   ErrorMark,
   ExportTranscriptDialog,
+  FileChangesContext,
   GraphChatThreadChatPanel,
   GraphHtmlPreview,
   I18nProvider,
@@ -42150,6 +42162,8 @@ export {
   agentMonogram,
   approveWorkspaceDocumentUnloadOnce,
   buildComposerAttachmentDrafts,
+  buildFileChanges,
+  changePath,
   clearThreadReadingState,
   clipQuote,
   closeFilesPatch,
@@ -42233,6 +42247,7 @@ export {
   useAppShellNav,
   useCopy,
   useDevicePlugins,
+  useFileChanges,
   useI18n,
   useLongPress,
   useMenuKeyboard,

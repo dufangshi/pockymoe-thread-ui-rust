@@ -249,6 +249,7 @@ export { TurnNotificationButton } from './components/timeline/TurnNotificationBu
 import './styles/notifications.css';
 import './styles/requests.css';
 import './styles/diff-words.css';
+import './styles/changes.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 
 export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } from './components/RecoverableImage';
@@ -264,3 +265,9 @@ export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/qu
 export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';
 
 export { diffTokenColor, diffWordMarks, markTokens, type DiffLineSide, type MarkedToken, type WordRange } from './components/diff/wordMarks';
+
+export { ChangeLetter } from './components/changes/ChangeLetter';
+export {
+  buildFileChanges, CHANGE_LETTER, changePath, FileChangesContext, useFileChanges,
+  type FileChange, type FileChanges, type FileChangesSource,
+} from './components/changes/fileChanges';

@@ -1,5 +1,6 @@
 import {
   Button,
+  ChangeLetter,
   Dialog,
   DialogClose,
   DialogContent,
@@ -24,6 +25,7 @@ import {
   ZoomableImage,
   ancestorDirectoryPaths,
   buildMoleculePreviewSnapshot,
+  changePath,
   cn,
   collectAncestorPaths,
   collectArtifacts,
@@ -47,20 +49,21 @@ import {
   relativeWorkspacePath,
   settleSave,
   syntaxThemeFor,
+  useFileChanges,
   useFilePanel,
   useRevealSelectedTab,
   useTabCloseFocus,
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-YHD37AQI.js";
+} from "./chunk-4BN6I4IG.js";
 import {
   ConfirmDialog,
   CopyButton,
   confirmAsync,
   copyText,
   matchesModKey
-} from "./chunk-LEROFFZZ.js";
+} from "./chunk-QBX44MDD.js";
 import {
   ErrorMark,
   Select,
@@ -72,7 +75,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-NYIQ4RQI.js";
+} from "./chunk-FCGQQS3Z.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
@@ -1628,8 +1631,9 @@ function matchWorkspaceExplorerNode(node, rawQuery) {
 }
 
 // src/components/graph-workspace/explorer/workspaceExplorerProjection.ts
+var isGitStore = (node) => node.name === ".git";
 function sortedChildIds(model, childIds) {
-  return [...childIds].sort((leftId, rightId) => {
+  return childIds.filter((id) => !isGitStore(model.nodes.get(id) ?? { name: "" })).sort((leftId, rightId) => {
     const left = model.nodes.get(leftId);
     const right = model.nodes.get(rightId);
     if (!left || !right) {
@@ -1651,7 +1655,9 @@ function projectWorkspaceExplorerRows(model, expandedPaths, options = {}) {
   const includedIds = /* @__PURE__ */ new Set();
   const query = options.filterQuery?.trim() ?? "";
   if (query) {
+    const inGitStore = (node) => /(?:^|\/)\.git(?:\/|$)/.test(node.path);
     for (const node of model.nodes.values()) {
+      if (inGitStore(node)) continue;
       const match = matchWorkspaceExplorerNode(node, query);
       if (!match) {
         continue;
@@ -1666,7 +1672,7 @@ function projectWorkspaceExplorerRows(model, expandedPaths, options = {}) {
   }
   const filtering = Boolean(query && options.filterMode === "filter");
   const hasUnresolvedDirectories = [...model.nodes.values()].some(
-    (node) => node.kind === "directory" && node.childrenState !== "resolved"
+    (node) => !isGitStore(node) && node.kind === "directory" && node.childrenState !== "resolved"
   );
   const visit = (nodeId, depth, posInSet, setSize) => {
     const node = model.nodes.get(nodeId);
@@ -2315,6 +2321,8 @@ function WorkspaceExplorerRow({
   focused,
   loading,
   error,
+  change,
+  changesInside = 0,
   rowRef,
   onFocus,
   onKeyDown,
@@ -2340,12 +2348,13 @@ function WorkspaceExplorerRow({
   const expanded = Boolean(row.expanded);
   const paddingLeft = `${row.depth * 0.5 + 0.5}rem`;
   const displayName = row.compactPathSegments?.join("/") ?? node.name;
+  const changeLabel = change ? translate(`files.change.${change}`) : changesInside ? translate("files.changesInside", { count: changesInside }) : "";
   return /* @__PURE__ */ jsxs3(
     "div",
     {
       ref: rowRef,
       role: "treeitem",
-      "aria-label": displayName,
+      "aria-label": changeLabel ? `${displayName}, ${changeLabel}` : displayName,
       "aria-level": row.depth + 1,
       "aria-posinset": row.posInSet,
       "aria-setsize": row.setSize,
@@ -2435,6 +2444,7 @@ ${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */
             retryLabel: translate("files.retryLoading", { value1: node.name })
           }
         ) : null,
+        change ? /* @__PURE__ */ jsx4("span", { className: "workspace-node-change", title: changeLabel, children: /* @__PURE__ */ jsx4(ChangeLetter, { change }) }) : changesInside ? /* @__PURE__ */ jsx4("span", { className: "workspace-node-change change-dot", title: changeLabel, "aria-hidden": "true" }) : null,
         !linkedDirectory && node.path ? /* @__PURE__ */ jsx4(
           WorkspaceNodeActions,
           {
@@ -2455,6 +2465,7 @@ ${translate("files.linkedFilesAreReadOnlyPreviews")}`, children: /* @__PURE__ */
 import { jsx as jsx5 } from "react/jsx-runtime";
 function WorkspaceExplorerTree({
   tree,
+  rootPath,
   expandedPaths,
   filterMode = "filter",
   filterQuery = "",
@@ -2489,6 +2500,7 @@ function WorkspaceExplorerTree({
     [compactFolders, expandedPaths, filterMode, filterQuery, model]
   );
   const { rows } = projection;
+  const changes = useFileChanges();
   const [focusedId, setFocusedId] = useState6(
     () => selectedNodeId ?? rows[0]?.id ?? null
   );
@@ -2694,6 +2706,7 @@ function WorkspaceExplorerTree({
             if (!row) {
               return null;
             }
+            const changed = changes && rootPath && row.node.path ? changePath(row.node.path, rootPath) : null;
             return /* @__PURE__ */ jsx5(
               "div",
               {
@@ -2715,6 +2728,8 @@ function WorkspaceExplorerTree({
                     focused: focusedId === row.id,
                     loading: loadingPaths.has(row.node.path),
                     ...directoryErrors?.get(row.node.path) ? { error: directoryErrors.get(row.node.path) } : {},
+                    change: changed && row.node.kind !== "directory" ? changes.files.get(changed) : void 0,
+                    changesInside: changed && row.node.kind === "directory" ? changes.folders.get(changed) ?? 0 : 0,
                     rowRef: (element) => {
                       if (element) {
                         rowElementsRef.current.set(row.id, element);
@@ -2788,6 +2803,7 @@ function WorkspaceExplorerPanel({
   selectedNodeId,
   revealRequestKey,
   tree,
+  rootPath,
   rootError
 }) {
   useI18n();
@@ -2795,7 +2811,7 @@ function WorkspaceExplorerPanel({
   const visibleTree = useMemo4(
     () => ({
       ...tree,
-      children: tree.children.filter((node) => node.path !== "live")
+      children: tree.children.filter((node) => node.path !== "live" && !isGitStore(node))
     }),
     [tree]
   );
@@ -3047,6 +3063,7 @@ function WorkspaceExplorerPanel({
       WorkspaceExplorerTree,
       {
         tree: visibleTree,
+        rootPath,
         expandedPaths,
         filterMode,
         filterQuery,
@@ -4428,7 +4445,7 @@ function WorkspaceFileTabs({
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
 import { Fragment as Fragment5, jsx as jsx18, jsxs as jsxs13 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-HP2BBJOC.js")
+  () => import("./GraphWorkspaceMonacoEditor-OQ3HWMGO.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -4557,7 +4574,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-NOOMCOBU.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-YLAG2FVV.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -5169,7 +5186,7 @@ function GraphWorkspacePreviewPane({
       "data-preview-target-kind": selectedTarget?.kind ?? "none",
       children: [
         !mobileNavigation && selectedTarget?.kind !== "workspace-file" ? /* @__PURE__ */ jsxs13("div", { className: "thread-graph-viewer-header flex h-9 shrink-0 items-center justify-between gap-2 border-b px-2.5", children: [
-          /* @__PURE__ */ jsx18("span", { className: "min-w-0 truncate text-xs font-medium text-[var(--theme-fg)]", children: title ?? translate("files.preview_f1fbb2") }),
+          /* @__PURE__ */ jsx18("span", { className: "min-w-0 truncate text-xs font-medium text-[var(--theme-fg)]", children: title ?? translate("files.editor") }),
           viewerPaneToggle
         ] }) : null,
         fileTabs.length === 0 && (selectedTarget || mobileNavigation) && /* @__PURE__ */ jsxs13("div", { className: "workspace-file-toolbar flex min-h-9 shrink-0 items-center justify-between border-b px-1", children: [
@@ -5842,6 +5859,7 @@ function GraphWorkspaceExplorer({
       selectedNodeId: activeNode?.id ?? null,
       revealRequestKey: focusPathRequest?.requestId,
       tree,
+      rootPath: detail.workspace.absPath,
       liveNodes
     }
   );
@@ -5975,7 +5993,7 @@ function GraphWorkspaceExplorer({
 
 // src/components/ThreadGraphWorkspacePanel.tsx
 import { jsx as jsx21, jsxs as jsxs16 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-D3UAU3CW.js").then((module) => ({ default: module.GraphVisualization })));
+var GraphVisualization = lazy2(() => import("./GraphVisualization-7P2YOBLH.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,

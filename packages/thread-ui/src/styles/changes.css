@@ -1,0 +1,50 @@
+/* A changed file's letter (Git panel, diff headings, file tree) and the dot of a
+   folder with changes inside. */
+.change-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--theme-surface-strong);
+  color: var(--theme-fg-soft);
+  font: 600 10.5px/1 var(--font-mono, ui-monospace, monospace);
+}
+
+.change-letter[data-change='added'],
+.change-letter[data-change='untracked'] {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.change-letter[data-change='modified'],
+.change-letter[data-change='typeChanged'] {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+}
+
+.change-letter[data-change='deleted'],
+.change-letter[data-change='conflicted'] {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+}
+
+.change-letter[data-change='renamed'],
+.change-letter[data-change='copied'] {
+  background: var(--status-info-bg, var(--theme-surface-strong));
+  color: var(--status-info-fg, var(--theme-fg-soft));
+}
+
+:root[data-theme-preset='terminal'] .change-letter { border-radius: 0; }
+
+/* As wide as a letter, so letters and dots share one column. */
+.change-dot { display: grid; place-items: center; flex: none; width: 16px; height: 16px; }
+.change-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--status-warning-fg); }
+
+/* In the file tree: at the row's end, giving way to the row's ⋯ while that shows. */
+.workspace-node-change { flex: none; margin-inline: 4px 8px; }
+@media (hover: hover) and (min-width: 640px) {
+  .thread-graph-tree-row:is(:hover, :focus-visible, :has(:focus-visible), :has([aria-expanded='true'])) > .workspace-node-change { opacity: 0; }
+}
+@media (hover: none), (max-width: 639px) { .workspace-node-change { margin-right: 0; } }

@@ -5,6 +5,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { WorkspaceTreeNode } from '../workspaceTree';
+import { buildFileChanges, FileChangesContext } from '../../changes/fileChanges';
 import { WorkspaceExplorerTree } from './WorkspaceExplorerTree';
 
 const { scrollToIndex } = vi.hoisted(() => ({ scrollToIndex: vi.fn() }));
@@ -127,6 +128,33 @@ describe('WorkspaceExplorerTree', () => {
     const icons = [...(host?.querySelectorAll('[role="treeitem"] svg.workspace-node-icon') ?? [])]
       .map((icon) => icon.getAttribute('data-icon'));
     expect(icons.slice(1)).toEqual(['folder', 'folder-open', 'code', 'file']);
+  });
+
+  it("marks changed files with Git's letter and their folders with a dot, both said in the row's name", () => {
+    const changes = buildFileChanges('/repo', [{ path: 'pkg/src/index.ts', change: 'modified' }, { path: 'elsewhere.ts', change: 'added' }]);
+    const render = (source: typeof changes | null) => act(() => root?.render(
+      <FileChangesContext.Provider value={{ subscribe: () => () => undefined, get: () => source }}>
+        <WorkspaceExplorerTree
+          tree={tree}
+          rootPath="/repo/pkg"
+          expandedPaths={new Set(['src'])}
+          loadingPaths={new Set()}
+          selectedNodeId={null}
+          scrollerRef={createRef<HTMLDivElement>()}
+          onSelect={() => undefined}
+          onToggle={() => undefined}
+          virtualize={false}
+        />
+      </FileChangesContext.Provider>,
+    ));
+    render(changes);
+    const names = () => [...(host?.querySelectorAll('[role="treeitem"]') ?? [])].map((row) => row.getAttribute('aria-label'));
+    expect(names()).toEqual(['workspace', 'src, 1 changed file inside', 'index.ts, modified', 'README.md']);
+    expect(host?.querySelector('.change-letter')?.textContent).toBe('M');
+    expect(host?.querySelectorAll('.change-dot')).toHaveLength(1);
+    render(null);
+    expect(names()).toEqual(['workspace', 'src', 'index.ts', 'README.md']);
+    expect(host?.querySelector('.change-letter, .change-dot')).toBeNull();
   });
 
   it('supports VS Code-style focus, expand, collapse, and activation keys', () => {

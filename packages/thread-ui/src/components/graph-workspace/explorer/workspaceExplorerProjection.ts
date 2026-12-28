@@ -4,8 +4,11 @@ import type {
   WorkspaceExplorerProjection,
 } from './workspaceExplorerTypes';
 
+/** Git's own store: never part of the reader's files, whatever lists the folder. */
+export const isGitStore = (node: { name: string }) => node.name === '.git';
+
 function sortedChildIds(model: WorkspaceExplorerModel, childIds: string[]) {
-  return [...childIds].sort((leftId, rightId) => {
+  return childIds.filter((id) => !isGitStore(model.nodes.get(id) ?? { name: '' })).sort((leftId, rightId) => {
     const left = model.nodes.get(leftId);
     const right = model.nodes.get(rightId);
     if (!left || !right) {
@@ -40,7 +43,9 @@ export function projectWorkspaceExplorerRows(
   const query = options.filterQuery?.trim() ?? '';
 
   if (query) {
+    const inGitStore = (node: { path: string }) => /(?:^|\/)\.git(?:\/|$)/.test(node.path);
     for (const node of model.nodes.values()) {
+      if (inGitStore(node)) continue;
       const match = matchWorkspaceExplorerNode(node, query);
       if (!match) {
         continue;
@@ -58,7 +63,7 @@ export function projectWorkspaceExplorerRows(
 
   const filtering = Boolean(query && options.filterMode === 'filter');
   const hasUnresolvedDirectories = [...model.nodes.values()].some(
-    (node) => node.kind === 'directory' && node.childrenState !== 'resolved',
+    (node) => !isGitStore(node) && node.kind === 'directory' && node.childrenState !== 'resolved',
   );
 
   const visit = (

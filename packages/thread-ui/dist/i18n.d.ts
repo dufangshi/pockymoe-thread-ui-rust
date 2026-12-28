@@ -4653,7 +4653,20 @@ declare const en: {
     readonly "files.editFile": "Edit file";
     readonly "files.showExplorer": "Show Explorer";
     readonly "files.hideEditor": "Hide Editor";
-    readonly "files.preview_f1fbb2": "Preview";
+    readonly "files.editor": "Editor";
+    readonly "files.change.untracked": "new, untracked";
+    readonly "files.change.added": "added";
+    readonly "files.change.modified": "modified";
+    readonly "files.change.deleted": "deleted";
+    readonly "files.change.renamed": "renamed";
+    readonly "files.change.copied": "copied";
+    readonly "files.change.conflicted": "conflicted";
+    readonly "files.change.typeChanged": "type changed";
+    readonly "files.change.changed": "changed";
+    readonly "files.changesInside": {
+        readonly one: "{{count}} changed file inside";
+        readonly other: "{{count}} changed files inside";
+    };
     readonly "files.pickALiveMoleculeWorkspaceFileArtifact": "Choose a file to view.";
     readonly "files.loadingFilePreview": "Loading file preview...";
     readonly "files.pyMOLStylePDBCIF": "PyMOL-style (PDB/CIF)";
@@ -15616,7 +15629,20 @@ declare const zhCN: {
     "files.editFile": "编辑文件";
     "files.showExplorer": "显示文件浏览器";
     "files.hideEditor": "隐藏编辑器";
-    "files.preview_f1fbb2": "预览";
+    "files.editor": "编辑器";
+    "files.change.untracked": "新文件，未跟踪";
+    "files.change.added": "已新增";
+    "files.change.modified": "已修改";
+    "files.change.deleted": "已删除";
+    "files.change.renamed": "已重命名";
+    "files.change.copied": "已复制";
+    "files.change.conflicted": "有冲突";
+    "files.change.typeChanged": "类型已变";
+    "files.change.changed": "已改动";
+    "files.changesInside": {
+        readonly one: "里面有 {{count}} 个文件改动";
+        readonly other: "里面有 {{count}} 个文件改动";
+    };
     "files.pickALiveMoleculeWorkspaceFileArtifact": "选择一个文件查看。";
     "files.loadingFilePreview": "正在加载文件预览…";
     "files.pyMOLStylePDBCIF": "PyMOL 风格（PDB/CIF）";
@@ -23736,7 +23762,20 @@ declare const resources: {
         readonly "files.editFile": "Edit file";
         readonly "files.showExplorer": "Show Explorer";
         readonly "files.hideEditor": "Hide Editor";
-        readonly "files.preview_f1fbb2": "Preview";
+        readonly "files.editor": "Editor";
+        readonly "files.change.untracked": "new, untracked";
+        readonly "files.change.added": "added";
+        readonly "files.change.modified": "modified";
+        readonly "files.change.deleted": "deleted";
+        readonly "files.change.renamed": "renamed";
+        readonly "files.change.copied": "copied";
+        readonly "files.change.conflicted": "conflicted";
+        readonly "files.change.typeChanged": "type changed";
+        readonly "files.change.changed": "changed";
+        readonly "files.changesInside": {
+            readonly one: "{{count}} changed file inside";
+            readonly other: "{{count}} changed files inside";
+        };
         readonly "files.pickALiveMoleculeWorkspaceFileArtifact": "Choose a file to view.";
         readonly "files.loadingFilePreview": "Loading file preview...";
         readonly "files.pyMOLStylePDBCIF": "PyMOL-style (PDB/CIF)";
@@ -34698,7 +34737,20 @@ declare const resources: {
         "files.editFile": "编辑文件";
         "files.showExplorer": "显示文件浏览器";
         "files.hideEditor": "隐藏编辑器";
-        "files.preview_f1fbb2": "预览";
+        "files.editor": "编辑器";
+        "files.change.untracked": "新文件，未跟踪";
+        "files.change.added": "已新增";
+        "files.change.modified": "已修改";
+        "files.change.deleted": "已删除";
+        "files.change.renamed": "已重命名";
+        "files.change.copied": "已复制";
+        "files.change.conflicted": "有冲突";
+        "files.change.typeChanged": "类型已变";
+        "files.change.changed": "已改动";
+        "files.changesInside": {
+            readonly one: "里面有 {{count}} 个文件改动";
+            readonly other: "里面有 {{count}} 个文件改动";
+        };
         "files.pickALiveMoleculeWorkspaceFileArtifact": "选择一个文件查看。";
         "files.loadingFilePreview": "正在加载文件预览…";
         "files.pyMOLStylePDBCIF": "PyMOL 风格（PDB/CIF）";

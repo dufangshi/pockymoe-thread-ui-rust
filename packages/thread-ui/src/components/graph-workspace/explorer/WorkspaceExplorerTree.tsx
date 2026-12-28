@@ -15,10 +15,12 @@ import { createWorkspaceExplorerModel } from './workspaceExplorerModel';
 import { projectWorkspaceExplorerRows } from './workspaceExplorerProjection';
 import { workspaceExplorerCommandForKey } from './workspaceExplorerCommands';
 import { WorkspaceExplorerRow } from './WorkspaceExplorerRow';
+import { changePath, useFileChanges } from '../../changes/fileChanges';
 import type { WorkspaceNodeActionProps } from './WorkspaceNodeActions';
 
 export function WorkspaceExplorerTree({
   tree,
+  rootPath,
   expandedPaths,
   filterMode = 'filter',
   filterQuery = '',
@@ -43,6 +45,8 @@ export function WorkspaceExplorerTree({
   virtualize = true,
 }: {
   tree: WorkspaceTreeNode;
+  /** The listed folder's own path on the device, to match its files with Git's. */
+  rootPath?: string | undefined;
   expandedPaths: ReadonlySet<string>;
   filterMode?: 'highlight' | 'filter';
   filterQuery?: string;
@@ -78,6 +82,7 @@ export function WorkspaceExplorerTree({
     [compactFolders, expandedPaths, filterMode, filterQuery, model],
   );
   const { rows } = projection;
+  const changes = useFileChanges();
   const [focusedId, setFocusedId] = useState<string | null>(
     () => selectedNodeId ?? rows[0]?.id ?? null,
   );
@@ -309,6 +314,7 @@ export function WorkspaceExplorerTree({
           if (!row) {
             return null;
           }
+          const changed = changes && rootPath && row.node.path ? changePath(row.node.path, rootPath) : null;
           return (
             <div
               key={rendered.key}
@@ -335,6 +341,8 @@ export function WorkspaceExplorerTree({
                 {...(directoryErrors?.get(row.node.path)
                   ? { error: directoryErrors.get(row.node.path)! }
                   : {})}
+                change={changed && row.node.kind !== 'directory' ? changes!.files.get(changed) : undefined}
+                changesInside={changed && row.node.kind === 'directory' ? changes!.folders.get(changed) ?? 0 : 0}
                 rowRef={(element) => {
                   if (element) {
                     rowElementsRef.current.set(row.id, element);

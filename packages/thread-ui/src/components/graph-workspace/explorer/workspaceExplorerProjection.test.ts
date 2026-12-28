@@ -22,6 +22,21 @@ function node(
 }
 
 describe('projectWorkspaceExplorerRows', () => {
+  it("leaves out Git's own store, listed or searched, folder or worktree file", () => {
+    const unread = { ...node('.git', 'directory'), childrenLoaded: false, hasChildren: true };
+    const model = createWorkspaceExplorerModel(node('', 'directory', [
+      unread, node('.gitignore', 'file'), node('lib', 'directory', [node('lib/.git', 'file'), node('lib/git.ts', 'file')]),
+    ]));
+    const listed = projectWorkspaceExplorerRows(model, new Set(['lib']));
+    expect(listed.rows.map((row) => row.node.path)).toEqual(['', 'lib', 'lib/git.ts', '.gitignore']);
+    expect(listed.rows[1]).toMatchObject({ posInSet: 1, setSize: 2 });
+    // It is left out on purpose, so a search over the rest is complete.
+    expect(listed.hasUnresolvedDirectories).toBe(false);
+    const found = projectWorkspaceExplorerRows(model, new Set(), { filterQuery: 'git', filterMode: 'filter' });
+    expect(found.rows.map((row) => row.node.path)).toEqual(['', 'lib', 'lib/git.ts', '.gitignore']);
+    expect(found.matchCount).toBe(2);
+  });
+
   it('flattens expanded nodes with directory-first sorting and ARIA positions', () => {
     const model = createWorkspaceExplorerModel(
       node('', 'directory', [

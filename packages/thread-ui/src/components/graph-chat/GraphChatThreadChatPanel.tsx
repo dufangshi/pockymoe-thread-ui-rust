@@ -28,7 +28,8 @@ import {
 } from '../ThreadTimeline';
 import { TranscriptAgentProvider, transcriptAgentFor } from './TranscriptAgent';
 import { ThreadRelationBar } from './ThreadRelationBar';
-import { QuoteScopeContext, quoteHasSource, type QuoteAnnotation, type QuoteScope } from '../quotes/QuoteScope';
+import { QuoteScopeContext, quoteHasSource, type InsertQuoteOptions, type QuoteAnnotation, type QuoteScope } from '../quotes/QuoteScope';
+import { QuoteNotes, revealNote } from '../quotes/quoteNotes';
 import { QuoteSelectionPill } from '../quotes/QuoteSelectionPill';
 import { QuoteFallbackCard, QuoteMark } from '../quotes/QuoteReveal';
 import type { PromptQuote } from '../composer/promptQuotes';
@@ -391,7 +392,8 @@ export function GraphChatThreadChatPanel({
   // it came from (the timeline opens its turn and lands on the message, then the
   // passage is marked there), or shows its card when that message is not here.
   type Reveal = { quote: PromptQuote; n: number | string; from: HTMLElement | null; annotation?: QuoteAnnotation | undefined };
-  const quoteSink = useRef<((quote: PromptQuote) => void) | null>(null);
+  const quoteSink = useRef<((quote: PromptQuote, options?: InsertQuoteOptions) => void) | null>(null);
+  const [quoteNotes] = useState(() => new QuoteNotes());
   const [quoteTarget, setQuoteTarget] = useState<NonNullable<ThreadTimelineProps['searchTarget']> | null>(null);
   const [quoteMark, setQuoteMark] = useState<(Reveal & { message: HTMLElement; key: number }) | null>(null);
   const [quoteCard, setQuoteCard] = useState<(Reveal & { from: HTMLElement; missing: boolean; key: number }) | null>(null);
@@ -405,6 +407,9 @@ export function GraphChatThreadChatPanel({
   const quickAsk = useRef(adapter.quickAsk);
   quickAsk.current = adapter.quickAsk;
   const offersQuickAsk = Boolean(adapter.quickAsk);
+  const revealFileQuote = useRef(adapter.revealFileQuote);
+  revealFileQuote.current = adapter.revealFileQuote;
+  const quoteMenu = adapter.quoteMenu;
   const quoteScope = useMemo<QuoteScope>(() => {
     const card = (reveal: Reveal, missing: boolean) => {
       setQuoteMark(null);
@@ -412,12 +417,23 @@ export function GraphChatThreadChatPanel({
       if (from) setQuoteCard({ ...reveal, from, missing, key: Date.now() });
     };
     return {
-      connect: (insert) => { quoteSink.current = insert; return () => { if (quoteSink.current === insert) quoteSink.current = null; }; },
-      insert: (quote) => { if (!quoteSink.current) return false; quoteSink.current(quote); return true; },
+      connect: (insert) => {
+        quoteSink.current = insert;
+        quoteNotes.connect(true);
+        return () => { if (quoteSink.current === insert) { quoteSink.current = null; quoteNotes.connect(false); } };
+      },
+      insert: (quote, options) => { if (!quoteSink.current) return false; quoteSink.current(quote, options); return true; },
+      notes: quoteNotes,
+      ...(quoteMenu ? { menu: quoteMenu } : {}),
       reveal: (quote, n, from, annotation) => {
         const reveal = { quote, n, from, annotation };
         setQuoteCard(null);
-        if (!quoteHasSource(quote)) { card(reveal, false); return; }
+        if (!quoteHasSource(quote)) {
+          // Under its line in a diff that is open, else where the host shows those lines.
+          if (annotation?.id && (revealNote(annotation.id) || revealFileQuote.current?.(quote))) { setQuoteMark(null); return; }
+          card(reveal, false);
+          return;
+        }
         const turnId = quote.turnId!, itemId = quote.itemId!;
         const land = () => setQuoteTarget({
           turnId, itemId, key: Date.now(),
@@ -438,7 +454,7 @@ export function GraphChatThreadChatPanel({
       ...(offersSideChat ? { onAskInSideChat: (quote) => askInSideChat.current?.(quote) } : {}),
       ...(offersQuickAsk ? { onQuickAsk: (quote) => quickAsk.current?.(quote) } : {}),
     };
-  }, [revealTurn, offersSideChat, offersQuickAsk]);
+  }, [revealTurn, offersSideChat, offersQuickAsk, quoteNotes, quoteMenu]);
   useEffect(() => { adapter.onQuoteScope?.(quoteScope); return () => adapter.onQuoteScope?.(null); }, [adapter.onQuoteScope, quoteScope]);
   // The newer of a search hit from the host and a quote's source.
   const hostSearchTarget = timelineProps?.searchTarget;

@@ -22,6 +22,8 @@ export interface PromptQuote {
   path?: string;
   startLine?: number;
   endLine?: number;
+  /** The lines are removed ones, numbered as in the file before the change. */
+  side?: 'old';
   comment?: string;
   /** The turn's number as the conversation shows it, when known. */
   turn: number | null;
@@ -71,7 +73,7 @@ export function composeQuotedPrompt(body: string, quotes: Map<string, PromptQuot
     const attributes = [
       `id="${index + 1}"`,
       `from="${quote.from}"`,
-      ...(quote.path ? [`path="${escapeAttribute(quote.path)}"`, `start="${quote.startLine ?? 1}"`, `end="${quote.endLine ?? quote.startLine ?? 1}"`] : []),
+      ...(quote.path ? [`path="${escapeAttribute(quote.path)}"`, `start="${quote.startLine ?? 1}"`, `end="${quote.endLine ?? quote.startLine ?? 1}"`, ...(quote.side ? [`side="${quote.side}"`] : [])] : []),
       ...(quote.comment ? [`comment="${escapeAttribute(quote.comment.replace(/\n/g, '&#10;'))}"`] : []),
       ...(quote.turn ? [`turn="${quote.turn}"`] : []),
       ...(quote.turnId && quote.itemId ? [`ref="${escapeAttribute(`${quote.turnId}/${quote.itemId}`)}"`] : []),
@@ -96,7 +98,7 @@ export function parseQuotedPrompt(text: string): { quotes: Map<number, PromptQuo
     const turn = Number(attributes.get('turn'));
     quotes.set(id, {
       text: unescapeBody(match[2]!),
-      ...(attributes.has('path') ? { path: attributes.get('path')!, startLine: Number(attributes.get('start')), endLine: Number(attributes.get('end')) } : {}),
+      ...(attributes.has('path') ? { path: attributes.get('path')!, startLine: Number(attributes.get('start')), endLine: Number(attributes.get('end')), ...(attributes.get('side') === 'old' ? { side: 'old' as const } : {}) } : {}),
       ...(attributes.has('comment') ? { comment: attributes.get('comment')!.replace(/&#10;/g, '\n') } : {}),
       from: attributes.get('from') === 'user' ? 'user' : 'assistant',
       turn: Number.isInteger(turn) && turn > 0 ? turn : null,

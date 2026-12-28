@@ -7,6 +7,7 @@ import {
   KeyboardEvent,
   useCallback,
   useEffect,
+  useLayoutEffect,
   type ReactNode,
   type SetStateAction,
   useMemo,
@@ -64,6 +65,7 @@ import {
   resolveModelSupportsImages,
   tokenizePrompt,
   type ComposerAttachmentDraft,
+  type ComposerDraft,
   type ComposerSendShortcut,
 } from './composer/composerUtils';
 export type { ComposerSendShortcut } from './composer/composerUtils';
@@ -742,13 +744,17 @@ export function ThreadComposer({
   // prompt (at the end when it never had it), folded or not, focused or not.
   // With a keyboard the caret follows it; a phone keeps its keyboard down, so
   // more passages can be picked first.
-  useQuoteSink((quote) => {
+  // Several can arrive at once (sent here from another thread): each adds to the last.
+  const quotedDraftRef = useRef<ComposerDraft | null>(null);
+  useLayoutEffect(() => { quotedDraftRef.current = null; });
+  useQuoteSink((quote, options) => {
     if (isShellView) return;
     const clientId = `quote-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    const next = buildQuoteInsertionDraft({ prompt, attachments }, quote, clientId, selectionSnapshotRef.current);
+    const next = buildQuoteInsertionDraft(quotedDraftRef.current ?? { prompt, attachments }, quote, clientId, selectionSnapshotRef.current);
+    quotedDraftRef.current = next.draft;
     selectionSnapshotRef.current = { start: next.caret, end: next.caret };
     updateDraft(() => next.draft);
-    if (!(window.matchMedia?.('(pointer: coarse)').matches ?? false)) {
+    if (!options?.keepFocus && !(window.matchMedia?.('(pointer: coarse)').matches ?? false)) {
       pendingSelectionRef.current = selectionSnapshotRef.current;
       promptRef.current?.focus({ preventScroll: true });
     }

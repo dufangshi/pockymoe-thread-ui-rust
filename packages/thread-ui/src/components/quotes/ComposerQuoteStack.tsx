@@ -5,7 +5,8 @@ import { FloatingCard } from '../attachments/AttachmentTile';
 import type { ComposerQuoteDraft } from '../composer/composerUtils';
 import { confirmAsync } from '../menu/confirmAsync';
 import { QuoteCommentEditor } from './QuoteCommentEditor';
-import { quoteExcerpt } from './QuoteScope';
+import type { QuoteNote } from './quoteNotes';
+import { quoteExcerpt, type QuoteMenu } from './QuoteScope';
 
 const HOVER_OPEN_MS = 180;
 const HOVER_CLOSE_MS = 260;
@@ -17,8 +18,11 @@ const HOVER_CLOSE_MS = 260;
  * composer: each quote numbered with a one-line excerpt that goes to it in the
  * conversation, ✏️ for its comment and 🗑 to remove it.
  */
-export function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onComment, onRemove, onClearAll }: {
+export function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onReveal, onComment, onRemove, onClearAll }: {
   quotes: ComposerQuoteDraft[];
+  /** The same quotes as the host's ⋯ menu takes them. */
+  notes?: readonly QuoteNote[];
+  menu?: QuoteMenu | undefined;
   /** A quote that just arrived: the chip lights up for a moment. */
   arrivedClientId?: string | null;
   onReveal: (item: ComposerQuoteDraft, from: HTMLElement) => void;
@@ -101,6 +105,7 @@ export function ComposerQuoteStack({ quotes, arrivedClientId, onReveal, onCommen
                         onClick={() => onRemove(item.clientId)}>
                         <Trash2 aria-hidden="true" />
                       </button>
+                      {menu && chip.current ? menu({ notes: notes.filter((note) => note.id === item.clientId), ...(notes.length > 1 ? { all: notes } : {}), anchor: chip.current, onAct: close }) : null}
                     </div>
                     {editing === item.clientId ? (
                       <QuoteCommentEditor comment={comment ?? ''} autoFocus

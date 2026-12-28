@@ -1,5 +1,6 @@
+import type { PromptQuote } from './components/composer/promptQuotes';
 import type { FileChangesLink } from './components/changes/fileChanges';
-import type { QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+import type { QuoteMenu, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 import type {
   ShellEventEnvelope,
   ShellSessionDto,
@@ -240,6 +241,10 @@ export interface ThreadDetailUiAdapter {
    * quote from it can be shown where it was. Without it such a quote shows its card.
    */
   revealTurn?: (turnId: string) => Promise<void> | void;
+  /** The ⋯ menu of annotations not sent yet. */
+  quoteMenu?: QuoteMenu;
+  /** Shows the lines a file quote is about in a panel of the host; false when it cannot. */
+  revealFileQuote?: (quote: PromptQuote) => boolean;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
   forkTurn?: (turnId: string) => Promise<void>;

@@ -261,7 +261,10 @@ import './styles/request-animations.css';
 
 export type { PromptQuote } from './components/composer/promptQuotes';
 export { clipQuote, composeQuotedPrompt } from './components/composer/promptQuotes';
-export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+export type { InsertQuoteOptions, QuoteAnnotation, QuoteMenu, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
+export { flashPlace, notesAtLine, QuoteNotes, useQuoteNotes, type QuoteNote } from './components/quotes/quoteNotes';
+export { LineNote, LineNoteEditor } from './components/quotes/LineNote';
+export { QuoteCommentEditor } from './components/quotes/QuoteCommentEditor';
 export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';
 
 export { diffTokenColor, diffWordMarks, markTokens, type DiffLineSide, type MarkedToken, type WordRange } from './components/diff/wordMarks';

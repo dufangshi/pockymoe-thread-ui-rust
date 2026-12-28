@@ -336,7 +336,8 @@ function RowDetail({ item, title, path, titleClipped = false }: { item: ThreadHi
       <div className="tlog-detail is-diff">
         <Viewable className="tlog-diff" label={translate('chat.logOpenFull')} onOpen={actions ? () => actions.openText(viewTitle, whole, 'fileChange') : undefined}
           more={diff.hidden ? translate('chat.logDiffMore', { count: diff.hidden }) : null}>
-          <DiffDetail text={diff.text} compact formatPath={formatPath} />
+          <DiffDetail text={diff.text} compact formatPath={formatPath}
+            {...(rowStatus(item) === 'done' ? { quotePath: viewTitle } : {})} />
         </Viewable>
       </div>
     );

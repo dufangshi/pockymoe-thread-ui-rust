@@ -1,11 +1,26 @@
-import { createContext, useContext, useEffect, useRef } from 'react';
+import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { translate } from '../../i18n';
 import type { PromptQuote } from '../composer/promptQuotes';
+import type { QuoteNote, QuoteNotes } from './quoteNotes';
 
 /** A quote still in the composer: its comment can be changed and it can be removed. */
 export interface QuoteAnnotation {
+  /** Its id among the composer's quotes. */
+  id?: string;
   save: (comment: string) => void;
   remove: () => void;
+}
+
+/**
+ * The host's ⋯ menu of annotations: `notes` are the ones it is about, `all` every
+ * one in the list when there are several, `anchor` what a window it opens hangs from;
+ * `onAct` closes the list once an action was chosen.
+ */
+export type QuoteMenu = (input: { notes: readonly QuoteNote[]; all?: readonly QuoteNote[]; anchor: HTMLElement; onAct?: () => void }) => ReactNode;
+
+export interface InsertQuoteOptions {
+  /** Leave the focus where it is: more quotes follow from the same place. */
+  keepFocus?: boolean;
 }
 
 /** What "Ask in side chat" receives: the selected passage and where it is. */
@@ -24,9 +39,12 @@ export interface SideChatQuote {
  */
 export interface QuoteScope {
   /** The composer that takes quotes registers here; it returns the release. */
-  connect: (insert: (quote: PromptQuote) => void) => () => void;
+  connect: (insert: (quote: PromptQuote, options?: InsertQuoteOptions) => void) => () => void;
   /** Adds a quote to this pane's composer; false when it has none. */
-  insert: (quote: PromptQuote) => boolean;
+  insert: (quote: PromptQuote, options?: InsertQuoteOptions) => boolean;
+  /** The quotes waiting in this pane's composer. */
+  notes: QuoteNotes;
+  menu?: QuoteMenu | undefined;
   /**
    * Goes to the quoted passage in the conversation and marks it with its number.
    * With an annotation (a quote still in the composer) the mark offers its
@@ -50,11 +68,11 @@ export function useQuoteScope() {
 }
 
 /** Registers a composer's insert with the pane's scope while it is mounted. */
-export function useQuoteSink(insert: (quote: PromptQuote) => void) {
+export function useQuoteSink(insert: (quote: PromptQuote, options?: InsertQuoteOptions) => void) {
   const scope = useQuoteScope();
   const latest = useRef(insert);
   latest.current = insert;
-  useEffect(() => scope?.connect((quote) => latest.current(quote)), [scope]);
+  useEffect(() => scope?.connect((quote, options) => latest.current(quote, options)), [scope]);
 }
 
 /** Who a quote is from and where, e.g. "Agent · turn 12" or "src/auth.ts:1". */

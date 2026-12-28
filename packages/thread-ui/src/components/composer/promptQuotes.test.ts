@@ -32,6 +32,13 @@ describe('prompt quotes', () => {
     expect(parseQuotedPrompt('plain prompt')).toBeNull();
   });
 
+  it('says when the quoted lines are removed ones', () => {
+    const lines = quote('const limit = 3;', { from: 'user', turn: null, turnId: null, itemId: null, path: 'src/a.ts', startLine: 4, endLine: 4, side: 'old', comment: 'Keep it' });
+    const sent = composeQuotedPrompt('[QUOTE 1]', new Map([['[QUOTE 1]', lines]]));
+    expect(sent).toContain('path="src/a.ts" start="4" end="4" side="old" comment="Keep it"');
+    expect(parseQuotedPrompt(sent)!.quotes.get(1)).toEqual(lines);
+  });
+
   it('adds a quote where the caret last was, spaced from the words around it', () => {
     const base = { prompt: 'Compare and decide', attachments: [] };
     // After "Compare": a space each side.

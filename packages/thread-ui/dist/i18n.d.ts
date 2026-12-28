@@ -5528,6 +5528,14 @@ declare const en: {
     readonly "chat.diagramLoadFailed": "The diagram renderer did not load. This page may be older than the latest update; reload it to fetch the current version.";
     readonly "chat.diagramInvalid": "Mermaid could not read this diagram.";
     readonly "chat.reloadPage": "Reload page";
+    readonly "chat.lineNoteAdd": "Comment on line {{line}}";
+    readonly "chat.lineNoteSave": "Add";
+    readonly "chat.lineNoteQuoted": "Quoted, no comment";
+    readonly "chat.quoteSendToThread": "Send to another thread…";
+    readonly "chat.quoteSendAllToThread": {
+        readonly one: "Send {{count}} to another thread…";
+        readonly other: "Send all {{count}} to another thread…";
+    };
     readonly "chat.quoteDetails": "Quote {{n}}";
     readonly "chat.quoteSelection": "Add to chat";
     readonly "chat.quoteSelectionHint": "Quote the selected text in the prompt";
@@ -16514,6 +16522,14 @@ declare const zhCN: {
     "chat.diagramLoadFailed": "图表渲染组件没有加载成功。这个页面可能早于最近一次更新，重新加载页面即可获取当前版本。";
     "chat.diagramInvalid": "Mermaid 无法解析这个图表。";
     "chat.reloadPage": "重新加载页面";
+    "chat.lineNoteAdd": "批注第 {{line}} 行";
+    "chat.lineNoteSave": "添加";
+    "chat.lineNoteQuoted": "已引用，没有写批注";
+    "chat.quoteSendToThread": "发到其他线程…";
+    "chat.quoteSendAllToThread": {
+        readonly one: "{{count}} 条发到其他线程…";
+        readonly other: "全部 {{count}} 条发到其他线程…";
+    };
     "chat.quoteDetails": "引用 {{n}}";
     "chat.quoteSelection": "添加到对话";
     "chat.quoteSelectionHint": "把选中的文字作为引用放进输入框";
@@ -24657,6 +24673,14 @@ declare const resources: {
         readonly "chat.diagramLoadFailed": "The diagram renderer did not load. This page may be older than the latest update; reload it to fetch the current version.";
         readonly "chat.diagramInvalid": "Mermaid could not read this diagram.";
         readonly "chat.reloadPage": "Reload page";
+        readonly "chat.lineNoteAdd": "Comment on line {{line}}";
+        readonly "chat.lineNoteSave": "Add";
+        readonly "chat.lineNoteQuoted": "Quoted, no comment";
+        readonly "chat.quoteSendToThread": "Send to another thread…";
+        readonly "chat.quoteSendAllToThread": {
+            readonly one: "Send {{count}} to another thread…";
+            readonly other: "Send all {{count}} to another thread…";
+        };
         readonly "chat.quoteDetails": "Quote {{n}}";
         readonly "chat.quoteSelection": "Add to chat";
         readonly "chat.quoteSelectionHint": "Quote the selected text in the prompt";
@@ -35642,6 +35666,14 @@ declare const resources: {
         "chat.diagramLoadFailed": "图表渲染组件没有加载成功。这个页面可能早于最近一次更新，重新加载页面即可获取当前版本。";
         "chat.diagramInvalid": "Mermaid 无法解析这个图表。";
         "chat.reloadPage": "重新加载页面";
+        "chat.lineNoteAdd": "批注第 {{line}} 行";
+        "chat.lineNoteSave": "添加";
+        "chat.lineNoteQuoted": "已引用，没有写批注";
+        "chat.quoteSendToThread": "发到其他线程…";
+        "chat.quoteSendAllToThread": {
+            readonly one: "{{count}} 条发到其他线程…";
+            readonly other: "全部 {{count}} 条发到其他线程…";
+        };
         "chat.quoteDetails": "引用 {{n}}";
         "chat.quoteSelection": "添加到对话";
         "chat.quoteSelectionHint": "把选中的文字作为引用放进输入框";

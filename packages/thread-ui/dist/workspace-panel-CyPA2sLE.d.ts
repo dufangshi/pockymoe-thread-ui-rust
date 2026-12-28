@@ -27,6 +27,8 @@ interface PromptQuote {
     path?: string;
     startLine?: number;
     endLine?: number;
+    /** The lines are removed ones, numbered as in the file before the change. */
+    side?: 'old';
     comment?: string;
     /** The turn's number as the conversation shows it, when known. */
     turn: number | null;
@@ -77,10 +79,64 @@ declare const FileChangesContext: react.Context<FileChangesSource | null>;
 /** The nearest source's changes, or those of the one given. */
 declare function useFileChanges(given?: FileChangesSource | null): FileChanges | null;
 
-/** A quote still in the composer: its comment can be changed and it can be removed. */
-interface QuoteAnnotation {
+/** A quote waiting in the composer, as the place it was taken from shows it. */
+interface QuoteNote {
+    id: string;
+    /** Its number in the prompt. */
+    n: string;
+    quote: PromptQuote;
     save: (comment: string) => void;
     remove: () => void;
+}
+interface QuoteNotesState {
+    /** A composer is there to take quotes. */
+    connected: boolean;
+    notes: readonly QuoteNote[];
+}
+/**
+ * One pane's quotes that are not sent yet, told by its composer and followed by
+ * the diffs beside it: a comment on a line stays under its line until it goes.
+ */
+declare class QuoteNotes {
+    private state;
+    private listeners;
+    subscribe: (listener: () => void) => () => void;
+    get: () => QuoteNotesState;
+    private set;
+    connect(connected: boolean): void;
+    publish(notes: readonly QuoteNote[]): void;
+}
+declare function useQuoteNotes(source: QuoteNotes | null | undefined): QuoteNotesState;
+/**
+ * The notes that belong under one line of a diff: they end on it, on its side,
+ * and quote the words it has here. The same line number in another version of the
+ * file is another line.
+ */
+declare function notesAtLine(notes: readonly QuoteNote[], path: string, side: 'old' | 'new', line: number, text: string): QuoteNote[];
+/** Brings a place a quote points at into view and lights it up for a moment. */
+declare function flashPlace(element: HTMLElement): void;
+
+/** A quote still in the composer: its comment can be changed and it can be removed. */
+interface QuoteAnnotation {
+    /** Its id among the composer's quotes. */
+    id?: string;
+    save: (comment: string) => void;
+    remove: () => void;
+}
+/**
+ * The host's ⋯ menu of annotations: `notes` are the ones it is about, `all` every
+ * one in the list when there are several, `anchor` what a window it opens hangs from;
+ * `onAct` closes the list once an action was chosen.
+ */
+type QuoteMenu = (input: {
+    notes: readonly QuoteNote[];
+    all?: readonly QuoteNote[];
+    anchor: HTMLElement;
+    onAct?: () => void;
+}) => ReactNode;
+interface InsertQuoteOptions {
+    /** Leave the focus where it is: more quotes follow from the same place. */
+    keepFocus?: boolean;
 }
 /** What "Ask in side chat" receives: the selected passage and where it is. */
 interface SideChatQuote {
@@ -97,9 +153,12 @@ interface SideChatQuote {
  */
 interface QuoteScope {
     /** The composer that takes quotes registers here; it returns the release. */
-    connect: (insert: (quote: PromptQuote) => void) => () => void;
+    connect: (insert: (quote: PromptQuote, options?: InsertQuoteOptions) => void) => () => void;
     /** Adds a quote to this pane's composer; false when it has none. */
-    insert: (quote: PromptQuote) => boolean;
+    insert: (quote: PromptQuote, options?: InsertQuoteOptions) => boolean;
+    /** The quotes waiting in this pane's composer. */
+    notes: QuoteNotes;
+    menu?: QuoteMenu | undefined;
     /**
      * Goes to the quoted passage in the conversation and marks it with its number.
      * With an annotation (a quote still in the composer) the mark offers its
@@ -378,6 +437,10 @@ interface ThreadDetailUiAdapter {
      * quote from it can be shown where it was. Without it such a quote shows its card.
      */
     revealTurn?: (turnId: string) => Promise<void> | void;
+    /** The ⋯ menu of annotations not sent yet. */
+    quoteMenu?: QuoteMenu;
+    /** Shows the lines a file quote is about in a panel of the host; false when it cannot. */
+    revealFileQuote?: (quote: PromptQuote) => boolean;
     openThread(threadId: string): void;
     /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
     forkTurn?: (turnId: string) => Promise<void>;
@@ -607,4 +670,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { type WorkspaceTab as A, buildFileChanges as B, CHANGE_LETTER as C, type DescribeThread as D, changePath as E, type FileChangesLink as F, clipQuote as G, composeQuotedPrompt as H, createDefaultPluginContextValue as I, mergePluginState as J, pluginCapabilities as K, useFileChanges as L, useQuoteScope as M, MemoizedThreadGraphWorkspacePanel as N, ThreadGraphWorkspacePanel as O, type PromptAttachmentUpload as P, type QuoteAnnotation as Q, type SettingsSection as S, type ThreadShellControlState as T, type WorkspaceDocumentSaveInput as W, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteScope as q, QuoteScopeContext as r, type SendPromptInput as s, type ShellSocketConnection as t, type ShellSocketHandlers as u, type SideChatQuote as v, type ThreadImageAssetVariant as w, type ThreadLinkInfo as x, type WorkspaceDocumentSnapshot as y, type WorkspaceSaveReceipt as z };
+export { type ThreadLinkInfo as A, type WorkspaceDocumentSnapshot as B, CHANGE_LETTER as C, type DescribeThread as D, type WorkspaceSaveReceipt as E, type FileChangesLink as F, type WorkspaceTab as G, buildFileChanges as H, type InsertQuoteOptions as I, changePath as J, clipQuote as K, composeQuotedPrompt as L, createDefaultPluginContextValue as M, flashPlace as N, mergePluginState as O, type PromptAttachmentUpload as P, type QuoteNote as Q, notesAtLine as R, type SettingsSection as S, type ThreadShellControlState as T, pluginCapabilities as U, useFileChanges as V, type WorkspaceDocumentSaveInput as W, useQuoteNotes as X, useQuoteScope as Y, MemoizedThreadGraphWorkspacePanel as Z, ThreadGraphWorkspacePanel as _, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteAnnotation as q, type QuoteMenu as r, QuoteNotes as s, type QuoteScope as t, QuoteScopeContext as u, type SendPromptInput as v, type ShellSocketConnection as w, type ShellSocketHandlers as x, type SideChatQuote as y, type ThreadImageAssetVariant as z };

@@ -16110,6 +16110,10 @@ import { AlertTriangle as AlertTriangle2, X as X7 } from "lucide-react";
 // src/components/composer/promptRewrite.ts
 var DELETE_BATCH_GAP_MS = 100;
 var REPLACEMENT_WINDOW_MS = 1e3;
+function matchesDictationCommit(expected, key) {
+  const joined = key.replace(/\n/g, "");
+  return joined === expected || /[。！？.!?]$/.test(joined) && joined.slice(0, -1) === expected;
+}
 function caret(editor) {
   const selection = snapshotEditorSelection(editor);
   return selection && selection.start === selection.end ? selection.start : null;
@@ -16158,10 +16162,16 @@ function guardPromptRewrites(editor) {
       replay = null;
     } else {
       pendingKey = event.key.length > 1 && !/^(Shift|Alt|Enter|CapsLock|Process|Unidentified|Dead)$/.test(event.key) ? event.key : "";
+      if (replay) {
+        const key = pendingKey.replace(/\r\n?/g, "\n");
+        if (replay.received || !matchesDictationCommit(replay.text, key)) replay = null;
+        else replay.text = key;
+      }
     }
   }
   function keyup(event) {
     if (event.key === "Backspace") boundary = overlap = null;
+    if (replay?.received) replay = null;
     if (event.key === pendingKey) pendingKey = "";
   }
   function beforeInput(event) {
@@ -16208,19 +16218,25 @@ function guardPromptRewrites(editor) {
   function insertion(data, time2) {
     const echo = replay;
     replay = null;
-    if (echo && time2 - echo.time < REPLACEMENT_WINDOW_MS && data === echo.text) {
-      const end = echo.start + data.length + echo.previous.length;
-      if (caret(editor) === end && serializeEditorPrompt(editor).slice(echo.start, end) === echo.previous + data) {
-        deleteRange(editor, echo.start, echo.start + echo.previous.length);
-        const offset = echo.start + data.length;
+    if (echo && time2 - echo.time < REPLACEMENT_WINDOW_MS && echo.text.startsWith(data, echo.received)) {
+      echo.received += data.length;
+      if (echo.received < echo.text.length) {
+        replay = echo;
+        return;
+      }
+      const committed = echo.prefix + echo.previous + echo.text;
+      if (caret(editor) === committed.length && serializeEditorPrompt(editor).startsWith(committed)) {
+        deleteRange(editor, echo.prefix.length, echo.prefix.length + echo.previous.length);
+        const offset = echo.prefix.length + echo.text.length;
         restoreEditorSelection(editor, { start: offset, end: offset });
       }
     }
     if (overlap && boundary && data === overlap.pending) {
       const start = boundary.offset;
       const removed = overlap.prefix.slice(start);
-      if (removed && caret(editor) === start + data.length && serializeEditorPrompt(editor).startsWith(overlap.prefix.slice(0, start) + data)) {
-        replay = { text: removed + data, start, previous: data, time: time2 };
+      const prefix = overlap.prefix.slice(0, start);
+      if (removed && caret(editor) === start + data.length && serializeEditorPrompt(editor).startsWith(prefix + data)) {
+        replay = { text: removed + data, prefix, previous: data, time: time2, received: 0 };
       }
     }
   }
@@ -16230,6 +16246,7 @@ function guardPromptRewrites(editor) {
     pendingKey = "";
     if (inputType === "deleteContentBackward") return deletion(event.timeStamp);
     if (inputType === "insertText" && data) insertion(data, event.timeStamp);
+    else if (replay && (inputType === "insertParagraph" || inputType === "insertLineBreak")) insertion("\n", event.timeStamp);
     else replay = null;
     boundary = overlap = null;
   }

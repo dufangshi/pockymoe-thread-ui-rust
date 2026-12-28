@@ -24,13 +24,20 @@ function setup(prefix: string, tile = '', suffix = '') {
   guardPromptRewrites(editor);
   const text = () => serializeEditorPrompt(editor);
   const key = (key: string, type = 'keydown') => editor.dispatchEvent(new KeyboardEvent(type, { key }));
-  const edit = (data: string | null, mutate: () => void, mode = 'normal') => {
-    const options = { inputType: data === null ? 'deleteContentBackward' : 'insertText', data };
+  const edit = (data: string | null, mutate: () => void, mode = 'normal', inputType = data === null ? 'deleteContentBackward' : 'insertText') => {
+    const options = { inputType, data };
     if (mode !== 'missing' && !editor.dispatchEvent(new InputEvent('beforeinput', { ...options, cancelable: mode === 'normal' }))) return false;
     mutate();
     editor.dispatchEvent(new InputEvent('input', options));
     return true;
   };
+  const paragraph = () => edit(null, () => {
+    const range = window.getSelection()!.getRangeAt(0);
+    const node = document.createElement('br');
+    range.insertNode(node);
+    range.setStartAfter(node);
+    range.collapse(true);
+  }, 'normal', 'insertParagraph');
   const insert = (data: string) => edit(data, () => {
     const range = window.getSelection()!.getRangeAt(0);
     const node = document.createTextNode(data);
@@ -43,7 +50,7 @@ function setup(prefix: string, tile = '', suffix = '') {
     window.getSelection()!.getRangeAt(0).deleteContents();
     caret(end - count);
   });
-  return { editor, key, start, text, insert, erase, edit, caret };
+  return { editor, key, start, text, insert, paragraph, erase, edit, caret };
 }
 
 it.each(['[QUOTE 1]', '[PHOTO x.png]', '[FILE a.txt]', ''])('contains overlapping keyboard rewrites at the insertion point: %s', tile => {
@@ -66,6 +73,50 @@ it.each(['[QUOTE 1]', '[PHOTO x.png]', '[FILE a.txt]', ''])('contains overlappin
   insert('开头开头，修改后');
   expect(text()).toBe(before + '开头开头，修改后下文');
   expect(snapshotEditorSelection(editor)?.start).toBe(start + '开头开头，修改后'.length);
+});
+
+function overlappingDictation() {
+  const controls = setup('上文', '[QUOTE 1]', '后文');
+  const { key, insert, erase, start, text } = controls;
+  const prefix = text().slice(0, start);
+  const first = '新输入区有个问题';
+  const pending = '。有时文字会重复。请看看';
+  insert(first);
+  key(pending);
+  key('Backspace');
+  erase(first.length);
+  insert(pending);
+  key(pending, 'keyup');
+  key('Backspace', 'keyup');
+  return { ...controls, first, pending, prefix };
+}
+
+it('waits for the entire multiline keyboard commit before removing the interim candidate', () => {
+  const { key, insert, paragraph, editor, start, text, first, pending, prefix } = overlappingDictation();
+  const final = first + '。\n有时文字会重复。\n请看看。';
+  key(final);
+  insert(first + '。');
+  paragraph();
+  insert('有时文字会重复。');
+  paragraph();
+  expect(text()).toBe(prefix + pending + first + '。\n有时文字会重复。\n后文');
+  insert('请看看。');
+  expect(text()).toBe(prefix + final + '后文');
+  expect(snapshotEditorSelection(editor)?.start).toBe(start + final.length);
+  insert('继续');
+  expect(text()).toBe(prefix + final + '继续后文');
+});
+
+it.each(['different words', 'interrupted', 'changed input'])('preserves unmatched dictation: %s', variant => {
+  const { key, insert, paragraph, editor, text, first, pending, prefix } = overlappingDictation();
+  const last = variant === 'different words' ? '请再看看。' : '请看看。';
+  key(first + '。\n有时文字会重复。' + last);
+  insert(first + '。');
+  paragraph();
+  if (variant === 'interrupted') editor.dispatchEvent(new Event('pointerdown'));
+  const tail = variant === 'changed input' ? '别的内容' : '有时文字会重复。' + last;
+  insert(tail);
+  expect(text()).toBe(prefix + pending + first + '。\n' + tail + '后文');
 });
 
 it.each(['missing', 'uncancelable'])('repairs deletion before the draft reads it when beforeinput is %s', mode => {

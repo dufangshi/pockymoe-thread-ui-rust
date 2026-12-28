@@ -1,5 +1,6 @@
 import { translate, useI18n } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
+import { diffTokenColor, diffWordMarks, markTokens } from './diff/wordMarks';
 import type { HighlighterCore } from 'shiki/core';
 import { getGraphChatHighlighter } from './graph-chat/graphChatShiki';
 import { languageForPath } from './graph-workspace/workspaceTree';
@@ -49,13 +50,17 @@ export function DiffDetail({ text, compact = false, formatPath }: { text: string
       return [{ line, kind, code, oldNumber, newNumber, tokens }];
     });
   }, [text, highlighter, theme, compact, formatPath]);
+  const marks = useMemo(() => diffWordMarks(rows,
+    row => row.kind === 'add' || row.kind === 'remove' ? row.kind : row.line.startsWith('\\') ? 'note' : null, row => row.code), [rows]);
   // A new file has no old lines; its empty number column is dropped.
   const oldColumn = rows.some(row => row.oldNumber !== null);
   return <pre className="thread-diff" aria-label={translate("files.fileChanges")} data-highlighted={Boolean(highlighter)}>
     {rows.map((row, index) => <div key={index} className={`thread-diff-line is-${row.kind}`}>
       {oldColumn ? <span className="thread-diff-number">{row.oldNumber}</span> : null}<span className="thread-diff-number">{row.newNumber}</span>
       <span className="thread-diff-sign">{row.kind === 'add' ? '+' : row.kind === 'remove' ? '−' : ' '}</span>
-      <code>{row.tokens?.map((token, i) => <span key={i} style={{ color: theme === 'light' && token.color ? `color-mix(in oklch, ${token.color} 65%, var(--theme-fg))` : token.color }}>{token.content}</span>) ?? row.code}</code>
+      <code>{row.tokens || marks.has(index) ? markTokens<{ content: string; color?: string }>(row.tokens ?? [{ content: row.code }], marks.get(index)).map(({ content, marked, token }, i) => <span key={i}
+        {...(marked ? { className: 'diff-word', 'data-side': row.kind } : {})}
+        style={{ color: theme === 'light' || row.kind !== 'context' ? diffTokenColor(token.color, marked) : token.color }}>{content}</span>) : row.code}</code>
     </div>)}
   </pre>;
 }

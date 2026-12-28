@@ -5256,9 +5256,9 @@ function displayModelName(raw) {
   let model = raw.trim();
   if (model.startsWith("[") && model.endsWith("]")) {
     try {
-      const pair = JSON.parse(model);
-      if (Array.isArray(pair) && pair.length === 2 && pair.every((part) => typeof part === "string" && part.trim())) {
-        model = pair[1].trim();
+      const pair2 = JSON.parse(model);
+      if (Array.isArray(pair2) && pair2.length === 2 && pair2.every((part) => typeof part === "string" && part.trim())) {
+        model = pair2[1].trim();
       }
     } catch {
       return model;
@@ -5353,14 +5353,14 @@ function shortModelName(raw) {
   const model = displayModelName(raw);
   const parts = model.split("-").filter(Boolean);
   if (parts.length < 2) return model;
-  const words = [];
+  const words2 = [];
   for (const part of parts.slice(1)) {
     if (/^\d{8}$/.test(part)) continue;
-    const previous = words.at(-1);
-    if (previous && /^\d+(\.\d+)*$/.test(part) && /^\d+(\.\d+)*$/.test(previous)) words[words.length - 1] = `${previous}.${part}`;
-    else words.push(part);
+    const previous = words2.at(-1);
+    if (previous && /^\d+(\.\d+)*$/.test(part) && /^\d+(\.\d+)*$/.test(previous)) words2[words2.length - 1] = `${previous}.${part}`;
+    else words2.push(part);
   }
-  return words.length ? words.join(" ") : model;
+  return words2.length ? words2.join(" ") : model;
 }
 function TurnModels({ turn }) {
   useI18n();
@@ -7537,11 +7537,11 @@ var ThreadReadingStateStore = class {
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (!parsed || parsed.version !== STORAGE_VERSION || !Array.isArray(parsed.entries)) return;
-      for (const pair of parsed.entries) {
-        if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== "string") continue;
-        const normalized2 = normalizeReadingState(pair[1]);
+      for (const pair2 of parsed.entries) {
+        if (!Array.isArray(pair2) || pair2.length !== 2 || typeof pair2[0] !== "string") continue;
+        const normalized2 = normalizeReadingState(pair2[1]);
         if (normalized2) {
-          this.entries.set(pair[0], normalized2);
+          this.entries.set(pair2[0], normalized2);
         }
       }
       this.prune();
@@ -9341,8 +9341,8 @@ function quoteSource(quote) {
   return quote.turn ? `${who} \xB7 ${translate("chat.quoteTurn", { turn: quote.turn })}` : who;
 }
 function quoteExcerpt(quote) {
-  const words = quote.text.replace(/\s+/g, " ").trim();
-  return quote.path ? `${quoteSource({ ...quote, path: quote.path.split(/[\\/]/).pop() || quote.path })} ${words}` : words;
+  const words2 = quote.text.replace(/\s+/g, " ").trim();
+  return quote.path ? `${quoteSource({ ...quote, path: quote.path.split(/[\\/]/).pop() || quote.path })} ${words2}` : words2;
 }
 function quoteHasSource(quote) {
   return !quote.path && Boolean(quote.turnId && quote.itemId);
@@ -11742,15 +11742,15 @@ function defaultPickerModel(models) {
 }
 var fold = (value) => value.normalize("NFKD").toLowerCase();
 function modelSearchScore(query, model, agentName = "") {
-  const words = fold(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return 1;
+  const words2 = fold(query).split(/\s+/).filter(Boolean);
+  if (!words2.length) return 1;
   const name = fold(model.displayName || model.model);
   const haystack = `${name} ${fold(model.model)} ${fold(agentName)}`;
-  if (!words.every((word) => haystack.includes(word))) return 0;
-  const whole = words.join(" ");
+  if (!words2.every((word) => haystack.includes(word))) return 0;
+  const whole = words2.join(" ");
   if (name.startsWith(whole)) return 4;
-  if (words.every((word) => new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(name))) return 3;
-  if (words.every((word) => name.includes(word))) return 2;
+  if (words2.every((word) => new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(name))) return 3;
+  if (words2.every((word) => name.includes(word))) return 2;
   return 1;
 }
 function searchPickerGroups(groups, query) {
@@ -14942,14 +14942,14 @@ function attachInputTrace(editor) {
   };
   const input = (event) => {
     const e = event;
-    const ranges = event.type === "beforeinput" && typeof e.getTargetRanges === "function" ? e.getTargetRanges().map((range) => {
+    const ranges2 = event.type === "beforeinput" && typeof e.getTargetRanges === "function" ? e.getTargetRanges().map((range) => {
       try {
         return `${measureSelectionOffset(editor, range.startContainer, range.startOffset)}-${measureSelectionOffset(editor, range.endContainer, range.endOffset)}`;
       } catch {
         return "?";
       }
     }).join(",") : "";
-    traceInput(editor, event.type, `${e.inputType || "?"}:${e.data?.length ?? 0}${e.isComposing ? ":composing" : ""}${ranges ? `:range=${ranges}` : ""}`);
+    traceInput(editor, event.type, `${e.inputType || "?"}:${e.data?.length ?? 0}${e.isComposing ? ":composing" : ""}${ranges2 ? `:range=${ranges2}` : ""}`);
   };
   const composition = (event) => traceInput(editor, event.type, String(event.data?.length ?? 0));
   const plain = (event) => traceInput(editor, event.type);
@@ -22827,6 +22827,172 @@ import { X as X13 } from "lucide-react";
 
 // src/components/DiffDetail.tsx
 import { useEffect as useEffect41, useMemo as useMemo11, useState as useState53 } from "react";
+
+// src/components/diff/wordMarks.ts
+var WORD_MARK_LIMITS = {
+  /** A longer line (minified code, data) is not compared. */
+  lineLength: 1e3,
+  /** Words left to compare per side once the equal start and end are dropped. */
+  words: 160,
+  /** Removed × added lines weighed against each other in one block; beyond it they pair in order. */
+  blockPairs: 400,
+  /** Characters compared in one diff; what follows stays unmarked. */
+  totalChars: 2e5
+};
+var SAME_LINE = 0.5;
+var WORD = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[\p{L}\p{N}_]+|\s+|[^\s]/gu;
+var blank = (word) => /^\s/.test(word);
+var words = (line) => line.match(WORD) ?? [];
+function likeness(left, right) {
+  const counts = /* @__PURE__ */ new Map();
+  let total = 0, common = 0;
+  for (const word of left) {
+    if (blank(word)) continue;
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+    total += word.length;
+  }
+  for (const word of right) {
+    if (blank(word)) continue;
+    total += word.length;
+    const rest = counts.get(word) ?? 0;
+    if (rest > 0) {
+      counts.set(word, rest - 1);
+      common += word.length * 2;
+    }
+  }
+  return total ? common / total : 0;
+}
+function ranges(line, kept) {
+  const result = [];
+  let at = 0;
+  line.forEach((word, index) => {
+    const end = at + word.length;
+    if (!kept[index]) {
+      const last = result.at(-1);
+      if (last && last.end === at) last.end = end;
+      else if (last && index > 0 && blank(line[index - 1]) && last.end === at - line[index - 1].length) last.end = end;
+      else result.push({ start: at, end });
+    }
+    at = end;
+  });
+  return result;
+}
+function compare(left, right) {
+  const keptLeft = new Array(left.length).fill(false);
+  const keptRight = new Array(right.length).fill(false);
+  let head = 0;
+  while (head < left.length && head < right.length && left[head] === right[head]) {
+    keptLeft[head] = keptRight[head] = true;
+    head += 1;
+  }
+  let tail = 0;
+  while (tail < left.length - head && tail < right.length - head && left[left.length - 1 - tail] === right[right.length - 1 - tail]) {
+    keptLeft[left.length - 1 - tail] = keptRight[right.length - 1 - tail] = true;
+    tail += 1;
+  }
+  const rows = left.length - head - tail, columns = right.length - head - tail;
+  if (rows > WORD_MARK_LIMITS.words || columns > WORD_MARK_LIMITS.words) return null;
+  if (rows > 0 && columns > 0) {
+    const width = columns + 1;
+    const longest = new Uint32Array((rows + 1) * width);
+    for (let row = rows - 1; row >= 0; row -= 1) for (let column = columns - 1; column >= 0; column -= 1) {
+      const word = left[head + row];
+      longest[row * width + column] = word === right[head + column] ? longest[(row + 1) * width + column + 1] + word.length : Math.max(longest[(row + 1) * width + column], longest[row * width + column + 1]);
+    }
+    for (let row = 0, column = 0; row < rows && column < columns; ) {
+      if (left[head + row] === right[head + column] && longest[row * width + column] === longest[(row + 1) * width + column + 1] + left[head + row].length) {
+        keptLeft[head + row] = keptRight[head + column] = true;
+        row += 1;
+        column += 1;
+      } else if (longest[(row + 1) * width + column] >= longest[row * width + column + 1]) row += 1;
+      else column += 1;
+    }
+  }
+  return { left: ranges(left, keptLeft), right: ranges(right, keptRight) };
+}
+function pair(removed, added) {
+  if (removed.length * added.length > WORD_MARK_LIMITS.blockPairs) {
+    return Array.from({ length: Math.min(removed.length, added.length) }, (_, index) => [index, index]).filter(([left, right]) => likeness(removed[left], added[right]) >= SAME_LINE);
+  }
+  const width = added.length + 1;
+  const score = removed.map((left) => added.map((right) => {
+    const value = likeness(left, right);
+    return value >= SAME_LINE ? value : 0;
+  }));
+  const best = new Float64Array((removed.length + 1) * width);
+  for (let left = removed.length - 1; left >= 0; left -= 1) for (let right = added.length - 1; right >= 0; right -= 1) {
+    const both = score[left][right] ? best[(left + 1) * width + right + 1] + score[left][right] : 0;
+    best[left * width + right] = Math.max(both, best[(left + 1) * width + right], best[left * width + right + 1]);
+  }
+  const pairs = [];
+  for (let left = 0, right = 0; left < removed.length && right < added.length; ) {
+    const value = best[left * width + right];
+    if (score[left][right] && value === best[(left + 1) * width + right + 1] + score[left][right]) {
+      pairs.push([left, right]);
+      left += 1;
+      right += 1;
+    } else if (value === best[(left + 1) * width + right]) left += 1;
+    else right += 1;
+  }
+  return pairs;
+}
+function diffWordMarks(lines, side, code) {
+  const marks = /* @__PURE__ */ new Map();
+  let budget = WORD_MARK_LIMITS.totalChars;
+  let removed = [], added = [];
+  const flush = () => {
+    if (removed.length && added.length && budget > 0) {
+      const read2 = (indexes) => indexes.map((index) => {
+        const text = code(lines[index]);
+        budget -= text.length;
+        return text.length > WORD_MARK_LIMITS.lineLength ? [] : words(text);
+      });
+      const left = read2(removed), right = read2(added);
+      if (budget > 0) for (const [from, to] of pair(left, right)) {
+        const result = compare(left[from], right[to]);
+        if (!result) continue;
+        if (result.left.length) marks.set(removed[from], result.left);
+        if (result.right.length) marks.set(added[to], result.right);
+      }
+    }
+    removed = [];
+    added = [];
+  };
+  for (let index = 0; index < lines.length && budget > 0; index += 1) {
+    const kind = side(lines[index]);
+    if (kind === "remove") {
+      if (added.length) flush();
+      removed.push(index);
+    } else if (kind === "add") added.push(index);
+    else if (kind !== "note") flush();
+  }
+  flush();
+  return marks;
+}
+function markTokens(tokens, marks) {
+  if (!marks?.length) return tokens.map((token) => ({ content: token.content, marked: false, token }));
+  const pieces = [];
+  let at = 0, next = 0;
+  for (const token of tokens) {
+    const end = at + token.content.length;
+    let from = at;
+    while (from < end) {
+      while (next < marks.length && marks[next].end <= from) next += 1;
+      const mark = marks[next];
+      const marked = Boolean(mark && mark.start <= from);
+      const to = Math.min(end, !mark ? end : marked ? mark.end : mark.start);
+      pieces.push({ content: token.content.slice(from - at, to - at), marked, token });
+      from = to;
+    }
+    at = end;
+  }
+  return pieces;
+}
+function diffTokenColor(color, marked) {
+  return color ? `color-mix(in oklch, ${color} ${marked ? 40 : 65}%, var(--theme-fg))` : void 0;
+}
+
+// src/components/DiffDetail.tsx
 import { jsx as jsx70, jsxs as jsxs62 } from "react/jsx-runtime";
 function DiffDetail({ text, compact = false, formatPath }) {
   useI18n();
@@ -22874,12 +23040,25 @@ function DiffDetail({ text, compact = false, formatPath }) {
       return [{ line, kind, code, oldNumber, newNumber, tokens }];
     });
   }, [text, highlighter, theme, compact, formatPath]);
+  const marks = useMemo11(() => diffWordMarks(
+    rows,
+    (row) => row.kind === "add" || row.kind === "remove" ? row.kind : row.line.startsWith("\\") ? "note" : null,
+    (row) => row.code
+  ), [rows]);
   const oldColumn = rows.some((row) => row.oldNumber !== null);
   return /* @__PURE__ */ jsx70("pre", { className: "thread-diff", "aria-label": translate("files.fileChanges"), "data-highlighted": Boolean(highlighter), children: rows.map((row, index) => /* @__PURE__ */ jsxs62("div", { className: `thread-diff-line is-${row.kind}`, children: [
     oldColumn ? /* @__PURE__ */ jsx70("span", { className: "thread-diff-number", children: row.oldNumber }) : null,
     /* @__PURE__ */ jsx70("span", { className: "thread-diff-number", children: row.newNumber }),
     /* @__PURE__ */ jsx70("span", { className: "thread-diff-sign", children: row.kind === "add" ? "+" : row.kind === "remove" ? "\u2212" : " " }),
-    /* @__PURE__ */ jsx70("code", { children: row.tokens?.map((token, i) => /* @__PURE__ */ jsx70("span", { style: { color: theme === "light" && token.color ? `color-mix(in oklch, ${token.color} 65%, var(--theme-fg))` : token.color }, children: token.content }, i)) ?? row.code })
+    /* @__PURE__ */ jsx70("code", { children: row.tokens || marks.has(index) ? markTokens(row.tokens ?? [{ content: row.code }], marks.get(index)).map(({ content, marked, token }, i) => /* @__PURE__ */ jsx70(
+      "span",
+      {
+        ...marked ? { className: "diff-word", "data-side": row.kind } : {},
+        style: { color: theme === "light" || row.kind !== "context" ? diffTokenColor(token.color, marked) : token.color },
+        children: content
+      },
+      i
+    )) : row.code })
   ] }, index)) });
 }
 
@@ -23110,7 +23289,7 @@ function markSearchHits(root, query, onFound, attempt = 0) {
   const needle = query.trim().toLocaleLowerCase();
   const registry = typeof CSS !== "undefined" ? CSS.highlights : void 0;
   if (!needle || !registry || typeof Highlight === "undefined") return;
-  const ranges = [];
+  const ranges2 = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const text = node.textContent?.toLocaleLowerCase() ?? "";
@@ -23118,16 +23297,16 @@ function markSearchHits(root, query, onFound, attempt = 0) {
       const range = document.createRange();
       range.setStart(node, index);
       range.setEnd(node, index + needle.length);
-      ranges.push(range);
+      ranges2.push(range);
     }
   }
   clearSearchHits();
-  if (!ranges.length) {
+  if (!ranges2.length) {
     if (attempt < RETRY_DELAYS.length && root.isConnected) window.setTimeout(() => markSearchHits(root, query, onFound, attempt + 1), RETRY_DELAYS[attempt]);
     return;
   }
-  registry.set("thread-search-hit", new Highlight(...ranges));
-  onFound?.(ranges[0]);
+  registry.set("thread-search-hit", new Highlight(...ranges2));
+  onFound?.(ranges2[0]);
   window.setTimeout(() => {
     for (const type of CLEAR_EVENTS) window.addEventListener(type, clearSearchHits, { capture: true, once: true, passive: true });
   }, 0);
@@ -24471,7 +24650,7 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
   const [draft, update] = useRequestDraft(request);
   const [sent, setSent] = useState61(null);
   const [failure, setFailure] = useState61(null);
-  const words = useRef49(null);
+  const words2 = useRef49(null);
   const alive = useRef49(true);
   useEffect45(() => {
     alive.current = true;
@@ -24535,7 +24714,7 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
   const openWords = () => {
     if (disabled || performance.now() < armedAt) return;
     update((current) => ({ ...current, words: current.words ?? "" }));
-    requestAnimationFrame(() => words.current?.focus());
+    requestAnimationFrame(() => words2.current?.focus());
   };
   return /* @__PURE__ */ jsxs71("section", { className: "request-card", "data-topic": topic, "aria-labelledby": titleId, "aria-busy": sending || void 0, children: [
     /* @__PURE__ */ jsxs71("header", { className: "request-card-head", children: [
@@ -24573,7 +24752,7 @@ function PendingRequestCard({ request, busy = false, onRespond, item, controls, 
       /* @__PURE__ */ jsx79(
         "textarea",
         {
-          ref: words,
+          ref: words2,
           className: "request-card-field",
           value: draft.words,
           rows: 2,
@@ -33915,11 +34094,11 @@ function adjacentTerminal(layout, direction) {
 function resizeTerminalPanes(sizes, index, delta, total) {
   if (index < 0 || index >= sizes.length - 1 || total <= 0) return sizes;
   const min = Math.min(TERMINAL_PANE_MIN_SIZE / total, 0.5);
-  const pair = sizes[index] + sizes[index + 1];
-  const first = Math.max(min, Math.min(pair - min, sizes[index] + delta / total));
+  const pair2 = sizes[index] + sizes[index + 1];
+  const first = Math.max(min, Math.min(pair2 - min, sizes[index] + delta / total));
   const next = [...sizes];
   next[index] = first;
-  next[index + 1] = pair - first;
+  next[index + 1] = pair2 - first;
   return next;
 }
 function isLayout(value) {
@@ -38037,8 +38216,8 @@ function roomFor(thread, now) {
   return (0.15 + 0.85 * recencyFactor(thread, now)) * activityBoost(thread);
 }
 function buildThreadMap(devices, rootLabel, options = {}) {
-  const blank = { children: [], weight: 0, turns: 0, activeMs: 0, threads: 0, running: 0, usd: 0, tokens: 0 };
-  const root = { ...blank, children: [], id: "root", kind: "root", label: rootLabel };
+  const blank2 = { children: [], weight: 0, turns: 0, activeMs: 0, threads: 0, running: 0, usd: 0, tokens: 0 };
+  const root = { ...blank2, children: [], id: "root", kind: "root", label: rootLabel };
   const add = (into, from) => {
     into.weight += from.weight;
     into.turns += from.turns;
@@ -38050,10 +38229,10 @@ function buildThreadMap(devices, rootLabel, options = {}) {
   };
   const now = options.now ?? Date.now();
   const deviceNodes = devices.filter((device) => device.state !== "offline").map((device) => {
-    const node = { ...blank, children: [], id: `device:${device.id}`, kind: "device", label: device.name, device };
+    const node = { ...blank2, children: [], id: `device:${device.id}`, kind: "device", label: device.name, device };
     const hiddenSpaces = [];
     for (const workspace of device.workspaces) {
-      const space = { ...blank, children: [], id: `workspace:${device.id}:${workspace.id}`, kind: "workspace", label: workspace.label, parent: node, workspace, device };
+      const space = { ...blank2, children: [], id: `workspace:${device.id}:${workspace.id}`, kind: "workspace", label: workspace.label, parent: node, workspace, device };
       const hidden = [];
       const expanded = options.expandedWorkspaces?.has(space.id) || options.expandedDevices?.has(node.id);
       for (const thread of workspace.threads) {
@@ -38089,7 +38268,7 @@ function buildThreadMap(devices, rootLabel, options = {}) {
       if (!space.children.length) continue;
       if (hidden.length) {
         const compressed = {
-          ...blank,
+          ...blank2,
           id: `earlier:${space.id}`,
           kind: "compressed",
           compressed: "threads",
@@ -38111,7 +38290,7 @@ function buildThreadMap(devices, rootLabel, options = {}) {
     }
     if (hiddenSpaces.length) {
       const compressed = {
-        ...blank,
+        ...blank2,
         id: `earlier:${node.id}`,
         kind: "compressed",
         compressed: "workspaces",
@@ -41886,6 +42065,9 @@ styleInject(".settings-account-mark {\n  display: inline-flex;\n  margin-inline-
 // src/styles/requests.css
 styleInject(".request-dock {\n  --request-edge: color-mix(in srgb, #b77915 46%, var(--theme-border));\n  position: relative;\n  width: 100%;\n  margin-bottom: 8px;\n  pointer-events: none;\n}\n.request-dock > :not(.sr-only) {\n  pointer-events: auto;\n}\n.request-dock-host {\n  flex: none;\n  width: 100%;\n  max-width: var(--matter-reading-width, 52rem);\n  box-sizing: border-box;\n  margin: 0 auto;\n  padding: 8px 28px;\n}\n.request-card {\n  --request-body-max: clamp(96px, calc(100dvh - var(--thread-composer-keyboard-inset, 0px) - 380px), 420px);\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  overflow: hidden;\n  border: 1px solid var(--request-edge, var(--theme-border));\n  border-radius: var(--request-radius, 16px);\n  background: var(--request-surface, var(--theme-panel));\n  box-shadow: var(--matter-composer-shadow, 0 8px 24px rgb(0 0 0 / 12%));\n  color: var(--theme-fg);\n  font-size: 13px;\n  line-height: 1.5;\n}\n:root[data-theme-effective=dark] .request-dock {\n  --request-edge: color-mix(in srgb, #edb75d 40%, var(--theme-border));\n}\n.request-card-head {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-height: 38px;\n  padding: 5px 6px 0 14px;\n}\n.request-card-title {\n  flex: 1 1 auto;\n  min-width: 0;\n  margin: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 600;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.request-card-body {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: var(--request-body-max);\n  padding: 4px 14px 10px;\n  overflow: hidden auto;\n  overscroll-behavior: contain;\n}\n.request-card-body > * {\n  flex: none;\n  margin: 0;\n}\n.request-card-command {\n  max-height: 11.5rem;\n  padding: 8px 10px;\n  overflow: auto;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font-size: 12px;\n  line-height: 1.55;\n  overscroll-behavior: contain;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.request-card-command code {\n  font: inherit;\n  font-family: var(--theme-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);\n}\n.request-card-subject {\n  font-weight: 500;\n  overflow-wrap: anywhere;\n  white-space: pre-wrap;\n}\n.request-card[data-topic=edit] .request-card-subject,\n.request-card[data-topic=read] .request-card-subject {\n  font-family: var(--theme-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);\n  font-size: 12px;\n}\n.request-card-diff {\n  max-height: 15rem;\n  overflow: auto;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  overscroll-behavior: contain;\n}\n.request-card-diff .thread-diff {\n  margin: 0;\n  border: 0;\n  border-radius: 0;\n}\n.request-card-reason {\n  color: var(--theme-fg-soft);\n  overflow-wrap: anywhere;\n  white-space: pre-wrap;\n}\n.request-card-plan {\n  overflow-wrap: anywhere;\n}\n.request-card-plan > * {\n  font-size: 13px;\n  line-height: 1.6;\n}\n.request-card-question {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.request-card-question + .request-card-question {\n  margin-top: 6px;\n  padding-top: 12px;\n  border-top: 1px solid var(--theme-border);\n}\n.request-card-question > legend {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 2px 8px;\n  float: left;\n  width: 100%;\n  margin: 0 0 4px;\n  padding: 0;\n}\n.request-card-question > legend + * {\n  clear: both;\n}\n.request-card-topic {\n  flex: none;\n  padding: 0 6px;\n  border-radius: 5px;\n  background: var(--theme-surface-strong, var(--theme-surface));\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 18px;\n}\n.request-card-ask {\n  min-width: 0;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n  white-space: pre-wrap;\n}\n.request-card-question > legend > small {\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.request-card-option {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) 16px;\n  align-items: start;\n  gap: 10px;\n  min-height: 34px;\n  box-sizing: border-box;\n  padding: 7px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 9px;\n  cursor: pointer;\n  transition: border-color 120ms ease, background-color 120ms ease;\n}\n.request-card-check {\n  width: 15px;\n  height: 15px;\n  margin: 2px 0 0;\n  accent-color: var(--theme-accent-solid);\n}\n.request-card-option > span {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.request-card-option b {\n  display: block;\n  font-weight: 500;\n}\n.request-card-option em {\n  margin-left: 6px;\n  color: var(--theme-accent-strong);\n  font-size: 11px;\n  font-style: normal;\n  font-weight: 500;\n}\n.request-card-option small {\n  display: block;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  line-height: 1.45;\n}\n.request-card-option > [data-icon] {\n  width: 15px;\n  height: 15px;\n  margin-top: 2px;\n  color: var(--theme-accent-strong);\n  opacity: 0;\n}\n.request-card-option[data-checked] {\n  border-color: var(--theme-accent-border);\n  background: var(--theme-accent-soft);\n}\n.request-card-option[data-checked] > [data-icon] {\n  opacity: 1;\n}\n.request-card-option:has(:focus-visible) {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n.request-card-question:disabled .request-card-option {\n  cursor: default;\n  opacity: .6;\n}\n.request-card-own {\n  position: relative;\n  display: block;\n}\n.request-card-field {\n  box-sizing: border-box;\n  display: block;\n  width: 100%;\n  min-height: 36px;\n  padding: 7px 10px;\n  border: 1px solid var(--theme-border);\n  border-radius: 9px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font: inherit;\n}\n.request-card-field:focus-visible {\n  border-color: var(--theme-accent-border);\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -1px;\n}\n.request-card-own[data-filled] > .request-card-field {\n  padding-right: 32px;\n  border-color: var(--theme-accent-border);\n}\n.request-card-own > [data-icon] {\n  position: absolute;\n  top: 50%;\n  right: 10px;\n  width: 14px;\n  height: 14px;\n  color: var(--theme-fg-muted);\n  transform: translateY(-50%);\n  pointer-events: none;\n}\n.request-card-words {\n  padding: 0 14px;\n}\n.request-card-words > .request-card-field {\n  max-height: 9rem;\n  resize: none;\n  field-sizing: content;\n}\n.request-card-words > .request-card-actions {\n  padding-inline: 0;\n}\n.request-card-failed {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 6px;\n  padding: 6px 14px 4px;\n  color: var(--status-danger-fg, #d76363);\n  font-size: 12px;\n}\n.request-card-failed .request-card-button {\n  min-height: 26px;\n  padding: 2px 10px;\n  font-size: 12px;\n}\n.request-card-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n  padding: 8px 14px 12px;\n}\n.request-card-actions.is-choices {\n  justify-content: flex-start;\n}\n.request-card-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 32px;\n  box-sizing: border-box;\n  padding: 5px 13px;\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  border-radius: 9px;\n  background: var(--theme-surface);\n  color: var(--theme-fg);\n  font: inherit;\n  font-weight: 500;\n  line-height: 1.35;\n  text-align: center;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n  transition:\n    border-color 120ms ease,\n    background-color 120ms ease,\n    color 120ms ease;\n}\n.request-card-button.is-once,\n.request-card-button.is-primary {\n  border-color: var(--theme-accent-solid);\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.request-card-button.is-words {\n  border-color: transparent;\n  background: transparent;\n  color: var(--theme-fg-soft);\n}\n.request-card-button > small {\n  opacity: .8;\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.request-card-button:active {\n  background: var(--theme-hover);\n}\n.request-card-button.is-once:active,\n.request-card-button.is-primary:active {\n  background: var(--theme-accent-solid-hover);\n}\n.request-card-button:focus-visible,\n.request-dock-controls button:focus-visible,\n.request-dock-folded:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 2px;\n}\n.request-card-button:disabled {\n  cursor: default;\n  opacity: .5;\n}\n@media (hover: hover) {\n  .request-card-button:not(:disabled):hover {\n    border-color: var(--theme-border-contrast, var(--theme-border-strong));\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n  .request-card-button.is-once:not(:disabled):hover,\n  .request-card-button.is-primary:not(:disabled):hover {\n    border-color: var(--theme-accent-solid-hover);\n    background: var(--theme-accent-solid-hover);\n    color: var(--theme-accent-solid-fg);\n  }\n  .request-card-option:not([data-checked]):hover {\n    background: var(--theme-hover);\n  }\n  .request-card-question:disabled .request-card-option:hover {\n    background: transparent;\n  }\n}\n.request-dock-controls {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  color: var(--theme-fg-muted);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n}\n.request-dock-controls button {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n.request-dock-controls svg {\n  width: 16px;\n  height: 16px;\n}\n.request-dock-folded {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 36px;\n  box-sizing: border-box;\n  padding: 5px 12px;\n  border: 1px solid var(--request-edge);\n  border-radius: 12px;\n  background: var(--request-surface, var(--theme-panel));\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 13px;\n  text-align: left;\n  cursor: pointer;\n}\n.request-dock-folded > b {\n  flex: none;\n  font-weight: 600;\n}\n.request-dock-folded > span:not(.matter-status-dot) {\n  flex: 1 1 0;\n  min-width: 0;\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.request-dock-folded > small {\n  flex: none;\n  min-width: 18px;\n  padding: 0 5px;\n  box-sizing: border-box;\n  border-radius: 9px;\n  background: var(--theme-surface-strong, var(--theme-surface));\n  font-size: 11px;\n  line-height: 18px;\n  text-align: center;\n  font-variant-numeric: tabular-nums;\n}\n.request-dock-folded > svg {\n  flex: none;\n  width: 16px;\n  height: 16px;\n  color: var(--theme-fg-muted);\n}\n.request-dock-note {\n  width: fit-content;\n  max-width: 100%;\n  box-sizing: border-box;\n  margin: 0 auto 6px;\n  padding: 5px 12px;\n  border: 1px solid var(--theme-border);\n  border-radius: 10px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-soft);\n  font-size: 12px;\n}\n@media (hover: hover) {\n  .request-dock-controls button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n  .request-dock-folded:hover {\n    background: var(--theme-hover);\n  }\n}\n@media (max-width: 639px) {\n  .request-dock {\n    margin-bottom: 6px;\n  }\n  .request-dock-host {\n    padding: 6px 9px calc(6px + env(safe-area-inset-bottom));\n  }\n  .request-card {\n    --request-body-max: clamp(88px, calc(100dvh - var(--thread-composer-keyboard-inset, 0px) - 400px), 46dvh);\n  }\n  .request-card-head {\n    padding-left: 12px;\n  }\n  .request-card-diff .thread-diff-number:first-child:has(+ .thread-diff-number) {\n    display: none;\n  }\n  .request-card-body {\n    padding-inline: 12px;\n  }\n  .request-card-words {\n    padding-inline: 12px;\n  }\n  .request-card-failed {\n    padding-inline: 12px;\n  }\n  .request-card-failed .request-card-button {\n    flex: none;\n    min-height: 36px;\n  }\n  .request-card-actions {\n    gap: 8px;\n    padding: 8px 12px 12px;\n  }\n  .request-card-actions .request-card-button {\n    flex: 1 1 auto;\n    min-width: 5.5rem;\n    min-height: 44px;\n  }\n  .request-card-option {\n    min-height: 44px;\n    padding-block: 10px;\n  }\n  .request-card-field {\n    min-height: 44px;\n    font-size: 16px;\n  }\n  .request-dock-controls button {\n    width: 36px;\n    height: 36px;\n  }\n  .request-dock-folded {\n    min-height: 44px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .request-card-option,\n  .request-card-button {\n    transition: none;\n  }\n}\n");
 
+// src/styles/diff-words.css
+styleInject(":root {\n  --diff-word-add: light-dark(color-mix(in oklch, var(--status-success-fg, #1a7f37) 18%, transparent), color-mix(in oklch, var(--status-success-fg, #3fb950) 11%, transparent));\n  --diff-word-remove: light-dark(color-mix(in oklch, var(--status-danger-fg, #cf222e) 16%, transparent), color-mix(in oklch, var(--status-danger-fg, #f85149) 12%, transparent));\n}\n.diff-word {\n  border-radius: 2px;\n}\n.diff-word[data-side=add] {\n  background: var(--diff-word-add);\n}\n.diff-word[data-side=remove] {\n  background: var(--diff-word-remove);\n}\n");
+
 // src/styles/request-animations.css
 styleInject(".request-spin {\n  animation: request-spin 1s linear infinite;\n}\n.request-pulse {\n  animation: request-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n@keyframes request-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes request-pulse {\n  50% {\n    opacity: .5;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .request-spin,\n  .request-pulse,\n  .workbench-thread-picker-popover .is-spinning {\n    animation: none;\n  }\n}\n");
 export {
@@ -41979,6 +42161,8 @@ export {
   createDefaultPluginContextValue,
   createWorkspacePathResolver,
   detectLocale,
+  diffTokenColor,
+  diffWordMarks,
   displayThreadTitle,
   documentThemeFeatures,
   flushThreadReadingState,
@@ -42008,6 +42192,7 @@ export {
   isThemeFeature,
   languageForPath,
   localFileHref,
+  markTokens,
   matchesModKey,
   matchesSendModKey,
   mergePluginState,

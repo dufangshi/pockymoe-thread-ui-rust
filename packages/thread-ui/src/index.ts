@@ -248,6 +248,7 @@ export { ThreadOpeningBar, ThreadOpeningSkeleton, ThreadRefreshingBanner, type T
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';
 import './styles/notifications.css';
 import './styles/requests.css';
+import './styles/diff-words.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 
 export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } from './components/RecoverableImage';
@@ -261,3 +262,5 @@ export type { PromptQuote } from './components/composer/promptQuotes';
 export { clipQuote, composeQuotedPrompt } from './components/composer/promptQuotes';
 export type { QuoteAnnotation, QuoteScope, SideChatQuote } from './components/quotes/QuoteScope';
 export { QuoteScopeContext, useQuoteScope } from './components/quotes/QuoteScope';
+
+export { diffTokenColor, diffWordMarks, markTokens, type DiffLineSide, type MarkedToken, type WordRange } from './components/diff/wordMarks';

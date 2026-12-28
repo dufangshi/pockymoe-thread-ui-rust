@@ -47,6 +47,8 @@ export interface ThreadContextInspector {
   loadSteps?: (() => Promise<ThreadContextStepsDto | null>) | undefined;
   /** Opens the setting that turns the analysis on; absent where it cannot be reached. */
   openSettings?: (() => void) | undefined;
+  /** Opens where this device's Supervisor is updated; only for who administers it. */
+  openUpdate?: (() => void) | undefined;
 }
 
 type LoadState = {
@@ -218,10 +220,12 @@ function sourceLabel(snapshot: ContextInspectionSnapshotDto | null) {
 }
 
 /** Why there are no categories to show. The total above stays either way. */
-function ContextNote({ state, inspector, hasSnapshot, onRetry }: {
+function ContextNote({ state, inspector, hasSnapshot, hasReading, onRetry }: {
   state: LoadState;
   inspector: ThreadContextInspector | null | undefined;
   hasSnapshot: boolean;
+  /** Without one the summary already says when the figures begin; the rest waits for them. */
+  hasReading: boolean;
   onRetry: () => void;
 }) {
   useI18n();
@@ -254,6 +258,7 @@ function ContextNote({ state, inspector, hasSnapshot, onRetry }: {
       </div>
     );
   }
+  if (!hasReading && !hasSnapshot) return reason ? <p className="thread-context-note" data-context-note="unavailable">{reason}</p> : null;
   if (!response.supported) {
     return <p className="thread-context-note" data-context-note="unsupported"><span>{translate('chat.contextUnsupportedNote')}</span>{reason}</p>;
   }
@@ -492,7 +497,10 @@ export function ComposerContextControl({
                 inspectionOff={state.response ? !state.response.enabled || state.response.availability === 'disabled' : false}
                 openSettings={inspector?.openSettings} />)
               : steps.unsupported
-                ? <p className="thread-context-note" data-context-note="unsupported">{translate('chat.contextStepsNeedUpdate')}</p>
+                ? <p className="thread-context-note" data-context-note="unsupported">
+                  <span>{translate('chat.contextStepsNeedUpdate')}</span>
+                  {inspector?.openUpdate ? <button type="button" className="thread-context-link" onClick={inspector.openUpdate}>{translate('chat.contextUpdateDevice')}</button> : null}
+                </p>
               : steps.error
                 ? (
                   <p className="thread-context-note" data-context-note="failed">
@@ -507,58 +515,52 @@ export function ComposerContextControl({
                   </p>
                 )
           ) : <>
-          <div className="thread-context-summary" data-tone={tone}>
+          {reading ? <div className="thread-context-summary" data-tone={tone}>
             <div className="thread-context-hero">
-              <strong className="thread-context-percent">{reading ? formatContextPercent(reading.used, reading.window, true) : '—'}</strong>
-              {reading ? (
-                <span className="thread-context-amount">
-                  {approximate(estimatedTotal)}{formatContextTokens(reading.used)}
-                  <span className="thread-context-amount-window"> / {formatContextTokens(reading.window)}</span>
-                </span>
-              ) : <span className="thread-context-amount">{translate('chat.contextNoData')}</span>}
-              {reading && !arranged ? (
+              <strong className="thread-context-percent">{formatContextPercent(reading.used, reading.window, true)}</strong>
+              <span className="thread-context-amount">
+                {approximate(estimatedTotal)}{formatContextTokens(reading.used)}
+                <span className="thread-context-amount-window"> / {formatContextTokens(reading.window)}</span>
+              </span>
+              {!arranged ? (
                 <span className="thread-context-remaining">{translate('chat.contextRemaining', { value1: formatContextTokens(Math.max(0, reading.window - reading.used)) })}</span>
               ) : null}
             </div>
-            {reading ? (
-              // Categories only at the total they were counted at: once it moved on,
-              // the bar is the plain total and the rows below say how old they are.
-              <ContextBar
-                segments={showCategoryOccupancy ? usedSegments : [{ id: 'used', label: '', slot: -1, tokens: reading.used }]}
-                reservedEnd={showCategoryOccupancy ? arranged.buffer.map(segmentOf) : []}
-                window={reading.window}
-                tick={threshold}
-                label={translate('chat.contextBarLabel', {
-                  percent: percentText,
-                  parts: (showCategoryOccupancy ? usedSegments : []).map((segment) => `${segment.label} ${formatContextTokens(segment.tokens)}`).join(translate('chat.listSeparator')),
-                })}
-              />
-            ) : null}
+            {/* Categories only at the total they were counted at: once it moved on,
+                the bar is the plain total and the rows below say how old they are. */}
+            <ContextBar
+              segments={showCategoryOccupancy ? usedSegments : [{ id: 'used', label: '', slot: -1, tokens: reading.used }]}
+              reservedEnd={showCategoryOccupancy ? arranged.buffer.map(segmentOf) : []}
+              window={reading.window}
+              tick={threshold}
+              label={translate('chat.contextBarLabel', {
+                percent: percentText,
+                parts: (showCategoryOccupancy ? usedSegments : []).map((segment) => `${segment.label} ${formatContextTokens(segment.tokens)}`).join(translate('chat.listSeparator')),
+              })}
+            />
             {arranged && !movedOn && usedSegments.length > 1 && analyzed && (separateComposition || contextPercent(analyzed.used, analyzed.window) < 25) ? (
               <div className="thread-context-makeup">
                 <span className="thread-context-makeup-label">{translate(separateComposition ? 'chat.contextCompositionMakeup' : 'chat.contextMakeup')}</span>
                 <ContextBar segments={usedSegments} window={Math.max(1, miniTotal)} />
               </div>
             ) : null}
-            {reading ? (
-              <p className="thread-context-meta" data-stale={stale || undefined}>
-                <span title={reading.updatedAt ? new Date(reading.updatedAt).toLocaleString(getLocale()) : undefined}>
-                  {[sourceLabel(movedOn ? null : snapshot), age].filter(Boolean).join(' · ')}
+            <p className="thread-context-meta" data-stale={stale || undefined}>
+              <span title={reading.updatedAt ? new Date(reading.updatedAt).toLocaleString(getLocale()) : undefined}>
+                {[sourceLabel(movedOn ? null : snapshot), age].filter(Boolean).join(' · ')}
+              </span>
+              {stale ? (
+                <span className="thread-context-stale">
+                  {movedOn ? translate('chat.contextCategoriesOlder', { value1: contextAge(snapshot?.updatedAt, now) ?? '' }) : translate('chat.contextStale')}
                 </span>
-                {stale ? (
-                  <span className="thread-context-stale">
-                    {movedOn ? translate('chat.contextCategoriesOlder', { value1: contextAge(snapshot?.updatedAt, now) ?? '' }) : translate('chat.contextStale')}
-                  </span>
-                ) : null}
-              </p>
-            ) : null}
+              ) : null}
+            </p>
             {snapshot?.autoCompactEnabled === false
               ? <p className="thread-context-meta">{translate('chat.contextAutoCompactOff')}</p>
               : threshold != null
                 ? <p className="thread-context-meta">{translate('chat.contextAutoCompactAt', { value1: formatContextTokens(threshold) })}</p>
                 : null}
-          </div>
-          <ContextNote state={state} inspector={inspector} hasSnapshot={Boolean(arranged)} onRetry={retry} />
+          </div> : <p className="thread-context-note" data-context-note="empty">{translate('chat.contextNoData')}</p>}
+          <ContextNote state={state} inspector={inspector} hasSnapshot={Boolean(arranged)} hasReading={Boolean(reading)} onRetry={retry} />
           {arranged ? <ContextBreakdown snapshot={snapshot!} /> : null}
           {!arranged && loading && !state.response ? (
             <div className="thread-context-skeleton" aria-hidden="true"><span /><span /><span /><span /></div>

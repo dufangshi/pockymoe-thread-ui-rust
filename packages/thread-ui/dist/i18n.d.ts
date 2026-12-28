@@ -88,7 +88,7 @@ declare const en: {
         readonly other: "{{count}} devices are running older versions and are not included";
     };
     readonly "desktopDevices.systemGenerated": "System generated";
-    readonly "desktopDevices.noDeviceModels": "This device has no model breakdown";
+    readonly "desktopDevices.noDeviceModels": "This device has only a running total, no model breakdown: it is offline, or its Supervisor is too old.";
     readonly "desktopDevices.fullModelName": "Full model name";
     readonly "desktopDevices.model": "Model";
     readonly "desktopDevices.usageMissingDevices": {
@@ -96,9 +96,22 @@ declare const en: {
         readonly other: "{{count}} devices have no statistics for this range";
     };
     readonly "desktopDevices.usageMissingHint": "They are offline, or their Supervisor is too old to count usage by time. They appear here once updated.";
-    readonly "desktopDevices.usageNeedsUpdate": "Your Supervisors are too old to count usage by time. It appears here once they are updated";
+    readonly "desktopDevices.usageNeedsUpdate": "No usage can be read: the devices are offline, or their Supervisor is too old to count usage by time.";
+    readonly "desktopDevices.usageEmptyRange": "No turns ran in this time.";
+    readonly "desktopDevices.usageEmptyEver": "No turns yet. Each one’s usage is counted here.";
+    readonly "desktopDevices.usageEmptyOrigin": "No turns started by “{{origin}}” in this time.";
+    readonly "desktopDevices.usageOffline": {
+        readonly one: "The device is offline. Its usage can be read once it is back.";
+        readonly other: "The devices are offline. Their usage can be read once they are back.";
+    };
+    readonly "desktopDevices.usageNoPrices": "None of the models used has a price, so there is no cost.";
+    readonly "desktopDevices.setPrices": "Set model prices";
+    readonly "desktopDevices.usageNoTokens": "These turns reported no token usage.";
+    readonly "desktopDevices.usageNoRows": {
+        readonly one: "{{count}} turn has no recorded {{group}}.";
+        readonly other: "{{count}} turns have no recorded {{group}}.";
+    };
     readonly "desktopDevices.usageShowAll": "Show all time";
-    readonly "desktopDevices.usageNoneInRange": "No usage in this range";
     readonly "desktopDevices.usagePrevious": "Previous page";
     readonly "desktopDevices.usageNext": "Next page";
     readonly "desktopDevices.usagePage": "{{page}} / {{pages}}";
@@ -112,7 +125,6 @@ declare const en: {
     readonly "desktopDevices.originUnavailable": "This runtime does not break usage down by origin.";
     readonly "desktopDevices.usagePartial": "Some devices provide partial or cached data. Runtime activity has lifetime usage only; it is included only in All time.";
     readonly "desktopDevices.usageBreakdown": "Input (including cache) {{input}} · cache read {{read}} · cache write {{write}} · output {{output}} · reasoning {{reasoning}}";
-    readonly "desktopDevices.noUsage": "No recorded usage in this range";
     readonly "desktopDevices.turnOrigins": "Owner {{owner}} · guest {{guest}} · agent {{agent}} · automation {{automation}} · unknown {{unknown}}";
     readonly "desktopDevices.usageDefinition": "Default turns include every origin. A turn can touch several models; model row counts can overlap. Token totals include cache use; reasoning is part of output. Costs sum known model prices. Undated turns are included in All time totals, without a daily bucket.";
     readonly "desktopDevices.workspaceUsage": "Workspace usage";
@@ -197,7 +209,7 @@ declare const en: {
     readonly "desktopDevices.usageMetric": "Usage metric";
     readonly "desktopDevices.tokens": "Tokens";
     readonly "desktopDevices.cost": "Cost";
-    readonly "desktopDevices.noRangeUsage": "No usage data in this range";
+    readonly "desktopDevices.usageNoTimes": "These turns have no recorded time.";
     readonly "desktopDevices.hourlyUnavailable": "Some devices do not report hourly usage. Select another device to view it.";
     readonly "desktopDevices.models": "Model distribution";
     readonly "desktopDevices.byTurns": "By turns";
@@ -264,7 +276,6 @@ declare const en: {
     readonly "desktopDevices.updating": "Updating";
     readonly "desktopDevices.readingPendingDevices": "Reading {{devices}}…";
     readonly "desktopDevices.cachedUpdatingNote": "Showing cached data while fresh answers load.";
-    readonly "desktopDevices.emptyRangeHint": "Try another time range, or run a turn on an online device.";
     readonly "desktopDevices.equivalentCost": "Equivalent cost";
     readonly "desktopDevices.succeededRate": "{{pct}} succeeded";
     readonly "desktopDevices.cacheHitRate": "Cache hit rate";
@@ -882,12 +893,26 @@ declare const en: {
     readonly 'search.count': "{{count}}{{more}} matches";
     readonly 'search.more': "Next results";
     readonly 'search.previous': "Previous results";
-    readonly 'search.refine': "Showing the first 50 matches. Refine your search for more.";
+    readonly 'search.refine': "Showing the first {{count}} matches. Refine your search for more.";
     readonly 'search.localScope': "Searches saved threads on this device only.";
     readonly 'search.you': "You";
     readonly 'search.assistant': "Assistant";
     readonly 'search.title': "Title";
     readonly 'search.localDevice': "Local device";
+    readonly 'search.recents': "Recent threads";
+    readonly 'search.actions': "Actions";
+    readonly 'search.threads': "Threads";
+    readonly 'search.messages': "Messages";
+    readonly 'search.findHere': "Find in this thread";
+    readonly 'search.showTerminal': "Open terminal";
+    readonly 'search.hideTerminal': "Hide terminal";
+    readonly 'search.toLight': "Switch to light";
+    readonly 'search.toDark': "Switch to dark";
+    readonly 'search.next': "Next (earlier)";
+    readonly 'search.prev': "Previous (later)";
+    readonly 'search.position': "{{index}} of {{count}}{{more}}";
+    readonly 'search.nothing': "No matching threads or actions.";
+    readonly 'search.palettePlaceholder': "Search threads and actions…";
     readonly "environments.dokploy.heading": "Dokploy";
     readonly "environments.dokploy.stateNotInstalled": "Not installed";
     readonly "environments.dokploy.stateStopped": "Stopped";
@@ -2392,6 +2417,7 @@ declare const en: {
     readonly "vscode.openTunnel": "Open vscode.dev";
     readonly "vscode.openInVsCode": "Open in VS Code";
     readonly "vscode.openInVsCodeTitle": "Open {{value1}} in VS Code (vscode.dev, new tab)";
+    readonly "workbench.glanceChanges": "{{files}} files changed most recently, {{added}} lines added, {{removed}} removed";
     readonly "workbench.gitOpen": "View Git changes";
     readonly "workbench.gitRefresh": "Refresh Git status";
     readonly "workbench.gitWorkingCopy": "Working directory";
@@ -3169,6 +3195,20 @@ declare const en: {
     readonly "workbench.hasUnsentDraft": "Has an unsent draft";
     readonly "workbench.firstPrompt": "First prompt (optional)";
     readonly "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty";
+    readonly "workbench.moreOptions": "More";
+    readonly "workbench.agentNotInstalled": "Not installed";
+    readonly "workbench.agentSignInFirst": "{{agent}} is not signed in.";
+    readonly "workbench.agentCliMissing": "{{agent}} cannot start yet: {{command}} is not installed on this device.";
+    readonly "workbench.agentAdapterMissing": "{{agent}} still needs its adapter.";
+    readonly "workbench.agentUnreachable": "{{agent}} cannot start right now.";
+    readonly "workbench.agentNoModels": "{{agent}} returned no models. Check its sign-in and settings.";
+    readonly "workbench.agentModelsFailed": "Could not read the models of {{agent}}.";
+    readonly "workbench.noAgentsOnDevice": "This device has no agents yet.";
+    readonly "workbench.askDeviceOwner": "Ask the device's owner.";
+    readonly "workbench.loadingModels": "Loading models…";
+    readonly "workbench.closeNewThreadTitle": "Close the new thread?";
+    readonly "workbench.closeNewThreadBody": "The prompt you wrote will be lost.";
+    readonly "workbench.closeNewThreadConfirm": "Close";
     readonly "workbench.createAndSend": "Create and send";
     readonly "workbench.openingThread": "Opening…";
     readonly "workbench.openingThreadTitle": "Opening {{title}}…";
@@ -3556,6 +3596,10 @@ declare const en: {
     readonly "settings.pricePending": "Awaiting price";
     readonly "settings.pricingSource": "Pricing source";
     readonly "settings.accountScope": "Account settings, shared across devices";
+    readonly "settings.groupBrowser": "This browser";
+    readonly "settings.groupAccount": "Account";
+    readonly "settings.groupDevice": "Device";
+    readonly "settings.groupDeviceName": ": {{device}}";
     readonly "settings.notificationsTab": "Notifications";
     readonly "settings.notificationsDescription": "Choose which turns notify you when they finish.";
     readonly "settings.notificationsSubscribed": "Subscribed turns";
@@ -4187,7 +4231,7 @@ declare const en: {
     readonly "settings.deviceSettingsTitle": "Device settings";
     readonly "settings.deviceSettingsLink": "Device settings · {{device}}";
     readonly "settings.openDevicePage": "Open device page";
-    readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
+    readonly "settings.windowDescriptionRelay": "Preferences, notifications and plugins.";
     readonly "settings.outsideAgents.title": "Outside agents";
     readonly "settings.outsideAgents.allow": "Allow";
     readonly "settings.outsideAgents.deny": "Deny";
@@ -6024,7 +6068,7 @@ declare const en: {
     readonly "chat.contextBarLabel": "{{percent}} used: {{parts}}";
     readonly "chat.contextEstimatedValue": "about";
     readonly "chat.contextClose": "Close context panel";
-    readonly "chat.contextNoData": "No usage reported yet";
+    readonly "chat.contextNoData": "No usage yet. After a message, the model reports how much it read.";
     readonly "chat.contextRemaining": "{{value1}} left";
     readonly "chat.contextMakeup": "What the used part holds";
     readonly "chat.contextOutsideWindow": "Outside the window · not counted as used";
@@ -6112,7 +6156,8 @@ declare const en: {
     readonly "chat.contextCumulativeOff": "Turn on detailed context analysis to record the breakdown from the next turn.";
     readonly "chat.contextTimeTitle": "Time";
     readonly "chat.contextTimeBarLabel": "Model {{model}}, tools and waits {{other}}";
-    readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. Update it in Settings and new requests will appear here.";
+    readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. After an update, new requests appear here.";
+    readonly "chat.contextUpdateDevice": "Update";
     readonly "chat.contextStepsFailed": "Could not load the record.";
     readonly "chat.contextCategoryMessages": "Messages";
     readonly "chat.contextCategoryProviderOverhead": "Provider overhead";
@@ -6447,6 +6492,19 @@ declare const en: {
     readonly "chat.errorTurnUnfinished": "This turn did not finish: {{reason}}";
     readonly "chat.retryPrompt": "Retry";
     readonly "chat.rawError": "Original error";
+    readonly "chat.outline": "Prompts";
+    readonly "chat.outlineClose": "Close the prompt list";
+    readonly "chat.outlineOpen": "All prompts";
+    readonly "chat.outlineCount": "{{count}}";
+    readonly "chat.outlineLoading": "Loading…";
+    readonly "chat.outlineAdded": "Added";
+    readonly "chat.outlineNoText": "(attachments only)";
+    readonly "chat.gapTurns": {
+        readonly one: "{{count}} turn not loaded";
+        readonly other: "{{count}} turns not loaded";
+    };
+    readonly "chat.gapNext": "Load the next {{count}} turns";
+    readonly "chat.gapPrevious": "Load the previous {{count}} turns";
     readonly "chat.earlierTurns": "{{count}} earlier turns";
     readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
     readonly 'chat.tableMoreColumns': {
@@ -8297,8 +8355,21 @@ declare const zhCN: {
     };
     "desktopDevices.usageMissingHint": string;
     "desktopDevices.usageNeedsUpdate": string;
+    "desktopDevices.usageEmptyRange": string;
+    "desktopDevices.usageEmptyEver": string;
+    "desktopDevices.usageEmptyOrigin": string;
+    "desktopDevices.usageOffline": {
+        one: string;
+        other: string;
+    };
+    "desktopDevices.usageNoPrices": string;
+    "desktopDevices.setPrices": string;
+    "desktopDevices.usageNoTokens": string;
+    "desktopDevices.usageNoRows": {
+        one: string;
+        other: string;
+    };
     "desktopDevices.usageShowAll": string;
-    "desktopDevices.usageNoneInRange": string;
     "desktopDevices.usagePrevious": string;
     "desktopDevices.usageNext": string;
     "desktopDevices.usagePage": string;
@@ -8312,7 +8383,6 @@ declare const zhCN: {
     "desktopDevices.originUnavailable": string;
     "desktopDevices.usagePartial": string;
     "desktopDevices.usageBreakdown": string;
-    "desktopDevices.noUsage": string;
     "desktopDevices.turnOrigins": string;
     "desktopDevices.usageDefinition": string;
     "desktopDevices.workspaceUsage": string;
@@ -8397,7 +8467,7 @@ declare const zhCN: {
     "desktopDevices.usageMetric": string;
     "desktopDevices.tokens": string;
     "desktopDevices.cost": string;
-    "desktopDevices.noRangeUsage": string;
+    "desktopDevices.usageNoTimes": string;
     "desktopDevices.hourlyUnavailable": string;
     "desktopDevices.models": string;
     "desktopDevices.byTurns": string;
@@ -8464,7 +8534,6 @@ declare const zhCN: {
     "desktopDevices.updating": string;
     "desktopDevices.readingPendingDevices": string;
     "desktopDevices.cachedUpdatingNote": string;
-    "desktopDevices.emptyRangeHint": string;
     "desktopDevices.equivalentCost": string;
     "desktopDevices.succeededRate": string;
     "desktopDevices.cacheHitRate": string;
@@ -9082,12 +9151,26 @@ declare const zhCN: {
     'search.count': "{{count}}{{more}} 条结果";
     'search.more': "下一页";
     'search.previous': "上一页";
-    'search.refine': "已显示前 50 条结果，请细化搜索词。";
+    'search.refine': "已显示前 {{count}} 条结果，请细化搜索词。";
     'search.localScope': "仅搜索此设备已保存的线程。";
     'search.you': "你";
     'search.assistant': "助手";
     'search.title': "标题";
     'search.localDevice': "本地设备";
+    'search.recents': "最近线程";
+    'search.actions': "动作";
+    'search.threads': "线程";
+    'search.messages': "消息";
+    'search.findHere': "在当前线程中查找";
+    'search.showTerminal': "打开终端";
+    'search.hideTerminal': "收起终端";
+    'search.toLight': "切换为浅色";
+    'search.toDark': "切换为深色";
+    'search.next': "下一条（更早）";
+    'search.prev': "上一条（更新）";
+    'search.position': "第 {{index}} 条，共 {{count}}{{more}} 条";
+    'search.nothing': "没有匹配的线程或动作。";
+    'search.palettePlaceholder': "搜索线程和动作…";
     "environments.dokploy.heading": "Dokploy";
     "environments.dokploy.stateNotInstalled": "未安装";
     "environments.dokploy.stateStopped": "已停止";
@@ -13457,6 +13540,7 @@ declare const zhCN: {
     "vscode.openTunnel": string;
     "vscode.openInVsCode": string;
     "vscode.openInVsCodeTitle": string;
+    "workbench.glanceChanges": "最近改了 {{files}} 个文件，加 {{added}} 行，减 {{removed}} 行";
     "workbench.gitOpen": "查看 Git 改动";
     "workbench.gitRefresh": "刷新 Git 状态";
     "workbench.gitWorkingCopy": "工作目录";
@@ -14234,6 +14318,20 @@ declare const zhCN: {
     "workbench.hasUnsentDraft": "有未发送的草稿";
     "workbench.firstPrompt": "首条提示词（可选）";
     "workbench.firstPromptPlaceholder": "写下第一条提示词，创建后立即发送；也可以留空";
+    "workbench.moreOptions": "更多";
+    "workbench.agentNotInstalled": "未安装";
+    "workbench.agentSignInFirst": "{{agent}} 还没有登录。";
+    "workbench.agentCliMissing": "{{agent}} 还不能用：这台设备没有安装 {{command}}。";
+    "workbench.agentAdapterMissing": "{{agent}} 还需要安装适配器。";
+    "workbench.agentUnreachable": "{{agent}} 现在启动不了。";
+    "workbench.agentNoModels": "{{agent}} 没有返回可用的模型，请检查它的登录和设置。";
+    "workbench.agentModelsFailed": "读取 {{agent}} 的模型失败。";
+    "workbench.noAgentsOnDevice": "这台设备还没有智能体。";
+    "workbench.askDeviceOwner": "请设备的主人处理。";
+    "workbench.loadingModels": "正在读取模型…";
+    "workbench.closeNewThreadTitle": "关闭新建线程？";
+    "workbench.closeNewThreadBody": "写好的提示词会丢失。";
+    "workbench.closeNewThreadConfirm": "关闭";
     "workbench.createAndSend": "创建并发送";
     "workbench.openingThread": "正在打开…";
     "workbench.openingThreadTitle": "正在打开 {{title}}…";
@@ -14621,6 +14719,10 @@ declare const zhCN: {
     "settings.pricePending": "暂未定价";
     "settings.pricingSource": "价格来源";
     "settings.accountScope": "账号设置，所有设备通用";
+    "settings.groupBrowser": "这个浏览器";
+    "settings.groupAccount": "账号";
+    "settings.groupDevice": "设备";
+    "settings.groupDeviceName": "：{{device}}";
     "settings.notificationsTab": "通知";
     "settings.notificationsDescription": "选择哪些轮次结束时通知你。";
     "settings.notificationsSubscribed": "仅订阅的轮次";
@@ -15252,7 +15354,7 @@ declare const zhCN: {
     "settings.deviceSettingsTitle": "设备设置";
     "settings.deviceSettingsLink": "设备设置 · {{device}}";
     "settings.openDevicePage": "在设备页打开";
-    "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
+    "settings.windowDescriptionRelay": "偏好、通知与插件。";
     "settings.outsideAgents.title": "外部智能体";
     "settings.outsideAgents.allow": "允许";
     "settings.outsideAgents.deny": "拒绝";
@@ -17089,7 +17191,7 @@ declare const zhCN: {
     "chat.contextBarLabel": "已用 {{percent}}：{{parts}}";
     "chat.contextEstimatedValue": "约";
     "chat.contextClose": "关闭上下文面板";
-    "chat.contextNoData": "还没有用量数据";
+    "chat.contextNoData": "还没有用量。发出消息后，模型会报告它读取了多少。";
     "chat.contextRemaining": "剩余 {{value1}}";
     "chat.contextMakeup": "已用部分的构成";
     "chat.contextOutsideWindow": "窗口外 · 不计入占用";
@@ -17177,7 +17279,8 @@ declare const zhCN: {
     "chat.contextCumulativeOff": "开启「详细上下文分析」后，下一轮起记录构成。";
     "chat.contextTimeTitle": "耗时";
     "chat.contextTimeBarLabel": "模型 {{model}}，工具与等待 {{other}}";
-    "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求。在设置里更新它之后，新的请求会出现在这里。";
+    "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求，更新后新的请求会出现在这里。";
+    "chat.contextUpdateDevice": "更新";
     "chat.contextStepsFailed": "无法加载记录。";
     "chat.contextCategoryMessages": "消息";
     "chat.contextCategoryProviderOverhead": "模型侧开销";
@@ -17512,6 +17615,19 @@ declare const zhCN: {
     "chat.errorTurnUnfinished": "这一轮没有完成：{{reason}}";
     "chat.retryPrompt": "重试";
     "chat.rawError": "原始错误";
+    "chat.outline": "提问目录";
+    "chat.outlineClose": "关闭提问目录";
+    "chat.outlineOpen": "全部提问";
+    "chat.outlineCount": "共 {{count}} 条";
+    "chat.outlineLoading": "正在加载…";
+    "chat.outlineAdded": "插话";
+    "chat.outlineNoText": "（只有附件）";
+    "chat.gapTurns": {
+        readonly one: "中间 {{count}} 轮未加载";
+        readonly other: "中间 {{count}} 轮未加载";
+    };
+    "chat.gapNext": "加载接下来的 {{count}} 轮";
+    "chat.gapPrevious": "加载前面的 {{count}} 轮";
     "chat.earlierTurns": "更早的 {{count}} 轮";
     "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
     'chat.tableMoreColumns': {
@@ -19375,7 +19491,7 @@ declare const resources: {
             readonly other: "{{count}} devices are running older versions and are not included";
         };
         readonly "desktopDevices.systemGenerated": "System generated";
-        readonly "desktopDevices.noDeviceModels": "This device has no model breakdown";
+        readonly "desktopDevices.noDeviceModels": "This device has only a running total, no model breakdown: it is offline, or its Supervisor is too old.";
         readonly "desktopDevices.fullModelName": "Full model name";
         readonly "desktopDevices.model": "Model";
         readonly "desktopDevices.usageMissingDevices": {
@@ -19383,9 +19499,22 @@ declare const resources: {
             readonly other: "{{count}} devices have no statistics for this range";
         };
         readonly "desktopDevices.usageMissingHint": "They are offline, or their Supervisor is too old to count usage by time. They appear here once updated.";
-        readonly "desktopDevices.usageNeedsUpdate": "Your Supervisors are too old to count usage by time. It appears here once they are updated";
+        readonly "desktopDevices.usageNeedsUpdate": "No usage can be read: the devices are offline, or their Supervisor is too old to count usage by time.";
+        readonly "desktopDevices.usageEmptyRange": "No turns ran in this time.";
+        readonly "desktopDevices.usageEmptyEver": "No turns yet. Each one’s usage is counted here.";
+        readonly "desktopDevices.usageEmptyOrigin": "No turns started by “{{origin}}” in this time.";
+        readonly "desktopDevices.usageOffline": {
+            readonly one: "The device is offline. Its usage can be read once it is back.";
+            readonly other: "The devices are offline. Their usage can be read once they are back.";
+        };
+        readonly "desktopDevices.usageNoPrices": "None of the models used has a price, so there is no cost.";
+        readonly "desktopDevices.setPrices": "Set model prices";
+        readonly "desktopDevices.usageNoTokens": "These turns reported no token usage.";
+        readonly "desktopDevices.usageNoRows": {
+            readonly one: "{{count}} turn has no recorded {{group}}.";
+            readonly other: "{{count}} turns have no recorded {{group}}.";
+        };
         readonly "desktopDevices.usageShowAll": "Show all time";
-        readonly "desktopDevices.usageNoneInRange": "No usage in this range";
         readonly "desktopDevices.usagePrevious": "Previous page";
         readonly "desktopDevices.usageNext": "Next page";
         readonly "desktopDevices.usagePage": "{{page}} / {{pages}}";
@@ -19399,7 +19528,6 @@ declare const resources: {
         readonly "desktopDevices.originUnavailable": "This runtime does not break usage down by origin.";
         readonly "desktopDevices.usagePartial": "Some devices provide partial or cached data. Runtime activity has lifetime usage only; it is included only in All time.";
         readonly "desktopDevices.usageBreakdown": "Input (including cache) {{input}} · cache read {{read}} · cache write {{write}} · output {{output}} · reasoning {{reasoning}}";
-        readonly "desktopDevices.noUsage": "No recorded usage in this range";
         readonly "desktopDevices.turnOrigins": "Owner {{owner}} · guest {{guest}} · agent {{agent}} · automation {{automation}} · unknown {{unknown}}";
         readonly "desktopDevices.usageDefinition": "Default turns include every origin. A turn can touch several models; model row counts can overlap. Token totals include cache use; reasoning is part of output. Costs sum known model prices. Undated turns are included in All time totals, without a daily bucket.";
         readonly "desktopDevices.workspaceUsage": "Workspace usage";
@@ -19484,7 +19612,7 @@ declare const resources: {
         readonly "desktopDevices.usageMetric": "Usage metric";
         readonly "desktopDevices.tokens": "Tokens";
         readonly "desktopDevices.cost": "Cost";
-        readonly "desktopDevices.noRangeUsage": "No usage data in this range";
+        readonly "desktopDevices.usageNoTimes": "These turns have no recorded time.";
         readonly "desktopDevices.hourlyUnavailable": "Some devices do not report hourly usage. Select another device to view it.";
         readonly "desktopDevices.models": "Model distribution";
         readonly "desktopDevices.byTurns": "By turns";
@@ -19551,7 +19679,6 @@ declare const resources: {
         readonly "desktopDevices.updating": "Updating";
         readonly "desktopDevices.readingPendingDevices": "Reading {{devices}}…";
         readonly "desktopDevices.cachedUpdatingNote": "Showing cached data while fresh answers load.";
-        readonly "desktopDevices.emptyRangeHint": "Try another time range, or run a turn on an online device.";
         readonly "desktopDevices.equivalentCost": "Equivalent cost";
         readonly "desktopDevices.succeededRate": "{{pct}} succeeded";
         readonly "desktopDevices.cacheHitRate": "Cache hit rate";
@@ -20169,12 +20296,26 @@ declare const resources: {
         readonly 'search.count': "{{count}}{{more}} matches";
         readonly 'search.more': "Next results";
         readonly 'search.previous': "Previous results";
-        readonly 'search.refine': "Showing the first 50 matches. Refine your search for more.";
+        readonly 'search.refine': "Showing the first {{count}} matches. Refine your search for more.";
         readonly 'search.localScope': "Searches saved threads on this device only.";
         readonly 'search.you': "You";
         readonly 'search.assistant': "Assistant";
         readonly 'search.title': "Title";
         readonly 'search.localDevice': "Local device";
+        readonly 'search.recents': "Recent threads";
+        readonly 'search.actions': "Actions";
+        readonly 'search.threads': "Threads";
+        readonly 'search.messages': "Messages";
+        readonly 'search.findHere': "Find in this thread";
+        readonly 'search.showTerminal': "Open terminal";
+        readonly 'search.hideTerminal': "Hide terminal";
+        readonly 'search.toLight': "Switch to light";
+        readonly 'search.toDark': "Switch to dark";
+        readonly 'search.next': "Next (earlier)";
+        readonly 'search.prev': "Previous (later)";
+        readonly 'search.position': "{{index}} of {{count}}{{more}}";
+        readonly 'search.nothing': "No matching threads or actions.";
+        readonly 'search.palettePlaceholder': "Search threads and actions…";
         readonly "environments.dokploy.heading": "Dokploy";
         readonly "environments.dokploy.stateNotInstalled": "Not installed";
         readonly "environments.dokploy.stateStopped": "Stopped";
@@ -21679,6 +21820,7 @@ declare const resources: {
         readonly "vscode.openTunnel": "Open vscode.dev";
         readonly "vscode.openInVsCode": "Open in VS Code";
         readonly "vscode.openInVsCodeTitle": "Open {{value1}} in VS Code (vscode.dev, new tab)";
+        readonly "workbench.glanceChanges": "{{files}} files changed most recently, {{added}} lines added, {{removed}} removed";
         readonly "workbench.gitOpen": "View Git changes";
         readonly "workbench.gitRefresh": "Refresh Git status";
         readonly "workbench.gitWorkingCopy": "Working directory";
@@ -22456,6 +22598,20 @@ declare const resources: {
         readonly "workbench.hasUnsentDraft": "Has an unsent draft";
         readonly "workbench.firstPrompt": "First prompt (optional)";
         readonly "workbench.firstPromptPlaceholder": "Write the first prompt to send it as the thread starts, or leave it empty";
+        readonly "workbench.moreOptions": "More";
+        readonly "workbench.agentNotInstalled": "Not installed";
+        readonly "workbench.agentSignInFirst": "{{agent}} is not signed in.";
+        readonly "workbench.agentCliMissing": "{{agent}} cannot start yet: {{command}} is not installed on this device.";
+        readonly "workbench.agentAdapterMissing": "{{agent}} still needs its adapter.";
+        readonly "workbench.agentUnreachable": "{{agent}} cannot start right now.";
+        readonly "workbench.agentNoModels": "{{agent}} returned no models. Check its sign-in and settings.";
+        readonly "workbench.agentModelsFailed": "Could not read the models of {{agent}}.";
+        readonly "workbench.noAgentsOnDevice": "This device has no agents yet.";
+        readonly "workbench.askDeviceOwner": "Ask the device's owner.";
+        readonly "workbench.loadingModels": "Loading models…";
+        readonly "workbench.closeNewThreadTitle": "Close the new thread?";
+        readonly "workbench.closeNewThreadBody": "The prompt you wrote will be lost.";
+        readonly "workbench.closeNewThreadConfirm": "Close";
         readonly "workbench.createAndSend": "Create and send";
         readonly "workbench.openingThread": "Opening…";
         readonly "workbench.openingThreadTitle": "Opening {{title}}…";
@@ -22843,6 +22999,10 @@ declare const resources: {
         readonly "settings.pricePending": "Awaiting price";
         readonly "settings.pricingSource": "Pricing source";
         readonly "settings.accountScope": "Account settings, shared across devices";
+        readonly "settings.groupBrowser": "This browser";
+        readonly "settings.groupAccount": "Account";
+        readonly "settings.groupDevice": "Device";
+        readonly "settings.groupDeviceName": ": {{device}}";
         readonly "settings.notificationsTab": "Notifications";
         readonly "settings.notificationsDescription": "Choose which turns notify you when they finish.";
         readonly "settings.notificationsSubscribed": "Subscribed turns";
@@ -23474,7 +23634,7 @@ declare const resources: {
         readonly "settings.deviceSettingsTitle": "Device settings";
         readonly "settings.deviceSettingsLink": "Device settings · {{device}}";
         readonly "settings.openDevicePage": "Open device page";
-        readonly "settings.windowDescriptionRelay": "This browser and your account: preferences, notifications and plugins.";
+        readonly "settings.windowDescriptionRelay": "Preferences, notifications and plugins.";
         readonly "settings.outsideAgents.title": "Outside agents";
         readonly "settings.outsideAgents.allow": "Allow";
         readonly "settings.outsideAgents.deny": "Deny";
@@ -25311,7 +25471,7 @@ declare const resources: {
         readonly "chat.contextBarLabel": "{{percent}} used: {{parts}}";
         readonly "chat.contextEstimatedValue": "about";
         readonly "chat.contextClose": "Close context panel";
-        readonly "chat.contextNoData": "No usage reported yet";
+        readonly "chat.contextNoData": "No usage yet. After a message, the model reports how much it read.";
         readonly "chat.contextRemaining": "{{value1}} left";
         readonly "chat.contextMakeup": "What the used part holds";
         readonly "chat.contextOutsideWindow": "Outside the window · not counted as used";
@@ -25399,7 +25559,8 @@ declare const resources: {
         readonly "chat.contextCumulativeOff": "Turn on detailed context analysis to record the breakdown from the next turn.";
         readonly "chat.contextTimeTitle": "Time";
         readonly "chat.contextTimeBarLabel": "Model {{model}}, tools and waits {{other}}";
-        readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. Update it in Settings and new requests will appear here.";
+        readonly "chat.contextStepsNeedUpdate": "This device’s Supervisor does not record requests yet. After an update, new requests appear here.";
+        readonly "chat.contextUpdateDevice": "Update";
         readonly "chat.contextStepsFailed": "Could not load the record.";
         readonly "chat.contextCategoryMessages": "Messages";
         readonly "chat.contextCategoryProviderOverhead": "Provider overhead";
@@ -25734,6 +25895,19 @@ declare const resources: {
         readonly "chat.errorTurnUnfinished": "This turn did not finish: {{reason}}";
         readonly "chat.retryPrompt": "Retry";
         readonly "chat.rawError": "Original error";
+        readonly "chat.outline": "Prompts";
+        readonly "chat.outlineClose": "Close the prompt list";
+        readonly "chat.outlineOpen": "All prompts";
+        readonly "chat.outlineCount": "{{count}}";
+        readonly "chat.outlineLoading": "Loading…";
+        readonly "chat.outlineAdded": "Added";
+        readonly "chat.outlineNoText": "(attachments only)";
+        readonly "chat.gapTurns": {
+            readonly one: "{{count}} turn not loaded";
+            readonly other: "{{count}} turns not loaded";
+        };
+        readonly "chat.gapNext": "Load the next {{count}} turns";
+        readonly "chat.gapPrevious": "Load the previous {{count}} turns";
         readonly "chat.earlierTurns": "{{count}} earlier turns";
         readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
         readonly 'chat.tableMoreColumns': {
@@ -27583,8 +27757,21 @@ declare const resources: {
         };
         "desktopDevices.usageMissingHint": string;
         "desktopDevices.usageNeedsUpdate": string;
+        "desktopDevices.usageEmptyRange": string;
+        "desktopDevices.usageEmptyEver": string;
+        "desktopDevices.usageEmptyOrigin": string;
+        "desktopDevices.usageOffline": {
+            one: string;
+            other: string;
+        };
+        "desktopDevices.usageNoPrices": string;
+        "desktopDevices.setPrices": string;
+        "desktopDevices.usageNoTokens": string;
+        "desktopDevices.usageNoRows": {
+            one: string;
+            other: string;
+        };
         "desktopDevices.usageShowAll": string;
-        "desktopDevices.usageNoneInRange": string;
         "desktopDevices.usagePrevious": string;
         "desktopDevices.usageNext": string;
         "desktopDevices.usagePage": string;
@@ -27598,7 +27785,6 @@ declare const resources: {
         "desktopDevices.originUnavailable": string;
         "desktopDevices.usagePartial": string;
         "desktopDevices.usageBreakdown": string;
-        "desktopDevices.noUsage": string;
         "desktopDevices.turnOrigins": string;
         "desktopDevices.usageDefinition": string;
         "desktopDevices.workspaceUsage": string;
@@ -27683,7 +27869,7 @@ declare const resources: {
         "desktopDevices.usageMetric": string;
         "desktopDevices.tokens": string;
         "desktopDevices.cost": string;
-        "desktopDevices.noRangeUsage": string;
+        "desktopDevices.usageNoTimes": string;
         "desktopDevices.hourlyUnavailable": string;
         "desktopDevices.models": string;
         "desktopDevices.byTurns": string;
@@ -27750,7 +27936,6 @@ declare const resources: {
         "desktopDevices.updating": string;
         "desktopDevices.readingPendingDevices": string;
         "desktopDevices.cachedUpdatingNote": string;
-        "desktopDevices.emptyRangeHint": string;
         "desktopDevices.equivalentCost": string;
         "desktopDevices.succeededRate": string;
         "desktopDevices.cacheHitRate": string;
@@ -28368,12 +28553,26 @@ declare const resources: {
         'search.count': "{{count}}{{more}} 条结果";
         'search.more': "下一页";
         'search.previous': "上一页";
-        'search.refine': "已显示前 50 条结果，请细化搜索词。";
+        'search.refine': "已显示前 {{count}} 条结果，请细化搜索词。";
         'search.localScope': "仅搜索此设备已保存的线程。";
         'search.you': "你";
         'search.assistant': "助手";
         'search.title': "标题";
         'search.localDevice': "本地设备";
+        'search.recents': "最近线程";
+        'search.actions': "动作";
+        'search.threads': "线程";
+        'search.messages': "消息";
+        'search.findHere': "在当前线程中查找";
+        'search.showTerminal': "打开终端";
+        'search.hideTerminal': "收起终端";
+        'search.toLight': "切换为浅色";
+        'search.toDark': "切换为深色";
+        'search.next': "下一条（更早）";
+        'search.prev': "上一条（更新）";
+        'search.position': "第 {{index}} 条，共 {{count}}{{more}} 条";
+        'search.nothing': "没有匹配的线程或动作。";
+        'search.palettePlaceholder': "搜索线程和动作…";
         "environments.dokploy.heading": "Dokploy";
         "environments.dokploy.stateNotInstalled": "未安装";
         "environments.dokploy.stateStopped": "已停止";
@@ -32743,6 +32942,7 @@ declare const resources: {
         "vscode.openTunnel": string;
         "vscode.openInVsCode": string;
         "vscode.openInVsCodeTitle": string;
+        "workbench.glanceChanges": "最近改了 {{files}} 个文件，加 {{added}} 行，减 {{removed}} 行";
         "workbench.gitOpen": "查看 Git 改动";
         "workbench.gitRefresh": "刷新 Git 状态";
         "workbench.gitWorkingCopy": "工作目录";
@@ -33520,6 +33720,20 @@ declare const resources: {
         "workbench.hasUnsentDraft": "有未发送的草稿";
         "workbench.firstPrompt": "首条提示词（可选）";
         "workbench.firstPromptPlaceholder": "写下第一条提示词，创建后立即发送；也可以留空";
+        "workbench.moreOptions": "更多";
+        "workbench.agentNotInstalled": "未安装";
+        "workbench.agentSignInFirst": "{{agent}} 还没有登录。";
+        "workbench.agentCliMissing": "{{agent}} 还不能用：这台设备没有安装 {{command}}。";
+        "workbench.agentAdapterMissing": "{{agent}} 还需要安装适配器。";
+        "workbench.agentUnreachable": "{{agent}} 现在启动不了。";
+        "workbench.agentNoModels": "{{agent}} 没有返回可用的模型，请检查它的登录和设置。";
+        "workbench.agentModelsFailed": "读取 {{agent}} 的模型失败。";
+        "workbench.noAgentsOnDevice": "这台设备还没有智能体。";
+        "workbench.askDeviceOwner": "请设备的主人处理。";
+        "workbench.loadingModels": "正在读取模型…";
+        "workbench.closeNewThreadTitle": "关闭新建线程？";
+        "workbench.closeNewThreadBody": "写好的提示词会丢失。";
+        "workbench.closeNewThreadConfirm": "关闭";
         "workbench.createAndSend": "创建并发送";
         "workbench.openingThread": "正在打开…";
         "workbench.openingThreadTitle": "正在打开 {{title}}…";
@@ -33907,6 +34121,10 @@ declare const resources: {
         "settings.pricePending": "暂未定价";
         "settings.pricingSource": "价格来源";
         "settings.accountScope": "账号设置，所有设备通用";
+        "settings.groupBrowser": "这个浏览器";
+        "settings.groupAccount": "账号";
+        "settings.groupDevice": "设备";
+        "settings.groupDeviceName": "：{{device}}";
         "settings.notificationsTab": "通知";
         "settings.notificationsDescription": "选择哪些轮次结束时通知你。";
         "settings.notificationsSubscribed": "仅订阅的轮次";
@@ -34538,7 +34756,7 @@ declare const resources: {
         "settings.deviceSettingsTitle": "设备设置";
         "settings.deviceSettingsLink": "设备设置 · {{device}}";
         "settings.openDevicePage": "在设备页打开";
-        "settings.windowDescriptionRelay": "这个浏览器和你的账号：偏好、通知与插件。";
+        "settings.windowDescriptionRelay": "偏好、通知与插件。";
         "settings.outsideAgents.title": "外部智能体";
         "settings.outsideAgents.allow": "允许";
         "settings.outsideAgents.deny": "拒绝";
@@ -36375,7 +36593,7 @@ declare const resources: {
         "chat.contextBarLabel": "已用 {{percent}}：{{parts}}";
         "chat.contextEstimatedValue": "约";
         "chat.contextClose": "关闭上下文面板";
-        "chat.contextNoData": "还没有用量数据";
+        "chat.contextNoData": "还没有用量。发出消息后，模型会报告它读取了多少。";
         "chat.contextRemaining": "剩余 {{value1}}";
         "chat.contextMakeup": "已用部分的构成";
         "chat.contextOutsideWindow": "窗口外 · 不计入占用";
@@ -36463,7 +36681,8 @@ declare const resources: {
         "chat.contextCumulativeOff": "开启「详细上下文分析」后，下一轮起记录构成。";
         "chat.contextTimeTitle": "耗时";
         "chat.contextTimeBarLabel": "模型 {{model}}，工具与等待 {{other}}";
-        "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求。在设置里更新它之后，新的请求会出现在这里。";
+        "chat.contextStepsNeedUpdate": "这台设备的 Supervisor 还不记录每次请求，更新后新的请求会出现在这里。";
+        "chat.contextUpdateDevice": "更新";
         "chat.contextStepsFailed": "无法加载记录。";
         "chat.contextCategoryMessages": "消息";
         "chat.contextCategoryProviderOverhead": "模型侧开销";
@@ -36798,6 +37017,19 @@ declare const resources: {
         "chat.errorTurnUnfinished": "这一轮没有完成：{{reason}}";
         "chat.retryPrompt": "重试";
         "chat.rawError": "原始错误";
+        "chat.outline": "提问目录";
+        "chat.outlineClose": "关闭提问目录";
+        "chat.outlineOpen": "全部提问";
+        "chat.outlineCount": "共 {{count}} 条";
+        "chat.outlineLoading": "正在加载…";
+        "chat.outlineAdded": "插话";
+        "chat.outlineNoText": "（只有附件）";
+        "chat.gapTurns": {
+            readonly one: "中间 {{count}} 轮未加载";
+            readonly other: "中间 {{count}} 轮未加载";
+        };
+        "chat.gapNext": "加载接下来的 {{count}} 轮";
+        "chat.gapPrevious": "加载前面的 {{count}} 轮";
         "chat.earlierTurns": "更早的 {{count}} 轮";
         "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
         'chat.tableMoreColumns': {

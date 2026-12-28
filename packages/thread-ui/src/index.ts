@@ -75,6 +75,8 @@ export {
   type ModelFacts,
   type ModelPickerAgent,
 } from './components/composer/modelPicker/modelPickerLogic';
+export { ModelChip, PermissionChip } from './components/composer/OptionChips';
+export { ComposerSheetWindow, useIsPhone, useTouchKeyboard } from './components/composer/ComposerSheet';
 export { TokenUsageCost, type TokenUsageCostProps } from './components/timeline/TokenUsageCost';
 export {
   ThreadCards,
@@ -193,6 +195,7 @@ export {
   type AppShellNavigationMenuProps,
   type AppShellSettingsDialogProps,
 } from './app-shell/AppShellNavigation';
+export { ThreadGlanceDetails, type LoadThreadGlance } from './components/workbench/ThreadGlance';
 export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
 export { MatterWorkbench } from './components/MatterWorkbench';
 export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } from './components/threadMap/types';
@@ -203,7 +206,7 @@ export type { ThreadMapDevice, ThreadMapPrice, ThreadMapThread, ThreadMapWorkspa
 export { PublicTranscript, transcriptSnapshot, type PublicTranscriptSnapshot } from './components/PublicTranscript';
 
 export { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "./components/graph-ui/Dialog";
-export { SettingsPanels, type SettingsSection } from './components/SettingsPanels';
+export { SettingsPanels, type SettingsGroup, type SettingsSection } from './components/SettingsPanels';
 
 export { I18nProvider, LanguageSwitcher, useI18n, initializeI18n, getLocale, setLocale, translate, t, formatDate, formatNumber, normalizeLocale, detectLocale, LOCALE_STORAGE_KEY, LOCALE_OPTIONS, SUPPORTED_LOCALES, DEFAULT_LOCALE } from './i18n';
 export type { Locale, TranslationKey, TranslationValues } from './i18n';
@@ -212,6 +215,7 @@ export {
   ConversationSearchExcerpt,
   type ConversationSearchScope,
 } from './components/ConversationSearchControls';
+export { coveredByWindow, matchingCommands, matchingThreads, recentConversations, useAppCommands, useWorkbenchPalette, WorkbenchPaletteContext, type SearchMode, type WorkbenchCommand, type WorkbenchPalette } from './components/workbench/commandPalette';
 
 export type { WorkspaceDocumentSnapshot, WorkspaceDocumentSaveInput, WorkspaceSaveReceipt } from "./adapters";
 export { confirmWorkspaceDocumentLeave, getDirtyWorkspaceDocumentCount, approveWorkspaceDocumentUnloadOnce, prepareWorkspaceDocumentUnloadApproval, revokeWorkspaceDocumentUnloadApproval } from "./components/graph-workspace/explorer/workspaceDocuments";
@@ -250,6 +254,9 @@ import './styles/notifications.css';
 import './styles/requests.css';
 import './styles/diff-words.css';
 import './styles/changes.css';
+import './styles/turn-outline.css';
+import './styles/option-chips.css';
+import './styles/thread-glance.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 
 export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } from './components/RecoverableImage';

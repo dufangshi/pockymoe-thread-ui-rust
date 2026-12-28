@@ -53,14 +53,14 @@ import {
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-J6X223HG.js";
+} from "./chunk-LQUIFRDL.js";
 import {
   ConfirmDialog,
   CopyButton,
   confirmAsync,
   copyText,
   matchesModKey
-} from "./chunk-RDMQNFXK.js";
+} from "./chunk-7RSHQFCM.js";
 import {
   ErrorMark,
   Select,
@@ -70,7 +70,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-M4GA7HFU.js";
+} from "./chunk-DNR47IBG.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
@@ -3725,7 +3725,7 @@ function WorkspaceFileTabs({
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
 import { Fragment as Fragment3, jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-SBEW5EPI.js")
+  () => import("./GraphWorkspaceMonacoEditor-UB3522VG.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -3854,7 +3854,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-JZE5AEPB.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-ASIBTTJX.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -5273,7 +5273,7 @@ function GraphWorkspaceExplorer({
 
 // src/components/ThreadGraphWorkspacePanel.tsx
 import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-E3SDWQOG.js").then((module) => ({ default: module.GraphVisualization })));
+var GraphVisualization = lazy2(() => import("./GraphVisualization-AZFDFBWT.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,

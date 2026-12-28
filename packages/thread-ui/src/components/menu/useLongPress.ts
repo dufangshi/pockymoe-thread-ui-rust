@@ -23,7 +23,11 @@ export function useLongPress(onLongPress: (point: { x: number; y: number }) => v
       const touch = event.touches[0];
       if (start.current && touch && Math.hypot(touch.clientX - start.current.x, touch.clientY - start.current.y) > 10) cancel();
     },
-    onTouchEnd: cancel,
+    onTouchEnd(event: TouchEvent) {
+      // No click follows: what opened under the finger must not receive it.
+      if (fired.current && event.cancelable) event.preventDefault();
+      cancel();
+    },
     onTouchCancel: cancel,
     onClickCapture(event: MouseEvent) {
       if (fired.current) { fired.current = false; event.preventDefault(); event.stopPropagation(); }

@@ -1,9 +1,9 @@
 import * as react from 'react';
 import { ReactNode, ButtonHTMLAttributes, RefObject, TouchEvent, MouseEvent, DependencyList, Dispatch, SetStateAction, Component, ErrorInfo, Ref, ComponentType, ForwardRefExoticComponent, RefAttributes, ComponentProps, CSSProperties } from 'react';
 import * as _pockymoe_shared from '@pockymoe/shared';
-import { PromptAttachmentKindDto, ReasoningEffortDto, ModelOptionDto, ThreadTurnDto, ThreadDto, ContextInspectionDetailDto, ThreadContextInspectionDto, ThreadContextStepsDto, CollaborationModeDto, ThreadContextUsageDto, AgentProviderCapabilitiesDto, AgentBackendToolboxItemSchemaDto, AgentBackendHookCommandTemplateDto, AgentBackendManagementSchemaDto, ThreadSkillsDto, ThreadMcpServersDto, ThreadHooksDto, ThreadForkTurnOptionDto, ThreadGoalDto, CreateThreadHookInput, UpdateThreadHookInput, ThreadGoalStatusDto, ProviderHostFileDto, AgentSubscriptionUsageDto, UpdateThreadSettingsInput, ThreadUsageLimitDto, ThreadPendingWakeDto, ThreadTurnTokenBreakdownDto, ThreadTurnPriceEstimateDto, ThreadPendingRequestDto, AgentBackendIdDto, AgentRuntimeStatusDto, RespondThreadActionRequestInput, ThreadHistoryItemDto, ThreadActionRequestDto, ThreadActivityNoteDto, ThreadPendingSteerDto, ThreadHistoryItemDetailDto, ShellStatusDto, ShellSessionDto, ThreadExportTurnOptionsDto, ThreadExportFormatDto, ExportThreadTranscriptInput, ThreadDetailDto, PluginDto, ImportPluginInput } from '@pockymoe/shared';
-import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, F as FileChangesLink, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadShellAdapter, c as ThreadGraphWorkspacePanelProps, d as PluginContextValue, e as ThreadDetailUiAdapter, f as ThreadGraphWorkspaceFeatures, g as SettingsPanels, h as ThreadWorkspaceAdapter, Q as QuoteNote, i as FileChange } from './workspace-panel-DDdiu1dA.js';
-export { C as CHANGE_LETTER, D as DescribeThread, j as FileChanges, k as FileChangesContext, l as FileChangesSource, I as InsertQuoteOptions, m as PluginContext, n as PluginProvider, o as PluginProviderAdapter, p as PromptQuote, q as QuoteAnnotation, r as QuoteMenu, s as QuoteNotes, t as QuoteScope, u as QuoteScopeContext, v as SendPromptInput, w as ShellSocketConnection, x as ShellSocketHandlers, y as SideChatQuote, z as ThreadImageAssetVariant, A as ThreadLinkInfo, W as WorkspaceDocumentSaveInput, B as WorkspaceDocumentSnapshot, E as WorkspaceSaveReceipt, G as WorkspaceTab, H as buildFileChanges, J as changePath, K as clipQuote, L as composeQuotedPrompt, M as createDefaultPluginContextValue, N as flashPlace, O as mergePluginState, R as notesAtLine, U as pluginCapabilities, V as useFileChanges, X as useQuoteNotes, Y as useQuoteScope } from './workspace-panel-DDdiu1dA.js';
+import { PromptAttachmentKindDto, ReasoningEffortDto, ModelOptionDto, ThreadTurnDto, ThreadDto, ContextInspectionDetailDto, ThreadContextInspectionDto, ThreadContextStepsDto, CollaborationModeDto, ThreadContextUsageDto, AgentProviderCapabilitiesDto, AgentBackendToolboxItemSchemaDto, AgentBackendHookCommandTemplateDto, AgentBackendManagementSchemaDto, ThreadSkillsDto, ThreadMcpServersDto, ThreadHooksDto, ThreadForkTurnOptionDto, ThreadGoalDto, CreateThreadHookInput, UpdateThreadHookInput, ThreadGoalStatusDto, ProviderHostFileDto, AgentSubscriptionUsageDto, UpdateThreadSettingsInput, ThreadUsageLimitDto, ThreadPendingWakeDto, ThreadTurnTokenBreakdownDto, ThreadTurnPriceEstimateDto, ThreadGlanceDto, ThreadPendingRequestDto, AgentBackendIdDto, AgentRuntimeStatusDto, RespondThreadActionRequestInput, ThreadHistoryItemDto, ThreadActionRequestDto, ThreadActivityNoteDto, ThreadPendingSteerDto, ThreadHistoryItemDetailDto, ShellStatusDto, ShellSessionDto, ThreadExportTurnOptionsDto, ThreadExportFormatDto, ExportThreadTranscriptInput, ThreadDetailDto, PluginDto, ImportPluginInput } from '@pockymoe/shared';
+import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, F as FileChangesLink, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadShellAdapter, c as ThreadGraphWorkspacePanelProps, d as PluginContextValue, e as ThreadDetailUiAdapter, f as ThreadGraphWorkspaceFeatures, g as SettingsPanels, h as ThreadWorkspaceAdapter, Q as QuoteNote, i as FileChange } from './workspace-panel-NEPKld9H.js';
+export { C as CHANGE_LETTER, D as DescribeThread, j as FileChanges, k as FileChangesContext, l as FileChangesSource, I as InsertQuoteOptions, m as PluginContext, n as PluginProvider, o as PluginProviderAdapter, p as PromptQuote, q as QuoteAnnotation, r as QuoteMenu, s as QuoteNotes, t as QuoteScope, u as QuoteScopeContext, v as SendPromptInput, w as SettingsGroup, x as ShellSocketConnection, y as ShellSocketHandlers, z as SideChatQuote, A as ThreadImageAssetVariant, B as ThreadLinkInfo, W as WorkspaceDocumentSaveInput, E as WorkspaceDocumentSnapshot, G as WorkspaceSaveReceipt, H as WorkspaceTab, J as buildFileChanges, K as changePath, L as clipQuote, M as composeQuotedPrompt, N as createDefaultPluginContextValue, O as flashPlace, R as mergePluginState, U as notesAtLine, V as pluginCapabilities, X as useFileChanges, Y as useQuoteNotes, Z as useQuoteScope } from './workspace-panel-NEPKld9H.js';
 import { TranslationKey } from './i18n.js';
 export { DEFAULT_LOCALE, I18nProvider, LOCALE_OPTIONS, LOCALE_STORAGE_KEY, LanguageSwitcher, Locale, SUPPORTED_LOCALES, TranslationValues, detectLocale, formatDate, formatNumber, getLocale, initializeI18n, normalizeLocale, setLocale, t, translate, useI18n } from './i18n.js';
 import { P as PluginActionOutputContext, T as ThreadPluginAdapter } from './plugin-types-Bdu-3UkT.js';
@@ -147,6 +147,9 @@ interface SelectOption {
     group?: string;
     /** Why a disabled option cannot be chosen: an unavailable mark after it (docs/ui-principles.md §11). */
     disabledReason?: string;
+    /** The option's plain text where its label is drawn (a mark, a second line): the closed
+        control's tooltip and typing to find an option use it. */
+    text?: string;
 }
 interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'defaultValue' | 'onChange' | 'children' | 'name' | 'type' | 'role'> {
     value?: string | number;
@@ -230,7 +233,7 @@ declare function useLongPress(onLongPress: (point: {
 }) => void, delay?: number): {
     onTouchStart(event: TouchEvent): void;
     onTouchMove(event: TouchEvent): void;
-    onTouchEnd: () => void;
+    onTouchEnd(event: TouchEvent): void;
     onTouchCancel: () => void;
     onClickCapture(event: MouseEvent): void;
 };
@@ -323,6 +326,8 @@ interface ThreadContextInspector {
     loadSteps?: (() => Promise<ThreadContextStepsDto | null>) | undefined;
     /** Opens the setting that turns the analysis on; absent where it cannot be reached. */
     openSettings?: (() => void) | undefined;
+    /** Opens where this device's Supervisor is updated; only for who administers it. */
+    openUpdate?: (() => void) | undefined;
 }
 
 /** An agent the model picker can show: its id on the device and its name. */
@@ -560,6 +565,39 @@ interface SubscriptionUsageModel {
     displayName?: string | null | undefined;
 }
 
+/** The model and its effort in one button that opens the composer's model picker. */
+declare function ModelChip({ model, models, effort, facts, disabled, placeholder, onChange }: {
+    model: string | null | undefined;
+    models: ModelOptionDto[];
+    effort: ReasoningEffortDto | null | undefined;
+    facts?: ((model: ModelOptionDto) => ModelFacts | null) | undefined;
+    disabled?: boolean;
+    /** Shown while there is no model to pick (still loading, or none). */
+    placeholder: string;
+    onChange: (input: UpdateThreadSettingsInput) => void;
+}): react.JSX.Element;
+/** What the agent may do without asking, chosen before the thread exists. */
+declare function PermissionChip({ value, agent, disabled, onChange }: {
+    value: PermissionMode;
+    agent: string | null | undefined;
+    disabled?: boolean;
+    onChange: (mode: PermissionMode) => void;
+}): react.JSX.Element;
+
+/**
+ * A touch device typing on its on-screen keyboard: Return must add a line there,
+ * never send, whatever the send shortcut says (a stray tap sent half a message).
+ */
+declare const useTouchKeyboard: () => boolean;
+/** Phone width (docs/ui-principles.md §4): the composer's windows rise from the bottom. */
+declare const useIsPhone: () => boolean;
+/**
+ * The modal window a composer sheet is opened from (the new-thread window). A
+ * modal window takes focus, touches and Esc from everything outside it, so the
+ * sheet is drawn inside it, in the browser's top layer.
+ */
+declare const ComposerSheetWindow: react.Context<RefObject<HTMLElement | null> | null>;
+
 interface TokenUsageCostProps {
     usage?: ThreadTurnTokenBreakdownDto | null;
     price?: Pick<ThreadTurnPriceEstimateDto, 'totalUsd' | 'inputUsd' | 'cachedInputUsd' | 'cacheWriteInputUsd' | 'outputUsd'> | null;
@@ -677,6 +715,54 @@ interface WorkbenchInspector {
     onClose: () => void;
 }
 
+type LoadThreadGlance = (key: string, status: string) => Promise<ThreadGlanceDto | null>;
+/** What a thread's row leaves out: its branch, latest changes and model, and how
+    its last answer ends. The same lines in the hover card and a phone's ⋯ menu. */
+declare function ThreadGlanceDetails({ glance }: {
+    glance: ThreadGlanceDto;
+}): react.JSX.Element;
+
+/** What the one search field is opened for (docs/ui-principles.md §19):
+    `find` looks through the open thread, `palette` starts from recent threads and actions. */
+type SearchMode = 'find' | 'palette';
+/** One thing the palette can do. The host lists only what this reader may do now. */
+interface WorkbenchCommand {
+    id: string;
+    label: string;
+    icon?: ReactNode;
+    /** Its binding as `formatShortcut` takes it, such as `Mod+F`. */
+    shortcut?: string | undefined;
+    run: () => void;
+}
+interface WorkbenchPalette {
+    /** Shown before anything is typed, newest first. */
+    recents: WorkbenchThread[];
+    /** Every thread this page knows, searched by title and place. */
+    threads: WorkbenchThread[];
+    commands: WorkbenchCommand[];
+    onNavigate: (href: string) => void;
+}
+/** Given to the host's search field by the workbench around it. */
+declare const WorkbenchPaletteContext: react.Context<WorkbenchPalette | null>;
+declare const useWorkbenchPalette: () => WorkbenchPalette | null;
+/** Conversations to go back to, in the order given: roots only, each once, without
+    the open one and closed ones. */
+declare function recentConversations(threads: WorkbenchThread[], currentKey: string): WorkbenchThread[];
+declare const matchingThreads: (threads: WorkbenchThread[], query: string) => WorkbenchThread[];
+/** The id counts too, so an English word finds an action in any language. */
+declare const matchingCommands: (commands: WorkbenchCommand[], query: string) => WorkbenchCommand[];
+/** The app's own actions, for every page with a palette. A host leaves out the
+    ones a reader may not use; the map and the theme come from the app shell. */
+declare function useAppCommands({ onNewThread, onOpenSettings }: {
+    onNewThread?: (() => void) | undefined;
+    onOpenSettings?: (() => void) | undefined;
+}): {
+    first: WorkbenchCommand[];
+    last: WorkbenchCommand[];
+};
+/** A window or sheet over `root` keeps the page's shortcuts from opening something under it. */
+declare function coveredByWindow(root: Element | null | undefined): boolean;
+
 /** Rejects when the answer did not get through. */
 type AnswerFromList = (threadKey: string, requestId: string, allow: boolean) => Promise<unknown> | void;
 
@@ -750,6 +836,8 @@ interface WorkbenchToolPanel {
     onToggle: () => void;
     /** Needs a look. A phone's closed menu shows this on its toggle: 'waiting', 'running' or 'failed'. */
     attention?: string | undefined;
+    /** What the palette lists for it, when one button holds several views. */
+    commands?: WorkbenchCommand[] | undefined;
 }
 interface MatterWorkbenchOptions {
     /** Optional host surface additions; absent in the browser workbench. */
@@ -798,6 +886,9 @@ interface MatterWorkbenchOptions {
     /** Warm a thread's detail before it is opened (a row is pressed, or it is a
         dock swipe away), so opening it shows the conversation at once. */
     onPrefetchThread?: (href: string) => void;
+    /** What a row's hover card says beyond the row (`ThreadGlance`), by thread key and
+        its status now; the host keeps answers. Without it rows keep a plain tooltip. */
+    loadThreadGlance?: LoadThreadGlance;
     /** Store a new shortcut order (thread keys, first to last). */
     onReorderShortcuts?: (keys: string[]) => void;
     /** Store a new order of this workspace's conversations (root thread keys,
@@ -809,9 +900,13 @@ interface MatterWorkbenchOptions {
     openTabs?: WorkbenchThread[] | undefined;
     onCloseTab?: ((rootKey: string) => void) | undefined;
     onReorderOpenTabs?: ((rootKeys: string[]) => void) | undefined;
-    onSearch: () => void;
+    /** Opens `search`: for the open thread (Mod+F), or as the palette (Mod+K, the search button). */
+    onSearch: (mode?: SearchMode) => void;
     search?: ReactNode;
     searchOpen?: boolean;
+    /** For the palette's actions; left out where this reader may not. */
+    onNewThread?: (() => void) | undefined;
+    onOpenSettings?: (() => void) | undefined;
     notifications: WorkbenchNotification[];
     unreadCount: number;
     onReadNotifications: () => void;
@@ -899,6 +994,8 @@ interface AppShellNavContextValue {
     setPhoneHand?: (hand: PhoneHand) => void;
     /** Opens the map of every thread on the account's devices. */
     openThreadMap?: () => void;
+    /** The map's binding where the host has one (the desktop client's `Mod+0`). */
+    threadMapShortcut?: string | undefined;
     showReasoningSummaries?: boolean;
     setShowReasoningSummaries?: (enabled: boolean) => void;
     sendShortcut?: ComposerSendShortcut;
@@ -1016,6 +1113,11 @@ declare function ThreadWorkspaceLayout({ workbench, threads, status, loading, er
     to answer (answered on another device, or the turn that asked has ended). */
 type RespondToRequest = (requestId: string, input: RespondThreadActionRequestInput) => Promise<'gone' | void> | void;
 
+interface TurnGap {
+    count: number;
+    afterTurnId: string;
+}
+
 interface ThreadTimelineProps {
     threadId?: string | undefined;
     /** Device + thread key (`${deviceId}:${threadId}`) used to isolate persisted reading state across devices. */
@@ -1065,6 +1167,21 @@ interface ThreadTimelineProps {
         query?: string;
         onLand?: (message: HTMLElement | null) => void;
     };
+    /** A prompt to go to (the outline): its turn's start, or the message itself.
+        Unlike `searchTarget` it opens nothing. */
+    jumpTarget?: {
+        turnId: string;
+        itemId: string | null;
+        key: number;
+    };
+    /** Turns not loaded between two loaded ones, by the turn after them. */
+    turnGaps?: ReadonlyMap<string, TurnGap>;
+    /** Each turn's place in the whole conversation, from 0; turns may be missing here. */
+    turnIndex?: ReadonlyMap<string, number>;
+    /** Loads turns into the gap before `turnId`, from its upper or lower end. */
+    onLoadTurnGap?: (turnId: string, from: 'above' | 'below') => Promise<void>;
+    /** Drawn over the conversation's left margin (the outline's ticks). */
+    outlineRail?: React.ReactNode;
     previousTurnScrollRequestKey?: number;
     nextTurnScrollRequestKey?: number;
     bottomSpacer?: number;
@@ -1110,7 +1227,7 @@ interface ThreadTimelineProps {
     describeHandoffModel?: ((agentId: string, model: string) => string | undefined) | undefined;
     autoCollapseCompletedTurns?: boolean;
 }
-declare function ThreadTimelineComponent({ threadId, stateKey, turns: loadedTurns, totalTurnCount, pendingRequests, activeTurnId, threadRunning, backgroundAgentCount, renderTurnNotification, renderDeliveries, pendingSteers, livePlan, planInComposer, liveItems, backendProgress, respondingRequestId, onRespondToRequest, liveOutput, scrollRequestKey, searchTarget, previousTurnScrollRequestKey, nextTurnScrollRequestKey, bottomSpacer, contentBottomSpacer, className, onTailVisibilityChange, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange, loadingEarlier, onLoadEarlier, ephemeralUserNote, activityNotes, optimisticSteers, optimisticTurn, onLoadHistoryItemDetail, onLoadTurnDetail, detailRefreshing, onOpenThread, onSelectArtifact, onSelectHistoryItemDetail, adapter, harnessSwitches, autoCollapseCompletedTurns, describeHandoffModel, }: ThreadTimelineProps): react.JSX.Element;
+declare function ThreadTimelineComponent({ threadId, stateKey, turns: loadedTurns, totalTurnCount, pendingRequests, activeTurnId, threadRunning, backgroundAgentCount, renderTurnNotification, renderDeliveries, pendingSteers, livePlan, planInComposer, liveItems, backendProgress, respondingRequestId, onRespondToRequest, liveOutput, scrollRequestKey, searchTarget, jumpTarget, turnGaps, turnIndex, onLoadTurnGap, outlineRail, previousTurnScrollRequestKey, nextTurnScrollRequestKey, bottomSpacer, contentBottomSpacer, className, onTailVisibilityChange, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange, loadingEarlier, onLoadEarlier, ephemeralUserNote, activityNotes, optimisticSteers, optimisticTurn, onLoadHistoryItemDetail, onLoadTurnDetail, detailRefreshing, onOpenThread, onSelectArtifact, onSelectHistoryItemDetail, adapter, harnessSwitches, autoCollapseCompletedTurns, describeHandoffModel, }: ThreadTimelineProps): react.JSX.Element;
 declare const ThreadTimeline: react.MemoExoticComponent<typeof ThreadTimelineComponent>;
 
 interface ThreadScrollAnchor {
@@ -1868,7 +1985,7 @@ declare function DialogDescription({ className, ...props }: ComponentProps<typeo
 type ConversationSearchScope = 'thread' | 'workspace' | 'device';
 /** Where a search looks: a small menu of our own at the field's start (§3
     keyboard). The host supplies labels and permissions; it never infers access. */
-declare function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal }: {
+declare function ConversationSearchScopePicker({ value, onChange, labels, allowGlobal, scopes: offered }: {
     value: ConversationSearchScope;
     onChange: (scope: ConversationSearchScope) => void;
     labels: {
@@ -1878,6 +1995,8 @@ declare function ConversationSearchScopePicker({ value, onChange, labels, allowG
         device: string;
     };
     allowGlobal: boolean;
+    /** The places to offer, where they are not the usual three (a page without an open thread). */
+    scopes?: ConversationSearchScope[] | undefined;
 }): react.JSX.Element;
 declare function ConversationSearchExcerpt({ text, query }: {
     text: string;
@@ -2178,4 +2297,4 @@ declare function ChangeLetter({ change, letter }: {
     letter?: string | undefined;
 }): react.JSX.Element;
 
-export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, ChangeLetter, ChangesButton, type ComposerBranch, type ComposerFileMatch, type ComposerFileSearch, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, type DiffLineSide, ErrorMark, ExportTranscriptDialog, FileChange, FileChangesLink, GraphChatThreadChatPanel, GraphHtmlPreview, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LineNote, LineNoteEditor, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, type MarkedToken, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PERMISSION_LABEL, PROMPT_LAYER_ATTR, PathChip, type PermissionMode, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, QuoteCommentEditor, QuoteNote, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubagentDirectory, SubagentDirectoryContext, type SubagentInfo, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadRowActions, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TranslationKey, TurnNotificationButton, type WordRange, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, buildComposerAttachmentDrafts, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, createSubagentDirectory, createWorkspacePathResolver, diffTokenColor, diffWordMarks, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, inPromptLayer, isAcpAgentKey, isMacPlatform, isPromptOpen, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, markTokens, matchesModKey, matchesSendModKey, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, peekThreadReadingState, pendingRequestOf, permissionHint, permissionModeOf, prepareWorkspaceDocumentUnloadApproval, promptHistoryFromTurns, promptLayerRoot, relativeWorkspacePath, resolveModelSupportsImages, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, setPinnedThreadReadingKeys, shortModelName, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppShellNav, useCopy, useDevicePlugins, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useVisibleClock, useWorkbenchPresentation };
+export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, ChangeLetter, ChangesButton, type ComposerBranch, type ComposerFileMatch, type ComposerFileSearch, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, ComposerSheetWindow, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, type DiffLineSide, ErrorMark, ExportTranscriptDialog, FileChange, FileChangesLink, GraphChatThreadChatPanel, GraphHtmlPreview, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LineNote, LineNoteEditor, type LoadThreadGlance, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, type MarkedToken, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, ModelChip, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PERMISSION_LABEL, PROMPT_LAYER_ATTR, PathChip, PermissionChip, type PermissionMode, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, PublicTranscript, type PublicTranscriptSnapshot, QuoteCommentEditor, QuoteNote, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, type SearchMode, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubagentDirectory, SubagentDirectoryContext, type SubagentInfo, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGlanceDetails, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadRowActions, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TranslationKey, TurnNotificationButton, type WordRange, type WorkbenchCommand, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPalette, WorkbenchPaletteContext, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, buildComposerAttachmentDrafts, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, coveredByWindow, createSubagentDirectory, createWorkspacePathResolver, diffTokenColor, diffWordMarks, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, inPromptLayer, isAcpAgentKey, isMacPlatform, isPromptOpen, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, markTokens, matchesModKey, matchesSendModKey, matchingCommands, matchingThreads, modelFactsFromCatalog, navigationStatusLabel, openFilesPatch, peekThreadReadingState, pendingRequestOf, permissionHint, permissionModeOf, prepareWorkspaceDocumentUnloadApproval, promptHistoryFromTurns, promptLayerRoot, recentConversations, relativeWorkspacePath, resolveModelSupportsImages, revokeWorkspaceDocumentUnloadApproval, setHostPlatform, setPinnedThreadReadingKeys, shortModelName, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppCommands, useAppShellNav, useCopy, useDevicePlugins, useIsPhone, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useTouchKeyboard, useVisibleClock, useWorkbenchPalette, useWorkbenchPresentation };

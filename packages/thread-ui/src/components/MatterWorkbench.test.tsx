@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppShellNavContext, type AppShellNavContextValue } from '../app-shell/AppShellNavContext';
 import { setLocale } from '../i18n';
 import { setHostPlatform } from './shortcuts';
+import { matchingCommands, matchingThreads, useWorkbenchPalette, type WorkbenchPalette } from './workbench/commandPalette';
 import { ThreadMapDialog } from './threadMap/ThreadMapDialog';
 import { canStartPhoneSidebarSwipe, MatterWorkbench, PersistentWorkbenchNavigation, PHONE_SYSTEM_EDGE_GUARD, type MatterWorkbenchOptions, type WorkbenchThread } from './MatterWorkbench';
 
@@ -714,12 +715,30 @@ describe('search key', () => {
     render(null, <textarea aria-label="Prompt" />);
     expect(press(field, { ctrlKey: true })).toBe(true);
     expect(onSearch).toHaveBeenCalledTimes(1);
+    expect(onSearch).toHaveBeenCalledWith('find');
     expect(press(field, { metaKey: true })).toBe(false);
     expect(press(field, { ctrlKey: true, shiftKey: true })).toBe(false);
     expect(press(field, { ctrlKey: true, altKey: true })).toBe(false);
     expect(onSearch).toHaveBeenCalledTimes(1);
-    expect(host.querySelector('.matter-tabs-search .matter-search-trigger')?.getAttribute('title')).toBe('Search thread (Ctrl+F)');
+    expect(host.querySelector('.matter-tabs-search .matter-search-trigger')?.getAttribute('title')).toBe('Search thread (Ctrl+K)');
     expect(host.querySelector('.matter-rail button[aria-label="Terminal"]')?.getAttribute('title')).toBe('Terminal (Ctrl+`)');
+  });
+
+  it('opens the palette with Mod+K where the page has one, but not from a terminal, an editor or under a window', () => {
+    setHostPlatform('win32');
+    render(null, <><textarea /><div className="xterm"><textarea className="term" /></div><div className="monaco-editor"><textarea className="code" /></div></>);
+    // No search field on this page: the browser keeps its key.
+    expect(press(host.querySelector('textarea')!, { key: 'k', ctrlKey: true })).toBe(false);
+    options = { ...options, search: <span /> };
+    render(null, <><textarea /><div className="xterm"><textarea className="term" /></div><div className="monaco-editor"><textarea className="code" /></div></>);
+    expect(press(host.querySelector('.term')!, { key: 'k', ctrlKey: true })).toBe(false);
+    expect(press(host.querySelector('.code')!, { key: 'k', ctrlKey: true })).toBe(false);
+    expect(onSearch).not.toHaveBeenCalled();
+    host.setAttribute('aria-hidden', 'true');
+    expect(press(host.querySelector('textarea')!, { key: 'k', ctrlKey: true })).toBe(false);
+    host.removeAttribute('aria-hidden');
+    expect(press(host.querySelector('textarea')!, { key: 'k', ctrlKey: true })).toBe(true);
+    expect(onSearch).toHaveBeenCalledExactlyOnceWith('palette');
   });
 
   it('opens the search with ⌘F on a Mac and leaves Ctrl+F to the text field', () => {
@@ -731,7 +750,7 @@ describe('search key', () => {
     expect(onSearch).toHaveBeenCalledTimes(1);
     expect(press(field, { metaKey: true, ctrlKey: true })).toBe(false);
     expect(onSearch).toHaveBeenCalledTimes(1);
-    expect(host.querySelector('.matter-tabs-search .matter-search-trigger')?.getAttribute('title')).toBe('Search thread (⌘F)');
+    expect(host.querySelector('.matter-tabs-search .matter-search-trigger')?.getAttribute('title')).toBe('Search thread (⌘K)');
     expect(host.querySelector('.matter-rail button[aria-label="Terminal"]')?.getAttribute('title')).toBe('Terminal (⌃`)');
   });
 
@@ -1029,5 +1048,61 @@ describe('the current row in a long list', () => {
     const scrolled = body.scrollTop;
     act(() => host.querySelector<HTMLButtonElement>('.matter-phone-thread')!.click());
     expect(body.scrollTop).toBe(scrolled);
+  });
+});
+
+describe('palette', () => {
+  let palette: WorkbenchPalette | null = null;
+  function Probe() { palette = useWorkbenchPalette(); return null; }
+  const thread = (key: string, extra: Partial<WorkbenchThread> = {}): WorkbenchThread => ({ key, title: key, subtitle: 'shop', href: `/threads/${key}`, status: 'idle', favorite: false, ...extra });
+  const ids = () => palette!.commands.map(command => command.id);
+  beforeEach(() => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    palette = null;
+    options = { ...baseOptions, search: <Probe />, searchOpen: true };
+  });
+
+  it('is built only while the field is open', () => {
+    options = { ...options, searchOpen: false };
+    render();
+    expect(palette).toBeNull();
+  });
+  it('lists recent conversations first and fills up with the newest of this workspace', () => {
+    options = { ...options, currentKey: 'a',
+      threads: [thread('a'), thread('b'), thread('b-child', { rootKey: 'b' }), thread('gone', { closedAt: '2026-01-01' })],
+      workspaceThreads: [thread('a'), thread('old'), thread('b'), thread('new')] };
+    render();
+    expect(palette!.recents.map(item => item.key)).toEqual(['b', 'new', 'old']);
+    // The open thread is nowhere to go; everything else can be searched.
+    expect(palette!.threads.map(item => item.key).sort()).toEqual(['b', 'b-child', 'gone', 'new', 'old']);
+  });
+  it('offers exactly what this page and this reader have', () => {
+    const setThemeMode = vi.fn(), openThreadMap = vi.fn(), git = vi.fn();
+    nav = { effectiveTheme: 'dark', setThemeMode, openThreadMap, threadMapShortcut: 'Mod+0' };
+    options = { ...options, onNewThread: vi.fn(), onOpenSettings: vi.fn(), toolPanels: [
+      { id: 'thread-dock', label: 'Thread sidebar', icon: null, active: false, onToggle: vi.fn(), commands: [{ id: 'git', label: 'Git', run: git }] },
+      { id: 'panel', label: 'Plugin', icon: null, active: false, onToggle: vi.fn() },
+    ] };
+    render();
+    expect(ids()).toEqual(['new-thread', 'find-in-thread', 'terminal', 'files', 'git', 'panel', 'thread-map', 'theme-light', 'settings']);
+    expect(palette!.commands.find(command => command.id === 'terminal')?.shortcut).toBe('Ctrl+`');
+    expect(palette!.commands.find(command => command.id === 'thread-map')?.shortcut).toBe('Mod+0');
+    act(() => palette!.commands.find(command => command.id === 'theme-light')!.run());
+    expect(setThemeMode).toHaveBeenCalledWith('light');
+    // A shared-thread viewer: no terminal, no new thread, no settings of a scoped page.
+    nav = { effectiveTheme: 'light', setThemeMode };
+    options = { ...baseOptions, search: <Probe />, searchOpen: true, terminalEnabled: false };
+    render();
+    expect(ids()).toEqual(['find-in-thread', 'files', 'theme-dark']);
+    // A page without a thread has nothing to find in and no files.
+    options = { ...options, emptyWorkspace: true };
+    render();
+    expect(ids()).toEqual(['theme-dark']);
+  });
+  it('matches every typed word in any order, and an action by its English name in any language', () => {
+    const threads = [thread('1', { title: 'Orders table', subtitle: 'api' }), thread('2', { title: 'Fix the discount', subtitle: 'orders' })];
+    expect(matchingThreads(threads, 'orders').map(item => item.key)).toEqual(['1', '2']);
+    expect(matchingThreads(threads, 'discount fix').map(item => item.key)).toEqual(['2']);
+    expect(matchingCommands([{ id: 'new-thread', label: '新建线程', run() {} }], 'new').length).toBe(1);
   });
 });

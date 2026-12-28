@@ -7,7 +7,7 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-RDMQNFXK.js";
+} from "./chunk-7RSHQFCM.js";
 import {
   ErrorMark,
   getLocale,
@@ -16,7 +16,7 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-M4GA7HFU.js";
+} from "./chunk-DNR47IBG.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -116,7 +116,10 @@ function useLongPress(onLongPress, delay = 500) {
       const touch = event.touches[0];
       if (start.current && touch && Math.hypot(touch.clientX - start.current.x, touch.clientY - start.current.y) > 10) cancel();
     },
-    onTouchEnd: cancel,
+    onTouchEnd(event) {
+      if (fired.current && event.cancelable) event.preventDefault();
+      cancel();
+    },
     onTouchCancel: cancel,
     onClickCapture(event) {
       if (fired.current) {

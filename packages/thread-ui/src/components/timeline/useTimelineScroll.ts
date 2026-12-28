@@ -228,6 +228,18 @@ export function useTimelineScroll({
     rememberPrependScrollPosition,
   ]);
 
+  /** Turns are loading above `element` (a gap in the history): it stays where it
+      is, as a load at the top of the history holds the first turn. Returns what
+      to call once they are in. */
+  const holdWhileLoading = useCallback((element: Element) => {
+    if (anchorRef.current) window.cancelAnimationFrame(anchorRef.current.frame);
+    const anchor = { element, top: element.getBoundingClientRect().top, until: performance.now() + LOADING_HOLD_MS, frame: 0, follow: true };
+    anchorRef.current = anchor;
+    shouldStickToBottomRef.current = false;
+    userScrolledAwayFromTailRef.current = true;
+    return () => { if (anchorRef.current === anchor) anchor.until = performance.now() + PREPEND_HOLD_MS; };
+  }, []);
+
   const recomputeTailVisibility = useCallback(() => {
     const container = scrollContainerRef.current;
     const tailSentinel = tailSentinelRef.current;
@@ -1003,6 +1015,7 @@ export function useTimelineScroll({
     preserveScrollPositionForResize,
     holdAnchorNow,
     holdReply,
+    holdWhileLoading,
     releaseAnchor,
     serverManagedHistory,
     effectiveTotalTurnCount,

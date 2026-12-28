@@ -1,0 +1,45 @@
+/* A form's options as one wrapping row of small buttons with their values (the
+   new-thread window, docs/ui-principles.md §4): the shared Select, the model
+   picker and the permission menu wear the same button. */
+.option-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+/* The menus need the shell's scope for their styles, but no box of their own. */
+.thread-ui-shell.option-chip-menu { display: contents; }
+.thread-ui-shell.option-chip-menu > .relative { display: flex; min-width: 0; max-width: 100%; }
+/* Over a form, not over the composer's own ground: nothing shows through. */
+.thread-ui-shell.option-chip-menu .composer-permission-menu[data-composer-menu-surface] { --composer-menu-surface-bg: var(--theme-panel); }
+.option-chip, .pm-select.option-chip {
+  display: inline-flex; flex: 0 1 auto; align-items: center; justify-content: flex-start; gap: 6px; min-width: 0; max-width: min(100%, 17rem);
+  width: auto; height: 32px; min-height: 32px; box-sizing: border-box; padding: 0 9px; border: 1px solid var(--theme-border); border-radius: 8px;
+  background: transparent; box-shadow: none; color: var(--theme-fg); font-size: 13px; font-weight: 400; line-height: 20px; white-space: nowrap; cursor: pointer;
+}
+.option-chip > svg { flex: none; width: 14px; height: 14px; color: var(--theme-fg-muted); }
+.option-chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.option-chip-effort { flex: none; color: var(--effort-color, var(--theme-fg-muted)); font-size: 12px; font-weight: 600; }
+:root[data-theme-effective='light'] .option-chip-effort { color: color-mix(in oklab, var(--effort-color, currentColor) 72%, black); }
+.option-chip:disabled { cursor: default; opacity: .55; }
+.option-chip:active:not(:disabled), .option-chip[aria-expanded='true'] { background: var(--theme-hover); }
+.option-chip:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 1px; }
+@media (hover: hover) { .option-chip:hover:not(:disabled) { background: var(--theme-hover); } }
+/* A Select chip with an icon before its value. */
+.option-chip-field { position: relative; display: inline-flex; min-width: 0; max-width: min(100%, 17rem); }
+.option-chip-field > svg { position: absolute; left: 9px; top: 50%; width: 14px; height: 14px; margin-top: -7px; color: var(--theme-fg-muted); pointer-events: none; }
+.option-chip-field > .pm-select.option-chip { max-width: 100%; }
+.option-chip-field > svg + .pm-select.option-chip { padding-left: 29px; }
+/* An option's second line (a path, what a mode does) belongs to the list. */
+.option-chip-lines { display: grid; min-width: 0; }
+.option-chip-lines > small { color: var(--theme-fg-muted); font-size: 12px; line-height: 17px; text-wrap: pretty; }
+.pm-select-value-label .option-chip-lines { display: inline; }
+.pm-select-value-label .option-chip-lines > small { display: none; }
+/* A short text answer in the row: what it is, then the text. */
+.option-chip-input { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 32px; box-sizing: border-box; padding: 0 9px; border: 1px solid var(--theme-border); border-radius: 8px; color: var(--theme-fg-muted); font-size: 13px; cursor: text; }
+.option-chip-input > svg { flex: none; width: 14px; height: 14px; }
+.option-chip-input > .option-chip-value { width: 9rem; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--theme-fg); font: inherit; }
+.option-chip-input > .option-chip-value::placeholder { color: var(--theme-fg-muted); opacity: .8; }
+.option-chip-input:has(> :focus-visible) { border-color: var(--theme-accent-solid); box-shadow: 0 0 0 1px var(--theme-accent-solid); }
+@media (max-width: 639px), (pointer: coarse) {
+  .option-chips { gap: 8px; }
+  .option-chip, .pm-select.option-chip, .option-chip-input { height: 40px; min-height: 40px; font-size: 14px; }
+  .option-chip-input > .option-chip-value { font-size: 16px; }
+}
+[data-theme-preset=terminal] :is(.option-chip, .option-chip-input) { border-radius: 0; }
+[data-theme-preset=plum-pocket] :is(.option-chip, .option-chip-input) { border-radius: 10px; }

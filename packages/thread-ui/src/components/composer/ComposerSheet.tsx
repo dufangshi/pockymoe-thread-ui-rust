@@ -1,4 +1,4 @@
-import { useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { shellThemeProps } from '../themeHooks';
 import { useSheetViewport } from '../useSheetViewport';
@@ -24,6 +24,13 @@ export const useTouchKeyboard = () => useSyncExternalStore(subscribeTouchKeyboar
 export const useIsPhone = () => useSyncExternalStore(subscribePhone, () => Boolean(window.matchMedia?.(PHONE).matches), () => false);
 
 /**
+ * The modal window a composer sheet is opened from (the new-thread window). A
+ * modal window takes focus, touches and Esc from everything outside it, so the
+ * sheet is drawn inside it, in the browser's top layer.
+ */
+export const ComposerSheetWindow = createContext<RefObject<HTMLElement | null> | null>(null);
+
+/**
  * A composer window as a phone bottom sheet: rendered at the page's root
  * (docs/ui-principles.md §4) with a blurred scrim that closes it, on the visible
  * part of the page so a software keyboard does not cover it. The hidden marker
@@ -41,18 +48,24 @@ export function ComposerSheet({ label, closeLabel, trigger, onClose, className =
 }) {
   const theme = shellThemeProps(trigger);
   const viewport = useSheetViewport();
+  const owner = useContext(ComposerSheetWindow)?.current ?? null;
+  const layer = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (owner) layer.current?.showPopover?.();
+  }, [owner]);
   return (
     <>
       <span hidden data-composer-menu-surface="true" />
       {createPortal(
-        <div className={`thread-ui-shell thread-context-sheet-layer ${theme.themeClass}`.trim()} data-composer-menu-surface="true"
+        <div ref={layer} {...(owner ? { popover: 'manual' as const } : {})}
+          className={`thread-ui-shell thread-context-sheet-layer ${theme.themeClass}`.trim()} data-composer-menu-surface="true"
           data-theme-effective={theme['data-theme-effective']} data-theme-mode={theme['data-theme-mode']} style={viewport}>
           <button type="button" className="thread-context-scrim" aria-label={closeLabel} onClick={onClose} />
           <section className={`thread-context-surface is-sheet ${className}`.trim()} role="dialog" aria-modal="true" aria-label={label}>
             {children}
           </section>
         </div>,
-        document.body,
+        owner ?? document.body,
       )}
     </>
   );

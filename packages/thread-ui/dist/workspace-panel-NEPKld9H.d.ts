@@ -1,7 +1,7 @@
 import * as react from 'react';
 import { ReactNode, MutableRefObject } from 'react';
 import * as _pockymoe_shared from '@pockymoe/shared';
-import { PromptAttachmentManifestEntryDto, ThreadDto, UpdateThreadSettingsInput, ThreadHistoryItemDetailDto, ThreadTurnDto, ThreadShellStateDto, ShellSessionDto, UpdateShellInput, ShellEventEnvelope, PluginDto, ImportPluginInput, UpdatePluginInput, PluginRunDto, ThreadArtifactDto, ThreadDetailDto, AgentRuntimeStatusDto } from '@pockymoe/shared';
+import { PromptAttachmentManifestEntryDto, ThreadTurnOutlineDto, ThreadDto, UpdateThreadSettingsInput, ThreadHistoryItemDetailDto, ThreadTurnDto, ThreadShellStateDto, ShellSessionDto, UpdateShellInput, ShellEventEnvelope, PluginDto, ImportPluginInput, UpdatePluginInput, PluginRunDto, ThreadArtifactDto, ThreadDetailDto, AgentRuntimeStatusDto } from '@pockymoe/shared';
 import { U as UpstreamConnectionHost, T as ThreadPluginAdapter, d as PluginSettingsSnapshot, F as FrontendPluginModule, A as ArtifactRenderContext, I as InlineCodeRenderContext, e as ThreadPanelContribution, W as WebPanelContribution, a as MessagePresentationContext, M as MessagePresentation, P as PluginActionOutputContext, f as ThreadPluginDto, h as ThreadPluginSettingsSnapshot, g as ThreadPluginSettingsInput } from './plugin-types-Bdu-3UkT.js';
 
 /**
@@ -441,6 +441,14 @@ interface ThreadDetailUiAdapter {
     quoteMenu?: QuoteMenu;
     /** Shows the lines a file quote is about in a panel of the host; false when it cannot. */
     revealFileQuote?: (quote: PromptQuote) => boolean;
+    /** Lists every turn of the open thread by its prompts, loaded or not. */
+    loadTurnOutline?: () => Promise<ThreadTurnOutlineDto>;
+    /** Loads the `limit` turns before `beforeTurnId` (the newest without it) into
+        the conversation, each where it belongs. */
+    loadTurnPage?: (page: {
+        beforeTurnId?: string;
+        limit: number;
+    }) => Promise<void>;
     openThread(threadId: string): void;
     /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
     forkTurn?: (turnId: string) => Promise<void>;
@@ -536,8 +544,15 @@ type SettingsSection = {
     id: string;
     label: string;
     description?: string;
-    account?: boolean;
+    /** Where the tab's settings are kept: this browser, the account, one device (UI §15).
+     * Tabs of one group stand together; a window with a single group draws no heading. */
+    group?: SettingsGroup;
     content: ReactNode;
+};
+type SettingsGroup = {
+    id: string;
+    label: ReactNode;
+    title?: string;
 };
 declare function SettingsPanels({ sections, initialId, selected: selectedId, onSelect, scroll }: {
     sections: SettingsSection[];
@@ -675,4 +690,4 @@ interface ThreadGraphWorkspaceFeatures {
 declare function ThreadGraphWorkspacePanel({ detail, status, plugins, workspaceAdapter, metaContent, settingsContent, activeView, features: featureConfig, focusPathRequest, onActiveFileChange, renderPreview, }: ThreadGraphWorkspacePanelProps): react.JSX.Element | null;
 declare const MemoizedThreadGraphWorkspacePanel: react.MemoExoticComponent<typeof ThreadGraphWorkspacePanel>;
 
-export { type ThreadLinkInfo as A, type WorkspaceDocumentSnapshot as B, CHANGE_LETTER as C, type DescribeThread as D, type WorkspaceSaveReceipt as E, type FileChangesLink as F, type WorkspaceTab as G, buildFileChanges as H, type InsertQuoteOptions as I, changePath as J, clipQuote as K, composeQuotedPrompt as L, createDefaultPluginContextValue as M, flashPlace as N, mergePluginState as O, type PromptAttachmentUpload as P, type QuoteNote as Q, notesAtLine as R, type SettingsSection as S, type ThreadShellControlState as T, pluginCapabilities as U, useFileChanges as V, type WorkspaceDocumentSaveInput as W, useQuoteNotes as X, useQuoteScope as Y, MemoizedThreadGraphWorkspacePanel as Z, ThreadGraphWorkspacePanel as _, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteAnnotation as q, type QuoteMenu as r, QuoteNotes as s, type QuoteScope as t, QuoteScopeContext as u, type SendPromptInput as v, type ShellSocketConnection as w, type ShellSocketHandlers as x, type SideChatQuote as y, type ThreadImageAssetVariant as z };
+export { ThreadGraphWorkspacePanel as $, type ThreadImageAssetVariant as A, type ThreadLinkInfo as B, CHANGE_LETTER as C, type DescribeThread as D, type WorkspaceDocumentSnapshot as E, type FileChangesLink as F, type WorkspaceSaveReceipt as G, type WorkspaceTab as H, type InsertQuoteOptions as I, buildFileChanges as J, changePath as K, clipQuote as L, composeQuotedPrompt as M, createDefaultPluginContextValue as N, flashPlace as O, type PromptAttachmentUpload as P, type QuoteNote as Q, mergePluginState as R, type SettingsSection as S, type ThreadShellControlState as T, notesAtLine as U, pluginCapabilities as V, type WorkspaceDocumentSaveInput as W, useFileChanges as X, useQuoteNotes as Y, useQuoteScope as Z, MemoizedThreadGraphWorkspacePanel as _, type ThreadTimelineAdapter as a, type ThreadShellAdapter as b, type ThreadGraphWorkspacePanelProps as c, type PluginContextValue as d, type ThreadDetailUiAdapter as e, type ThreadGraphWorkspaceFeatures as f, SettingsPanels as g, type ThreadWorkspaceAdapter as h, type FileChange as i, type FileChanges as j, FileChangesContext as k, type FileChangesSource as l, PluginContext as m, PluginProvider as n, type PluginProviderAdapter as o, type PromptQuote as p, type QuoteAnnotation as q, type QuoteMenu as r, QuoteNotes as s, type QuoteScope as t, QuoteScopeContext as u, type SendPromptInput as v, type SettingsGroup as w, type ShellSocketConnection as x, type ShellSocketHandlers as y, type SideChatQuote as z };

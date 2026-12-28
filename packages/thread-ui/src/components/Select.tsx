@@ -32,6 +32,9 @@ export interface SelectOption {
   value: string | number; label: ReactNode; disabled?: boolean; hidden?: boolean; group?: string;
   /** Why a disabled option cannot be chosen: an unavailable mark after it (docs/ui-principles.md §11). */
   disabledReason?: string;
+  /** The option's plain text where its label is drawn (a mark, a second line): the closed
+      control's tooltip and typing to find an option use it. */
+  text?: string;
 }
 export interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'defaultValue' | 'onChange' | 'children' | 'name' | 'type' | 'role'> {
   value?: string | number;
@@ -131,12 +134,13 @@ export function Select({ value, defaultValue, onValueChange, options, children, 
   const search = (key: string) => {
     const now = Date.now(), previous = now - typeahead.current.at < 700 ? typeahead.current.text : '';
     const text = (previous + key).toLocaleLowerCase(); typeahead.current = { text, at: now };
+    const words = (option: HTMLElement) => rows.find(row => String(row.value) === option.dataset.value)?.text ?? option.textContent ?? '';
     const query = [...text].every(char => char === text[0]) ? text[0]! : text;
     const candidates = [...(menu.current?.querySelectorAll<HTMLElement>('[role="option"]:not([disabled])') ?? [])];
     const currentIndex = candidates.indexOf(document.activeElement as HTMLElement);
     for (let step = query.length > 1 ? 0 : 1; step <= candidates.length; step++) {
       const option = candidates[(Math.max(0, currentIndex) + step) % candidates.length];
-      if (option?.textContent?.trim().toLocaleLowerCase().startsWith(query)) { option.focus(); option.scrollIntoView?.({ block: 'nearest' }); break; }
+      if (option && words(option).trim().toLocaleLowerCase().startsWith(query)) { option.focus(); option.scrollIntoView?.({ block: 'nearest' }); break; }
     }
   };
   const tabAway = (backwards: boolean) => {
@@ -153,7 +157,7 @@ export function Select({ value, defaultValue, onValueChange, options, children, 
         if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) { event.preventDefault(); setOpen(true); }
         else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) { setOpen(true); typeahead.current = { text: event.key.toLocaleLowerCase(), at: Date.now() }; }
       }}>
-      <span className="pm-select-value-label" title={plainText(current?.label ?? placeholder)}>{current?.label ?? placeholder ?? (selected || '—')}</span><ChevronDown size={14} data-icon="chevron-down" aria-hidden="true" />
+      <span className="pm-select-value-label" title={current?.text ?? plainText(current?.label ?? placeholder)}>{current?.label ?? placeholder ?? (selected || '—')}</span><ChevronDown size={14} data-icon="chevron-down" aria-hidden="true" />
     </button></Dialog.Trigger>
     {(name || required) && <input ref={field} className="pm-select-form-value" type="text" name={name} form={form} required={required} disabled={disabled} value={selected} tabIndex={-1} aria-hidden="true" onChange={() => undefined}
       onInvalid={event => { event.preventDefault(); setInvalid(true); trigger.current?.focus({ preventScroll: true }); }} />}

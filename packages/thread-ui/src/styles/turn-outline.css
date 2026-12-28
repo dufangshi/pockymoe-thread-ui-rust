@@ -1,0 +1,81 @@
+/* The outline of a conversation: ticks along its left edge, one per prompt, over
+   the margin so the text keeps its width; the same prompts as a list by touch. */
+.thread-ui-shell .turn-outline {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  z-index: 4;
+  width: 22px;
+  pointer-events: none;
+}
+.turn-outline-ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+.thread-ui-shell .turn-outline-tick {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 22px;
+  padding: 0 0 0 5px;
+  border: 0;
+  outline: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.turn-outline-tick::before {
+  content: '';
+  width: 9px;
+  height: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--theme-fg) 24%, transparent);
+  transition: width 120ms ease, background-color 120ms ease;
+}
+.turn-outline-tick[data-added]::before { width: 5px; }
+.turn-outline-tick[data-current]::before { width: 13px; background: color-mix(in srgb, var(--theme-fg) 82%, transparent); }
+.turn-outline-tick[data-active]::before { width: 16px; background: var(--theme-accent-solid); }
+.turn-outline-tick:focus-visible::before { outline: 2px solid var(--theme-accent-solid); outline-offset: 2px; }
+.turn-outline-tick[aria-busy]::before { background: var(--theme-accent-solid); }
+
+/* Touches the ticks, so the pointer can move onto it. */
+.turn-outline-card { position: absolute; left: 22px; width: min(20rem, 60cqw, calc(100vw - 6rem)); padding-left: 2px; pointer-events: auto; }
+.turn-outline-card[data-align='center'] { transform: translateY(-50%); }
+.turn-outline-card[data-align='start'] { margin-top: -14px; }
+.turn-outline-card[data-align='end'] { transform: translateY(-100%); margin-top: 14px; }
+.turn-outline-card-body {
+  border: 1px solid var(--theme-border-strong, var(--theme-border));
+  border-radius: 8px;
+  background: var(--theme-panel);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+  color: var(--theme-fg);
+  font-size: 13px;
+  line-height: 19px;
+}
+.turn-outline-card-text { display: -webkit-box; overflow: hidden; margin: 0; padding: 8px 12px 0; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow-wrap: anywhere; }
+.turn-outline-card-list { margin: 0; padding: 5px 5px 0; list-style: none; }
+.turn-outline-card-list button { display: block; overflow: hidden; width: 100%; padding: 3px 7px; border: 0; border-radius: 5px; background: none; color: var(--theme-fg-soft); text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.turn-outline-card-list button[data-active] { background: var(--theme-hover); color: var(--theme-fg); }
+.turn-outline-card-meta { display: flex; align-items: center; gap: 7px; min-height: 26px; padding: 2px 12px 5px; color: var(--theme-fg-muted); font-size: 11px; line-height: 16px; }
+.turn-outline-card-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Prompts as a list, from the bottom of the screen. */
+.turn-outline-sheet { max-width: 40rem; margin-inline: auto; }
+.turn-outline-list { flex: 1; min-height: 0; margin: 6px 0 0; padding: 0 6px calc(8px + env(safe-area-inset-bottom)); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; list-style: none; scrollbar-gutter: stable; }
+.turn-outline-list > li { display: flex; align-items: center; content-visibility: auto; contain-intrinsic-size: auto 52px; }
+.turn-outline-list > li[data-added] { padding-left: 16px; }
+.turn-outline-list > li > button { display: flex; flex: 1; align-items: baseline; gap: 8px; min-width: 0; min-height: 44px; padding: 10px; border: 0; border-radius: 8px; background: none; color: var(--theme-fg); font-size: 14px; line-height: 20px; text-align: left; }
+.turn-outline-list > li > button[aria-current] { background: var(--theme-hover); font-weight: 600; }
+.turn-outline-list > li > button:active { background: var(--theme-hover); }
+@media (hover: hover) { .turn-outline-list > li > button:hover { background: var(--theme-hover); } }
+.turn-outline-list > li > button:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: -2px; }
+.turn-outline-row-mark { display: inline-flex; flex: none; justify-content: center; width: 12px; }
+.turn-outline-row-text { display: -webkit-box; flex: 1; overflow: hidden; min-width: 0; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.turn-outline-row-label { margin-right: 6px; color: var(--theme-fg-muted); font-size: 12px; font-weight: 400; }
+.turn-outline-list time { flex: none; color: var(--theme-fg-muted); font-size: 11px; font-weight: 400; }
+
+/* Holding an arrow opens the list, not the system's selection callout. */
+.thread-ui-shell .thread-jump-turn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .turn-outline-tick::before { transition: none; } }

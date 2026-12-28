@@ -114,3 +114,15 @@ it('keeps a disabled option in place with the reason after it, and never chooses
   click(offline!);
   expect(change).not.toHaveBeenCalled();
 });
+
+it('finds and describes a drawn option by its plain text', () => {
+  render(<Select value="a" options={[
+    { value: 'a', text: 'Codex', label: <span><i aria-hidden="true">Cx</i>Codex</span> },
+    { value: 'b', text: 'Gemini', label: <span><i aria-hidden="true">Ge</i>Gemini</span> },
+    { value: 'c', text: 'Grok', label: <span><i aria-hidden="true">Gk</i>Grok</span> },
+  ]} />);
+  expect(trigger().querySelector('.pm-select-value-label')?.getAttribute('title')).toBe('Codex');
+  click(trigger());
+  key(document.activeElement!, 'g'); key(document.activeElement!, 'r');
+  expect(document.activeElement).toBe(choices()[2]);
+});

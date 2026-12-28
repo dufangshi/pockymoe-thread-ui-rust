@@ -72,6 +72,7 @@ interface GraphChatThreadChatPanelProps {
 }
 
 /** Requests are answered in the dock above the composer, not in the timeline. */
+const NO_OPTIMISTIC_STEERS: NonNullable<ThreadTimelineProps['optimisticSteers']> = [];
 const NO_REQUESTS: ThreadDetailDto['pendingRequests'] = [];
 const NO_TURNS: ThreadDetailDto['turns'] = [];
 
@@ -551,7 +552,8 @@ export function GraphChatThreadChatPanel({
         {...timelineProps}
         contentBottomSpacer={chatScrollBottomSpacer}
         pendingSteers={steeredPrompts}
-        optimisticSteers={[]}
+        // Merged into the line above.
+        optimisticSteers={NO_OPTIMISTIC_STEERS}
         adapter={timelineAdapter}
         onOpenThread={timelineProps?.onOpenThread ?? adapter.openThread}
         onTailVisibilityChange={handleTailVisibilityChange}

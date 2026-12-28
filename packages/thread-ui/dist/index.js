@@ -32954,6 +32954,10 @@ function HistoryGap({ count, onLoad }) {
 // src/components/ThreadTimeline.tsx
 import { Fragment as Fragment49, jsx as jsx109, jsxs as jsxs97 } from "react/jsx-runtime";
 var EMPTY_HARNESS_SWITCHES = [];
+var NO_REQUESTS = [];
+var NO_STEERS = [];
+var NO_NOTES = [];
+var NO_OPTIMISTIC_STEERS = [];
 var RUNNING_TURN_INITIAL_TAIL = 30;
 function isTerminalTurnStatus2(status3) {
   return status3 === "completed" || status3 === "failed" || status3 === "interrupted";
@@ -33084,13 +33088,13 @@ function ThreadTimelineComponent({
   stateKey,
   turns: loadedTurns,
   totalTurnCount,
-  pendingRequests = [],
+  pendingRequests = NO_REQUESTS,
   activeTurnId = null,
   threadRunning = false,
   backgroundAgentCount = 0,
   renderTurnNotification,
   renderDeliveries,
-  pendingSteers = [],
+  pendingSteers = NO_STEERS,
   livePlan = null,
   planInComposer = false,
   liveItems = null,
@@ -33116,8 +33120,8 @@ function ThreadTimelineComponent({
   loadingEarlier = false,
   onLoadEarlier,
   ephemeralUserNote = null,
-  activityNotes = [],
-  optimisticSteers = [],
+  activityNotes = NO_NOTES,
+  optimisticSteers = NO_OPTIMISTIC_STEERS,
   optimisticTurn = null,
   onLoadHistoryItemDetail,
   onLoadTurnDetail,
@@ -33254,7 +33258,9 @@ function ThreadTimelineComponent({
       optimisticTurn,
       activityNotes,
       ephemeralUserNote,
-      bottomSpacer
+      bottomSpacer,
+      // The composer floats over the end: as it grows, the end moves up with it.
+      contentBottomSpacer
     ]
   });
   const transcriptLogActions = useMemo17(() => ({
@@ -40306,7 +40312,8 @@ function useTurnOutline({ scope, turns, total, wanted, load: load2 }) {
 
 // src/components/graph-chat/GraphChatThreadChatPanel.tsx
 import { jsx as jsx127, jsxs as jsxs114 } from "react/jsx-runtime";
-var NO_REQUESTS = [];
+var NO_OPTIMISTIC_STEERS2 = [];
+var NO_REQUESTS2 = [];
 var NO_TURNS = [];
 function GraphChatThreadChatPanel({
   detail,
@@ -40699,7 +40706,7 @@ function GraphChatThreadChatPanel({
         ...outline.leading === null ? {} : { turnIndex: outline.index, turnGaps: outline.gaps, onLoadTurnGap: loadTurnGap },
         ...jumpTarget ? { jumpTarget } : {},
         outlineRail,
-        pendingRequests: NO_REQUESTS,
+        pendingRequests: NO_REQUESTS2,
         activeTurnId: detail.thread.activeTurnId,
         threadRunning,
         liveOutput,
@@ -40707,7 +40714,7 @@ function GraphChatThreadChatPanel({
         ...timelineProps,
         contentBottomSpacer: chatScrollBottomSpacer,
         pendingSteers: steeredPrompts,
-        optimisticSteers: [],
+        optimisticSteers: NO_OPTIMISTIC_STEERS2,
         adapter: timelineAdapter,
         onOpenThread: timelineProps?.onOpenThread ?? adapter.openThread,
         onTailVisibilityChange: handleTailVisibilityChange,

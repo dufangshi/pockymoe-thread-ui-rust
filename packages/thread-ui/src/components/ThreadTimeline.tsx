@@ -66,6 +66,12 @@ import type { TurnGap } from './timeline/outline/outlineModel';
 import { ThreadRefreshingBanner } from './ThreadOpeningIndicator';
 
 const EMPTY_HARNESS_SWITCHES: ThreadHistoryItemDto[] = [];
+// One value for "none": a new array on each render reads as new content, and new
+// content scrolls a conversation that follows its end.
+const NO_REQUESTS: ThreadActionRequestDto[] = [];
+const NO_STEERS: ThreadPendingSteerDto[] = [];
+const NO_NOTES: ThreadActivityNoteDto[] = [];
+const NO_OPTIMISTIC_STEERS: NonNullable<ThreadTimelineProps['optimisticSteers']> = [];
 /** Maximum operations fetched up front when auto-opening a long running turn. */
 const RUNNING_TURN_INITIAL_TAIL = 30;
 
@@ -336,13 +342,13 @@ function ThreadTimelineComponent({
   stateKey,
   turns: loadedTurns,
   totalTurnCount,
-  pendingRequests = [],
+  pendingRequests = NO_REQUESTS,
   activeTurnId = null,
   threadRunning = false,
   backgroundAgentCount = 0,
   renderTurnNotification,
   renderDeliveries,
-  pendingSteers = [],
+  pendingSteers = NO_STEERS,
   livePlan = null,
   planInComposer = false,
   liveItems = null,
@@ -368,8 +374,8 @@ function ThreadTimelineComponent({
   loadingEarlier = false,
   onLoadEarlier,
   ephemeralUserNote = null,
-  activityNotes = [],
-  optimisticSteers = [],
+  activityNotes = NO_NOTES,
+  optimisticSteers = NO_OPTIMISTIC_STEERS,
   optimisticTurn = null,
   onLoadHistoryItemDetail,
   onLoadTurnDetail,
@@ -528,6 +534,8 @@ function ThreadTimelineComponent({
       activityNotes,
       ephemeralUserNote,
       bottomSpacer,
+      // The composer floats over the end: as it grows, the end moves up with it.
+      contentBottomSpacer,
     ],
   });
   const transcriptLogActions = useMemo<TranscriptLogActions>(() => ({

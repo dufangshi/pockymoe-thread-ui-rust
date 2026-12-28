@@ -59,6 +59,25 @@ function completedTurn(items: ThreadTurnDto['items']): ThreadTurnDto {
   };
 }
 
+describe('following the end', () => {
+  it('scrolls for a taller composer, not for a render that brings nothing new', () => {
+    const turn = completedTurn([{ id: 'prompt', kind: 'userMessage', text: 'Explain' }, { id: 'answer', kind: 'agentMessage', text: 'Done' }]);
+    const turns = [turn];
+    const element = render(<ThreadTimeline turns={turns} liveOutput="" className="a" contentBottomSpacer={80} />);
+    const scroll = element.querySelector<HTMLElement>('[data-testid="thread-scroll-container"]')!;
+    const writes: number[] = [];
+    Object.defineProperties(scroll, {
+      scrollHeight: { configurable: true, get: () => 900 },
+      clientHeight: { configurable: true, get: () => 400 },
+      scrollTop: { configurable: true, get: () => writes.at(-1) ?? 500, set: (top: number) => { writes.push(top); } },
+    });
+    flushSync(() => root?.render(<ThreadTimeline turns={turns} liveOutput="" className="b" contentBottomSpacer={80} />));
+    expect(writes).toEqual([]);
+    flushSync(() => root?.render(<ThreadTimeline turns={turns} liveOutput="" className="b" contentBottomSpacer={104} />));
+    expect(writes).toEqual([900]);
+  });
+});
+
 describe('streaming report', () => {
   it.each(['simple', 'open', 'folded', 'no status'])('keeps the full reply mounted through completion and history refresh (%s)', mode => {
     const items: ThreadTurnDto['items'] = [{ id: 'prompt', kind: 'userMessage', text: 'Explain' }];

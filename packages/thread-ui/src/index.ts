@@ -248,6 +248,7 @@ export { ThreadOpeningBar, ThreadOpeningSkeleton, ThreadRefreshingBanner, type T
 export { TurnNotificationButton } from './components/timeline/TurnNotificationButton';
 import './styles/notifications.css';
 import './styles/requests.css';
+import './styles/turn-outline.css';
 // The bundle injects exactly the sheets imported here; styles.css is only the source list.
 
 export { ImageFallbackProvider, ImageRecoveryProvider, ImageDiagnosisProvider } from './components/RecoverableImage';

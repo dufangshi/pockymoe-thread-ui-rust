@@ -1213,6 +1213,29 @@ export interface ThreadExportTurnOptionsDto {
   totalTurnCount: number;
 }
 
+/** One user message of a turn, by its first words (`export-turns?view=outline`). */
+export interface ThreadOutlinePromptDto {
+  /** Null from a device that names only the turn. */
+  itemId: string | null;
+  text: string;
+  createdAt: string | null;
+  origin?: string | null;
+}
+
+/** A turn of a conversation's outline: what was asked in it, loaded or not. */
+export interface ThreadOutlineTurnDto {
+  turnId: string;
+  turnNumber: number;
+  startedAt: string | null;
+  status: ThreadTurnDto['status'];
+  prompts: ThreadOutlinePromptDto[];
+}
+
+export interface ThreadTurnOutlineDto {
+  turns: ThreadOutlineTurnDto[];
+  totalTurnCount: number;
+}
+
 export type ThreadExportPdfModeDto = 'latest' | 'selected';
 export type ThreadExportPdfProfileDto = 'review' | 'technical';
 export type ThreadExportFormatDto = 'html';

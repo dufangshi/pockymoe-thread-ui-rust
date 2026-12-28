@@ -32,6 +32,12 @@ import { QuoteScopeContext, quoteHasSource, type QuoteAnnotation, type QuoteScop
 import { QuoteSelectionPill } from '../quotes/QuoteSelectionPill';
 import { QuoteFallbackCard, QuoteMark } from '../quotes/QuoteReveal';
 import type { PromptQuote } from '../composer/promptQuotes';
+import { currentOutlineKey, OUTLINE_MIN_PROMPTS, pageAround, type OutlineEntry } from '../timeline/outline/outlineModel';
+import { TurnOutlineContext } from '../timeline/outline/TurnOutlineContext';
+import { TurnOutlineRail, useOutlineRail } from '../timeline/outline/TurnOutlineRail';
+import { TurnOutlineSheet } from '../timeline/outline/TurnOutlineSheet';
+import { useTurnOutline } from '../timeline/outline/useTurnOutline';
+import { GAP_PAGE } from '../timeline/outline/HistoryGap';
 
 export interface GraphChatThreadUsageSummary {
   input: number;
@@ -66,6 +72,7 @@ interface GraphChatThreadChatPanelProps {
 
 /** Requests are answered in the dock above the composer, not in the timeline. */
 const NO_REQUESTS: ThreadDetailDto['pendingRequests'] = [];
+const NO_TURNS: ThreadDetailDto['turns'] = [];
 
 export function GraphChatThreadChatPanel({
   detail,
@@ -444,6 +451,51 @@ export function GraphChatThreadChatPanel({
   const hostSearchTarget = timelineProps?.searchTarget;
   const searchTarget = quoteTarget && (!hostSearchTarget || quoteTarget.key > hostSearchTarget.key) ? quoteTarget : hostSearchTarget;
 
+  // The conversation's prompts, loaded or not: ticks along its edge with a
+  // mouse, a list from the bottom of the screen by touch.
+  const offersRail = useOutlineRail();
+  const outlineScope = `${timelineProps?.stateKey ?? ''}:${detail?.thread.id ?? ''}`;
+  const [outlineList, setOutlineList] = useState<{ scope: string; current: string | null; trigger: HTMLElement | null } | null>(null);
+  const listOpen = outlineList?.scope === outlineScope ? outlineList : null;
+  const [jumpTarget, setJumpTarget] = useState<NonNullable<ThreadTimelineProps['jumpTarget']> | null>(null);
+  const turnTotal = detail ? detail.totalTurnCount ?? detail.turns.length : 0;
+  const longThread = turnTotal >= OUTLINE_MIN_PROMPTS;
+  const { outline, loading: outlineLoading, error: outlineError, retry: retryOutline } = useTurnOutline({
+    scope: outlineScope, turns: detail?.turns ?? NO_TURNS, total: turnTotal, load: adapter.loadTurnOutline,
+    // After a jump (a search hit, a quote) it also tells which turns are missing.
+    wanted: (longThread && (offersRail || Boolean(listOpen))) || Boolean(searchTarget || jumpTarget),
+  });
+  const outlineRef = useRef(outline);
+  outlineRef.current = outline;
+  const loadTurnPage = adapter.loadTurnPage;
+  const jumpToEntry = useCallback(async (entry: OutlineEntry) => {
+    if (!detailRef.current?.turns.some((turn) => turn.id === entry.turnId)) {
+      const page = pageAround(outlineRef.current, entry.turnId);
+      if (loadTurnPage && page) await loadTurnPage(page);
+      else await revealTurn?.(entry.turnId);
+    }
+    setJumpTarget({ turnId: entry.turnId, itemId: entry.added ? entry.itemId : null, key: Date.now() });
+  }, [loadTurnPage, revealTurn]);
+  const loadTurnGap = useCallback(async (turnId: string, from: 'above' | 'below') => {
+    const { gaps, order, index } = outlineRef.current;
+    const gap = gaps.get(turnId);
+    if (!gap || !loadTurnPage) return;
+    const limit = Math.min(gap.count, GAP_PAGE);
+    await loadTurnPage({ beforeTurnId: from === 'below' ? turnId : order[index.get(gap.afterTurnId)! + 1 + limit] ?? turnId, limit });
+  }, [loadTurnPage]);
+  const openOutline = useCallback(() => {
+    const container = panelRootRef.current?.querySelector<HTMLElement>('[data-testid="thread-scroll-container"]');
+    setOutlineList({ scope: outlineScope, current: container ? currentOutlineKey(container, outlineRef.current.entries) : null,
+      trigger: panelRootRef.current });
+  }, [outlineScope]);
+  const outlineControl = useMemo(() => longThread && !offersRail && !timelinePending ? { open: openOutline, expanded: Boolean(listOpen) } : null,
+    [longThread, offersRail, timelinePending, openOutline, listOpen]);
+  const showRail = offersRail && outline.entries.length >= OUTLINE_MIN_PROMPTS;
+  const composerInset = floatingDesktopComposer ? mobileComposerHeight : 0;
+  const outlineRail = useMemo(() => showRail
+    ? <TurnOutlineRail key={outlineScope} entries={outline.entries} bottom={composerInset} onJump={jumpToEntry} /> : null,
+  [showRail, outlineScope, outline.entries, composerInset, jumpToEntry]);
+
   const timelineElement = useMemo(() => {
     if (!detail) return null;
     const threadRunning =
@@ -454,7 +506,11 @@ export function GraphChatThreadChatPanel({
         threadId={detail.thread.id}
         harnessSwitches={detail.harnessSwitches}
         turns={detail.turns}
-        totalTurnCount={detail.totalTurnCount ?? detail.turns.length}
+        // Turns missing between loaded ones are counted at their gap, not above.
+        totalTurnCount={outline.leading === null ? detail.totalTurnCount ?? detail.turns.length : outline.leading + detail.turns.length}
+        {...(outline.leading === null ? {} : { turnIndex: outline.index, turnGaps: outline.gaps, onLoadTurnGap: loadTurnGap })}
+        {...(jumpTarget ? { jumpTarget } : {})}
+        outlineRail={outlineRail}
         pendingRequests={NO_REQUESTS}
         activeTurnId={detail.thread.activeTurnId}
         threadRunning={threadRunning}
@@ -471,6 +527,10 @@ export function GraphChatThreadChatPanel({
       />
     );
   }, [
+    outline,
+    outlineRail,
+    loadTurnGap,
+    jumpTarget,
     searchTarget,
     TimelineComponent,
     chatScrollBottomSpacer,
@@ -489,6 +549,7 @@ export function GraphChatThreadChatPanel({
     const current = turnsRef.current;
     if (!current) return null;
     const { turns, totalTurnCount } = current;
+    if (outlineRef.current.leading !== null) return outlineRef.current.index.has(turnId) ? outlineRef.current.index.get(turnId)! + 1 : null;
     const index = turns.findIndex((turn) => turn.id === turnId);
     return index < 0 ? null : (totalTurnCount ?? turns.length) - turns.length + index + 1;
   }, []);
@@ -514,6 +575,7 @@ export function GraphChatThreadChatPanel({
   return (
     <AwaitingReaderContext.Provider value={awaitingReader}>
     <QuoteScopeContext.Provider value={quoteScope}>
+    <TurnOutlineContext.Provider value={outlineControl}>
     <div
       ref={panelRootRef}
       data-testid="chat-panel"
@@ -584,6 +646,10 @@ export function GraphChatThreadChatPanel({
         <QuoteSelectionPill root={panelRootRef} composerRef={internalComposerHostRef} turnNumber={turnNumber}
           onQuote={(quote) => { quoteScope.insert(quote); }} />
       ) : null}
+      {listOpen ? (
+        <TurnOutlineSheet entries={outline.entries} current={listOpen.current} loading={outlineLoading} error={outlineError} onRetry={retryOutline}
+          onJump={jumpToEntry} onClose={() => setOutlineList(null)} trigger={listOpen.trigger} />
+      ) : null}
       {quoteMark?.message.isConnected ? (
         <QuoteMark key={quoteMark.key} message={quoteMark.message} quote={quoteMark.quote} n={quoteMark.n} from={quoteMark.from}
           annotation={quoteMark.annotation} dock={internalComposerHostRef} onClose={() => setQuoteMark(null)} />
@@ -593,6 +659,7 @@ export function GraphChatThreadChatPanel({
           annotation={quoteCard.annotation} missing={quoteCard.missing} onClose={() => setQuoteCard(null)} />
       ) : null}
     </div>
+    </TurnOutlineContext.Provider>
     </QuoteScopeContext.Provider>
     </AwaitingReaderContext.Provider>
   );

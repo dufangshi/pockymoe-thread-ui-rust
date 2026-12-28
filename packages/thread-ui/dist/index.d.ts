@@ -2,8 +2,8 @@ import * as react from 'react';
 import { ReactNode, ButtonHTMLAttributes, RefObject, TouchEvent, MouseEvent, DependencyList, Dispatch, SetStateAction, Component, ErrorInfo, Ref, ComponentType, ForwardRefExoticComponent, RefAttributes, ComponentProps, CSSProperties } from 'react';
 import * as _pockymoe_shared from '@pockymoe/shared';
 import { PromptAttachmentKindDto, ReasoningEffortDto, ModelOptionDto, ThreadTurnDto, ThreadDto, ContextInspectionDetailDto, ThreadContextInspectionDto, ThreadContextStepsDto, CollaborationModeDto, ThreadContextUsageDto, AgentProviderCapabilitiesDto, AgentBackendToolboxItemSchemaDto, AgentBackendHookCommandTemplateDto, AgentBackendManagementSchemaDto, ThreadSkillsDto, ThreadMcpServersDto, ThreadHooksDto, ThreadForkTurnOptionDto, ThreadGoalDto, CreateThreadHookInput, UpdateThreadHookInput, ThreadGoalStatusDto, ProviderHostFileDto, AgentSubscriptionUsageDto, UpdateThreadSettingsInput, ThreadPendingWakeDto, ThreadTurnTokenBreakdownDto, ThreadTurnPriceEstimateDto, AgentBackendIdDto, AgentRuntimeStatusDto, RespondThreadActionRequestInput, ThreadHistoryItemDto, ThreadActionRequestDto, ThreadAnsweredRequestNoteDto, ThreadActivityNoteDto, ThreadPendingSteerDto, ThreadHistoryItemDetailDto, ShellStatusDto, ShellSessionDto, ThreadExportTurnOptionsDto, ThreadExportFormatDto, ExportThreadTranscriptInput, ThreadDetailDto, PluginDto, ImportPluginInput } from '@pockymoe/shared';
-import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadShellAdapter, c as ThreadGraphWorkspacePanelProps, d as PluginContextValue, e as ThreadDetailUiAdapter, f as ThreadGraphWorkspaceFeatures, g as SettingsPanels, h as ThreadWorkspaceAdapter } from './workspace-panel-BuLQv-o3.js';
-export { D as DescribeThread, i as PluginContext, j as PluginProvider, k as PluginProviderAdapter, l as PromptQuote, Q as QuoteAnnotation, m as QuoteScope, n as QuoteScopeContext, o as SendPromptInput, p as ShellSocketConnection, q as ShellSocketHandlers, r as SideChatQuote, s as ThreadImageAssetVariant, t as ThreadLinkInfo, W as WorkspaceDocumentSaveInput, u as WorkspaceDocumentSnapshot, v as WorkspaceSaveReceipt, w as WorkspaceTab, x as clipQuote, y as composeQuotedPrompt, z as createDefaultPluginContextValue, A as mergePluginState, B as pluginCapabilities, C as useQuoteScope } from './workspace-panel-BuLQv-o3.js';
+import { T as ThreadShellControlState$1, P as PromptAttachmentUpload, S as SettingsSection, a as ThreadTimelineAdapter, b as ThreadShellAdapter, c as ThreadGraphWorkspacePanelProps, d as PluginContextValue, e as ThreadDetailUiAdapter, f as ThreadGraphWorkspaceFeatures, g as SettingsPanels, h as ThreadWorkspaceAdapter } from './workspace-panel-CJW5c7uU.js';
+export { D as DescribeThread, i as PluginContext, j as PluginProvider, k as PluginProviderAdapter, l as PromptQuote, Q as QuoteAnnotation, m as QuoteScope, n as QuoteScopeContext, o as SendPromptInput, p as ShellSocketConnection, q as ShellSocketHandlers, r as SideChatQuote, s as ThreadImageAssetVariant, t as ThreadLinkInfo, W as WorkspaceDocumentSaveInput, u as WorkspaceDocumentSnapshot, v as WorkspaceSaveReceipt, w as WorkspaceTab, x as clipQuote, y as composeQuotedPrompt, z as createDefaultPluginContextValue, A as mergePluginState, B as pluginCapabilities, C as useQuoteScope } from './workspace-panel-CJW5c7uU.js';
 import { TranslationKey } from './i18n.js';
 export { DEFAULT_LOCALE, I18nProvider, LOCALE_OPTIONS, LOCALE_STORAGE_KEY, LanguageSwitcher, Locale, SUPPORTED_LOCALES, TranslationValues, detectLocale, formatDate, formatNumber, getLocale, initializeI18n, normalizeLocale, setLocale, t, translate, useI18n } from './i18n.js';
 import { P as PluginActionOutputContext, T as ThreadPluginAdapter } from './plugin-types-Bdu-3UkT.js';
@@ -230,7 +230,7 @@ declare function useLongPress(onLongPress: (point: {
 }) => void, delay?: number): {
     onTouchStart(event: TouchEvent): void;
     onTouchMove(event: TouchEvent): void;
-    onTouchEnd: () => void;
+    onTouchEnd(event: TouchEvent): void;
     onTouchCancel: () => void;
     onClickCapture(event: MouseEvent): void;
 };
@@ -960,6 +960,11 @@ declare function ThreadWorkspaceLayout({ workbench, threads, status, loading, er
     to answer (answered on another device, or the turn that asked has ended). */
 type RespondToRequest = (requestId: string, input: RespondThreadActionRequestInput) => Promise<'gone' | void> | void;
 
+interface TurnGap {
+    count: number;
+    afterTurnId: string;
+}
+
 interface ThreadTimelineProps {
     threadId?: string | undefined;
     /** Device + thread key (`${deviceId}:${threadId}`) used to isolate persisted reading state across devices. */
@@ -1007,6 +1012,21 @@ interface ThreadTimelineProps {
         query?: string;
         onLand?: (message: HTMLElement | null) => void;
     };
+    /** A prompt to go to (the outline): its turn's start, or the message itself.
+        Unlike `searchTarget` it opens nothing. */
+    jumpTarget?: {
+        turnId: string;
+        itemId: string | null;
+        key: number;
+    };
+    /** Turns not loaded between two loaded ones, by the turn after them. */
+    turnGaps?: ReadonlyMap<string, TurnGap>;
+    /** Each turn's place in the whole conversation, from 0; turns may be missing here. */
+    turnIndex?: ReadonlyMap<string, number>;
+    /** Loads turns into the gap before `turnId`, from its upper or lower end. */
+    onLoadTurnGap?: (turnId: string, from: 'above' | 'below') => Promise<void>;
+    /** Drawn over the conversation's left margin (the outline's ticks). */
+    outlineRail?: React.ReactNode;
     previousTurnScrollRequestKey?: number;
     nextTurnScrollRequestKey?: number;
     bottomSpacer?: number;
@@ -1053,7 +1073,7 @@ interface ThreadTimelineProps {
     describeHandoffModel?: ((agentId: string, model: string) => string | undefined) | undefined;
     autoCollapseCompletedTurns?: boolean;
 }
-declare function ThreadTimelineComponent({ threadId, stateKey, turns: loadedTurns, totalTurnCount, pendingRequests, activeTurnId, threadRunning, backgroundAgentCount, renderTurnNotification, renderDeliveries, pendingSteers, livePlan, liveItems, backendProgress, respondingRequestId, onRespondToRequest, liveOutput, scrollRequestKey, searchTarget, previousTurnScrollRequestKey, nextTurnScrollRequestKey, bottomSpacer, contentBottomSpacer, className, onTailVisibilityChange, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange, loadingEarlier, onLoadEarlier, ephemeralUserNote, answeredRequestNotes, activityNotes, optimisticSteers, optimisticTurn, onLoadHistoryItemDetail, onLoadTurnDetail, detailRefreshing, onOpenThread, onSelectArtifact, onSelectHistoryItemDetail, adapter, harnessSwitches, autoCollapseCompletedTurns, describeHandoffModel, }: ThreadTimelineProps): react.JSX.Element;
+declare function ThreadTimelineComponent({ threadId, stateKey, turns: loadedTurns, totalTurnCount, pendingRequests, activeTurnId, threadRunning, backgroundAgentCount, renderTurnNotification, renderDeliveries, pendingSteers, livePlan, liveItems, backendProgress, respondingRequestId, onRespondToRequest, liveOutput, scrollRequestKey, searchTarget, jumpTarget, turnGaps, turnIndex, onLoadTurnGap, outlineRail, previousTurnScrollRequestKey, nextTurnScrollRequestKey, bottomSpacer, contentBottomSpacer, className, onTailVisibilityChange, onPreviousTurnAvailabilityChange, onNextTurnAvailabilityChange, loadingEarlier, onLoadEarlier, ephemeralUserNote, answeredRequestNotes, activityNotes, optimisticSteers, optimisticTurn, onLoadHistoryItemDetail, onLoadTurnDetail, detailRefreshing, onOpenThread, onSelectArtifact, onSelectHistoryItemDetail, adapter, harnessSwitches, autoCollapseCompletedTurns, describeHandoffModel, }: ThreadTimelineProps): react.JSX.Element;
 declare const ThreadTimeline: react.MemoExoticComponent<typeof ThreadTimelineComponent>;
 
 interface ThreadScrollAnchor {

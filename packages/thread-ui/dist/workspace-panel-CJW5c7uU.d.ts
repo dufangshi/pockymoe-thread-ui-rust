@@ -1,7 +1,7 @@
 import * as react from 'react';
 import { ReactNode, MutableRefObject } from 'react';
 import * as _pockymoe_shared from '@pockymoe/shared';
-import { PromptAttachmentManifestEntryDto, ThreadDto, UpdateThreadSettingsInput, ThreadHistoryItemDetailDto, ThreadTurnDto, ThreadShellStateDto, ShellSessionDto, UpdateShellInput, ShellEventEnvelope, PluginDto, ImportPluginInput, UpdatePluginInput, PluginRunDto, ThreadArtifactDto, ThreadDetailDto, AgentRuntimeStatusDto } from '@pockymoe/shared';
+import { PromptAttachmentManifestEntryDto, ThreadTurnOutlineDto, ThreadDto, UpdateThreadSettingsInput, ThreadHistoryItemDetailDto, ThreadTurnDto, ThreadShellStateDto, ShellSessionDto, UpdateShellInput, ShellEventEnvelope, PluginDto, ImportPluginInput, UpdatePluginInput, PluginRunDto, ThreadArtifactDto, ThreadDetailDto, AgentRuntimeStatusDto } from '@pockymoe/shared';
 import { U as UpstreamConnectionHost, T as ThreadPluginAdapter, d as PluginSettingsSnapshot, F as FrontendPluginModule, A as ArtifactRenderContext, I as InlineCodeRenderContext, e as ThreadPanelContribution, W as WebPanelContribution, a as MessagePresentationContext, M as MessagePresentation, P as PluginActionOutputContext, f as ThreadPluginDto, h as ThreadPluginSettingsSnapshot, g as ThreadPluginSettingsInput } from './plugin-types-Bdu-3UkT.js';
 
 /**
@@ -340,6 +340,14 @@ interface ThreadDetailUiAdapter {
      * quote from it can be shown where it was. Without it such a quote shows its card.
      */
     revealTurn?: (turnId: string) => Promise<void> | void;
+    /** Lists every turn of the open thread by its prompts, loaded or not. */
+    loadTurnOutline?: () => Promise<ThreadTurnOutlineDto>;
+    /** Loads the `limit` turns before `beforeTurnId` (the newest without it) into
+        the conversation, each where it belongs. */
+    loadTurnPage?: (page: {
+        beforeTurnId?: string;
+        limit: number;
+    }) => Promise<void>;
     openThread(threadId: string): void;
     /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
     forkTurn?: (turnId: string) => Promise<void>;

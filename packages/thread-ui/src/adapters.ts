@@ -6,6 +6,7 @@ import type {
   ThreadHistoryItemDetailDto,
   ThreadShellStateDto,
   ThreadTurnDto,
+  ThreadTurnOutlineDto,
   UpdateShellInput,
   UpdateThreadSettingsInput,
 } from '@pockymoe/shared';
@@ -237,6 +238,11 @@ export interface ThreadDetailUiAdapter {
    * quote from it can be shown where it was. Without it such a quote shows its card.
    */
   revealTurn?: (turnId: string) => Promise<void> | void;
+  /** Lists every turn of the open thread by its prompts, loaded or not. */
+  loadTurnOutline?: () => Promise<ThreadTurnOutlineDto>;
+  /** Loads the `limit` turns before `beforeTurnId` (the newest without it) into
+      the conversation, each where it belongs. */
+  loadTurnPage?: (page: { beforeTurnId?: string; limit: number }) => Promise<void>;
   openThread(threadId: string): void;
   /** Forks at a finished turn of the open thread; see ThreadTimelineAdapter.onForkTurn. */
   forkTurn?: (turnId: string) => Promise<void>;

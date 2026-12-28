@@ -6380,6 +6380,16 @@ declare const en: {
     readonly "chat.errorTurnUnfinished": "This turn did not finish: {{reason}}";
     readonly "chat.retryPrompt": "Retry";
     readonly "chat.rawError": "Original error";
+    readonly "chat.outline": "Prompts";
+    readonly "chat.outlineClose": "Close the prompt list";
+    readonly "chat.outlineOpen": "All prompts";
+    readonly "chat.outlineCount": "{{count}}";
+    readonly "chat.outlineLoading": "Loading…";
+    readonly "chat.outlineAdded": "Added";
+    readonly "chat.outlineNoText": "(attachments only)";
+    readonly "chat.gapTurns": "{{count}} turns not loaded";
+    readonly "chat.gapNext": "Load the next {{count}} turns";
+    readonly "chat.gapPrevious": "Load the previous {{count}} turns";
     readonly "chat.earlierTurns": "{{count}} earlier turns";
     readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
     readonly 'chat.tableMoreColumns': {
@@ -17343,6 +17353,16 @@ declare const zhCN: {
     "chat.errorTurnUnfinished": "这一轮没有完成：{{reason}}";
     "chat.retryPrompt": "重试";
     "chat.rawError": "原始错误";
+    "chat.outline": "提问目录";
+    "chat.outlineClose": "关闭提问目录";
+    "chat.outlineOpen": "全部提问";
+    "chat.outlineCount": "共 {{count}} 条";
+    "chat.outlineLoading": "正在加载…";
+    "chat.outlineAdded": "插话";
+    "chat.outlineNoText": "（只有附件）";
+    "chat.gapTurns": "中间 {{count}} 轮未加载";
+    "chat.gapNext": "加载接下来的 {{count}} 轮";
+    "chat.gapPrevious": "加载前面的 {{count}} 轮";
     "chat.earlierTurns": "更早的 {{count}} 轮";
     "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
     'chat.tableMoreColumns': {
@@ -25463,6 +25483,16 @@ declare const resources: {
         readonly "chat.errorTurnUnfinished": "This turn did not finish: {{reason}}";
         readonly "chat.retryPrompt": "Retry";
         readonly "chat.rawError": "Original error";
+        readonly "chat.outline": "Prompts";
+        readonly "chat.outlineClose": "Close the prompt list";
+        readonly "chat.outlineOpen": "All prompts";
+        readonly "chat.outlineCount": "{{count}}";
+        readonly "chat.outlineLoading": "Loading…";
+        readonly "chat.outlineAdded": "Added";
+        readonly "chat.outlineNoText": "(attachments only)";
+        readonly "chat.gapTurns": "{{count}} turns not loaded";
+        readonly "chat.gapNext": "Load the next {{count}} turns";
+        readonly "chat.gapPrevious": "Load the previous {{count}} turns";
         readonly "chat.earlierTurns": "{{count}} earlier turns";
         readonly "chat.showMoreChars": "Show all (about {{count}} more characters)";
         readonly 'chat.tableMoreColumns': {
@@ -36425,6 +36455,16 @@ declare const resources: {
         "chat.errorTurnUnfinished": "这一轮没有完成：{{reason}}";
         "chat.retryPrompt": "重试";
         "chat.rawError": "原始错误";
+        "chat.outline": "提问目录";
+        "chat.outlineClose": "关闭提问目录";
+        "chat.outlineOpen": "全部提问";
+        "chat.outlineCount": "共 {{count}} 条";
+        "chat.outlineLoading": "正在加载…";
+        "chat.outlineAdded": "插话";
+        "chat.outlineNoText": "（只有附件）";
+        "chat.gapTurns": "中间 {{count}} 轮未加载";
+        "chat.gapNext": "加载接下来的 {{count}} 轮";
+        "chat.gapPrevious": "加载前面的 {{count}} 轮";
         "chat.earlierTurns": "更早的 {{count}} 轮";
         "chat.showMoreChars": "展开全文（还有约 {{count}} 字）";
         'chat.tableMoreColumns': {

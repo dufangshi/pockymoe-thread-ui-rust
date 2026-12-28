@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react';
-import { ArrowDown, ChevronDown, ChevronUp } from 'lucide-react';
+import { useContext, type ReactNode } from 'react';
+import { ArrowDown, ChevronDown, ChevronUp, TableOfContents } from 'lucide-react';
 
 import { translate, useI18n } from '../../i18n';
 import { WorkbenchPaneSwitchButton, useWorkbenchPaneSwitch } from '../workbench/paneSwitch';
 import { usePhoneDock } from '../workbench/phoneDockContext';
+import { useLongPress } from '../menu/useLongPress';
+import { TurnOutlineContext } from '../timeline/outline/TurnOutlineContext';
 
 type JumpLatestProps = {
   followTail: boolean;
@@ -29,6 +31,8 @@ export function ComposerJumpLatestButton({
     shows: at the tail just "previous turn"; away from it, previous and next
     turn and a labelled "Latest". Phones keep the same turn navigation, with
     larger touch targets, so mobile does not lose access to earlier turns.
+    By touch, a long thread also lists all its prompts: from its own button, or
+    holding either arrow (a mouse has the ticks along the conversation).
     A phone split's conversation switches sit on the left, unless the phone
     dock holds them. */
 function JumpLatestStrip({
@@ -43,6 +47,9 @@ function JumpLatestStrip({
   useI18n();
   const split = useWorkbenchPaneSwitch();
   const paneSwitch = usePhoneDock() ? null : split;
+  const outline = useContext(TurnOutlineContext);
+  const held = useLongPress(() => outline?.open());
+  const holdForOutline = outline ? held : {};
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 z-[90] h-11 -translate-y-full bg-transparent touch-manipulation sm:h-10">
@@ -62,6 +69,7 @@ function JumpLatestStrip({
             aria-label={translate("chat.jumpToPreviousTurn")}
             title={canJumpToPreviousTurn ? translate("chat.jumpToTheStartOfThePrevious") : translate("chat.noEarlierTurn")}
             disabled={!canJumpToPreviousTurn}
+            {...holdForOutline}
             onClick={() => onJumpToPreviousTurn?.()}
           >
             <ChevronUp data-icon="previous-turn" aria-hidden="true" />
@@ -74,10 +82,15 @@ function JumpLatestStrip({
             aria-label={translate("chat.jumpToNextTurn")}
             title={canJumpToNextTurn ? translate("chat.jumpToTheStartOfTheNext") : translate("chat.noLaterTurn")}
             disabled={!canJumpToNextTurn}
+            {...holdForOutline}
             onClick={() => onJumpToNextTurn?.()}
           >
             <ChevronDown data-icon="next-turn" aria-hidden="true" />
           </button>
+          {outline ? <button type="button" className="thread-jump-turn" data-action="outline" aria-haspopup="dialog" aria-expanded={outline.expanded}
+            aria-label={translate('chat.outlineOpen')} title={translate('chat.outlineOpen')} onClick={outline.open}>
+            <TableOfContents data-icon="outline" aria-hidden="true" />
+          </button> : null}
           <button
             type="button"
             className="thread-jump-latest"

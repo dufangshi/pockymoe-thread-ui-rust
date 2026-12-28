@@ -2,7 +2,7 @@ import { HarnessSwitchDivider } from './timeline/HarnessSwitchDivider';
 import { TranscriptAgentProvider, transcriptAgentFor } from './graph-chat/TranscriptAgent';
 import { translate, useI18n } from '../i18n';
 import { mergeThreadHistoryItem } from '@pockymoe/shared';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MessageSquare } from 'lucide-react';
 
 import type {
@@ -60,6 +60,8 @@ import { TranscriptLogContext, type TranscriptLogActions } from './timeline/Tran
 import { ThreadLinkContext } from './graph-chat/PromptEnvelope';
 import { ScrollAnchorContext } from './timeline/scrollAnchor';
 import { storySegments } from './timeline/activity';
+import { HistoryGap } from './timeline/outline/HistoryGap';
+import type { TurnGap } from './timeline/outline/outlineModel';
 import { ThreadRefreshingBanner } from './ThreadOpeningIndicator';
 
 const EMPTY_HARNESS_SWITCHES: ThreadHistoryItemDto[] = [];
@@ -101,6 +103,17 @@ export interface ThreadTimelineProps {
    * quote's source (`onLand` gets the message, or null when only its turn showed).
    */
   searchTarget?: { turnId: string; itemId: string; key: number; query?: string; onLand?: (message: HTMLElement | null) => void };
+  /** A prompt to go to (the outline): its turn's start, or the message itself.
+      Unlike `searchTarget` it opens nothing. */
+  jumpTarget?: { turnId: string; itemId: string | null; key: number };
+  /** Turns not loaded between two loaded ones, by the turn after them. */
+  turnGaps?: ReadonlyMap<string, TurnGap>;
+  /** Each turn's place in the whole conversation, from 0; turns may be missing here. */
+  turnIndex?: ReadonlyMap<string, number>;
+  /** Loads turns into the gap before `turnId`, from its upper or lower end. */
+  onLoadTurnGap?: (turnId: string, from: 'above' | 'below') => Promise<void>;
+  /** Drawn over the conversation's left margin (the outline's ticks). */
+  outlineRail?: React.ReactNode;
   previousTurnScrollRequestKey?: number;
   nextTurnScrollRequestKey?: number;
   bottomSpacer?: number;
@@ -336,6 +349,11 @@ function ThreadTimelineComponent({
   liveOutput,
   scrollRequestKey = 0,
   searchTarget,
+  jumpTarget,
+  turnGaps,
+  turnIndex,
+  onLoadTurnGap,
+  outlineRail,
   previousTurnScrollRequestKey = 0,
   nextTurnScrollRequestKey = 0,
   bottomSpacer = 0,
@@ -473,6 +491,7 @@ function ThreadTimelineComponent({
     preserveScrollPositionForResize,
     holdAnchorNow,
     holdReply,
+    holdWhileLoading,
     releaseAnchor,
     serverManagedHistory,
     effectiveTotalTurnCount,
@@ -985,6 +1004,36 @@ function ThreadTimelineComponent({
     container.scrollTo({ top, behavior: 'smooth' });
     updateNavigationAvailability();
   }, [scrollContainerRef, preserveScrollPositionForResize, updateNavigationAvailability]);
+  const handledJumpRef = useRef<number | undefined>(jumpTarget?.key);
+  useEffect(() => {
+    if (!jumpTarget || handledJumpRef.current === jumpTarget.key) return;
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const find = (attribute: string, value: string) => container.querySelector<HTMLElement>(`[${attribute}="${CSS.escape(value)}"]`);
+    // A wake folded into the task it continues shows at that task.
+    const group = groupPeerWorkTurns(turns).find((entry) => entry.continuations.some((turn) => turn.id === jumpTarget.turnId));
+    const target = (jumpTarget.itemId ? find('data-message-id', jumpTarget.itemId) : null)
+      ?? find('data-turn-id', jumpTarget.turnId) ?? (group ? find('data-turn-id', group.turn.id) : null);
+    // Its page is still on the way here; this runs again when the turns change.
+    if (!target) return;
+    handledJumpRef.current = jumpTarget.key;
+    navigationTargetRef.current = target.closest<HTMLElement>('[data-timeline-turn]')?.dataset.turnId ?? null;
+    preserveScrollPositionForResize();
+    const above = target.dataset.messageId === undefined ? 8 : 24;
+    container.scrollTo({ top: container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - above, behavior: 'instant' });
+    const lit = target.dataset.messageId === undefined ? target.querySelector<HTMLElement>('[data-message-id]') ?? target : target;
+    lit.animate?.([{ backgroundColor: 'var(--theme-accent-soft)' }, { backgroundColor: 'transparent' }], { duration: 1400 });
+    // What still settles above (Markdown, images) keeps the prompt in place.
+    preserveScrollPositionForResize(target);
+    updateNavigationAvailability();
+  }, [jumpTarget, turns, scrollContainerRef, preserveScrollPositionForResize, updateNavigationAvailability]);
+  const loadTurnGap = async (turnId: string, from: 'above' | 'below') => {
+    const next = from === 'below' ? scrollContainerRef.current?.querySelector(`[data-timeline-turn][data-turn-id="${CSS.escape(turnId)}"]`) : null;
+    // Read on: the turns go in below what is on screen, which stays.
+    if (!next) { preserveScrollPositionForResize(); return onLoadTurnGap?.(turnId, from); }
+    const settle = holdWhileLoading(next);
+    try { await onLoadTurnGap?.(turnId, from); } finally { settle(); }
+  };
   useEffect(() => {
     if (!pendingPreviousNavigationRef.current || loadingEarlier) return;
     const target = findTurn(-1);
@@ -1009,7 +1058,9 @@ function ThreadTimelineComponent({
     pendingPreviousNavigationRef.current = false;
     navigateToTurn(target);
   }, [previousTurnScrollRequestKey, nextTurnScrollRequestKey, findTurn, scrollContainerRef, hiddenCount, loadingEarlier, handleLoadEarlierClick, navigateToTurn]);
-  const peerGroups = groupPeerWorkTurns(visibleTurns, new Set(harnessSwitches.map(entry => entry.afterTurnId).filter((id): id is string => Boolean(id))));
+  // A wake after missing turns starts its own group: the gap is shown before it.
+  const peerGroups = groupPeerWorkTurns(visibleTurns, new Set([...harnessSwitches.map(entry => entry.afterTurnId).filter((id): id is string => Boolean(id)),
+    ...[...(turnGaps?.values() ?? [])].map(gap => gap.afterTurnId)]));
   const unassignedDeliveries = renderDeliveries?.(null);
   const renderPeerWork = (turn: ThreadTurnDto, omitAgentId?: string) => {
     // Hydrate the wake envelope without freezing live status or billing at
@@ -1129,7 +1180,7 @@ function ThreadTimelineComponent({
         revealTarget={searchTarget?.turnId === displayTurn.id ? searchTarget : undefined}
         backgroundAgentCount={backgroundAgentCount}
         renderTurnNotification={renderTurnNotification}
-        absoluteIndex={visibleTurnAbsoluteOffset + visibleIndex + 1}
+        absoluteIndex={(turnIndex?.get(turn.id) ?? visibleTurnAbsoluteOffset + visibleIndex) + 1}
         isCollapsed={rowCollapsed}
         livePlan={rowLivePlan}
         liveItems={rowEndedItems ?? rowLiveItems}
@@ -1163,6 +1214,7 @@ function ThreadTimelineComponent({
     <TranscriptLogContext.Provider value={transcriptLogActions}>
       <section className={`relative flex min-h-0 flex-1 flex-col ${className}`.trim()}>
         <ThreadRefreshingBanner active={Boolean(detailRefreshing)} />
+        {outlineRail}
         <div
           ref={scrollContainerRef}
           data-testid="thread-scroll-container"
@@ -1232,7 +1284,9 @@ function ThreadTimelineComponent({
               ) : null}
               {harnessSwitches.filter(entry => !entry.afterTurnId && startIndex === 0 && effectiveTotalTurnCount <= turns.length).map(entry => <HarnessSwitchDivider key={entry.id} entry={entry} turn={{id:entry.id,items:[],status:'completed',startedAt:null,error:null}} describeModel={describeHandoffModel} />)}
               {peerGroups.map(({ turn, index: visibleIndex, continuations }) => (
-                <div key={`${effectiveStateKey ?? ''}:${turn.id}`} data-timeline-turn data-turn-id={turn.id}
+                <Fragment key={`${effectiveStateKey ?? ''}:${turn.id}`}>
+                {turnGaps?.has(turn.id) && onLoadTurnGap ? <HistoryGap count={turnGaps.get(turn.id)!.count} onLoad={from => loadTurnGap(turn.id, from)} /> : null}
+                <div data-timeline-turn data-turn-id={turn.id}
                   data-settled-turn={isTerminalTurnStatus(turn.status) || undefined}>
                   {(activityNoteAnchors.beforeTurnId.get(turn.id)?.length ?? 0) > 0 ? (
                     <ActivityNoteSection
@@ -1281,6 +1335,7 @@ function ThreadTimelineComponent({
                     />
                   ) : null}
                 </div>
+                </Fragment>
               ))}
               {optimisticTurn && visibleTurns.every((turn) => turn.id !== optimisticTurn.id) && (
                 <>

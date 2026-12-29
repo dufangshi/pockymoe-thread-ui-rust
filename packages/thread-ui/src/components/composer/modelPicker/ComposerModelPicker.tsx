@@ -34,6 +34,25 @@ import {
 type Load<T> = { status: 'loading' } | { status: 'ready'; data: T } | { status: 'error'; error: string };
 type Pick = { agentId: string; model: string };
 
+function SourceTabName({ name }: { name: string }) {
+  const label = useRef<HTMLSpanElement>(null);
+  const [split, setSplit] = useState(0);
+  useEffect(() => {
+    const element = label.current;
+    if (!element || element.scrollHeight <= element.clientHeight) return;
+    const characters = typeof Intl.Segmenter === 'function'
+      ? Array.from(new Intl.Segmenter().segment(name), part => part.segment)
+      : Array.from(name);
+    const keep = /[\x20-\x7e]{5}$/.test(name) ? 5 : 4;
+    setSplit(characters.slice(0, -keep).join('').length);
+  }, [name]);
+  return (
+    <span ref={label} className="model-picker-source-name">
+      {split ? <><span>{name.slice(0, split)}</span><span>{name.slice(split)}</span></> : name}
+    </span>
+  );
+}
+
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 /* Rows, the search, the effort thumb and the foot's buttons, in reading order.
@@ -346,16 +365,16 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
   };
 
   const listHead = (agent: ModelPickerAgent | null) => (
-    <div className="model-picker-head" aria-live={agent && !searching ? 'polite' : undefined}>
+    <div className="model-picker-head" data-source={sourceRail && !searching || undefined} aria-live={agent && !searching ? 'polite' : undefined}>
       <span className="model-picker-head-agent">
         {agent ? <AgentChip agent={themeAgentKey(agent.id)} /> : null}
         <span className="model-picker-head-name" title={sourceRail && !searching ? sourceView?.name : undefined}>{sourceRail && !searching ? sourceView?.name : agent?.name ?? translate('chat.model')}</span>
       </span>
       {showFacts ? (
-        <>
+        <span className="model-picker-head-facts">
           <span className="model-picker-fact">{translate('chat.modelPickerContext')}</span>
           <span className="model-picker-fact is-price">{translate('chat.modelPickerPrice')}</span>
-        </>
+        </span>
       ) : null}
       <span className="model-picker-row-mark" />
     </div>
@@ -584,7 +603,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
           data-current={source.id === activeSource?.id || undefined}
           onClick={() => changeSource(source.id)}
         >
-          <span>{source.name}</span>
+          <SourceTabName key={source.name} name={source.name} />
         </button>
       ))}
     </div>

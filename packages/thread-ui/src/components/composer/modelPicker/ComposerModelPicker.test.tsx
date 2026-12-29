@@ -105,6 +105,24 @@ describe('ComposerModelPicker', () => {
     option('source-a', 'North · GPT', { upstream: { id: 'a', kind: 'connection', name: 'North' } }),
     option('source-b', 'South · GPT', { upstream: { id: 'b', kind: 'connection', name: 'South' } }),
   ];
+  it('keeps distinct gateway suffixes on clipped tabs and shows the full name on selection', async () => {
+    vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockImplementation(function (this: Element) {
+      return this.classList.contains('model-picker-source-name') ? 56 : 0;
+    });
+    const names = ['研发平台统一模型服务网关华东01', '研发平台统一模型服务网关华东02'];
+    const modelOptions = names.map((name, index) => option(`model-${index}`, `${name} · GPT`, {
+      upstream: { id: `connection-${index}`, kind: 'connection', name },
+    }));
+    const props = await render({ model: 'model-0', modelOptions, source: { switching: switching() } });
+    for (const name of names) {
+      expect(tab(name).querySelector('.model-picker-source-name > span:last-child')?.textContent).toBe(name.slice(-4));
+      await click(tab(name));
+      expect(document.querySelector('.model-picker-head-name')?.textContent).toBe(name);
+      expect(rowNames()).toEqual(['GPT']);
+    }
+    expect(props.onUpdateSettings).not.toHaveBeenCalled();
+  });
+
   it('browses one upstream at a time, switches only on pick and keeps the agent rail reachable', async () => {
     const source = switching();
     const props = await render({ model: 'source-a', modelOptions: routed, source: { switching: source } });

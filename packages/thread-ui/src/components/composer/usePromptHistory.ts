@@ -1,4 +1,4 @@
-import { useCallback, useRef, type KeyboardEvent } from 'react';
+import { useCallback, useRef } from 'react';
 
 /** ↑ in an empty prompt steps back through the reader's earlier prompts, ↓ forward
     and finally to empty again. A recalled prompt is not a draft yet: the first
@@ -13,7 +13,7 @@ export function usePromptHistory({ getHistory, readText, caretAtEnd, show }: {
   const browsing = useRef<{ prompts: string[]; index: number } | null>(null);
   const forget = useCallback(() => { browsing.current = null; }, []);
   /** True when the arrow key stepped through the history. */
-  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+  function onKeyDown(event: KeyboardEvent) {
     if ((event.key !== 'ArrowUp' && event.key !== 'ArrowDown') || event.shiftKey || event.altKey || event.metaKey || event.ctrlKey) return false;
     const up = event.key === 'ArrowUp';
     const text = readText();

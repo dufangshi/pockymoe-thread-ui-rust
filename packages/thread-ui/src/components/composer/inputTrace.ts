@@ -1,4 +1,4 @@
-import { type PromptEditor, measureSelectionOffset, serializeEditorPrompt } from './contentEditablePrompt';
+import { type PromptEditor, measureSelectionOffset, serializeEditorPrompt } from './prompt/document';
 
 /**
  * A recording of what a keyboard does to the prompt, for input problems that
@@ -28,7 +28,6 @@ export function inputTraceEnabled() {
 }
 
 function caretOf(editor: PromptEditor) {
-  if (editor instanceof HTMLTextAreaElement) return `${editor.selectionStart}-${editor.selectionEnd}`;
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) return 'none';
   const range = selection.getRangeAt(0);

@@ -869,6 +869,8 @@ export const chatEn = {
   "chat.attachmentView": "View full size",
   "chat.attachmentOpenInFiles": "Open in files",
   "chat.attachmentRemove": "Remove",
+  "chat.cardArmed": "{{name}} selected. Press Delete or Backspace again to remove it.",
+  "chat.cardRemoved": "Removed {{name}}.",
   "chat.inputTraceLabel": "Recording keyboard events ({{count}}); no text is recorded",
   "chat.inputTraceCopy": "Copy the input recording",
   "chat.inputTraceClear": "Clear",

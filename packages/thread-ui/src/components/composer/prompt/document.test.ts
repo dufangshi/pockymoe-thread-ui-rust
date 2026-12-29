@@ -3,55 +3,25 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import {
-  editorContainsStyledRichText,
-  measureSelectionOffset,
-  removeEditorAttachment,
-  resolveOffsetToDomPosition,
-  restoreEditorSelection,
-  restoreSelectionAfterInsertedAttachments,
-  segmentNodeText,
-  serializeEditorPrompt,
-  snapshotEditorSelection,
-  textFromClipboardHtml,
-} from './contentEditablePrompt';
+import { readDocument, toDomPosition } from './engine/domModel';
+import { measureSelectionOffset, serializeEditorPrompt, snapshotEditorSelection, textFromClipboardHtml } from './document';
 
-describe('contenteditable prompt helpers', () => {
-  it('leaves the caret where a removed attachment sat between two passages', () => {
-    const editor = document.createElement('div');
-    editor.tabIndex = 0;
-    document.body.append(editor);
-    try {
-      editor.innerHTML = '<span data-segment-type="attachment" data-placeholder="[FILE a]"></span><br>前文 <span><span data-segment-type="attachment" data-placeholder="[PHOTO b]"></span> 后文</span>';
-      const prefix = '[FILE a]\n前文 ';
-      removeEditorAttachment(editor, editor.querySelectorAll<HTMLElement>('[data-segment-type]')[1]!);
-      expect(document.activeElement).toBe(editor);
-      expect(serializeEditorPrompt(editor)).toBe(`${prefix} 后文`);
-      expect(snapshotEditorSelection(editor)).toEqual({ start: prefix.length, end: prefix.length });
-    } finally {
-      editor.remove();
-    }
-  });
+function resolveOffsetToDomPosition(editor: HTMLElement, offset: number) {
+  return toDomPosition(editor, readDocument(editor), offset);
+}
 
+function restoreEditorSelection(editor: HTMLElement, range: {start: number; end: number}) {
+  const start = resolveOffsetToDomPosition(editor, range.start);
+  const end = resolveOffsetToDomPosition(editor, range.end);
+  getSelection()!.setBaseAndExtent(start.node, start.offset, end.node, end.offset);
+}
+
+describe('prompt serialization and clipboard', () => {
   it('extracts plain text from clipboard HTML', () => {
     expect(
       textFromClipboardHtml('<div>Hello&nbsp;<strong>world</strong></div>'),
     ).toBe('Hello\u00a0world');
     expect(textFromClipboardHtml('')).toBe('');
-  });
-
-  it('detects pasted rich-text styling nodes', () => {
-    const plainEditor = document.createElement('div');
-    plainEditor.textContent = 'plain';
-    expect(editorContainsStyledRichText(plainEditor)).toBe(false);
-
-    const styledEditor = document.createElement('div');
-    styledEditor.innerHTML = '<span style="font-weight: 700">bold</span>';
-    expect(editorContainsStyledRichText(styledEditor)).toBe(true);
-
-    const fontEditor = document.createElement('div');
-    fontEditor.innerHTML = '<font color="red">legacy</font>';
-    expect(editorContainsStyledRichText(fontEditor)).toBe(true);
   });
 
   it('serializes attachment chips using their hidden placeholder text', () => {
@@ -63,7 +33,6 @@ describe('contenteditable prompt helpers', () => {
     chip.textContent = 'cat.png';
     editor.append(chip, document.createTextNode('\u00a0done'));
 
-    expect(segmentNodeText(chip)).toBe('[PHOTO cat.png]');
     expect(serializeEditorPrompt(editor)).toBe('Attach [PHOTO cat.png] done');
   });
 
@@ -145,37 +114,4 @@ describe('contenteditable prompt helpers', () => {
     expect(measureSelectionOffset(editor, after, 2)).toBe('first\nhello world[FILE a.txt] t'.length);
     editor.remove();
   });
-
-  it('moves the caret after the last inserted attachment chip', () => {
-    const editor = document.createElement('div');
-    const chip = document.createElement('span');
-    chip.dataset.segmentType = 'attachment';
-    chip.dataset.clientId = 'new-file';
-    chip.dataset.placeholder = '[FILE report.pdf]';
-    chip.textContent = 'report.pdf';
-    const trailing = document.createTextNode(' trailing');
-    editor.append(chip, trailing);
-    document.body.append(editor);
-
-    expect(restoreSelectionAfterInsertedAttachments(editor, ['old-file'])).toBe(
-      false,
-    );
-    expect(restoreSelectionAfterInsertedAttachments(editor, ['new-file'])).toBe(
-      true,
-    );
-
-    const selection = window.getSelection();
-    expect(selection?.anchorNode).toBe(trailing);
-    expect(selection?.anchorOffset).toBe(0);
-
-    editor.remove();
-  });
-});
-
-it('excludes noneditable attachment styling from rich-text cleanup', () => {
-  const editor = document.createElement('div');
-  editor.innerHTML = '<span data-segment-type="attachment" contenteditable="false" style="cursor:zoom-in"><img style="width:96px"></span>你好';
-  expect(editorContainsStyledRichText(editor)).toBe(false);
-  editor.insertAdjacentHTML('beforeend', '<span style="color:red">pasted formatting</span>');
-  expect(editorContainsStyledRichText(editor)).toBe(true);
 });

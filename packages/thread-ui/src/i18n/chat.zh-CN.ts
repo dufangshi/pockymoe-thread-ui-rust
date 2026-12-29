@@ -869,6 +869,8 @@ export const chatZhCN = {
   "chat.attachmentView": "查看大图",
   "chat.attachmentOpenInFiles": "在文件中打开",
   "chat.attachmentRemove": "移除",
+  "chat.cardArmed": "已选中{{name}}，再按一次删除键即可移除。",
+  "chat.cardRemoved": "已移除{{name}}。",
   "chat.inputTraceLabel": "正在记录键盘事件（{{count}} 条），不记录文字内容",
   "chat.inputTraceCopy": "复制输入记录",
   "chat.inputTraceClear": "清空",

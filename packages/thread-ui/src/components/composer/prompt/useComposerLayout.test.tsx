@@ -3,7 +3,7 @@ import { act, useRef } from "react";
 import { createPortal } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useCompactComposer } from "./useCompactComposer";
+import { useComposerLayout } from "./useComposerLayout";
 
 let root: Root;
 let host: HTMLDivElement;
@@ -11,12 +11,14 @@ let portal: HTMLDivElement;
 
 function Fixture() {
   const ref = useRef<HTMLFormElement>(null);
-  const { expanded, focusOwner, ...events } = useCompactComposer(ref, true);
+  const { expanded, mode, focusOwner, ...events } = useComposerLayout(ref, true);
   return (
     <>
       <form
         ref={ref}
         data-composer-focus-owner={focusOwner}
+        data-mode={mode}
+        data-composer-layout={expanded ? 'expanded' : 'collapsed'}
         data-expanded={expanded}
         {...events}
       >

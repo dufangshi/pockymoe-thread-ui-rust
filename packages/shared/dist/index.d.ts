@@ -154,6 +154,11 @@ interface AgentBackendManagementSchemaDto {
     buildRestart: boolean;
 }
 interface ModelOptionDto {
+    upstream?: {
+        id: string;
+        kind: 'oauth' | 'device' | 'connection' | 'group';
+        name?: string | null;
+    };
     id: string;
     model: string;
     displayName: string;
@@ -255,7 +260,7 @@ interface WorkspaceTreeDto {
 }
 /** `auto`: the agent's own reviewer answers approvals (docs/auto-approval.md). */
 type ApprovalMode = 'yolo' | 'guarded' | 'auto';
-type ReasoningEffortDto = 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | 'ultra' | (string & {});
+type ReasoningEffortDto = 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | 'ultra' | 'persistent' | (string & {});
 type CollaborationModeDto = 'default' | 'plan';
 type SandboxModeDto = 'read-only' | 'workspace-write' | 'danger-full-access';
 interface ReasoningEffortOptionDto {

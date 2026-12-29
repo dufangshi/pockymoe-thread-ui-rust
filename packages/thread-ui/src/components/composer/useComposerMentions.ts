@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type Dispatch, type KeyboardEvent, type RefObject, type SetStateAction } from 'react';
-import { type PromptEditor, serializeEditorPrompt, snapshotEditorSelection } from './contentEditablePrompt';
+import { useCallback, useEffect, useRef, useState, type Dispatch, type RefObject, type SetStateAction } from 'react';
+import { type PromptEditor, serializeEditorPrompt, snapshotEditorSelection } from './prompt/document';
 import { insertMention, mentionAt, stillMatching, type ComposerFileMatch, type ComposerFileSearch, type FileMention } from './fileMentions';
 import type { SettingsMenu } from './types';
 
@@ -17,7 +17,7 @@ export interface ComposerMentions {
   onSelection: () => void;
   onBlur: () => void;
   /** True when the key belonged to the list. */
-  onKeyDown: (event: KeyboardEvent<HTMLElement>) => boolean;
+  onKeyDown: (event: KeyboardEvent) => boolean;
   pick: (path: string) => void;
 }
 
@@ -110,7 +110,7 @@ export function useComposerMentions({ promptRef, onSearchFiles, enabled, touchKe
     clear();
     replacePrompt(next.prompt, next.caret);
   }
-  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+  function onKeyDown(event: KeyboardEvent) {
     if (!open || event.metaKey || event.ctrlKey || event.altKey) return false;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();

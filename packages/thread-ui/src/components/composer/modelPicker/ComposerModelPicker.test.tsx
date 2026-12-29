@@ -100,6 +100,49 @@ afterEach(() => {
 });
 
 describe('ComposerModelPicker', () => {
+  const routed = [
+    option('gpt', 'GPT', { upstream: { id: 'device', kind: 'oauth' } }),
+    option('source-a', 'North · GPT', { upstream: { id: 'a', kind: 'connection', name: 'North' } }),
+    option('source-b', 'South · GPT', { upstream: { id: 'b', kind: 'connection', name: 'South' } }),
+  ];
+  it('browses one upstream at a time, switches only on pick and keeps the agent rail reachable', async () => {
+    const source = switching();
+    const props = await render({ model: 'source-a', modelOptions: routed, source: { switching: source } });
+    expect(tab('North').getAttribute('aria-pressed')).toBe('true');
+    expect(rowNames()).toEqual(['GPT']);
+    await click(tab('Native sign-in'));
+    expect(rows()[0]!.getAttribute('aria-checked')).toBe('false');
+    await click(tab('South'));
+    expect(source.preview).not.toHaveBeenCalled();
+    expect(props.onUpdateSettings).not.toHaveBeenCalled();
+    await click(rows()[0]!);
+    expect(props.onUpdateSettings).toHaveBeenCalledWith({ model: 'source-b', reasoningEffort: null });
+    await click(document.querySelector('.model-picker-swap')!);
+    expect(tab('Claude Agent')).toBeDefined();
+    await click(document.querySelector('.model-picker-swap')!);
+    expect(tab('North')).toBeDefined();
+  });
+
+  it('requires an explicit stop to change the upstream of a running turn', async () => {
+    const source = switching();
+    const props = await render({ model: 'gpt', modelOptions: routed, running: true, source: { switching: source } });
+    await key(rows()[0]!, 'ArrowRight');
+    await click(rows()[0]!);
+    expect(props.onUpdateSettings).not.toHaveBeenCalled();
+    expect(source.switchTo).not.toHaveBeenCalled();
+    await click(document.querySelector('.model-picker-stop')!);
+    expect(source.switchTo).toHaveBeenCalledWith({ agentId: 'codex', model: 'source-a', reasoningEffort: null, stop: true });
+  });
+
+  it('also stops before leaving a removed upstream for native sign-in', async () => {
+    const source = switching();
+    const props = await render({ model: 'pmthread-332d488f-e81e-4dff-a521-128965010789-gpt', modelOptions: routed, running: true, source: { switching: source } });
+    await click(rows()[0]!);
+    expect(props.onUpdateSettings).not.toHaveBeenCalled();
+    await click(document.querySelector('.model-picker-stop')!);
+    expect(source.switchTo).toHaveBeenCalledWith({ agentId: 'codex', model: 'gpt', reasoningEffort: null, stop: true });
+  });
+
   it('without switching shows only the current models, with no rail', async () => {
     await render();
     expect(document.querySelector('.model-picker-rail')).toBeNull();

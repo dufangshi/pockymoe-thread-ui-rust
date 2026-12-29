@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from 'react';
-import { ArrowLeft, Check, ChevronRight, Loader2, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowLeft, ArrowLeftRight, Check, ChevronRight, Loader2, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { ModelOptionDto, ReasoningEffortDto, UpdateThreadSettingsInput } from '@pockymoe/shared';
 import { translate, useI18n } from '../../../i18n';
 import { AgentChip, useAgentArt } from '../../AgentChip';
@@ -74,7 +74,8 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
   const switching = props.source?.switching;
   const currentAgentId = switching?.currentAgentId ?? '';
   const agents = useMemo(() => (switching ? orderPickerAgents(switching.agents, currentAgentId) : []), [switching, currentAgentId]);
-  const showRail = agents.length > 1;
+  const [browseAgents, setBrowseAgents] = useState(false);
+  const [browseSource, setBrowseSource] = useState<string>();
   const [view, setView] = useState(currentAgentId);
   const [query, setQuery] = useState('');
   const [loads, setLoads] = useState<Record<string, Load<ModelOptionDto[]>>>({});
@@ -94,6 +95,17 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
 
   const searching = query.trim().length > 0;
   const currentModels = useMemo(() => visiblePickerModels(props.modelOptions, props.model), [props.modelOptions, props.model]);
+  const sources = [...new Map(currentModels.flatMap(({ upstream }) => upstream ? [[upstream.id, upstream] as const] : [])).values()].map((source) => ({
+    ...source,
+    name: source.kind === 'oauth' ? translate('chat.modelPickerOAuth') : source.name || translate('chat.modelPickerDevice'),
+  }));
+  const activeSource = currentModels.find((option) => option.model === props.model)?.upstream
+    ?? (props.model?.startsWith('pmthread-') ? { id: props.model.slice(9, 45), kind: 'connection' as const } : sources.find((source) => source.id === 'device'));
+  const sourceView = sources.find((source) => source.id === browseSource) ?? sources.find((source) => source.id === activeSource?.id) ?? sources[0];
+  const sourceRail = Boolean(sourceView) && !browseAgents;
+  const showRail = sourceRail || agents.length > 1;
+  const otherSource = sourceRail && !searching && sourceView?.id !== activeSource?.id;
+  const reconnect = (option: ModelOptionDto) => option.upstream?.id !== activeSource?.id && (option.upstream?.kind === 'connection' || activeSource?.kind === 'connection');
   const modelsOf = useCallback((agentId: string): Load<ModelOptionDto[]> | undefined => {
     if (!switching || agentId === currentAgentId) return { status: 'ready', data: currentModels };
     const load = loads[agentId];
@@ -121,7 +133,9 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
   useEffect(() => { if (view) load(view); }, [view, load]);
   useEffect(() => { if (searching) for (const agent of agents) load(agent.id); }, [searching, agents, load]);
 
-  const viewModels = modelsOf(view);
+  const viewModels = sourceRail && !searching
+    ? { status: 'ready' as const, data: currentModels.filter((option) => option.upstream?.id === sourceView?.id) }
+    : modelsOf(view);
   const previewTarget = view !== currentAgentId && viewModels?.status === 'ready' ? (pending?.agentId === view ? pending.model : defaultPickerModel(viewModels.data)?.model ?? null) : null;
   const countHistory = useCallback((agentId: string, model: string | null, force = false) => {
     if (!switching) return;
@@ -155,6 +169,14 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     setShowPreview(false);
     setSwitchError(null);
   };
+  const changeSource = (id: string | undefined) => {
+    setBrowseSource(id);
+    setQuery('');
+    setPending(null);
+    setSwitchError(null);
+    setTargetEffort(null);
+    setOlderOpen(false);
+  };
 
   // The effort chosen for the target applies when the picked model offers it; else its default.
   const effortFor = (option: ModelOptionDto) =>
@@ -177,9 +199,18 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
 
   const pick = (agentId: string, option: ModelOptionDto) => {
     if (!switching || agentId === currentAgentId) {
+      if (props.running && reconnect(option)) {
+        if (!switching) return;
+        if (option.upstream) changeSource(option.upstream.id);
+        setBrowseAgents(false);
+        changeView(currentAgentId);
+        setPending({ agentId, model: option.model });
+        return;
+      }
       setPending(null);
       if (option.model !== props.model) {
-        props.onUpdateSettings({ model: option.model, reasoningEffort: option.defaultReasoningEffort ?? null });
+        if (option.upstream) setBrowseSource(option.upstream.id);
+        props.onUpdateSettings({ model: option.model, reasoningEffort: otherSource ? effortFor(option) : option.defaultReasoningEffort ?? null });
       }
       return;
     }
@@ -214,6 +245,12 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
   const viewReady = viewModels?.status === 'ready';
   useLayoutEffect(() => {
     const reveal = () => {
+      const rail = root.current?.querySelector<HTMLElement>('.model-picker-rail');
+      const selected = rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (rail && selected) {
+        const offset = selected.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+        if (offset < 0 || offset + selected.offsetHeight > rail.clientHeight) rail.scrollTop += offset - (rail.clientHeight - selected.offsetHeight) / 2;
+      }
       const list = root.current?.querySelector<HTMLElement>('.model-picker-list');
       const row = list?.querySelector<HTMLElement>('.model-picker-row[aria-checked="true"]');
       // The header sits outside the list: line its columns up past the list's scrollbar.
@@ -229,7 +266,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     // A sheet or popover settles its size after the first paint: look again then.
     const frame = requestAnimationFrame(reveal);
     return () => cancelAnimationFrame(frame);
-  }, [view, viewReady, showPreview]);
+  }, [view, viewReady, showPreview, sourceRail, sourceView?.id]);
   const startAtEffort = useRef(props.startAtEffort && !phone);
   useEffect(() => {
     if (!startAtEffort.current) return;
@@ -250,13 +287,15 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     // The effort chips keep ←/→; the search box keeps them once it has text.
     if (target.getAttribute('role') === 'slider' || target.getAttribute('role') === 'radio') return;
     event.preventDefault();
-    changeView(adjacentPickerAgent(agents, view, event.key === 'ArrowRight' ? 1 : -1));
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    if (sourceRail && sourceView) changeSource(adjacentPickerAgent(sources, sourceView.id, step));
+    else changeView(adjacentPickerAgent(agents, view, step));
     if (target.classList.contains('model-picker-row')) focusRow();
   };
 
   const groups: PickerGroup[] = searching
     ? searchPickerGroups(
-      (showRail ? agents : [{ id: currentAgentId, name: '' }]).flatMap((agent) => {
+      (agents.length ? agents : [{ id: currentAgentId, name: '' }]).flatMap((agent) => {
         const loaded = modelsOf(agent.id);
         return loaded?.status === 'ready' ? [{ agent, models: loaded.data }] : [];
       }),
@@ -275,6 +314,9 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     const isPending = pending?.agentId === agentId && pending.model === option.model;
     const isBusy = busy?.agentId === agentId && busy.model === option.model;
     const crossAgent = Boolean(switching) && agentId !== currentAgentId;
+    const name = option.displayName || option.model;
+    const prefix = `${sourceView?.name} · `;
+    const rowName = sourceRail && !searching && name.startsWith(prefix) ? name.slice(prefix.length) : name;
     const label = crossAgent ? translate('chat.modelPickerSwitchTo', { agent: agentName(agentId), model: option.displayName || option.model }) : option.displayName || option.model;
     return (
       <button
@@ -285,11 +327,11 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
         aria-label={[label, describeFacts(facts)].filter(Boolean).join(', ')}
         title={option.description || undefined}
         data-pending={isPending || undefined}
-        disabled={crossAgent ? Boolean(busy) : props.modelDisabled}
+        disabled={Boolean(busy) || (!crossAgent && (props.modelDisabled || (props.running && !switching && reconnect(option))))}
         className="model-picker-row"
         onClick={() => pick(agentId, option)}
       >
-        <span className="model-picker-row-name">{option.displayName || option.model}</span>
+        <span className="model-picker-row-name">{rowName}</span>
         {showFacts ? (
           <>
             <span className="model-picker-fact">{formatContextWindow(facts?.contextWindow) ?? ''}</span>
@@ -307,7 +349,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     <div className="model-picker-head" aria-live={agent && !searching ? 'polite' : undefined}>
       <span className="model-picker-head-agent">
         {agent ? <AgentChip agent={themeAgentKey(agent.id)} /> : null}
-        <span className="model-picker-head-name">{agent?.name ?? translate('chat.model')}</span>
+        <span className="model-picker-head-name" title={sourceRail && !searching ? sourceView?.name : undefined}>{sourceRail && !searching ? sourceView?.name : agent?.name ?? translate('chat.model')}</span>
       </span>
       {showFacts ? (
         <>
@@ -328,7 +370,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
   if (searching) {
     list = groups.length ? groups.map((group) => (
       <div key={group.agent.id} role="group" aria-label={group.agent.name || translate('chat.model')} className="model-picker-group">
-        {showRail ? (
+        {agents.length > 1 ? (
           <div className="model-picker-group-head">
             <AgentChip agent={themeAgentKey(group.agent.id)} />
             <span>{group.agent.name}</span>
@@ -400,7 +442,7 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     </div>
   ) : null;
 
-  const stopButton = crossView ? (pending && pendingOption && props.running ? (
+  const stopButton = pending && pendingOption && props.running ? (
         <button
           type="button"
           className="model-picker-stop model-picker-action"
@@ -411,12 +453,12 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
           {translate('chat.modelPickerStopAndSwitch')}
           <span className="model-picker-stop-target">{agentName(pending.agentId)} · {pendingOption.displayName || pendingOption.model}</span>
         </button>
-      ) : null) : null;
+      ) : null;
   // Another agent's target: the pending pick, else the model a pick of the agent lands on.
-  const targetOption = crossView && viewModels?.status === 'ready'
+  const targetOption = (crossView || otherSource) && viewModels?.status === 'ready'
     ? (pendingOption ?? defaultPickerModel(viewModels.data))
     : undefined;
-  const effort = searching ? null : crossView ? (
+  const effort = searching ? null : crossView || otherSource ? (
     targetOption && targetOption.supportedReasoningEfforts.length > 0 ? (
       <EffortSlider
         key={`${view}\u0000${targetOption.model}`}
@@ -437,7 +479,14 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
       onChange={(next) => props.onUpdateSettings({ reasoningEffort: next })}
     />
   ) : null;
-  const applies = props.running && !crossView ? (
+  const sourceReload = otherSource && (sourceView?.kind === 'connection' || activeSource?.kind === 'connection');
+  const sourceFork = sourceReload && currentAgentId === 'codex' && sourceView?.kind !== activeSource?.kind;
+  const applies = sourceReload && (props.running || sourceFork || switchError) ? (
+    <p className="model-picker-note-muted model-picker-applies">
+      {props.running ? translate('chat.modelPickerSourceStop') : sourceFork ? translate('chat.modelPickerSourceFork') : null}
+      {switchError ? <ErrorMark message={switchError} /> : null}
+    </p>
+  ) : props.running && !crossView ? (
     <p className="model-picker-note-muted model-picker-applies">
       {translate(props.liveModelSwitch ? 'chat.modelSwitchNextCall' : 'chat.modelSwitchNextTurn')}
     </p>
@@ -490,6 +539,17 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
           }}
         />
       </label>
+      {sources.length && agents.length > 1 ? (
+        <button
+          type="button"
+          className="model-picker-settings model-picker-action model-picker-swap"
+          aria-label={translate(sourceRail ? 'chat.modelPickerSwitchHarness' : 'chat.modelPickerSwitchSource')}
+          title={translate(sourceRail ? 'chat.modelPickerSwitchHarness' : 'chat.modelPickerSwitchSource')}
+          onClick={() => { changeView(currentAgentId); changeSource(activeSource?.id); setBrowseAgents(sourceRail); }}
+        >
+          <ArrowLeftRight aria-hidden="true" />
+        </button>
+      ) : null}
       {props.onOpenHarness ? (
         <button
           type="button"
@@ -510,7 +570,25 @@ export function ComposerModelPicker(props: ComposerModelPickerProps) {
     </div>
   );
 
-  const rail = showRail ? (
+  const rail = sourceRail ? (
+    <div className="model-picker-rail model-picker-sources" role="group" aria-label={translate('chat.modelPickerSources')}>
+      {sources.map((source) => (
+        <button
+          key={source.id}
+          type="button"
+          tabIndex={-1}
+          className="model-picker-agent-tab"
+          aria-pressed={sourceView?.id === source.id && !searching}
+          aria-label={source.id === activeSource?.id ? `${source.name} · ${translate('chat.modelPickerCurrent')}` : source.name}
+          title={source.name}
+          data-current={source.id === activeSource?.id || undefined}
+          onClick={() => changeSource(source.id)}
+        >
+          <span>{source.name}</span>
+        </button>
+      ))}
+    </div>
+  ) : showRail ? (
     <div className="model-picker-rail" role="group" aria-label={translate('chat.modelPickerAgents')}>
       {agents.map((agent) => (
         <button

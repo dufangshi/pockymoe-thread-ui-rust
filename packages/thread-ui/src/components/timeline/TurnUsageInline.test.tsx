@@ -57,6 +57,7 @@ describe('turn model labels', () => {
   it.each([
     [JSON.stringify([provider, 'deepseek-v4.1-flash-1214']), 'deepseek-v4.1-flash-1214'],
     ['pmroute-332d488f-e81e-4dff-a521-128965010789-MiniMax-M4', 'MiniMax-M4'],
+    ['pmthread-332d488f-e81e-4dff-a521-128965010789-gpt-5.4', 'gpt-5.4'],
     ['pmroute-custom-model', 'pmroute-custom-model'],
     ['[preview]custom', '[preview]custom'],
     ['["a","b","c"]', '["a","b","c"]'],

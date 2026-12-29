@@ -91,6 +91,97 @@ function overlappingDictation(first = '新输入区有个问题', pending = '。
   return { ...controls, first, pending, prefix };
 }
 
+const introduction = '很好，现在来研究一下';
+const rough = '我们如果想给我们现在的项目扩展出来一个Mac桌面APP';
+const revised = '，如果我们想给现在的项目扩展出一个 Mac 桌面 APP';
+const complete = introduction + revised;
+
+it.each(['sequential', 'queued', 'early final', 'split', 'coalesced', 'another backspace'])('replaces both interrupted dictation candidates: %s', order => {
+  const { editor, start, key, insert, erase, text } = setup('前文', '[QUOTE 1]', '后文');
+  const prefix = text().slice(0, start);
+  insert(introduction);
+  key(rough);
+  if (order === 'queued') key(revised);
+  key('Backspace');
+  erase(2);
+  if (order === 'another backspace') {
+    key(revised);
+    key('Backspace');
+  }
+  erase(introduction.length - 2);
+  if (order === 'early final' || order === 'coalesced') {
+    key(revised);
+    key(complete);
+  }
+  if (order === 'coalesced') insert(rough + revised);
+  else if (order === 'split') { insert(rough.slice(0, 4)); insert(rough.slice(4)); }
+  else insert(rough);
+  key(rough, 'keyup');
+  key('Backspace', 'keyup');
+  if (order === 'sequential' || order === 'split') key(revised);
+  if (order !== 'coalesced') insert(revised);
+  key(revised, 'keyup');
+  if (order !== 'early final' && order !== 'coalesced') key(complete);
+  insert(introduction);
+  expect(text()).toBe(prefix + rough + revised + introduction + '后文');
+  insert(revised);
+  expect(text()).toBe(prefix + complete + '后文');
+  expect(snapshotEditorSelection(editor)?.start).toBe(prefix.length + complete.length);
+  insert('继续');
+  expect(text()).toBe(prefix + complete + '继续后文');
+});
+
+it('accepts punctuation on the earlier version and keeps a preceding unmatched edit', () => {
+  const { key, insert, erase, text, prefix, pending } = overlappingDictation();
+  key(introduction);
+  insert(introduction);
+  key(rough + '，');
+  key('Backspace');
+  erase(introduction.length);
+  insert(rough + '，');
+  key(revised.slice(1));
+  insert(revised.slice(1));
+  key(complete);
+  insert(complete);
+  expect(text()).toBe(prefix + pending + complete + '后文');
+});
+
+it.each(['other text', 'same ending', 'missing key', 'pointer', 'paste', 'different final', 'no overlap', 'timeout'])('keeps unrelated or interrupted candidate sequences: %s', variant => {
+  const { editor, key, insert, erase, text, edit } = setup('');
+  const initial = variant === 'other text' ? '请先保存我的更改' : variant === 'same ending' ? '不要开发一个 Mac 桌面 APP' : rough;
+  insert(introduction);
+  if (variant !== 'no overlap') key(initial);
+  key('Backspace');
+  erase(introduction.length);
+  insert(initial);
+  key(initial, 'keyup');
+  key('Backspace', 'keyup');
+  if (variant === 'pointer') editor.dispatchEvent(new Event('pointerdown'));
+  if (variant === 'timeout') {
+    const delayed = new InputEvent('input', { inputType: 'insertText', data: revised });
+    Object.defineProperty(delayed, 'timeStamp', { value: delayed.timeStamp + 5000 });
+    key(revised);
+    editor.append(revised);
+    window.getSelection()!.collapse(editor, editor.childNodes.length);
+    editor.dispatchEvent(delayed);
+    key(complete);
+    insert(complete);
+    expect(text()).toBe(initial + revised + complete);
+    return;
+  }
+  if (variant !== 'missing key') key(revised);
+  if (variant === 'paste') edit(revised, () => {
+    editor.append(revised);
+    window.getSelection()!.collapse(editor, editor.childNodes.length);
+  }, 'normal', 'insertFromPaste');
+  else insert(revised);
+  key(revised, 'keyup');
+  const final = variant === 'different final' ? introduction + '，不要修改这个项目' : complete;
+  key(final);
+  insert(final);
+  expect(text()).toBe(initial + revised + final);
+});
+
 it.each([
   ['。自动去做那个review', '，自动去做 review。'],
   ['，自动去做review', '，自动去做 review。'],

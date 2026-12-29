@@ -608,7 +608,7 @@
   border-top-color: transparent;
   animation: var(--status-motion-turn);
 }
-.thread-ui-shell[data-theme-effective='dark'] .matter-status-dot[data-status='running'] {
+:is(.thread-ui-shell, :root)[data-theme-effective='dark'] .matter-status-dot[data-status='running'] {
   border-color: oklch(0.8 0.12 245);
   border-top-color: transparent;
 }
@@ -619,7 +619,7 @@
   background: radial-gradient(circle, #8066cd 0 2px, transparent 2.5px);
   animation: var(--status-motion-breathe);
 }
-.thread-ui-shell[data-theme-effective='dark'] .matter-status-dot[data-status='agents-running'] {
+:is(.thread-ui-shell, :root)[data-theme-effective='dark'] .matter-status-dot[data-status='agents-running'] {
   border-color: #b39af2;
   background: radial-gradient(circle, #b39af2 0 2px, transparent 2.5px);
 }

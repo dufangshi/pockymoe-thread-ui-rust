@@ -188,6 +188,7 @@ export const en = {
   "desktopDevices.today": "Today",
   "desktopDevices.loadingToday": "Reading today's statistics",
   "desktopDevices.activity14d": "Last 14 days",
+  "desktopDevices.sparkline14d": "14d",
   "desktopDevices.deviceActivity14d": "{{device}} activity over the last 14 days",
   "desktopDevices.partialRecent": "Partial data · latest turns",
   "desktopDevices.liveResources": "Live resources",

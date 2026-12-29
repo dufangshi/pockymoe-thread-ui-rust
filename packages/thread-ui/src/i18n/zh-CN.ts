@@ -189,6 +189,7 @@ export const zhCN = {
   "desktopDevices.today": "今天",
   "desktopDevices.loadingToday": "正在读取今日统计",
   "desktopDevices.activity14d": "近 14 天活动",
+  "desktopDevices.sparkline14d": "14 天",
   "desktopDevices.deviceActivity14d": "{{device}} 近 14 天活动",
   "desktopDevices.partialRecent": "部分数据 · 最近轮次",
   "desktopDevices.liveResources": "实时资源",

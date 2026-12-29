@@ -164,6 +164,7 @@ declare const en: {
     readonly "desktopDevices.today": "Today";
     readonly "desktopDevices.loadingToday": "Reading today's statistics";
     readonly "desktopDevices.activity14d": "Last 14 days";
+    readonly "desktopDevices.sparkline14d": "14d";
     readonly "desktopDevices.deviceActivity14d": "{{device}} activity over the last 14 days";
     readonly "desktopDevices.partialRecent": "Partial data · latest turns";
     readonly "desktopDevices.liveResources": "Live resources";
@@ -8433,6 +8434,7 @@ declare const zhCN: {
     "desktopDevices.today": string;
     "desktopDevices.loadingToday": string;
     "desktopDevices.activity14d": string;
+    "desktopDevices.sparkline14d": string;
     "desktopDevices.deviceActivity14d": string;
     "desktopDevices.partialRecent": string;
     "desktopDevices.liveResources": string;
@@ -19589,6 +19591,7 @@ declare const resources: {
         readonly "desktopDevices.today": "Today";
         readonly "desktopDevices.loadingToday": "Reading today's statistics";
         readonly "desktopDevices.activity14d": "Last 14 days";
+        readonly "desktopDevices.sparkline14d": "14d";
         readonly "desktopDevices.deviceActivity14d": "{{device}} activity over the last 14 days";
         readonly "desktopDevices.partialRecent": "Partial data · latest turns";
         readonly "desktopDevices.liveResources": "Live resources";
@@ -27857,6 +27860,7 @@ declare const resources: {
         "desktopDevices.today": string;
         "desktopDevices.loadingToday": string;
         "desktopDevices.activity14d": string;
+        "desktopDevices.sparkline14d": string;
         "desktopDevices.deviceActivity14d": string;
         "desktopDevices.partialRecent": string;
         "desktopDevices.liveResources": string;

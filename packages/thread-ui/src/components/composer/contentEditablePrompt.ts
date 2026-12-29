@@ -1,3 +1,5 @@
+export type PromptEditor = HTMLDivElement | HTMLTextAreaElement;
+
 export function textFromClipboardHtml(value: string) {
   if (!value) {
     return '';
@@ -73,12 +75,13 @@ export function segmentNodeText(child: ChildNode) {
   return serializePromptNode(child, '');
 }
 
-export function serializeEditorPrompt(editor: HTMLDivElement) {
+export function serializeEditorPrompt(editor: PromptEditor) {
+  if (editor instanceof HTMLTextAreaElement) return editor.value;
   return serializePromptContent(editor);
 }
 
 export function measureSelectionOffset(
-  root: HTMLDivElement,
+  root: PromptEditor,
   container: Node,
   offset: number,
 ) {
@@ -107,7 +110,10 @@ export function measureSelectionOffset(
   return serializePromptContent(prefix).length;
 }
 
-export function snapshotEditorSelection(editor: HTMLDivElement) {
+export function snapshotEditorSelection(editor: PromptEditor) {
+  if (editor instanceof HTMLTextAreaElement) {
+    return { start: editor.selectionStart, end: editor.selectionEnd };
+  }
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) {
     return null;
@@ -169,9 +175,13 @@ export function resolveOffsetToDomPosition(
 }
 
 export function restoreEditorSelection(
-  editor: HTMLDivElement,
+  editor: PromptEditor,
   selection: EditorSelectionOffsets,
 ) {
+  if (editor instanceof HTMLTextAreaElement) {
+    editor.setSelectionRange(selection.start, selection.end);
+    return;
+  }
   const startPosition = resolveOffsetToDomPosition(editor, selection.start);
   const endPosition = resolveOffsetToDomPosition(editor, selection.end);
   const range = document.createRange();
@@ -183,7 +193,16 @@ export function restoreEditorSelection(
   currentSelection?.addRange(range);
 }
 
-export function removeEditorAttachment(editor: HTMLDivElement, tile: HTMLElement) {
+export function removeEditorAttachment(editor: PromptEditor, tile: HTMLElement) {
+  if (editor instanceof HTMLTextAreaElement) {
+    const placeholder = tile.dataset.placeholder;
+    if (!placeholder || !editor.parentElement?.contains(tile)) return;
+    const offset = editor.value.indexOf(placeholder);
+    if (offset < 0) return;
+    editor.setRangeText('', offset, offset + placeholder.length, 'start');
+    editor.focus({ preventScroll: true });
+    return;
+  }
   if (!editor.contains(tile)) return;
   const caret = document.createRange();
   caret.setStartBefore(tile);

@@ -15,11 +15,11 @@ import {
   type PromptSelectionRange,
 } from './composerUtils';
 import { FILE_GLYPH_SVG, fileBadge, fileFamily, shortFileName } from '../attachments/attachmentFiles';
-import { restoreSelectionAfterInsertedAttachments } from './contentEditablePrompt';
+import { type PromptEditor, restoreSelectionAfterInsertedAttachments } from './contentEditablePrompt';
 import { traceInput } from './inputTrace';
 
 interface UseComposerPromptDomSyncInput {
-  promptRef: RefObject<HTMLDivElement | null>;
+  promptRef: RefObject<PromptEditor | null>;
   isShellView: boolean;
   prompt: string;
   promptSegments: PromptSegment[];
@@ -181,7 +181,7 @@ export function useComposerPromptDomSync({
   adoptEditorText,
 }: UseComposerPromptDomSyncInput) {
   useI18n();
-  const lastSync = useRef<{ editor: HTMLDivElement; prompt: string } | null>(null);
+  const lastSync = useRef<{ editor: PromptEditor; prompt: string } | null>(null);
   useLayoutEffect(() => {
     const editor = promptRef.current;
     if (!editor || isShellView) {
@@ -198,7 +198,8 @@ export function useComposerPromptDomSync({
     // Rebuilding the prompt from the older state here would put back text the
     // keyboard has already replaced and move the caret under it, so its next
     // step lands in the wrong place. The editor is right; the state follows.
-    const unchangedDraft = lastSync.current?.editor === editor && lastSync.current.prompt === prompt;
+    const lastEditorChanged = lastSync.current?.editor !== editor;
+    const unchangedDraft = !lastEditorChanged && lastSync.current?.prompt === prompt;
     const fromInput = editorTextRef.current === prompt && document.activeElement === editor;
     const shouldAdopt = differs && pendingSelection === null && (unchangedDraft || fromInput);
     const shouldSyncDom = differs && !shouldAdopt;
@@ -206,11 +207,23 @@ export function useComposerPromptDomSync({
 
     if (shouldSyncDom) {
       traceInput(editor, 'sync-replace', `state=${prompt.length}:focused=${document.activeElement === editor}`);
-      editor.replaceChildren(
-        buildPromptFragment(promptSegments, attachmentPreviewUrls, imageSupported),
-      );
+      if (editor instanceof HTMLTextAreaElement) {
+        editor.value = prompt;
+        editor.dispatchEvent(new Event('prompt-sync'));
+      } else editor.replaceChildren(buildPromptFragment(promptSegments, attachmentPreviewUrls, imageSupported));
       editorTextRef.current = null;
-    } else if (renderedPreviewSignatureRef.current !== previewSignature) {
+    }
+    let signature = previewSignature;
+    if (editor instanceof HTMLTextAreaElement) {
+      signature += JSON.stringify(promptSegments.flatMap(segment => segment.type === 'attachment'
+        ? [[segment.attachment.clientId, segment.attachment.placeholder]] : []));
+      if (renderedPreviewSignatureRef.current !== signature || lastEditorChanged) {
+        editor.parentElement?.querySelector('[data-prompt-tiles]')?.replaceChildren(
+          ...promptSegments.flatMap(segment => segment.type === 'attachment'
+            ? [createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported)] : []),
+        );
+      }
+    } else if (!shouldSyncDom && renderedPreviewSignatureRef.current !== previewSignature) {
       // A thumbnail becoming available (or the active model's image support changing)
       // must not replace the text nodes tracked by native dictation/autocorrection,
       // or disturb its live selection.
@@ -222,12 +235,12 @@ export function useComposerPromptDomSync({
         if (segment) token.replaceWith(createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported));
       }
     }
-    renderedPreviewSignatureRef.current = previewSignature;
+    renderedPreviewSignatureRef.current = signature;
 
     if (pendingSelection !== null) {
       editor.focus({ preventScroll: true });
       if (
-        !restoreSelectionAfterInsertedAttachments(
+        editor instanceof HTMLTextAreaElement || !restoreSelectionAfterInsertedAttachments(
           editor,
           pendingInsertedAttachmentIdsRef.current,
         )

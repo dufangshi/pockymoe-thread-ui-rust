@@ -1,4 +1,4 @@
-import { measureSelectionOffset, serializeEditorPrompt } from './contentEditablePrompt';
+import { type PromptEditor, measureSelectionOffset, serializeEditorPrompt } from './contentEditablePrompt';
 
 /**
  * A recording of what a keyboard does to the prompt, for input problems that
@@ -27,7 +27,8 @@ export function inputTraceEnabled() {
   }
 }
 
-function caretOf(editor: HTMLDivElement) {
+function caretOf(editor: PromptEditor) {
+  if (editor instanceof HTMLTextAreaElement) return `${editor.selectionStart}-${editor.selectionEnd}`;
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) return 'none';
   const range = selection.getRangeAt(0);
@@ -38,7 +39,7 @@ function caretOf(editor: HTMLDivElement) {
 }
 
 /** Adds one line to the recording. `detail` must not contain prompt text. */
-export function traceInput(editor: HTMLDivElement | null, event: string, detail = '') {
+export function traceInput(editor: PromptEditor | null, event: string, detail = '') {
   if (!editor || !inputTraceEnabled()) return;
   const now = performance.now();
   if (!entries.length) started = now;
@@ -62,7 +63,7 @@ export function inputTraceReport() {
 }
 
 /** Records the editor's own events while tracing is on. */
-export function attachInputTrace(editor: HTMLDivElement) {
+export function attachInputTrace(editor: PromptEditor) {
   if (!inputTraceEnabled()) return () => {};
   const input = (event: Event) => {
     const e = event as InputEvent;

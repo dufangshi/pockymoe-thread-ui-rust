@@ -312,6 +312,16 @@ describe('ComposerModelPicker', () => {
     expect(source.switchTo).toHaveBeenCalledWith({ agentId: 'claude', model: 'opus', reasoningEffort: 'low', stop: false });
   });
 
+  it('offers Persistent after Ultra when the model reports it', async () => {
+    const props = await render({
+      reasoningEffort: 'ultra',
+      supportedEfforts: ['persistent', 'ultra'].map(reasoningEffort => ({ reasoningEffort, description: '' })),
+    });
+    await key(thumb(), 'ArrowRight');
+    expect(props.onUpdateSettings).toHaveBeenCalledWith({ reasoningEffort: 'persistent' });
+    expect(document.querySelector('.model-picker-effort-label')!.textContent).toBe('Effort · persistent');
+  });
+
   it('changes the current effort with the arrow keys on its slider', async () => {
     const props = await render();
     await key(thumb(), 'ArrowRight');

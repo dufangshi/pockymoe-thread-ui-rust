@@ -338,6 +338,7 @@ export type ReasoningEffortDto =
   | 'xhigh'
   | 'max'
   | 'ultra'
+  | 'persistent'
   | (string & {}); // ACP values are opaque, including the provider-default empty value.
 export type CollaborationModeDto = 'default' | 'plan';
 export type SandboxModeDto = 'read-only' | 'workspace-write' | 'danger-full-access';

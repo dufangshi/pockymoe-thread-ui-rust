@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type Dispatch, type KeyboardEvent, type RefObject, type SetStateAction } from 'react';
-import { serializeEditorPrompt, snapshotEditorSelection } from './contentEditablePrompt';
+import { type PromptEditor, serializeEditorPrompt, snapshotEditorSelection } from './contentEditablePrompt';
 import { insertMention, mentionAt, stillMatching, type ComposerFileMatch, type ComposerFileSearch, type FileMention } from './fileMentions';
 import type { SettingsMenu } from './types';
 
@@ -24,7 +24,7 @@ export interface ComposerMentions {
 /** The `@` file list. It only reads the prompt: focus and every typed character
     stay there, and the list follows (docs/ui-principles.md §12). */
 export function useComposerMentions({ promptRef, onSearchFiles, enabled, touchKeyboard, openMenu, setOpenMenu, replacePrompt }: {
-  promptRef: RefObject<HTMLDivElement | null>;
+  promptRef: RefObject<PromptEditor | null>;
   onSearchFiles: ComposerFileSearch | undefined;
   enabled: boolean;
   touchKeyboard: boolean;

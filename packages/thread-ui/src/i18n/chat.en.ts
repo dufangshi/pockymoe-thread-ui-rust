@@ -926,6 +926,7 @@ export const chatEn = {
   "chat.effortLevel.xhigh": "xhigh",
   "chat.effortLevel.max": "max",
   "chat.effortLevel.ultra": "ultra",
+  "chat.effortLevel.persistent": "persistent",
   "chat.queueNextPrompt": "Queue the next prompt",
   "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": ", {{queue}} to queue · {{steer}} to steer",
   "chat.enterToQueueCtrlEnterToSteer": ", Enter to queue · {{steer}} to steer",

@@ -82,6 +82,7 @@ import {
   type ComposerToolboxItem,
 } from './composer/composerToolbox';
 import {
+  type PromptEditor,
   restoreEditorSelection,
   serializeEditorPrompt as serializePromptEditor,
   snapshotEditorSelection,
@@ -462,7 +463,7 @@ export function ThreadComposer({
     [slashCapabilities, toolboxItems, composerLocale, ownCommands.model, ownCommands.effort, ownCommands.permission, ownCommands.side],
   );
   const menuRef = useRef<HTMLFormElement | null>(null);
-  const promptRef = useRef<HTMLDivElement | null>(null);
+  const promptRef = useRef<PromptEditor | null>(null);
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const pendingSelectionRef = useRef<{ start: number; end: number } | null>(
@@ -1056,7 +1057,7 @@ export function ThreadComposer({
 
   handlePromptInputRef.current = handlePromptInput;
 
-  function handlePromptPaste(event: ClipboardEvent<HTMLDivElement>) {
+  function handlePromptPaste(event: ClipboardEvent<PromptEditor>) {
     const files = extractFilesFromTransfer(
       event.clipboardData?.items,
       event.clipboardData?.files,
@@ -1131,7 +1132,7 @@ export function ThreadComposer({
     }
   }
 
-  function handlePromptKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+  function handlePromptKeyDown(event: KeyboardEvent<PromptEditor>) {
     if (event.key === 'Enter' && event.repeat) {
       event.preventDefault();
       return;

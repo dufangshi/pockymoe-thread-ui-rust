@@ -926,6 +926,7 @@ export const chatZhCN = {
   "chat.effortLevel.xhigh": "很高",
   "chat.effortLevel.max": "最高",
   "chat.effortLevel.ultra": "极高",
+  "chat.effortLevel.persistent": "持续推理",
   "chat.queueNextPrompt": "排队下一条",
   "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": "，{{queue}} 排队 · {{steer}} 插话",
   "chat.enterToQueueCtrlEnterToSteer": "，Enter 排队 · {{steer}} 插话",

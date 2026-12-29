@@ -1,3 +1,4 @@
+import type { PromptEditor } from './contentEditablePrompt';
 import type {
   ClipboardEvent,
   DragEvent,
@@ -15,7 +16,7 @@ import type { GraphChatLivePlan } from '../graph-chat/GraphChatTurnBody';
 
 export interface UseComposerPromptSlotsInput {
   isShellView: boolean;
-  promptRef: RefObject<HTMLDivElement | null>;
+  promptRef: RefObject<PromptEditor | null>;
   prompt: string;
   /** The quotes the prompt refers to, in its order. */
   quotes?: ComposerQuoteDraft[];
@@ -60,15 +61,15 @@ export interface UseComposerPromptSlotsInput {
   sendButtonClassName: string;
   onInterrupt?: () => Promise<void> | void;
   onPromptInput: () => void;
-  onPromptPaste: (event: ClipboardEvent<HTMLDivElement>) => void;
-  onPromptKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
+  onPromptPaste: (event: ClipboardEvent<PromptEditor>) => void;
+  onPromptKeyDown: (event: KeyboardEvent<PromptEditor>) => void;
   onPromptKeyUp: () => void;
   onPromptMouseUp: () => void;
   onPromptBlur: () => void;
-  onPromptDragEnter: (event: DragEvent<HTMLDivElement>) => void;
-  onPromptDragOver: (event: DragEvent<HTMLDivElement>) => void;
-  onPromptDragLeave: (event: DragEvent<HTMLDivElement>) => void;
-  onPromptDrop: (event: DragEvent<HTMLDivElement>) => void;
+  onPromptDragEnter: (event: DragEvent<PromptEditor>) => void;
+  onPromptDragOver: (event: DragEvent<PromptEditor>) => void;
+  onPromptDragLeave: (event: DragEvent<PromptEditor>) => void;
+  onPromptDrop: (event: DragEvent<PromptEditor>) => void;
   onGoalTokenBudgetChange: (value: string) => void;
   onCancelGoal: () => void;
   onShellPromptChange: (value: string) => void;

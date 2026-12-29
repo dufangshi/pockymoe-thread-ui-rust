@@ -8,13 +8,22 @@ import {
   type RefObject,
 } from "react";
 import { translate } from "../../i18n";
-import { serializeEditorPrompt } from "./contentEditablePrompt";
+import { type PromptEditor, serializeEditorPrompt } from "./contentEditablePrompt";
+
+function measurementCopy(editor: PromptEditor) {
+  if (!(editor instanceof HTMLTextAreaElement)) return editor.cloneNode(true) as HTMLDivElement;
+  const copy = document.createElement('div');
+  copy.className = editor.className;
+  copy.setAttribute('role', 'textbox');
+  copy.textContent = editor.value + '\u200b';
+  return copy;
+}
 
 /** Measure the rendered font and attachment chips against the *collapsed*
  * budget. The editor's current width/caret never decides the layout, avoiding
  * an expand/collapse feedback loop when the wide editor gains another row. */
 export function promptExceedsCompactLine(
-  editor: HTMLDivElement,
+  editor: PromptEditor,
   group: HTMLElement,
   toolbar: HTMLElement,
 ) {
@@ -37,7 +46,7 @@ export function promptExceedsCompactLine(
   // Hidden panes have no layout. Wait for ResizeObserver when they become visible.
   if (group.getBoundingClientRect().width <= 0) return false;
   const style = getComputedStyle(editor);
-  const measurement = editor.cloneNode(true) as HTMLDivElement;
+  const measurement = measurementCopy(editor);
   measurement.removeAttribute("role");
   measurement.removeAttribute("contenteditable");
   measurement.removeAttribute("id");
@@ -78,7 +87,7 @@ function editorScale(editor: HTMLElement) {
 
 /** Lines the prompt takes once open, where it has the whole width of the group:
  *  a hidden copy of the editor laid out at that width. */
-export function openPromptLines(editor: HTMLDivElement, group: HTMLElement) {
+export function openPromptLines(editor: PromptEditor, group: HTMLElement) {
   const frame = editor.parentElement;
   const lineHeight = Number.parseFloat(getComputedStyle(editor).lineHeight) || 0;
   if (!frame || !lineHeight) return 0;
@@ -88,7 +97,7 @@ export function openPromptLines(editor: HTMLDivElement, group: HTMLElement) {
   const padding = (Number.parseFloat(groupStyle.paddingLeft) || 0) + (Number.parseFloat(groupStyle.paddingRight) || 0);
   const width = (group.getBoundingClientRect().width - padding * groupScale) / scale;
   if (width <= 0) return 0;
-  const copy = editor.cloneNode(true) as HTMLDivElement;
+  const copy = measurementCopy(editor);
   copy.removeAttribute("contenteditable");
   copy.removeAttribute("id");
   copy.setAttribute("aria-hidden", "true");
@@ -116,8 +125,8 @@ export function useCompactComposer(
   };
   useLayoutEffect(() => {
     const form = formRef.current;
-    const editor = form?.querySelector<HTMLDivElement>(
-      '[role="textbox"][contenteditable]',
+    const editor = form?.querySelector<PromptEditor>(
+      '[role="textbox"]:is(textarea, [contenteditable])',
     );
     const group = form?.querySelector<HTMLElement>('[data-slot="input-group"]');
     const toolbar = form?.querySelector<HTMLElement>(
@@ -158,13 +167,17 @@ export function useCompactComposer(
       followLastLine = false;
       releaseEditPosition();
     };
-    const onNavigation = (event: KeyboardEvent) => {
-      if (!event.isComposing && /^(Arrow|Home|End|Page)/.test(event.key)) stopFollowing();
+    const onNavigation = (event: Event) => {
+      if (event instanceof KeyboardEvent && !event.isComposing && /^(Arrow|Home|End|Page)/.test(event.key)) stopFollowing();
     };
     const revealLastLine = () => {
       if (!followLastLine || !opened || document.activeElement !== editor) return;
       const bottom = editor.scrollHeight - editor.clientHeight;
       if (bottom <= 0 || bottom - editor.scrollTop <= 1) return;
+      if (editor instanceof HTMLTextAreaElement) {
+        if (editor.selectionStart === editor.value.length) editor.scrollTop = bottom;
+        return;
+      }
       const selection = window.getSelection();
       if (!selection?.isCollapsed || !selection.rangeCount || !editor.contains(selection.focusNode)) return;
       const caret = selection.getRangeAt(0);
@@ -212,6 +225,12 @@ export function useCompactComposer(
     };
     const measure = () => {
       if (!alive) return;
+      if (editor instanceof HTMLTextAreaElement && !CSS.supports('field-sizing', 'content')) {
+        const top = editor.scrollTop;
+        editor.style.height = 'auto';
+        editor.style.height = `${editor.scrollHeight}px`;
+        editor.scrollTop = top;
+      }
       restoreEditPosition();
       if (pendingPointerEvent) {
         if (ownsEvent(pendingPointerEvent)) focusWithin = true;
@@ -322,6 +341,7 @@ export function useCompactComposer(
     editor.addEventListener("scroll", revealLastLine);
     editor.addEventListener("paste", onEditInput);
     editor.addEventListener("input", onEditInput);
+    editor.addEventListener("prompt-sync", schedule);
     editor.addEventListener("compositionupdate", schedule);
     editor.addEventListener("compositionend", onEditInput);
     editor.addEventListener("load", schedule, true);
@@ -365,6 +385,7 @@ export function useCompactComposer(
       editor.removeEventListener("scroll", revealLastLine);
       editor.removeEventListener("paste", onEditInput);
       editor.removeEventListener("input", onEditInput);
+      editor.removeEventListener("prompt-sync", schedule);
       editor.removeEventListener("compositionupdate", schedule);
       editor.removeEventListener("compositionend", onEditInput);
       editor.removeEventListener("load", schedule, true);

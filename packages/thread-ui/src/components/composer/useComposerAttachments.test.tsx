@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { createRef, type MutableRefObject, type RefObject } from 'react';
+import { createRef, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -38,12 +38,6 @@ function makeSelectionRef(
   value: PromptSelectionRange | null,
 ): RefObject<PromptSelectionRange | null> {
   const ref = createRef<PromptSelectionRange | null>();
-  ref.current = value;
-  return ref;
-}
-
-function makeStringArrayRef(value: string[]) {
-  const ref = createRef<string[]>() as MutableRefObject<string[]>;
   ref.current = value;
   return ref;
 }
@@ -117,7 +111,7 @@ describe('useComposerAttachments', () => {
     let draft: ComposerDraft = { prompt: 'before', attachments: [] };
     const props = {
       ...draft, getSelection: () => null, selectionSnapshotRef: makeSelectionRef(null),
-      pendingSelectionRef: makeSelectionRef(null), pendingInsertedAttachmentIdsRef: makeStringArrayRef([]),
+      pendingSelectionRef: makeSelectionRef(null),
       updateDraft: (update: (current: ComposerDraft) => ComposerDraft) => { draft = update(draft); },
     };
     const harness = renderHookHarness(props);
@@ -132,7 +126,6 @@ describe('useComposerAttachments', () => {
     expect(picker(files, 'photo')).toBe(false);
     expect(props.selectionSnapshotRef.current).toBeNull();
     expect(props.pendingSelectionRef.current).toBeNull();
-    expect(props.pendingInsertedAttachmentIdsRef.current).toEqual([]);
     const secondPicker = latestResult!.appendAttachments;
     harness.unmount();
     expect(secondPicker(files, 'photo')).toBe(false);
@@ -149,7 +142,6 @@ describe('useComposerAttachments', () => {
     const getSelection = vi.fn(() => ({ start: 7, end: 11 }));
     const selectionSnapshotRef = makeSelectionRef(null);
     const pendingSelectionRef = makeSelectionRef(null);
-    const pendingInsertedAttachmentIdsRef = makeStringArrayRef([]);
     const onInserted = vi.fn();
     const harness = renderHookHarness({
       prompt: draft.prompt,
@@ -158,7 +150,6 @@ describe('useComposerAttachments', () => {
       getSelection,
       selectionSnapshotRef,
       pendingSelectionRef,
-      pendingInsertedAttachmentIdsRef,
       onInserted,
       buildClientId: () => 'new-file',
     });
@@ -181,7 +172,7 @@ describe('useComposerAttachments', () => {
       end: 'attach [FILE report.txt]'.length,
     });
     expect(pendingSelectionRef.current).toEqual(selectionSnapshotRef.current);
-    expect(pendingInsertedAttachmentIdsRef.current).toEqual(['new-file']);
+    expect(draft.attachments.at(-1)?.clientId).toBe('new-file');
     expect(onInserted).toHaveBeenCalledTimes(1);
     harness.unmount();
   });
@@ -197,7 +188,6 @@ describe('useComposerAttachments', () => {
     });
     const selectionSnapshotRef = makeSelectionRef({ start: 0, end: 10 });
     const pendingSelectionRef = makeSelectionRef(null);
-    const pendingInsertedAttachmentIdsRef = makeStringArrayRef([]);
     const harness = renderHookHarness({
       prompt: draft.prompt,
       attachments: draft.attachments,
@@ -205,7 +195,6 @@ describe('useComposerAttachments', () => {
       getSelection: () => null,
       selectionSnapshotRef,
       pendingSelectionRef,
-      pendingInsertedAttachmentIdsRef,
       buildClientId: () => {
         nextId += 1;
         return `drop-${nextId}`;
@@ -224,7 +213,7 @@ describe('useComposerAttachments', () => {
       'photo',
       'file',
     ]);
-    expect(pendingInsertedAttachmentIdsRef.current).toEqual([
+    expect(draft.attachments.map(item => item.clientId)).toEqual([
       'drop-1',
       'drop-2',
     ]);

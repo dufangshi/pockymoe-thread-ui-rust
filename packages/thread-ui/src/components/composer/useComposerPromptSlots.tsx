@@ -1,23 +1,23 @@
-import type { PromptEditor } from './contentEditablePrompt';
-import type {
-  ClipboardEvent,
-  DragEvent,
-  KeyboardEvent,
-  RefObject,
-} from 'react';
+import type { PromptEditor } from './prompt/document';
+import type { RefObject } from 'react';
 
 import { ComposerGoalComposeCard } from './ComposerGoalComposeCard';
 import { ComposerModeChips } from './ComposerModeChip';
 import type { PermissionMode } from '../permission/permissionMode';
 import { ComposerPromptEditor } from './ComposerPromptEditor';
 import { ComposerShellPromptInput } from './ComposerShellPromptInput';
-import type { ComposerQuoteDraft } from './composerUtils';
+import type { ComposerAttachmentDraft, ComposerQuoteDraft, PromptSelectionRange } from './composerUtils';
 import type { GraphChatLivePlan } from '../graph-chat/GraphChatTurnBody';
 
 export interface UseComposerPromptSlotsInput {
   isShellView: boolean;
   promptRef: RefObject<PromptEditor | null>;
   prompt: string;
+  editorCommand?: number;
+  attachments?: ComposerAttachmentDraft[];
+  attachmentPreviewUrls?: Record<string, string>;
+  pendingSelectionRef?: RefObject<PromptSelectionRange | null>;
+  selectionSnapshotRef?: RefObject<PromptSelectionRange | null>;
   /** The quotes the prompt refers to, in its order. */
   quotes?: ComposerQuoteDraft[];
   onQuoteComment?: (clientId: string, comment: string) => void;
@@ -60,16 +60,10 @@ export interface UseComposerPromptSlotsInput {
   sendButtonLabel: string;
   sendButtonClassName: string;
   onInterrupt?: () => Promise<void> | void;
-  onPromptInput: () => void;
-  onPromptPaste: (event: ClipboardEvent<PromptEditor>) => void;
-  onPromptKeyDown: (event: KeyboardEvent<PromptEditor>) => void;
-  onPromptKeyUp: () => void;
-  onPromptMouseUp: () => void;
+  onPromptInput: (text: string, restored: ComposerAttachmentDraft[]) => void;
+  onPromptPaste: (files: File[]) => boolean;
+  onPromptKeyDown: (event: KeyboardEvent) => void;
   onPromptBlur: () => void;
-  onPromptDragEnter: (event: DragEvent<PromptEditor>) => void;
-  onPromptDragOver: (event: DragEvent<PromptEditor>) => void;
-  onPromptDragLeave: (event: DragEvent<PromptEditor>) => void;
-  onPromptDrop: (event: DragEvent<PromptEditor>) => void;
   onGoalTokenBudgetChange: (value: string) => void;
   onCancelGoal: () => void;
   onShellPromptChange: (value: string) => void;
@@ -79,6 +73,11 @@ export function useComposerPromptSlots({
   isShellView,
   promptRef,
   prompt,
+  editorCommand,
+  attachments = [],
+  attachmentPreviewUrls = {},
+  pendingSelectionRef,
+  selectionSnapshotRef,
   quotes = [],
   onQuoteComment,
   onRemoveQuote,
@@ -116,13 +115,7 @@ export function useComposerPromptSlots({
   onPromptInput,
   onPromptPaste,
   onPromptKeyDown,
-  onPromptKeyUp,
-  onPromptMouseUp,
   onPromptBlur,
-  onPromptDragEnter,
-  onPromptDragOver,
-  onPromptDragLeave,
-  onPromptDrop,
   onGoalTokenBudgetChange,
   onCancelGoal,
   onShellPromptChange,
@@ -132,6 +125,11 @@ export function useComposerPromptSlots({
       <ComposerPromptEditor
         promptRef={promptRef}
         prompt={prompt}
+        editorCommand={editorCommand}
+        attachments={attachments}
+        attachmentPreviewUrls={attachmentPreviewUrls}
+        pendingSelectionRef={pendingSelectionRef}
+        selectionSnapshotRef={selectionSnapshotRef}
         quotes={quotes}
         {...(onQuoteComment ? { onQuoteComment } : {})}
         {...(onRemoveQuote ? { onRemoveQuote } : {})}
@@ -142,21 +140,12 @@ export function useComposerPromptSlots({
         mention={mention}
         promptPlaceholder={promptPlaceholder}
         promptPlaceholderHint={promptPlaceholderHint}
-        canInterrupt={canInterrupt}
-        interruptLabel={interruptLabel}
         composerPromptRegionClassName={composerPromptRegionClassName}
         graphChatInputClassName={graphChatInputClassName}
-        onInterrupt={onInterrupt}
         onInput={onPromptInput}
         onPaste={onPromptPaste}
         onKeyDown={onPromptKeyDown}
-        onKeyUp={onPromptKeyUp}
-        onMouseUp={onPromptMouseUp}
         onBlur={onPromptBlur}
-        onDragEnter={onPromptDragEnter}
-        onDragOver={onPromptDragOver}
-        onDragLeave={onPromptDragLeave}
-        onDrop={onPromptDrop}
       />
     ) : null,
     goalSlot: goalComposeMode && !isShellView ? (
@@ -188,11 +177,7 @@ export function useComposerPromptSlots({
         sendButtonClassName={sendButtonClassName}
         sendDisabled={goalBusy || busy}
         onPromptChange={onShellPromptChange}
-        onPromptKeyDown={
-          onPromptKeyDown as unknown as (
-            event: KeyboardEvent<HTMLTextAreaElement>,
-          ) => void
-        }
+        onPromptKeyDown={event => onPromptKeyDown(event.nativeEvent)}
         onInterrupt={onInterrupt}
       />
     ) : null,

@@ -1,4 +1,21 @@
 import type { ReactNode } from 'react';
+
+const graphemes = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+
+export function middleNameSplit(name: string): number {
+  const trimmed = name.replace(/[\\/]+$/, '');
+  const sep = Math.max(trimmed.lastIndexOf('/'), trimmed.lastIndexOf('\\'));
+  if (name.length > 8 && sep > 0 && name.length - sep <= 24) return sep;
+  const rawDot = name.lastIndexOf('.');
+  const dot = rawDot > Math.max(0, sep) ? rawDot : -1;
+  const hasExtension = dot > 0 && name.length - dot <= 12;
+  const keep = hasExtension ? Math.max(8, name.length - dot + 5) : 8;
+  if (name.length <= keep + 2) return hasExtension && name.length > 8 ? dot : name.length;
+  const split = name.length - keep;
+  if (!/[^\x20-\x7e]/.test(name)) return split;
+  return graphemes?.segment(name).containing(split)?.index ?? (/[\uDC00-\uDFFF]/.test(name.charAt(split)) ? split - 1 : split);
+}
+
 /** A file name that shortens in the middle only when it must, keeping its end
     and extension: `very-long-report-na…draft-3.md`. Used by the tree, the file
     tabs and attachments (docs/ui-principles.md §14). */
@@ -18,36 +35,11 @@ export function MiddleName({ name, className, ranges }: { name: string; classNam
     if (at < end) out.push(name.slice(at, end));
     return out;
   };
-  const trimmed = name.replace(/[\\/]+$/, '');
-  const sep = Math.max(trimmed.lastIndexOf('/'), trimmed.lastIndexOf('\\'));
-  if (name.length > 8 && sep > 0 && name.length - sep <= 24) {
-    // Keep the path separator and final segment whole while parent directories
-    // shorten: `.../ws/side-tool` -> `...…/side-tool`, never `...…ide-tool`.
-    return (
-      <span className={`middle-name${className ? ` ${className}` : ''}`}>
-        <span className="middle-name-head">{part(0, sep)}</span>
-        <span className="middle-name-tail">{part(sep, name.length)}</span>
-      </span>
-    );
-  }
-  const rawDot = name.lastIndexOf('.');
-  const dot = rawDot > Math.max(0, sep) ? rawDot : -1;
-  const keep = Math.min(name.length, dot > 0 && name.length - dot <= 12 ? Math.max(8, name.length - dot + 5) : 8);
-  if (name.length <= keep + 2) {
-    // A short name that still does not fit (a narrow column, a wide font) loses
-    // its base, never its extension: `diagr….drawio`, not `diagram.draw…`.
-    const split = dot > 0 && name.length > 8 && name.length - dot <= 12 ? dot : name.length;
-    return (
-      <span className={`middle-name${className ? ` ${className}` : ''}`}>
-        <span className="middle-name-head">{part(0, split)}</span>
-        {split < name.length ? <span className="middle-name-tail">{part(split, name.length)}</span> : null}
-      </span>
-    );
-  }
+  const split = middleNameSplit(name);
   return (
     <span className={`middle-name${className ? ` ${className}` : ''}`}>
-      <span className="middle-name-head">{part(0, name.length - keep)}</span>
-      <span className="middle-name-tail">{part(name.length - keep, name.length)}</span>
+      <span className="middle-name-head">{part(0, split)}</span>
+      {split < name.length ? <span className="middle-name-tail">{part(split, name.length)}</span> : null}
     </span>
   );
 }

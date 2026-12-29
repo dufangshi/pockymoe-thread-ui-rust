@@ -5,7 +5,7 @@ import { Download } from 'lucide-react';
 import { translate } from '../../i18n';
 
 import type { AgentSubscriptionUsageDto, PromptAttachmentKindDto } from '@pockymoe/shared';
-import { useCompactComposer } from './useCompactComposer';
+import { useComposerLayout } from './prompt/useComposerLayout';
 import { InputGroup } from '../graph-ui/InputGroup';
 import { ErrorMark } from '../copy/ErrorMark';
 import { ComposerHiddenAttachmentInputs } from './ComposerHiddenAttachmentInputs';
@@ -117,7 +117,7 @@ export function ComposerFrame({
       window.removeEventListener('drop', dropped);
     };
   }, [dropEnabled]);
-  const { expanded, focusOwner, ...focusEvents } = useCompactComposer(formRef, activeView === 'chat');
+  const { mode, expanded, focusOwner, ...focusEvents } = useComposerLayout(formRef, activeView === 'chat');
   // The phone dock's status bar shows usage instead.
   const dock = usePhoneDock();
   const phoneHand = useAppShellNav()?.phoneHand;
@@ -164,6 +164,7 @@ export function ComposerFrame({
       <form
         ref={formRef}
         {...focusEvents}
+        data-mode={activeView === 'chat' ? mode : undefined}
         data-composer-focus-owner={focusOwner}
         data-agent={agent}
         data-composer-busy={busy ? 'true' : undefined}
@@ -172,12 +173,12 @@ export function ComposerFrame({
         data-drop-target={drop?.active ? 'true' : undefined}
         {...(drop ? { onDragEnter: drop.onDragEnter, onDragOver: drop.onDragOver, onDragLeave: drop.onDragLeave, onDrop: drop.onDrop } : {})}
         onSubmit={onSubmit}
-        className={formClassName}
+        className={activeView === 'chat' ? formClassName + ' composer' : formClassName}
       >
         <div
-          className={`${shellClassName} relative flex w-full flex-col overflow-visible rounded-[16px] sm:rounded-[18px]`}
+          className={`${shellClassName} ${activeView === 'chat' ? 'composer__frame' : ''} relative flex w-full flex-col overflow-visible rounded-[16px] sm:rounded-[18px]`}
         >
-          <InputGroup className={inputGroupClassName}>
+          <InputGroup className={activeView === 'chat' ? inputGroupClassName + ' composer__body' : inputGroupClassName}>
             {promptSlot}
             {toolbarSlot}
           </InputGroup>

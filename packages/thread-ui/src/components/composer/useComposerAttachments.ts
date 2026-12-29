@@ -19,7 +19,6 @@ export interface UseComposerAttachmentsInput {
   getSelection: () => PromptSelectionRange | null;
   selectionSnapshotRef: MutableRefObject<PromptSelectionRange | null>;
   pendingSelectionRef: MutableRefObject<PromptSelectionRange | null>;
-  pendingInsertedAttachmentIdsRef: MutableRefObject<string[]>;
   onInserted?: () => void;
   buildClientId?: () => string;
 }
@@ -49,20 +48,18 @@ export function useComposerAttachments({
   getSelection,
   selectionSnapshotRef,
   pendingSelectionRef,
-  pendingInsertedAttachmentIdsRef,
   onInserted,
   buildClientId = defaultBuildClientId,
 }: UseComposerAttachmentsInput) {
   const latest = useRef({ prompt, attachments, updateDraft, active: false });
   useLayoutEffect(() => {
     if (latest.current.updateDraft !== updateDraft) {
-      pendingInsertedAttachmentIdsRef.current = [];
       pendingSelectionRef.current = null;
       selectionSnapshotRef.current = null;
     }
     latest.current = { prompt, attachments, updateDraft, active: true };
     return () => { latest.current.active = false; };
-  }, [prompt, attachments, updateDraft, pendingInsertedAttachmentIdsRef, pendingSelectionRef, selectionSnapshotRef]);
+  }, [prompt, attachments, updateDraft, pendingSelectionRef, selectionSnapshotRef]);
   const applyFiles = useCallback(
     (
       files: File[],
@@ -84,8 +81,7 @@ export function useComposerAttachments({
       updateDraft(() => insertion.draft);
       pendingSelectionRef.current = insertion.selection;
       selectionSnapshotRef.current = insertion.selection;
-      pendingInsertedAttachmentIdsRef.current =
-        insertion.insertedAttachmentIds;
+      latest.current = { ...latest.current, ...insertion.draft };
       onInserted?.();
       return true;
     },
@@ -93,7 +89,6 @@ export function useComposerAttachments({
       buildClientId,
       getSelection,
       onInserted,
-      pendingInsertedAttachmentIdsRef,
       pendingSelectionRef,
       selectionSnapshotRef,
       updateDraft,

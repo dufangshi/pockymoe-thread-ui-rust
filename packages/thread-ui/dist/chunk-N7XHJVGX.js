@@ -7,7 +7,7 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-7UMODBTR.js";
+} from "./chunk-VWGWLQRP.js";
 import {
   ErrorMark,
   getLocale,
@@ -16,10 +16,24 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-AKVNUYYQ.js";
+} from "./chunk-JVYGKNE3.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
+var graphemes = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null;
+function middleNameSplit(name) {
+  const trimmed = name.replace(/[\\/]+$/, "");
+  const sep = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
+  if (name.length > 8 && sep > 0 && name.length - sep <= 24) return sep;
+  const rawDot = name.lastIndexOf(".");
+  const dot = rawDot > Math.max(0, sep) ? rawDot : -1;
+  const hasExtension = dot > 0 && name.length - dot <= 12;
+  const keep = hasExtension ? Math.max(8, name.length - dot + 5) : 8;
+  if (name.length <= keep + 2) return hasExtension && name.length > 8 ? dot : name.length;
+  const split = name.length - keep;
+  if (!/[^\x20-\x7e]/.test(name)) return split;
+  return graphemes?.segment(name).containing(split)?.index ?? (/[\uDC00-\uDFFF]/.test(name.charAt(split)) ? split - 1 : split);
+}
 function MiddleName({ name, className, ranges }) {
   const part = (start, end) => {
     if (!ranges?.length) return name.slice(start, end);
@@ -35,27 +49,10 @@ function MiddleName({ name, className, ranges }) {
     if (at < end) out.push(name.slice(at, end));
     return out;
   };
-  const trimmed = name.replace(/[\\/]+$/, "");
-  const sep = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
-  if (name.length > 8 && sep > 0 && name.length - sep <= 24) {
-    return /* @__PURE__ */ jsxs("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
-      /* @__PURE__ */ jsx("span", { className: "middle-name-head", children: part(0, sep) }),
-      /* @__PURE__ */ jsx("span", { className: "middle-name-tail", children: part(sep, name.length) })
-    ] });
-  }
-  const rawDot = name.lastIndexOf(".");
-  const dot = rawDot > Math.max(0, sep) ? rawDot : -1;
-  const keep = Math.min(name.length, dot > 0 && name.length - dot <= 12 ? Math.max(8, name.length - dot + 5) : 8);
-  if (name.length <= keep + 2) {
-    const split = dot > 0 && name.length > 8 && name.length - dot <= 12 ? dot : name.length;
-    return /* @__PURE__ */ jsxs("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
-      /* @__PURE__ */ jsx("span", { className: "middle-name-head", children: part(0, split) }),
-      split < name.length ? /* @__PURE__ */ jsx("span", { className: "middle-name-tail", children: part(split, name.length) }) : null
-    ] });
-  }
+  const split = middleNameSplit(name);
   return /* @__PURE__ */ jsxs("span", { className: `middle-name${className ? ` ${className}` : ""}`, children: [
-    /* @__PURE__ */ jsx("span", { className: "middle-name-head", children: part(0, name.length - keep) }),
-    /* @__PURE__ */ jsx("span", { className: "middle-name-tail", children: part(name.length - keep, name.length) })
+    /* @__PURE__ */ jsx("span", { className: "middle-name-head", children: part(0, split) }),
+    split < name.length ? /* @__PURE__ */ jsx("span", { className: "middle-name-tail", children: part(split, name.length) }) : null
   ] });
 }
 
@@ -3002,6 +2999,7 @@ export {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
+  middleNameSplit,
   MiddleName,
   splitPath,
   PathChip,

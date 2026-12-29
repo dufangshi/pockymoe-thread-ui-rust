@@ -38,13 +38,7 @@ function baseInput(
     onPromptInput: vi.fn(),
     onPromptPaste: vi.fn(),
     onPromptKeyDown: vi.fn(),
-    onPromptKeyUp: vi.fn(),
-    onPromptMouseUp: vi.fn(),
     onPromptBlur: vi.fn(),
-    onPromptDragEnter: vi.fn(),
-    onPromptDragOver: vi.fn(),
-    onPromptDragLeave: vi.fn(),
-    onPromptDrop: vi.fn(),
     onGoalTokenBudgetChange: vi.fn(),
     onCancelGoal: vi.fn(),
     onShellPromptChange: vi.fn(),
@@ -118,6 +112,7 @@ describe('useComposerPromptSlots', () => {
     expect(container.textContent).toContain('Ask Codex');
     expect(container.textContent).toContain('Too low');
 
+    container.querySelector('[role="textbox"]')!.textContent = 'new input';
     container.querySelector('[role="textbox"]')?.dispatchEvent(
       new InputEvent('input', { bubbles: true }),
     );

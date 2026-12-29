@@ -39,6 +39,7 @@ export interface UseComposerDraftInput {
 
 export interface UseComposerDraftResult {
   prompt: string;
+  editorCommand: number;
   attachments: ComposerAttachmentDraft[];
   isDraftControlled: boolean;
   updateDraft: (updater: DraftUpdater, syncMode?: DraftSyncMode) => void;
@@ -63,6 +64,7 @@ export function useComposerDraft({
   draftAttachments,
   onDraftChange,
 }: UseComposerDraftInput): UseComposerDraftResult {
+  const [editorCommand, setEditorCommand] = useState(0);
   const [internalDraft, setInternalDraft] = useState<ComposerDraft>({
     prompt: '',
     attachments: [],
@@ -129,6 +131,7 @@ export function useComposerDraft({
       draftSyncTimerRef.current = null;
     }
     setLocalControlledDraft(hostDraft);
+    setEditorCommand(version => version + 1);
   }, [draftAttachments, draftPrompt, isDraftControlled, onDraftChange]);
 
   const sendDraftToHost = useCallback((nextDraft: ComposerDraft) => {
@@ -199,6 +202,7 @@ export function useComposerDraft({
     updater: DraftUpdater,
     syncMode: DraftSyncMode = 'immediate',
   ) => {
+    if (syncMode !== 'deferred') setEditorCommand(version => version + 1);
     if (isDraftControlled) {
       const nextDraft = updater(latestLocalDraftRef.current);
       latestLocalDraftRef.current = nextDraft;
@@ -224,6 +228,7 @@ export function useComposerDraft({
 
   return {
     prompt: currentDraft.prompt,
+    editorCommand,
     attachments: currentDraft.attachments,
     isDraftControlled,
     updateDraft,

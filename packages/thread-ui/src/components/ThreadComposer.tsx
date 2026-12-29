@@ -1,10 +1,8 @@
 import { translate, useI18n } from '../i18n';
 import {
-  ClipboardEvent,
   type Dispatch,
   DragEvent,
   FormEvent,
-  KeyboardEvent,
   useCallback,
   useEffect,
   useId,
@@ -59,13 +57,11 @@ import {
   derivePromptDropAction,
   derivePromptFileDragAction,
   derivePromptKeyDownAction,
-  derivePromptPasteAction,
   extractFilesFromTransfer,
   composerAgentKey,
   hasTransferFiles,
   normalizePromptText,
   resolveModelSupportsImages,
-  tokenizePrompt,
   type ComposerAttachmentDraft,
   type ComposerDraft,
   type ComposerSendShortcut,
@@ -83,11 +79,9 @@ import {
 } from './composer/composerToolbox';
 import {
   type PromptEditor,
-  restoreEditorSelection,
   serializeEditorPrompt as serializePromptEditor,
   snapshotEditorSelection,
-  textFromClipboardHtml,
-} from './composer/contentEditablePrompt';
+} from './composer/prompt/document';
 import type { PermissionMode } from './permission/permissionMode';
 import { ComposerFrame } from './composer/ComposerFrame';
 import { ComposerPendingQueue, type PausedReason } from './composer/ComposerPendingQueue';
@@ -113,7 +107,6 @@ import { usePromptHistory } from './composer/usePromptHistory';
 import type { ComposerBranch } from './composer/ComposerBranchLine';
 import type { GraphChatLivePlan } from './graph-chat/GraphChatTurnBody';
 import { useComposerMenuLifecycle } from './composer/useComposerMenuLifecycle';
-import { useComposerPromptDomSync } from './composer/useComposerPromptDomSync';
 import { useComposerPromptSlots } from './composer/useComposerPromptSlots';
 import { useComposerSettingsActions } from './composer/useComposerSettingsActions';
 import { useComposerToolbarProps } from './composer/useComposerToolbarProps';
@@ -469,11 +462,9 @@ export function ThreadComposer({
   const pendingSelectionRef = useRef<{ start: number; end: number } | null>(
     null,
   );
-  const pendingInsertedAttachmentIdsRef = useRef<string[]>([]);
   const selectionSnapshotRef = useRef<{ start: number; end: number } | null>(
     null,
   );
-  const renderedPreviewSignatureRef = useRef('');
   const isShellView = activeView === 'shell';
   const touchKeyboard = useTouchKeyboard();
   const canToggleShellView = shellAvailable || isShellView;
@@ -485,6 +476,7 @@ export function ThreadComposer({
   const {
     prompt,
     attachments,
+    editorCommand,
     isDraftControlled,
     updateDraft,
     flushControlledDraftToHost,
@@ -659,18 +651,6 @@ export function ThreadComposer({
     [model, currentModel?.displayName],
   );
   const agent = composerAgentKey(agentLabel);
-  const promptSegments = useMemo(
-    () => tokenizePrompt(prompt, attachments),
-    [attachments, prompt],
-  );
-  const previewSignature = useMemo(
-    () =>
-      `${modelSupportsImages ? 'img:1' : `img:0:${composerLocale}`}|${Object.entries(attachmentPreviewUrls)
-        .sort(([leftId], [rightId]) => leftId.localeCompare(rightId))
-        .map(([clientId, previewUrl]) => `${clientId}:${previewUrl}`)
-        .join('|')}`,
-    [attachmentPreviewUrls, composerLocale, modelSupportsImages],
-  );
 
   function handleToolboxItemClick(
     item: ComposerToolboxItem,
@@ -740,18 +720,6 @@ export function ThreadComposer({
     if (selection) selectionSnapshotRef.current = selection;
   }, []);
 
-  const restoreSelection = useCallback(
-    (selection: { start: number; end: number } | null) => {
-      const editor = promptRef.current;
-      if (!editor || !selection) {
-        return;
-      }
-
-      restoreEditorSelection(editor, selection);
-    },
-    [],
-  );
-
   const serializeEditorPrompt = useCallback(() => {
     const editor = promptRef.current;
     return editor ? serializePromptEditor(editor) : prompt;
@@ -762,12 +730,18 @@ export function ThreadComposer({
       prompt,
       attachments,
       updateDraft,
-      getSelection: snapshotSelection,
+      getSelection: () => document.activeElement === promptRef.current ? snapshotSelection() : null,
       selectionSnapshotRef,
       pendingSelectionRef,
-      pendingInsertedAttachmentIdsRef,
       onInserted: () => setOpenMenu(null),
     });
+  const dismissPromptFocus = useCallback(() => {
+    promptRef.current?.blur();
+    if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+      document.activeElement.blur();
+    }
+  }, []);
+
   const pickAttachment = useCallback(
     (
       kind: PromptAttachmentKindDto,
@@ -880,45 +854,6 @@ export function ThreadComposer({
     };
   }
 
-  // What the editor last reported as its own text, and a way to take in text it
-  // gained since without an input event reaching us.
-  const editorTextRef = useRef<string | null>(null);
-  const handlePromptInputRef = useRef<() => void>(() => {});
-  const adoptEditorText = useCallback(() => {
-    const editor = promptRef.current;
-    const frame = requestAnimationFrame(() => {
-      if (editor && promptRef.current === editor && serializePromptEditor(editor) !== prompt) handlePromptInputRef.current();
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [prompt]);
-  useComposerPromptDomSync({
-    promptRef,
-    isShellView,
-    prompt,
-    promptSegments,
-    attachmentPreviewUrls,
-    previewSignature,
-    imageSupported: modelSupportsImages,
-    pendingSelectionRef,
-    pendingInsertedAttachmentIdsRef,
-    selectionSnapshotRef,
-    renderedPreviewSignatureRef,
-    serializeEditorPrompt,
-    restoreSelection,
-    editorTextRef,
-    adoptEditorText,
-  });
-
-  function dismissPromptFocus() {
-    promptRef.current?.blur();
-    if (
-      document.activeElement instanceof HTMLElement &&
-      document.activeElement !== document.body
-    ) {
-      document.activeElement.blur();
-    }
-  }
-
   async function pasteClipboardIntoPrompt() {
     dismissPromptFocus();
     setOpenMenu(null);
@@ -1027,17 +962,14 @@ export function ThreadComposer({
     getHistory: promptHistory,
     readText: serializeEditorPrompt,
     caretAtEnd: (text) => {
-      const caret = snapshotSelection();
+      const caret = snapshotSelection() ?? selectionSnapshotRef.current;
       return caret?.start === text.length && caret.end === text.length;
     },
     show: (text) => replacePrompt(text, text.length, 'held'),
   });
 
-  function handlePromptInput() {
+  function handlePromptInput(nextPrompt: string, restored: ComposerAttachmentDraft[]) {
     mentions.onInput();
-    // The browser owns the composition text and selection until it commits.
-    if (promptRef.current?.dataset.imeComposing === 'true') return;
-    const nextPrompt = serializeEditorPrompt();
     if (slashQuery !== null) {
       // Anything but `/` and a command name (a space, a path) is prompt text.
       const query = /^\/[\w-]*$/.test(nextPrompt) ? nextPrompt.slice(1) : null;
@@ -1045,39 +977,10 @@ export function ThreadComposer({
       else { setSlashQuery(query); setSlashActive(0); }
     }
     history.forget();
-    rememberSelection();
-    editorTextRef.current = nextPrompt;
-    updateDraft((current) => ({
+    updateDraft(() => ({
       prompt: nextPrompt,
-      attachments: current.attachments.filter((attachment) =>
-        nextPrompt.includes(attachment.placeholder),
-      ),
+      attachments: restored,
     }), 'deferred');
-  }
-
-  handlePromptInputRef.current = handlePromptInput;
-
-  function handlePromptPaste(event: ClipboardEvent<PromptEditor>) {
-    const files = extractFilesFromTransfer(
-      event.clipboardData?.items,
-      event.clipboardData?.files,
-    );
-    const pasteAction = derivePromptPasteAction({
-      files,
-      plainText: event.clipboardData?.getData('text/plain') ?? '',
-      htmlText: event.clipboardData?.getData('text/html') ?? '',
-      htmlToText: textFromClipboardHtml,
-    });
-
-    if (pasteAction.preventDefault) {
-      event.preventDefault();
-    }
-
-    if (pasteAction.type === 'insert-text') {
-      insertPlainTextIntoPrompt(pasteAction.text);
-    } else if (pasteAction.type === 'append-files') {
-      appendDroppedAttachments(pasteAction.files);
-    }
   }
 
   function handlePromptDragEnter(event: DragEvent<HTMLElement>) {
@@ -1132,7 +1035,7 @@ export function ThreadComposer({
     }
   }
 
-  function handlePromptKeyDown(event: KeyboardEvent<PromptEditor>) {
+  function handlePromptKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter' && event.repeat) {
       event.preventDefault();
       return;
@@ -1397,6 +1300,11 @@ export function ThreadComposer({
     isShellView,
     promptRef,
     prompt,
+    editorCommand,
+    attachments,
+    attachmentPreviewUrls,
+    pendingSelectionRef,
+    selectionSnapshotRef,
     quotes: promptQuotes,
     onQuoteComment: (clientId, comment) => updateDraft((current) => setQuoteComment(current, clientId, comment)),
     onRemoveQuote: (clientId) => updateDraft((current) => removeQuoteFromDraft(current, clientId)),
@@ -1432,10 +1340,8 @@ export function ThreadComposer({
     sendButtonClassName,
     onInterrupt,
     onPromptInput: handlePromptInput,
-    onPromptPaste: handlePromptPaste,
+    onPromptPaste: appendDroppedAttachments,
     onPromptKeyDown: handlePromptKeyDown,
-    onPromptKeyUp: rememberSelection,
-    onPromptMouseUp: rememberSelection,
     onPromptBlur: () => {
       rememberSelection();
       mentions.onBlur();
@@ -1444,11 +1350,6 @@ export function ThreadComposer({
         flushControlledDraftToHost();
       }
     },
-    // The whole frame takes dropped files (ComposerFrame `drop`), not only the text.
-    onPromptDragEnter: () => undefined,
-    onPromptDragOver: () => undefined,
-    onPromptDragLeave: () => undefined,
-    onPromptDrop: () => undefined,
     onGoalTokenBudgetChange: setGoalTokenBudget,
     onCancelGoal: exitGoalComposeMode,
     onShellPromptChange: setPrompt,

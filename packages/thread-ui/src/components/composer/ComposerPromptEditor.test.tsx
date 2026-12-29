@@ -24,20 +24,16 @@ function renderEditor(disabled = false) {
       prompt=""
       disabled={disabled}
       promptPlaceholder="Ask Codex"
-      canInterrupt={false}
-      interruptLabel="Stop"
+      editorCommand={0}
+      pendingSelectionRef={undefined}
+      attachments={[]}
+      attachmentPreviewUrls={{}}
       composerPromptRegionClassName="prompt-region"
       graphChatInputClassName="prompt-input"
       onInput={vi.fn()}
       onPaste={vi.fn()}
       onKeyDown={vi.fn()}
-      onKeyUp={vi.fn()}
-      onMouseUp={vi.fn()}
       onBlur={vi.fn()}
-      onDragEnter={vi.fn()}
-      onDragOver={vi.fn()}
-      onDragLeave={vi.fn()}
-      onDrop={vi.fn()}
     />,
   );
   return { host, promptRef };
@@ -95,20 +91,16 @@ describe('ComposerPromptEditor', () => {
             onClearQuotes={vi.fn()}
             disabled={false}
             promptPlaceholder="Ask Codex"
-            canInterrupt={false}
-            interruptLabel="Stop"
+            editorCommand={quotes.length}
+            pendingSelectionRef={undefined}
+            attachments={quotes}
+            attachmentPreviewUrls={{}}
             composerPromptRegionClassName="prompt-region"
             graphChatInputClassName="prompt-input"
             onInput={vi.fn()}
             onPaste={vi.fn()}
             onKeyDown={vi.fn()}
-            onKeyUp={vi.fn()}
-            onMouseUp={vi.fn()}
             onBlur={vi.fn()}
-            onDragEnter={vi.fn()}
-            onDragOver={vi.fn()}
-            onDragLeave={vi.fn()}
-            onDrop={vi.fn()}
           />,
         );
       });
@@ -164,20 +156,16 @@ describe('ComposerPromptEditor', () => {
             imageSupported={imageSupported}
             disabled={false}
             promptPlaceholder="Ask"
-            canInterrupt={false}
-            interruptLabel="Stop"
+            editorCommand={0}
+            pendingSelectionRef={undefined}
+            attachments={[{ clientId: 'img', kind: 'photo', originalName: 'shot.png', placeholder: '[PHOTO shot.png]', file: new File([], 'shot.png') }]}
+            attachmentPreviewUrls={{}}
             composerPromptRegionClassName="prompt-region"
             graphChatInputClassName="prompt-input"
             onInput={vi.fn()}
             onPaste={vi.fn()}
             onKeyDown={vi.fn()}
-            onKeyUp={vi.fn()}
-            onMouseUp={vi.fn()}
             onBlur={vi.fn()}
-            onDragEnter={vi.fn()}
-            onDragOver={vi.fn()}
-            onDragLeave={vi.fn()}
-            onDrop={vi.fn()}
           />,
         );
       });
@@ -190,13 +178,7 @@ describe('ComposerPromptEditor', () => {
     expect(notice?.textContent).toContain('Settings → Upstreams');
 
     // Tapping an unsupported photo tile shows the same notice inside its floating card.
-    const tile = document.createElement('span');
-    tile.dataset.segmentType = 'attachment';
-    tile.dataset.kind = 'photo';
-    tile.dataset.family = 'image';
-    tile.dataset.name = 'shot.png';
-    tile.dataset.imageUnsupported = 'true';
-    promptRef.current?.append(tile);
+    const tile = promptRef.current!.querySelector('[data-kind="photo"]')!;
     flushSync(() => {
       tile.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });

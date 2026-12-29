@@ -6966,8 +6966,8 @@ function subscriptionRunOut(window2, { observedAt, now, warned = false }) {
   const runsOut = observed + elapsed * (100 - used) / used;
   const lead = warned ? 0 : duration2 * MIN_LEAD_SHARE;
   if (runsOut >= resets - lead) return null;
-  const step = duration2 > DAY ? 60 * MINUTE : 5 * MINUTE;
-  return Math.max(now, Math.round(runsOut / step) * step);
+  const step2 = duration2 > DAY ? 60 * MINUTE : 5 * MINUTE;
+  return Math.max(now, Math.round(runsOut / step2) * step2);
 }
 function paceTime(at2, now, locale) {
   const date = new Date(at2);
@@ -9110,8 +9110,8 @@ function useSteadyText(text, streaming) {
   }, [long, sample, shown, text]);
   useEffect12(() => {
     if (!pending) return;
-    const timer = window.setTimeout(() => setSample(latest.current), 220);
-    return () => window.clearTimeout(timer);
+    const timer2 = window.setTimeout(() => setSample(latest.current), 220);
+    return () => window.clearTimeout(timer2);
   }, [pending, shown]);
   return shown;
 }
@@ -9488,11 +9488,11 @@ function useStreamingFade(ref, streaming) {
       painted = rangesFromEnd(body, text.length, pieces).map((ranges2, index) => ({ level: Math.max(0, levelAt(pieces[index].at, now)), ranges: ranges2 }));
       for (const { level, ranges: ranges2 } of painted) for (const range of ranges2) levels[level].add(range);
     };
-    const step = () => {
+    const step2 = () => {
       frame = 0;
       const now = performance.now();
       if (painted.length !== pieces.length || pieces.some((piece, index) => levelAt(piece.at, now) !== painted[index].level)) paint(now);
-      if (pieces.length) frame = requestAnimationFrame(step);
+      if (pieces.length) frame = requestAnimationFrame(step2);
     };
     const observer = new MutationObserver(() => {
       const next = host.firstElementChild?.textContent ?? "";
@@ -9502,7 +9502,7 @@ function useStreamingFade(ref, streaming) {
       if (piece) pieces.push({ ...piece, at: now });
       if (!pieces.length) return;
       paint(now);
-      if (!frame) frame = requestAnimationFrame(step);
+      if (!frame) frame = requestAnimationFrame(step2);
     });
     observer.observe(host, { childList: true, characterData: true, subtree: true });
     return () => {
@@ -10363,8 +10363,8 @@ function ComposerUsageLimit({ limit, onResume }) {
   const [saving, setSaving] = useState20(null);
   const [error, setError] = useState20(null);
   useEffect15(() => {
-    const timer = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
-    return () => window.clearInterval(timer);
+    const timer2 = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
+    return () => window.clearInterval(timer2);
   }, []);
   if (!limit.resetsAt) return null;
   const at2 = new Date(limit.resetsAt);
@@ -10995,9 +10995,9 @@ var CONTEXT_GROUPS = [
 ];
 var contextGroupLabel = (slot) => translate(CONTEXT_GROUPS.find((group) => group.slot === slot)?.label ?? "chat.contextGroupOther");
 var positive = (value) => typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
-function groupTokens(step) {
-  const entries2 = Object.entries(step.categories ?? {});
-  if (!entries2.length) return { groups: { 0: positive(step.inputTokens) }, split: false };
+function groupTokens(step2) {
+  const entries2 = Object.entries(step2.categories ?? {});
+  if (!entries2.length) return { groups: { 0: positive(step2.inputTokens) }, split: false };
   const groups = {};
   for (const [id, tokens] of entries2) {
     const slot = contextCategorySlot(id);
@@ -11006,21 +11006,21 @@ function groupTokens(step) {
   return { groups, split: true };
 }
 var sum = (groups) => Object.values(groups).reduce((total, tokens) => total + tokens, 0);
-function pointOf(step) {
-  const { groups, split } = groupTokens(step);
+function pointOf(step2) {
+  const { groups, split } = groupTokens(step2);
   return {
-    key: `${step.turn ?? step.turnId}:${step.step}`,
-    turn: step.turn,
-    step: step.step,
-    at: step.at,
+    key: `${step2.turn ?? step2.turnId}:${step2.step}`,
+    turn: step2.turn,
+    step: step2.step,
+    at: step2.at,
     split,
     groups,
     total: sum(groups),
-    inputTokens: positive(step.inputTokens),
-    cachedInputTokens: positive(step.cachedInputTokens),
-    outputTokens: positive(step.outputTokens),
-    modelMs: positive(step.modelMs),
-    toolMs: positive(step.toolMs)
+    inputTokens: positive(step2.inputTokens),
+    cachedInputTokens: positive(step2.cachedInputTokens),
+    outputTokens: positive(step2.outputTokens),
+    modelMs: positive(step2.modelMs),
+    toolMs: positive(step2.toolMs)
   };
 }
 function trendPoints(steps2, by) {
@@ -11028,11 +11028,11 @@ function trendPoints(steps2, by) {
   if (by === "step") return points;
   const turns = [];
   let current = null;
-  steps2.forEach((step, index) => {
+  steps2.forEach((step2, index) => {
     const point = points[index];
-    if (step.turnId !== current) {
-      current = step.turnId;
-      turns.push({ ...point, key: `turn:${step.turn ?? step.turnId}`, step: 1 });
+    if (step2.turnId !== current) {
+      current = step2.turnId;
+      turns.push({ ...point, key: `turn:${step2.turn ?? step2.turnId}`, step: 1 });
       return;
     }
     const turn = turns[turns.length - 1];
@@ -11078,8 +11078,8 @@ function contextStatistics(data) {
   const { totals, steps: steps2 } = data;
   const cumulative = {};
   let cumulativeSteps = 0;
-  for (const step of steps2) {
-    const { groups, split } = groupTokens(step);
+  for (const step2 of steps2) {
+    const { groups, split } = groupTokens(step2);
     if (!split) continue;
     cumulativeSteps += 1;
     for (const [slot, tokens] of Object.entries(groups)) cumulative[Number(slot)] = (cumulative[Number(slot)] ?? 0) + tokens;
@@ -11207,16 +11207,16 @@ function ContextTrend({ data }) {
     if (node && (x < node.scrollLeft || x + slot > node.scrollLeft + node.clientWidth)) node.scrollLeft = x - node.clientWidth / 2;
   };
   const onKeyDown = (event) => {
-    const step = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    const step2 = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
     if (event.key === "Home") {
       event.preventDefault();
       select(0);
     } else if (event.key === "End") {
       event.preventDefault();
       select(points.length - 1);
-    } else if (step) {
+    } else if (step2) {
       event.preventDefault();
-      select(selectedIndex + step);
+      select(selectedIndex + step2);
     }
   };
   const turnSpans = useMemo4(() => {
@@ -11539,14 +11539,14 @@ function useContextSteps(load2, active, version) {
     if (!active || !load2) return;
     const ticket = ++sequence.current;
     setState((current) => ({ ...current, loading: true }));
-    const timer = window.setTimeout(() => {
+    const timer2 = window.setTimeout(() => {
       load2().then((data) => {
         if (ticket === sequence.current) setState({ data, error: null, loading: false, unsupported: data == null });
       }).catch((cause) => {
         if (ticket === sequence.current) setState((current) => ({ ...current, error: cause instanceof Error ? cause.message : String(cause), loading: false }));
       });
     }, 250);
-    return () => window.clearTimeout(timer);
+    return () => window.clearTimeout(timer2);
   }, [active, load2, version]);
   return state;
 }
@@ -15385,7 +15385,7 @@ function useComposerMentions({ promptRef, onSearchFiles, enabled, touchKeyboard,
     const search = latest.current.onSearchFiles;
     if (query === null || !search) return;
     const request = new AbortController();
-    const timer = window.setTimeout(() => {
+    const timer2 = window.setTimeout(() => {
       Promise.resolve(search(query, request.signal)).then(
         (files2) => {
           if (!request.signal.aborted) {
@@ -15399,7 +15399,7 @@ function useComposerMentions({ promptRef, onSearchFiles, enabled, touchKeyboard,
       );
     }, query ? MENTION_SEARCH_DELAY_MS : 0);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer2);
       request.abort();
     };
   }, [query]);
@@ -15534,13 +15534,13 @@ function useComposerMenuLifecycle({
     if (!copiedSkillName) {
       return;
     }
-    const timer = window.setTimeout(() => {
+    const timer2 = window.setTimeout(() => {
       setCopiedSkillName(
         (current) => current === copiedSkillName ? null : current
       );
     }, 1400);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer2);
     };
   }, [copiedSkillName]);
   useEffect29(() => {
@@ -15941,8 +15941,8 @@ function normalizeGraphChatPlanStepStatus(status3) {
 }
 function GraphChatLivePlanCard({ livePlan }) {
   useI18n();
-  const steps2 = livePlan.plan.map((step) => ({ ...step, normalized: normalizeGraphChatPlanStepStatus(step.status) }));
-  const done = steps2.filter((step) => step.normalized === "completed").length;
+  const steps2 = livePlan.plan.map((step2) => ({ ...step2, normalized: normalizeGraphChatPlanStepStatus(step2.status) }));
+  const done = steps2.filter((step2) => step2.normalized === "completed").length;
   return /* @__PURE__ */ jsxs45("section", { className: "thread-graph-plan-card tlog-plan", "aria-label": translate("chat.logPlan"), children: [
     /* @__PURE__ */ jsxs45("div", { className: "tlog-plan-head", children: [
       /* @__PURE__ */ jsx51("span", { className: "tlog-plan-title", children: translate("chat.logPlan") }),
@@ -15957,10 +15957,10 @@ function GraphChatLivePlanCard({ livePlan }) {
   ] });
 }
 function GraphChatPlanSteps({ livePlan, id }) {
-  return /* @__PURE__ */ jsx51("ol", { className: "tlog-plan-list", id, children: livePlan.plan.map((step, index) => /* @__PURE__ */ jsxs45("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": normalizeGraphChatPlanStepStatus(step.status), children: [
+  return /* @__PURE__ */ jsx51("ol", { className: "tlog-plan-list", id, children: livePlan.plan.map((step2, index) => /* @__PURE__ */ jsxs45("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": normalizeGraphChatPlanStepStatus(step2.status), children: [
     /* @__PURE__ */ jsx51("span", { className: "tlog-plan-mark", "aria-hidden": "true" }),
-    /* @__PURE__ */ jsx51("span", { className: "thread-graph-plan-step-text", children: step.step }),
-    /* @__PURE__ */ jsx51("span", { className: "sr-only", children: /* @__PURE__ */ jsx51(GraphChatPlanStepStatusLabel, { status: step.status }) })
+    /* @__PURE__ */ jsx51("span", { className: "thread-graph-plan-step-text", children: step2.step }),
+    /* @__PURE__ */ jsx51("span", { className: "sr-only", children: /* @__PURE__ */ jsx51(GraphChatPlanStepStatusLabel, { status: step2.status }) })
   ] }, `${livePlan.turnId}-${index}`)) });
 }
 function GraphChatPlanStepStatusLabel({ status: status3 }) {
@@ -15986,10 +15986,10 @@ function GraphChatTurnBody({
 // src/components/composer/ComposerPlanChip.tsx
 import { jsx as jsx52, jsxs as jsxs46 } from "react/jsx-runtime";
 function planProgress(plan) {
-  const steps2 = plan.map((step) => ({ text: step.step, status: normalizeGraphChatPlanStepStatus(step.status) }));
-  const done = steps2.filter((step) => step.status === "completed").length;
+  const steps2 = plan.map((step2) => ({ text: step2.step, status: normalizeGraphChatPlanStepStatus(step2.status) }));
+  const done = steps2.filter((step2) => step2.status === "completed").length;
   if (!steps2.length || done === steps2.length) return null;
-  const now = steps2.find((step) => step.status === "in_progress") ?? steps2.find((step) => step.status !== "completed" && step.status !== "failed");
+  const now = steps2.find((step2) => step2.status === "in_progress") ?? steps2.find((step2) => step2.status !== "completed" && step2.status !== "failed");
   return { done, total: steps2.length, now: now?.text ?? "" };
 }
 function ComposerPlanChip({ livePlan }) {
@@ -16365,8 +16365,8 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
   const chip = useRef31(null);
   const [open, setOpen] = useState37(null);
   const [editing, setEditing] = useState37(null);
-  const timer = useRef31(0);
-  useEffect31(() => () => window.clearTimeout(timer.current), []);
+  const timer2 = useRef31(0);
+  useEffect31(() => () => window.clearTimeout(timer2.current), []);
   useEffect31(() => {
     if (quotes.length === 0) {
       setOpen(null);
@@ -16375,13 +16375,13 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
   }, [quotes.length]);
   const hoverIn = (event) => {
     if (event.pointerType !== "mouse") return;
-    window.clearTimeout(timer.current);
-    if (!open) timer.current = window.setTimeout(() => setOpen("hover"), HOVER_OPEN_MS);
+    window.clearTimeout(timer2.current);
+    if (!open) timer2.current = window.setTimeout(() => setOpen("hover"), HOVER_OPEN_MS);
   };
   const hoverOut = (event) => {
     if (event.pointerType !== "mouse") return;
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setOpen((current) => current === "hover" ? null : current), HOVER_CLOSE_MS);
+    window.clearTimeout(timer2.current);
+    timer2.current = window.setTimeout(() => setOpen((current) => current === "hover" ? null : current), HOVER_CLOSE_MS);
   };
   if (quotes.length === 0) return null;
   const close = () => {
@@ -16415,7 +16415,7 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
         onPointerEnter: hoverIn,
         onPointerLeave: hoverOut,
         onClick: () => {
-          window.clearTimeout(timer.current);
+          window.clearTimeout(timer2.current);
           setOpen((current) => current === "press" ? null : "press");
           setEditing(null);
         },
@@ -16447,11 +16447,11 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
         onPointerEnter: hoverIn,
         onPointerLeave: hoverOut,
         onPointerDown: () => {
-          window.clearTimeout(timer.current);
+          window.clearTimeout(timer2.current);
           setOpen("press");
         },
         onFocus: () => {
-          window.clearTimeout(timer.current);
+          window.clearTimeout(timer2.current);
           setOpen("press");
         },
         children: /* @__PURE__ */ jsx55("ol", { className: "quote-stack-list", children: quotes.map((item) => {
@@ -16800,10 +16800,10 @@ function ComposerPromptEditor({
     for (const item of quotes) seen.add(item.clientId);
     if (!newest) return;
     setArrivedQuote({ clientId: newest.clientId, label: quoteChipLabel(newest.quote) });
-    const timer = window.setTimeout(() => {
+    const timer2 = window.setTimeout(() => {
       setArrivedQuote((current) => current?.clientId === newest.clientId ? null : current);
     }, 3200);
-    return () => window.clearTimeout(timer);
+    return () => window.clearTimeout(timer2);
   }, [quotes]);
   const quoteScope = useQuoteScope();
   const tracing = inputTraceEnabled();
@@ -19833,8 +19833,8 @@ function WorkbenchPanels({
       },
       onDoubleClick: () => toolPanel.update({ height: null }),
       onKeyDown: (event) => {
-        const step = event.shiftKey ? 96 : 24;
-        const next = event.key === "ArrowUp" ? panelHeight + step : event.key === "ArrowDown" ? panelHeight - step : event.key === "Home" ? panelBounds.min : event.key === "End" ? panelBounds.max : null;
+        const step2 = event.shiftKey ? 96 : 24;
+        const next = event.key === "ArrowUp" ? panelHeight + step2 : event.key === "ArrowDown" ? panelHeight - step2 : event.key === "Home" ? panelBounds.min : event.key === "End" ? panelBounds.max : null;
         if (next === null) return;
         event.preventDefault();
         resizePanel(next, true);
@@ -21780,7 +21780,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
   useEffect44(() => {
     const host = root.current;
     if (!host) return;
-    let timer = 0, warm = 0, warmUntil = 0, open = false, target = null;
+    let timer2 = 0, warm = 0, warmUntil = 0, open = false, target = null;
     const show = (row) => {
       open = true;
       setGlance(null);
@@ -21788,7 +21788,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
       setShown(read2(row));
     };
     const close = () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer2);
       window.clearTimeout(warm);
       target = null;
       if (open) {
@@ -21806,7 +21806,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
         const next = read2(row);
         void loader.current(next.key, next.status).catch(() => null);
       }, delay / 3);
-      timer = window.setTimeout(() => {
+      timer2 = window.setTimeout(() => {
         if (row.isConnected && target === row) show(row);
       }, delay);
     };
@@ -21835,7 +21835,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
     window.addEventListener("resize", close);
     window.addEventListener("keydown", key, true);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer2);
       window.clearTimeout(warm);
       host.removeEventListener("pointerover", over);
       host.removeEventListener("pointerleave", close);
@@ -22570,11 +22570,11 @@ function useDragReorder(listRef, { axis, itemSelector, enabled, onCommit, scroll
       const box = scroller.getBoundingClientRect();
       const low = horizontal ? box.left : box.top, high = horizontal ? box.right : box.bottom;
       const edge = 36;
-      const step = drag.last < low + edge ? -8 : drag.last > high - edge ? 8 : 0;
-      if (!step) return;
+      const step2 = drag.last < low + edge ? -8 : drag.last > high - edge ? 8 : 0;
+      if (!step2) return;
       const before = scrollOf(drag.list);
-      if (horizontal) scroller.scrollLeft += step;
-      else scroller.scrollTop += step;
+      if (horizontal) scroller.scrollLeft += step2;
+      else scroller.scrollTop += step2;
       if (scrollOf(drag.list) !== before) {
         layout();
         frame = window.requestAnimationFrame(autoScroll);
@@ -23178,30 +23178,30 @@ function MatterWorkbench({
       const target = document.activeElement;
       return target instanceof HTMLElement && !target.closest('.matter-phone-sheet, .matter-topbar, [data-testid="workbench-bottom-panel"]') && target.matches('textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="button"]), [contenteditable]:not([contenteditable="false"])');
     };
-    let timer = 0;
+    let timer2 = 0;
     setTyping(editing());
     const settle = () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer2);
       document.removeEventListener("click", afterTap, true);
       setTyping(editing());
     };
     const afterTap = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(settle, 0);
+      window.clearTimeout(timer2);
+      timer2 = window.setTimeout(settle, 0);
     };
     const focusIn = () => {
       if (editing()) settle();
     };
     const focusOut = () => window.setTimeout(() => {
       if (editing()) return;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(settle, 400);
+      window.clearTimeout(timer2);
+      timer2 = window.setTimeout(settle, 400);
       document.addEventListener("click", afterTap, { capture: true, once: true });
     }, 0);
     document.addEventListener("focusin", focusIn);
     document.addEventListener("focusout", focusOut);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer2);
       document.removeEventListener("click", afterTap, true);
       document.removeEventListener("focusin", focusIn);
       document.removeEventListener("focusout", focusOut);
@@ -25948,7 +25948,7 @@ function pair(removed, added) {
   return pairs;
 }
 function diffWordMarks(lines, side, code) {
-  const marks = /* @__PURE__ */ new Map();
+  const marks2 = /* @__PURE__ */ new Map();
   let budget = WORD_MARK_LIMITS.totalChars;
   let removed = [], added = [];
   const flush = () => {
@@ -25962,8 +25962,8 @@ function diffWordMarks(lines, side, code) {
       if (budget > 0) for (const [from, to] of pair(left, right)) {
         const result = compare(left[from], right[to]);
         if (!result) continue;
-        if (result.left.length) marks.set(removed[from], result.left);
-        if (result.right.length) marks.set(added[to], result.right);
+        if (result.left.length) marks2.set(removed[from], result.left);
+        if (result.right.length) marks2.set(added[to], result.right);
       }
     }
     removed = [];
@@ -25978,18 +25978,18 @@ function diffWordMarks(lines, side, code) {
     else if (kind !== "note") flush();
   }
   flush();
-  return marks;
+  return marks2;
 }
-function markTokens(tokens, marks) {
-  if (!marks?.length) return tokens.map((token) => ({ content: token.content, marked: false, token }));
+function markTokens(tokens, marks2) {
+  if (!marks2?.length) return tokens.map((token) => ({ content: token.content, marked: false, token }));
   const pieces = [];
   let at2 = 0, next = 0;
   for (const token of tokens) {
     const end = at2 + token.content.length;
     let from = at2;
     while (from < end) {
-      while (next < marks.length && marks[next].end <= from) next += 1;
-      const mark = marks[next];
+      while (next < marks2.length && marks2[next].end <= from) next += 1;
+      const mark = marks2[next];
       const marked = Boolean(mark && mark.start <= from);
       const to = Math.min(end, !mark ? end : marked ? mark.end : mark.start);
       pieces.push({ content: token.content.slice(from - at2, to - at2), marked, token });
@@ -26146,7 +26146,7 @@ function DiffDetail({ text, compact = false, formatPath, quotePath }) {
       return [{ line, path: files.size > 1 ? path : "", kind, code, oldNumber, newNumber, tokens }];
     });
   }, [text, highlighter, theme, compact, formatPath]);
-  const marks = useMemo11(() => diffWordMarks(
+  const marks2 = useMemo11(() => diffWordMarks(
     rows,
     (row) => row.kind === "add" || row.kind === "remove" ? row.kind : row.line.startsWith("\\") ? "note" : null,
     (row) => row.code
@@ -26208,8 +26208,8 @@ function DiffDetail({ text, compact = false, formatPath, quotePath }) {
   const move = (event) => {
     if (!event.target.matches(".thread-diff-add") || event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
     event.preventDefault();
-    const step = event.key === "ArrowDown" ? 1 : -1;
-    for (let index = firstStop + step; index >= 0 && index < rows.length; index += step) {
+    const step2 = event.key === "ArrowDown" ? 1 : -1;
+    for (let index = firstStop + step2; index >= 0 && index < rows.length; index += step2) {
       if (!numbered(rows[index])) continue;
       setStop(index);
       button(index)?.focus();
@@ -26234,7 +26234,7 @@ function DiffDetail({ text, compact = false, formatPath, quotePath }) {
             oldColumn ? /* @__PURE__ */ jsx85("span", { className: "thread-diff-number", children: row.oldNumber }) : null,
             /* @__PURE__ */ jsx85("span", { className: "thread-diff-number", children: row.newNumber }),
             /* @__PURE__ */ jsx85("span", { className: "thread-diff-sign", children: row.kind === "add" ? "+" : row.kind === "remove" ? "\u2212" : " " }),
-            /* @__PURE__ */ jsx85("code", { children: row.tokens || marks.has(index) ? markTokens(row.tokens ?? [{ content: row.code }], marks.get(index)).map(({ content, marked, token }, i) => /* @__PURE__ */ jsx85(
+            /* @__PURE__ */ jsx85("code", { children: row.tokens || marks2.has(index) ? markTokens(row.tokens ?? [{ content: row.code }], marks2.get(index)).map(({ content, marked, token }, i) => /* @__PURE__ */ jsx85(
               "span",
               {
                 ...marked ? { className: "diff-word", "data-side": row.kind } : {},
@@ -27817,9 +27817,9 @@ ${subject}`,
   const required = request.questions.filter((entry) => !entry.optional);
   const missing = required.filter((entry) => answersOf(entry).length === 0).length;
   const steps2 = !isDecision && request.questions.length > QUESTIONS_AT_ONCE ? request.questions.length : 0;
-  const step = Math.min(draft.step ?? 0, Math.max(0, steps2 - 1));
-  const lastStep = step >= steps2 - 1;
-  const shownQuestions = steps2 ? request.questions.slice(step, step + 1) : request.questions;
+  const step2 = Math.min(draft.step ?? 0, Math.max(0, steps2 - 1));
+  const lastStep = step2 >= steps2 - 1;
+  const shownQuestions = steps2 ? request.questions.slice(step2, step2 + 1) : request.questions;
   const stepOpen = steps2 > 0 && shownQuestions.some((entry) => !entry.optional && answersOf(entry).length === 0);
   const goTo = (next) => {
     update((current) => ({ ...current, step: next }));
@@ -27827,7 +27827,7 @@ ${subject}`,
   };
   const submit = () => {
     if (steps2 && !lastStep) {
-      if (!stepOpen) goTo(step + 1);
+      if (!stepOpen) goTo(step2 + 1);
       return;
     }
     if (missing) return;
@@ -27956,9 +27956,9 @@ ${subject}`,
       ) : null,
       request.acceptsMessage ? /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button is-words", disabled, onClick: openWords, children: translate(topic === "plan" ? "chat.optionPlanTell" : "chat.optionRejectTell") }) : null
     ] }) : /* @__PURE__ */ jsxs85("div", { className: "request-card-actions", children: [
-      steps2 ? /* @__PURE__ */ jsx94("span", { className: "request-card-step", children: translate("chat.requestStep", { index: step + 1, count: steps2 }) }) : null,
+      steps2 ? /* @__PURE__ */ jsx94("span", { className: "request-card-step", children: translate("chat.requestStep", { index: step2 + 1, count: steps2 }) }) : null,
       /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button", disabled, onClick: () => respond("decline", { allow: false }), children: label("decline", translate("chat.declineRequest")) }),
-      steps2 && step > 0 ? /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button", disabled, onClick: () => goTo(step - 1), children: translate("chat.requestStepBack") }) : null,
+      steps2 && step2 > 0 ? /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button", disabled, onClick: () => goTo(step2 - 1), children: translate("chat.requestStepBack") }) : null,
       /* @__PURE__ */ jsxs85(
         "button",
         {
@@ -29254,7 +29254,7 @@ function animates() {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 function Collapse({ open, children: children2 }) {
-  const [phase, setPhase] = useState72(open ? "open" : "closed");
+  const [phase2, setPhase] = useState72(open ? "open" : "closed");
   const previous = useRef60(open);
   const last = useRef60(children2);
   if (open) last.current = children2;
@@ -29271,18 +29271,18 @@ function Collapse({ open, children: children2 }) {
       const outer = requestAnimationFrame(() => {
         inner = requestAnimationFrame(() => setPhase("growing"));
       });
-      const timer2 = window.setTimeout(() => setPhase("open"), DURATION + 40);
+      const timer3 = window.setTimeout(() => setPhase("open"), DURATION + 40);
       return () => {
         cancelAnimationFrame(outer);
         cancelAnimationFrame(inner);
-        window.clearTimeout(timer2);
+        window.clearTimeout(timer3);
       };
     }
     setPhase("closing");
-    const timer = window.setTimeout(() => setPhase("closed"), DURATION);
-    return () => window.clearTimeout(timer);
+    const timer2 = window.setTimeout(() => setPhase("closed"), DURATION);
+    return () => window.clearTimeout(timer2);
   }, [open]);
-  const shown = animates() ? phase : open ? "open" : "closed";
+  const shown = animates() ? phase2 : open ? "open" : "closed";
   if (shown === "closed") return null;
   return /* @__PURE__ */ jsx99(
     "div",
@@ -29983,12 +29983,12 @@ function ActivityCount({ part }) {
   useI18n();
   const Icon = ICONS2[part.key];
   const ref = useRef63(null);
-  const timer = useRef63(null);
+  const timer2 = useRef63(null);
   const [hint, setHint] = useState76(null);
   const touchRef = useRef63(false);
   const cancel = () => {
-    if (timer.current !== null) window.clearTimeout(timer.current);
-    timer.current = null;
+    if (timer2.current !== null) window.clearTimeout(timer2.current);
+    timer2.current = null;
     setHint(null);
   };
   const show = () => {
@@ -29998,9 +29998,9 @@ function ActivityCount({ part }) {
     setHint({ left: Math.min(Math.max(rect.left + rect.width / 2, 132), window.innerWidth - 132), top: below ? rect.bottom + 8 : rect.top - 8, below });
   };
   const arm = () => {
-    if (timer.current !== null) return;
-    timer.current = window.setTimeout(() => {
-      timer.current = null;
+    if (timer2.current !== null) return;
+    timer2.current = window.setTimeout(() => {
+      timer2.current = null;
       show();
     }, HINT_DELAY_MS);
   };
@@ -30020,7 +30020,7 @@ function ActivityCount({ part }) {
     };
   }, [hint]);
   useEffect55(() => () => {
-    if (timer.current !== null) window.clearTimeout(timer.current);
+    if (timer2.current !== null) window.clearTimeout(timer2.current);
   }, []);
   return /* @__PURE__ */ jsxs92(
     "span",
@@ -32110,7 +32110,7 @@ var MIN_VIEWPORTS = 8;
 var SETTLE_MS2 = 200;
 function observeTurnRendering(container, content, canRestore) {
   if (typeof ResizeObserver === "undefined" || typeof CSS === "undefined" || !CSS.supports?.("content-visibility", "auto") || !CSS.supports("contain-intrinsic-block-size", "auto 1px")) return;
-  let timer;
+  let timer2;
   let width = content.clientWidth;
   let marker;
   const rows = () => content.querySelectorAll(".thread-graph-message-list > [data-timeline-turn]");
@@ -32152,8 +32152,8 @@ function observeTurnRendering(container, content, canRestore) {
     const row = target.closest("[data-measured-turn]");
     if (!row || !content.contains(row)) return;
     reset(row);
-    window.clearTimeout(timer);
-    timer = window.setTimeout(measure, SETTLE_MS2);
+    window.clearTimeout(timer2);
+    timer2 = window.setTimeout(measure, SETTLE_MS2);
   }
   const mutations = new MutationObserver((records) => {
     for (const record of records) invalidate(record.target);
@@ -32161,12 +32161,12 @@ function observeTurnRendering(container, content, canRestore) {
   mutations.observe(content, { childList: true, subtree: true, attributeFilter: ["aria-expanded"] });
   const loaded = (event) => invalidate(event.target);
   content.addEventListener("load", loaded, true);
-  const moving = () => {
+  const moving2 = () => {
     if (marker && width === content.clientWidth) marker = void 0;
   };
-  container.addEventListener("scroll", moving);
+  container.addEventListener("scroll", moving2);
   const observer = new ResizeObserver(() => {
-    window.clearTimeout(timer);
+    window.clearTimeout(timer2);
     const next = content.clientWidth;
     if (next !== width) {
       width = next;
@@ -32178,7 +32178,7 @@ function observeTurnRendering(container, content, canRestore) {
         container.scrollTop += delta;
       }
     }
-    if (width) timer = window.setTimeout(measure, SETTLE_MS2);
+    if (width) timer2 = window.setTimeout(measure, SETTLE_MS2);
   });
   observer.observe(content);
   container.addEventListener("scrollend", remember);
@@ -32186,8 +32186,8 @@ function observeTurnRendering(container, content, canRestore) {
     observer.disconnect();
     mutations.disconnect();
     content.removeEventListener("load", loaded, true);
-    container.removeEventListener("scroll", moving);
-    window.clearTimeout(timer);
+    container.removeEventListener("scroll", moving2);
+    window.clearTimeout(timer2);
     container.removeEventListener("scrollend", remember);
     clear();
   };
@@ -34925,12 +34925,12 @@ function createShellAttachPromiseController({
       pending?.waiters.push(resolve);
     }),
     start: ({ timeoutMs, setTimeout: setTimeout2, onTimeout }) => new Promise((resolve) => {
-      const timer = setTimeout2(() => {
+      const timer2 = setTimeout2(() => {
         pending = null;
         onTimeout();
         resolve(false);
       }, timeoutMs);
-      pending = { waiters: [resolve], timer };
+      pending = { waiters: [resolve], timer: timer2 };
     }),
     settle,
     clear: () => {
@@ -35922,7 +35922,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
   useI18n();
   const [query, setQuery] = useState86(initialQuery);
   const [found, setFound] = useState86({ matches: [], more: false, index: -1 });
-  const [marks, setMarks] = useState86([]);
+  const [marks2, setMarks] = useState86([]);
   const [below, setBelow] = useState86(() => findBarBelow(terminal, host));
   const input = useRef70(null);
   const bar = useRef70(null);
@@ -35975,7 +35975,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
     const row = at2 ? at2.marker && at2.marker.line >= 0 ? at2.marker.line : at2.row : buffer.viewportY + terminal.rows - 1;
     stand({ matches: matches2, more: more2, index: matchNear(matches2, row, at2?.x) }, reveal);
   }, [host, stand, terminal]);
-  const step = (by) => {
+  const step2 = (by) => {
     const { matches: matches2, more: more2, index: index2 } = foundRef.current;
     if (matches2.length) stand({ matches: matches2, more: more2, index: (index2 + by + matches2.length) % matches2.length }, true);
   };
@@ -35989,12 +35989,12 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
   const queryRef = useRef70(query);
   queryRef.current = query;
   useEffect63(() => {
-    let timer = null;
+    let timer2 = null;
     let resized;
     let frame = 0;
     const later = () => {
-      timer ??= window.setTimeout(() => {
-        timer = null;
+      timer2 ??= window.setTimeout(() => {
+        timer2 = null;
         search(queryRef.current, false);
       }, SEARCH_AGAIN_MS);
     };
@@ -36016,7 +36016,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
       })
     ];
     return () => {
-      if (timer !== null) window.clearTimeout(timer);
+      if (timer2 !== null) window.clearTimeout(timer2);
       window.clearTimeout(resized);
       cancelAnimationFrame(frame);
       for (const listener of listeners2) listener.dispose();
@@ -36027,7 +36027,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
   const { matches, more, index } = found;
   const count = !query ? "" : matches.length ? `${index + 1}/${more ? `${TERMINAL_FIND_LIMIT}+` : matches.length}` : translate("files.terminalFindNone");
   return /* @__PURE__ */ jsxs98(Fragment50, { children: [
-    /* @__PURE__ */ jsx111("div", { className: "terminal-find-marks", "aria-hidden": "true", children: marks.map((mark) => /* @__PURE__ */ jsx111(
+    /* @__PURE__ */ jsx111("div", { className: "terminal-find-marks", "aria-hidden": "true", children: marks2.map((mark) => /* @__PURE__ */ jsx111(
       "span",
       {
         className: mark.current ? "is-current" : void 0,
@@ -36077,7 +36077,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
                 const by = event.key === "ArrowUp" || event.key === "Enter" && !event.shiftKey ? -1 : event.key === "ArrowDown" || event.key === "Enter" ? 1 : null;
                 if (by === null) return;
                 event.preventDefault();
-                step(by);
+                step2(by);
               }
             }
           ),
@@ -36091,7 +36091,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
               title: `${translate("files.terminalFindPrevious")} (Enter)`,
               disabled: !matches.length,
               onMouseDown: (event) => event.preventDefault(),
-              onClick: () => step(-1),
+              onClick: () => step2(-1),
               children: /* @__PURE__ */ jsx111(ChevronUp4, { size: 16 })
             }
           ),
@@ -36104,7 +36104,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
               title: `${translate("files.terminalFindNext")} (Shift+Enter)`,
               disabled: !matches.length,
               onMouseDown: (event) => event.preventDefault(),
-              onClick: () => step(1),
+              onClick: () => step2(1),
               children: /* @__PURE__ */ jsx111(ChevronDown10, { size: 16 })
             }
           ),
@@ -37145,11 +37145,11 @@ var ShellPane = forwardRef(
         carried += lastY - y;
         lastY = y;
         while (Math.abs(carried) >= row) {
-          const step = Math.sign(carried) * row;
-          carried -= step;
+          const step2 = Math.sign(carried) * row;
+          carried -= step2;
           const touch = event.touches[0];
           screen.dispatchEvent(new WheelEvent("wheel", {
-            deltaY: step,
+            deltaY: step2,
             deltaMode: WheelEvent.DOM_DELTA_PIXEL,
             clientX: touch.clientX,
             clientY: touch.clientY,
@@ -37760,8 +37760,8 @@ function TerminalDetailsDialog({
       );
     };
     refresh();
-    const timer = window.setInterval(refresh, 500);
-    return () => window.clearInterval(timer);
+    const timer2 = window.setInterval(refresh, 500);
+    return () => window.clearInterval(timer2);
   }, [open, shell]);
   if (!open || !shell) {
     return null;
@@ -39695,8 +39695,8 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
   const [gone, setGone] = useState93(false);
   useEffect70(() => {
     if (!gone) return;
-    const timer = window.setTimeout(() => setGone(false), GONE_NOTE_MS);
-    return () => window.clearTimeout(timer);
+    const timer2 = window.setTimeout(() => setGone(false), GONE_NOTE_MS);
+    return () => window.clearTimeout(timer2);
   }, [gone]);
   const at2 = Math.max(0, requests.findIndex((request2) => request2.id === chosen));
   const request = requests[at2] ?? null;
@@ -39714,8 +39714,8 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
   if (!request) return goneNote ? /* @__PURE__ */ jsx122("div", { className: "request-dock", children: goneNote }) : null;
   const topic = requestTopic(request, item);
   const many = requests.length > 1;
-  const go = (step) => {
-    const next = requests[(at2 + step + requests.length) % requests.length].id;
+  const go = (step2) => {
+    const next = requests[(at2 + step2 + requests.length) % requests.length].id;
     shown.current = { id: next, at: 0 };
     setChosen(next);
   };
@@ -40104,7 +40104,7 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
   const [active, setActive] = useState95(null);
   const [busy, setBusy] = useState95(null);
   const [error, setError] = useState95(null);
-  const timer = useRef80(0);
+  const timer2 = useRef80(0);
   const container = useCallback32(() => rail.current?.parentElement?.querySelector('[data-testid="thread-scroll-container"]') ?? null, []);
   useLayoutEffect34(() => {
     const node = rail.current;
@@ -40134,7 +40134,7 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
       node.removeEventListener("scroll", schedule);
     };
   }, [container, entries2]);
-  useEffect72(() => () => window.clearTimeout(timer.current), []);
+  useEffect72(() => () => window.clearTimeout(timer2.current), []);
   const ticks = useMemo23(() => outlineTicks(entries2.length, height, PITCH), [entries2.length, height]);
   const pitch = Math.min(PITCH_MAX, Math.max(PITCH, height / Math.max(1, ticks.length)));
   const at2 = (key2) => key2 === null ? -1 : entries2.findIndex((entry) => entry.key === key2);
@@ -40145,14 +40145,14 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
   const currentTick = currentAt < 0 ? ticks.length - 1 : tickOf(currentAt);
   const focusTick = activeTick >= 0 ? activeTick : currentTick;
   const show = (index, now = false) => {
-    window.clearTimeout(timer.current);
+    window.clearTimeout(timer2.current);
     const key2 = entries2[index]?.key ?? null;
     if (now || active !== null) setActive(key2);
-    else timer.current = window.setTimeout(() => setActive(key2), OPEN_MS2);
+    else timer2.current = window.setTimeout(() => setActive(key2), OPEN_MS2);
   };
   const hide = (delay = CLOSE_MS) => {
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
+    window.clearTimeout(timer2.current);
+    timer2.current = window.setTimeout(() => {
       setActive(null);
       setError(null);
     }, delay);
@@ -40237,7 +40237,7 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
             className: "turn-outline-card",
             "data-align": y < height * 0.3 ? "start" : y > height * 0.7 ? "end" : "center",
             style: { top: y },
-            onPointerEnter: () => window.clearTimeout(timer.current),
+            onPointerEnter: () => window.clearTimeout(timer2.current),
             children: /* @__PURE__ */ jsxs112("div", { className: "turn-outline-card-body", children: [
               tick.to - tick.from > 1 ? /* @__PURE__ */ jsx125("ul", { className: "turn-outline-card-list", children: entries2.slice(tick.from, tick.to).map((entry, offset) => /* @__PURE__ */ jsx125("li", { children: /* @__PURE__ */ jsx125(
                 "button",
@@ -45320,19 +45320,48 @@ styleInject(".thread-graph-dialog.thread-map-tip.thread-glance {\n  width: min(3
 styleInject(".request-spin {\n  animation: request-spin 1s linear infinite;\n}\n.request-pulse {\n  animation: request-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n@keyframes request-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes request-pulse {\n  50% {\n    opacity: .5;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .request-spin,\n  .request-pulse,\n  .workbench-thread-picker-popover .is-spinning {\n    animation: none;\n  }\n}\n");
 
 // src/styles/status-motion.css
-styleInject(":root {\n  --status-motion-turn: status-turn 1.8s infinite;\n  --status-motion-breathe: status-breathe 1.8s steps(12) infinite alternate;\n  --status-motion-flip: status-flip 5.4s steps(1) infinite;\n  --status-motion-blink: status-blink 1.2s steps(1) infinite;\n}\n@keyframes status-turn {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: steps(2);\n  }\n  16.6667% {\n    transform: rotate(12deg);\n    animation-timing-function: steps(3);\n  }\n  33.3333% {\n    transform: rotate(54deg);\n    animation-timing-function: steps(12);\n  }\n  66.6667% {\n    transform: rotate(306deg);\n    animation-timing-function: steps(3);\n  }\n  83.3333% {\n    transform: rotate(348deg);\n    animation-timing-function: steps(2);\n  }\n  100% {\n    transform: rotate(360deg);\n  }\n}\n@keyframes status-breathe {\n  from {\n    opacity: 1;\n  }\n  to {\n    opacity: .35;\n  }\n}\n@keyframes status-flip {\n  0% {\n    transform: rotate(0deg);\n  }\n  77.7778% {\n    transform: rotate(0deg);\n    animation-timing-function: steps(12);\n  }\n  88.8889%, 100% {\n    transform: rotate(180deg);\n  }\n}\n@keyframes status-blink {\n  0% {\n    opacity: 1;\n  }\n  50%, 100% {\n    opacity: .2;\n  }\n}\n.status-arc {\n  animation: var(--status-motion-turn);\n}\n.status-dots > * {\n  animation: var(--status-motion-breathe);\n}\n.status-dots > :nth-child(2) {\n  animation-delay: .6s;\n}\n.status-dots > :nth-child(3) {\n  animation-delay: 1.2s;\n}\n:root[data-pockymoe-rendering=paused] {\n  --status-motion-turn: none;\n  --status-motion-breathe: none;\n  --status-motion-flip: none;\n  --status-motion-blink: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --status-motion-turn: none;\n    --status-motion-breathe: none;\n    --status-motion-flip: none;\n    --status-motion-blink: none;\n  }\n}\n");
+styleInject(":root {\n  --status-motion-turn: status-turn 9s infinite;\n  --status-motion-breathe: status-breathe 3s infinite;\n  --status-motion-wave: status-wave 3s infinite;\n  --status-motion-flip: status-flip 9s infinite;\n  --status-motion-blink: status-blink 3s infinite;\n}\n@keyframes status-turn {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: steps(1);\n  }\n  0.5556% {\n    transform: rotate(10deg);\n    animation-timing-function: steps(1);\n  }\n  1.1111% {\n    transform: rotate(30deg);\n    animation-timing-function: steps(2);\n  }\n  2.2222% {\n    transform: rotate(90deg);\n    animation-timing-function: steps(1);\n  }\n  2.7778% {\n    transform: rotate(110deg);\n    animation-timing-function: steps(1);\n  }\n  3.3333% {\n    transform: rotate(120deg);\n    animation-timing-function: steps(1);\n  }\n  33.3333% {\n    transform: rotate(120deg);\n    animation-timing-function: steps(1);\n  }\n  33.8889% {\n    transform: rotate(130deg);\n    animation-timing-function: steps(1);\n  }\n  34.4444% {\n    transform: rotate(150deg);\n    animation-timing-function: steps(2);\n  }\n  35.5556% {\n    transform: rotate(210deg);\n    animation-timing-function: steps(1);\n  }\n  36.1111% {\n    transform: rotate(230deg);\n    animation-timing-function: steps(1);\n  }\n  36.6667% {\n    transform: rotate(240deg);\n    animation-timing-function: steps(1);\n  }\n  66.6667% {\n    transform: rotate(240deg);\n    animation-timing-function: steps(1);\n  }\n  67.2222% {\n    transform: rotate(250deg);\n    animation-timing-function: steps(1);\n  }\n  67.7778% {\n    transform: rotate(270deg);\n    animation-timing-function: steps(2);\n  }\n  68.8889% {\n    transform: rotate(330deg);\n    animation-timing-function: steps(1);\n  }\n  69.4444% {\n    transform: rotate(350deg);\n    animation-timing-function: steps(1);\n  }\n  70%, 100% {\n    transform: rotate(360deg);\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-breathe {\n  0% {\n    opacity: 1;\n    animation-timing-function: steps(3);\n  }\n  5% {\n    opacity: .3;\n    animation-timing-function: steps(3);\n  }\n  10%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-wave {\n  0% {\n    opacity: 1;\n    animation-timing-function: steps(2);\n  }\n  3.3333% {\n    opacity: .25;\n    animation-timing-function: steps(2);\n  }\n  6.6667%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-flip {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: steps(1);\n  }\n  0.5556% {\n    transform: rotate(15deg);\n    animation-timing-function: steps(1);\n  }\n  1.1111% {\n    transform: rotate(45deg);\n    animation-timing-function: steps(2);\n  }\n  2.2222% {\n    transform: rotate(135deg);\n    animation-timing-function: steps(1);\n  }\n  2.7778% {\n    transform: rotate(165deg);\n    animation-timing-function: steps(1);\n  }\n  3.3333%, 100% {\n    transform: rotate(180deg);\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-blink {\n  0% {\n    opacity: .15;\n    animation-timing-function: steps(1);\n  }\n  10%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n}\n.status-arc {\n  animation: var(--status-motion-turn);\n}\n.status-dots > * {\n  animation: var(--status-motion-wave);\n}\n.status-dots > :nth-child(2) {\n  animation-delay: 50ms;\n}\n.status-dots > :nth-child(3) {\n  animation-delay: 100ms;\n}\n:root[data-pockymoe-rendering=paused] {\n  --status-motion-turn: none;\n  --status-motion-breathe: none;\n  --status-motion-wave: none;\n  --status-motion-flip: none;\n  --status-motion-blink: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --status-motion-turn: none;\n    --status-motion-breathe: none;\n    --status-motion-wave: none;\n    --status-motion-flip: none;\n    --status-motion-blink: none;\n  }\n}\n");
 
 // src/statusMotion.ts
+var BEAT = 3e3;
+var MOVE = 300;
+var SETTLE = 30;
+var marks = /* @__PURE__ */ new Set();
+var timer;
 var installed = false;
+var phase = () => performance.now() % BEAT;
+var moving = () => phase() < MOVE + SETTLE;
+function set(mark, move) {
+  if (!move) {
+    if (mark.playState === "running") mark.pause();
+  } else if (mark.startTime !== 0) mark.startTime = 0;
+}
+function step() {
+  timer = void 0;
+  if (document.hidden) return;
+  const move = moving();
+  for (const mark of marks) {
+    if (mark.playState === "idle") marks.delete(mark);
+    else set(mark, move);
+  }
+  if (marks.size) timer = setTimeout(step, (move ? MOVE + SETTLE : BEAT) - phase() + 2);
+}
 function installStatusMotion() {
   if (installed || typeof document === "undefined") return;
   installed = true;
   document.addEventListener("animationstart", (event) => {
     if (!event.animationName.startsWith("status-") || !(event.target instanceof Element)) return;
     for (const animation of event.target.getAnimations?.({ subtree: event.pseudoElement !== "" }) ?? []) {
-      if (animation.animationName?.startsWith("status-") && animation.startTime !== 0) animation.startTime = 0;
+      if (marks.has(animation) || !animation.animationName?.startsWith("status-")) continue;
+      marks.add(animation);
+      animation.startTime = 0;
+      set(animation, moving());
     }
+    if (timer === void 0) step();
   }, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (timer === void 0) step();
+  });
 }
 
 // src/components/composer/promptHistory.ts

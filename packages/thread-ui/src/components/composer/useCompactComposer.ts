@@ -175,7 +175,10 @@ export function useCompactComposer(
       const bottom = editor.scrollHeight - editor.clientHeight;
       if (bottom <= 0 || bottom - editor.scrollTop <= 1) return;
       if (editor instanceof HTMLTextAreaElement) {
-        if (editor.selectionStart === editor.value.length) editor.scrollTop = bottom;
+        const { selectionStart, selectionEnd, value } = editor;
+        if (selectionStart === selectionEnd && (selectionEnd === value.length || value.slice(selectionEnd) === ' ')) {
+          editor.scrollTop = bottom;
+        }
         return;
       }
       const selection = window.getSelection();

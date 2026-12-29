@@ -45610,7 +45610,7 @@ var installed = false;
 var isStatus = (animation) => !!animation.animationName?.startsWith("status-");
 function set(mark) {
   if (document.hidden) mark.pause();
-  else if (mark.startTime !== 0) mark.startTime = 0;
+  else if (mark.startTime !== 0 || mark.playState !== "running") mark.startTime = 0;
 }
 function installStatusMotion() {
   if (installed || typeof document === "undefined") return;

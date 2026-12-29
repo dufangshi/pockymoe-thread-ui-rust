@@ -4,10 +4,11 @@ const isStatus = (animation: Animation) => !!(animation as CSSAnimation).animati
 
 /** Starting at the timeline's origin puts every mark on one clock: rings turn
  * together, and thirty marks draw the same frames as one. It also resumes a
- * paused animation. */
+ * paused animation, and one still about to pause: a hidden page draws no frame
+ * to complete the pause, and until then the mark keeps its start time. */
 function set(mark: Animation) {
   if (document.hidden) mark.pause();
-  else if (mark.startTime !== 0) mark.startTime = 0;
+  else if (mark.startTime !== 0 || mark.playState !== 'running') mark.startTime = 0;
 }
 
 /** Keeps status marks (styles/status-motion.css) on one clock, and pauses them

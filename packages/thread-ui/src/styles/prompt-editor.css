@@ -287,7 +287,7 @@
     box-shadow 140ms var(--composer-ease);
 }
 
-.thread-ui-shell .composer .composer__frame:focus-within {
+.thread-ui-shell .composer .composer__frame:has(:focus-visible) {
   border-color: color-mix(in srgb, var(--composer-accent) 42%, var(--composer-border));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--composer-accent) 9%, transparent);
 }

@@ -24,32 +24,27 @@ it('reserves other infinite CSS animations for request/loading indicators', () =
   expect(unexpected).toEqual([]);
 });
 
-it('moves long-lived marks in counted frames at the start of a beat, then rests', () => {
+it('moves long-lived marks from the compositor, and draws fades in counted frames', () => {
   const source = readFileSync(fileURLToPath(new URL('./styles/status-motion.css', import.meta.url)), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const helper = readFileSync(fileURLToPath(new URL('./statusMotion.ts', import.meta.url)), 'utf8');
-  const BEAT = Number(/BEAT = (\d+)/.exec(helper)![1]), MOVE = Number(/MOVE = (\d+)/.exec(helper)![1]);
   const names = ['turn', 'breathe', 'wave', 'flip', 'blink'];
   const keyframes = [...source.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)];
   expect(keyframes.map(match => match[1])).toEqual(names.map(name => `status-${name}`));
   for (const [, name, body] of keyframes) {
-    const duration = Number(new RegExp(`--status-motion-${name!.slice(7)}: ${name} ([\\d.]+)s infinite;`).exec(source)![1]) * 1000;
-    expect(duration % BEAT, name).toBe(0);
-    const frames = [...body!.matchAll(/([\d.%,\s]+)\{([^}]*)\}/g)].flatMap(([, offsets, rule]) => {
-      const value = /(transform|opacity): ([^;]+);/.exec(rule!), steps = /animation-timing-function: steps\((\d+)\);/.exec(rule!);
-      // Another property repaints on the main thread; an uncounted interval draws at the display's rate.
-      expect(rule!.match(/[\w-]+\s*:/g)!.length, `${name}: ${rule}`).toBe(2);
-      expect(value && steps, `${name}: ${rule}`).toBeTruthy();
-      return offsets!.split(',').map(offset => ({ at: parseFloat(offset) / 100 * duration, value: value![2], steps: Number(steps![1]) }));
-    });
-    const drawn = new Map<number, number>();
+    const duration = Number(new RegExp(`--status-motion-${name!.slice(7)}: ${name} ([\\d.]+)s (?:linear )?infinite;`).exec(source)![1]) * 1000;
+    // The owner wants motion that flows: nothing stands still for seconds between movements.
+    expect(duration, name).toBeLessThanOrEqual(2400);
+    // Another property repaints on the main thread.
+    const properties = new Set([...body!.matchAll(/([\w-]+)\s*:/g)].map(match => match[1]));
+    properties.delete('animation-timing-function');
+    expect([...properties], name).toEqual([name === 'status-turn' || name === 'status-flip' ? 'transform' : 'opacity']);
+    if (!properties.has('opacity')) continue;
+    const frames = [...body!.matchAll(/([\d.%,\s]+)\{([^}]*)\}/g)].flatMap(([, offsets, rule]) => offsets!.split(',').map(offset => (
+      { at: parseFloat(offset) / 100 * duration, value: /opacity: ([^;]+);/.exec(rule!)![1], steps: Number(/steps\((\d+)\);/.exec(rule!)![1]) }
+    ))).sort((one, two) => one.at - two.at);
     for (const [index, frame] of frames.slice(0, -1).entries()) {
-      const next = frames[index + 1]!, beat = Math.floor((frame.at + 1) / BEAT);
-      if (frame.value === next.value) continue;
-      // Movement ends inside the beat's moving part; the last stretch may only hold.
-      expect(next.at - beat * BEAT, `${name} at ${frame.at} ms`).toBeLessThanOrEqual(MOVE + 1);
-      drawn.set(beat, (drawn.get(beat) ?? 0) + frame.steps);
+      const next = frames[index + 1]!;
+      if (frame.value !== next.value) expect((next.at - frame.at) / frame.steps, `${name} at ${frame.at} ms`).toBeGreaterThanOrEqual(49.9);
     }
-    for (const count of drawn.values()) expect(count, name).toBeLessThanOrEqual(6);
   }
   for (const gate of [/:root\[data-pockymoe-rendering='paused'\] \{([^}]*)\}/, /prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/]) {
     for (const name of names) expect(gate.exec(source)?.[1]).toContain(`--status-motion-${name}: none;`);

@@ -2,85 +2,63 @@
 
    A ring TURNS while its own work runs, a dot or icon BREATHES while something
    under it runs, three dots pass a WAVE along, an hourglass FLIPS while it waits,
-   a block cursor BLINKS (Terminal). Like a clock's escapement they step and rest:
-   everything moves in the first 300 ms of each 3 s and stands still after it.
+   a block cursor BLINKS (Terminal). They look smooth and never pause midway.
 
    They may run for hours in many places at once. What a browser spends on them
-   depends on two things only, hardly on how many there are: the frames it draws,
-   and whether any animation is running at all, because a running one wakes the
-   browser for every refresh of the display even when nothing changes. Hence:
+   depends on the frames it draws, hardly on how many marks there are. Hence:
 
    1. Only `transform` and `opacity`, on the mark itself. Animating a shadow, a
       colour or a background repaints on the main thread for every frame.
-   2. Frames are counted with steps(), at most six in a beat, 50 ms apart.
-   3. Every motion fits its movement into the first 300 ms of a 3 s beat and
-      holds its shape for the rest. installStatusMotion() starts all marks on one
-      clock and pauses them during the hold, so the browser sleeps. Without it
-      they still move correctly, at a higher cost.
+   2. What moves in space is drawn at the display's rate: fewer frames look
+      choppy. What only fades is drawn 20 times a second with steps(), in changes
+      too small to see.
+   3. installStatusMotion() starts all marks on one clock, so many draw the same
+      frames as one, and pauses them while the page is hidden.
    4. A mark names a motion only through these properties. Reduced motion and a
       paused window then stop everything here, and the resting shape of each mark
       already says its state.
 
    statusAnimation.test.ts enforces these. */
 :root {
-  --status-motion-turn: status-turn 9s infinite;
-  --status-motion-breathe: status-breathe 3s infinite;
-  --status-motion-wave: status-wave 3s infinite;
-  --status-motion-flip: status-flip 9s infinite;
-  --status-motion-blink: status-blink 3s infinite;
+  --status-motion-turn: status-turn 1.4s linear infinite;
+  --status-motion-breathe: status-breathe 2.4s infinite;
+  --status-motion-wave: status-wave 1.2s infinite;
+  --status-motion-flip: status-flip 2.4s infinite;
+  --status-motion-blink: status-blink 1.2s infinite;
 }
-/* A third of a turn each beat, easing in and out: 10°, 20°, 30°, 30°, 20°, 10°. */
-@keyframes status-turn {
-  0% { transform: rotate(0deg); animation-timing-function: steps(1); }
-  0.5556% { transform: rotate(10deg); animation-timing-function: steps(1); }
-  1.1111% { transform: rotate(30deg); animation-timing-function: steps(2); }
-  2.2222% { transform: rotate(90deg); animation-timing-function: steps(1); }
-  2.7778% { transform: rotate(110deg); animation-timing-function: steps(1); }
-  3.3333% { transform: rotate(120deg); animation-timing-function: steps(1); }
-  33.3333% { transform: rotate(120deg); animation-timing-function: steps(1); }
-  33.8889% { transform: rotate(130deg); animation-timing-function: steps(1); }
-  34.4444% { transform: rotate(150deg); animation-timing-function: steps(2); }
-  35.5556% { transform: rotate(210deg); animation-timing-function: steps(1); }
-  36.1111% { transform: rotate(230deg); animation-timing-function: steps(1); }
-  36.6667% { transform: rotate(240deg); animation-timing-function: steps(1); }
-  66.6667% { transform: rotate(240deg); animation-timing-function: steps(1); }
-  67.2222% { transform: rotate(250deg); animation-timing-function: steps(1); }
-  67.7778% { transform: rotate(270deg); animation-timing-function: steps(2); }
-  68.8889% { transform: rotate(330deg); animation-timing-function: steps(1); }
-  69.4444% { transform: rotate(350deg); animation-timing-function: steps(1); }
-  70%, 100% { transform: rotate(360deg); animation-timing-function: steps(1); }
-}
+@keyframes status-turn { to { transform: rotate(360deg); } }
+/* A sine between 1 and .35: a frame every 50 ms. */
 @keyframes status-breathe {
-  0% { opacity: 1; animation-timing-function: steps(3); }
-  5% { opacity: .3; animation-timing-function: steps(3); }
-  10%, 100% { opacity: 1; animation-timing-function: steps(1); }
+  0%, 100% { opacity: 1; animation-timing-function: steps(6); }
+  12.5% { opacity: .905; animation-timing-function: steps(6); }
+  25% { opacity: .675; animation-timing-function: steps(6); }
+  37.5% { opacity: .445; animation-timing-function: steps(6); }
+  50% { opacity: .35; animation-timing-function: steps(6); }
+  62.5% { opacity: .445; animation-timing-function: steps(6); }
+  75% { opacity: .675; animation-timing-function: steps(6); }
+  87.5% { opacity: .905; animation-timing-function: steps(6); }
 }
-/* Shorter than a breath: three marks 50 ms apart share one movement. */
 @keyframes status-wave {
-  0% { opacity: 1; animation-timing-function: steps(2); }
-  3.3333% { opacity: .25; animation-timing-function: steps(2); }
-  6.6667%, 100% { opacity: 1; animation-timing-function: steps(1); }
+  0% { opacity: 1; animation-timing-function: steps(6); }
+  25% { opacity: .25; animation-timing-function: steps(6); }
+  50%, 100% { opacity: 1; animation-timing-function: steps(1); }
 }
-/* Half a turn every third beat. */
+/* Half a turn, then the sand runs. */
 @keyframes status-flip {
-  0% { transform: rotate(0deg); animation-timing-function: steps(1); }
-  0.5556% { transform: rotate(15deg); animation-timing-function: steps(1); }
-  1.1111% { transform: rotate(45deg); animation-timing-function: steps(2); }
-  2.2222% { transform: rotate(135deg); animation-timing-function: steps(1); }
-  2.7778% { transform: rotate(165deg); animation-timing-function: steps(1); }
-  3.3333%, 100% { transform: rotate(180deg); animation-timing-function: steps(1); }
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  33%, 100% { transform: rotate(180deg); }
 }
 @keyframes status-blink {
-  0% { opacity: .15; animation-timing-function: steps(1); }
-  10%, 100% { opacity: 1; animation-timing-function: steps(1); }
+  0%, 100% { opacity: 1; animation-timing-function: steps(1); }
+  50% { opacity: .15; animation-timing-function: steps(1); }
 }
 
 /* An open arc drawn by an icon (LoaderCircle) for work that can take a while. */
 .status-arc { animation: var(--status-motion-turn); }
 /* Three dots that dip one after another. */
 .status-dots > * { animation: var(--status-motion-wave); }
-.status-dots > :nth-child(2) { animation-delay: 50ms; }
-.status-dots > :nth-child(3) { animation-delay: 100ms; }
+.status-dots > :nth-child(2) { animation-delay: 150ms; }
+.status-dots > :nth-child(3) { animation-delay: 300ms; }
 
 :root[data-pockymoe-rendering='paused'] {
   --status-motion-turn: none;

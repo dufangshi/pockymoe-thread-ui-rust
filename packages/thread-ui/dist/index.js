@@ -15886,6 +15886,9 @@ var KeyOrder = class {
   barrierUsed = false;
   order = 0;
   settled = /* @__PURE__ */ new Map();
+  get hasPendingText() {
+    return this.units.some((unit) => unit.live);
+  }
   reset() {
     this.units = [];
     this.barriers = [];
@@ -16653,8 +16656,12 @@ var EditorController = class {
     const selection = snapRange(this.#content, this.#currentSelection());
     if (this.#content.text === before.text) this.#updateSelection(selection);
     else {
-      if (group === "insert" && selection.end > this.#selection.start) {
-        this.#insertion = { start: this.#selection.start, end: selection.end };
+      const previous = this.#selection;
+      const run = isCollapsed(previous) && isCollapsed(selection) && this.#insertion?.end === previous.end && selection.end - previous.end === this.#content.text.length - before.text.length ? this.#insertion : null;
+      if (group === "insert" && selection.end > previous.start) {
+        this.#insertion = { start: run?.start ?? previous.start, lastStart: previous.start, end: selection.end };
+      } else if (run && selection.end < previous.end && selection.end > run.start) {
+        this.#insertion = { start: run.start, lastStart: Math.min(run.lastStart, selection.end), end: selection.end };
       } else this.#insertion = null;
       this.#commit(selection, group, "input");
     }
@@ -16899,7 +16906,8 @@ var EditorController = class {
         const caret = this.#currentSelection().start;
         const previous = this.#content.cards.findLast((card2) => card2.end < caret);
         const boundary = previous && this.#content.text[previous.end] === " " ? previous.end + 1 : null;
-        this.#backwardFloor = this.#insertion?.end === caret ? this.#insertion.start : boundary !== null && boundary < caret ? boundary : null;
+        const run = this.#insertion;
+        this.#backwardFloor = run?.end === caret ? this.#keyOrder.hasPendingText ? run.lastStart : run.start : boundary !== null && boundary < caret ? boundary : null;
       }
       this.#keyOrder.down(event.key);
     }

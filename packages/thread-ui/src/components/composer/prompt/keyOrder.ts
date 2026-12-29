@@ -18,6 +18,10 @@ export class KeyOrder {
   private order = 0;
   private readonly settled = new Map<string, number>();
 
+  get hasPendingText(): boolean {
+    return this.units.some(unit => unit.live);
+  }
+
   reset(): void {
     this.units = [];
     this.barriers = [];

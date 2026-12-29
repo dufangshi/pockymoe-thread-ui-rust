@@ -469,6 +469,43 @@ it.each(['[QUOTE 1]', ''])('clips a single backward replacement spanning the ins
   expect(text()).toBe(prefix + '最终词下文');
 });
 
+it.each(['', '[QUOTE 1]', '[PHOTO x.png]', '[FILE notes.txt]'])('retracts a streamed sentence after a partial rewrite following %s', marker => {
+  const { editor, key, text, insert, erase, start, controller } = setup('已有文字', marker, '后文');
+  const prefix = text().slice(0, start);
+  const type = (chunk: string) => {
+    editor.dispatchEvent(new KeyboardEvent('keydown', { key: chunk, keyCode: 229 }));
+    insert(chunk);
+    key(chunk, 'keyup');
+  };
+  const retract = (count: number) => {
+    key('Backspace');
+    for (let index = 0; index < count; index++) expect(erase(1)).toBe(true);
+    key('Backspace', 'keyup');
+  };
+  for (const letter of '先试一句') type(letter);
+  retract(4);
+  type('先试一句。');
+  for (const letter of '再试第二句，对吧') type(letter);
+  retract(3);
+  type('对吧？');
+  retract(8);
+  expect(text()).toBe(prefix + '先试一句。后文');
+  type('再试第二句，对吧？');
+  expect(text()).toBe(prefix + '先试一句。再试第二句，对吧？后文');
+  expect(controller.snapshot().selection.start).toBe(text().length - 2);
+});
+
+it('keeps earlier text when an outstanding key is retracted before delivery', () => {
+  const { key, text, insert, erase } = setup('');
+  insert('保留。');
+  insert('临时');
+  key('待写');
+  key('Backspace');
+  for (let index = 0; index < 8; index++) erase(1);
+  insert('待写');
+  expect(text()).toBe('保留。');
+});
+
 it('allows fresh backspaces, selected deletion and deliberate repeated text', () => {
   const { editor, key, start, text, insert, erase, edit } = setup('保留', '[QUOTE 1]');
   insert('字');

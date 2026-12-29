@@ -7,7 +7,7 @@ import {
   terminalPreferences,
   useDevicePlugins,
   useTerminalPreferences
-} from "./chunk-SXN5YHBW.js";
+} from "./chunk-UFL56HPV.js";
 import {
   Button,
   CHANGE_LETTER,
@@ -69,7 +69,7 @@ import {
   useTabCloseFocus,
   useTabScrollEdges,
   workspaceFileIcon
-} from "./chunk-C4FIJ7X5.js";
+} from "./chunk-OJYM7PFH.js";
 import {
   ConfirmDialog,
   CopyButton,
@@ -89,7 +89,7 @@ import {
   setHostPlatform,
   useCopy,
   useModalFocus
-} from "./chunk-OUO5WBWJ.js";
+} from "./chunk-7UMODBTR.js";
 import {
   DEFAULT_LOCALE,
   ErrorMark,
@@ -119,7 +119,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-B7Z2LOWK.js";
+} from "./chunk-AKVNUYYQ.js";
 import {
   styleInject
 } from "./chunk-7O5E2ZHX.js";
@@ -3984,7 +3984,7 @@ button.error-mark.error-mark.error-mark.thread-interrupted-mark {
 `);
 
 // src/styles/composer-plan.css
-styleInject('.thread-ui-shell .timeline-soft-text,\n.thread-ui-shell .thread-message-prose :where(blockquote) {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .timeline-meta-text,\n.thread-ui-shell .thread-message-prose :where(figcaption) {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .timeline-overlay-badge,\n.thread-ui-shell .ui-status-neutral,\n.thread-ui-shell .ui-status-info,\n.thread-ui-shell .ui-status-warning,\n.thread-ui-shell .ui-status-success,\n.thread-ui-shell .ui-status-danger {\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .timeline-command-status-complete,\n.thread-ui-shell .timeline-command-status-pending,\n.thread-ui-shell .timeline-delta-badge,\n.thread-ui-shell .timeline-live-plan-step {\n  border-color: var(--theme-border);\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .ui-status-neutral {\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-neutral,\n.thread-ui-shell.dark .ui-status-neutral {\n  border-color: #303642;\n  background: #151923;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell.dark .thread-graph-room-card.is-active .ui-status-neutral {\n  border-color: #424b5e;\n  background: #1a1f2a;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .ui-status-info {\n  background: oklch(0.94 0.03 235);\n  color: oklch(0.43 0.09 242);\n}\n.thread-ui-shell .ui-status-warning {\n  background: oklch(0.94 0.048 84);\n  color: oklch(0.46 0.08 75);\n}\n.thread-ui-shell .ui-status-success {\n  background: oklch(0.94 0.052 155);\n  color: oklch(0.43 0.095 155);\n}\n.thread-ui-shell .ui-status-danger {\n  background: oklch(0.94 0.04 25);\n  color: oklch(0.48 0.125 24);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-info,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-info,\n.thread-ui-shell.dark .ui-status-info {\n  background: oklch(0.3 0.042 235);\n  color: oklch(0.77 0.1 235);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-warning,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-warning,\n.thread-ui-shell.dark .ui-status-warning {\n  background: oklch(0.31 0.045 75);\n  color: oklch(0.83 0.11 80);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-success,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-success,\n.thread-ui-shell.dark .ui-status-success {\n  background: oklch(0.31 0.05 155);\n  color: oklch(0.8 0.115 155);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-danger,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-danger,\n.thread-ui-shell.dark .ui-status-danger {\n  background: oklch(0.31 0.052 25);\n  color: oklch(0.78 0.12 25);\n}\n.thread-ui-shell .thread-message-icon-user,\n.thread-ui-shell .thread-message-icon-agent {\n  border-color: transparent;\n  background: var(--theme-muted);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-thinking-trigger {\n  display: inline-flex;\n  align-items: center;\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-thinking-trigger:active,\n.thread-ui-shell .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(125 211 252);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-thinking-trigger:hover {\n    color: rgb(125 211 252);\n  }\n}\n.thread-ui-shell .thread-graph-thinking-label {\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-thinking-body {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:active,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(3 105 161);\n}\n@media (hover: hover) {\n  .thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:hover {\n    color: rgb(3 105 161);\n  }\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-body {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(51 65 85);\n}\n.thread-ui-shell .timeline-corner-copy-visual {\n  border-color: var(--theme-border);\n  background: color-mix(in oklch, var(--theme-panel) 88%, transparent);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-composer-toolbar,\n.thread-ui-shell .thread-composer-input,\n.thread-ui-shell .thread-composer-menu {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-toolbar {\n  border-radius: 0;\n  border: 0;\n  background: transparent;\n  box-shadow: none;\n  order: 2;\n  min-height: 2.75rem;\n  padding: 0.25rem 0.75rem 0.65rem;\n  flex-wrap: wrap;\n  align-items: center;\n}\n.thread-ui-shell .thread-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-composer-input {\n  position: relative;\n  min-height: 5.25rem !important;\n  max-height: 12rem !important;\n  border: 0;\n  border-radius: 0;\n  background: transparent !important;\n  box-shadow: none;\n  overflow: visible;\n  padding-top: 0.7rem;\n  padding-bottom: 0.45rem;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell .thread-composer-input textarea {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  background: transparent !important;\n  color: var(--theme-fg);\n  font-size: 1rem;\n  line-height: 1.55;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]) {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n}\n.thread-ui-shell .thread-composer-input textarea {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n  resize: none;\n}\n.thread-ui-shell .thread-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: #fbfcfd;\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n}\n.thread-ui-shell .thread-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-goal-compose-card {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 18%, var(--theme-border));\n  background: color-mix(in oklch, var(--theme-accent-solid) 7%, var(--theme-panel));\n  color: var(--theme-fg-soft);\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.05);\n}\n.thread-ui-shell .thread-goal-compose-label {\n  color: color-mix(in oklch, var(--theme-accent-solid) 68%, var(--theme-fg));\n}\n.thread-ui-shell .thread-goal-compose-field {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-input {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 20%, var(--theme-border));\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-goal-compose-input::placeholder {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-goal-compose-input:focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 48%, var(--theme-border));\n}\n.thread-ui-shell .thread-goal-compose-cancel {\n  border-color: var(--theme-border);\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-cancel:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-goal-compose-cancel:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-goal-compose-error {\n  color: rgb(190 18 60);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-card,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-card,\n.thread-ui-shell.dark .thread-goal-compose-card {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(125 211 252 / 0.07);\n  color: rgb(226 232 240);\n  box-shadow: 0 8px 18px rgb(0 0 0 / 0.18);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-label,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-label,\n.thread-ui-shell.dark .thread-goal-compose-label {\n  color: rgb(224 242 254 / 0.9);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-field,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-field,\n.thread-ui-shell.dark .thread-goal-compose-field {\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-input,\n.thread-ui-shell.dark .thread-goal-compose-input {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(2 6 23 / 0.46);\n  color: rgb(241 245 249);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel,\n.thread-ui-shell.dark .thread-goal-compose-cancel {\n  border-color: #343b48;\n  background: #1d222c;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:active,\n.thread-ui-shell.dark .thread-goal-compose-cancel:active {\n  background: #222733;\n  color: rgb(241 245 249);\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:hover,\n  .thread-ui-shell.dark .thread-goal-compose-cancel:hover {\n    background: #222733;\n    color: rgb(241 245 249);\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-error,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-error,\n.thread-ui-shell.dark .thread-goal-compose-error {\n  color: rgb(254 205 211);\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-shell {\n    border-radius: 16px;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input {\n    min-height: 5.75rem !important;\n    max-height: 12.5rem !important;\n    padding-top: 0.9rem;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input [contenteditable]:not([contenteditable=false]),\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input textarea {\n    min-height: 4.5rem !important;\n    max-height: 10rem !important;\n    font-size: 0.875rem;\n  }\n}\n.thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-form {\n  padding: 0.5rem 1rem 0.75rem;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-shell,\n.thread-ui-shell.dark .thread-composer-shell {\n  border-color: #303642;\n  background: #181b23;\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-toolbar,\n.thread-ui-shell.dark .thread-composer-toolbar,\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input,\n.thread-ui-shell.dark .thread-composer-input {\n  border-color: #303642 !important;\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: none !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input textarea,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input textarea,\n.thread-ui-shell.dark .thread-composer-input textarea {\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-form,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-form,\n.thread-ui-shell.dark .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: var(--theme-panel);\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-shell,\n.thread-ui-shell.dark .thread-graph-composer-shell {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-panel);\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell .thread-graph-composer-input-group {\n  order: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  height: auto;\n  min-height: 0;\n  color: rgb(30 41 59);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input-group,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input-group,\n.thread-ui-shell.dark .thread-graph-composer-input-group {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-graph-composer-input {\n  position: relative;\n  border: 0;\n  background: transparent;\n  color: rgb(30 41 59);\n  box-shadow: none;\n  overflow-y: auto;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input,\n.thread-ui-shell.dark .thread-graph-composer-input {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-input [contenteditable]:not([contenteditable=false]) {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  overflow-y: auto;\n  background: transparent;\n  color: inherit;\n}\n.thread-ui-shell .thread-graph-composer-toolbar {\n  order: 2;\n  width: 100%;\n  min-height: 2.75rem;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 0.5rem;\n  border: 0;\n  background: transparent;\n  padding: 0 0.5rem 0.5rem;\n  color: rgb(100 116 139);\n  box-shadow: none;\n  overflow: visible !important;\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-composer-toolbar {\n    flex-wrap: nowrap;\n    padding: 0 0.75rem 0.75rem;\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-toolbar,\n.thread-ui-shell.dark .thread-graph-composer-toolbar {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-graph-composer-stop-button {\n  border-color: rgb(244 63 94 / 0.28) !important;\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.14);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region .thread-graph-composer-stop-button {\n  position: absolute;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-graph-composer-form {\n    padding: 0.35rem 0.55rem calc(env(safe-area-inset-bottom) + 0.35rem) !important;\n  }\n  .thread-ui-shell .thread-graph-composer-shell {\n    border-radius: 14px !important;\n  }\n  .thread-ui-shell .thread-graph-composer-input {\n    min-height: 3.65rem !important;\n    max-height: 7.5rem !important;\n    padding: 0.65rem 0.75rem 0.2rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar {\n    min-height: 2.35rem;\n    gap: 0.3rem;\n    padding: 0 0.45rem 0.45rem;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar > .flex {\n    min-width: 0;\n    gap: 0.3rem;\n  }\n  .thread-ui-shell .thread-graph-composer-icon-button,\n  .thread-ui-shell .thread-graph-composer-send-button {\n    width: 1.95rem !important;\n    height: 1.95rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-inline-toggle {\n    height: 1.95rem;\n    max-width: 6.75rem !important;\n    padding-left: 0.5rem !important;\n    padding-right: 0.5rem !important;\n    font-size: 0.6875rem;\n  }\n  .thread-ui-shell .thread-graph-composer-stop-button {\n    top: 0.45rem !important;\n    right: 0.45rem !important;\n    width: 1.8rem !important;\n    height: 1.8rem !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-composer-inline-toggle,\n.thread-ui-shell .thread-composer-chip-button,\n.thread-ui-shell .thread-composer-menu-item,\n.thread-ui-shell .thread-composer-panel-button,\n.thread-ui-shell .thread-graph-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-inline-toggle,\n.thread-ui-shell .thread-graph-composer-chip-button,\n.thread-ui-shell .thread-graph-composer-menu-item,\n.thread-ui-shell .thread-graph-composer-panel-button {\n  border-color: var(--theme-border) !important;\n  background: transparent !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell .thread-composer-icon-button:active,\n.thread-ui-shell .thread-composer-inline-toggle:active,\n.thread-ui-shell .thread-composer-chip-button:active,\n.thread-ui-shell .thread-composer-menu-item:active,\n.thread-ui-shell .thread-composer-panel-button:active,\n.thread-ui-shell .thread-graph-composer-icon-button:active,\n.thread-ui-shell .thread-graph-composer-inline-toggle:active,\n.thread-ui-shell .thread-graph-composer-chip-button:active,\n.thread-ui-shell .thread-graph-composer-menu-item:active,\n.thread-ui-shell .thread-graph-composer-panel-button:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-icon-button:hover,\n  .thread-ui-shell .thread-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-composer-chip-button:hover,\n  .thread-ui-shell .thread-composer-menu-item:hover,\n  .thread-ui-shell .thread-composer-panel-button:hover,\n  .thread-ui-shell .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell .thread-graph-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-graph-composer-chip-button:hover,\n  .thread-ui-shell .thread-graph-composer-menu-item:hover,\n  .thread-ui-shell .thread-graph-composer-panel-button:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-icon-button {\n  background: var(--theme-muted) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button,\n.thread-ui-shell.dark .thread-composer-icon-button,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button,\n.thread-ui-shell.dark .thread-graph-composer-icon-button {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(203 213 225) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:active,\n.thread-ui-shell.dark .thread-composer-icon-button:active,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:active,\n.thread-ui-shell.dark .thread-graph-composer-icon-button:active {\n  background: #2b313d !important;\n  color: rgb(241 245 249) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-composer-icon-button:hover,\n  .thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-graph-composer-icon-button:hover {\n    background: #2b313d !important;\n    color: rgb(241 245 249) !important;\n  }\n}\n.thread-ui-shell .thread-composer-menu,\n.thread-ui-shell .thread-graph-composer-menu {\n  border-radius: 12px;\n  border-color: var(--theme-border) !important;\n  background: color-mix(in srgb, var(--theme-panel) 88%, transparent) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16);\n  z-index: 80;\n}\n.thread-ui-shell [data-composer-menu-surface=true] {\n  border-color: var(--theme-border) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16) !important;\n}\n.thread-ui-shell .thread-graph-composer-menu {\n  max-height: min(27rem, calc(100svh - 8rem));\n  overflow: auto !important;\n}\n.thread-ui-shell .thread-composer-menu-surface {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  min-width: 0;\n  box-sizing: border-box;\n  overflow: auto;\n  overscroll-behavior: contain;\n  z-index: 100;\n}\n.thread-composer-menu-surface::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: var(--theme-border) !important;\n  background: var(--theme-panel) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input, textarea)::placeholder {\n  color: var(--theme-fg-muted) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select):focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 38%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.border-sky-300\\/35, .border-emerald-400\\/45) {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 24%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.bg-sky-300\\/10, .bg-sky-300\\/12, .bg-emerald-400\\/12) {\n  background: color-mix(in oklch, var(--theme-accent-solid) 8%, var(--theme-panel)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(190 18 60) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(146 64 14) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-composer-menu,\n.thread-ui-shell.dark .thread-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-graph-composer-menu,\n.thread-ui-shell.dark .thread-graph-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark [data-composer-menu-surface=true],\n.thread-ui-shell[data-theme-effective=dark] [data-composer-menu-surface=true],\n:root[data-theme-effective=dark] .thread-ui-shell [data-composer-menu-surface=true],\n.thread-ui-shell.dark [data-composer-menu-surface=true] {\n  border-color: color-mix(in srgb, var(--theme-border) 80%, transparent) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: 0 18px 48px rgb(0 0 0 / 0.28) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: #303642 !important;\n  background: #11141a !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(254 205 211) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(253 230 138) !important;\n}\n.thread-ui-shell .thread-composer-plan-toggle-active,\n.thread-ui-shell .thread-graph-composer-plan-toggle-active {\n  border-color: oklch(0.76 0.17 88 / 0.72) !important;\n  background:\n    linear-gradient(\n      135deg,\n      oklch(0.78 0.16 86 / 0.26),\n      oklch(0.64 0.12 190 / 0.2)),\n    var(--theme-accent-soft) !important;\n  color: oklch(0.92 0.09 92) !important;\n  box-shadow:\n    0 0 0 1px oklch(0.78 0.16 86 / 0.22),\n    0 0 18px oklch(0.78 0.16 86 / 0.28),\n    inset 0 0 0 1px oklch(0.95 0.04 90 / 0.16) !important;\n}\n.thread-ui-shell .thread-jump-latest-cluster {\n  --jump-nav-height: 30px;\n  min-height: var(--jump-nav-height);\n  position: absolute;\n  right: 4px;\n  bottom: 4px;\n  left: 4px;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n  pointer-events: none;\n}\n.thread-ui-shell .thread-jump-latest-cluster.has-pane-switch {\n  justify-content: space-between;\n}\n.thread-ui-shell .thread-jump-panes {\n  display: flex;\n  min-width: 0;\n  gap: 5px;\n}\n.thread-ui-shell .thread-jump-extra {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-jump-nav {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 1px;\n  height: var(--jump-nav-height);\n  padding: 2px;\n  border: 1px solid color-mix(in srgb, var(--theme-border-strong) 70%, transparent);\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--theme-panel) 84%, transparent);\n  color: var(--theme-fg-soft);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  backdrop-filter: blur(14px) saturate(130%);\n  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-jump-nav > button {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 24px;\n  border: 0;\n  border-radius: 999px;\n  background: transparent;\n  color: inherit;\n  transition: background-color 150ms ease, color 150ms ease;\n}\n.thread-ui-shell .thread-jump-nav > button svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav > button:hover:not(:disabled) {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-jump-nav > button:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-ui-shell .thread-jump-nav > button:disabled {\n  opacity: 0.32;\n  cursor: default;\n}\n.thread-ui-shell .thread-jump-nav > button[hidden] {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav:not(:has(> button:not([hidden]))) {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  width: auto;\n  height: 24px;\n  margin-left: 3px;\n  padding: 0 9px 0 7px;\n  font-size: 12px;\n}\n.thread-ui-shell .thread-jump-latest-label {\n  line-height: 1;\n}\n.thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest {\n  background: color-mix(in oklch, var(--theme-accent-solid) 16%, transparent);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--theme-accent-solid) 38%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest:hover {\n    background: color-mix(in oklch, var(--theme-accent-solid) 26%, transparent);\n  }\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-jump-latest-cluster {\n    --jump-nav-height: 36px;\n  }\n  .thread-ui-shell .thread-jump-nav > button {\n    width: 40px;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n    width: auto;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > button::after {\n    content: "";\n    position: absolute;\n    inset: -6px -4px;\n  }\n}\n@media (prefers-reduced-transparency: reduce) {\n  .thread-ui-shell .thread-jump-nav {\n    background: var(--theme-panel);\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n  }\n}\n.thread-ui-shell .ui-action-primary {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.thread-ui-shell .ui-action-primary:active {\n  background: var(--theme-accent-solid-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .ui-action-primary:hover {\n    background: var(--theme-accent-solid-hover);\n  }\n}\n.thread-ui-shell .ui-action-info {\n  background: oklch(0.46 0.1 235);\n  color: oklch(0.98 0.005 235);\n}\n.thread-ui-shell .ui-action-danger {\n  background: oklch(0.56 0.16 25);\n  color: oklch(0.98 0.005 25);\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger {\n  border: 1px solid var(--theme-border) !important;\n  background: var(--theme-muted) !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-graph-composer-send-button.ui-action-danger {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger:active,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-send-button.ui-action-danger:hover,\n  .thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-empty-surface,\n.thread-ui-shell .timeline-note-card,\n.thread-ui-shell .timeline-activity-card,\n.thread-ui-shell .timeline-live-plan-card,\n.thread-ui-shell .timeline-live-plan-step,\n.thread-ui-shell .timeline-detail-row {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .prose,\n.thread-ui-shell .prose :where(p, li, strong, code, pre, blockquote) {\n  color: inherit;\n}\n.thread-ui-shell .prose img {\n  max-width: min(28rem, 100%);\n  height: auto;\n  border-radius: 10px;\n  border: 1px solid var(--theme-border);\n  box-shadow: 0 12px 35px oklch(0.22 0.024 255 / 0.14);\n  margin-top: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.thread-ui-shell .thread-graph-plan-card {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(241 245 249);\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-step {\n  border-color: rgb(48 54 66);\n  background: #181b23;\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-plan-explanation {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-plan-badge {\n  border-color: transparent;\n  background: rgb(56 189 248 / 0.12);\n  color: rgb(186 230 253);\n  box-shadow: none;\n  text-transform: uppercase;\n  letter-spacing: 0.16em;\n}\n.thread-ui-shell .thread-graph-plan-status {\n  height: 1.75rem;\n  min-width: 1.75rem;\n  padding: 0;\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-status.is-completed {\n  background: rgb(52 211 153 / 0.14);\n  color: rgb(167 243 208);\n}\n.thread-ui-shell .thread-graph-plan-status.is-running {\n  background: rgb(56 189 248 / 0.14);\n  color: rgb(186 230 253);\n}\n.thread-ui-shell .thread-graph-plan-status.is-pending,\n.thread-ui-shell .thread-graph-plan-status.is-unknown {\n  background: #2b313d;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .thread-graph-plan-status.is-failed {\n  background: rgb(251 113 133 / 0.14);\n  color: rgb(254 205 211);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step {\n  border-color: rgb(226 232 240);\n  background: rgb(255 255 255);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-explanation {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-badge {\n  background: rgb(14 165 233 / 0.1);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-completed {\n  background: rgb(16 185 129 / 0.12);\n  color: rgb(4 120 87);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-running {\n  background: rgb(14 165 233 / 0.12);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-pending,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-unknown {\n  background: rgb(226 232 240);\n  color: rgb(71 85 105);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-failed {\n  background: rgb(244 63 94 / 0.12);\n  color: rgb(190 18 60);\n}\n.thread-ui-shell .thread-graph-event {\n  background: transparent !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-event-card {\n  background: var(--theme-surface) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-plan-card,\n.thread-ui-shell .thread-graph-plan-step,\n.thread-ui-shell .thread-graph-plan-step-text {\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step-text {\n  color: rgb(15 23 42) !important;\n}\n.thread-ui-shell :is(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) {\n  backdrop-filter: blur(18px) saturate(125%);\n  -webkit-backdrop-filter: blur(18px) saturate(125%);\n}\n.thread-ui-shell [data-slash-row][data-active] {\n  background: var(--theme-hover);\n  box-shadow: inset 0 0 0 1px var(--theme-accent-border, var(--theme-border-strong));\n}\n@media (min-width: 640px) {\n  .thread-ui-shell .thread-graph-scroll-container {\n    -webkit-mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n    mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n  }\n}\n');
+styleInject('.thread-ui-shell .timeline-soft-text,\n.thread-ui-shell .thread-message-prose :where(blockquote) {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .timeline-meta-text,\n.thread-ui-shell .thread-message-prose :where(figcaption) {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .timeline-overlay-badge,\n.thread-ui-shell .ui-status-neutral,\n.thread-ui-shell .ui-status-info,\n.thread-ui-shell .ui-status-warning,\n.thread-ui-shell .ui-status-success,\n.thread-ui-shell .ui-status-danger {\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .timeline-command-status-complete,\n.thread-ui-shell .timeline-command-status-pending,\n.thread-ui-shell .timeline-delta-badge,\n.thread-ui-shell .timeline-live-plan-step {\n  border-color: var(--theme-border);\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .ui-status-neutral {\n  background: var(--theme-muted);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-neutral,\n.thread-ui-shell.dark .ui-status-neutral {\n  border-color: #303642;\n  background: #151923;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-room-card.is-active .ui-status-neutral,\n.thread-ui-shell.dark .thread-graph-room-card.is-active .ui-status-neutral {\n  border-color: #424b5e;\n  background: #1a1f2a;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .ui-status-info {\n  background: oklch(0.94 0.03 235);\n  color: oklch(0.43 0.09 242);\n}\n.thread-ui-shell .ui-status-warning {\n  background: oklch(0.94 0.048 84);\n  color: oklch(0.46 0.08 75);\n}\n.thread-ui-shell .ui-status-success {\n  background: oklch(0.94 0.052 155);\n  color: oklch(0.43 0.095 155);\n}\n.thread-ui-shell .ui-status-danger {\n  background: oklch(0.94 0.04 25);\n  color: oklch(0.48 0.125 24);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-info,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-info,\n.thread-ui-shell.dark .ui-status-info {\n  background: oklch(0.3 0.042 235);\n  color: oklch(0.77 0.1 235);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-warning,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-warning,\n.thread-ui-shell.dark .ui-status-warning {\n  background: oklch(0.31 0.045 75);\n  color: oklch(0.83 0.11 80);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-success,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-success,\n.thread-ui-shell.dark .ui-status-success {\n  background: oklch(0.31 0.05 155);\n  color: oklch(0.8 0.115 155);\n}\n.thread-ui-shell.thread-ui-theme-dark .ui-status-danger,\n.thread-ui-shell[data-theme-effective=dark] .ui-status-danger,\n.thread-ui-shell.dark .ui-status-danger {\n  background: oklch(0.31 0.052 25);\n  color: oklch(0.78 0.12 25);\n}\n.thread-ui-shell .thread-message-icon-user,\n.thread-ui-shell .thread-message-icon-agent {\n  border-color: transparent;\n  background: var(--theme-muted);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-graph-thinking-trigger {\n  display: inline-flex;\n  align-items: center;\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-thinking-trigger:active,\n.thread-ui-shell .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(125 211 252);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-graph-thinking-trigger:hover {\n    color: rgb(125 211 252);\n  }\n}\n.thread-ui-shell .thread-graph-thinking-label {\n  min-width: 0;\n}\n.thread-ui-shell .thread-graph-thinking-body {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:active,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger[data-state=open] {\n  color: rgb(3 105 161);\n}\n@media (hover: hover) {\n  .thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-trigger:hover {\n    color: rgb(3 105 161);\n  }\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-thinking-body {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(51 65 85);\n}\n.thread-ui-shell .timeline-corner-copy-visual {\n  border-color: var(--theme-border);\n  background: color-mix(in oklch, var(--theme-panel) 88%, transparent);\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-composer-toolbar,\n.thread-ui-shell .thread-composer-input,\n.thread-ui-shell .thread-composer-menu {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-composer-toolbar {\n  border-radius: 0;\n  border: 0;\n  background: transparent;\n  box-shadow: none;\n  order: 2;\n  min-height: 2.75rem;\n  padding: 0.25rem 0.75rem 0.65rem;\n  flex-wrap: wrap;\n  align-items: center;\n}\n.thread-ui-shell .thread-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-composer-input {\n  position: relative;\n  min-height: 5.25rem !important;\n  max-height: 12rem !important;\n  border: 0;\n  border-radius: 0;\n  background: transparent !important;\n  box-shadow: none;\n  overflow: visible;\n  padding-top: 0.7rem;\n  padding-bottom: 0.45rem;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell .thread-composer-input textarea {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  background: transparent !important;\n  color: var(--theme-fg);\n  font-size: 1rem;\n  line-height: 1.55;\n}\n.thread-ui-shell .thread-composer-input [contenteditable]:not([contenteditable=false]) {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n}\n.thread-ui-shell .thread-composer-input textarea {\n  min-height: 4.15rem !important;\n  max-height: 9.5rem !important;\n  overflow-y: auto;\n  resize: none;\n}\n.thread-ui-shell .thread-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: #fbfcfd;\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n}\n.thread-ui-shell .thread-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-goal-compose-card {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 18%, var(--theme-border));\n  background: color-mix(in oklch, var(--theme-accent-solid) 7%, var(--theme-panel));\n  color: var(--theme-fg-soft);\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.05);\n}\n.thread-ui-shell .thread-goal-compose-label {\n  color: color-mix(in oklch, var(--theme-accent-solid) 68%, var(--theme-fg));\n}\n.thread-ui-shell .thread-goal-compose-field {\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-input {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 20%, var(--theme-border));\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .thread-goal-compose-input::placeholder {\n  color: var(--theme-fg-muted);\n}\n.thread-ui-shell .thread-goal-compose-input:focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 48%, var(--theme-border));\n}\n.thread-ui-shell .thread-goal-compose-cancel {\n  border-color: var(--theme-border);\n  background: var(--theme-surface-strong);\n  color: var(--theme-fg-soft);\n}\n.thread-ui-shell .thread-goal-compose-cancel:active {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-goal-compose-cancel:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-goal-compose-error {\n  color: rgb(190 18 60);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-card,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-card,\n.thread-ui-shell.dark .thread-goal-compose-card {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(125 211 252 / 0.07);\n  color: rgb(226 232 240);\n  box-shadow: 0 8px 18px rgb(0 0 0 / 0.18);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-label,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-label,\n.thread-ui-shell.dark .thread-goal-compose-label {\n  color: rgb(224 242 254 / 0.9);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-field,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-field,\n.thread-ui-shell.dark .thread-goal-compose-field {\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-input,\n.thread-ui-shell.dark .thread-goal-compose-input {\n  border-color: rgb(125 211 252 / 0.25);\n  background: rgb(2 6 23 / 0.46);\n  color: rgb(241 245 249);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel,\n.thread-ui-shell.dark .thread-goal-compose-cancel {\n  border-color: #343b48;\n  background: #1d222c;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:active,\n.thread-ui-shell.dark .thread-goal-compose-cancel:active {\n  background: #222733;\n  color: rgb(241 245 249);\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-cancel:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-cancel:hover,\n  .thread-ui-shell.dark .thread-goal-compose-cancel:hover {\n    background: #222733;\n    color: rgb(241 245 249);\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-goal-compose-error,\n.thread-ui-shell[data-theme-effective=dark] .thread-goal-compose-error,\n.thread-ui-shell.dark .thread-goal-compose-error {\n  color: rgb(254 205 211);\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-shell {\n    border-radius: 16px;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input {\n    min-height: 5.75rem !important;\n    max-height: 12.5rem !important;\n    padding-top: 0.9rem;\n  }\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input [contenteditable]:not([contenteditable=false]),\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-input textarea {\n    min-height: 4.5rem !important;\n    max-height: 10rem !important;\n    font-size: 0.875rem;\n  }\n}\n.thread-ui-shell:not([data-thread-layout=mobile]) .thread-composer-form {\n  padding: 0.5rem 1rem 0.75rem;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-shell,\n.thread-ui-shell.dark .thread-composer-shell {\n  border-color: #303642;\n  background: #181b23;\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-toolbar,\n.thread-ui-shell.dark .thread-composer-toolbar,\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input,\n.thread-ui-shell.dark .thread-composer-input {\n  border-color: #303642 !important;\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: none !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.dark .thread-composer-input [contenteditable]:not([contenteditable=false]),\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-input textarea,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-input textarea,\n.thread-ui-shell.dark .thread-composer-input textarea {\n  background: transparent !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-form,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-form,\n.thread-ui-shell.dark .thread-graph-composer-form {\n  border-color: var(--theme-border);\n  background: var(--theme-surface);\n}\n.thread-ui-shell .thread-graph-composer-shell {\n  border: 1px solid var(--theme-border);\n  background: var(--theme-panel);\n  box-shadow: 0 4px 18px oklch(0.22 0.024 255 / 0.04);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-shell,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-shell,\n.thread-ui-shell.dark .thread-graph-composer-shell {\n  border-color: var(--theme-border-strong);\n  background: var(--theme-panel);\n  box-shadow: 0 8px 24px oklch(0 0 0 / 0.22);\n}\n.thread-ui-shell .thread-graph-composer-input-group {\n  order: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  height: auto;\n  min-height: 0;\n  color: rgb(30 41 59);\n  overflow: visible !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input-group,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input-group,\n.thread-ui-shell.dark .thread-graph-composer-input-group {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region {\n  order: 1;\n}\n.thread-ui-shell .thread-graph-composer-input {\n  position: relative;\n  border: 0;\n  background: transparent;\n  color: rgb(30 41 59);\n  box-shadow: none;\n  overflow-y: auto;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-input,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-input,\n.thread-ui-shell.dark .thread-graph-composer-input {\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-composer-input textarea[role=textbox] {\n  field-sizing: content;\n  resize: none;\n  border: 0;\n  margin: 0;\n  border-radius: 0;\n  appearance: none;\n}\n.thread-ui-shell .thread-graph-composer-input > [role=textbox] {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  overflow-y: auto;\n  background: transparent;\n  color: inherit;\n}\n.thread-ui-shell .thread-graph-composer-toolbar {\n  order: 2;\n  width: 100%;\n  min-height: 2.75rem;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 0.5rem;\n  border: 0;\n  background: transparent;\n  padding: 0 0.5rem 0.5rem;\n  color: rgb(100 116 139);\n  box-shadow: none;\n  overflow: visible !important;\n}\n@media (min-width: 640px) {\n  .thread-ui-shell:not([data-thread-layout=mobile]) .thread-graph-composer-toolbar {\n    flex-wrap: nowrap;\n    padding: 0 0.75rem 0.75rem;\n  }\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-toolbar,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-toolbar,\n.thread-ui-shell.dark .thread-graph-composer-toolbar {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-composer-send-button {\n  flex: 0 0 auto;\n}\n.thread-ui-shell .thread-graph-composer-stop-button {\n  border-color: rgb(244 63 94 / 0.28) !important;\n  box-shadow: 0 8px 18px rgb(15 23 42 / 0.14);\n}\n.thread-ui-shell .thread-graph-composer-prompt-region .thread-graph-composer-stop-button {\n  position: absolute;\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-graph-composer-form {\n    padding: 0.35rem 0.55rem calc(env(safe-area-inset-bottom) + 0.35rem) !important;\n  }\n  .thread-ui-shell .thread-graph-composer-shell {\n    border-radius: 14px !important;\n  }\n  .thread-ui-shell .thread-graph-composer-input {\n    min-height: 3.65rem !important;\n    max-height: 7.5rem !important;\n    padding: 0.65rem 0.75rem 0.2rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar {\n    min-height: 2.35rem;\n    gap: 0.3rem;\n    padding: 0 0.45rem 0.45rem;\n  }\n  .thread-ui-shell .thread-graph-composer-toolbar > .flex {\n    min-width: 0;\n    gap: 0.3rem;\n  }\n  .thread-ui-shell .thread-graph-composer-icon-button,\n  .thread-ui-shell .thread-graph-composer-send-button {\n    width: 1.95rem !important;\n    height: 1.95rem !important;\n  }\n  .thread-ui-shell .thread-graph-composer-inline-toggle {\n    height: 1.95rem;\n    max-width: 6.75rem !important;\n    padding-left: 0.5rem !important;\n    padding-right: 0.5rem !important;\n    font-size: 0.6875rem;\n  }\n  .thread-ui-shell .thread-graph-composer-stop-button {\n    top: 0.45rem !important;\n    right: 0.45rem !important;\n    width: 1.8rem !important;\n    height: 1.8rem !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-composer-inline-toggle,\n.thread-ui-shell .thread-composer-chip-button,\n.thread-ui-shell .thread-composer-menu-item,\n.thread-ui-shell .thread-composer-panel-button,\n.thread-ui-shell .thread-graph-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-inline-toggle,\n.thread-ui-shell .thread-graph-composer-chip-button,\n.thread-ui-shell .thread-graph-composer-menu-item,\n.thread-ui-shell .thread-graph-composer-panel-button {\n  border-color: var(--theme-border) !important;\n  background: transparent !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell .thread-composer-icon-button:active,\n.thread-ui-shell .thread-composer-inline-toggle:active,\n.thread-ui-shell .thread-composer-chip-button:active,\n.thread-ui-shell .thread-composer-menu-item:active,\n.thread-ui-shell .thread-composer-panel-button:active,\n.thread-ui-shell .thread-graph-composer-icon-button:active,\n.thread-ui-shell .thread-graph-composer-inline-toggle:active,\n.thread-ui-shell .thread-graph-composer-chip-button:active,\n.thread-ui-shell .thread-graph-composer-menu-item:active,\n.thread-ui-shell .thread-graph-composer-panel-button:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-icon-button:hover,\n  .thread-ui-shell .thread-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-composer-chip-button:hover,\n  .thread-ui-shell .thread-composer-menu-item:hover,\n  .thread-ui-shell .thread-composer-panel-button:hover,\n  .thread-ui-shell .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell .thread-graph-composer-inline-toggle:hover,\n  .thread-ui-shell .thread-graph-composer-chip-button:hover,\n  .thread-ui-shell .thread-graph-composer-menu-item:hover,\n  .thread-ui-shell .thread-graph-composer-panel-button:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-composer-icon-button,\n.thread-ui-shell .thread-graph-composer-icon-button {\n  background: var(--theme-muted) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button,\n.thread-ui-shell.dark .thread-composer-icon-button,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button,\n.thread-ui-shell.dark .thread-graph-composer-icon-button {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(203 213 225) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:active,\n.thread-ui-shell.dark .thread-composer-icon-button:active,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:active,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:active,\n.thread-ui-shell.dark .thread-graph-composer-icon-button:active {\n  background: #2b313d !important;\n  color: rgb(241 245 249) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell.thread-ui-theme-dark .thread-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-composer-icon-button:hover,\n  .thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-icon-button:hover,\n  .thread-ui-shell.dark .thread-graph-composer-icon-button:hover {\n    background: #2b313d !important;\n    color: rgb(241 245 249) !important;\n  }\n}\n.thread-ui-shell .thread-composer-menu,\n.thread-ui-shell .thread-graph-composer-menu {\n  border-radius: 12px;\n  border-color: var(--theme-border) !important;\n  background: color-mix(in srgb, var(--theme-panel) 88%, transparent) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16);\n  z-index: 80;\n}\n.thread-ui-shell [data-composer-menu-surface=true] {\n  border-color: var(--theme-border) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: var(--theme-fg) !important;\n  box-shadow: 0 16px 38px oklch(0.22 0.024 255 / 0.16) !important;\n}\n.thread-ui-shell .thread-graph-composer-menu {\n  max-height: min(27rem, calc(100svh - 8rem));\n  overflow: auto !important;\n}\n.thread-ui-shell .thread-composer-menu-surface {\n  position: fixed;\n  inset: auto;\n  margin: 0;\n  min-width: 0;\n  box-sizing: border-box;\n  overflow: auto;\n  overscroll-behavior: contain;\n  z-index: 100;\n}\n.thread-composer-menu-surface::backdrop {\n  background: transparent;\n  pointer-events: none;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: var(--theme-border) !important;\n  background: var(--theme-panel) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input, textarea)::placeholder {\n  color: var(--theme-fg-muted) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select):focus {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 38%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.border-sky-300\\/35, .border-emerald-400\\/45) {\n  border-color: color-mix(in oklch, var(--theme-accent-solid) 24%, var(--theme-border)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.bg-sky-300\\/10, .bg-sky-300\\/12, .bg-emerald-400\\/12) {\n  background: color-mix(in oklch, var(--theme-accent-solid) 8%, var(--theme-panel)) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(190 18 60) !important;\n}\n.thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(146 64 14) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-composer-menu,\n.thread-ui-shell.dark .thread-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-menu,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-menu,\n:root[data-theme-effective=dark] .thread-ui-shell .thread-graph-composer-menu,\n.thread-ui-shell.dark .thread-graph-composer-menu,\n.thread-ui-shell.thread-ui-theme-dark [data-composer-menu-surface=true],\n.thread-ui-shell[data-theme-effective=dark] [data-composer-menu-surface=true],\n:root[data-theme-effective=dark] .thread-ui-shell [data-composer-menu-surface=true],\n.thread-ui-shell.dark [data-composer-menu-surface=true] {\n  border-color: color-mix(in srgb, var(--theme-border) 80%, transparent) !important;\n  background: var(--composer-menu-surface-bg, color-mix(in srgb, var(--theme-panel) 88%, transparent)) !important;\n  color: rgb(241 245 249) !important;\n  box-shadow: 0 18px 48px rgb(0 0 0 / 0.28) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(input:not([type=checkbox]):not([type=radio]), textarea, select) {\n  border-color: #303642 !important;\n  background: #11141a !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-rose-100\\/90, .text-rose-200) {\n  color: rgb(254 205 211) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell[data-theme-effective=dark] :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n:root[data-theme-effective=dark] .thread-ui-shell :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60),\n.thread-ui-shell.dark :where(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) :where(.text-amber-100\\/85, .text-amber-100\\/60) {\n  color: rgb(253 230 138) !important;\n}\n.thread-ui-shell .thread-composer-plan-toggle-active,\n.thread-ui-shell .thread-graph-composer-plan-toggle-active {\n  border-color: oklch(0.76 0.17 88 / 0.72) !important;\n  background:\n    linear-gradient(\n      135deg,\n      oklch(0.78 0.16 86 / 0.26),\n      oklch(0.64 0.12 190 / 0.2)),\n    var(--theme-accent-soft) !important;\n  color: oklch(0.92 0.09 92) !important;\n  box-shadow:\n    0 0 0 1px oklch(0.78 0.16 86 / 0.22),\n    0 0 18px oklch(0.78 0.16 86 / 0.28),\n    inset 0 0 0 1px oklch(0.95 0.04 90 / 0.16) !important;\n}\n.thread-ui-shell .thread-jump-latest-cluster {\n  --jump-nav-height: 30px;\n  min-height: var(--jump-nav-height);\n  position: absolute;\n  right: 4px;\n  bottom: 4px;\n  left: 4px;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n  pointer-events: none;\n}\n.thread-ui-shell .thread-jump-latest-cluster.has-pane-switch {\n  justify-content: space-between;\n}\n.thread-ui-shell .thread-jump-panes {\n  display: flex;\n  min-width: 0;\n  gap: 5px;\n}\n.thread-ui-shell .thread-jump-extra {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-jump-nav {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 1px;\n  height: var(--jump-nav-height);\n  padding: 2px;\n  border: 1px solid color-mix(in srgb, var(--theme-border-strong) 70%, transparent);\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--theme-panel) 84%, transparent);\n  color: var(--theme-fg-soft);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  backdrop-filter: blur(14px) saturate(130%);\n  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);\n  pointer-events: auto;\n}\n.thread-ui-shell .thread-jump-nav > button {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 24px;\n  border: 0;\n  border-radius: 999px;\n  background: transparent;\n  color: inherit;\n  transition: background-color 150ms ease, color 150ms ease;\n}\n.thread-ui-shell .thread-jump-nav > button svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav > button:hover:not(:disabled) {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-ui-shell .thread-jump-nav > button:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.thread-ui-shell .thread-jump-nav > button:disabled {\n  opacity: 0.32;\n  cursor: default;\n}\n.thread-ui-shell .thread-jump-nav > button[hidden] {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav:not(:has(> button:not([hidden]))) {\n  display: none;\n}\n.thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  width: auto;\n  height: 24px;\n  margin-left: 3px;\n  padding: 0 9px 0 7px;\n  font-size: 12px;\n}\n.thread-ui-shell .thread-jump-latest-label {\n  line-height: 1;\n}\n.thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest {\n  background: color-mix(in oklch, var(--theme-accent-solid) 16%, transparent);\n  color: var(--theme-accent-strong, var(--theme-accent-solid));\n  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--theme-accent-solid) 38%, transparent);\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-jump-nav:not([data-following]) > .thread-jump-latest:hover {\n    background: color-mix(in oklch, var(--theme-accent-solid) 26%, transparent);\n  }\n}\n@media (max-width: 639px) {\n  .thread-ui-shell .thread-jump-latest-cluster {\n    --jump-nav-height: 36px;\n  }\n  .thread-ui-shell .thread-jump-nav > button {\n    width: 40px;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > .thread-jump-latest {\n    width: auto;\n    height: 30px;\n  }\n  .thread-ui-shell .thread-jump-nav > button::after {\n    content: "";\n    position: absolute;\n    inset: -6px -4px;\n  }\n}\n@media (prefers-reduced-transparency: reduce) {\n  .thread-ui-shell .thread-jump-nav {\n    background: var(--theme-panel);\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n  }\n}\n.thread-ui-shell .ui-action-primary {\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg);\n}\n.thread-ui-shell .ui-action-primary:active {\n  background: var(--theme-accent-solid-hover);\n}\n@media (hover: hover) {\n  .thread-ui-shell .ui-action-primary:hover {\n    background: var(--theme-accent-solid-hover);\n  }\n}\n.thread-ui-shell .ui-action-info {\n  background: oklch(0.46 0.1 235);\n  color: oklch(0.98 0.005 235);\n}\n.thread-ui-shell .ui-action-danger {\n  background: oklch(0.56 0.16 25);\n  color: oklch(0.98 0.005 25);\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger {\n  border: 1px solid var(--theme-border) !important;\n  background: var(--theme-muted) !important;\n  color: var(--theme-fg-soft) !important;\n}\n.thread-ui-shell.thread-ui-theme-dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-composer-send-button.ui-action-danger,\n.thread-ui-shell.thread-ui-theme-dark .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell[data-theme-effective=dark] .thread-graph-composer-send-button.ui-action-danger,\n.thread-ui-shell.dark .thread-graph-composer-send-button.ui-action-danger {\n  border-color: #303642 !important;\n  background: #222733 !important;\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell .thread-composer-send-button.ui-action-danger:active,\n.thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:active {\n  background: var(--theme-hover) !important;\n  color: var(--theme-fg) !important;\n}\n@media (hover: hover) {\n  .thread-ui-shell .thread-composer-send-button.ui-action-danger:hover,\n  .thread-ui-shell .thread-graph-composer-send-button.ui-action-danger:hover {\n    background: var(--theme-hover) !important;\n    color: var(--theme-fg) !important;\n  }\n}\n.thread-ui-shell .thread-empty-surface,\n.thread-ui-shell .timeline-note-card,\n.thread-ui-shell .timeline-activity-card,\n.thread-ui-shell .timeline-live-plan-card,\n.thread-ui-shell .timeline-live-plan-step,\n.thread-ui-shell .timeline-detail-row {\n  border-color: var(--theme-border);\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-ui-shell .prose,\n.thread-ui-shell .prose :where(p, li, strong, code, pre, blockquote) {\n  color: inherit;\n}\n.thread-ui-shell .prose img {\n  max-width: min(28rem, 100%);\n  height: auto;\n  border-radius: 10px;\n  border: 1px solid var(--theme-border);\n  box-shadow: 0 12px 35px oklch(0.22 0.024 255 / 0.14);\n  margin-top: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.thread-ui-shell .thread-graph-plan-card {\n  border-color: rgb(42 47 58);\n  background: #1b1f29;\n  color: rgb(241 245 249);\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-step {\n  border-color: rgb(48 54 66);\n  background: #181b23;\n  color: rgb(241 245 249);\n}\n.thread-ui-shell .thread-graph-plan-explanation {\n  color: rgb(148 163 184);\n}\n.thread-ui-shell .thread-graph-plan-badge {\n  border-color: transparent;\n  background: rgb(56 189 248 / 0.12);\n  color: rgb(186 230 253);\n  box-shadow: none;\n  text-transform: uppercase;\n  letter-spacing: 0.16em;\n}\n.thread-ui-shell .thread-graph-plan-status {\n  height: 1.75rem;\n  min-width: 1.75rem;\n  padding: 0;\n  border-color: transparent;\n  box-shadow: none;\n}\n.thread-ui-shell .thread-graph-plan-status.is-completed {\n  background: rgb(52 211 153 / 0.14);\n  color: rgb(167 243 208);\n}\n.thread-ui-shell .thread-graph-plan-status.is-running {\n  background: rgb(56 189 248 / 0.14);\n  color: rgb(186 230 253);\n}\n.thread-ui-shell .thread-graph-plan-status.is-pending,\n.thread-ui-shell .thread-graph-plan-status.is-unknown {\n  background: #2b313d;\n  color: rgb(203 213 225);\n}\n.thread-ui-shell .thread-graph-plan-status.is-failed {\n  background: rgb(251 113 133 / 0.14);\n  color: rgb(254 205 211);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card {\n  border-color: rgb(226 232 240);\n  background: rgb(248 250 252);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step {\n  border-color: rgb(226 232 240);\n  background: rgb(255 255 255);\n  color: rgb(15 23 42);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-explanation {\n  color: rgb(100 116 139);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-badge {\n  background: rgb(14 165 233 / 0.1);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-completed {\n  background: rgb(16 185 129 / 0.12);\n  color: rgb(4 120 87);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-running {\n  background: rgb(14 165 233 / 0.12);\n  color: rgb(3 105 161);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-pending,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-unknown {\n  background: rgb(226 232 240);\n  color: rgb(71 85 105);\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-status.is-failed {\n  background: rgb(244 63 94 / 0.12);\n  color: rgb(190 18 60);\n}\n.thread-ui-shell .thread-graph-event {\n  background: transparent !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-event-card {\n  background: var(--theme-surface) !important;\n  color: var(--theme-fg) !important;\n}\n.thread-ui-shell .thread-graph-plan-card,\n.thread-ui-shell .thread-graph-plan-step,\n.thread-ui-shell .thread-graph-plan-step-text {\n  color: rgb(241 245 249) !important;\n}\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-card,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step,\n.thread-ui-shell[data-theme-effective=light] .thread-graph-plan-step-text {\n  color: rgb(15 23 42) !important;\n}\n.thread-ui-shell :is(.thread-composer-menu, .thread-graph-composer-menu, [data-composer-menu-surface=true]) {\n  backdrop-filter: blur(18px) saturate(125%);\n  -webkit-backdrop-filter: blur(18px) saturate(125%);\n}\n.thread-ui-shell [data-slash-row][data-active] {\n  background: var(--theme-hover);\n  box-shadow: inset 0 0 0 1px var(--theme-accent-border, var(--theme-border-strong));\n}\n@media (min-width: 640px) {\n  .thread-ui-shell .thread-graph-scroll-container {\n    -webkit-mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n    mask-image:\n      linear-gradient(\n        to bottom,\n        #000 calc(100% - 60px),\n        transparent calc(100% - 28px));\n  }\n}\n');
 
 // src/styles/export-dialog.css
 styleInject('.thread-export-dialog-root {\n  --export-bg: rgb(248 250 252);\n  --export-panel: rgb(255 255 255);\n  --export-surface: rgb(241 245 249);\n  --export-surface-strong: rgb(226 232 240);\n  --export-border: rgb(203 213 225);\n  --export-fg: rgb(15 23 42);\n  --export-fg-soft: rgb(51 65 85);\n  --export-fg-muted: rgb(100 116 139);\n  --export-accent: rgb(217 119 6);\n  --export-accent-bg: rgb(254 243 199);\n  --export-accent-border: rgb(251 191 36);\n  --export-shadow: rgb(15 23 42 / 0.16);\n  color: var(--export-fg);\n  position: fixed;\n  inset: 0;\n  z-index: 96;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  overflow: hidden;\n  padding: 0;\n}\n.thread-export-dialog-root.thread-ui-theme-dark,\n.thread-export-dialog-root[data-theme-effective=dark] {\n  --export-bg: #12151c;\n  --export-panel: #181d25;\n  --export-surface: #1d222c;\n  --export-surface-strong: #262c38;\n  --export-border: #343b48;\n  --export-fg: rgb(241 245 249);\n  --export-fg-soft: rgb(203 213 225);\n  --export-fg-muted: rgb(148 163 184);\n  --export-accent: rgb(245 158 11);\n  --export-accent-bg: rgb(245 158 11 / 0.16);\n  --export-accent-border: rgb(245 158 11 / 0.34);\n  --export-shadow: rgb(0 0 0 / 0.36);\n}\n.thread-export-dialog-backdrop {\n  background: color-mix(in oklch, var(--export-bg) 68%, transparent);\n}\n.thread-export-dialog-root.thread-ui-theme-dark .thread-export-dialog-backdrop,\n.thread-export-dialog-root[data-theme-effective=dark] .thread-export-dialog-backdrop {\n  background: rgb(2 6 23 / 0.74);\n}\n.thread-export-dialog-panel {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  width: 100%;\n  max-width: 42rem;\n  flex-direction: column;\n  border-color: var(--export-border);\n  background: var(--export-panel);\n  box-shadow: 0 26px 80px var(--export-shadow);\n  max-height: calc(100% - max(env(safe-area-inset-top), var(--android-safe-area-top, 0px)) - max(0.75rem, env(safe-area-inset-bottom), var(--android-safe-area-bottom, 0px)));\n}\n.thread-export-dialog-header,\n.thread-export-dialog-footer,\n.thread-export-dialog-box-header {\n  border-color: var(--export-border);\n}\n.thread-export-dialog-title,\n.thread-export-dialog-strong,\n.thread-export-dialog-body-text {\n  color: var(--export-fg);\n}\n.thread-export-dialog-subtitle,\n.thread-export-dialog-status-pill {\n  color: var(--export-fg-muted);\n}\n.thread-export-dialog-icon-button,\n.thread-export-dialog-secondary-button,\n.thread-export-dialog-segment,\n.thread-export-dialog-box,\n.thread-export-dialog-status-pill {\n  border-color: var(--export-border);\n  background: var(--export-surface);\n}\n.thread-export-dialog-segment,\n.thread-export-dialog-box {\n  background: color-mix(in oklch, var(--export-surface) 72%, var(--export-panel));\n}\n.thread-export-dialog-icon-button,\n.thread-export-dialog-secondary-button {\n  color: var(--export-fg-soft);\n}\n.thread-export-dialog-icon-button:active:not(:disabled),\n.thread-export-dialog-secondary-button:active:not(:disabled),\n.thread-export-dialog-turn-row:active {\n  background: var(--export-surface-strong);\n  color: var(--export-fg);\n}\n@media (hover: hover) {\n  .thread-export-dialog-icon-button:hover:not(:disabled),\n  .thread-export-dialog-secondary-button:hover:not(:disabled),\n  .thread-export-dialog-turn-row:hover {\n    background: var(--export-surface-strong);\n    color: var(--export-fg);\n  }\n}\n.thread-export-dialog-muted-action {\n  color: var(--export-fg-muted);\n}\n.thread-export-dialog-muted-action:active {\n  color: var(--export-fg);\n}\n@media (hover: hover) {\n  .thread-export-dialog-muted-action:hover {\n    color: var(--export-fg);\n  }\n}\n.thread-export-dialog-root .ui-status-warning {\n  border: 1px solid var(--export-accent-border);\n  background: var(--export-accent-bg);\n  color: color-mix(in oklch, var(--export-accent) 72%, var(--export-fg));\n}\n.thread-export-dialog-checkbox {\n  accent-color: var(--export-accent);\n}\n.thread-export-dialog-turn-row {\n  color: var(--export-fg-soft);\n}\n@media (max-width: 639px) {\n  .thread-export-dialog-panel {\n    position: fixed;\n    right: 0;\n    bottom: 0;\n    left: 0;\n    width: 100%;\n    max-width: none;\n    border-bottom-right-radius: 0;\n    border-bottom-left-radius: 0;\n    transform: translateZ(0);\n  }\n}\n@media (min-width: 640px) {\n  .thread-export-dialog-root {\n    align-items: center;\n    padding: 1.5rem;\n  }\n}\n.thread-export-dialog-root.thread-ui-theme-dark,\n.thread-export-dialog-root[data-theme-effective=dark] {\n  --export-bg: #12110c;\n  --export-panel: #1e1d17;\n  --export-surface: #25241e;\n  --export-surface-strong: #302f27;\n  --export-border: #3c3a30;\n  --export-fg: #e9e7df;\n  --export-fg-soft: #ccc9bc;\n  --export-fg-muted: #999587;\n}\n.thread-export-dialog-segment {\n  display: flex;\n  flex-wrap: wrap;\n  border: 0;\n  gap: 4px;\n  border-radius: 8px;\n}\n.thread-export-dialog-panel {\n  border-radius: 16px;\n}\n.thread-export-dialog-box,\n.thread-export-dialog-box-header {\n  border-radius: 8px;\n}\n.public-transcript {\n  min-height: 100vh;\n  background: var(--theme-bg);\n  color: var(--theme-fg);\n  font-family: var(--font-sans,ui-sans-serif,system-ui,sans-serif);\n}\n.public-transcript-content {\n  width: 100%;\n  max-width: 56rem;\n  margin: 0 auto;\n  padding: 24px 20px 48px;\n}\n.public-transcript .thread-graph-worked-summary,\n.public-transcript .thread-worked-toggle {\n  flex-wrap: wrap;\n  row-gap: 4px;\n}\n.public-transcript .tlog-run-head {\n  min-width: 0;\n  max-width: 100%;\n}\n.public-transcript .tlog-summary {\n  min-width: 0;\n  flex-wrap: wrap;\n  white-space: normal;\n}\n.public-transcript-navigation {\n  position: fixed;\n  inset-inline: 0;\n  bottom: calc(10px + env(safe-area-inset-bottom));\n  z-index: 20;\n  height: 0;\n  pointer-events: none;\n}\n.public-transcript-navigation-anchor {\n  position: relative;\n  height: 0;\n  max-width: 56rem;\n  margin: 0 auto;\n  padding: 0 16px;\n}\n.public-transcript:has(> .public-transcript-navigation) .public-transcript-content {\n  padding-bottom: 88px;\n}\n.public-transcript-header {\n  padding-bottom: 20px;\n  margin-bottom: 20px;\n  border-bottom: 1px solid var(--theme-border);\n}\n.public-transcript-header h1 {\n  font-size: 20px;\n  font-weight: 600;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n.public-transcript-header p {\n  margin-top: 6px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.public-transcript-turn {\n  padding: 8px 0 20px;\n}\n.public-transcript-turn > .thread-graph-message + .thread-graph-message {\n  margin-top: 12px;\n}\n.public-transcript .thread-graph-message-stack.is-assistant {\n  width: 100%;\n}\n.public-transcript img {\n  max-width: 100%;\n  object-fit: contain;\n}\n.public-transcript .thread-graph-code-block {\n  overflow-wrap: anywhere;\n}\n.public-transcript .thread-graph-code-block pre {\n  white-space: pre-wrap;\n}\n@media (max-width: 639px) {\n  .public-transcript-content {\n    padding: 16px 12px 32px;\n  }\n}\n@media (max-width: 639px) {\n  .public-transcript .thread-graph-worked-summary .tlog-summary {\n    flex-basis: 100%;\n  }\n  .public-transcript .thread-graph-worked-summary .tlog-sep.is-lead {\n    display: none;\n  }\n  .public-transcript .thread-worked-toggle > .tlog-summary {\n    padding-left: 24px;\n  }\n}\n@media print {\n  @page {\n    size: A4;\n    margin: 12mm 10mm;\n  }\n  html,\n  body {\n    height: auto !important;\n    overflow: visible !important;\n  }\n  .public-transcript {\n    min-height: 0;\n    print-color-adjust: exact;\n    -webkit-print-color-adjust: exact;\n  }\n  .public-transcript-content {\n    max-width: none;\n    padding: 0;\n  }\n  .public-transcript-navigation {\n    display: none;\n  }\n  .public-transcript-turn,\n  .public-transcript .thread-graph-message,\n  .public-transcript .thread-graph-message-bubble {\n    break-inside: auto;\n  }\n  .public-transcript .thread-graph-worked-summary,\n  .public-transcript .thread-graph-message-time-row,\n  .public-transcript h1,\n  .public-transcript h2,\n  .public-transcript h3 {\n    break-after: avoid;\n  }\n  .public-transcript p,\n  .public-transcript li {\n    orphans: 3;\n    widows: 3;\n  }\n  .public-transcript img,\n  .public-transcript tr {\n    break-inside: avoid;\n  }\n  .public-transcript .thread-graph-code-block {\n    box-decoration-break: clone;\n  }\n}\n.thread-export-dialog-root.matter-actions-dialog {\n  --export-bg: oklch(0.915 0.007 145);\n  --export-panel: oklch(0.946 0.006 145);\n  --export-surface: oklch(0.929 0.006 145);\n  --export-surface-strong: oklch(0.875 0.008 145);\n  --export-border: oklch(0.83 0.008 145);\n  --export-fg: #121416;\n  --export-fg-soft: #5b6269;\n  --export-fg-muted: #5d6972;\n  --export-accent: #007a49;\n  --export-accent-bg: #e5f8f0;\n  --export-accent-border: #bee9d8;\n  --theme-bg: var(--export-panel);\n  --theme-border: var(--export-border);\n  font-family:\n    "DM Sans",\n    ui-sans-serif,\n    system-ui,\n    "PingFang SC",\n    "Hiragino Sans GB",\n    "Microsoft YaHei",\n    "Noto Sans CJK SC",\n    "Noto Sans SC",\n    sans-serif;\n}\n.thread-export-dialog-root.matter-actions-dialog[data-theme-effective=dark] {\n  --export-bg: #0c0f11;\n  --export-panel: #0f1317;\n  --export-surface: #141a1f;\n  --export-surface-strong: #202a30;\n  --export-border: #263038;\n  --export-fg: #f4f7f6;\n  --export-fg-soft: #a7b0b7;\n  --export-fg-muted: #a7b3bc;\n  --export-accent: #00cc76;\n  --export-accent-bg: #102b23;\n  --export-accent-border: #215240;\n  color-scheme: dark;\n}\n.matter-actions-dialog .thread-export-dialog-panel {\n  max-width: 540px;\n  border-radius: 14px;\n  overflow: hidden;\n}\n.thread-export-dialog-root.matter-actions-dialog .thread-export-dialog-panel {\n  background: var(--export-panel);\n  color: var(--export-fg);\n}\n.thread-export-dialog-root.matter-actions-dialog :is(.thread-export-dialog-box, .thread-export-dialog-box-header, .thread-export-dialog-secondary-button) {\n  background: var(--export-surface);\n  border-color: var(--export-border);\n  color: var(--export-fg);\n}\n.matter-share-scope {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 12px 0;\n  border-bottom: 1px solid var(--export-border);\n  font-size: 13px;\n}\n.matter-share-scope :is(input[type=checkbox], input[type=radio]) {\n  margin-top: 3px;\n  width: 16px;\n  height: 16px;\n}\n.matter-share-scope small {\n  display: block;\n  margin-top: 4px;\n  color: var(--export-fg-soft);\n  line-height: 1.5;\n}\n.matter-share-scopes {\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.matter-share-scopes legend {\n  padding: 0;\n  font-size: 12px;\n  color: var(--export-fg-soft);\n}\n.matter-share-scopes .matter-share-scope {\n  min-height: 44px;\n  cursor: pointer;\n}\n.matter-share-scopes .matter-share-scope:has(input:disabled) {\n  cursor: default;\n}\n.matter-share-scopes .matter-share-new-threads {\n  padding-left: 26px;\n}\n.matter-actions-dialog .thread-export-dialog-backdrop {\n  background: rgb(12 18 22 / 32%);\n  backdrop-filter: blur(3px);\n}\n.matter-actions-dialog .thread-export-dialog-header {\n  padding: 20px 22px 16px;\n}\n.matter-actions-dialog .thread-export-dialog-title {\n  font-size: 16px;\n  font-weight: 600;\n  letter-spacing: -.02em;\n}\n.matter-actions-dialog .thread-export-dialog-subtitle {\n  font-size: 12px;\n  line-height: 1.6;\n}\n.matter-actions-dialog .thread-export-dialog-icon-button {\n  width: 28px;\n  height: 28px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n}\n.matter-actions-dialog .thread-export-dialog-footer {\n  padding: 14px 22px;\n  background: var(--export-surface);\n}\n.matter-actions-dialog :is(.thread-export-dialog-secondary-button, .matter-dialog-primary) {\n  border-radius: 7px;\n  font-size: 12px;\n  padding: 8px 12px;\n}\n.matter-actions-dialog .thread-export-dialog-footer :is(.thread-export-dialog-secondary-button, .matter-dialog-primary) {\n  white-space: nowrap;\n}\n.matter-actions-dialog .matter-dialog-primary {\n  border: 1px solid var(--export-accent);\n  background: var(--export-accent);\n  color: #fdfdfd;\n}\n.matter-actions-dialog[data-theme-effective=dark] .matter-dialog-primary {\n  color: #082016;\n}\n.matter-actions-dialog :is(input:not([type=checkbox]):not([type=radio]), select) {\n  background: var(--export-panel);\n  border: 1px solid var(--export-border);\n  border-radius: 7px;\n  color: var(--export-fg);\n  min-height: 36px;\n  font-size: 13px;\n}\n.matter-actions-dialog :is(input[type=radio], input[type=checkbox]) {\n  accent-color: var(--export-accent);\n}\n.matter-actions-dialog :is(button, input, select):focus-visible {\n  outline: 2px solid var(--export-accent);\n  outline-offset: 2px;\n}\n.matter-actions-dialog button:disabled {\n  opacity: .5;\n}\n.matter-export-options {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 13px;\n}\n.matter-export-options > p {\n  border: 0;\n  background: transparent;\n  padding: 0 2px;\n}\n.matter-sharing-unavailable {\n  display: flex;\n  align-items: flex-start;\n  gap: 12px;\n  padding: 18px 0;\n  font-size: 13px;\n  line-height: 1.7;\n  color: var(--export-fg-soft);\n}\n.matter-sharing-unavailable svg {\n  flex-shrink: 0;\n  margin-top: 2px;\n  color: var(--export-fg-muted);\n}\n.matter-actions-dialog .thread-public-links {\n  font-size: 13px;\n}\n.matter-actions-dialog .thread-public-link-create {\n  background: var(--export-accent);\n  border-color: var(--export-accent);\n  color: #fdfdfd;\n}\n.matter-actions-dialog[data-theme-effective=dark] .thread-public-link-create {\n  color: #082016;\n}\n.matter-actions-dialog .thread-public-link-create:active:not(:disabled) {\n  background: var(--export-accent);\n  filter: brightness(.95);\n  color: #fdfdfd;\n}\n@media (hover: hover) {\n  .matter-actions-dialog .thread-public-link-create:hover:not(:disabled) {\n    background: var(--export-accent);\n    filter: brightness(.95);\n    color: #fdfdfd;\n  }\n}\n.matter-actions-dialog[data-theme-effective=dark] .thread-public-link-create:active:not(:disabled) {\n  color: #082016;\n}\n@media (hover: hover) {\n  .matter-actions-dialog[data-theme-effective=dark] .thread-public-link-create:hover:not(:disabled) {\n    color: #082016;\n  }\n}\n.matter-actions-dialog .thread-public-link-create:disabled {\n  background: var(--export-surface-strong);\n  color: var(--export-fg-soft);\n  border-color: var(--export-border);\n  opacity: 1;\n}\n.thread-public-link-options {\n  min-width: 0;\n  border: 0;\n  padding: 0;\n  margin: 0;\n  color: var(--export-fg);\n}\n.thread-public-link-options legend {\n  font-size: 13px;\n  font-weight: 600;\n  margin-bottom: 10px;\n}\n.thread-public-link-scope {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px 20px;\n  font-size: 13px;\n}\n.thread-public-link-scope label,\n.thread-public-link-turns > label,\n.thread-public-link-live {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  cursor: pointer;\n}\n.thread-public-link-options input {\n  accent-color: var(--export-accent);\n  margin: 3px 0 0;\n  flex-shrink: 0;\n}\n.thread-public-link-turns {\n  margin-top: 12px;\n  max-height: 230px;\n  overflow: auto;\n  border-block: 1px solid var(--export-border);\n}\n.thread-public-link-selection {\n  display: flex;\n  justify-content: space-between;\n  padding: 9px 0;\n  font-size: 12px;\n  color: var(--export-fg-soft);\n}\n.thread-public-link-selection button {\n  color: var(--export-accent);\n}\n.thread-public-link-turns > label {\n  padding: 9px 4px;\n  border-radius: 6px;\n  font-size: 12px;\n}\n.thread-public-link-turns > label:active {\n  background: var(--export-surface-strong);\n}\n@media (hover: hover) {\n  .thread-public-link-turns > label:hover {\n    background: var(--export-surface-strong);\n  }\n}\n.thread-public-link-turns > label > span {\n  min-width: 0;\n}\n.thread-public-link-turns strong {\n  font-weight: 500;\n}\n.thread-public-link-turns label span span {\n  display: block;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  color: var(--export-fg-soft);\n  margin-top: 3px;\n}\n.thread-public-link-live {\n  margin-top: 18px;\n  padding-top: 14px;\n  border-top: 1px solid var(--export-border);\n  font-size: 13px;\n}\n.thread-public-link-live strong {\n  display: block;\n  font-weight: 500;\n}\n.thread-public-link-live span span {\n  display: block;\n  margin-top: 5px;\n  font-size: 12px;\n  line-height: 1.6;\n  color: var(--export-fg-soft);\n}\n@media (max-width: 639px) {\n  .matter-actions-dialog .thread-export-dialog-panel {\n    max-width: none;\n    border-radius: 14px 14px 0 0;\n  }\n  .matter-actions-dialog .thread-export-dialog-footer {\n    padding-bottom: max(16px, env(safe-area-inset-bottom));\n  }\n}\n');
@@ -4002,7 +4002,7 @@ styleInject('[data-composer-layout] {\n  container-type: inline-size;\n}\n[data-
 styleInject('.thread-context-palette {\n  --context-cat-1: #2a78d6;\n  --context-cat-2: #eb6834;\n  --context-cat-3: #1baf7a;\n  --context-cat-4: #eda100;\n  --context-cat-5: #e87ba4;\n  --context-cat-6: #008300;\n  --context-cat-7: #6250d6;\n  --context-cat-8: #e34948;\n  --context-neutral: color-mix(in srgb, var(--theme-fg-muted, #737373) 62%, transparent);\n  --context-fill: var(--context-cat-1);\n  --context-warning: #b25e00;\n  --context-danger: #c5302f;\n  --context-track: color-mix(in srgb, var(--theme-fg-muted, #737373) 22%, transparent);\n  --context-gap: 1px;\n}\n:root[data-theme-effective=dark] .thread-context-palette,\n.thread-ui-theme-dark .thread-context-palette {\n  --context-cat-1: #3987e5;\n  --context-cat-2: #d95926;\n  --context-cat-3: #199e70;\n  --context-cat-4: #c98500;\n  --context-cat-5: #d55181;\n  --context-cat-6: #008300;\n  --context-cat-7: #9085e9;\n  --context-cat-8: #e66767;\n  --context-warning: #eda100;\n  --context-danger: #f07575;\n}\n.composer-context-control {\n  flex: none;\n  width: 100%;\n  min-width: 0;\n  height: 8px;\n}\n.composer-context-meter {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 8px;\n  min-height: 0;\n  padding: 2px 2px 3px;\n  border: 0;\n  border-radius: 2px;\n  color: var(--theme-fg-soft, currentColor);\n  cursor: pointer;\n}\n.composer-context-meter::after {\n  content: none;\n}\n.composer-context-meter:active,\n.composer-context-meter[aria-expanded=true] {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .composer-context-meter:hover {\n    background: var(--theme-hover);\n  }\n}\n.composer-context-meter:focus-visible {\n  outline: 2px solid var(--theme-accent-solid, currentColor);\n  outline-offset: 1px;\n}\n.thread-context-bar {\n  position: relative;\n  display: flex;\n  width: 100%;\n  height: 8px;\n  gap: 0;\n  overflow: hidden;\n  border-radius: 4px;\n  background: var(--context-track);\n}\n.thread-context-bar.is-mini {\n  flex: none;\n  height: 3px;\n  border-radius: 2px;\n}\n.thread-context-segment {\n  display: block;\n  flex: none;\n  min-width: 0;\n  background: var(--context-neutral);\n  transition: width 0.35s ease;\n}\n.thread-context-bar.is-mini .thread-context-segment {\n  min-width: 0;\n  transition: none;\n}\n.thread-context-segment[data-slot="-1"] {\n  background: var(--context-fill);\n}\n[data-tone=warning] .thread-context-segment[data-slot="-1"] {\n  background: var(--context-warning);\n}\n[data-tone=danger] .thread-context-segment[data-slot="-1"] {\n  background: var(--context-danger);\n}\n.thread-context-segment[data-slot="1"],\n.thread-context-swatch[data-slot="1"] {\n  background: var(--context-cat-1);\n}\n.thread-context-segment[data-slot="2"],\n.thread-context-swatch[data-slot="2"] {\n  background: var(--context-cat-2);\n}\n.thread-context-segment[data-slot="3"],\n.thread-context-swatch[data-slot="3"] {\n  background: var(--context-cat-3);\n}\n.thread-context-segment[data-slot="4"],\n.thread-context-swatch[data-slot="4"] {\n  background: var(--context-cat-4);\n}\n.thread-context-segment[data-slot="5"],\n.thread-context-swatch[data-slot="5"] {\n  background: var(--context-cat-5);\n}\n.thread-context-segment[data-slot="6"],\n.thread-context-swatch[data-slot="6"] {\n  background: var(--context-cat-6);\n}\n.thread-context-segment[data-slot="7"],\n.thread-context-swatch[data-slot="7"] {\n  background: var(--context-cat-7);\n}\n.thread-context-segment[data-slot="8"],\n.thread-context-swatch[data-slot="8"] {\n  background: var(--context-cat-8);\n}\n.thread-context-fill {\n  fill: var(--context-neutral);\n}\n.thread-context-fill[data-slot="1"] {\n  fill: var(--context-cat-1);\n}\n.thread-context-fill[data-slot="2"] {\n  fill: var(--context-cat-2);\n}\n.thread-context-fill[data-slot="3"] {\n  fill: var(--context-cat-3);\n}\n.thread-context-fill[data-slot="4"] {\n  fill: var(--context-cat-4);\n}\n.thread-context-fill[data-slot="5"] {\n  fill: var(--context-cat-5);\n}\n.thread-context-fill[data-slot="6"] {\n  fill: var(--context-cat-6);\n}\n.thread-context-fill[data-slot="7"] {\n  fill: var(--context-cat-7);\n}\n.thread-context-fill[data-slot="8"] {\n  fill: var(--context-cat-8);\n}\n.thread-context-segment.is-reserved,\n.thread-context-swatch[data-kind=buffer] {\n  background:\n    repeating-linear-gradient(\n      135deg,\n      var(--context-neutral) 0 2px,\n      transparent 2px 4px);\n}\n.thread-context-segment.is-reserved {\n  margin-left: auto;\n}\n.thread-context-tick {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  width: 2px;\n  margin-left: -1px;\n  background: var(--theme-fg, currentColor);\n}\n.thread-ui-shell .thread-context-surface.thread-composer-menu-surface {\n  width: min(26rem, calc(100vw - 2rem));\n  padding: 0;\n  overflow: hidden;\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  border-radius: 12px;\n  background: var(--theme-panel);\n  box-shadow: var(--theme-shadow, 0 12px 32px rgb(0 0 0 / 0.25));\n  color: var(--theme-fg);\n}\n.thread-context-panel {\n  display: flex;\n  flex-direction: column;\n  max-height: min(36rem, calc(100dvh - 7rem));\n  font-size: 12px;\n  line-height: 16px;\n  outline: none;\n}\n.thread-context-header {\n  display: flex;\n  flex: none;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 11px 14px 0;\n}\n.thread-context-title-block {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 2px 8px;\n  min-width: 0;\n}\n.thread-context-title {\n  margin: 0;\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 18px;\n}\n.thread-context-subtitle {\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-context-close {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 40px;\n  height: 40px;\n  margin: -8px -10px -6px 0;\n  border-radius: 8px;\n  color: var(--theme-fg-muted);\n}\n.thread-context-close svg {\n  width: 18px;\n  height: 18px;\n}\n.thread-context-close:active {\n  background: var(--theme-hover);\n}\n.thread-context-body {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overflow-x: hidden;\n  scrollbar-gutter: stable;\n  overscroll-behavior: contain;\n  padding: 6px 14px 10px;\n}\n.thread-context-summary {\n  display: grid;\n  gap: 6px;\n}\n.thread-context-hero {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n}\n.thread-context-percent {\n  font-size: 24px;\n  font-weight: 650;\n  line-height: 30px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-context-summary[data-tone=warning] .thread-context-percent {\n  color: var(--context-warning);\n}\n.thread-context-summary[data-tone=danger] .thread-context-percent {\n  color: var(--context-danger);\n}\n.thread-context-amount {\n  font-size: 13px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-context-amount-window {\n  color: var(--theme-fg-muted);\n}\n.thread-context-remaining {\n  margin-left: auto;\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-context-approx {\n  margin-right: 1px;\n  color: var(--theme-fg-muted);\n}\n.thread-context-makeup {\n  display: grid;\n  gap: 3px;\n  margin-top: 2px;\n}\n.thread-context-makeup .thread-context-bar {\n  height: 5px;\n  background: transparent;\n}\n.thread-context-makeup-label,\n.thread-context-meta,\n.thread-context-footnote {\n  margin: 0;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  line-height: 15px;\n}\n.thread-context-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0 8px;\n}\n.thread-context-stale {\n  color: var(--context-warning);\n  font-weight: 600;\n}\n.thread-context-footnote {\n  margin-top: 4px;\n  padding-left: 34px;\n}\n.thread-context-note {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 8px;\n  margin: 10px 0 0;\n  color: var(--theme-fg-soft, var(--theme-fg-muted));\n}\n.thread-context-spinner {\n  width: 13px;\n  height: 13px;\n}\n.thread-context-link {\n  color: var(--theme-fg);\n  font-weight: 600;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n  cursor: pointer;\n}\n.thread-context-rows {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  margin: 8px -6px 0;\n  padding: 0;\n  list-style: none;\n}\n.thread-context-row {\n  display: grid;\n  grid-template-columns: 12px 10px minmax(0, 1fr) auto minmax(38px, auto);\n  align-items: center;\n  column-gap: 6px;\n  width: 100%;\n  min-height: 26px;\n  padding: 2px 6px;\n  border-radius: 6px;\n  text-align: left;\n}\n.thread-context-row:not(:has(> .thread-context-share)) {\n  grid-template-columns: 12px 10px minmax(0, 1fr) auto;\n}\n.thread-context-row.is-expandable {\n  cursor: pointer;\n}\n.thread-context-row.is-expandable:active {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-context-row.is-expandable:hover {\n    background: var(--theme-hover);\n  }\n}\n.thread-context-row.is-expandable:focus-visible {\n  outline: 2px solid var(--theme-accent-solid, currentColor);\n  outline-offset: -2px;\n}\n.thread-context-chevron {\n  display: block;\n  width: 12px;\n  height: 12px;\n  color: var(--theme-fg-muted);\n  transition: transform 120ms ease;\n}\n.thread-context-chevron[data-open] {\n  transform: rotate(90deg);\n}\n.thread-context-swatch {\n  display: block;\n  width: 10px;\n  height: 10px;\n  border-radius: 3px;\n  background: var(--context-neutral);\n}\n.thread-context-swatch[data-kind=free] {\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  background: transparent;\n}\n.thread-context-swatch[data-kind=deferred] {\n  border: 1px dashed var(--theme-fg-muted);\n  background: transparent;\n}\n.thread-context-row-label {\n  display: flex;\n  align-items: baseline;\n  gap: 5px;\n  min-width: 0;\n}\n.thread-context-row-name {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.thread-context-row-count {\n  flex: none;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-context-tokens {\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n  white-space: nowrap;\n}\n.thread-context-share {\n  color: var(--theme-fg-muted);\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n  white-space: nowrap;\n}\n.thread-context-items {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 1px;\n  margin: 0 0 4px;\n  padding: 0 0 0 30px;\n  list-style: none;\n  font-size: 11px;\n  line-height: 15px;\n}\n.thread-context-item {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  min-height: 22px;\n  padding: 3px 6px 3px 0;\n}\n.thread-context-item-name {\n  display: flex;\n  flex: 1;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 2px 6px;\n  min-width: 0;\n}\n.thread-context-item-name > span:first-child {\n  max-width: 100%;\n  min-width: 0;\n}\n.thread-context-item-source {\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n}\n.thread-context-outside {\n  margin-top: 10px;\n  padding-top: 8px;\n  border-top: 1px dashed var(--theme-border);\n}\n.thread-context-heading {\n  margin: 0;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 15px;\n}\n.thread-context-outside .thread-context-rows {\n  margin-top: 3px;\n}\n.thread-context-skeleton {\n  display: grid;\n  gap: 10px;\n  margin-top: 14px;\n}\n.thread-context-skeleton > span {\n  display: block;\n  height: 10px;\n  border-radius: 4px;\n  background: var(--context-track);\n}\n.thread-context-skeleton > span:nth-child(2n) {\n  width: 72%;\n}\n.thread-context-footer {\n  display: flex;\n  flex: none;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 8px 14px;\n  border-top: 1px solid var(--theme-border);\n}\n.thread-context-action {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  min-height: 30px;\n  padding: 0 10px;\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  border-radius: 8px;\n  font-size: 12px;\n  font-weight: 500;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.thread-context-action svg {\n  width: 13px;\n  height: 13px;\n}\n.thread-context-action:active:not(:disabled) {\n  background: var(--theme-hover);\n}\n@media (hover: hover) {\n  .thread-context-action:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.thread-context-action:focus-visible {\n  outline: 2px solid var(--theme-accent-solid, currentColor);\n  outline-offset: 1px;\n}\n.thread-context-action:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.thread-context-tabs {\n  flex: none;\n  padding: 8px 14px 2px;\n}\n.thread-context-switch {\n  display: inline-flex;\n  max-width: 100%;\n  padding: 2px;\n  border-radius: 8px;\n  background: var(--context-track);\n}\n.thread-context-switch > button {\n  min-height: 24px;\n  padding: 0 10px;\n  border-radius: 6px;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  line-height: 16px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.thread-context-switch > button[aria-selected=true] {\n  background: var(--theme-panel);\n  box-shadow: 0 0 0 1px var(--theme-border);\n  color: var(--theme-fg);\n  font-weight: 600;\n}\n.thread-context-switch > button:focus-visible {\n  outline: 2px solid var(--theme-accent-solid, currentColor);\n  outline-offset: 1px;\n}\n.thread-context-trend,\n.thread-context-stats {\n  display: grid;\n  gap: 10px;\n  padding-top: 4px;\n}\n.thread-context-trend-controls {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  gap: 6px;\n}\n.thread-context-chart {\n  display: flex;\n  min-width: 0;\n}\n.thread-context-chart-axis {\n  position: relative;\n  flex: none;\n  color: var(--theme-fg-muted);\n  font-size: 10px;\n  line-height: 12px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-context-chart-axis > span {\n  position: absolute;\n  right: 6px;\n  transform: translateY(-50%);\n  white-space: nowrap;\n}\n.thread-context-chart-axis > span:first-child {\n  transform: translateY(-1px);\n}\n.thread-context-chart-viewport {\n  flex: 1;\n  min-width: 0;\n  overflow-x: auto;\n  overflow-y: hidden;\n  overscroll-behavior-x: contain;\n  scrollbar-width: thin;\n  border-radius: 4px;\n}\n.thread-context-chart-viewport:focus-visible {\n  outline: 2px solid var(--theme-accent-solid, currentColor);\n  outline-offset: 2px;\n}\n.thread-context-chart-viewport svg {\n  display: block;\n}\n.thread-context-grid {\n  stroke: var(--theme-border);\n  stroke-width: 1;\n}\n.thread-context-grid.is-zero {\n  stroke: var(--theme-border-strong, var(--theme-border));\n}\n.thread-context-break {\n  stroke: var(--theme-panel);\n  stroke-width: 2.5;\n  stroke-linecap: square;\n  pointer-events: none;\n}\n.thread-context-column {\n  cursor: pointer;\n}\n.thread-context-column-hit {\n  fill: transparent;\n}\n.thread-context-column[data-selected] .thread-context-column-hit {\n  fill: var(--theme-hover);\n}\n.thread-context-time.is-model,\n.thread-context-time-key.is-model {\n  fill: var(--theme-fg-soft, var(--theme-fg-muted));\n  background: var(--theme-fg-soft, var(--theme-fg-muted));\n}\n.thread-context-time.is-tool,\n.thread-context-time-key.is-tool {\n  fill: var(--context-neutral);\n  background: var(--context-neutral);\n  opacity: 0.6;\n}\n.thread-context-turn-mark line {\n  stroke: var(--theme-border);\n  stroke-width: 1;\n}\n.thread-context-turn-mark text {\n  fill: var(--theme-fg-muted);\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-context-point {\n  display: grid;\n  gap: 4px;\n}\n.thread-context-point-head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 8px;\n  margin: 0;\n}\n.thread-context-point-head > span {\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n.thread-context-facts {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px 14px;\n  margin: 0;\n}\n.thread-context-facts > div {\n  display: flex;\n  align-items: baseline;\n  gap: 5px;\n  min-width: 0;\n}\n.thread-context-facts dt {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.thread-context-facts dd {\n  margin: 0;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-context-change {\n  margin-left: 5px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.thread-context-rows.is-compact {\n  margin-top: 2px;\n}\n.thread-context-rows.is-compact .thread-context-row {\n  grid-template-columns: 0 10px minmax(0, 1fr) auto auto;\n  min-height: 22px;\n}\n.thread-context-rows.is-compact .thread-context-row:has(> .thread-context-share) {\n  grid-template-columns: 0 10px minmax(0, 1fr) auto minmax(44px, auto);\n}\n.thread-context-rows.is-compact .thread-context-change {\n  margin-left: 0;\n}\n.thread-context-trend > .thread-context-footnote {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 2px 12px;\n  margin-top: 0;\n  padding-left: 0;\n}\n.thread-context-key {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.thread-context-time-key {\n  display: inline-block;\n  flex: none;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n.thread-context-stat {\n  display: grid;\n  gap: 6px;\n}\n.thread-context-stat + .thread-context-stat {\n  padding-top: 10px;\n  border-top: 1px dashed var(--theme-border);\n}\n.thread-context-stat .thread-context-footnote {\n  margin-top: 0;\n  padding-left: 0;\n}\n.thread-context-bar.is-tall {\n  height: 12px;\n  gap: var(--context-gap);\n  border-radius: 4px;\n  background: transparent;\n}\n.thread-context-bar.is-tall .thread-context-segment {\n  border-radius: 2px;\n}\n.thread-context-bar.is-tall .thread-context-segment:first-child {\n  border-radius: 4px 2px 2px 4px;\n}\n.thread-context-bar.is-tall .thread-context-segment:last-child {\n  border-radius: 2px 4px 4px 2px;\n}\n.thread-context-surface.is-sheet .thread-context-tabs {\n  padding: 8px 16px 2px;\n}\n.thread-context-surface.is-sheet .thread-context-switch {\n  display: flex;\n}\n.thread-context-surface.is-sheet .thread-context-switch > button {\n  flex: 1;\n  min-height: 36px;\n  font-size: 13px;\n}\n.thread-context-surface.is-sheet .thread-context-rows.is-compact .thread-context-row {\n  min-height: 30px;\n}\n.thread-ui-shell.thread-context-sheet-layer {\n  position: fixed;\n  inset: 0;\n  top: auto;\n  bottom: var(--sheet-bottom, 0px);\n  height: var(--sheet-height, 100dvh);\n  z-index: 95;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  align-items: stretch;\n  background: transparent;\n}\n.thread-context-sheet-layer[popover] {\n  width: 100%;\n  max-width: none;\n  max-height: none;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  overflow: visible;\n}\n.thread-context-scrim {\n  position: absolute;\n  inset: 0;\n  background: var(--overlay-scrim, rgb(0 0 0 / 0.45));\n  backdrop-filter: blur(4px);\n}\n.thread-context-surface.is-sheet {\n  position: relative;\n  z-index: 1;\n  width: 100%;\n  max-height: calc(var(--sheet-height, 100dvh) - 3rem);\n  overflow: hidden;\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  border-bottom: 0;\n  border-radius: 16px 16px 0 0;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n}\n.thread-context-surface.is-sheet .thread-context-panel {\n  max-height: min(86dvh, 44rem);\n  font-size: 13px;\n  line-height: 18px;\n}\n.thread-context-surface.is-sheet .thread-context-header {\n  padding: 14px 16px 2px;\n}\n.thread-context-surface.is-sheet .thread-context-body {\n  padding: 4px 16px 12px;\n}\n.thread-context-surface.is-sheet .thread-context-row {\n  min-height: 44px;\n}\n.thread-context-surface.is-sheet .thread-context-item {\n  min-height: 36px;\n}\n.thread-context-surface.is-sheet .thread-context-link {\n  min-height: 40px;\n}\n.thread-context-surface.is-sheet .thread-context-footer {\n  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));\n}\n.thread-context-surface.is-sheet .thread-context-action {\n  flex: 1;\n  min-height: 44px;\n  font-size: 13px;\n}\n@media (prefers-reduced-motion: reduce) {\n  .thread-context-segment,\n  .thread-context-chevron {\n    transition: none;\n  }\n}\n');
 
 // src/styles/composer-model-picker.css
-styleInject('@property --effort-color { syntax: "<color>"; inherits: true; initial-value: #56b987; }\n.thread-ui-shell .composer-model-menu[data-composer-menu-surface] {\n  --composer-menu-surface-bg: var(--theme-panel);\n}\n.thread-ui-shell .model-picker-surface.thread-composer-menu-surface {\n  --composer-menu-surface-bg: var(--theme-panel);\n  width: min(23rem, calc(100vw - 1rem));\n  padding: 0;\n  overflow: hidden;\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  border-radius: 12px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: var(--theme-shadow, 0 12px 32px rgb(0 0 0 / 0.22));\n}\n.thread-ui-shell .model-picker-surface.thread-composer-menu-surface[data-rail] {\n  width: min(27rem, calc(100vw - 1rem));\n}\n.model-picker {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n  max-height: inherit;\n  font-size: 12px;\n  line-height: 16px;\n}\n.model-picker-main {\n  display: flex;\n  flex: 1 1 auto;\n  min-height: 0;\n}\n.model-picker-rail {\n  display: flex;\n  flex: none;\n  flex-direction: column;\n  gap: 4px;\n  width: 46px;\n  padding: 6px 5px;\n  overflow-y: auto;\n  scrollbar-width: none;\n  border-right: 1px solid var(--theme-border);\n  background: color-mix(in oklab, var(--theme-fg) 3.5%, transparent);\n}\n.model-picker-rail::-webkit-scrollbar {\n  display: none;\n}\n.model-picker-agent-tab {\n  position: relative;\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 36px;\n  height: 36px;\n  border-radius: 9px;\n  color: inherit;\n  cursor: pointer;\n}\n@media (hover: hover) {\n  .model-picker-agent-tab:hover {\n    background: var(--theme-hover);\n  }\n}\n.model-picker-agent-tab[aria-pressed=true] {\n  background: var(--theme-panel);\n  box-shadow: inset 0 0 0 1px var(--theme-border-strong, var(--theme-border));\n}\n.model-picker-agent-tab[aria-pressed=true]::before {\n  content: "";\n  position: absolute;\n  top: 9px;\n  bottom: 9px;\n  left: -5px;\n  width: 3px;\n  border-radius: 0 3px 3px 0;\n  background: var(--theme-accent-solid);\n}\n.model-picker-agent-tab .thread-map-agent {\n  width: 22px;\n  height: 22px;\n  border-radius: 6px;\n  font-size: 9.5px;\n}\n.model-picker-agent-tab[data-current]::after {\n  content: "";\n  position: absolute;\n  right: 2px;\n  bottom: 2px;\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n  box-shadow: 0 0 0 2px var(--theme-panel);\n}\n.model-picker-agent-protocol {\n  position: absolute;\n  left: 1px;\n  bottom: 1px;\n  padding: 0 2px;\n  border-radius: 3px;\n  background: var(--theme-panel);\n  box-shadow: inset 0 0 0 1px var(--theme-border);\n  color: var(--theme-fg-muted);\n  font-size: 7px;\n  font-weight: 700;\n  line-height: 9px;\n  letter-spacing: 0.02em;\n  pointer-events: none;\n}\n.model-picker-agent-tab:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-column {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n.model-picker-bar {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n  margin: 8px 8px 2px;\n}\n.model-picker-search-box {\n  display: flex;\n  flex: 1 1 auto;\n  min-width: 0;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n  cursor: text;\n}\n.model-picker-search-box:has(input:focus) {\n  border-color: var(--theme-accent-border, var(--theme-accent-solid));\n}\n.model-picker-search-box > svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-ui-shell .model-picker .model-picker-search {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  box-shadow: none;\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 12px;\n}\n.model-picker-search::-webkit-search-cancel-button {\n  cursor: pointer;\n}\n.model-picker-settings {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 30px;\n  height: 30px;\n  border-radius: 8px;\n  color: var(--theme-fg-muted);\n  cursor: pointer;\n}\n.model-picker-settings > svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .model-picker-settings:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.model-picker-settings:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-list {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  max-height: 16rem;\n  overflow-x: hidden;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 0 4px 6px;\n}\n.model-picker-surface[data-rail] .model-picker-list {\n  height: 16rem;\n}\n.model-picker-head,\n.model-picker-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 14px;\n  align-items: center;\n  column-gap: 8px;\n}\n.model-picker-column[data-facts] :is(.model-picker-head, .model-picker-row) {\n  grid-template-columns: minmax(0, 1fr) 3.2rem 5.6rem 14px;\n}\n.model-picker-head {\n  flex: none;\n  min-height: 22px;\n  margin: 0 4px;\n  padding: 4px calc(8px + var(--model-picker-gutter, 0px)) 2px 8px;\n  border-bottom: 1px solid color-mix(in oklab, var(--theme-border) 60%, transparent);\n  color: var(--theme-fg-muted);\n  font-size: 10.5px;\n  line-height: 14px;\n}\n.model-picker-head-agent {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.model-picker-head-agent .thread-map-agent {\n  width: 14px;\n  height: 14px;\n  border-radius: 4px;\n  font-size: 7px;\n}\n.model-picker-head-name {\n  overflow: hidden;\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-weight: 600;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-head-tag {\n  flex: none;\n  white-space: nowrap;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: var(--theme-accent-soft, color-mix(in oklab, var(--theme-accent-solid) 14%, transparent));\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-size: 10px;\n  line-height: 15px;\n}\n.model-picker-group + .model-picker-group {\n  margin-top: 4px;\n}\n.model-picker-group-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 8px 2px;\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 14px;\n}\n.model-picker-group-head .thread-map-agent {\n  width: 14px;\n  height: 14px;\n  border-radius: 4px;\n  font-size: 7px;\n}\n.model-picker-row {\n  width: 100%;\n  min-height: 30px;\n  padding: 5px 8px;\n  border-radius: 7px;\n  color: var(--theme-fg);\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n@media (hover: hover) {\n  .model-picker-row:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.model-picker-row:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-row[aria-checked=true] {\n  background: var(--theme-accent-soft, var(--theme-hover));\n}\n.model-picker-row[data-pending] {\n  box-shadow: inset 0 0 0 1.5px var(--theme-accent-border, var(--theme-accent-solid));\n}\n.model-picker-row:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.model-picker-older .model-picker-row-name {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-older svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n  transition: transform 140ms ease;\n}\n.model-picker-older[aria-expanded=true] svg {\n  transform: rotate(90deg);\n}\n@media (prefers-reduced-motion: reduce) {\n  .model-picker-older svg {\n    transition: none;\n  }\n}\n.model-picker-row-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-fact {\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-head .model-picker-fact {\n  font-size: 10.5px;\n}\n.model-picker-row-mark {\n  display: grid;\n  place-items: center;\n  width: 14px;\n  height: 14px;\n  color: var(--theme-accent-solid);\n}\n.model-picker-row-mark > svg {\n  width: 14px;\n  height: 14px;\n  stroke-width: 2.5;\n}\n.model-picker-status {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  margin: 0;\n  padding: 10px 8px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-preview-head {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 6px 4px;\n}\n.model-picker-preview-head .model-picker-head-name {\n  flex: 1;\n  min-width: 0;\n  font-size: 12px;\n}\n.model-picker-back,\n.thread-ui-shell .model-picker .model-picker-copy {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  border-radius: 7px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-back > svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .model-picker-back:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.model-picker-preview {\n  flex: 1 1 auto;\n  min-height: 0;\n  height: 18rem;\n  margin: 0 8px 8px;\n  padding: 8px;\n  overflow: auto;\n  overscroll-behavior: contain;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-bg);\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-family: var(--theme-mono, ui-monospace, SFMono-Regular, Menlo, monospace);\n  font-size: 11px;\n  line-height: 15px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.model-picker-foot {\n  flex: none;\n  padding: 0 6px 6px;\n  border-top: 1px solid var(--theme-border);\n}\n.model-picker-effort {\n  --effort-accent: var(--effort-color, var(--theme-accent-solid));\n  --thumb: 14px;\n  --effort-track-height: 3px;\n  --effort-track-bg: color-mix(in oklab, var(--theme-fg) 14%, transparent);\n  --effort-track-shadow: none;\n  --effort-fill: var(--effort-scale, var(--effort-accent));\n  --effort-tick-width: 3px;\n  --effort-tick-height: 3px;\n  --effort-tick-radius: 50%;\n  --effort-tick-bg: color-mix(in oklab, var(--theme-fg) 32%, transparent);\n  --effort-tick-on-bg: color-mix(in oklab, var(--theme-panel) 75%, transparent);\n  --effort-thumb-bg: var(--theme-panel);\n  --effort-thumb-ring: var(--effort-accent);\n  --effort-thumb-radius: 50%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 32px;\n  padding: 2px 4px;\n}\n.model-picker-effort-label {\n  flex: none;\n  min-width: 7.4rem;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  white-space: nowrap;\n}\n.model-picker-effort-value {\n  color: var(--effort-accent);\n  font-weight: 600;\n  transition: color 140ms ease;\n}\n:root[data-theme-effective=light] .model-picker-effort {\n  --effort-accent: color-mix(in oklab, var(--effort-color, var(--theme-accent-solid)) 82%, black);\n}\n:root[data-theme-effective=light] .model-picker-effort-value {\n  color: color-mix(in oklab, var(--effort-color, var(--theme-fg)) 68%, black);\n}\n.model-picker-effort-slider {\n  position: relative;\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  min-width: 0;\n  height: 28px;\n  touch-action: none;\n  user-select: none;\n  cursor: pointer;\n}\n.model-picker-effort-slider[data-disabled] {\n  cursor: default;\n  opacity: 0.5;\n}\n.model-picker-effort-track {\n  position: relative;\n  flex: 1 1 auto;\n  height: var(--effort-track-height);\n  margin: 0 calc(var(--thumb) / 2);\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--effort-track-bg);\n  box-shadow: var(--effort-track-shadow);\n}\n.model-picker-effort-range {\n  position: absolute;\n  height: 100%;\n  border-radius: inherit;\n  background: var(--effort-fill);\n  transition: right 140ms ease;\n}\n.model-picker-effort-ticks {\n  position: absolute;\n  top: 50%;\n  right: calc(var(--thumb) / 2);\n  left: calc(var(--thumb) / 2);\n  height: 0;\n  pointer-events: none;\n}\n.model-picker-effort-ticks > i {\n  position: absolute;\n  width: var(--effort-tick-width);\n  height: var(--effort-tick-height);\n  margin: calc(var(--effort-tick-height) / -2) 0 0 calc(var(--effort-tick-width) / -2);\n  border-radius: var(--effort-tick-radius);\n  background: var(--effort-tick-bg);\n}\n.model-picker-effort-ticks > i[data-on] {\n  background: var(--effort-tick-on-bg);\n}\n.model-picker-effort-blocks {\n  display: none;\n}\n.model-picker-effort-slider > span:has(> .model-picker-effort-thumb) {\n  transition: left 140ms ease;\n}\n.model-picker-effort-thumb {\n  position: relative;\n  display: block;\n  width: var(--thumb);\n  height: var(--thumb);\n  border-radius: var(--effort-thumb-radius);\n  background: var(--effort-thumb-bg);\n  box-shadow: 0 0 0 2px var(--effort-thumb-ring), 0 1px 3px rgb(0 0 0 / 22%);\n  outline: none;\n  transition: box-shadow 120ms ease, transform 120ms ease;\n}\n.model-picker-effort-thumb::before {\n  content: "";\n  position: absolute;\n  inset: calc((var(--thumb) - 44px) / 2);\n}\n.model-picker-effort-thumb:focus-visible {\n  box-shadow: 0 0 0 2px var(--effort-thumb-ring), 0 0 0 5px color-mix(in srgb, var(--effort-accent) 30%, transparent);\n}\n.model-picker-effort-slider:active .model-picker-effort-thumb {\n  transform: scale(1.12);\n}\n@media (prefers-reduced-motion: reduce) {\n  .model-picker-effort-range,\n  .model-picker-effort-slider > span:has(> .model-picker-effort-thumb),\n  .model-picker-effort-thumb {\n    transition: none;\n  }\n}\n.model-picker-note {\n  display: grid;\n  gap: 3px;\n  padding: 8px 4px 4px;\n}\n.model-picker-note p {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 2px 8px;\n  margin: 0;\n}\n.model-picker-note-line {\n  color: var(--theme-fg);\n}\n.model-picker-note-muted {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.model-picker-note-error {\n  color: var(--theme-fg);\n}\n.model-picker-link {\n  padding: 0;\n  border-radius: 4px;\n  color: var(--theme-accent-solid);\n  font: inherit;\n  font-weight: 600;\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  cursor: pointer;\n}\n:root[data-theme-effective=light] .model-picker-link {\n  color: color-mix(in oklab, var(--theme-accent-solid) 78%, black);\n}\n.model-picker-link:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 2px;\n}\n.model-picker-stop {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 32px;\n  margin-top: 4px;\n  padding: 6px 12px;\n  border-radius: 8px;\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg, #fff);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.model-picker-stop:disabled {\n  cursor: progress;\n  opacity: 0.7;\n}\n.model-picker-stop:focus-visible {\n  outline: 2px solid var(--theme-fg);\n  outline-offset: 2px;\n}\n.model-picker-stop > svg {\n  width: 14px;\n  height: 14px;\n}\n.model-picker-stop-target {\n  overflow: hidden;\n  font-weight: 400;\n  opacity: 0.85;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-applies {\n  padding: 2px 4px;\n}\n.thread-context-surface.is-sheet.model-picker-sheet .model-picker {\n  height: min(80dvh, calc(var(--sheet-height, 100dvh) - 3rem));\n  max-height: min(80dvh, calc(var(--sheet-height, 100dvh) - 3rem));\n  font-size: 13px;\n  line-height: 18px;\n}\n.model-picker[data-phone] {\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n.model-picker[data-phone] .model-picker-main {\n  flex: 1 0 17rem;\n}\n.model-picker[data-phone] .model-picker-sheet-head {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  background: var(--theme-panel);\n}\n.model-picker-sheet-head {\n  display: flex;\n  flex: none;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 10px 12px 4px 16px;\n}\n.model-picker-sheet-title {\n  margin: 0;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 20px;\n}\n.model-picker-close {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: 8px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-close > svg {\n  width: 18px;\n  height: 18px;\n}\n.model-picker-close:active {\n  background: var(--theme-hover);\n}\n.model-picker[data-phone] .model-picker-rail {\n  width: 54px;\n  padding: 6px 5px;\n}\n.model-picker[data-phone] .model-picker-agent-tab {\n  width: 44px;\n  height: 44px;\n}\n.model-picker[data-phone] .model-picker-agent-tab[aria-pressed=true]::before {\n  left: -5px;\n}\n.model-picker[data-phone] .model-picker-agent-tab .thread-map-agent {\n  width: 26px;\n  height: 26px;\n  font-size: 11px;\n}\n.model-picker[data-phone] .model-picker-search-box {\n  height: 40px;\n}\n.model-picker[data-phone] .model-picker-settings {\n  width: 40px;\n  height: 40px;\n}\n.model-picker[data-phone] .model-picker-effort {\n  min-height: 44px;\n  padding: 4px 2px;\n}\n.model-picker[data-phone] .model-picker-effort-slider {\n  height: 44px;\n}\n.model-picker[data-phone] .model-picker-effort-label {\n  font-size: 12px;\n}\n.thread-ui-shell .model-picker[data-phone] .model-picker-search {\n  font-size: 16px;\n}\n.model-picker[data-phone] .model-picker-list {\n  height: auto;\n  max-height: none;\n  min-height: 12rem;\n}\n.model-picker[data-phone] .model-picker-row {\n  min-height: 44px;\n  font-size: 13px;\n}\n.model-picker[data-phone] .model-picker-column[data-facts] :is(.model-picker-head, .model-picker-row) {\n  grid-template-columns: minmax(0, 1fr) 3.1rem 5.5rem 14px;\n}\n.model-picker[data-phone] .model-picker-foot {\n  padding: 0 10px calc(8px + env(safe-area-inset-bottom));\n}\n.model-picker[data-phone] .model-picker-stop {\n  min-height: 44px;\n  width: 100%;\n  font-size: 13px;\n}\n.model-picker[data-phone] .model-picker-link {\n  min-height: 32px;\n}\n.model-picker[data-phone] .model-picker-back,\n.thread-ui-shell .model-picker[data-phone] .model-picker-copy {\n  width: 40px;\n  height: 40px;\n}\n.model-picker[data-phone] .model-picker-preview {\n  height: auto;\n  min-height: 14rem;\n}\n.model-picker-permission {\n  padding-top: 6px;\n  border-top: 1px solid var(--theme-border);\n}\n.model-picker-permission h4 {\n  margin: 0;\n  padding: 2px 2px 4px;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 16px;\n}\n.model-picker-permission .composer-permission-option {\n  padding: 6px 8px;\n  color: var(--theme-fg);\n  background: transparent;\n}\n.model-picker-permission .composer-permission-option[aria-checked=true] {\n  background: var(--theme-accent-soft, var(--theme-hover));\n}\n.model-picker-permission .composer-permission-option:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-permission .composer-permission-option:disabled {\n  opacity: 0.55;\n}\n.composer-fork-agents {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 4px 8px;\n}\n.composer-fork-agents-label {\n  margin-right: 2px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.composer-fork-agent {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-height: 28px;\n  padding: 3px 9px 3px 5px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  color: var(--theme-fg);\n  font-size: 12px;\n  cursor: pointer;\n}\n.composer-fork-agent .thread-map-agent {\n  width: 18px;\n  height: 18px;\n  border-radius: 5px;\n  font-size: 8px;\n}\n.composer-fork-agent[aria-checked=true] {\n  border-color: var(--theme-accent-border, var(--theme-accent-solid));\n  background: var(--theme-accent-soft, var(--theme-hover));\n}\n.composer-fork-agent:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.composer-fork-agent:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n@media (pointer: coarse) {\n  .composer-fork-agent {\n    min-height: 40px;\n    padding-right: 12px;\n  }\n}\n');
+styleInject('@property --effort-color { syntax: "<color>"; inherits: true; initial-value: #56b987; }\n.thread-ui-shell .composer-model-menu[data-composer-menu-surface] {\n  --composer-menu-surface-bg: var(--theme-panel);\n}\n.thread-ui-shell .model-picker-surface.thread-composer-menu-surface {\n  --composer-menu-surface-bg: var(--theme-panel);\n  width: min(23rem, calc(100vw - 1rem));\n  padding: 0;\n  overflow: hidden;\n  border: 1px solid var(--theme-border-strong, var(--theme-border));\n  border-radius: 12px;\n  background: var(--theme-panel);\n  color: var(--theme-fg);\n  box-shadow: var(--theme-shadow, 0 12px 32px rgb(0 0 0 / 0.22));\n}\n.thread-ui-shell .model-picker-surface.thread-composer-menu-surface[data-rail] {\n  width: min(27rem, calc(100vw - 1rem));\n}\n.model-picker {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n  max-height: inherit;\n  font-size: 12px;\n  line-height: 16px;\n}\n.model-picker-main {\n  display: flex;\n  flex: 1 1 auto;\n  min-height: 0;\n}\n.model-picker-rail {\n  box-sizing: border-box;\n  contain: size;\n  min-width: 0;\n  overflow-x: hidden;\n  overscroll-behavior: contain;\n  touch-action: pan-y;\n  display: flex;\n  flex: none;\n  flex-direction: column;\n  gap: 4px;\n  width: 46px;\n  padding: 6px 5px;\n  overflow-y: auto;\n  scrollbar-width: none;\n  border-right: 1px solid var(--theme-border);\n  background: color-mix(in oklab, var(--theme-fg) 3.5%, transparent);\n}\n.model-picker-rail::-webkit-scrollbar {\n  display: none;\n}\n.model-picker-agent-tab {\n  box-sizing: border-box;\n  min-width: 0;\n  max-width: 100%;\n  padding: 0;\n  position: relative;\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 36px;\n  height: 36px;\n  border-radius: 9px;\n  color: inherit;\n  cursor: pointer;\n}\n@media (hover: hover) {\n  .model-picker-agent-tab:hover {\n    background: var(--theme-hover);\n  }\n}\n.model-picker-agent-tab[aria-pressed=true] {\n  background: var(--theme-panel);\n  box-shadow: inset 0 0 0 1px var(--theme-border-strong, var(--theme-border));\n}\n.model-picker-agent-tab[aria-pressed=true]::before {\n  content: "";\n  position: absolute;\n  top: 9px;\n  bottom: 9px;\n  left: -5px;\n  width: 3px;\n  border-radius: 0 3px 3px 0;\n  background: var(--theme-accent-solid);\n}\n.model-picker-agent-tab .thread-map-agent {\n  width: 22px;\n  height: 22px;\n  border-radius: 6px;\n  font-size: 9.5px;\n}\n.model-picker-agent-tab[data-current]::after {\n  content: "";\n  position: absolute;\n  right: 2px;\n  bottom: 2px;\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--theme-accent-solid);\n  box-shadow: 0 0 0 2px var(--theme-panel);\n}\n.model-picker-agent-protocol {\n  position: absolute;\n  left: 1px;\n  bottom: 1px;\n  padding: 0 2px;\n  border-radius: 3px;\n  background: var(--theme-panel);\n  box-shadow: inset 0 0 0 1px var(--theme-border);\n  color: var(--theme-fg-muted);\n  font-size: 7px;\n  font-weight: 700;\n  line-height: 9px;\n  letter-spacing: 0.02em;\n  pointer-events: none;\n}\n.model-picker-agent-tab:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-rail.model-picker-sources {\n  width: 78px;\n}\n.model-picker .model-picker-sources .model-picker-agent-tab {\n  width: 100%;\n  grid-template-columns: minmax(0, 1fr);\n  padding: 2px 4px;\n}\n.model-picker-sources .model-picker-agent-tab > span {\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  max-width: 100%;\n  overflow-wrap: anywhere;\n  font-size: 11px;\n  font-weight: 550;\n  line-height: 14px;\n  text-align: center;\n}\n.model-picker-sources .model-picker-agent-tab[aria-pressed=true] {\n  color: var(--theme-accent-strong);\n}\n.model-picker-column {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n.model-picker-bar {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n  margin: 8px 8px 2px;\n}\n.model-picker-search-box {\n  display: flex;\n  flex: 1 1 auto;\n  min-width: 0;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 8px;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-panel);\n  color: var(--theme-fg-muted);\n  cursor: text;\n}\n.model-picker-search-box:has(input:focus) {\n  border-color: var(--theme-accent-border, var(--theme-accent-solid));\n}\n.model-picker-search-box > svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n}\n.thread-ui-shell .model-picker .model-picker-search {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  box-shadow: none;\n  color: var(--theme-fg);\n  font: inherit;\n  font-size: 12px;\n}\n.model-picker-search::-webkit-search-cancel-button {\n  cursor: pointer;\n}\n.model-picker-settings {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 30px;\n  height: 30px;\n  border-radius: 8px;\n  color: var(--theme-fg-muted);\n  cursor: pointer;\n}\n.model-picker-settings > svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .model-picker-settings:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.model-picker-settings:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-list {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  max-height: 16rem;\n  overflow-x: hidden;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 0 4px 6px;\n}\n.model-picker-surface[data-rail] .model-picker-list {\n  height: 16rem;\n}\n.model-picker-head,\n.model-picker-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 14px;\n  align-items: center;\n  column-gap: 8px;\n}\n.model-picker-column[data-facts] :is(.model-picker-head, .model-picker-row) {\n  grid-template-columns: minmax(0, 1fr) 3.2rem 5.6rem 14px;\n}\n.model-picker-head {\n  flex: none;\n  min-height: 22px;\n  margin: 0 4px;\n  padding: 4px calc(8px + var(--model-picker-gutter, 0px)) 2px 8px;\n  border-bottom: 1px solid color-mix(in oklab, var(--theme-border) 60%, transparent);\n  color: var(--theme-fg-muted);\n  font-size: 10.5px;\n  line-height: 14px;\n}\n.model-picker-head-agent {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.model-picker-head-agent .thread-map-agent {\n  width: 14px;\n  height: 14px;\n  border-radius: 4px;\n  font-size: 7px;\n}\n.model-picker-head-name {\n  overflow: hidden;\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-weight: 600;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-head-tag {\n  flex: none;\n  white-space: nowrap;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: var(--theme-accent-soft, color-mix(in oklab, var(--theme-accent-solid) 14%, transparent));\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-size: 10px;\n  line-height: 15px;\n}\n.model-picker-group + .model-picker-group {\n  margin-top: 4px;\n}\n.model-picker-group-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 8px 2px;\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 14px;\n}\n.model-picker-group-head .thread-map-agent {\n  width: 14px;\n  height: 14px;\n  border-radius: 4px;\n  font-size: 7px;\n}\n.model-picker-row {\n  width: 100%;\n  min-height: 30px;\n  padding: 5px 8px;\n  border-radius: 7px;\n  color: var(--theme-fg);\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n@media (hover: hover) {\n  .model-picker-row:hover:not(:disabled) {\n    background: var(--theme-hover);\n  }\n}\n.model-picker-row:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-row[aria-checked=true] {\n  background: var(--theme-accent-soft, var(--theme-hover));\n}\n.model-picker-row[data-pending] {\n  box-shadow: inset 0 0 0 1.5px var(--theme-accent-border, var(--theme-accent-solid));\n}\n.model-picker-row:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.model-picker-older .model-picker-row-name {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-older svg {\n  flex: none;\n  width: 13px;\n  height: 13px;\n  transition: transform 140ms ease;\n}\n.model-picker-older[aria-expanded=true] svg {\n  transform: rotate(90deg);\n}\n@media (prefers-reduced-motion: reduce) {\n  .model-picker-older svg {\n    transition: none;\n  }\n}\n.model-picker-row-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-fact {\n  overflow: hidden;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-head .model-picker-fact {\n  font-size: 10.5px;\n}\n.model-picker-row-mark {\n  display: grid;\n  place-items: center;\n  width: 14px;\n  height: 14px;\n  color: var(--theme-accent-solid);\n}\n.model-picker-row-mark > svg {\n  width: 14px;\n  height: 14px;\n  stroke-width: 2.5;\n}\n.model-picker-status {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  margin: 0;\n  padding: 10px 8px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-preview-head {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 6px 4px;\n}\n.model-picker-preview-head .model-picker-head-name {\n  flex: 1;\n  min-width: 0;\n  font-size: 12px;\n}\n.model-picker-back,\n.thread-ui-shell .model-picker .model-picker-copy {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  border-radius: 7px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-back > svg {\n  width: 15px;\n  height: 15px;\n}\n@media (hover: hover) {\n  .model-picker-back:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.model-picker-preview {\n  flex: 1 1 auto;\n  min-height: 0;\n  height: 18rem;\n  margin: 0 8px 8px;\n  padding: 8px;\n  overflow: auto;\n  overscroll-behavior: contain;\n  border: 1px solid var(--theme-border);\n  border-radius: 8px;\n  background: var(--theme-bg);\n  color: var(--theme-fg-soft, var(--theme-fg));\n  font-family: var(--theme-mono, ui-monospace, SFMono-Regular, Menlo, monospace);\n  font-size: 11px;\n  line-height: 15px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.model-picker-foot {\n  flex: none;\n  padding: 0 6px 6px;\n  border-top: 1px solid var(--theme-border);\n}\n.model-picker-effort {\n  --effort-accent: var(--effort-color, var(--theme-accent-solid));\n  --thumb: 14px;\n  --effort-track-height: 3px;\n  --effort-track-bg: color-mix(in oklab, var(--theme-fg) 14%, transparent);\n  --effort-track-shadow: none;\n  --effort-fill: var(--effort-scale, var(--effort-accent));\n  --effort-tick-width: 3px;\n  --effort-tick-height: 3px;\n  --effort-tick-radius: 50%;\n  --effort-tick-bg: color-mix(in oklab, var(--theme-fg) 32%, transparent);\n  --effort-tick-on-bg: color-mix(in oklab, var(--theme-panel) 75%, transparent);\n  --effort-thumb-bg: var(--theme-panel);\n  --effort-thumb-ring: var(--effort-accent);\n  --effort-thumb-radius: 50%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 32px;\n  padding: 2px 4px;\n}\n.model-picker-effort-label {\n  flex: none;\n  min-width: 7.4rem;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n  white-space: nowrap;\n}\n.model-picker-effort-value {\n  color: var(--effort-accent);\n  font-weight: 600;\n  transition: color 140ms ease;\n}\n:root[data-theme-effective=light] .model-picker-effort {\n  --effort-accent: color-mix(in oklab, var(--effort-color, var(--theme-accent-solid)) 82%, black);\n}\n:root[data-theme-effective=light] .model-picker-effort-value {\n  color: color-mix(in oklab, var(--effort-color, var(--theme-fg)) 68%, black);\n}\n.model-picker-effort-slider {\n  position: relative;\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  min-width: 0;\n  height: 28px;\n  touch-action: none;\n  user-select: none;\n  cursor: pointer;\n}\n.model-picker-effort-slider[data-disabled] {\n  cursor: default;\n  opacity: 0.5;\n}\n.model-picker-effort-track {\n  position: relative;\n  flex: 1 1 auto;\n  height: var(--effort-track-height);\n  margin: 0 calc(var(--thumb) / 2);\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--effort-track-bg);\n  box-shadow: var(--effort-track-shadow);\n}\n.model-picker-effort-range {\n  position: absolute;\n  height: 100%;\n  border-radius: inherit;\n  background: var(--effort-fill);\n  transition: right 140ms ease;\n}\n.model-picker-effort-ticks {\n  position: absolute;\n  top: 50%;\n  right: calc(var(--thumb) / 2);\n  left: calc(var(--thumb) / 2);\n  height: 0;\n  pointer-events: none;\n}\n.model-picker-effort-ticks > i {\n  position: absolute;\n  width: var(--effort-tick-width);\n  height: var(--effort-tick-height);\n  margin: calc(var(--effort-tick-height) / -2) 0 0 calc(var(--effort-tick-width) / -2);\n  border-radius: var(--effort-tick-radius);\n  background: var(--effort-tick-bg);\n}\n.model-picker-effort-ticks > i[data-on] {\n  background: var(--effort-tick-on-bg);\n}\n.model-picker-effort-blocks {\n  display: none;\n}\n.model-picker-effort-slider > span:has(> .model-picker-effort-thumb) {\n  transition: left 140ms ease;\n}\n.model-picker-effort-thumb {\n  position: relative;\n  display: block;\n  width: var(--thumb);\n  height: var(--thumb);\n  border-radius: var(--effort-thumb-radius);\n  background: var(--effort-thumb-bg);\n  box-shadow: 0 0 0 2px var(--effort-thumb-ring), 0 1px 3px rgb(0 0 0 / 22%);\n  outline: none;\n  transition: box-shadow 120ms ease, transform 120ms ease;\n}\n.model-picker-effort-thumb::before {\n  content: "";\n  position: absolute;\n  inset: calc((var(--thumb) - 44px) / 2);\n}\n.model-picker-effort-thumb:focus-visible {\n  box-shadow: 0 0 0 2px var(--effort-thumb-ring), 0 0 0 5px color-mix(in srgb, var(--effort-accent) 30%, transparent);\n}\n.model-picker-effort-slider:active .model-picker-effort-thumb {\n  transform: scale(1.12);\n}\n@media (prefers-reduced-motion: reduce) {\n  .model-picker-effort-range,\n  .model-picker-effort-slider > span:has(> .model-picker-effort-thumb),\n  .model-picker-effort-thumb {\n    transition: none;\n  }\n}\n.model-picker-note {\n  display: grid;\n  gap: 3px;\n  padding: 8px 4px 4px;\n}\n.model-picker-note p {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 2px 8px;\n  margin: 0;\n}\n.model-picker-note-line {\n  color: var(--theme-fg);\n}\n.model-picker-note-muted {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.model-picker-note-error {\n  color: var(--theme-fg);\n}\n.model-picker-link {\n  padding: 0;\n  border-radius: 4px;\n  color: var(--theme-accent-solid);\n  font: inherit;\n  font-weight: 600;\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  cursor: pointer;\n}\n:root[data-theme-effective=light] .model-picker-link {\n  color: color-mix(in oklab, var(--theme-accent-solid) 78%, black);\n}\n.model-picker-link:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 2px;\n}\n.model-picker-stop {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 32px;\n  margin-top: 4px;\n  padding: 6px 12px;\n  border-radius: 8px;\n  background: var(--theme-accent-solid);\n  color: var(--theme-accent-solid-fg, #fff);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.model-picker-stop:disabled {\n  cursor: progress;\n  opacity: 0.7;\n}\n.model-picker-stop:focus-visible {\n  outline: 2px solid var(--theme-fg);\n  outline-offset: 2px;\n}\n.model-picker-stop > svg {\n  width: 14px;\n  height: 14px;\n}\n.model-picker-stop-target {\n  overflow: hidden;\n  font-weight: 400;\n  opacity: 0.85;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.model-picker-applies {\n  padding: 2px 4px;\n}\n.thread-context-surface.is-sheet.model-picker-sheet .model-picker {\n  height: min(80dvh, calc(var(--sheet-height, 100dvh) - 3rem));\n  max-height: min(80dvh, calc(var(--sheet-height, 100dvh) - 3rem));\n  font-size: 13px;\n  line-height: 18px;\n}\n.model-picker[data-phone] {\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n.model-picker[data-phone] .model-picker-main {\n  flex: 1 0 17rem;\n}\n.model-picker[data-phone] .model-picker-sheet-head {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  background: var(--theme-panel);\n}\n.model-picker-sheet-head {\n  display: flex;\n  flex: none;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 10px 12px 4px 16px;\n}\n.model-picker-sheet-title {\n  margin: 0;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 20px;\n}\n.model-picker-close {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: 8px;\n  color: var(--theme-fg-muted);\n}\n.model-picker-close > svg {\n  width: 18px;\n  height: 18px;\n}\n.model-picker-close:active {\n  background: var(--theme-hover);\n}\n.model-picker[data-phone] .model-picker-rail {\n  width: 54px;\n  padding: 6px 5px;\n}\n.model-picker[data-phone] .model-picker-rail.model-picker-sources {\n  width: 76px;\n}\n.model-picker[data-phone] .model-picker-agent-tab {\n  width: 100%;\n  height: 44px;\n}\n.model-picker[data-phone] .model-picker-agent-tab[aria-pressed=true]::before {\n  left: -5px;\n}\n.model-picker[data-phone] .model-picker-agent-tab .thread-map-agent {\n  width: 26px;\n  height: 26px;\n  font-size: 11px;\n}\n.model-picker[data-phone] .model-picker-search-box {\n  height: 40px;\n}\n.model-picker[data-phone] .model-picker-settings {\n  width: 40px;\n  height: 40px;\n}\n.model-picker[data-phone] .model-picker-effort {\n  min-height: 44px;\n  padding: 4px 2px;\n}\n.model-picker[data-phone] .model-picker-effort-slider {\n  height: 44px;\n}\n.model-picker[data-phone] .model-picker-effort-label {\n  font-size: 12px;\n}\n.thread-ui-shell .model-picker[data-phone] .model-picker-search {\n  font-size: 16px;\n}\n.model-picker[data-phone] .model-picker-list {\n  height: auto;\n  max-height: none;\n  min-height: 12rem;\n}\n.model-picker[data-phone] .model-picker-row {\n  min-height: 44px;\n  font-size: 13px;\n}\n.model-picker[data-phone] .model-picker-column[data-facts] :is(.model-picker-head, .model-picker-row) {\n  grid-template-columns: minmax(0, 1fr) 3.1rem 5.5rem 14px;\n}\n.model-picker[data-phone] .model-picker-foot {\n  padding: 0 10px calc(8px + env(safe-area-inset-bottom));\n}\n.model-picker[data-phone] .model-picker-stop {\n  min-height: 44px;\n  width: 100%;\n  font-size: 13px;\n}\n.model-picker[data-phone] .model-picker-link {\n  min-height: 32px;\n}\n.model-picker[data-phone] .model-picker-back,\n.thread-ui-shell .model-picker[data-phone] .model-picker-copy {\n  width: 40px;\n  height: 40px;\n}\n.model-picker[data-phone] .model-picker-preview {\n  height: auto;\n  min-height: 14rem;\n}\n.model-picker-permission {\n  padding-top: 6px;\n  border-top: 1px solid var(--theme-border);\n}\n.model-picker-permission h4 {\n  margin: 0;\n  padding: 2px 2px 4px;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 16px;\n}\n.model-picker-permission .composer-permission-option {\n  padding: 6px 8px;\n  color: var(--theme-fg);\n  background: transparent;\n}\n.model-picker-permission .composer-permission-option[aria-checked=true] {\n  background: var(--theme-accent-soft, var(--theme-hover));\n}\n.model-picker-permission .composer-permission-option:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: -2px;\n}\n.model-picker-permission .composer-permission-option:disabled {\n  opacity: 0.55;\n}\n.composer-fork-agents {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 4px 8px;\n}\n.composer-fork-agents-label {\n  margin-right: 2px;\n  color: var(--theme-fg-muted);\n  font-size: 11px;\n}\n.composer-fork-agent {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-height: 28px;\n  padding: 3px 9px 3px 5px;\n  border: 1px solid var(--theme-border);\n  border-radius: 999px;\n  color: var(--theme-fg);\n  font-size: 12px;\n  cursor: pointer;\n}\n.composer-fork-agent .thread-map-agent {\n  width: 18px;\n  height: 18px;\n  border-radius: 5px;\n  font-size: 8px;\n}\n.composer-fork-agent[aria-checked=true] {\n  border-color: var(--theme-accent-border, var(--theme-accent-solid));\n  background: var(--theme-accent-soft, var(--theme-hover));\n}\n.composer-fork-agent:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.composer-fork-agent:focus-visible {\n  outline: 2px solid var(--theme-accent-solid);\n  outline-offset: 1px;\n}\n@media (pointer: coarse) {\n  .composer-fork-agent {\n    min-height: 40px;\n    padding-right: 12px;\n  }\n}\n');
 
 // src/styles/mermaid-diagrams.css
 styleInject(".thread-graph-message-markdown .thread-graph-mermaid {\n  min-width: 0;\n  max-width: 100%;\n  margin: 1rem 0;\n  overflow: hidden;\n  border: 1px solid var(--theme-border);\n  border-radius: 14px;\n  background: var(--theme-panel);\n  white-space: normal;\n}\n.thread-graph-mermaid-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 6px 10px 6px 14px;\n  border-bottom: 1px solid var(--theme-border);\n  color: var(--theme-fg-muted);\n  font: 500 11px/1.4 system-ui, sans-serif;\n}\n.thread-graph-mermaid-label,\n.thread-graph-mermaid-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.thread-graph-mermaid-actions {\n  gap: 2px;\n}\n.thread-graph-mermaid-actions button {\n  display: grid;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n.thread-graph-mermaid-actions button:active,\n.thread-graph-mermaid-actions button[aria-pressed=true] {\n  background: var(--theme-hover);\n  color: var(--theme-fg);\n}\n@media (hover: hover) {\n  .thread-graph-mermaid-actions button:hover {\n    background: var(--theme-hover);\n    color: var(--theme-fg);\n  }\n}\n.thread-graph-mermaid-actions button:focus-visible {\n  outline: 2px solid var(--theme-accent);\n  outline-offset: 1px;\n}\n.thread-graph-mermaid-canvas {\n  padding: 20px 16px;\n  overflow: auto;\n}\n.thread-graph-mermaid-canvas > svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  max-height: min(600px, 60svh);\n  margin: auto;\n}\n.thread-graph-message-markdown .thread-graph-mermaid-source {\n  margin: 0;\n  padding: 16px;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  overflow: auto;\n  white-space: pre;\n  font-size: 12px;\n  line-height: 1.7;\n}\n.thread-graph-mermaid-error {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 0 16px 12px;\n  color: var(--theme-fg-muted);\n  font-size: 12px;\n}\n@media (max-width: 640px) {\n  .thread-graph-mermaid-canvas {\n    padding: 16px 8px;\n  }\n  .thread-graph-mermaid-actions button {\n    width: 36px;\n    height: 36px;\n  }\n}\n");
@@ -4528,7 +4528,8 @@ var EFFORT_LABELS = {
   high: "chat.effortLevel.high",
   xhigh: "chat.effortLevel.xhigh",
   max: "chat.effortLevel.max",
-  ultra: "chat.effortLevel.ultra"
+  ultra: "chat.effortLevel.ultra",
+  persistent: "chat.effortLevel.persistent"
 };
 function formatReasoningEffortLabel(value) {
   if (!value) {
@@ -4686,8 +4687,8 @@ function resolveModelSupportsImages(model, negotiatedImageCapable) {
   }
   return true;
 }
-var REASONING_EFFORT_ORDER = ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"];
-var REASONING_EFFORT_COLORS = ["#3d8bff", "#2f7cf6", "#0fb5c8", "#16b364", "#f5b000", "#ff7a1a", "#f43f7a", "#9b5cff"];
+var REASONING_EFFORT_ORDER = ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra", "persistent"];
+var REASONING_EFFORT_COLORS = ["#3d8bff", "#2f7cf6", "#0fb5c8", "#16b364", "#f5b000", "#ff7a1a", "#f43f7a", "#9b5cff", "#c345c9"];
 function reasoningEffortColor(effort, index = 0, count = 1) {
   const known3 = REASONING_EFFORT_ORDER.indexOf(effort ?? "");
   const at2 = known3 >= 0 ? known3 : Math.round(index / Math.max(1, count - 1) * (REASONING_EFFORT_COLORS.length - 1));
@@ -5271,7 +5272,7 @@ function displayModelName(raw) {
       return model;
     }
   }
-  return model.replace(/^pmroute-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}-(?=.)/i, "");
+  return model.replace(/^pm(?:route|thread)-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}-(?=.)/i, "");
 }
 function knownTurnModel(turn) {
   const model = turn.model && displayModelName(turn.model);
@@ -6041,6 +6042,7 @@ function serializePromptContent(root, normalizeNbsp = true) {
   return normalizeNbsp ? text.replace(/\u00a0/g, " ") : text;
 }
 function serializeEditorPrompt(editor) {
+  if (editor instanceof HTMLTextAreaElement) return editor.value;
   return serializePromptContent(editor);
 }
 function measureSelectionOffset(root, container, offset) {
@@ -6066,6 +6068,9 @@ function measureSelectionOffset(root, container, offset) {
   return serializePromptContent(prefix).length;
 }
 function snapshotEditorSelection(editor) {
+  if (editor instanceof HTMLTextAreaElement) {
+    return { start: editor.selectionStart, end: editor.selectionEnd };
+  }
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) {
     return null;
@@ -6114,6 +6119,10 @@ function resolveOffsetToDomPosition(root, targetOffset) {
   return visit(root) ?? { node: root, offset: root.childNodes.length };
 }
 function restoreEditorSelection(editor, selection) {
+  if (editor instanceof HTMLTextAreaElement) {
+    editor.setSelectionRange(selection.start, selection.end);
+    return;
+  }
   const startPosition = resolveOffsetToDomPosition(editor, selection.start);
   const endPosition = resolveOffsetToDomPosition(editor, selection.end);
   const range = document.createRange();
@@ -6124,6 +6133,15 @@ function restoreEditorSelection(editor, selection) {
   currentSelection?.addRange(range);
 }
 function removeEditorAttachment(editor, tile) {
+  if (editor instanceof HTMLTextAreaElement) {
+    const placeholder = tile.dataset.placeholder;
+    if (!placeholder || !editor.parentElement?.contains(tile)) return;
+    const offset = editor.value.indexOf(placeholder);
+    if (offset < 0) return;
+    editor.setRangeText("", offset, offset + placeholder.length, "start");
+    editor.focus({ preventScroll: true });
+    return;
+  }
   if (!editor.contains(tile)) return;
   const caret2 = document.createRange();
   caret2.setStartBefore(tile);
@@ -6187,6 +6205,14 @@ import {
   useRef as useRef4,
   useState as useState4
 } from "react";
+function measurementCopy(editor) {
+  if (!(editor instanceof HTMLTextAreaElement)) return editor.cloneNode(true);
+  const copy = document.createElement("div");
+  copy.className = editor.className;
+  copy.setAttribute("role", "textbox");
+  copy.textContent = editor.value + "\u200B";
+  return copy;
+}
 function promptExceedsCompactLine(editor, group, toolbar) {
   const text = serializeEditorPrompt(editor);
   if (!text.trim() && !editor.querySelector('[data-segment-type="attachment"]'))
@@ -6199,7 +6225,7 @@ function promptExceedsCompactLine(editor, group, toolbar) {
   const available = group.getBoundingClientRect().width - toolbar.getBoundingClientRect().width - (gap + padding) * scale;
   if (group.getBoundingClientRect().width <= 0) return false;
   const style = getComputedStyle(editor);
-  const measurement = editor.cloneNode(true);
+  const measurement = measurementCopy(editor);
   measurement.removeAttribute("role");
   measurement.removeAttribute("contenteditable");
   measurement.removeAttribute("id");
@@ -6245,7 +6271,7 @@ function openPromptLines(editor, group) {
   const padding = (Number.parseFloat(groupStyle.paddingLeft) || 0) + (Number.parseFloat(groupStyle.paddingRight) || 0);
   const width = (group.getBoundingClientRect().width - padding * groupScale) / scale;
   if (width <= 0) return 0;
-  const copy = editor.cloneNode(true);
+  const copy = measurementCopy(editor);
   copy.removeAttribute("contenteditable");
   copy.removeAttribute("id");
   copy.setAttribute("aria-hidden", "true");
@@ -6276,7 +6302,7 @@ function useCompactComposer(formRef, enabled) {
   useLayoutEffect3(() => {
     const form = formRef.current;
     const editor = form?.querySelector(
-      '[role="textbox"][contenteditable]'
+      '[role="textbox"]:is(textarea, [contenteditable])'
     );
     const group = form?.querySelector('[data-slot="input-group"]');
     const toolbar = form?.querySelector(
@@ -6304,12 +6330,19 @@ function useCompactComposer(formRef, enabled) {
       releaseEditPosition();
     };
     const onNavigation = (event) => {
-      if (!event.isComposing && /^(Arrow|Home|End|Page)/.test(event.key)) stopFollowing();
+      if (event instanceof KeyboardEvent && !event.isComposing && /^(Arrow|Home|End|Page)/.test(event.key)) stopFollowing();
     };
     const revealLastLine = () => {
       if (!followLastLine || !opened || document.activeElement !== editor) return;
       const bottom = editor.scrollHeight - editor.clientHeight;
       if (bottom <= 0 || bottom - editor.scrollTop <= 1) return;
+      if (editor instanceof HTMLTextAreaElement) {
+        const { selectionStart, selectionEnd, value } = editor;
+        if (selectionStart === selectionEnd && (selectionEnd === value.length || value.slice(selectionEnd) === " ")) {
+          editor.scrollTop = bottom;
+        }
+        return;
+      }
       const selection = window.getSelection();
       if (!selection?.isCollapsed || !selection.rangeCount || !editor.contains(selection.focusNode)) return;
       const caret2 = selection.getRangeAt(0);
@@ -6357,6 +6390,12 @@ function useCompactComposer(formRef, enabled) {
     };
     const measure = () => {
       if (!alive) return;
+      if (editor instanceof HTMLTextAreaElement && !CSS.supports("field-sizing", "content")) {
+        const top = editor.scrollTop;
+        editor.style.height = "auto";
+        editor.style.height = `${editor.scrollHeight}px`;
+        editor.scrollTop = top;
+      }
       restoreEditPosition();
       if (pendingPointerEvent) {
         if (ownsEvent(pendingPointerEvent)) focusWithin = true;
@@ -6443,6 +6482,7 @@ function useCompactComposer(formRef, enabled) {
     editor.addEventListener("scroll", revealLastLine);
     editor.addEventListener("paste", onEditInput);
     editor.addEventListener("input", onEditInput);
+    editor.addEventListener("prompt-sync", schedule);
     editor.addEventListener("compositionupdate", schedule);
     editor.addEventListener("compositionend", onEditInput);
     editor.addEventListener("load", schedule, true);
@@ -6483,6 +6523,7 @@ function useCompactComposer(formRef, enabled) {
       editor.removeEventListener("scroll", revealLastLine);
       editor.removeEventListener("paste", onEditInput);
       editor.removeEventListener("input", onEditInput);
+      editor.removeEventListener("prompt-sync", schedule);
       editor.removeEventListener("compositionupdate", schedule);
       editor.removeEventListener("compositionend", onEditInput);
       editor.removeEventListener("load", schedule, true);
@@ -6966,8 +7007,8 @@ function subscriptionRunOut(window2, { observedAt, now, warned = false }) {
   const runsOut = observed + elapsed * (100 - used) / used;
   const lead = warned ? 0 : duration2 * MIN_LEAD_SHARE;
   if (runsOut >= resets - lead) return null;
-  const step2 = duration2 > DAY ? 60 * MINUTE : 5 * MINUTE;
-  return Math.max(now, Math.round(runsOut / step2) * step2);
+  const step = duration2 > DAY ? 60 * MINUTE : 5 * MINUTE;
+  return Math.max(now, Math.round(runsOut / step) * step);
 }
 function paceTime(at2, now, locale) {
   const date = new Date(at2);
@@ -9110,8 +9151,8 @@ function useSteadyText(text, streaming) {
   }, [long, sample, shown, text]);
   useEffect12(() => {
     if (!pending) return;
-    const timer2 = window.setTimeout(() => setSample(latest.current), 220);
-    return () => window.clearTimeout(timer2);
+    const timer = window.setTimeout(() => setSample(latest.current), 220);
+    return () => window.clearTimeout(timer);
   }, [pending, shown]);
   return shown;
 }
@@ -9488,11 +9529,11 @@ function useStreamingFade(ref, streaming) {
       painted = rangesFromEnd(body, text.length, pieces).map((ranges2, index) => ({ level: Math.max(0, levelAt(pieces[index].at, now)), ranges: ranges2 }));
       for (const { level, ranges: ranges2 } of painted) for (const range of ranges2) levels[level].add(range);
     };
-    const step2 = () => {
+    const step = () => {
       frame = 0;
       const now = performance.now();
       if (painted.length !== pieces.length || pieces.some((piece, index) => levelAt(piece.at, now) !== painted[index].level)) paint(now);
-      if (pieces.length) frame = requestAnimationFrame(step2);
+      if (pieces.length) frame = requestAnimationFrame(step);
     };
     const observer = new MutationObserver(() => {
       const next = host.firstElementChild?.textContent ?? "";
@@ -9502,7 +9543,7 @@ function useStreamingFade(ref, streaming) {
       if (piece) pieces.push({ ...piece, at: now });
       if (!pieces.length) return;
       paint(now);
-      if (!frame) frame = requestAnimationFrame(step2);
+      if (!frame) frame = requestAnimationFrame(step);
     });
     observer.observe(host, { childList: true, characterData: true, subtree: true });
     return () => {
@@ -10363,8 +10404,8 @@ function ComposerUsageLimit({ limit, onResume }) {
   const [saving, setSaving] = useState20(null);
   const [error, setError] = useState20(null);
   useEffect15(() => {
-    const timer2 = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
-    return () => window.clearInterval(timer2);
+    const timer = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
+    return () => window.clearInterval(timer);
   }, []);
   if (!limit.resetsAt) return null;
   const at2 = new Date(limit.resetsAt);
@@ -10696,8 +10737,8 @@ function normalizeGraphChatPlanStepStatus(status3) {
 }
 function GraphChatLivePlanCard({ livePlan }) {
   useI18n();
-  const steps2 = livePlan.plan.map((step2) => ({ ...step2, normalized: normalizeGraphChatPlanStepStatus(step2.status) }));
-  const done = steps2.filter((step2) => step2.normalized === "completed").length;
+  const steps2 = livePlan.plan.map((step) => ({ ...step, normalized: normalizeGraphChatPlanStepStatus(step.status) }));
+  const done = steps2.filter((step) => step.normalized === "completed").length;
   return /* @__PURE__ */ jsxs28("section", { className: "thread-graph-plan-card tlog-plan", "aria-label": translate("chat.logPlan"), children: [
     /* @__PURE__ */ jsxs28("div", { className: "tlog-plan-head", children: [
       /* @__PURE__ */ jsx34("span", { className: "tlog-plan-title", children: translate("chat.logPlan") }),
@@ -10712,10 +10753,10 @@ function GraphChatLivePlanCard({ livePlan }) {
   ] });
 }
 function GraphChatPlanSteps({ livePlan, id }) {
-  return /* @__PURE__ */ jsx34("ol", { className: "tlog-plan-list", id, children: livePlan.plan.map((step2, index) => /* @__PURE__ */ jsxs28("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": normalizeGraphChatPlanStepStatus(step2.status), children: [
+  return /* @__PURE__ */ jsx34("ol", { className: "tlog-plan-list", id, children: livePlan.plan.map((step, index) => /* @__PURE__ */ jsxs28("li", { className: "thread-graph-plan-step tlog-plan-step", "data-status": normalizeGraphChatPlanStepStatus(step.status), children: [
     /* @__PURE__ */ jsx34("span", { className: "tlog-plan-mark", "aria-hidden": "true" }),
-    /* @__PURE__ */ jsx34("span", { className: "thread-graph-plan-step-text", children: step2.step }),
-    /* @__PURE__ */ jsx34("span", { className: "sr-only", children: /* @__PURE__ */ jsx34(GraphChatPlanStepStatusLabel, { status: step2.status }) })
+    /* @__PURE__ */ jsx34("span", { className: "thread-graph-plan-step-text", children: step.step }),
+    /* @__PURE__ */ jsx34("span", { className: "sr-only", children: /* @__PURE__ */ jsx34(GraphChatPlanStepStatusLabel, { status: step.status }) })
   ] }, `${livePlan.turnId}-${index}`)) });
 }
 function GraphChatPlanStepStatusLabel({ status: status3 }) {
@@ -10741,10 +10782,10 @@ function GraphChatTurnBody({
 // src/components/composer/ComposerPlanChip.tsx
 import { jsx as jsx35, jsxs as jsxs29 } from "react/jsx-runtime";
 function planProgress(plan) {
-  const steps2 = plan.map((step2) => ({ text: step2.step, status: normalizeGraphChatPlanStepStatus(step2.status) }));
-  const done = steps2.filter((step2) => step2.status === "completed").length;
+  const steps2 = plan.map((step) => ({ text: step.step, status: normalizeGraphChatPlanStepStatus(step.status) }));
+  const done = steps2.filter((step) => step.status === "completed").length;
   if (!steps2.length || done === steps2.length) return null;
-  const now = steps2.find((step2) => step2.status === "in_progress") ?? steps2.find((step2) => step2.status !== "completed" && step2.status !== "failed");
+  const now = steps2.find((step) => step.status === "in_progress") ?? steps2.find((step) => step.status !== "completed" && step.status !== "failed");
   return { done, total: steps2.length, now: now?.text ?? "" };
 }
 function ComposerPlanChip({ livePlan }) {
@@ -11194,9 +11235,9 @@ var CONTEXT_GROUPS = [
 ];
 var contextGroupLabel = (slot) => translate(CONTEXT_GROUPS.find((group) => group.slot === slot)?.label ?? "chat.contextGroupOther");
 var positive = (value) => typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
-function groupTokens(step2) {
-  const entries2 = Object.entries(step2.categories ?? {});
-  if (!entries2.length) return { groups: { 0: positive(step2.inputTokens) }, split: false };
+function groupTokens(step) {
+  const entries2 = Object.entries(step.categories ?? {});
+  if (!entries2.length) return { groups: { 0: positive(step.inputTokens) }, split: false };
   const groups = {};
   for (const [id, tokens] of entries2) {
     const slot = contextCategorySlot(id);
@@ -11205,21 +11246,21 @@ function groupTokens(step2) {
   return { groups, split: true };
 }
 var sum = (groups) => Object.values(groups).reduce((total, tokens) => total + tokens, 0);
-function pointOf(step2) {
-  const { groups, split } = groupTokens(step2);
+function pointOf(step) {
+  const { groups, split } = groupTokens(step);
   return {
-    key: `${step2.turn ?? step2.turnId}:${step2.step}`,
-    turn: step2.turn,
-    step: step2.step,
-    at: step2.at,
+    key: `${step.turn ?? step.turnId}:${step.step}`,
+    turn: step.turn,
+    step: step.step,
+    at: step.at,
     split,
     groups,
     total: sum(groups),
-    inputTokens: positive(step2.inputTokens),
-    cachedInputTokens: positive(step2.cachedInputTokens),
-    outputTokens: positive(step2.outputTokens),
-    modelMs: positive(step2.modelMs),
-    toolMs: positive(step2.toolMs)
+    inputTokens: positive(step.inputTokens),
+    cachedInputTokens: positive(step.cachedInputTokens),
+    outputTokens: positive(step.outputTokens),
+    modelMs: positive(step.modelMs),
+    toolMs: positive(step.toolMs)
   };
 }
 function trendPoints(steps2, by) {
@@ -11227,11 +11268,11 @@ function trendPoints(steps2, by) {
   if (by === "step") return points;
   const turns = [];
   let current = null;
-  steps2.forEach((step2, index) => {
+  steps2.forEach((step, index) => {
     const point = points[index];
-    if (step2.turnId !== current) {
-      current = step2.turnId;
-      turns.push({ ...point, key: `turn:${step2.turn ?? step2.turnId}`, step: 1 });
+    if (step.turnId !== current) {
+      current = step.turnId;
+      turns.push({ ...point, key: `turn:${step.turn ?? step.turnId}`, step: 1 });
       return;
     }
     const turn = turns[turns.length - 1];
@@ -11277,8 +11318,8 @@ function contextStatistics(data) {
   const { totals, steps: steps2 } = data;
   const cumulative = {};
   let cumulativeSteps = 0;
-  for (const step2 of steps2) {
-    const { groups, split } = groupTokens(step2);
+  for (const step of steps2) {
+    const { groups, split } = groupTokens(step);
     if (!split) continue;
     cumulativeSteps += 1;
     for (const [slot, tokens] of Object.entries(groups)) cumulative[Number(slot)] = (cumulative[Number(slot)] ?? 0) + tokens;
@@ -11406,16 +11447,16 @@ function ContextTrend({ data }) {
     if (node && (x < node.scrollLeft || x + slot > node.scrollLeft + node.clientWidth)) node.scrollLeft = x - node.clientWidth / 2;
   };
   const onKeyDown = (event) => {
-    const step2 = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    const step = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
     if (event.key === "Home") {
       event.preventDefault();
       select(0);
     } else if (event.key === "End") {
       event.preventDefault();
       select(points.length - 1);
-    } else if (step2) {
+    } else if (step) {
       event.preventDefault();
-      select(selectedIndex + step2);
+      select(selectedIndex + step);
     }
   };
   const turnSpans = useMemo4(() => {
@@ -11738,14 +11779,14 @@ function useContextSteps(load2, active, version) {
     if (!active || !load2) return;
     const ticket = ++sequence.current;
     setState((current) => ({ ...current, loading: true }));
-    const timer2 = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       load2().then((data) => {
         if (ticket === sequence.current) setState({ data, error: null, loading: false, unsupported: data == null });
       }).catch((cause) => {
         if (ticket === sequence.current) setState((current) => ({ ...current, error: cause instanceof Error ? cause.message : String(cause), loading: false }));
       });
     }, 250);
-    return () => window.clearTimeout(timer2);
+    return () => window.clearTimeout(timer);
   }, [active, load2, version]);
   return state;
 }
@@ -12181,7 +12222,7 @@ function ComposerContextControl({
 
 // src/components/composer/modelPicker/ComposerModelPicker.tsx
 import { useCallback as useCallback7, useEffect as useEffect22, useId as useId6, useLayoutEffect as useLayoutEffect13, useMemo as useMemo5, useRef as useRef19, useState as useState27 } from "react";
-import { ArrowLeft, Check as Check2, ChevronRight as ChevronRight4, Loader2 as Loader24, Search, SlidersHorizontal, X as X5 } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, Check as Check2, ChevronRight as ChevronRight4, Loader2 as Loader24, Search, SlidersHorizontal, X as X5 } from "lucide-react";
 
 // src/components/composer/modelPicker/EffortSlider.tsx
 import * as Slider from "@radix-ui/react-slider";
@@ -12452,7 +12493,8 @@ function ComposerModelPicker(props) {
   const switching = props.source?.switching;
   const currentAgentId = switching?.currentAgentId ?? "";
   const agents = useMemo5(() => switching ? orderPickerAgents(switching.agents, currentAgentId) : [], [switching, currentAgentId]);
-  const showRail = agents.length > 1;
+  const [browseAgents, setBrowseAgents] = useState27(false);
+  const [browseSource, setBrowseSource] = useState27();
   const [view, setView] = useState27(currentAgentId);
   const [query, setQuery] = useState27("");
   const [loads, setLoads] = useState27({});
@@ -12472,6 +12514,16 @@ function ComposerModelPicker(props) {
   }, []);
   const searching = query.trim().length > 0;
   const currentModels = useMemo5(() => visiblePickerModels(props.modelOptions, props.model), [props.modelOptions, props.model]);
+  const sources = [...new Map(currentModels.flatMap(({ upstream }) => upstream ? [[upstream.id, upstream]] : [])).values()].map((source) => ({
+    ...source,
+    name: source.kind === "oauth" ? translate("chat.modelPickerOAuth") : source.name || translate("chat.modelPickerDevice")
+  }));
+  const activeSource = currentModels.find((option) => option.model === props.model)?.upstream ?? (props.model?.startsWith("pmthread-") ? { id: props.model.slice(9, 45), kind: "connection" } : sources.find((source) => source.id === "device"));
+  const sourceView = sources.find((source) => source.id === browseSource) ?? sources.find((source) => source.id === activeSource?.id) ?? sources[0];
+  const sourceRail = Boolean(sourceView) && !browseAgents;
+  const showRail = sourceRail || agents.length > 1;
+  const otherSource = sourceRail && !searching && sourceView?.id !== activeSource?.id;
+  const reconnect = (option) => option.upstream?.id !== activeSource?.id && (option.upstream?.kind === "connection" || activeSource?.kind === "connection");
   const modelsOf = useCallback7((agentId) => {
     if (!switching || agentId === currentAgentId) return { status: "ready", data: currentModels };
     const load3 = loads[agentId];
@@ -12500,7 +12552,7 @@ function ComposerModelPicker(props) {
   useEffect22(() => {
     if (searching) for (const agent of agents) load2(agent.id);
   }, [searching, agents, load2]);
-  const viewModels = modelsOf(view);
+  const viewModels = sourceRail && !searching ? { status: "ready", data: currentModels.filter((option) => option.upstream?.id === sourceView?.id) } : modelsOf(view);
   const previewTarget = view !== currentAgentId && viewModels?.status === "ready" ? pending?.agentId === view ? pending.model : defaultPickerModel(viewModels.data)?.model ?? null : null;
   const countHistory = useCallback7((agentId, model, force = false) => {
     if (!switching) return;
@@ -12535,6 +12587,14 @@ function ComposerModelPicker(props) {
     setShowPreview(false);
     setSwitchError(null);
   };
+  const changeSource = (id) => {
+    setBrowseSource(id);
+    setQuery("");
+    setPending(null);
+    setSwitchError(null);
+    setTargetEffort(null);
+    setOlderOpen(false);
+  };
   const effortFor = (option) => targetEffort && option.supportedReasoningEfforts.some((entry) => entry.reasoningEffort === targetEffort) ? targetEffort : option.defaultReasoningEffort ?? null;
   const switchTo = async (agentId, option, stop) => {
     if (!switching || busy) return;
@@ -12551,9 +12611,18 @@ function ComposerModelPicker(props) {
   };
   const pick = (agentId, option) => {
     if (!switching || agentId === currentAgentId) {
+      if (props.running && reconnect(option)) {
+        if (!switching) return;
+        if (option.upstream) changeSource(option.upstream.id);
+        setBrowseAgents(false);
+        changeView(currentAgentId);
+        setPending({ agentId, model: option.model });
+        return;
+      }
       setPending(null);
       if (option.model !== props.model) {
-        props.onUpdateSettings({ model: option.model, reasoningEffort: option.defaultReasoningEffort ?? null });
+        if (option.upstream) setBrowseSource(option.upstream.id);
+        props.onUpdateSettings({ model: option.model, reasoningEffort: otherSource ? effortFor(option) : option.defaultReasoningEffort ?? null });
       }
       return;
     }
@@ -12582,6 +12651,12 @@ function ComposerModelPicker(props) {
   const viewReady = viewModels?.status === "ready";
   useLayoutEffect13(() => {
     const reveal = () => {
+      const rail2 = root.current?.querySelector(".model-picker-rail");
+      const selected = rail2?.querySelector('[aria-pressed="true"]');
+      if (rail2 && selected) {
+        const offset = selected.getBoundingClientRect().top - rail2.getBoundingClientRect().top;
+        if (offset < 0 || offset + selected.offsetHeight > rail2.clientHeight) rail2.scrollTop += offset - (rail2.clientHeight - selected.offsetHeight) / 2;
+      }
       const list2 = root.current?.querySelector(".model-picker-list");
       const row2 = list2?.querySelector('.model-picker-row[aria-checked="true"]');
       list2?.parentElement?.style.setProperty("--model-picker-gutter", `${list2 ? list2.offsetWidth - list2.clientWidth : 0}px`);
@@ -12595,7 +12670,7 @@ function ComposerModelPicker(props) {
     reveal();
     const frame = requestAnimationFrame(reveal);
     return () => cancelAnimationFrame(frame);
-  }, [view, viewReady, showPreview]);
+  }, [view, viewReady, showPreview, sourceRail, sourceView?.id]);
   const startAtEffort = useRef19(props.startAtEffort && !phone);
   useEffect22(() => {
     if (!startAtEffort.current) return;
@@ -12614,11 +12689,13 @@ function ComposerModelPicker(props) {
     const target = event.target;
     if (target.getAttribute("role") === "slider" || target.getAttribute("role") === "radio") return;
     event.preventDefault();
-    changeView(adjacentPickerAgent(agents, view, event.key === "ArrowRight" ? 1 : -1));
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    if (sourceRail && sourceView) changeSource(adjacentPickerAgent(sources, sourceView.id, step));
+    else changeView(adjacentPickerAgent(agents, view, step));
     if (target.classList.contains("model-picker-row")) focusRow();
   };
   const groups = searching ? searchPickerGroups(
-    (showRail ? agents : [{ id: currentAgentId, name: "" }]).flatMap((agent) => {
+    (agents.length ? agents : [{ id: currentAgentId, name: "" }]).flatMap((agent) => {
       const loaded = modelsOf(agent.id);
       return loaded?.status === "ready" ? [{ agent, models: loaded.data }] : [];
     }),
@@ -12635,6 +12712,9 @@ function ComposerModelPicker(props) {
     const isPending = pending?.agentId === agentId && pending.model === option.model;
     const isBusy = busy?.agentId === agentId && busy.model === option.model;
     const crossAgent = Boolean(switching) && agentId !== currentAgentId;
+    const name = option.displayName || option.model;
+    const prefix = `${sourceView?.name} \xB7 `;
+    const rowName = sourceRail && !searching && name.startsWith(prefix) ? name.slice(prefix.length) : name;
     const label = crossAgent ? translate("chat.modelPickerSwitchTo", { agent: agentName(agentId), model: option.displayName || option.model }) : option.displayName || option.model;
     return /* @__PURE__ */ jsxs36(
       "button",
@@ -12645,11 +12725,11 @@ function ComposerModelPicker(props) {
         "aria-label": [label, describeFacts(facts)].filter(Boolean).join(", "),
         title: option.description || void 0,
         "data-pending": isPending || void 0,
-        disabled: crossAgent ? Boolean(busy) : props.modelDisabled,
+        disabled: Boolean(busy) || !crossAgent && (props.modelDisabled || props.running && !switching && reconnect(option)),
         className: "model-picker-row",
         onClick: () => pick(agentId, option),
         children: [
-          /* @__PURE__ */ jsx42("span", { className: "model-picker-row-name", children: option.displayName || option.model }),
+          /* @__PURE__ */ jsx42("span", { className: "model-picker-row-name", children: rowName }),
           showFacts ? /* @__PURE__ */ jsxs36(Fragment20, { children: [
             /* @__PURE__ */ jsx42("span", { className: "model-picker-fact", children: formatContextWindow(facts?.contextWindow) ?? "" }),
             /* @__PURE__ */ jsx42("span", { className: "model-picker-fact is-price", children: formatModelPrice(facts) ?? "" })
@@ -12663,7 +12743,7 @@ function ComposerModelPicker(props) {
   const listHead = (agent) => /* @__PURE__ */ jsxs36("div", { className: "model-picker-head", "aria-live": agent && !searching ? "polite" : void 0, children: [
     /* @__PURE__ */ jsxs36("span", { className: "model-picker-head-agent", children: [
       agent ? /* @__PURE__ */ jsx42(AgentChip, { agent: themeAgentKey(agent.id) }) : null,
-      /* @__PURE__ */ jsx42("span", { className: "model-picker-head-name", children: agent?.name ?? translate("chat.model") })
+      /* @__PURE__ */ jsx42("span", { className: "model-picker-head-name", title: sourceRail && !searching ? sourceView?.name : void 0, children: sourceRail && !searching ? sourceView?.name : agent?.name ?? translate("chat.model") })
     ] }),
     showFacts ? /* @__PURE__ */ jsxs36(Fragment20, { children: [
       /* @__PURE__ */ jsx42("span", { className: "model-picker-fact", children: translate("chat.modelPickerContext") }),
@@ -12678,7 +12758,7 @@ function ComposerModelPicker(props) {
   let list;
   if (searching) {
     list = groups.length ? groups.map((group) => /* @__PURE__ */ jsxs36("div", { role: "group", "aria-label": group.agent.name || translate("chat.model"), className: "model-picker-group", children: [
-      showRail ? /* @__PURE__ */ jsxs36("div", { className: "model-picker-group-head", children: [
+      agents.length > 1 ? /* @__PURE__ */ jsxs36("div", { className: "model-picker-group-head", children: [
         /* @__PURE__ */ jsx42(AgentChip, { agent: themeAgentKey(group.agent.id) }),
         /* @__PURE__ */ jsx42("span", { children: group.agent.name })
       ] }) : null,
@@ -12723,7 +12803,7 @@ function ComposerModelPicker(props) {
       /* @__PURE__ */ jsx42(ErrorMark, { message: switchError })
     ] }) : null
   ] }) : null;
-  const stopButton = crossView ? pending && pendingOption && props.running ? /* @__PURE__ */ jsxs36(
+  const stopButton = pending && pendingOption && props.running ? /* @__PURE__ */ jsxs36(
     "button",
     {
       type: "button",
@@ -12740,9 +12820,9 @@ function ComposerModelPicker(props) {
         ] })
       ]
     }
-  ) : null : null;
-  const targetOption = crossView && viewModels?.status === "ready" ? pendingOption ?? defaultPickerModel(viewModels.data) : void 0;
-  const effort = searching ? null : crossView ? targetOption && targetOption.supportedReasoningEfforts.length > 0 ? /* @__PURE__ */ jsx42(
+  ) : null;
+  const targetOption = (crossView || otherSource) && viewModels?.status === "ready" ? pendingOption ?? defaultPickerModel(viewModels.data) : void 0;
+  const effort = searching ? null : crossView || otherSource ? targetOption && targetOption.supportedReasoningEfforts.length > 0 ? /* @__PURE__ */ jsx42(
     EffortSlider,
     {
       efforts: targetOption.supportedReasoningEfforts,
@@ -12763,7 +12843,12 @@ function ComposerModelPicker(props) {
     },
     props.model ?? ""
   ) : null;
-  const applies = props.running && !crossView ? /* @__PURE__ */ jsx42("p", { className: "model-picker-note-muted model-picker-applies", children: translate(props.liveModelSwitch ? "chat.modelSwitchNextCall" : "chat.modelSwitchNextTurn") }) : null;
+  const sourceReload = otherSource && (sourceView?.kind === "connection" || activeSource?.kind === "connection");
+  const sourceFork = sourceReload && currentAgentId === "codex" && sourceView?.kind !== activeSource?.kind;
+  const applies = sourceReload && (props.running || sourceFork || switchError) ? /* @__PURE__ */ jsxs36("p", { className: "model-picker-note-muted model-picker-applies", children: [
+    props.running ? translate("chat.modelPickerSourceStop") : sourceFork ? translate("chat.modelPickerSourceFork") : null,
+    switchError ? /* @__PURE__ */ jsx42(ErrorMark, { message: switchError }) : null
+  ] }) : props.running && !crossView ? /* @__PURE__ */ jsx42("p", { className: "model-picker-note-muted model-picker-applies", children: translate(props.liveModelSwitch ? "chat.modelSwitchNextCall" : "chat.modelSwitchNextTurn") }) : null;
   const permission = phone && props.permission && !crossView && !searching ? /* @__PURE__ */ jsxs36("section", { className: "model-picker-permission", children: [
     /* @__PURE__ */ jsx42("h4", { id: permissionLabel, children: translate("chat.permission") }),
     /* @__PURE__ */ jsx42("div", { role: "radiogroup", "aria-labelledby": permissionLabel, children: /* @__PURE__ */ jsx42(
@@ -12809,6 +12894,21 @@ function ComposerModelPicker(props) {
           }
         )
       ] }),
+      sources.length && agents.length > 1 ? /* @__PURE__ */ jsx42(
+        "button",
+        {
+          type: "button",
+          className: "model-picker-settings model-picker-action model-picker-swap",
+          "aria-label": translate(sourceRail ? "chat.modelPickerSwitchHarness" : "chat.modelPickerSwitchSource"),
+          title: translate(sourceRail ? "chat.modelPickerSwitchHarness" : "chat.modelPickerSwitchSource"),
+          onClick: () => {
+            changeView(currentAgentId);
+            changeSource(activeSource?.id);
+            setBrowseAgents(sourceRail);
+          },
+          children: /* @__PURE__ */ jsx42(ArrowLeftRight, { "aria-hidden": "true" })
+        }
+      ) : null,
       props.onOpenHarness ? /* @__PURE__ */ jsx42(
         "button",
         {
@@ -12827,7 +12927,21 @@ function ComposerModelPicker(props) {
     searching ? showFacts ? listHead(null) : null : listHead(viewAgent),
     /* @__PURE__ */ jsx42("div", { className: "model-picker-list", children: list })
   ] });
-  const rail = showRail ? /* @__PURE__ */ jsx42("div", { className: "model-picker-rail", role: "group", "aria-label": translate("chat.modelPickerAgents"), children: agents.map((agent) => /* @__PURE__ */ jsxs36(
+  const rail = sourceRail ? /* @__PURE__ */ jsx42("div", { className: "model-picker-rail model-picker-sources", role: "group", "aria-label": translate("chat.modelPickerSources"), children: sources.map((source) => /* @__PURE__ */ jsx42(
+    "button",
+    {
+      type: "button",
+      tabIndex: -1,
+      className: "model-picker-agent-tab",
+      "aria-pressed": sourceView?.id === source.id && !searching,
+      "aria-label": source.id === activeSource?.id ? `${source.name} \xB7 ${translate("chat.modelPickerCurrent")}` : source.name,
+      title: source.name,
+      "data-current": source.id === activeSource?.id || void 0,
+      onClick: () => changeSource(source.id),
+      children: /* @__PURE__ */ jsx42("span", { children: source.name })
+    },
+    source.id
+  )) }) : showRail ? /* @__PURE__ */ jsx42("div", { className: "model-picker-rail", role: "group", "aria-label": translate("chat.modelPickerAgents"), children: agents.map((agent) => /* @__PURE__ */ jsxs36(
     "button",
     {
       type: "button",
@@ -15585,7 +15699,7 @@ function useComposerMentions({ promptRef, onSearchFiles, enabled, touchKeyboard,
     const search = latest.current.onSearchFiles;
     if (query === null || !search) return;
     const request = new AbortController();
-    const timer2 = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       Promise.resolve(search(query, request.signal)).then(
         (files2) => {
           if (!request.signal.aborted) {
@@ -15599,7 +15713,7 @@ function useComposerMentions({ promptRef, onSearchFiles, enabled, touchKeyboard,
       );
     }, query ? MENTION_SEARCH_DELAY_MS : 0);
     return () => {
-      window.clearTimeout(timer2);
+      window.clearTimeout(timer);
       request.abort();
     };
   }, [query]);
@@ -15734,13 +15848,13 @@ function useComposerMenuLifecycle({
     if (!copiedSkillName) {
       return;
     }
-    const timer2 = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setCopiedSkillName(
         (current) => current === copiedSkillName ? null : current
       );
     }, 1400);
     return () => {
-      window.clearTimeout(timer2);
+      window.clearTimeout(timer);
     };
   }, [copiedSkillName]);
   useEffect30(() => {
@@ -15810,6 +15924,7 @@ function inputTraceEnabled() {
   }
 }
 function caretOf(editor) {
+  if (editor instanceof HTMLTextAreaElement) return `${editor.selectionStart}-${editor.selectionEnd}`;
   const selection = window.getSelection();
   if (!selection || selection.rangeCount === 0) return "none";
   const range = selection.getRangeAt(0);
@@ -16015,18 +16130,29 @@ function useComposerPromptDomSync({
     if (editor.dataset.imeComposing === "true") return;
     const pendingSelection = pendingSelectionRef.current;
     const differs = serializeEditorPrompt2() !== prompt;
-    const unchangedDraft = lastSync.current?.editor === editor && lastSync.current.prompt === prompt;
+    const lastEditorChanged = lastSync.current?.editor !== editor;
+    const unchangedDraft = !lastEditorChanged && lastSync.current?.prompt === prompt;
     const fromInput = editorTextRef.current === prompt && document.activeElement === editor;
     const shouldAdopt = differs && pendingSelection === null && (unchangedDraft || fromInput);
     const shouldSyncDom = differs && !shouldAdopt;
     lastSync.current = { editor, prompt };
     if (shouldSyncDom) {
       traceInput(editor, "sync-replace", `state=${prompt.length}:focused=${document.activeElement === editor}`);
-      editor.replaceChildren(
-        buildPromptFragment(promptSegments, attachmentPreviewUrls, imageSupported)
-      );
+      if (editor instanceof HTMLTextAreaElement) {
+        editor.value = prompt;
+        editor.dispatchEvent(new Event("prompt-sync"));
+      } else editor.replaceChildren(buildPromptFragment(promptSegments, attachmentPreviewUrls, imageSupported));
       editorTextRef.current = null;
-    } else if (renderedPreviewSignatureRef.current !== previewSignature) {
+    }
+    let signature = previewSignature;
+    if (editor instanceof HTMLTextAreaElement) {
+      signature += JSON.stringify(promptSegments.flatMap((segment) => segment.type === "attachment" ? [[segment.attachment.clientId, segment.attachment.placeholder]] : []));
+      if (renderedPreviewSignatureRef.current !== signature || lastEditorChanged) {
+        editor.parentElement?.querySelector("[data-prompt-tiles]")?.replaceChildren(
+          ...promptSegments.flatMap((segment) => segment.type === "attachment" ? [createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported)] : [])
+        );
+      }
+    } else if (!shouldSyncDom && renderedPreviewSignatureRef.current !== previewSignature) {
       const attachments = new Map(promptSegments.flatMap(
         (segment) => segment.type === "attachment" ? [[segment.attachment.clientId, segment]] : []
       ));
@@ -16035,10 +16161,10 @@ function useComposerPromptDomSync({
         if (segment) token.replaceWith(createPromptAttachmentToken(segment, attachmentPreviewUrls, imageSupported));
       }
     }
-    renderedPreviewSignatureRef.current = previewSignature;
+    renderedPreviewSignatureRef.current = signature;
     if (pendingSelection !== null) {
       editor.focus({ preventScroll: true });
-      if (!restoreSelectionAfterInsertedAttachments(
+      if (editor instanceof HTMLTextAreaElement || !restoreSelectionAfterInsertedAttachments(
         editor,
         pendingInsertedAttachmentIdsRef.current
       )) {
@@ -16120,23 +16246,6 @@ import { AlertTriangle as AlertTriangle2, X as X7 } from "lucide-react";
 
 // src/components/composer/promptRewrite.ts
 var DELETE_BATCH_GAP_MS = 100;
-var REPLACEMENT_WINDOW_MS = 1e3;
-function normalizeClause(text) {
-  return text.replace(/^[。，,]/, "").replace(/([\p{Script=Han}]) +(?=[a-zA-Z])/gu, "$1").replace(/([a-zA-Z]) +(?=\p{Script=Han})/gu, "$1");
-}
-function matchesDictationCommit(removed, pending, key) {
-  const joined = key.replace(/\n/g, "");
-  if (!joined.startsWith(removed)) return false;
-  const rest = joined.slice(removed.length);
-  const clause = rest.replace(/[。！？.!?]$/, "");
-  if (rest === pending || clause === pending) return true;
-  const before = normalizeClause(pending);
-  const after = normalizeClause(clause);
-  if (after.length < 4) return false;
-  if (before === after) return true;
-  const filler = /^(.{2,}?)(?:那个|嗯|呃)(.{2,})$/u.exec(before);
-  return !!filler && filler[1] + filler[2] === after;
-}
 function caret(editor) {
   const selection = snapshotEditorSelection(editor);
   return selection && selection.start === selection.end ? selection.start : null;
@@ -16164,12 +16273,8 @@ function deleteRange(editor, from, to) {
 function guardPromptRewrites(editor) {
   let origin = null;
   let boundary = null;
-  let pendingKey = "";
-  let overlap = null;
-  let replay = null;
   function reset() {
-    origin = boundary = overlap = replay = null;
-    pendingKey = "";
+    origin = boundary = null;
   }
   function keydown(event) {
     boundary = null;
@@ -16177,42 +16282,15 @@ function guardPromptRewrites(editor) {
       reset();
       return;
     }
-    if (event.key === "Backspace") {
-      const offset = pendingKey ? caret(editor) : null;
-      overlap = null;
-      if (offset !== null) {
-        const prompt = serializeEditorPrompt(editor);
-        overlap = { pending: pendingKey, prefix: prompt.slice(0, offset), suffix: prompt.slice(offset), offset, time: event.timeStamp };
-        rememberBoundary(offset, event.timeStamp);
-        traceInput(editor, "rewrite-overlap", `pending=${pendingKey.length}`);
-      }
-      pendingKey = "";
-      replay = null;
-    } else {
-      pendingKey = event.key.length > 1 && !/^(Shift|Alt|Enter|CapsLock|Process|Unidentified|Dead)$/.test(event.key) ? event.key : "";
-      if (replay) acceptCommitKey();
-    }
-  }
-  function acceptCommitKey() {
-    if (!replay) return;
-    const key = pendingKey.replace(/\r\n?/g, "\n");
-    if (replay.text || !matchesDictationCommit(replay.removed, replay.previous, key)) {
-      traceInput(editor, "rewrite-skip", `key=${key.length}`);
-      replay = null;
-    } else replay.text = key;
   }
   function keyup(event) {
     if (event.key === "Backspace") boundary = null;
-    if (event.key === overlap?.pending) overlap = null;
-    if (replay?.received && event.key === replay.text) replay = null;
-    if (event.key === pendingKey) pendingKey = "";
   }
   function beforeInput(event) {
     if (event.isComposing || !window.getSelection()?.isCollapsed) return reset();
     if (event.inputType === "insertText") {
       if (origin === null) origin = caret(editor);
     } else if (event.inputType === "deleteContentBackward") {
-      if (overlap && caret(editor) !== overlap.offset) overlap = null;
       if (!boundary) {
         const target = event.getTargetRanges?.()[0];
         if (!target || !editor.contains(target.startContainer) || !editor.contains(target.endContainer)) return;
@@ -16247,49 +16325,13 @@ function guardPromptRewrites(editor) {
       return;
     }
     boundary = null;
-    if (overlap) {
-      if (offset === null || offset >= overlap.offset || time2 - overlap.time >= REPLACEMENT_WINDOW_MS) overlap = null;
-      else overlap.offset = offset;
-    }
     if (offset !== null) rememberBoundary(offset, time2);
   }
-  function insertion(data, time2) {
-    const echo = replay;
-    replay = null;
-    if (echo && time2 - echo.time < REPLACEMENT_WINDOW_MS && echo.text.startsWith(data, echo.received)) {
-      echo.received += data.length;
-      if (echo.received < echo.text.length) {
-        replay = echo;
-        return;
-      }
-      const committed = echo.prefix + echo.previous + echo.text;
-      if (caret(editor) === committed.length && serializeEditorPrompt(editor) === committed + echo.suffix) {
-        deleteRange(editor, echo.prefix.length, echo.prefix.length + echo.previous.length);
-        const offset = echo.prefix.length + echo.text.length;
-        restoreEditorSelection(editor, { start: offset, end: offset });
-        traceInput(editor, "rewrite-commit", `replaced=${echo.previous.length}:final=${echo.text.length}`);
-      } else traceInput(editor, "rewrite-skip", "position");
-    } else if (echo) traceInput(editor, "rewrite-skip", time2 - echo.time >= REPLACEMENT_WINDOW_MS ? "timeout" : "input");
-    if (overlap && time2 - overlap.time < REPLACEMENT_WINDOW_MS && data === overlap.pending) {
-      const { offset: start, suffix } = overlap;
-      const removed = overlap.prefix.slice(start);
-      const prefix = overlap.prefix.slice(0, start);
-      if (removed && caret(editor) === start + data.length && serializeEditorPrompt(editor) === prefix + data + suffix) {
-        replay = { removed, text: "", prefix, suffix, previous: data, time: time2, received: 0 };
-        traceInput(editor, "rewrite-candidate", `deleted=${removed.length}`);
-        if (pendingKey) acceptCommitKey();
-      }
-    }
-  }
   function input(event) {
-    const { inputType, data, isComposing } = event;
+    const { inputType, isComposing } = event;
     if (isComposing) return reset();
     if (inputType === "deleteContentBackward") return deletion(event.timeStamp);
-    if (inputType === "insertText" && data) insertion(data, event.timeStamp);
-    else if (replay && (inputType === "insertParagraph" || inputType === "insertLineBreak")) insertion("\n", event.timeStamp);
-    else replay = null;
-    pendingKey = "";
-    boundary = overlap = null;
+    boundary = null;
   }
   const controller = new AbortController();
   const options = { signal: controller.signal };
@@ -16298,6 +16340,118 @@ function guardPromptRewrites(editor) {
   editor.addEventListener("beforeinput", beforeInput, options);
   editor.addEventListener("input", input, options);
   for (const name of ["pointerdown", "blur", "compositionstart"]) editor.addEventListener(name, reset, options);
+  return () => controller.abort();
+}
+
+// src/components/composer/nativePrompt.ts
+function reserveBackspace(keys) {
+  const pending = keys.findLast((key) => key.keep > 0);
+  if (!pending) return false;
+  pending.breaks ??= Array.from(new Intl.Segmenter().segment(pending.text), (part) => part.index);
+  pending.keep = pending.breaks.pop() ?? 0;
+  return true;
+}
+function tileRanges(editor) {
+  const tiles = editor.parentElement?.querySelectorAll("[data-prompt-tiles] [data-placeholder]") ?? [];
+  return Array.from(tiles).flatMap((tile) => {
+    const placeholder = tile.dataset.placeholder;
+    const start = editor.value.indexOf(placeholder);
+    return start < 0 ? [] : [{ start, end: start + placeholder.length }];
+  });
+}
+function guardNativePrompt(editor) {
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+  const pending = [];
+  let origin = null;
+  let barrier = null;
+  let offset = 0;
+  function reset() {
+    pending.length = 0;
+    origin = barrier = null;
+  }
+  editor.addEventListener("keydown", (event) => {
+    barrier = null;
+    if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.keyCode === 229 || editor.selectionStart !== editor.selectionEnd) return reset();
+    const caret2 = editor.selectionStart;
+    if (event.key === "Backspace") {
+      if (caret2 !== offset) pending.length = 0;
+      barrier = origin !== null && (origin < caret2 || pending.length && origin === caret2) ? origin : 0;
+      for (const { end } of tileRanges(editor)) {
+        if (end < caret2) barrier = Math.max(barrier, end + Number(editor.value[end] === " " && end + 1 < caret2));
+      }
+      return;
+    }
+    if (/^(?:Arrow\w+|Home|End|PageUp|PageDown|Delete|Escape|Tab|Enter|Dead|Unidentified|Process|Shift|CapsLock)$/.test(event.key)) return reset();
+    if (event.repeat || !event.key || /^F\d+$/.test(event.key)) return;
+    if (offset !== caret2) pending.length = 0;
+    offset = caret2;
+    pending.push({ text: event.key, keep: event.key.length });
+  }, options);
+  editor.addEventListener("keyup", (event) => {
+    if (event.key === "Backspace") barrier = null;
+    if (pending[0]?.text === event.key) pending.shift();
+  }, options);
+  editor.addEventListener("beforeinput", (event) => {
+    if (event.isComposing || !event.cancelable || event.defaultPrevented || editor.dataset.imeComposing) return reset();
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const backward = event.inputType === "deleteContentBackward";
+    const forward = event.inputType === "deleteContentForward";
+    if (start !== end) reset();
+    else if (backward && barrier !== null) {
+      if (start === offset && reserveBackspace(pending)) {
+        event.preventDefault();
+        traceInput(editor, "backspace-deferred");
+        return;
+      }
+      if (start <= barrier) {
+        event.preventDefault();
+        return;
+      }
+    } else if (event.inputType === "insertText") {
+      origin ??= start;
+      const key = pending[0];
+      if (key && key.keep === 0 && key.text === event.data && offset === start) {
+        event.preventDefault();
+        pending.shift();
+        traceInput(editor, "backspace-applied");
+        return;
+      }
+    } else reset();
+    if (!backward && !forward && !event.inputType.startsWith("insert")) return;
+    for (const tile of tileRanges(editor)) {
+      if (start === end && !backward && !forward && start > tile.start && start < tile.end) {
+        editor.setSelectionRange(tile.end, tile.end);
+      } else if (start < tile.end && end > tile.start || backward && start === tile.end || forward && end === tile.start) {
+        editor.setSelectionRange(Math.min(editor.selectionStart, tile.start), Math.max(editor.selectionEnd, tile.end));
+      }
+    }
+  }, options);
+  editor.addEventListener("input", (event) => {
+    const input = event;
+    if (input.isComposing || editor.dataset.imeComposing) return reset();
+    if (input.inputType === "deleteContentBackward") {
+      offset = editor.selectionStart;
+      return;
+    }
+    barrier = null;
+    if (input.inputType !== "insertText") return reset();
+    const key = pending.shift();
+    if (!key) return;
+    if (input.data !== key.text || editor.selectionStart !== offset + key.text.length || editor.selectionEnd !== editor.selectionStart || editor.value.slice(offset, editor.selectionEnd) !== key.text) {
+      pending.length = 0;
+      return;
+    }
+    if (key.keep < key.text.length) {
+      editor.setRangeText("", offset + key.keep, editor.selectionEnd, "end");
+      traceInput(editor, "backspace-applied");
+    }
+    offset = editor.selectionEnd;
+  }, options);
+  for (const name of ["pointerdown", "blur", "compositionstart", "paste", "cut", "drop", "prompt-sync"]) {
+    editor.addEventListener(name, reset, options);
+  }
   return () => controller.abort();
 }
 
@@ -16376,8 +16530,8 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
   const chip = useRef31(null);
   const [open, setOpen] = useState37(null);
   const [editing, setEditing] = useState37(null);
-  const timer2 = useRef31(0);
-  useEffect31(() => () => window.clearTimeout(timer2.current), []);
+  const timer = useRef31(0);
+  useEffect31(() => () => window.clearTimeout(timer.current), []);
   useEffect31(() => {
     if (quotes.length === 0) {
       setOpen(null);
@@ -16386,13 +16540,13 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
   }, [quotes.length]);
   const hoverIn = (event) => {
     if (event.pointerType !== "mouse") return;
-    window.clearTimeout(timer2.current);
-    if (!open) timer2.current = window.setTimeout(() => setOpen("hover"), HOVER_OPEN_MS);
+    window.clearTimeout(timer.current);
+    if (!open) timer.current = window.setTimeout(() => setOpen("hover"), HOVER_OPEN_MS);
   };
   const hoverOut = (event) => {
     if (event.pointerType !== "mouse") return;
-    window.clearTimeout(timer2.current);
-    timer2.current = window.setTimeout(() => setOpen((current) => current === "hover" ? null : current), HOVER_CLOSE_MS);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen((current) => current === "hover" ? null : current), HOVER_CLOSE_MS);
   };
   if (quotes.length === 0) return null;
   const close = () => {
@@ -16426,7 +16580,7 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
         onPointerEnter: hoverIn,
         onPointerLeave: hoverOut,
         onClick: () => {
-          window.clearTimeout(timer2.current);
+          window.clearTimeout(timer.current);
           setOpen((current) => current === "press" ? null : "press");
           setEditing(null);
         },
@@ -16458,11 +16612,11 @@ function ComposerQuoteStack({ quotes, notes = [], menu, arrivedClientId, onRevea
         onPointerEnter: hoverIn,
         onPointerLeave: hoverOut,
         onPointerDown: () => {
-          window.clearTimeout(timer2.current);
+          window.clearTimeout(timer.current);
           setOpen("press");
         },
         onFocus: () => {
-          window.clearTimeout(timer2.current);
+          window.clearTimeout(timer.current);
           setOpen("press");
         },
         children: /* @__PURE__ */ jsx55("ol", { className: "quote-stack-list", children: quotes.map((item) => {
@@ -16811,15 +16965,20 @@ function ComposerPromptEditor({
     for (const item of quotes) seen.add(item.clientId);
     if (!newest) return;
     setArrivedQuote({ clientId: newest.clientId, label: quoteChipLabel(newest.quote) });
-    const timer2 = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setArrivedQuote((current) => current?.clientId === newest.clientId ? null : current);
     }, 3200);
-    return () => window.clearTimeout(timer2);
+    return () => window.clearTimeout(timer);
   }, [quotes]);
   const quoteScope = useQuoteScope();
   const tracing = inputTraceEnabled();
   const traced = useSyncExternalStore2(subscribeInputTrace, inputTraceCount, () => 0);
-  useEffect33(() => promptRef.current ? guardPromptRewrites(promptRef.current) : void 0, [promptRef]);
+  const native = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  const Editor = native ? "textarea" : "div";
+  useEffect33(() => {
+    const editor = promptRef.current;
+    if (editor) return editor instanceof HTMLTextAreaElement ? guardNativePrompt(editor) : guardPromptRewrites(editor);
+  }, [promptRef]);
   useEffect33(() => tracing && promptRef.current ? attachInputTrace(promptRef.current) : void 0, [promptRef, tracing]);
   const [cardQuote, setCardQuote] = useState39(null);
   const annotationFor = (item) => ({
@@ -16917,15 +17076,35 @@ function ComposerPromptEditor({
               ]
             }
           ),
-          /* @__PURE__ */ jsx57(
+          native && /* @__PURE__ */ jsx57(
             "div",
             {
-              ref: promptRef,
+              "data-prompt-tiles": "",
+              className: "flex flex-wrap gap-1 empty:hidden",
+              onClick: (event) => {
+                const tile = attachmentTile(event.target);
+                if (tile) openTile(tile);
+              },
+              onKeyDown: (event) => {
+                const tile = attachmentTile(event.target);
+                if (tile && (event.key === "Enter" || event.key === " ")) {
+                  event.preventDefault();
+                  openTile(tile);
+                }
+              }
+            }
+          ),
+          /* @__PURE__ */ jsx57(
+            Editor,
+            {
+              ref: (node) => {
+                promptRef.current = node;
+              },
               role: "textbox",
               "aria-label": translate("chat.prompt"),
               "aria-multiline": "true",
               ...mention ? { "aria-autocomplete": "list", "aria-controls": mention.listId, "aria-activedescendant": mention.activeId } : {},
-              contentEditable: disabled ? false : "plaintext-only",
+              ...native ? { rows: 1, disabled } : { contentEditable: disabled ? false : "plaintext-only" },
               inputMode: "text",
               suppressContentEditableWarning: true,
               onScroll: (event) => {
@@ -19849,8 +20028,8 @@ function WorkbenchPanels({
       },
       onDoubleClick: () => toolPanel.update({ height: null }),
       onKeyDown: (event) => {
-        const step2 = event.shiftKey ? 96 : 24;
-        const next = event.key === "ArrowUp" ? panelHeight + step2 : event.key === "ArrowDown" ? panelHeight - step2 : event.key === "Home" ? panelBounds.min : event.key === "End" ? panelBounds.max : null;
+        const step = event.shiftKey ? 96 : 24;
+        const next = event.key === "ArrowUp" ? panelHeight + step : event.key === "ArrowDown" ? panelHeight - step : event.key === "Home" ? panelBounds.min : event.key === "End" ? panelBounds.max : null;
         if (next === null) return;
         event.preventDefault();
         resizePanel(next, true);
@@ -21796,7 +21975,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
   useEffect44(() => {
     const host = root.current;
     if (!host) return;
-    let timer2 = 0, warm = 0, warmUntil = 0, open = false, target = null;
+    let timer = 0, warm = 0, warmUntil = 0, open = false, target = null;
     const show = (row) => {
       open = true;
       setGlance(null);
@@ -21804,7 +21983,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
       setShown(read2(row));
     };
     const close = () => {
-      window.clearTimeout(timer2);
+      window.clearTimeout(timer);
       window.clearTimeout(warm);
       target = null;
       if (open) {
@@ -21822,7 +22001,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
         const next = read2(row);
         void loader.current(next.key, next.status).catch(() => null);
       }, delay / 3);
-      timer2 = window.setTimeout(() => {
+      timer = window.setTimeout(() => {
         if (row.isConnected && target === row) show(row);
       }, delay);
     };
@@ -21851,7 +22030,7 @@ function ThreadGlanceCards({ root, load: load2 }) {
     window.addEventListener("resize", close);
     window.addEventListener("keydown", key, true);
     return () => {
-      window.clearTimeout(timer2);
+      window.clearTimeout(timer);
       window.clearTimeout(warm);
       host.removeEventListener("pointerover", over);
       host.removeEventListener("pointerleave", close);
@@ -22586,11 +22765,11 @@ function useDragReorder(listRef, { axis, itemSelector, enabled, onCommit, scroll
       const box = scroller.getBoundingClientRect();
       const low = horizontal ? box.left : box.top, high = horizontal ? box.right : box.bottom;
       const edge = 36;
-      const step2 = drag.last < low + edge ? -8 : drag.last > high - edge ? 8 : 0;
-      if (!step2) return;
+      const step = drag.last < low + edge ? -8 : drag.last > high - edge ? 8 : 0;
+      if (!step) return;
       const before = scrollOf(drag.list);
-      if (horizontal) scroller.scrollLeft += step2;
-      else scroller.scrollTop += step2;
+      if (horizontal) scroller.scrollLeft += step;
+      else scroller.scrollTop += step;
       if (scrollOf(drag.list) !== before) {
         layout();
         frame = window.requestAnimationFrame(autoScroll);
@@ -23194,30 +23373,30 @@ function MatterWorkbench({
       const target = document.activeElement;
       return target instanceof HTMLElement && !target.closest('.matter-phone-sheet, .matter-topbar, [data-testid="workbench-bottom-panel"]') && target.matches('textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="button"]), [contenteditable]:not([contenteditable="false"])');
     };
-    let timer2 = 0;
+    let timer = 0;
     setTyping(editing());
     const settle = () => {
-      window.clearTimeout(timer2);
+      window.clearTimeout(timer);
       document.removeEventListener("click", afterTap, true);
       setTyping(editing());
     };
     const afterTap = () => {
-      window.clearTimeout(timer2);
-      timer2 = window.setTimeout(settle, 0);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 0);
     };
     const focusIn = () => {
       if (editing()) settle();
     };
     const focusOut = () => window.setTimeout(() => {
       if (editing()) return;
-      window.clearTimeout(timer2);
-      timer2 = window.setTimeout(settle, 400);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 400);
       document.addEventListener("click", afterTap, { capture: true, once: true });
     }, 0);
     document.addEventListener("focusin", focusIn);
     document.addEventListener("focusout", focusOut);
     return () => {
-      window.clearTimeout(timer2);
+      window.clearTimeout(timer);
       document.removeEventListener("click", afterTap, true);
       document.removeEventListener("focusin", focusIn);
       document.removeEventListener("focusout", focusOut);
@@ -25964,7 +26143,7 @@ function pair(removed, added) {
   return pairs;
 }
 function diffWordMarks(lines, side, code) {
-  const marks2 = /* @__PURE__ */ new Map();
+  const marks = /* @__PURE__ */ new Map();
   let budget = WORD_MARK_LIMITS.totalChars;
   let removed = [], added = [];
   const flush = () => {
@@ -25978,8 +26157,8 @@ function diffWordMarks(lines, side, code) {
       if (budget > 0) for (const [from, to] of pair(left, right)) {
         const result = compare(left[from], right[to]);
         if (!result) continue;
-        if (result.left.length) marks2.set(removed[from], result.left);
-        if (result.right.length) marks2.set(added[to], result.right);
+        if (result.left.length) marks.set(removed[from], result.left);
+        if (result.right.length) marks.set(added[to], result.right);
       }
     }
     removed = [];
@@ -25994,18 +26173,18 @@ function diffWordMarks(lines, side, code) {
     else if (kind !== "note") flush();
   }
   flush();
-  return marks2;
+  return marks;
 }
-function markTokens(tokens, marks2) {
-  if (!marks2?.length) return tokens.map((token) => ({ content: token.content, marked: false, token }));
+function markTokens(tokens, marks) {
+  if (!marks?.length) return tokens.map((token) => ({ content: token.content, marked: false, token }));
   const pieces = [];
   let at2 = 0, next = 0;
   for (const token of tokens) {
     const end = at2 + token.content.length;
     let from = at2;
     while (from < end) {
-      while (next < marks2.length && marks2[next].end <= from) next += 1;
-      const mark = marks2[next];
+      while (next < marks.length && marks[next].end <= from) next += 1;
+      const mark = marks[next];
       const marked = Boolean(mark && mark.start <= from);
       const to = Math.min(end, !mark ? end : marked ? mark.end : mark.start);
       pieces.push({ content: token.content.slice(from - at2, to - at2), marked, token });
@@ -26162,7 +26341,7 @@ function DiffDetail({ text, compact = false, formatPath, quotePath }) {
       return [{ line, path: files.size > 1 ? path : "", kind, code, oldNumber, newNumber, tokens }];
     });
   }, [text, highlighter, theme, compact, formatPath]);
-  const marks2 = useMemo11(() => diffWordMarks(
+  const marks = useMemo11(() => diffWordMarks(
     rows,
     (row) => row.kind === "add" || row.kind === "remove" ? row.kind : row.line.startsWith("\\") ? "note" : null,
     (row) => row.code
@@ -26224,8 +26403,8 @@ function DiffDetail({ text, compact = false, formatPath, quotePath }) {
   const move = (event) => {
     if (!event.target.matches(".thread-diff-add") || event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
     event.preventDefault();
-    const step2 = event.key === "ArrowDown" ? 1 : -1;
-    for (let index = firstStop + step2; index >= 0 && index < rows.length; index += step2) {
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    for (let index = firstStop + step; index >= 0 && index < rows.length; index += step) {
       if (!numbered(rows[index])) continue;
       setStop(index);
       button(index)?.focus();
@@ -26250,7 +26429,7 @@ function DiffDetail({ text, compact = false, formatPath, quotePath }) {
             oldColumn ? /* @__PURE__ */ jsx85("span", { className: "thread-diff-number", children: row.oldNumber }) : null,
             /* @__PURE__ */ jsx85("span", { className: "thread-diff-number", children: row.newNumber }),
             /* @__PURE__ */ jsx85("span", { className: "thread-diff-sign", children: row.kind === "add" ? "+" : row.kind === "remove" ? "\u2212" : " " }),
-            /* @__PURE__ */ jsx85("code", { children: row.tokens || marks2.has(index) ? markTokens(row.tokens ?? [{ content: row.code }], marks2.get(index)).map(({ content, marked, token }, i) => /* @__PURE__ */ jsx85(
+            /* @__PURE__ */ jsx85("code", { children: row.tokens || marks.has(index) ? markTokens(row.tokens ?? [{ content: row.code }], marks.get(index)).map(({ content, marked, token }, i) => /* @__PURE__ */ jsx85(
               "span",
               {
                 ...marked ? { className: "diff-word", "data-side": row.kind } : {},
@@ -27854,9 +28033,9 @@ ${subject}`,
   const required = request.questions.filter((entry) => !entry.optional);
   const missing = required.filter((entry) => answersOf(entry).length === 0).length;
   const steps2 = !isDecision && request.questions.length > QUESTIONS_AT_ONCE ? request.questions.length : 0;
-  const step2 = Math.min(draft.step ?? 0, Math.max(0, steps2 - 1));
-  const lastStep = step2 >= steps2 - 1;
-  const shownQuestions = steps2 ? request.questions.slice(step2, step2 + 1) : request.questions;
+  const step = Math.min(draft.step ?? 0, Math.max(0, steps2 - 1));
+  const lastStep = step >= steps2 - 1;
+  const shownQuestions = steps2 ? request.questions.slice(step, step + 1) : request.questions;
   const stepOpen = steps2 > 0 && shownQuestions.some((entry) => !entry.optional && answersOf(entry).length === 0);
   const goTo = (next) => {
     update((current) => ({ ...current, step: next }));
@@ -27864,7 +28043,7 @@ ${subject}`,
   };
   const submit = () => {
     if (steps2 && !lastStep) {
-      if (!stepOpen) goTo(step2 + 1);
+      if (!stepOpen) goTo(step + 1);
       return;
     }
     if (missing) return;
@@ -27994,9 +28173,9 @@ ${subject}`,
       ) : null,
       request.acceptsMessage ? /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button is-words", disabled, onClick: openWords, children: translate(topic === "plan" ? "chat.optionPlanTell" : "chat.optionRejectTell") }) : null
     ] }) : /* @__PURE__ */ jsxs85("div", { className: "request-card-actions", children: [
-      steps2 ? /* @__PURE__ */ jsx94("span", { className: "request-card-step", children: translate("chat.requestStep", { index: step2 + 1, count: steps2 }) }) : null,
+      steps2 ? /* @__PURE__ */ jsx94("span", { className: "request-card-step", children: translate("chat.requestStep", { index: step + 1, count: steps2 }) }) : null,
       /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button", disabled, onClick: () => respond("decline", { allow: false }), children: label("decline", translate("chat.declineRequest")) }),
-      steps2 && step2 > 0 ? /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button", disabled, onClick: () => goTo(step2 - 1), children: translate("chat.requestStepBack") }) : null,
+      steps2 && step > 0 ? /* @__PURE__ */ jsx94("button", { type: "button", className: "request-card-button", disabled, onClick: () => goTo(step - 1), children: translate("chat.requestStepBack") }) : null,
       /* @__PURE__ */ jsxs85(
         "button",
         {
@@ -29293,7 +29472,7 @@ function animates() {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 function Collapse({ open, children: children2 }) {
-  const [phase2, setPhase] = useState72(open ? "open" : "closed");
+  const [phase, setPhase] = useState72(open ? "open" : "closed");
   const previous = useRef60(open);
   const last = useRef60(children2);
   if (open) last.current = children2;
@@ -29310,18 +29489,18 @@ function Collapse({ open, children: children2 }) {
       const outer = requestAnimationFrame(() => {
         inner = requestAnimationFrame(() => setPhase("growing"));
       });
-      const timer3 = window.setTimeout(() => setPhase("open"), DURATION + 40);
+      const timer2 = window.setTimeout(() => setPhase("open"), DURATION + 40);
       return () => {
         cancelAnimationFrame(outer);
         cancelAnimationFrame(inner);
-        window.clearTimeout(timer3);
+        window.clearTimeout(timer2);
       };
     }
     setPhase("closing");
-    const timer2 = window.setTimeout(() => setPhase("closed"), DURATION);
-    return () => window.clearTimeout(timer2);
+    const timer = window.setTimeout(() => setPhase("closed"), DURATION);
+    return () => window.clearTimeout(timer);
   }, [open]);
-  const shown = animates() ? phase2 : open ? "open" : "closed";
+  const shown = animates() ? phase : open ? "open" : "closed";
   if (shown === "closed") return null;
   return /* @__PURE__ */ jsx99(
     "div",
@@ -30079,12 +30258,12 @@ function ActivityCount({ part }) {
   useI18n();
   const Icon = ICONS2[part.key];
   const ref = useRef64(null);
-  const timer2 = useRef64(null);
+  const timer = useRef64(null);
   const [hint, setHint] = useState77(null);
   const touchRef = useRef64(false);
   const cancel = () => {
-    if (timer2.current !== null) window.clearTimeout(timer2.current);
-    timer2.current = null;
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = null;
     setHint(null);
   };
   const show = () => {
@@ -30094,9 +30273,9 @@ function ActivityCount({ part }) {
     setHint({ left: Math.min(Math.max(rect.left + rect.width / 2, 132), window.innerWidth - 132), top: below ? rect.bottom + 8 : rect.top - 8, below });
   };
   const arm = () => {
-    if (timer2.current !== null) return;
-    timer2.current = window.setTimeout(() => {
-      timer2.current = null;
+    if (timer.current !== null) return;
+    timer.current = window.setTimeout(() => {
+      timer.current = null;
       show();
     }, HINT_DELAY_MS);
   };
@@ -30116,7 +30295,7 @@ function ActivityCount({ part }) {
     };
   }, [hint]);
   useEffect56(() => () => {
-    if (timer2.current !== null) window.clearTimeout(timer2.current);
+    if (timer.current !== null) window.clearTimeout(timer.current);
   }, []);
   return /* @__PURE__ */ jsxs93(
     "span",
@@ -32209,7 +32388,7 @@ var MIN_VIEWPORTS = 8;
 var SETTLE_MS2 = 200;
 function observeTurnRendering(container, content, canRestore) {
   if (typeof ResizeObserver === "undefined" || typeof CSS === "undefined" || !CSS.supports?.("content-visibility", "auto") || !CSS.supports("contain-intrinsic-block-size", "auto 1px")) return;
-  let timer2;
+  let timer;
   let width = content.clientWidth;
   let marker;
   const rows = () => content.querySelectorAll(".thread-graph-message-list > [data-timeline-turn]");
@@ -32251,8 +32430,8 @@ function observeTurnRendering(container, content, canRestore) {
     const row = target.closest("[data-measured-turn]");
     if (!row || !content.contains(row)) return;
     reset(row);
-    window.clearTimeout(timer2);
-    timer2 = window.setTimeout(measure, SETTLE_MS2);
+    window.clearTimeout(timer);
+    timer = window.setTimeout(measure, SETTLE_MS2);
   }
   const mutations = new MutationObserver((records) => {
     for (const record of records) invalidate(record.target);
@@ -32260,12 +32439,12 @@ function observeTurnRendering(container, content, canRestore) {
   mutations.observe(content, { childList: true, subtree: true, attributeFilter: ["aria-expanded"] });
   const loaded = (event) => invalidate(event.target);
   content.addEventListener("load", loaded, true);
-  const moving2 = () => {
+  const moving = () => {
     if (marker && width === content.clientWidth) marker = void 0;
   };
-  container.addEventListener("scroll", moving2);
+  container.addEventListener("scroll", moving);
   const observer = new ResizeObserver(() => {
-    window.clearTimeout(timer2);
+    window.clearTimeout(timer);
     const next = content.clientWidth;
     if (next !== width) {
       width = next;
@@ -32277,7 +32456,7 @@ function observeTurnRendering(container, content, canRestore) {
         container.scrollTop += delta;
       }
     }
-    if (width) timer2 = window.setTimeout(measure, SETTLE_MS2);
+    if (width) timer = window.setTimeout(measure, SETTLE_MS2);
   });
   observer.observe(content);
   container.addEventListener("scrollend", remember);
@@ -32285,8 +32464,8 @@ function observeTurnRendering(container, content, canRestore) {
     observer.disconnect();
     mutations.disconnect();
     content.removeEventListener("load", loaded, true);
-    container.removeEventListener("scroll", moving2);
-    window.clearTimeout(timer2);
+    container.removeEventListener("scroll", moving);
+    window.clearTimeout(timer);
     container.removeEventListener("scrollend", remember);
     clear();
   };
@@ -35024,12 +35203,12 @@ function createShellAttachPromiseController({
       pending?.waiters.push(resolve);
     }),
     start: ({ timeoutMs, setTimeout: setTimeout2, onTimeout }) => new Promise((resolve) => {
-      const timer2 = setTimeout2(() => {
+      const timer = setTimeout2(() => {
         pending = null;
         onTimeout();
         resolve(false);
       }, timeoutMs);
-      pending = { waiters: [resolve], timer: timer2 };
+      pending = { waiters: [resolve], timer };
     }),
     settle,
     clear: () => {
@@ -36021,7 +36200,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
   useI18n();
   const [query, setQuery] = useState87(initialQuery);
   const [found, setFound] = useState87({ matches: [], more: false, index: -1 });
-  const [marks2, setMarks] = useState87([]);
+  const [marks, setMarks] = useState87([]);
   const [below, setBelow] = useState87(() => findBarBelow(terminal, host));
   const input = useRef71(null);
   const bar = useRef71(null);
@@ -36074,7 +36253,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
     const row = at2 ? at2.marker && at2.marker.line >= 0 ? at2.marker.line : at2.row : buffer.viewportY + terminal.rows - 1;
     stand({ matches: matches2, more: more2, index: matchNear(matches2, row, at2?.x) }, reveal);
   }, [host, stand, terminal]);
-  const step2 = (by) => {
+  const step = (by) => {
     const { matches: matches2, more: more2, index: index2 } = foundRef.current;
     if (matches2.length) stand({ matches: matches2, more: more2, index: (index2 + by + matches2.length) % matches2.length }, true);
   };
@@ -36088,12 +36267,12 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
   const queryRef = useRef71(query);
   queryRef.current = query;
   useEffect64(() => {
-    let timer2 = null;
+    let timer = null;
     let resized;
     let frame = 0;
     const later = () => {
-      timer2 ??= window.setTimeout(() => {
-        timer2 = null;
+      timer ??= window.setTimeout(() => {
+        timer = null;
         search(queryRef.current, false);
       }, SEARCH_AGAIN_MS);
     };
@@ -36115,7 +36294,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
       })
     ];
     return () => {
-      if (timer2 !== null) window.clearTimeout(timer2);
+      if (timer !== null) window.clearTimeout(timer);
       window.clearTimeout(resized);
       cancelAnimationFrame(frame);
       for (const listener of listeners2) listener.dispose();
@@ -36126,7 +36305,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
   const { matches, more, index } = found;
   const count = !query ? "" : matches.length ? `${index + 1}/${more ? `${TERMINAL_FIND_LIMIT}+` : matches.length}` : translate("files.terminalFindNone");
   return /* @__PURE__ */ jsxs99(Fragment50, { children: [
-    /* @__PURE__ */ jsx112("div", { className: "terminal-find-marks", "aria-hidden": "true", children: marks2.map((mark) => /* @__PURE__ */ jsx112(
+    /* @__PURE__ */ jsx112("div", { className: "terminal-find-marks", "aria-hidden": "true", children: marks.map((mark) => /* @__PURE__ */ jsx112(
       "span",
       {
         className: mark.current ? "is-current" : void 0,
@@ -36176,7 +36355,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
                 const by = event.key === "ArrowUp" || event.key === "Enter" && !event.shiftKey ? -1 : event.key === "ArrowDown" || event.key === "Enter" ? 1 : null;
                 if (by === null) return;
                 event.preventDefault();
-                step2(by);
+                step(by);
               }
             }
           ),
@@ -36190,7 +36369,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
               title: `${translate("files.terminalFindPrevious")} (Enter)`,
               disabled: !matches.length,
               onMouseDown: (event) => event.preventDefault(),
-              onClick: () => step2(-1),
+              onClick: () => step(-1),
               children: /* @__PURE__ */ jsx112(ChevronUp4, { size: 16 })
             }
           ),
@@ -36203,7 +36382,7 @@ function TerminalFind({ terminal, host, request, initialQuery, onQuery, onClose 
               title: `${translate("files.terminalFindNext")} (Shift+Enter)`,
               disabled: !matches.length,
               onMouseDown: (event) => event.preventDefault(),
-              onClick: () => step2(1),
+              onClick: () => step(1),
               children: /* @__PURE__ */ jsx112(ChevronDown10, { size: 16 })
             }
           ),
@@ -37244,11 +37423,11 @@ var ShellPane = forwardRef(
         carried += lastY - y;
         lastY = y;
         while (Math.abs(carried) >= row) {
-          const step2 = Math.sign(carried) * row;
-          carried -= step2;
+          const step = Math.sign(carried) * row;
+          carried -= step;
           const touch = event.touches[0];
           screen.dispatchEvent(new WheelEvent("wheel", {
-            deltaY: step2,
+            deltaY: step,
             deltaMode: WheelEvent.DOM_DELTA_PIXEL,
             clientX: touch.clientX,
             clientY: touch.clientY,
@@ -37859,8 +38038,8 @@ function TerminalDetailsDialog({
       );
     };
     refresh();
-    const timer2 = window.setInterval(refresh, 500);
-    return () => window.clearInterval(timer2);
+    const timer = window.setInterval(refresh, 500);
+    return () => window.clearInterval(timer);
   }, [open, shell]);
   if (!open || !shell) {
     return null;
@@ -39794,8 +39973,8 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
   const [gone, setGone] = useState94(false);
   useEffect71(() => {
     if (!gone) return;
-    const timer2 = window.setTimeout(() => setGone(false), GONE_NOTE_MS);
-    return () => window.clearTimeout(timer2);
+    const timer = window.setTimeout(() => setGone(false), GONE_NOTE_MS);
+    return () => window.clearTimeout(timer);
   }, [gone]);
   const at2 = Math.max(0, requests.findIndex((request2) => request2.id === chosen));
   const request = requests[at2] ?? null;
@@ -39813,8 +39992,8 @@ function RequestDock({ requests, items, respondingRequestId, onRespond, loadItem
   if (!request) return goneNote ? /* @__PURE__ */ jsx123("div", { className: "request-dock", children: goneNote }) : null;
   const topic = requestTopic(request, item);
   const many = requests.length > 1;
-  const go = (step2) => {
-    const next = requests[(at2 + step2 + requests.length) % requests.length].id;
+  const go = (step) => {
+    const next = requests[(at2 + step + requests.length) % requests.length].id;
     shown.current = { id: next, at: 0 };
     setChosen(next);
   };
@@ -40203,7 +40382,7 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
   const [active, setActive] = useState96(null);
   const [busy, setBusy] = useState96(null);
   const [error, setError] = useState96(null);
-  const timer2 = useRef81(0);
+  const timer = useRef81(0);
   const container = useCallback32(() => rail.current?.parentElement?.querySelector('[data-testid="thread-scroll-container"]') ?? null, []);
   useLayoutEffect34(() => {
     const node = rail.current;
@@ -40233,7 +40412,7 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
       node.removeEventListener("scroll", schedule);
     };
   }, [container, entries2]);
-  useEffect73(() => () => window.clearTimeout(timer2.current), []);
+  useEffect73(() => () => window.clearTimeout(timer.current), []);
   const ticks = useMemo23(() => outlineTicks(entries2.length, height, PITCH), [entries2.length, height]);
   const pitch = Math.min(PITCH_MAX, Math.max(PITCH, height / Math.max(1, ticks.length)));
   const at2 = (key2) => key2 === null ? -1 : entries2.findIndex((entry) => entry.key === key2);
@@ -40244,14 +40423,14 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
   const currentTick = currentAt < 0 ? ticks.length - 1 : tickOf(currentAt);
   const focusTick = activeTick >= 0 ? activeTick : currentTick;
   const show = (index, now = false) => {
-    window.clearTimeout(timer2.current);
+    window.clearTimeout(timer.current);
     const key2 = entries2[index]?.key ?? null;
     if (now || active !== null) setActive(key2);
-    else timer2.current = window.setTimeout(() => setActive(key2), OPEN_MS2);
+    else timer.current = window.setTimeout(() => setActive(key2), OPEN_MS2);
   };
   const hide = (delay = CLOSE_MS) => {
-    window.clearTimeout(timer2.current);
-    timer2.current = window.setTimeout(() => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
       setActive(null);
       setError(null);
     }, delay);
@@ -40336,7 +40515,7 @@ function TurnOutlineRail({ entries: entries2, bottom, onJump }) {
             className: "turn-outline-card",
             "data-align": y < height * 0.3 ? "start" : y > height * 0.7 ? "end" : "center",
             style: { top: y },
-            onPointerEnter: () => window.clearTimeout(timer2.current),
+            onPointerEnter: () => window.clearTimeout(timer.current),
             children: /* @__PURE__ */ jsxs113("div", { className: "turn-outline-card-body", children: [
               tick.to - tick.from > 1 ? /* @__PURE__ */ jsx126("ul", { className: "turn-outline-card-list", children: entries2.slice(tick.from, tick.to).map((entry, offset) => /* @__PURE__ */ jsx126("li", { children: /* @__PURE__ */ jsx126(
                 "button",
@@ -45424,47 +45603,24 @@ styleInject(".thread-graph-dialog.thread-map-tip.thread-glance {\n  width: min(3
 styleInject(".request-spin {\n  animation: request-spin 1s linear infinite;\n}\n.request-pulse {\n  animation: request-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n@keyframes request-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes request-pulse {\n  50% {\n    opacity: .5;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .request-spin,\n  .request-pulse,\n  .workbench-thread-picker-popover .is-spinning {\n    animation: none;\n  }\n}\n");
 
 // src/styles/status-motion.css
-styleInject(":root {\n  --status-motion-turn: status-turn 9s infinite;\n  --status-motion-breathe: status-breathe 3s infinite;\n  --status-motion-wave: status-wave 3s infinite;\n  --status-motion-flip: status-flip 9s infinite;\n  --status-motion-blink: status-blink 3s infinite;\n}\n@keyframes status-turn {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: steps(1);\n  }\n  0.5556% {\n    transform: rotate(10deg);\n    animation-timing-function: steps(1);\n  }\n  1.1111% {\n    transform: rotate(30deg);\n    animation-timing-function: steps(2);\n  }\n  2.2222% {\n    transform: rotate(90deg);\n    animation-timing-function: steps(1);\n  }\n  2.7778% {\n    transform: rotate(110deg);\n    animation-timing-function: steps(1);\n  }\n  3.3333% {\n    transform: rotate(120deg);\n    animation-timing-function: steps(1);\n  }\n  33.3333% {\n    transform: rotate(120deg);\n    animation-timing-function: steps(1);\n  }\n  33.8889% {\n    transform: rotate(130deg);\n    animation-timing-function: steps(1);\n  }\n  34.4444% {\n    transform: rotate(150deg);\n    animation-timing-function: steps(2);\n  }\n  35.5556% {\n    transform: rotate(210deg);\n    animation-timing-function: steps(1);\n  }\n  36.1111% {\n    transform: rotate(230deg);\n    animation-timing-function: steps(1);\n  }\n  36.6667% {\n    transform: rotate(240deg);\n    animation-timing-function: steps(1);\n  }\n  66.6667% {\n    transform: rotate(240deg);\n    animation-timing-function: steps(1);\n  }\n  67.2222% {\n    transform: rotate(250deg);\n    animation-timing-function: steps(1);\n  }\n  67.7778% {\n    transform: rotate(270deg);\n    animation-timing-function: steps(2);\n  }\n  68.8889% {\n    transform: rotate(330deg);\n    animation-timing-function: steps(1);\n  }\n  69.4444% {\n    transform: rotate(350deg);\n    animation-timing-function: steps(1);\n  }\n  70%, 100% {\n    transform: rotate(360deg);\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-breathe {\n  0% {\n    opacity: 1;\n    animation-timing-function: steps(3);\n  }\n  5% {\n    opacity: .3;\n    animation-timing-function: steps(3);\n  }\n  10%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-wave {\n  0% {\n    opacity: 1;\n    animation-timing-function: steps(2);\n  }\n  3.3333% {\n    opacity: .25;\n    animation-timing-function: steps(2);\n  }\n  6.6667%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-flip {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: steps(1);\n  }\n  0.5556% {\n    transform: rotate(15deg);\n    animation-timing-function: steps(1);\n  }\n  1.1111% {\n    transform: rotate(45deg);\n    animation-timing-function: steps(2);\n  }\n  2.2222% {\n    transform: rotate(135deg);\n    animation-timing-function: steps(1);\n  }\n  2.7778% {\n    transform: rotate(165deg);\n    animation-timing-function: steps(1);\n  }\n  3.3333%, 100% {\n    transform: rotate(180deg);\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-blink {\n  0% {\n    opacity: .15;\n    animation-timing-function: steps(1);\n  }\n  10%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n}\n.status-arc {\n  animation: var(--status-motion-turn);\n}\n.status-dots > * {\n  animation: var(--status-motion-wave);\n}\n.status-dots > :nth-child(2) {\n  animation-delay: 50ms;\n}\n.status-dots > :nth-child(3) {\n  animation-delay: 100ms;\n}\n:root[data-pockymoe-rendering=paused] {\n  --status-motion-turn: none;\n  --status-motion-breathe: none;\n  --status-motion-wave: none;\n  --status-motion-flip: none;\n  --status-motion-blink: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --status-motion-turn: none;\n    --status-motion-breathe: none;\n    --status-motion-wave: none;\n    --status-motion-flip: none;\n    --status-motion-blink: none;\n  }\n}\n");
+styleInject(":root {\n  --status-motion-turn: status-turn 1.4s linear infinite;\n  --status-motion-breathe: status-breathe 2.4s infinite;\n  --status-motion-wave: status-wave 1.2s infinite;\n  --status-motion-flip: status-flip 2.4s infinite;\n  --status-motion-blink: status-blink 1.2s infinite;\n}\n@keyframes status-turn {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@keyframes status-breathe {\n  0%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(6);\n  }\n  12.5% {\n    opacity: .905;\n    animation-timing-function: steps(6);\n  }\n  25% {\n    opacity: .675;\n    animation-timing-function: steps(6);\n  }\n  37.5% {\n    opacity: .445;\n    animation-timing-function: steps(6);\n  }\n  50% {\n    opacity: .35;\n    animation-timing-function: steps(6);\n  }\n  62.5% {\n    opacity: .445;\n    animation-timing-function: steps(6);\n  }\n  75% {\n    opacity: .675;\n    animation-timing-function: steps(6);\n  }\n  87.5% {\n    opacity: .905;\n    animation-timing-function: steps(6);\n  }\n}\n@keyframes status-wave {\n  0% {\n    opacity: 1;\n    animation-timing-function: steps(6);\n  }\n  25% {\n    opacity: .25;\n    animation-timing-function: steps(6);\n  }\n  50%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n}\n@keyframes status-flip {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: cubic-bezier(.45, 0, .2, 1);\n  }\n  33%, 100% {\n    transform: rotate(180deg);\n  }\n}\n@keyframes status-blink {\n  0%, 100% {\n    opacity: 1;\n    animation-timing-function: steps(1);\n  }\n  50% {\n    opacity: .15;\n    animation-timing-function: steps(1);\n  }\n}\n.status-arc {\n  animation: var(--status-motion-turn);\n}\n.status-dots > * {\n  animation: var(--status-motion-wave);\n}\n.status-dots > :nth-child(2) {\n  animation-delay: 150ms;\n}\n.status-dots > :nth-child(3) {\n  animation-delay: 300ms;\n}\n:root[data-pockymoe-rendering=paused] {\n  --status-motion-turn: none;\n  --status-motion-breathe: none;\n  --status-motion-wave: none;\n  --status-motion-flip: none;\n  --status-motion-blink: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --status-motion-turn: none;\n    --status-motion-breathe: none;\n    --status-motion-wave: none;\n    --status-motion-flip: none;\n    --status-motion-blink: none;\n  }\n}\n");
 
 // src/statusMotion.ts
-var BEAT = 3e3;
-var MOVE = 300;
-var SETTLE = 30;
-var marks = /* @__PURE__ */ new Set();
-var timer;
 var installed = false;
-var phase = () => performance.now() % BEAT;
-var moving = () => phase() < MOVE + SETTLE;
-function set(mark, move) {
-  if (!move) {
-    if (mark.playState === "running") mark.pause();
-  } else if (mark.startTime !== 0) mark.startTime = 0;
-}
-function step() {
-  timer = void 0;
-  if (document.hidden) return;
-  const move = moving();
-  for (const mark of marks) {
-    if (mark.playState === "idle") marks.delete(mark);
-    else set(mark, move);
-  }
-  if (marks.size) timer = setTimeout(step, (move ? MOVE + SETTLE : BEAT) - phase() + 2);
+var isStatus = (animation) => !!animation.animationName?.startsWith("status-");
+function set(mark) {
+  if (document.hidden) mark.pause();
+  else if (mark.startTime !== 0) mark.startTime = 0;
 }
 function installStatusMotion() {
   if (installed || typeof document === "undefined") return;
   installed = true;
   document.addEventListener("animationstart", (event) => {
     if (!event.animationName.startsWith("status-") || !(event.target instanceof Element)) return;
-    for (const animation of event.target.getAnimations?.({ subtree: event.pseudoElement !== "" }) ?? []) {
-      if (marks.has(animation) || !animation.animationName?.startsWith("status-")) continue;
-      marks.add(animation);
-      animation.startTime = 0;
-      set(animation, moving());
-    }
-    if (timer === void 0) step();
+    for (const animation of event.target.getAnimations?.({ subtree: event.pseudoElement !== "" }) ?? []) if (isStatus(animation)) set(animation);
   }, { capture: true, passive: true });
   document.addEventListener("visibilitychange", () => {
-    if (timer === void 0) step();
+    for (const animation of document.getAnimations?.() ?? []) if (isStatus(animation)) set(animation);
   });
 }
 

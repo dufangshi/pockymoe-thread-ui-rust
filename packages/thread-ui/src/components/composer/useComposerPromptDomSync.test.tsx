@@ -7,6 +7,43 @@ import { serializeEditorPrompt } from './contentEditablePrompt';
 import { useComposerPromptDomSync } from './useComposerPromptDomSync';
 import type { PromptSegment } from './composerUtils';
 
+it('updates native attachment tiles without a new preview URL or resetting the caret', () => {
+  const host = document.createElement('div');
+  const editor = document.createElement('textarea');
+  const tiles = document.createElement('div');
+  tiles.dataset.promptTiles = '';
+  host.append(tiles, editor);
+  document.body.append(host);
+  const preview = { current: '' };
+  const marker = '[FILE a.txt]';
+  function Harness({ attached }: { attached: boolean }) {
+    const segments: PromptSegment[] = attached ? [
+      { type: 'attachment', key: 'file', attachment: { clientId: 'file', placeholder: marker, kind: 'file', originalName: 'a.txt', file: new File([], 'a.txt') } },
+    ] : [];
+    useComposerPromptDomSync({ promptRef: { current: editor }, isShellView: false,
+      prompt: attached ? marker : '', promptSegments: segments, attachmentPreviewUrls: {}, previewSignature: '',
+      pendingSelectionRef: { current: null }, pendingInsertedAttachmentIdsRef: { current: [] },
+      selectionSnapshotRef: { current: null }, renderedPreviewSignatureRef: preview,
+      serializeEditorPrompt: () => serializeEditorPrompt(editor), restoreSelection: vi.fn(),
+      editorTextRef: { current: null }, adoptEditorText: vi.fn(),
+    });
+    return null;
+  }
+  const root = createRoot(document.createElement('div'));
+  const render = (attached: boolean) => flushSync(() => root.render(<Harness attached={attached} />));
+  render(false);
+  render(true);
+  expect(tiles.querySelector('[data-client-id=file]')).not.toBeNull();
+  editor.focus();
+  editor.setSelectionRange(0, 0);
+  render(true);
+  expect(editor.selectionStart).toBe(0);
+  render(false);
+  expect(tiles.childElementCount).toBe(0);
+  flushSync(() => root.unmount());
+  host.remove();
+});
+
 it('updates an asynchronous image preview without replacing dictation text or moving its selection', () => {
   const editor = document.createElement('div');
   editor.tabIndex = 0;

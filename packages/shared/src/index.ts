@@ -206,6 +206,7 @@ export interface AgentBackendManagementSchemaDto {
 }
 
 export interface ModelOptionDto {
+  upstream?: { id: string; kind: 'oauth' | 'device' | 'connection' | 'group'; name?: string | null };
   id: string;
   model: string;
   displayName: string;
@@ -338,6 +339,7 @@ export type ReasoningEffortDto =
   | 'xhigh'
   | 'max'
   | 'ultra'
+  | 'persistent'
   | (string & {}); // ACP values are opaque, including the provider-default empty value.
 export type CollaborationModeDto = 'default' | 'plan';
 export type SandboxModeDto = 'read-only' | 'workspace-write' | 'danger-full-access';

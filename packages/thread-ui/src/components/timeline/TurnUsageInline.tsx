@@ -17,7 +17,7 @@ export function displayModelName(raw: string) {
       return model;
     }
   }
-  return model.replace(/^pmroute-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}-(?=.)/i, '');
+  return model.replace(/^pm(?:route|thread)-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}-(?=.)/i, '');
 }
 
 /** The model that ran; Claude names its API error replies' model "<synthetic>". */

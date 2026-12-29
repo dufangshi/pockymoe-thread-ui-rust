@@ -2237,8 +2237,8 @@ interface SubagentDirectory {
 declare function createSubagentDirectory(): SubagentDirectory;
 declare const SubagentDirectoryContext: react.Context<SubagentDirectory>;
 
-/** Lets the browser sleep between the movements of status marks. Two timers a
- * beat serve every mark; none is set while the page shows no moving mark. */
+/** Keeps status marks (styles/status-motion.css) on one clock, and pauses them
+ * while the page is hidden so that they cost nothing there. It sets no timer. */
 declare function installStatusMotion(): void;
 
 /** The prompts this reader sent in the thread, oldest first. Wakes, messages of

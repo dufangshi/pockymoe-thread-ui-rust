@@ -6540,6 +6540,7 @@ declare const en: {
     readonly "chat.effortLevel.xhigh": "xhigh";
     readonly "chat.effortLevel.max": "max";
     readonly "chat.effortLevel.ultra": "ultra";
+    readonly "chat.effortLevel.persistent": "persistent";
     readonly "chat.queueNextPrompt": "Queue the next prompt";
     readonly "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": ", {{queue}} to queue · {{steer}} to steer";
     readonly "chat.enterToQueueCtrlEnterToSteer": ", Enter to queue · {{steer}} to steer";
@@ -6604,6 +6605,13 @@ declare const en: {
     readonly "chat.sendUnavailableLabel": "{{value1}}: {{value2}}";
     readonly "chat.modelPickerSearch": "Search models";
     readonly "chat.modelPickerAgents": "Agents";
+    readonly "chat.modelPickerSources": "Upstreams";
+    readonly "chat.modelPickerSwitchHarness": "Switch harness";
+    readonly "chat.modelPickerSwitchSource": "Switch upstream";
+    readonly "chat.modelPickerOAuth": "Native sign-in";
+    readonly "chat.modelPickerDevice": "Device default";
+    readonly "chat.modelPickerSourceStop": "Stop the running turn to switch upstreams.";
+    readonly "chat.modelPickerSourceFork": "Codex continues in a new session with this thread’s history.";
     readonly "chat.modelPickerCurrent": "current";
     readonly "chat.modelPickerContext": "Context";
     readonly "chat.modelPickerPrice": "$/1M in · out";
@@ -17675,6 +17683,7 @@ declare const zhCN: {
     "chat.effortLevel.xhigh": "很高";
     "chat.effortLevel.max": "最高";
     "chat.effortLevel.ultra": "极高";
+    "chat.effortLevel.persistent": "持续推理";
     "chat.queueNextPrompt": "排队下一条";
     "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": "，{{queue}} 排队 · {{steer}} 插话";
     "chat.enterToQueueCtrlEnterToSteer": "，Enter 排队 · {{steer}} 插话";
@@ -17739,6 +17748,13 @@ declare const zhCN: {
     "chat.sendUnavailableLabel": "{{value1}}：{{value2}}";
     "chat.modelPickerSearch": "搜索模型";
     "chat.modelPickerAgents": "智能体";
+    "chat.modelPickerSources": "上游";
+    "chat.modelPickerSwitchHarness": "切换 Harness";
+    "chat.modelPickerSwitchSource": "切换上游";
+    "chat.modelPickerOAuth": "原生登录";
+    "chat.modelPickerDevice": "本机默认";
+    "chat.modelPickerSourceStop": "切换上游需要先停止当前回合。";
+    "chat.modelPickerSourceFork": "Codex 将带着本线程的历史在新会话中继续。";
     "chat.modelPickerCurrent": "当前";
     "chat.modelPickerContext": "上下文";
     "chat.modelPickerPrice": "每百万 入 · 出";
@@ -25967,6 +25983,7 @@ declare const resources: {
         readonly "chat.effortLevel.xhigh": "xhigh";
         readonly "chat.effortLevel.max": "max";
         readonly "chat.effortLevel.ultra": "ultra";
+        readonly "chat.effortLevel.persistent": "persistent";
         readonly "chat.queueNextPrompt": "Queue the next prompt";
         readonly "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": ", {{queue}} to queue · {{steer}} to steer";
         readonly "chat.enterToQueueCtrlEnterToSteer": ", Enter to queue · {{steer}} to steer";
@@ -26031,6 +26048,13 @@ declare const resources: {
         readonly "chat.sendUnavailableLabel": "{{value1}}: {{value2}}";
         readonly "chat.modelPickerSearch": "Search models";
         readonly "chat.modelPickerAgents": "Agents";
+        readonly "chat.modelPickerSources": "Upstreams";
+        readonly "chat.modelPickerSwitchHarness": "Switch harness";
+        readonly "chat.modelPickerSwitchSource": "Switch upstream";
+        readonly "chat.modelPickerOAuth": "Native sign-in";
+        readonly "chat.modelPickerDevice": "Device default";
+        readonly "chat.modelPickerSourceStop": "Stop the running turn to switch upstreams.";
+        readonly "chat.modelPickerSourceFork": "Codex continues in a new session with this thread’s history.";
         readonly "chat.modelPickerCurrent": "current";
         readonly "chat.modelPickerContext": "Context";
         readonly "chat.modelPickerPrice": "$/1M in · out";
@@ -37101,6 +37125,7 @@ declare const resources: {
         "chat.effortLevel.xhigh": "很高";
         "chat.effortLevel.max": "最高";
         "chat.effortLevel.ultra": "极高";
+        "chat.effortLevel.persistent": "持续推理";
         "chat.queueNextPrompt": "排队下一条";
         "chat.ctrlEnterToQueueCtrlShiftEnterToSteer": "，{{queue}} 排队 · {{steer}} 插话";
         "chat.enterToQueueCtrlEnterToSteer": "，Enter 排队 · {{steer}} 插话";
@@ -37165,6 +37190,13 @@ declare const resources: {
         "chat.sendUnavailableLabel": "{{value1}}：{{value2}}";
         "chat.modelPickerSearch": "搜索模型";
         "chat.modelPickerAgents": "智能体";
+        "chat.modelPickerSources": "上游";
+        "chat.modelPickerSwitchHarness": "切换 Harness";
+        "chat.modelPickerSwitchSource": "切换上游";
+        "chat.modelPickerOAuth": "原生登录";
+        "chat.modelPickerDevice": "本机默认";
+        "chat.modelPickerSourceStop": "切换上游需要先停止当前回合。";
+        "chat.modelPickerSourceFork": "Codex 将带着本线程的历史在新会话中继续。";
         "chat.modelPickerCurrent": "当前";
         "chat.modelPickerContext": "上下文";
         "chat.modelPickerPrice": "每百万 入 · 出";

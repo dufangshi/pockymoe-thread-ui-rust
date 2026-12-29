@@ -5,8 +5,9 @@ import { attachInputTrace, clearInputTrace, inputTraceCount, inputTraceEnabled, 
 import { GraphWorkspaceImageLightbox } from '../ZoomableImage';
 import { AlertTriangle, X } from 'lucide-react';
 import type { ComposerQuoteDraft } from './composerUtils';
-import { removeEditorAttachment } from './contentEditablePrompt';
+import { type PromptEditor, removeEditorAttachment } from './contentEditablePrompt';
 import { guardPromptRewrites } from './promptRewrite';
+import { guardNativePrompt } from './nativePrompt';
 import type { PromptQuote } from './promptQuotes';
 import type { QuoteNote } from '../quotes/quoteNotes';
 import { ComposerQuoteStack } from '../quotes/ComposerQuoteStack';
@@ -23,7 +24,7 @@ import type {
 } from 'react';
 
 interface ComposerPromptEditorProps {
-  promptRef: RefObject<HTMLDivElement | null>;
+  promptRef: RefObject<PromptEditor | null>;
   prompt: string;
   /** The quotes the prompt refers to, in its order: one "N annotations" chip above it. */
   quotes?: ComposerQuoteDraft[];
@@ -46,16 +47,16 @@ interface ComposerPromptEditorProps {
   graphChatInputClassName: string;
   onInterrupt?: () => Promise<void> | void;
   onInput: () => void;
-  onPointerDown?: (event: PointerEvent<HTMLDivElement>) => void;
-  onPaste: (event: ClipboardEvent<HTMLDivElement>) => void;
-  onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
+  onPointerDown?: (event: PointerEvent<PromptEditor>) => void;
+  onPaste: (event: ClipboardEvent<PromptEditor>) => void;
+  onKeyDown: (event: KeyboardEvent<PromptEditor>) => void;
   onKeyUp: () => void;
   onMouseUp: () => void;
   onBlur: () => void;
-  onDragEnter: (event: DragEvent<HTMLDivElement>) => void;
-  onDragOver: (event: DragEvent<HTMLDivElement>) => void;
-  onDragLeave: (event: DragEvent<HTMLDivElement>) => void;
-  onDrop: (event: DragEvent<HTMLDivElement>) => void;
+  onDragEnter: (event: DragEvent<PromptEditor>) => void;
+  onDragOver: (event: DragEvent<PromptEditor>) => void;
+  onDragLeave: (event: DragEvent<PromptEditor>) => void;
+  onDrop: (event: DragEvent<PromptEditor>) => void;
 }
 
 function hasIOSNativeBridge() {
@@ -130,7 +131,12 @@ export function ComposerPromptEditor({
   // Off unless the page was opened with ?inputtrace=1: see inputTrace.ts.
   const tracing = inputTraceEnabled();
   const traced = useSyncExternalStore(subscribeInputTrace, inputTraceCount, () => 0);
-  useEffect(() => promptRef.current ? guardPromptRewrites(promptRef.current) : undefined, [promptRef]);
+  const native = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const Editor = native ? 'textarea' : 'div';
+  useEffect(() => {
+    const editor = promptRef.current;
+    if (editor) return editor instanceof HTMLTextAreaElement ? guardNativePrompt(editor) : guardPromptRewrites(editor);
+  }, [promptRef]);
   useEffect(() => (tracing && promptRef.current ? attachInputTrace(promptRef.current) : undefined), [promptRef, tracing]);
   // A quote, wherever it is pressed (the annotations list or its tile in the
   // text), goes to its passage in the conversation, which offers its comment.
@@ -209,13 +215,19 @@ export function ComposerPromptEditor({
             {promptPlaceholderHint ? <span className="thread-composer-placeholder-hint">{promptPlaceholderHint}</span> : null}
           </span>
         )}
-        <div
-          ref={promptRef}
+        {native && <div data-prompt-tiles="" className="flex flex-wrap gap-1 empty:hidden"
+          onClick={event => { const tile = attachmentTile(event.target); if (tile) openTile(tile); }}
+          onKeyDown={event => {
+            const tile = attachmentTile(event.target);
+            if (tile && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openTile(tile); }
+          }} />}
+        <Editor
+          ref={(node: PromptEditor | null) => { promptRef.current = node; }}
           role="textbox"
           aria-label={translate("chat.prompt")}
           aria-multiline="true"
           {...(mention ? { 'aria-autocomplete': 'list' as const, 'aria-controls': mention.listId, 'aria-activedescendant': mention.activeId } : {})}
-          contentEditable={disabled ? false : 'plaintext-only'}
+          {...(native ? { rows: 1, disabled } : { contentEditable: disabled ? false : 'plaintext-only' as const })}
           inputMode="text"
           suppressContentEditableWarning
           // Lines scrolled out above fade at the top edge (§17: hidden, not missing).

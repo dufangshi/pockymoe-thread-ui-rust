@@ -2,7 +2,7 @@ import { revealCaret } from './caretViewport';
 import { KeyOrder } from '../keyOrder';
 import { textFromClipboardHtml } from '../document';
 import { CARD_ACTION_ATTRIBUTE, createCard, isPaintedCard, paintCard } from './cardView';
-import { DeletionRun, planDeletion } from './deletionGuard';
+import { DEFAULT_RUN_GAP, DeletionRun, planDeletion } from './deletionGuard';
 import {
   CARD_ATTRIBUTE,
   insertAtPosition,
@@ -84,6 +84,10 @@ interface ArmedCard {
 const IME_KEY_CODE = 229;
 const NATIVE_INSERTIONS = new Set(['insertText', 'insertParagraph', 'insertLineBreak']);
 
+function lineStart(text: string, caret: number): number {
+  return caret === 0 ? 0 : text.lastIndexOf('\n', caret - 1) + 1;
+}
+
 function groupOf(inputType: string, isComposing: boolean): EditGroup {
   if (isComposing || inputType.includes('Composition')) return 'compose';
   if (inputType.startsWith('delete')) return 'delete';
@@ -120,6 +124,8 @@ export class EditorController {
   readonly #keyOrder = new KeyOrder();
   #insertion: (TextRange & { lastStart: number }) | null = null;
   #backwardFloor: number | null = null;
+  #lastKeylessDelete: number | null = null;
+  #misplaced: { target: TextRange; intended: TextRange; data: string } | null = null;
   #pendingComposition = false;
   readonly #registry = new Map<string, CardDescriptor>();
   #labels: EditorLabels;
@@ -195,6 +201,7 @@ export class EditorController {
   select(range: TextRange, options: { readonly focus?: boolean | undefined } = {}): void {
     this.#flushMutations();
     const snapped = snapRange(this.#content, range);
+    this.#endKeyRun();
     this.#placeSelection(snapped);
     this.#updateSelection(snapped);
     if (this.#hasFocus()) this.#queueReveal();
@@ -303,7 +310,9 @@ export class EditorController {
     root.addEventListener('beforeinput', (event) => this.#handleBeforeInput(event), options);
     root.addEventListener('input', (event) => this.#handleInput(event), options);
     root.addEventListener('compositionstart', () => {
-      this.#endKeyRun();
+      // Composing a word invalidates outstanding keys, but can still be
+      // part of the utterance being edited at this caret.
+      this.#clearPendingKeys();
       this.#isComposing = true;
       root.dataset.imeComposing = 'true';
     }, options);
@@ -334,8 +343,48 @@ export class EditorController {
 
   #endKeyRun(): void {
     this.#insertion = null;
+    this.#clearPendingKeys();
+  }
+
+  #clearPendingKeys(): void {
     this.#backwardFloor = null;
+    this.#lastKeylessDelete = null;
+    this.#misplaced = null;
     this.#keyOrder.reset();
+  }
+
+  // A soft keyboard may send many deletes for one Backspace, or no key
+  // events at all. A new press at the start of a line may join the lines.
+  #trackDelete(inputType: string, selection: TextRange): void {
+    if (inputType !== 'deleteContentBackward' || !isCollapsed(selection) ||
+        this.#keyIsRepeating || this.#isComposing) {
+      this.#backwardFloor = null;
+      this.#lastKeylessDelete = null;
+      return;
+    }
+    if (this.#backwardFloor !== null && this.#lastKeylessDelete === null) return;
+    const now = this.#clock();
+    if (this.#lastKeylessDelete === null || now - this.#lastKeylessDelete >= DEFAULT_RUN_GAP) {
+      this.#backwardFloor = this.#deletionFloor(selection.start);
+    }
+    this.#lastKeylessDelete = now;
+  }
+
+  #deletionFloor(caret: number, protectSpacer = false): number | null {
+    const { text, cards } = this.#content;
+    const line = lineStart(text, caret);
+    if (line === caret && this.#keyOrder.hasPendingText) return caret;
+    let floor = line < caret ? line : 0;
+    const run = this.#insertion;
+    if (run?.end === caret && line < caret) {
+      floor = Math.max(floor, this.#keyOrder.hasPendingText ? run.lastStart : run.start);
+    } else if (protectSpacer) {
+      const card = cards.findLast(item => item.end < caret);
+      if (card && text[card.end] === ' ' && card.end + 1 < caret) {
+        floor = Math.max(floor, card.end + 1);
+      }
+    }
+    return floor || null;
   }
 
   #handleBeforeInput(event: InputEvent): void {
@@ -355,6 +404,16 @@ export class EditorController {
 
     this.#flushMutations();
     const live = this.#currentSelection();
+    if (!this.#isComposing && !event.isComposing) {
+      // selectionchange can be delivered after input. Save the actual starting
+      // range before the browser mutates or detaches the selected text node.
+      if (!isSameRange(live, this.#selection)) {
+        this.#endKeyRun();
+        this.#updateSelection(live);
+      }
+      this.#trackDelete(inputType, live);
+    }
+    this.#misplaced = null;
     if (event.cancelable && !this.#isComposing && !event.isComposing && isCollapsed(live)) {
       if (inputType === 'deleteContentBackward' && (this.#keyOrder.backward() ||
           (this.#backwardFloor !== null && live.start <= this.#backwardFloor))) {
@@ -370,6 +429,8 @@ export class EditorController {
         }
       }
     }
+    if (!this.#isComposing && !event.isComposing && isCollapsed(live) &&
+        this.#guardInsertion(event, live)) return;
     const isExplicit = !isCollapsed(live) && isSameRange(live, this.#announced);
     const mayReleaseCards = isExplicit && inputType !== 'insertReplacementText';
     const chosen = mayReleaseCards ? cardsWithin(this.#content.cards, live) : [];
@@ -384,12 +445,49 @@ export class EditorController {
     }
   }
 
+  #guardInsertion(event: InputEvent, live: TextRange): boolean {
+    const { inputType, data } = event;
+    if (!data || (inputType !== 'insertText' && inputType !== 'insertReplacementText')) return false;
+    const line = lineStart(this.#content.text, live.start);
+    if (!line) return false;
+    const target = this.#targetOf(event);
+    if (!target || target.start >= line) return false;
+
+    // A stale typing target can point into another paragraph. A replacement
+    // ending here may only retract this run. Leave independent spellcheck
+    // targets and explicit selections alone.
+    let intended = live;
+    if (target.end === live.start) {
+      const card = this.#content.cards.findLast(item => item.end <= live.start);
+      const start = Math.max(line, card?.end ?? 0, this.#deletionFloor(live.start, true) ?? 0);
+      intended = { start, end: live.end };
+    } else if (inputType !== 'insertText' || target.end >= line) return false;
+
+    if (!event.cancelable) {
+      this.#misplaced = { target, intended, data };
+      return false;
+    }
+    event.preventDefault();
+    this.#splice(intended, data, 'replace', 'input');
+    return true;
+  }
+
   #guardDeletion(event: InputEvent, caret: number): void {
     const at = this.#clock();
+    const target = this.#targetOf(event);
+    const floor = this.#backwardFloor;
+    if (event.cancelable && event.inputType === 'deleteContentBackward' &&
+        floor !== null && target && target.start < floor) {
+      event.preventDefault();
+      if (target.end === caret && floor < caret) {
+        this.#splice({ start: floor, end: caret }, '', 'delete', 'input');
+      }
+      return;
+    }
     const plan = planDeletion({
       caret,
       direction: event.inputType.endsWith('Forward') ? 'forward' : 'backward',
-      target: this.#targetOf(event),
+      target,
       cards: this.#content.cards,
     });
     if (plan.kind !== 'card') {
@@ -422,7 +520,8 @@ export class EditorController {
   #targetOf(event: InputEvent): TextRange | null {
     if (typeof event.getTargetRanges !== 'function') return null;
     const range = event.getTargetRanges()[0];
-    if (range === undefined || !this.#root.contains(range.startContainer)) return null;
+    if (range === undefined || !this.#root.contains(range.startContainer) ||
+        !this.#root.contains(range.endContainer)) return null;
     const start = toTextOffset(this.#content, range.startContainer, range.startOffset);
     const end = toTextOffset(this.#content, range.endContainer, range.endOffset);
     return { start: Math.min(start, end), end: Math.max(start, end) };
@@ -431,7 +530,8 @@ export class EditorController {
   #handleInput(event: Event): void {
     const inputType = event instanceof InputEvent ? event.inputType : '';
     if (event instanceof InputEvent && !this.#root.dataset.imeComposing) this.#isComposing = event.isComposing;
-    this.#absorb(groupOf(inputType, this.#isComposing));
+    this.#trackDelete(inputType, this.#selection);
+    this.#absorb(groupOf(inputType, this.#isComposing), inputType === 'insertReplacementText');
   }
 
   #handleCompositionEnd(): void {
@@ -446,17 +546,30 @@ export class EditorController {
     if (this.#promotionIsDeferred) this.#promoteMarkers();
   }
 
-  #absorb(group: EditGroup): void {
+  #absorb(group: EditGroup, isCorrection = false): void {
     const before = this.#content;
     const released = this.#released;
     this.#released = null;
-    this.#content = readDocument(this.#root);
-    const floor = this.#backwardFloor;
-    if (group === 'delete' && floor !== null && isCollapsed(this.#selection) &&
-        this.#selection.end >= floor && !this.#content.text.startsWith(before.text.slice(0, floor))) {
-      this.#apply(before.text.slice(0, floor) + before.text.slice(this.#selection.end), collapsedAt(floor), 'delete', 'input');
+    const misplaced = this.#misplaced;
+    this.#misplaced = null;
+    const native = readDocument(this.#root);
+    if (misplaced && native.text === spliceText(before.text, misplaced.target, misplaced.data)) {
+      this.#splice(misplaced.intended, misplaced.data, 'replace', 'input');
       return;
     }
+    const floor = this.#backwardFloor;
+    const caret = this.#selection.end;
+    if (group === 'delete' && floor !== null && isCollapsed(this.#selection) &&
+        caret >= floor && !native.text.startsWith(before.text.slice(0, floor))) {
+      // Clip only a backward deletion ending at the original caret. A
+      // disjoint mutation must not cost the user the active paragraph.
+      const start = caret + native.text.length - before.text.length;
+      const crosses = start >= 0 && start < floor &&
+        native.text === before.text.slice(0, start) + before.text.slice(caret);
+      this.#splice({ start: crosses ? floor : caret, end: caret }, '', 'delete', 'input');
+      return;
+    }
+    this.#content = native;
     if (released !== null || (before.cards.length && isCollapsed(this.#selection))) {
       this.#restoreCards(before, findLostCards(before.cards, this.#content.cards, released ?? new Set()));
     }
@@ -464,18 +577,37 @@ export class EditorController {
     if (this.#content.cards.some((card) => !isPaintedCard(card.node))) this.#repaintCards();
     this.#observer.takeRecords();
 
-    const selection = snapRange(this.#content, this.#currentSelection());
+    let selection = snapRange(this.#content, this.#currentSelection());
+    if (!this.#isComposing && group !== 'compose' && isCollapsed(selection) && isCollapsed(this.#selection) &&
+        selection.start < this.#selection.start && before.text !== this.#content.text) {
+      const line = lineStart(before.text, caret);
+      const after = this.#content.text;
+      const end = caret + after.length - before.text.length;
+      // The native selection can fall back to the root when a node is
+      // replaced. Only recover a splice confined to the old line and caret.
+      if (selection.start < line && end >= line &&
+          after.startsWith(before.text.slice(0, line)) && after.endsWith(before.text.slice(caret))) {
+        selection = collapsedAt(end);
+        this.#placeSelection(selection);
+      }
+    }
     if (this.#content.text === before.text) this.#updateSelection(selection);
     else {
       const previous = this.#selection;
-      const run = isCollapsed(previous) && isCollapsed(selection) &&
-        this.#insertion?.end === previous.end &&
-        selection.end - previous.end === this.#content.text.length - before.text.length
-        ? this.#insertion : null;
-      if (group === 'insert' && selection.end > previous.start) {
-        this.#insertion = { start: run?.start ?? previous.start, lastStart: previous.start, end: selection.end };
-      } else if (run && selection.end < previous.end && selection.end > run.start) {
-        this.#insertion = { start: run.start, lastStart: Math.min(run.lastStart, selection.end), end: selection.end };
+      const run = this.#insertion;
+      const correcting = isCorrection || group === 'compose';
+      // Changing the spelling or case of a word may leave the length and
+      // caret unchanged. Keep the run only for edits within its boundaries.
+      const contiguous = run && run.end === previous.end &&
+        (group === 'compose' || (isCollapsed(previous) && isCollapsed(selection))) &&
+        selection.end - previous.end === this.#content.text.length - before.text.length &&
+        (!correcting || (this.#content.text.startsWith(before.text.slice(0, run.start)) &&
+          this.#content.text.endsWith(before.text.slice(run.end))));
+      if (contiguous && selection.end > run.start) {
+        const lastStart = selection.end > previous.end ? previous.end : Math.min(run.lastStart, selection.end);
+        this.#insertion = { start: run.start, lastStart, end: selection.end };
+      } else if ((group === 'insert' || correcting) && selection.end > previous.start) {
+        this.#insertion = { start: previous.start, lastStart: previous.start, end: selection.end };
       } else this.#insertion = null;
       this.#commit(selection, group, 'input');
     }
@@ -731,7 +863,7 @@ export class EditorController {
     this.#flushMutations();
     const live = this.#readSelection();
     if (live === null) return;
-    if (!isSameRange(live, this.#selection)) this.#endKeyRun();
+    if (!this.#isComposing && !isSameRange(live, this.#selection)) this.#endKeyRun();
     this.#announced = live;
     this.#updateSelection(live);
   }
@@ -743,22 +875,22 @@ export class EditorController {
       this.#handleCardKey(event, card);
       return;
     }
-    if (this.#isComposing || event.isComposing || event.keyCode === IME_KEY_CODE) return;
+    if (this.#isComposing || event.isComposing) return;
+    if (event.keyCode === IME_KEY_CODE) {
+      // Voice keyboards also use 229 for complete text chunks. Track their
+      // order only. Never run editor shortcuts on an IME key.
+      if (isCollapsed(this.#currentSelection())) this.#keyOrder.down(event.key);
+      return;
+    }
     this.#announced = this.#readSelection() ?? this.#announced;
     this.#callbacks.onKeyDown(event);
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey ||
         /^(Arrow|Home|End|Page|Escape|Tab|Enter)/.test(event.key) || !isCollapsed(this.#currentSelection())) {
       this.#endKeyRun();
     } else {
-      if (event.key === 'Backspace' && event.repeat) this.#backwardFloor = null;
-      if (event.key === 'Backspace' && !event.repeat) {
-        const caret = this.#currentSelection().start;
-        const previous = this.#content.cards.findLast(card => card.end < caret);
-        const boundary = previous && this.#content.text[previous.end] === ' ' ? previous.end + 1 : null;
-        const run = this.#insertion;
-        this.#backwardFloor = run?.end === caret
-          ? (this.#keyOrder.hasPendingText ? run.lastStart : run.start)
-          : boundary !== null && boundary < caret ? boundary : null;
+      if (event.key === 'Backspace') {
+        this.#lastKeylessDelete = null;
+        this.#backwardFloor = event.repeat ? null : this.#deletionFloor(this.#currentSelection().start, true);
       }
       this.#keyOrder.down(event.key);
     }

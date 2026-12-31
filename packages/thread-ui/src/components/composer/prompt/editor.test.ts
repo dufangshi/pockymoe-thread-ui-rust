@@ -595,3 +595,183 @@ it('keeps selection and provisional text through a preview arriving before a hos
   expect(read()).toBe('first new[PHOTO sky.png] tail');
   expect(controller.snapshot().selection).toEqual(collapsedAt(9));
 });
+
+describe('multiline dictation', () => {
+  const prefix = '第一段\n第二段\n';
+
+  it.each(['Backspace', 'Process', 'input only'])('bounds a burst at the last line with %s', key => {
+    const s = setup('', '', '后文');
+    s.insert(prefix + '原稿');
+    if (key === 'Backspace') s.key(key);
+    if (key === 'Process') press(s.editor, key, { keyCode: 229 });
+    for (let i = 0; i < prefix.length + 2; i++) s.erase(1);
+    expect(s.text()).toBe(prefix + '后文');
+    expect(s.controller.snapshot().selection).toEqual(collapsedAt(prefix.length));
+    s.insert('第三段');
+    expect(s.text()).toBe(prefix + '第三段后文');
+  });
+
+  it.each(['normal', 'missing', 'uncancelable'])('keeps the caret on the edited line after a native reset (%s)', mode => {
+    const s = setup(prefix, '', '结尾');
+    s.insert('初稿');
+    const last = getSelection()!.focusNode as Text;
+    s.edit(null, () => {
+      last.deleteData(1, 1);
+      getSelection()!.collapse(s.editor, 0);
+    }, mode);
+    document.dispatchEvent(new Event('selectionchange'));
+    s.insert('版');
+    expect(last.isConnected).toBe(true);
+    expect(s.text()).toBe(prefix + '初版结尾');
+    expect(s.controller.snapshot().selection).toEqual(collapsedAt(prefix.length + 2));
+  });
+
+  it.each([true, false])('keeps a stale text target out of the first paragraph (cancelable %s)', cancelable => {
+    const s = setup(prefix);
+    s.insert('第三');
+    const range = document.createRange();
+    range.setStart(s.editor.firstChild!, 0);
+    range.collapse(true);
+    const options = { inputType: 'insertText', data: '段', cancelable };
+    const before = new InputEvent('beforeinput', options);
+    Object.defineProperty(before, 'getTargetRanges', { value: () => [range] });
+    if (s.editor.dispatchEvent(before)) {
+      const node = document.createTextNode(options.data);
+      range.insertNode(node);
+      getSelection()!.collapse(node, node.length);
+      s.editor.dispatchEvent(new InputEvent('input', options));
+    }
+    expect(s.text()).toBe(prefix + '第三段');
+    expect(s.controller.snapshot().selection).toEqual(collapsedAt(prefix.length + 3));
+  });
+
+  it('clips a cross-line replacement after a quote without removing the quote', () => {
+    const s = setup(prefix, '[QUOTE 1]', '后文');
+    s.insert('临时词');
+    const range = getSelection()!.getRangeAt(0).cloneRange();
+    range.setStart(s.editor, 0);
+    const before = new InputEvent('beforeinput', {
+      inputType: 'insertReplacementText', data: '最终词', cancelable: true,
+    });
+    Object.defineProperty(before, 'getTargetRanges', { value: () => [range] });
+    expect(s.editor.dispatchEvent(before)).toBe(false);
+    expect(s.text()).toBe(prefix + '[QUOTE 1] 最终词后文');
+    expect(s.controller.snapshot().cards).toHaveLength(1);
+    expect(s.controller.undo()).toBe(true);
+    expect(s.text()).toBe(prefix + '[QUOTE 1] 临时词后文');
+  });
+
+  it('expires a keyboard-only delete burst so a later delete can join lines', () => {
+    const s = mount(prefix + '末尾');
+    s.controller.focus();
+    s.backspace();
+    s.backspace();
+    s.wait(300);
+    s.edit({ inputType: 'deleteContentBackward', mutate: () => {
+      s.root.textContent = prefix.slice(0, -1);
+      getSelection()!.collapse(s.root, 1);
+    } });
+    expect(s.read()).toBe(prefix.slice(0, -1));
+  });
+
+  it('keeps the active words when an unrelated native delete lands in the first line', () => {
+    const s = setup(prefix);
+    s.insert('第三段');
+    s.key('Backspace');
+    s.edit(null, () => {
+      (s.editor.firstChild as Text).deleteData(0, 1);
+      getSelection()!.collapse(s.editor, 0);
+    }, 'uncancelable');
+    expect(s.text()).toBe(prefix + '第三段');
+    expect(s.controller.snapshot().selection).toEqual(collapsedAt(prefix.length + 3));
+  });
+
+  it('allows a new backspace or held repeat to join lines', () => {
+    for (const repeat of [true, false]) {
+      const s = setup('', '', '后文');
+      s.insert(prefix + '字');
+      s.key('Backspace');
+      s.erase(1);
+      expect(s.erase(1)).toBe(false);
+      if (!repeat) s.key('Backspace', 'keyup');
+      press(s.editor, 'Backspace', { repeat });
+      expect(s.erase(1)).toBe(true);
+      expect(s.text()).toBe(prefix.slice(0, -1) + '后文');
+    }
+  });
+
+  it('lets the user replace a selection across paragraphs before selectionchange', () => {
+    const s = setup(prefix);
+    s.insert('第三段');
+    restoreEditorSelection(s.editor, { start: 1, end: prefix.length + 1 });
+    s.edit(null, () => getSelection()!.getRangeAt(0).deleteContents());
+    expect(s.text()).toBe('第三段');
+  });
+
+  it('does not redirect a deliberate edit at the beginning', () => {
+    const s = setup(prefix);
+    s.insert('第三段');
+    s.editor.dispatchEvent(new Event('pointerdown'));
+    s.caret(0);
+    document.dispatchEvent(new Event('selectionchange'));
+    s.insert('新');
+    expect(s.text()).toBe('新' + prefix + '第三段');
+  });
+});
+
+describe('mixed-language dictation', () => {
+  const prefix = '第一段\n第二段\n';
+  const lead = '我发现这个 bug 在中英混说时，特别';
+  const interim = lead + '容易';
+  const final = interim + '触发。';
+
+  it.each(['insertReplacementText', 'insertCompositionText'])('can retract the entire phrase after %s', inputType => {
+    const s = setup(prefix, '', '后文');
+    s.insert(lead);
+    const composing = inputType === 'insertCompositionText';
+    if (composing) s.editor.dispatchEvent(new CompositionEvent('compositionstart'));
+    const node = getSelection()!.focusNode as Text;
+    s.edit('容易', () => {
+      node.appendData('容易');
+      getSelection()!.collapse(node, node.length);
+    }, 'uncancelable', inputType);
+    if (composing) s.editor.dispatchEvent(new CompositionEvent('compositionend'));
+    s.insert('触');
+    s.key('Backspace');
+    for (let i = 0; i < interim.length + 1; i++) s.erase(1);
+    s.key('Backspace', 'keyup');
+    s.insert(final);
+    expect(s.text()).toBe(prefix + final + '后文');
+  });
+
+  it('preserves the edit start after an inline English spelling correction', () => {
+    const s = setup(prefix);
+    s.insert('我发现这个 ');
+    s.insert('Bug');
+    const word = getSelection()!.focusNode as Text;
+    s.edit('bug', () => {
+      word.data = 'bug';
+      getSelection()!.collapse(word, 3);
+    }, 'uncancelable', 'insertReplacementText');
+    s.insert(' 在中英混说时，特别容易');
+    s.key('Backspace');
+    for (let i = 0; i < interim.length; i++) s.erase(1);
+    s.key('Backspace', 'keyup');
+    s.insert(final);
+    expect(s.text()).toBe(prefix + final);
+  });
+
+  it('orders delayed text-bearing 229 keys split at a space and preserves repetition', () => {
+    const s = setup(prefix, '', '后文');
+    press(s.editor, interim, { keyCode: 229 });
+    s.key('Backspace');
+    for (let i = 0; i < interim.length; i++) s.erase(1);
+    s.insert('我发现这个\u00a0');
+    s.insert('bug 在中英混说时，特别容易');
+    s.key(interim, 'keyup');
+    s.key('Backspace', 'keyup');
+    s.insert(final);
+    s.insert(final);
+    expect(s.text()).toBe(prefix + final + final + '后文');
+  });
+});

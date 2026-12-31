@@ -35,7 +35,7 @@ export function planDeletion<Card extends CardSpan>(
 
 export type CardVerdict = 'arm' | 'hold' | 'remove';
 
-const DEFAULT_RUN_GAP = 160;
+export const DEFAULT_RUN_GAP = 160;
 
 export class DeletionRun {
   readonly #gap: number;

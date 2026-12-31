@@ -15945,7 +15945,7 @@ var KeyOrder = class {
   insert(data) {
     if (this.units.length === 0) return data;
     const expected = this.units.map((unit) => unit.text).join("");
-    if (!expected.startsWith(data)) {
+    if (!expected.replaceAll("\xA0", " ").startsWith(data.replaceAll("\xA0", " "))) {
       this.reset();
       return data;
     }
@@ -15953,7 +15953,7 @@ var KeyOrder = class {
     for (const unit of received) {
       if (unit.final) this.settled.set(unit.key, (this.settled.get(unit.key) ?? 0) + 1);
     }
-    return received.filter((unit) => unit.live).map((unit) => unit.text).join("");
+    return received.map((unit, index) => unit.live ? data.charAt(index) : "").join("");
   }
 };
 
@@ -16321,6 +16321,9 @@ function shiftPastPlacements(offset, placements) {
 // src/components/composer/prompt/engine/editorController.ts
 var IME_KEY_CODE = 229;
 var NATIVE_INSERTIONS = /* @__PURE__ */ new Set(["insertText", "insertParagraph", "insertLineBreak"]);
+function lineStart(text, caret) {
+  return caret === 0 ? 0 : text.lastIndexOf("\n", caret - 1) + 1;
+}
 function groupOf(inputType, isComposing) {
   if (isComposing || inputType.includes("Composition")) return "compose";
   if (inputType.startsWith("delete")) return "delete";
@@ -16350,6 +16353,8 @@ var EditorController = class {
   #keyOrder = new KeyOrder();
   #insertion = null;
   #backwardFloor = null;
+  #lastKeylessDelete = null;
+  #misplaced = null;
   #pendingComposition = false;
   #registry = /* @__PURE__ */ new Map();
   #labels;
@@ -16416,6 +16421,7 @@ var EditorController = class {
   select(range, options = {}) {
     this.#flushMutations();
     const snapped = snapRange(this.#content, range);
+    this.#endKeyRun();
     this.#placeSelection(snapped);
     this.#updateSelection(snapped);
     if (this.#hasFocus()) this.#queueReveal();
@@ -16505,7 +16511,7 @@ var EditorController = class {
     root.addEventListener("beforeinput", (event) => this.#handleBeforeInput(event), options);
     root.addEventListener("input", (event) => this.#handleInput(event), options);
     root.addEventListener("compositionstart", () => {
-      this.#endKeyRun();
+      this.#clearPendingKeys();
       this.#isComposing = true;
       root.dataset.imeComposing = "true";
     }, options);
@@ -16535,8 +16541,44 @@ var EditorController = class {
   }
   #endKeyRun() {
     this.#insertion = null;
+    this.#clearPendingKeys();
+  }
+  #clearPendingKeys() {
     this.#backwardFloor = null;
+    this.#lastKeylessDelete = null;
+    this.#misplaced = null;
     this.#keyOrder.reset();
+  }
+  // A soft keyboard may send many deletes for one Backspace, or no key
+  // events at all. A new press at the start of a line may join the lines.
+  #trackDelete(inputType, selection) {
+    if (inputType !== "deleteContentBackward" || !isCollapsed(selection) || this.#keyIsRepeating || this.#isComposing) {
+      this.#backwardFloor = null;
+      this.#lastKeylessDelete = null;
+      return;
+    }
+    if (this.#backwardFloor !== null && this.#lastKeylessDelete === null) return;
+    const now = this.#clock();
+    if (this.#lastKeylessDelete === null || now - this.#lastKeylessDelete >= DEFAULT_RUN_GAP) {
+      this.#backwardFloor = this.#deletionFloor(selection.start);
+    }
+    this.#lastKeylessDelete = now;
+  }
+  #deletionFloor(caret, protectSpacer = false) {
+    const { text, cards } = this.#content;
+    const line = lineStart(text, caret);
+    if (line === caret && this.#keyOrder.hasPendingText) return caret;
+    let floor = line < caret ? line : 0;
+    const run = this.#insertion;
+    if (run?.end === caret && line < caret) {
+      floor = Math.max(floor, this.#keyOrder.hasPendingText ? run.lastStart : run.start);
+    } else if (protectSpacer) {
+      const card = cards.findLast((item) => item.end < caret);
+      if (card && text[card.end] === " " && card.end + 1 < caret) {
+        floor = Math.max(floor, card.end + 1);
+      }
+    }
+    return floor || null;
   }
   #handleBeforeInput(event) {
     if (event.defaultPrevented || this.#isDisabled) return;
@@ -16554,6 +16596,14 @@ var EditorController = class {
     }
     this.#flushMutations();
     const live = this.#currentSelection();
+    if (!this.#isComposing && !event.isComposing) {
+      if (!isSameRange(live, this.#selection)) {
+        this.#endKeyRun();
+        this.#updateSelection(live);
+      }
+      this.#trackDelete(inputType, live);
+    }
+    this.#misplaced = null;
     if (event.cancelable && !this.#isComposing && !event.isComposing && isCollapsed(live)) {
       if (inputType === "deleteContentBackward" && (this.#keyOrder.backward() || this.#backwardFloor !== null && live.start <= this.#backwardFloor)) {
         event.preventDefault();
@@ -16568,6 +16618,7 @@ var EditorController = class {
         }
       }
     }
+    if (!this.#isComposing && !event.isComposing && isCollapsed(live) && this.#guardInsertion(event, live)) return;
     const isExplicit = !isCollapsed(live) && isSameRange(live, this.#announced);
     const mayReleaseCards = isExplicit && inputType !== "insertReplacementText";
     const chosen = mayReleaseCards ? cardsWithin(this.#content.cards, live) : [];
@@ -16580,12 +16631,42 @@ var EditorController = class {
       this.#splice(live, "", "delete", "input");
     }
   }
+  #guardInsertion(event, live) {
+    const { inputType, data } = event;
+    if (!data || inputType !== "insertText" && inputType !== "insertReplacementText") return false;
+    const line = lineStart(this.#content.text, live.start);
+    if (!line) return false;
+    const target = this.#targetOf(event);
+    if (!target || target.start >= line) return false;
+    let intended = live;
+    if (target.end === live.start) {
+      const card = this.#content.cards.findLast((item) => item.end <= live.start);
+      const start = Math.max(line, card?.end ?? 0, this.#deletionFloor(live.start, true) ?? 0);
+      intended = { start, end: live.end };
+    } else if (inputType !== "insertText" || target.end >= line) return false;
+    if (!event.cancelable) {
+      this.#misplaced = { target, intended, data };
+      return false;
+    }
+    event.preventDefault();
+    this.#splice(intended, data, "replace", "input");
+    return true;
+  }
   #guardDeletion(event, caret) {
     const at2 = this.#clock();
+    const target = this.#targetOf(event);
+    const floor = this.#backwardFloor;
+    if (event.cancelable && event.inputType === "deleteContentBackward" && floor !== null && target && target.start < floor) {
+      event.preventDefault();
+      if (target.end === caret && floor < caret) {
+        this.#splice({ start: floor, end: caret }, "", "delete", "input");
+      }
+      return;
+    }
     const plan = planDeletion({
       caret,
       direction: event.inputType.endsWith("Forward") ? "forward" : "backward",
-      target: this.#targetOf(event),
+      target,
       cards: this.#content.cards
     });
     if (plan.kind !== "card") {
@@ -16616,7 +16697,7 @@ var EditorController = class {
   #targetOf(event) {
     if (typeof event.getTargetRanges !== "function") return null;
     const range = event.getTargetRanges()[0];
-    if (range === void 0 || !this.#root.contains(range.startContainer)) return null;
+    if (range === void 0 || !this.#root.contains(range.startContainer) || !this.#root.contains(range.endContainer)) return null;
     const start = toTextOffset(this.#content, range.startContainer, range.startOffset);
     const end = toTextOffset(this.#content, range.endContainer, range.endOffset);
     return { start: Math.min(start, end), end: Math.max(start, end) };
@@ -16624,7 +16705,8 @@ var EditorController = class {
   #handleInput(event) {
     const inputType = event instanceof InputEvent ? event.inputType : "";
     if (event instanceof InputEvent && !this.#root.dataset.imeComposing) this.#isComposing = event.isComposing;
-    this.#absorb(groupOf(inputType, this.#isComposing));
+    this.#trackDelete(inputType, this.#selection);
+    this.#absorb(groupOf(inputType, this.#isComposing), inputType === "insertReplacementText");
   }
   #handleCompositionEnd() {
     this.#isComposing = false;
@@ -16637,31 +16719,53 @@ var EditorController = class {
     this.#history.seal();
     if (this.#promotionIsDeferred) this.#promoteMarkers();
   }
-  #absorb(group) {
+  #absorb(group, isCorrection = false) {
     const before = this.#content;
     const released = this.#released;
     this.#released = null;
-    this.#content = readDocument(this.#root);
-    const floor = this.#backwardFloor;
-    if (group === "delete" && floor !== null && isCollapsed(this.#selection) && this.#selection.end >= floor && !this.#content.text.startsWith(before.text.slice(0, floor))) {
-      this.#apply(before.text.slice(0, floor) + before.text.slice(this.#selection.end), collapsedAt(floor), "delete", "input");
+    const misplaced = this.#misplaced;
+    this.#misplaced = null;
+    const native = readDocument(this.#root);
+    if (misplaced && native.text === spliceText(before.text, misplaced.target, misplaced.data)) {
+      this.#splice(misplaced.intended, misplaced.data, "replace", "input");
       return;
     }
+    const floor = this.#backwardFloor;
+    const caret = this.#selection.end;
+    if (group === "delete" && floor !== null && isCollapsed(this.#selection) && caret >= floor && !native.text.startsWith(before.text.slice(0, floor))) {
+      const start = caret + native.text.length - before.text.length;
+      const crosses = start >= 0 && start < floor && native.text === before.text.slice(0, start) + before.text.slice(caret);
+      this.#splice({ start: crosses ? floor : caret, end: caret }, "", "delete", "input");
+      return;
+    }
+    this.#content = native;
     if (released !== null || before.cards.length && isCollapsed(this.#selection)) {
       this.#restoreCards(before, findLostCards(before.cards, this.#content.cards, released ?? /* @__PURE__ */ new Set()));
     }
     if (!this.#isComposing && settleTail(this.#root)) this.#content = readDocument(this.#root);
     if (this.#content.cards.some((card) => !isPaintedCard(card.node))) this.#repaintCards();
     this.#observer.takeRecords();
-    const selection = snapRange(this.#content, this.#currentSelection());
+    let selection = snapRange(this.#content, this.#currentSelection());
+    if (!this.#isComposing && group !== "compose" && isCollapsed(selection) && isCollapsed(this.#selection) && selection.start < this.#selection.start && before.text !== this.#content.text) {
+      const line = lineStart(before.text, caret);
+      const after = this.#content.text;
+      const end = caret + after.length - before.text.length;
+      if (selection.start < line && end >= line && after.startsWith(before.text.slice(0, line)) && after.endsWith(before.text.slice(caret))) {
+        selection = collapsedAt(end);
+        this.#placeSelection(selection);
+      }
+    }
     if (this.#content.text === before.text) this.#updateSelection(selection);
     else {
       const previous = this.#selection;
-      const run = isCollapsed(previous) && isCollapsed(selection) && this.#insertion?.end === previous.end && selection.end - previous.end === this.#content.text.length - before.text.length ? this.#insertion : null;
-      if (group === "insert" && selection.end > previous.start) {
-        this.#insertion = { start: run?.start ?? previous.start, lastStart: previous.start, end: selection.end };
-      } else if (run && selection.end < previous.end && selection.end > run.start) {
-        this.#insertion = { start: run.start, lastStart: Math.min(run.lastStart, selection.end), end: selection.end };
+      const run = this.#insertion;
+      const correcting = isCorrection || group === "compose";
+      const contiguous = run && run.end === previous.end && (group === "compose" || isCollapsed(previous) && isCollapsed(selection)) && selection.end - previous.end === this.#content.text.length - before.text.length && (!correcting || this.#content.text.startsWith(before.text.slice(0, run.start)) && this.#content.text.endsWith(before.text.slice(run.end)));
+      if (contiguous && selection.end > run.start) {
+        const lastStart = selection.end > previous.end ? previous.end : Math.min(run.lastStart, selection.end);
+        this.#insertion = { start: run.start, lastStart, end: selection.end };
+      } else if ((group === "insert" || correcting) && selection.end > previous.start) {
+        this.#insertion = { start: previous.start, lastStart: previous.start, end: selection.end };
       } else this.#insertion = null;
       this.#commit(selection, group, "input");
     }
@@ -16884,7 +16988,7 @@ var EditorController = class {
     this.#flushMutations();
     const live = this.#readSelection();
     if (live === null) return;
-    if (!isSameRange(live, this.#selection)) this.#endKeyRun();
+    if (!this.#isComposing && !isSameRange(live, this.#selection)) this.#endKeyRun();
     this.#announced = live;
     this.#updateSelection(live);
   }
@@ -16895,19 +16999,19 @@ var EditorController = class {
       this.#handleCardKey(event, card);
       return;
     }
-    if (this.#isComposing || event.isComposing || event.keyCode === IME_KEY_CODE) return;
+    if (this.#isComposing || event.isComposing) return;
+    if (event.keyCode === IME_KEY_CODE) {
+      if (isCollapsed(this.#currentSelection())) this.#keyOrder.down(event.key);
+      return;
+    }
     this.#announced = this.#readSelection() ?? this.#announced;
     this.#callbacks.onKeyDown(event);
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || /^(Arrow|Home|End|Page|Escape|Tab|Enter)/.test(event.key) || !isCollapsed(this.#currentSelection())) {
       this.#endKeyRun();
     } else {
-      if (event.key === "Backspace" && event.repeat) this.#backwardFloor = null;
-      if (event.key === "Backspace" && !event.repeat) {
-        const caret = this.#currentSelection().start;
-        const previous = this.#content.cards.findLast((card2) => card2.end < caret);
-        const boundary = previous && this.#content.text[previous.end] === " " ? previous.end + 1 : null;
-        const run = this.#insertion;
-        this.#backwardFloor = run?.end === caret ? this.#keyOrder.hasPendingText ? run.lastStart : run.start : boundary !== null && boundary < caret ? boundary : null;
+      if (event.key === "Backspace") {
+        this.#lastKeylessDelete = null;
+        this.#backwardFloor = event.repeat ? null : this.#deletionFloor(this.#currentSelection().start, true);
       }
       this.#keyOrder.down(event.key);
     }
@@ -36691,7 +36795,7 @@ import { ChevronDown as ChevronDown10, ChevronUp as ChevronUp4, X as X16 } from 
 
 // src/components/shell/terminalText.ts
 var MAX_WRAPPED_ROWS = 40;
-function lineStart(buffer, row) {
+function lineStart2(buffer, row) {
   let start = row;
   while (start > 0 && row - start < MAX_WRAPPED_ROWS && buffer.getLine(start)?.isWrapped) start -= 1;
   return start;
@@ -36699,7 +36803,7 @@ function lineStart(buffer, row) {
 function readTerminalLine(buffer, row) {
   let text = "";
   const cells = [];
-  const start = lineStart(buffer, row);
+  const start = lineStart2(buffer, row);
   for (let y = start; y - start <= MAX_WRAPPED_ROWS; y += 1) {
     const line = buffer.getLine(y);
     if (!line || y > start && !line.isWrapped) break;
@@ -36728,7 +36832,7 @@ function findInTerminal(buffer, query, limit = TERMINAL_FIND_LIMIT) {
   const present = new RegExp(literal, "i"), every = new RegExp(literal, "gi");
   const newestFirst = [];
   for (let row = buffer.length - 1; row >= 0; row -= 1) {
-    const start = lineStart(buffer, row);
+    const start = lineStart2(buffer, row);
     let text = "";
     for (let y = start; y <= row; y += 1) text += buffer.getLine(y)?.translateToString(y === row) ?? "";
     if (present.test(text)) {
@@ -37314,7 +37418,7 @@ function terminalPathProvider(terminal, paths, folders) {
   const known3 = (key) => checked?.key === key && Date.now() - checked.at < 2e3 ? checked.paths : null;
   const source = (row) => {
     const files = paths();
-    return files ? { paths: files, cwd: folders.at(lineStart(terminal.buffer.active, row)) } : null;
+    return files ? { paths: files, cwd: folders.at(lineStart2(terminal.buffer.active, row)) } : null;
   };
   const verify = async (text, found, { paths: paths2, cwd }) => {
     const existing = (await Promise.all(found.map(async (link) => {

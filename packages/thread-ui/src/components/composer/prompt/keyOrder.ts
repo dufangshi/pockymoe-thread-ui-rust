@@ -84,7 +84,8 @@ export class KeyOrder {
   insert(data: string): string {
     if (this.units.length === 0) return data;
     const expected = this.units.map((unit) => unit.text).join("");
-    if (!expected.startsWith(data)) {
+    // Match the editor's plain-text serialization of browser spaces.
+    if (!expected.replaceAll('\u00a0', ' ').startsWith(data.replaceAll('\u00a0', ' '))) {
       this.reset();
       return data;
     }
@@ -93,8 +94,7 @@ export class KeyOrder {
       if (unit.final) this.settled.set(unit.key, (this.settled.get(unit.key) ?? 0) + 1);
     }
     return received
-      .filter((unit) => unit.live)
-      .map((unit) => unit.text)
+      .map((unit, index) => unit.live ? data.charAt(index) : '')
       .join("");
   }
 }

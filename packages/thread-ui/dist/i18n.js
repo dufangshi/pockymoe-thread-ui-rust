@@ -19,7 +19,7 @@ import {
   translate,
   useI18n,
   zhCN
-} from "./chunk-YHVSZ54W.js";
+} from "./chunk-EDTNTY5A.js";
 import "./chunk-7O5E2ZHX.js";
 export {
   DEFAULT_LOCALE,

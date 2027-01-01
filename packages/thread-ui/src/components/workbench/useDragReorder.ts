@@ -2,6 +2,12 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 
 /** A touch has to rest this long, without moving, before it drags instead of scrolling. */
 export const REORDER_LONG_PRESS_MS = 700;
+/** How long the pointer stays over the middle of another item before a release groups both. */
+export const GROUP_HOVER_MS = 400;
+/** The middle part of an item that groups; the rest of it, on either side, only sorts. */
+const GROUP_ZONE = 0.5;
+/** Pixels past the zone's edge before it is left, so a trembling hand does not flicker. */
+const GROUP_SLACK = 4;
 
 /** Items in a stored order: the listed ones first, in that order, then the rest as given. */
 export function inOrder<T>(items: T[], keyOf: (item: T) => string, order: string[] | null | undefined) {
@@ -51,7 +57,20 @@ interface Options {
     drop: (key: string, x: number, y: number) => boolean;
     end: () => void;
   } | undefined;
+  /**
+   * An item may also be dropped onto another one. The places are the elements
+   * with `data-group-key` inside the other items.
+   */
+  group?: {
+    accepts: (key: string, target: string) => boolean;
+    /** The place a release now drops into, or null as soon as there is none. */
+    over: (target: { key: string; element: HTMLElement } | null) => void;
+    drop: (key: string, target: string) => void;
+  } | undefined;
 }
+
+/** A place to drop onto, where it was when the drag began (content coordinates). */
+interface GroupZone { key: string; element: HTMLElement; item: number; start: number; end: number }
 
 /**
  * Items put in another order by dragging: a mouse drags once it moves along the
@@ -60,19 +79,29 @@ interface Options {
  * held item `data-dragging`, and a touch that is still waiting `data-pressing`.
  * The release never opens the item's link. The list is looked up when a press
  * starts, so a list that is rendered again (a new element) keeps dragging.
+ *
+ * With `group`, the middle of another item is a place to drop onto. It is judged
+ * by where items were when the drag began, never by where sorting moved them, and
+ * an item makes no room while the pointer is over its middle, so what is pointed
+ * at stays under the pointer. After GROUP_HOVER_MS there the list gets
+ * `data-grouping` and the place `data-group-over`, and a release groups; a quicker
+ * release sorts as anywhere else.
  */
-export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, itemSelector, enabled, onCommit, scrollRef, outside }: Options) {
+export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, itemSelector, enabled, onCommit, scrollRef, outside, group }: Options) {
   const commit = useRef(onCommit);
   commit.current = onCommit;
   const away = useRef(outside);
   away.current = outside;
   const detachable = Boolean(outside);
+  const grouping = useRef(group);
+  grouping.current = group;
   useEffect(() => {
     if (!enabled) return;
     const horizontal = axis === 'x';
     let drag: {
       list: HTMLElement; key: string; index: number; items: HTMLElement[]; starts: number[]; sizes: number[]; gap: number;
       origin: number; startX: number; startY: number; target: number; active: boolean; touch: boolean; timer: number; last: number; x: number; y: number;
+      zones: GroupZone[]; zone: GroupZone | null; zoneTimer: number; grouped: boolean;
     } | null = null;
     let swallowClick = false;
     let frame = 0;
@@ -90,7 +119,14 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
       const starts = rects.map(rect => (horizontal ? rect.left : rect.top) + scroll);
       const sizes = rects.map(rect => horizontal ? rect.width : rect.height);
       const gap = items.length > 1 ? Math.max(0, (starts[1] ?? 0) - (starts[0] ?? 0) - (sizes[0] ?? 0)) : 0;
-      drag = { list, key: item.dataset.reorderKey!, index, items, starts, sizes, gap, origin: along(x, y) + scroll, startX: x, startY: y, target: index, active: false, touch, timer: 0, last: along(x, y), x, y };
+      const key = item.dataset.reorderKey!;
+      const zones = !grouping.current ? [] : items.flatMap((entry, at): GroupZone[] => entry === item ? [] :
+        [...(entry.dataset.groupKey ? [entry] : []), ...entry.querySelectorAll<HTMLElement>('[data-group-key]')].filter(element => grouping.current!.accepts(key, element.dataset.groupKey!)).map(element => {
+          const rect = element.getBoundingClientRect();
+          const size = horizontal ? rect.width : rect.height, from = (horizontal ? rect.left : rect.top) + scroll;
+          return { key: element.dataset.groupKey!, element, item: at, start: from + size * (1 - GROUP_ZONE) / 2, end: from + size * (1 + GROUP_ZONE) / 2 };
+        }));
+      drag = { list, key, index, items, starts, sizes, gap, origin: along(x, y) + scroll, startX: x, startY: y, target: index, active: false, touch, timer: 0, last: along(x, y), x, y, zones, zone: null, zoneTimer: 0, grouped: false };
       if (touch) {
         item.setAttribute('data-pressing', '');
         list.addEventListener('touchmove', touchMove, { passive: false });
@@ -107,9 +143,44 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
       item?.removeAttribute('data-pressing');
       item?.setAttribute('data-dragging', '');
       navigator.vibrate?.(10);
+      // The wheel moves the items under a pointer that stays still.
+      if (drag.zones.length) scrollerOf(drag.list).addEventListener('scroll', layout);
     };
-    const layout = () => {
+    /** Takes the drop onto an item back; the place is found again if the pointer is still there. */
+    const leaveZone = () => {
       if (!drag) return;
+      window.clearTimeout(drag.zoneTimer);
+      const { zone, grouped, list } = drag;
+      drag.zone = null;
+      drag.grouped = false;
+      if (!zone || !grouped) return;
+      list.removeAttribute('data-grouping');
+      zone.element.removeAttribute('data-group-over');
+      grouping.current?.over(null);
+    };
+    const findZone = () => {
+      if (!drag?.zones.length) return;
+      const box = scrollerOf(drag.list).getBoundingClientRect();
+      const inside = drag.x >= box.left && drag.x <= box.right && drag.y >= box.top && drag.y <= box.bottom;
+      const at = drag.last + scrollOf(drag.list), held = drag.zone;
+      const within = (zone: GroupZone, slack: number) => zone.element.isConnected && at >= zone.start - slack && at <= zone.end + slack;
+      const zone = !inside ? null : held && within(held, GROUP_SLACK) ? held : drag.zones.find(entry => within(entry, 0)) ?? null;
+      if (zone === held) return;
+      leaveZone();
+      if (!zone) return;
+      drag.zone = zone;
+      drag.zoneTimer = window.setTimeout(() => {
+        if (drag?.zone !== zone || !zone.element.isConnected) return;
+        drag.grouped = true;
+        drag.list.setAttribute('data-grouping', '');
+        zone.element.setAttribute('data-group-over', '');
+        if (drag.touch) navigator.vibrate?.(10);
+        grouping.current?.over({ key: zone.key, element: zone.element });
+      }, GROUP_HOVER_MS);
+    };
+    function layout() {
+      if (!drag) return;
+      findZone();
       const { items, starts, sizes, gap, index } = drag;
       const pointer = drag.last + scrollOf(drag.list);
       const offset = pointer - drag.origin;
@@ -123,15 +194,18 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
         if (other > index && centre > middle) target = Math.max(target, other);
       }
       drag.target = target;
+      // The item pointed at stays where it was: it has to be there to be dropped onto.
+      const over = drag.zone?.item;
+      const shown = over === undefined ? target : over > index ? Math.min(target, over - 1) : Math.max(target, over + 1);
       const shift = (sizes[index] ?? 0) + gap;
       const translate = (value: number) => horizontal ? `translateX(${value}px)` : `translateY(${value}px)`;
       items.forEach((item, other) => {
         if (other === index) item.style.transform = translate(offset);
-        else if (other > index && other <= target) item.style.transform = translate(-shift);
-        else if (other < index && other >= target) item.style.transform = translate(shift);
+        else if (other > index && other <= shown) item.style.transform = translate(-shift);
+        else if (other < index && other >= shown) item.style.transform = translate(shift);
         else item.style.transform = '';
       });
-    };
+    }
     // Near either end of the scrolling box, keep scrolling while held there.
     const autoScroll = () => {
       frame = 0;
@@ -167,6 +241,7 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
     };
     const reset = (list: HTMLElement) => {
       list.removeAttribute('data-reordering');
+      scrollerOf(list).removeEventListener('scroll', layout);
       list.removeEventListener('touchmove', touchMove);
       list.removeEventListener('touchend', finish);
       list.removeEventListener('touchcancel', cancel);
@@ -181,6 +256,7 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
     function cancel() {
       if (!drag) return;
       window.clearTimeout(drag.timer);
+      leaveZone();
       const { list, active, touch } = drag;
       drag = null;
       reset(list);
@@ -189,14 +265,18 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
     function finish() {
       if (!drag) return;
       window.clearTimeout(drag.timer);
+      if (drag.active) findZone();
+      const onto = drag.grouped ? drag.zone?.key : undefined;
+      leaveZone();
       const { list, active, index, target, key, items, x, y, touch } = drag;
       drag = null;
       reset(list);
       if (!active) return;
       swallowClick = true;
       window.setTimeout(() => { swallowClick = false; }, 0);
-      const taken = !touch && away.current ? away.current.drop(key, x, y) : false;
+      const taken = onto === undefined && !touch && away.current ? away.current.drop(key, x, y) : false;
       if (!touch) away.current?.end();
+      if (onto !== undefined) { grouping.current?.drop(key, onto); return; }
       if (taken || target === index) return;
       const keys = items.map(item => item.dataset.reorderKey!);
       keys.splice(index, 1);
@@ -219,6 +299,7 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
     };
     const mouseMove = (event: PointerEvent) => { if (event.pointerType === 'mouse') move(event.clientX, event.clientY, event); };
     const mouseUp = (event: PointerEvent) => { if (event.pointerType === 'mouse') finish(); };
+    const mouseCancel = (event: PointerEvent) => { if (event.pointerType === 'mouse') cancel(); };
     const touchStart = (event: TouchEvent) => {
       const found = event.touches.length === 1 ? itemFor(event.target) : null;
       if (found) begin(found.list, event.touches[0]!.clientX, event.touches[0]!.clientY, found.item, true);
@@ -237,6 +318,7 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
     document.addEventListener('pointerdown', mouseDown);
     window.addEventListener('pointermove', mouseMove);
     window.addEventListener('pointerup', mouseUp);
+    window.addEventListener('pointercancel', mouseCancel);
     document.addEventListener('touchstart', touchStart, { passive: true });
     document.addEventListener('click', click, true);
     document.addEventListener('contextmenu', contextMenu);
@@ -247,6 +329,7 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
       document.removeEventListener('pointerdown', mouseDown);
       window.removeEventListener('pointermove', mouseMove);
       window.removeEventListener('pointerup', mouseUp);
+      window.removeEventListener('pointercancel', mouseCancel);
       document.removeEventListener('touchstart', touchStart);
       document.removeEventListener('click', click, true);
       document.removeEventListener('contextmenu', contextMenu);

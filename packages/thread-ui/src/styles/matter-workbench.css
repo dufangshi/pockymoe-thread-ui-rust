@@ -2033,6 +2033,28 @@
   :is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing] { animation: none; }
   :is(.matter-thread-family, .matter-thread-group, .matter-thread-group-entry, .matter-shortcut)[data-pressing]::after { animation: none; opacity: .12; }
 }
+/* A tab held over the middle of another is kept with it. The one pointed at comes
+   in front, framed; the held one fades behind it, so neither hides what is meant. */
+.matter-thread-tabs[data-grouping] > [data-dragging] { opacity: .45; }
+.matter-thread-tabs[data-grouping] > :is([data-group-over], :has(> [data-group-over])) { z-index: 4; }
+.thread-ui-shell .matter-workbench .matter-thread-group[data-group-over]:not(#_) { z-index: 4; background: var(--theme-panel); }
+.matter-thread-group[data-group-over]::after {
+  content: ''; position: absolute; inset: 2px 0; z-index: 3; border-radius: 7px; pointer-events: none;
+  border: 2px solid var(--theme-accent-solid); background: color-mix(in srgb, var(--theme-accent-solid) 16%, transparent);
+  animation: matter-split-drop-in 140ms ease-out;
+}
+/* What a release does there, below the strip. */
+.matter-group-drop {
+  position: fixed; z-index: 61; display: inline-flex; align-items: center; gap: 8px; max-width: 244px; padding: 8px 14px;
+  border: 1px solid var(--theme-accent-solid); border-radius: 999px; background: var(--theme-panel); color: var(--theme-fg);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 18%); font-size: 13px; pointer-events: none; transform: translateX(-50%);
+  animation: matter-split-drop-in 140ms ease-out;
+}
+.matter-group-drop > svg { flex: none; width: 16px; height: 16px; color: var(--theme-accent-strong, var(--theme-fg)); }
+.matter-group-drop > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .matter-thread-group[data-group-over]::after, .matter-group-drop { animation: none; }
+}
 /* A desktop tab held out of the strip: each side of the conversation says what a
    drop there does; the side under the pointer deepens. */
 .matter-split-drop {
@@ -2197,7 +2219,8 @@
 
 /* A prompt written in a thread and not sent: a pencil on its tab and the draft's
    start in its sidebar row (docs/ui-principles.md §4, unsaved input is visible). */
-.thread-ui-shell .matter-tab-draft { flex: none; width: 12px; height: 12px; margin-left: 2px; color: var(--theme-accent-strong, var(--theme-accent)); }
+/* One mark for tabs and for a folder's menu, which is rendered outside the shell. */
+:is(.thread-ui-shell, .matter-tab-folder-menu) .matter-tab-draft { flex: none; width: 12px; height: 12px; margin-left: 2px; color: var(--theme-accent-strong, var(--theme-accent)); }
 .thread-ui-shell .matter-thread-waiting > .matter-thread-meta { color: var(--theme-fg-soft); }
 /* A waiting command in the bell: its row opens the thread, its two answers sit under it. */
 .matter-notification-entry { border-bottom: 1px solid var(--theme-border); }

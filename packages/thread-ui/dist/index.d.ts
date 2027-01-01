@@ -773,6 +773,49 @@ declare function useAppCommands({ onNewThread, onOpenSettings }: {
 /** A window or sheet over `root` keeps the page's shortcuts from opening something under it. */
 declare function coveredByWindow(root: Element | null | undefined): boolean;
 
+/** A folder in the tab strip. It always takes one place; its conversations are in its menu. */
+interface WorkbenchTabFolder {
+    /** Never a thread's key, so both can be told apart in the strip's order. */
+    key: string;
+    name: string;
+    /** Root thread keys of its conversations, in order. */
+    tabs: string[];
+}
+/** How the open tabs are kept in folders, and what the strip's menus do with them. */
+interface WorkbenchTabFolders {
+    list: WorkbenchTabFolder[];
+    /** The strip, first to last: folder keys and the root keys of tabs in no folder. */
+    order: string[];
+    /** With a conversation, the new folder takes its place and holds it. */
+    onCreate: (name: string, rootKey?: string) => void;
+    /** Into a folder, or (null) out of the one it is in. */
+    onMove: (rootKey: string, folderKey: string | null) => void;
+    onRename: (folderKey: string, name: string) => void;
+    /** Its conversations stay open, in its place. */
+    onDissolve: (folderKey: string) => void;
+}
+/** What a tab's (or an open conversation's row's) menu offers about folders. */
+interface TabFolderActions {
+    /** The folder it is in. */
+    current: string | null;
+    list: {
+        key: string;
+        name: string;
+    }[];
+    moveTo: (folderKey: string) => void;
+    /** Absent outside a folder. */
+    moveOut?: (() => void) | undefined;
+    /** Asks for a name, then makes the folder with this conversation in it. */
+    create: () => void;
+}
+/**
+ * The tab to open when `key` closes: its neighbour among the tabs kept with it
+ * (the same folder, or the tabs in none), the one after it before the one
+ * before; then the nearest tab in no folder, then the nearest of all. `strip`
+ * lists the tabs in order, a folder's as one list.
+ */
+declare function tabAfterClosing(strip: readonly (string | readonly string[])[], key: string): string | null;
+
 /** Rejects when the answer did not get through. */
 type AnswerFromList = (threadKey: string, requestId: string, allow: boolean) => Promise<unknown> | void;
 
@@ -788,12 +831,14 @@ interface ThreadMenuContext {
         close: () => void;
         closeOthers?: (() => void) | undefined;
         closeRight?: (() => void) | undefined;
+        folders?: TabFolderActions | undefined;
     } | undefined;
 }
 /** What a row's ⋯ menu adds for that row: an open conversation in a phone's
     drawer is taken off the list from its menu (the row has no ✕ of its own). */
 interface ThreadRowActions {
     close?: (() => void) | undefined;
+    folders?: TabFolderActions | undefined;
 }
 /** A file open as a tab of its own, after its conversation's tab. */
 interface WorkbenchFileTab {
@@ -923,7 +968,10 @@ interface MatterWorkbenchOptions {
     /** The file tab being read, by key; the conversation is under it. */
     currentFile?: string | null | undefined;
     onCloseFile?: ((file: WorkbenchFileTab) => void) | undefined;
-    onReorderOpenTabs?: ((rootKeys: string[]) => void) | undefined;
+    /** Receives the strip's order: root thread keys and, with `tabFolders`, folder keys. */
+    onReorderOpenTabs?: ((keys: string[]) => void) | undefined;
+    /** Folders the open tabs are kept in; their keys are in `openTabs` too. */
+    tabFolders?: WorkbenchTabFolders | undefined;
     /** Opens `search`: for the open thread (Mod+F), or as the palette (Mod+K, the search button). */
     onSearch: (mode?: SearchMode) => void;
     search?: ReactNode;
@@ -2346,4 +2394,4 @@ declare function ChangeLetter({ change, letter }: {
     letter?: string | undefined;
 }): react.JSX.Element;
 
-export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, ChangeLetter, ChangesButton, type ComposerBranch, type ComposerFileMatch, type ComposerFileSearch, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, ComposerSheetWindow, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, type DiffLineSide, ErrorMark, ExportTranscriptDialog, FileChange, FileChangesLink, GraphChatThreadChatPanel, GraphHtmlPreview, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LineNote, LineNoteEditor, type LoadThreadGlance, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, type MarkedToken, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, ModelChip, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PERMISSION_LABEL, PROMPT_LAYER_ATTR, PathChip, PermissionChip, type PermissionMode, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, type PromptEditor, PublicTranscript, type PublicTranscriptSnapshot, QuoteCommentEditor, QuoteNote, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, type SearchMode, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubagentDirectory, SubagentDirectoryContext, type SubagentInfo, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type TerminalPaths, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGlanceDetails, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadRowActions, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TranslationKey, TurnNotificationButton, type WordRange, type WorkbenchCommand, type WorkbenchFileTab, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPalette, WorkbenchPaletteContext, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, buildComposerAttachmentDrafts, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, coveredByWindow, createSubagentDirectory, createWorkspacePathResolver, diffTokenColor, diffWordMarks, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, inPromptLayer, installStatusMotion, isAcpAgentKey, isMacPlatform, isPromptOpen, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, markTokens, matchesModKey, matchesSendModKey, matchingCommands, matchingThreads, measureSelectionOffset, modelFactsFromCatalog, navigationStatusLabel, offersAutoApproval, openFilesPatch, peekThreadReadingState, pendingRequestOf, permissionHint, permissionModeOf, prepareWorkspaceDocumentUnloadApproval, promptHistoryFromTurns, promptLayerRoot, recentConversations, relativeWorkspacePath, resolveModelSupportsImages, revokeWorkspaceDocumentUnloadApproval, serializeEditorPrompt, setHostPlatform, setPinnedThreadReadingKeys, shortModelName, snapshotEditorSelection, splitShown, squarify, syntaxThemeFor, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppCommands, useAppShellNav, useCopy, useDevicePlugins, useIsPhone, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useTouchKeyboard, useVisibleClock, useWorkbenchPalette, useWorkbenchPresentation };
+export { type AgentBackendId, AgentChip, AppShellMenuButton, AppShellNavContext, type AppShellNavContextValue, type AppShellNavigationItem, AppShellNavigationMenu, type AppShellNavigationMenuProps, AppShellSettingsDialog, type AppShellSettingsDialogProps, CSS_VARIABLES_SYNTAX_THEME, ChangeLetter, ChangesButton, type ComposerBranch, type ComposerFileMatch, type ComposerFileSearch, type ComposerModelPickerSource, type ComposerModelSwitching, type ComposerSendShortcut, ComposerSheetWindow, type ComposerUploadProgressState, ConfirmDialog, ConversationSearchExcerpt, type ConversationSearchScope, ConversationSearchScopePicker, CopyButton, type CreateThreadShareInput, DEFAULT_THREAD_TITLE, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, type DiffLineSide, ErrorMark, ExportTranscriptDialog, FileChange, FileChangesLink, GraphChatThreadChatPanel, GraphHtmlPreview, type HandoffSummary, type HarnessProtocol, ImageDiagnosisProvider, ImageFallbackProvider, ImageRecoveryProvider, LineNote, LineNoteEditor, type LoadThreadGlance, LongTextDialog, type MapDeviceExtras, type MapDeviceMenuItem, type MapRect, type MapScope, type MarkedToken, MatterWorkbench, type MatterWorkbenchOptions, MemoizedThreadGraphWorkspacePanel, MiddleName, ModelChip, type ModelFacts, type ModelPickerAgent, type OwnProfileOffer, PERMISSION_LABEL, PROMPT_LAYER_ATTR, PathChip, PermissionChip, type PermissionMode, PersistentWorkbenchNavigation, type PhoneHand, PhoneHandChoice, PluginActionOutput, PluginActionOutputContext, PluginContextValue, PluginSettingsButton, PromptAttachmentUpload, type PromptEditor, PublicTranscript, type PublicTranscriptSnapshot, QuoteCommentEditor, QuoteNote, type ReferenceMode, RenderErrorBoundary, RenderErrorFallback, type SearchMode, Select, type SelectOption, type SelectProps, SettingsDialog, SettingsPanels, SettingsSection, type ShortcutModifiers, SingleShellTerminal, StatusMark, type SubagentDirectory, SubagentDirectoryContext, type SubagentInfo, type SubscriptionUsageModel, THEME_AGENT_KEYS, THEME_AGENT_KEY_PATTERN, THEME_FEATURES, type TabFolderActions, type TerminalPaths, type ThemeFeature, type ThemeMode, ThreadActionsDialog, type ThreadActionsDialogProps, ThreadCards, ThreadComposer, type ThreadComposerProps, type ThreadContextInspector, ThreadDetailSurface, type ThreadDetailSurfaceProps, ThreadDetailUiAdapter, ThreadGlanceDetails, ThreadGraphWorkspaceFeatures, ThreadGraphWorkspacePanel, ThreadGraphWorkspacePanelProps, ThreadLoadingIndicator, ThreadMap, type ThreadMapDevice, ThreadMapDialog, type ThreadMapPrice, type ThreadMapProps, type ThreadMapThread, type ThreadMapWorkspace, type ThreadMenuContext, ThreadOpeningBar, type ThreadOpeningMeta, ThreadOpeningSkeleton, ThreadPluginAdapter, ThreadPluginScope, ThreadPluginsControl, type ThreadReadingState, ThreadReadingStateStore, ThreadRefreshingBanner, type ThreadRowActions, type ThreadScrollAnchor, type ThreadShareScope, type ThreadShareSummary, ThreadShellAdapter, ThreadShellControlState$1 as ThreadShellControlState, ThreadShellPanel, type ThreadShellPanelHandle, ThreadTimeline, ThreadTimelineAdapter, type ThreadTimelineProps, ThreadWorkspaceAdapter, ThreadWorkspaceLayout, TokenUsageCost, type TokenUsageCostProps, TranslationKey, TurnNotificationButton, type WordRange, type WorkbenchCommand, type WorkbenchFileTab, type WorkbenchInspector, type WorkbenchNotification, type WorkbenchPalette, WorkbenchPaletteContext, type WorkbenchPanelsOptions, type WorkbenchPresentation, type WorkbenchTabFolder, type WorkbenchTabFolders, type WorkbenchThread, type WorkbenchToolPanel, type WorkbenchToolPanelControls, agentDisplayName, agentKeyBase, agentKeyOf, agentMonogram, approveWorkspaceDocumentUnloadOnce, buildComposerAttachmentDrafts, clearThreadReadingState, closeFilesPatch, closeSecondaries, confirmAsync, confirmWorkspaceDocumentLeave, copyText, coveredByWindow, createSubagentDirectory, createWorkspacePathResolver, diffTokenColor, diffWordMarks, displayThreadTitle, documentThemeFeatures, flushThreadReadingState, formatFileSize, formatLongTimestamp, formatReasoningEffortLabel, formatRelativeTime, formatShortTimestamp, formatShortcut, getDirtyWorkspaceDocumentCount, getGraphChatHighlighter, getInitialThreadFollowTail, getThreadReadingState, grammarForLanguage, hasLikelyMarkdownSyntax, historyItemAccentClassName, historyItemLabel, inPromptLayer, installStatusMotion, isAcpAgentKey, isMacPlatform, isPromptOpen, isStaleBuildError, isThemeFeature, languageForPath, localFileHref, markTokens, matchesModKey, matchesSendModKey, matchingCommands, matchingThreads, measureSelectionOffset, modelFactsFromCatalog, navigationStatusLabel, offersAutoApproval, openFilesPatch, peekThreadReadingState, pendingRequestOf, permissionHint, permissionModeOf, prepareWorkspaceDocumentUnloadApproval, promptHistoryFromTurns, promptLayerRoot, recentConversations, relativeWorkspacePath, resolveModelSupportsImages, revokeWorkspaceDocumentUnloadApproval, serializeEditorPrompt, setHostPlatform, setPinnedThreadReadingKeys, shortModelName, snapshotEditorSelection, splitShown, squarify, syntaxThemeFor, tabAfterClosing, themeAgentKey, themeAgentName, threadAgentKey, threadReadingStateKey, threadReadingStateStore, threadStatusClassName, threadStatusLabel, threadThemeAgentKey, transcriptSnapshot, turnStatusLabel, updateThreadReadingState, useAgentArt, useAppCommands, useAppShellNav, useCopy, useDevicePlugins, useIsPhone, useLongPress, useMenuKeyboard, useModalFocus, usePlugins, useSheetViewport, useThemeFeature, useTouchKeyboard, useVisibleClock, useWorkbenchPalette, useWorkbenchPresentation };

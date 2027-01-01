@@ -896,6 +896,81 @@
   .thread-ui-shell .matter-workbench .matter-tab-close:hover { background: var(--theme-hover); color: var(--theme-fg); }
 }
 @media (hover: none) { .thread-ui-shell .matter-workbench .matter-tab-close { opacity: 1; } }
+/* A folder of tabs: one place in the strip, whatever it holds. Its threads are in
+   its menu; the open one stands beside it on the same ground while it is open. */
+.matter-tab-folder { display: flex; flex-shrink: 0; min-width: 0; }
+.matter-tab-folder > .matter-tab-folder-button { gap: 6px; min-width: 0; cursor: pointer; }
+.matter-tab-folder-button > svg[data-icon='folder'] { flex: none; width: 15px; height: 15px; color: var(--theme-fg-muted); }
+.matter-tab-folder:is([data-current], :has(> [aria-expanded='true'])) > .matter-tab-folder-button { color: var(--theme-fg); }
+.matter-tab-folder:is([data-current], :has(> [aria-expanded='true'])) > .matter-tab-folder-button > svg[data-icon='folder'] { color: var(--theme-accent-strong, var(--theme-fg)); }
+.matter-tab-folder:has(> [aria-expanded='true']) { --tab-bg: var(--theme-hover); background: var(--theme-hover); }
+.matter-tab-folder-count { flex: none; color: var(--theme-fg-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+/* Its menu. The list scrolls; what can be done with the folder stays below it. */
+.matter-tab-folder-menu {
+  position: fixed; z-index: 1000; display: flex; flex-direction: column; width: min(320px, calc(100vw - 16px)); max-height: min(520px, 70dvh); padding: 6px;
+  border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-surface); color: var(--theme-fg); box-shadow: 0 8px 24px #0004; font-size: 12px;
+}
+.matter-tab-folder-menu:not(:has(> .matter-tab-folder-list)) { width: min(220px, calc(100vw - 16px)); }
+.matter-tab-folder-list { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+.matter-tab-folder-list > p { padding: 10px; color: var(--theme-fg-muted); }
+.matter-tab-folder-entry { position: relative; }
+.matter-tab-folder-entry > .matter-agent-threads-item { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px; border-radius: 6px; color: var(--theme-fg); text-decoration: none; }
+.matter-tab-folder-entry > .matter-agent-threads-item[data-closed] { color: var(--theme-fg-muted); }
+.matter-tab-folder-entry[data-closable] > .matter-agent-threads-item { padding-right: 36px; }
+.matter-tab-folder-entry[data-agents] > .matter-agent-threads-item { padding-right: 84px; }
+.matter-tab-folder-entry > .matter-agent-threads-item[aria-current='page'] { background: var(--theme-hover); font-weight: 500; }
+.matter-tab-folder-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 16px; }
+.matter-tab-folder-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.matter-tab-folder-copy > small { color: var(--theme-fg-muted); font-size: 11px; font-weight: 400; line-height: 14px; }
+.matter-tab-folder-entry > button {
+  position: absolute; top: 8px; display: flex; align-items: center; justify-content: center; height: 24px; padding: 0;
+  border: 0; border-radius: 5px; background: transparent; color: var(--theme-fg-soft);
+}
+.matter-tab-folder-entry > .matter-tab-folder-close { right: 8px; width: 24px; opacity: 0; }
+.matter-tab-folder-entry > .matter-tab-folder-agents { right: 36px; gap: 2px; min-width: 42px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.matter-tab-folder-entry > button > svg { width: 13px; height: 13px; }
+.matter-tab-folder-agents > svg[data-icon='expand'] { width: 10px; height: 10px; }
+.matter-tab-folder-agents[aria-expanded='true'] > svg[data-icon='expand'] { transform: rotate(90deg); }
+.matter-tab-folder-agents[data-running] > svg:first-child { color: #20bc87; animation: var(--status-motion-breathe); }
+.matter-tab-folder-entry:has(> a:focus) > .matter-tab-folder-close { opacity: 1; }
+.matter-tab-folder-children { margin-left: 22px; padding-left: 6px; border-left: 1px solid var(--theme-border); }
+.matter-tab-folder-children .matter-agent-threads-item { min-height: 32px; }
+.matter-tab-folder-separator { flex: none; height: 1px; margin: 4px 6px; background: var(--theme-border); }
+.matter-tab-folder-action {
+  display: flex; flex: none; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 6px 10px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--theme-fg); text-align: left;
+}
+.matter-tab-folder-action > svg { flex: none; width: 15px; height: 15px; }
+.matter-tab-folder-menu :is(a, button):active { background: var(--theme-hover); }
+.matter-tab-folder-menu :is(a, button):focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: -2px; }
+@media (hover: hover) {
+  .matter-tab-folder-menu :is(a, button):hover { background: var(--theme-hover); }
+  .matter-tab-folder-entry:hover > .matter-tab-folder-close { opacity: 1; }
+}
+@media (hover: none), (max-width: 639px) {
+  .matter-tab-folder-entry > .matter-agent-threads-item, .matter-tab-folder-action { min-height: 44px; }
+  .matter-tab-folder-entry > button { top: 2px; height: 40px; }
+  .matter-tab-folder-entry > .matter-tab-folder-close { right: 0; width: 40px; opacity: 1; }
+  .matter-tab-folder-entry > .matter-tab-folder-agents { right: 40px; }
+}
+/* The phone's thread sheet: a folder is a section of the open threads. */
+.matter-sheet-folder-row { display: flex; align-items: center; min-width: 0; }
+.matter-sheet-folder-row > .matter-section-heading { flex: 1; min-width: 0; }
+.matter-sheet-folder-row > .matter-section-heading > .matter-sheet-folder-name {
+  overflow: hidden; color: var(--theme-fg); text-overflow: ellipsis; white-space: nowrap;
+  /* The reader's own name, as written: a theme may set section headings in capitals. */
+  letter-spacing: normal; text-transform: none;
+}
+.matter-sheet-folder-row > .matter-section-heading > svg { flex: none; }
+.matter-sheet-folder-row > .matter-section-heading > svg[data-icon='folder'] { width: 16px; height: 16px; margin-left: 0; }
+.thread-ui-shell .matter-workbench .matter-sheet-folder-more {
+  display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 10px; background: transparent; color: var(--theme-fg-muted);
+}
+.thread-ui-shell .matter-workbench .matter-sheet-folder-more:active { background: var(--theme-hover); }
+.matter-sheet-folder-more > svg { width: 18px; height: 18px; }
+.matter-sheet-folder-threads { margin-left: 12px; padding-left: 6px; border-left: 1px solid var(--theme-border); }
+.is-left-handed .matter-sheet-folder-row { flex-direction: row-reverse; }
 .matter-new-thread {
   align-self: center;
   margin: 0 6px;

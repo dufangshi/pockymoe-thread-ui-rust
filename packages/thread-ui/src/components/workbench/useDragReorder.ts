@@ -206,8 +206,9 @@ export function useDragReorder(listRef: RefObject<HTMLElement | null>, { axis, i
     const itemFor = (target: EventTarget | null) => {
       const list = listRef.current;
       const element = target instanceof Element ? target : null;
-      // Buttons and menus inside an item keep their own presses.
-      if (!list || !element || !list.contains(element) || element.closest('button, input, [role="menu"], details, summary, [data-reorder-ignore]')) return null;
+      // Buttons and menus inside an item keep their own presses, except one the
+      // item is dragged by (a tab folder).
+      if (!list || !element || !list.contains(element) || element.closest('button:not([data-reorder-handle]), input, [role="menu"], details, summary, [data-reorder-ignore]')) return null;
       const item = itemsOf(list).find(entry => entry.contains(element));
       return item ? { list, item } : null;
     };

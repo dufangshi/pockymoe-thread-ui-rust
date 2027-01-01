@@ -2501,6 +2501,21 @@ declare const en: {
     readonly "workbench.removeFromOpenThreads": "Remove from open threads";
     readonly "workbench.closeOtherTabs": "Close other tabs";
     readonly "workbench.closeTabsToTheRight": "Close tabs to the right";
+    readonly "workbench.newTabFolder": "New folder";
+    readonly "workbench.renameTabFolder": "Rename folder";
+    readonly "workbench.dissolveTabFolder": "Ungroup folder";
+    readonly "workbench.dissolveTabFolderHint": "Its threads stay open as tabs";
+    readonly "workbench.tabFolderName": "Folder name";
+    readonly "workbench.createTabFolder": "Create";
+    readonly "workbench.tabFolderActions": "Actions for folder {{name}}";
+    readonly "workbench.tabFolderEmpty": "No threads in this folder";
+    readonly "workbench.addTabToFolder": "Add to folder";
+    readonly "workbench.moveTabToFolder": "Move to another folder";
+    readonly "workbench.removeTabFromFolder": "Remove from folder";
+    readonly "workbench.tabFolderCount": {
+        readonly one: "{{name}}, {{count}} thread";
+        readonly other: "{{name}}, {{count}} threads";
+    };
     readonly "workbench.agentThreadsRunningShort": "Agent threads running";
     readonly "workbench.agentThreadsWaiting": {
         readonly one: "{{label}} · {{count}} agent thread is waiting for you";
@@ -13647,6 +13662,21 @@ declare const zhCN: {
     "workbench.removeFromOpenThreads": "移出打开的线程";
     "workbench.closeOtherTabs": "关闭其他标签";
     "workbench.closeTabsToTheRight": "关闭右侧标签";
+    "workbench.newTabFolder": "新建文件夹";
+    "workbench.renameTabFolder": "重命名文件夹";
+    "workbench.dissolveTabFolder": "解散文件夹";
+    "workbench.dissolveTabFolderHint": "里面的线程仍作为标签打开";
+    "workbench.tabFolderName": "文件夹名称";
+    "workbench.createTabFolder": "创建";
+    "workbench.tabFolderActions": "文件夹 {{name}} 的操作";
+    "workbench.tabFolderEmpty": "这个文件夹里没有线程";
+    "workbench.addTabToFolder": "加入文件夹";
+    "workbench.moveTabToFolder": "移到其他文件夹";
+    "workbench.removeTabFromFolder": "移出文件夹";
+    "workbench.tabFolderCount": {
+        readonly one: "{{name}}，{{count}} 个线程";
+        readonly other: "{{name}}，{{count}} 个线程";
+    };
     "workbench.agentThreadsRunningShort": "智能体线程运行中";
     "workbench.agentThreadsWaiting": {
         readonly one: "{{label}} · {{count}} 个智能体线程在等你";
@@ -21950,6 +21980,21 @@ declare const resources: {
         readonly "workbench.removeFromOpenThreads": "Remove from open threads";
         readonly "workbench.closeOtherTabs": "Close other tabs";
         readonly "workbench.closeTabsToTheRight": "Close tabs to the right";
+        readonly "workbench.newTabFolder": "New folder";
+        readonly "workbench.renameTabFolder": "Rename folder";
+        readonly "workbench.dissolveTabFolder": "Ungroup folder";
+        readonly "workbench.dissolveTabFolderHint": "Its threads stay open as tabs";
+        readonly "workbench.tabFolderName": "Folder name";
+        readonly "workbench.createTabFolder": "Create";
+        readonly "workbench.tabFolderActions": "Actions for folder {{name}}";
+        readonly "workbench.tabFolderEmpty": "No threads in this folder";
+        readonly "workbench.addTabToFolder": "Add to folder";
+        readonly "workbench.moveTabToFolder": "Move to another folder";
+        readonly "workbench.removeTabFromFolder": "Remove from folder";
+        readonly "workbench.tabFolderCount": {
+            readonly one: "{{name}}, {{count}} thread";
+            readonly other: "{{name}}, {{count}} threads";
+        };
         readonly "workbench.agentThreadsRunningShort": "Agent threads running";
         readonly "workbench.agentThreadsWaiting": {
             readonly one: "{{label}} · {{count}} agent thread is waiting for you";
@@ -33095,6 +33140,21 @@ declare const resources: {
         "workbench.removeFromOpenThreads": "移出打开的线程";
         "workbench.closeOtherTabs": "关闭其他标签";
         "workbench.closeTabsToTheRight": "关闭右侧标签";
+        "workbench.newTabFolder": "新建文件夹";
+        "workbench.renameTabFolder": "重命名文件夹";
+        "workbench.dissolveTabFolder": "解散文件夹";
+        "workbench.dissolveTabFolderHint": "里面的线程仍作为标签打开";
+        "workbench.tabFolderName": "文件夹名称";
+        "workbench.createTabFolder": "创建";
+        "workbench.tabFolderActions": "文件夹 {{name}} 的操作";
+        "workbench.tabFolderEmpty": "这个文件夹里没有线程";
+        "workbench.addTabToFolder": "加入文件夹";
+        "workbench.moveTabToFolder": "移到其他文件夹";
+        "workbench.removeTabFromFolder": "移出文件夹";
+        "workbench.tabFolderCount": {
+            readonly one: "{{name}}，{{count}} 个线程";
+            readonly other: "{{name}}，{{count}} 个线程";
+        };
         "workbench.agentThreadsRunningShort": "智能体线程运行中";
         "workbench.agentThreadsWaiting": {
             readonly one: "{{label}} · {{count}} 个智能体线程在等你";

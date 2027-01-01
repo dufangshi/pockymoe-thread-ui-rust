@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronRight,
   Box,
+  Folder,
   FolderKanban,
   FolderOpen,
   Hand,
@@ -19,6 +20,7 @@ import {
   MessageSquare,
   MessagesSquare,
   MonitorSmartphone,
+  MoreHorizontal,
   PanelLeft,
   PanelRight,
   Search,
@@ -42,6 +44,9 @@ import { ChangesButton } from './changes/ChangesFigure';
 import type { FileChangesLink } from './changes/fileChanges';
 import { ThreadOpeningBar } from './ThreadOpeningIndicator';
 import { ErrorMark } from './copy/ErrorMark';
+import { RenameDialog } from './RenameDialog';
+import { TabFolderMenu } from './TabFolderMenu';
+import { folderActivity, tabAfterClosing, tabStripItems, type TabFolderActions, type WorkbenchTabFolders } from './tabFolders';
 import { GroupedThreadTabs, agentThreadCounts, agentThreadsLabel, groupThreads, threadGroupActivity } from './GroupedThreadTabs';
 import { useThemeFeature } from './themeHooks';
 import { PhoneDock, PhoneSheet, type PhonePane } from './workbench/PhoneDock';
@@ -90,13 +95,14 @@ export interface ThreadMenuContext {
   returnFocus?: HTMLElement | undefined;
   onClose: () => void;
   /** Opened from an editor tab: closing it and its neighbours, as an editor does. */
-  tab?: { close: () => void; closeOthers?: (() => void) | undefined; closeRight?: (() => void) | undefined } | undefined;
+  tab?: { close: () => void; closeOthers?: (() => void) | undefined; closeRight?: (() => void) | undefined; folders?: TabFolderActions | undefined } | undefined;
 }
 
 /** What a row's ⋯ menu adds for that row: an open conversation in a phone's
     drawer is taken off the list from its menu (the row has no ✕ of its own). */
 export interface ThreadRowActions {
   close?: (() => void) | undefined;
+  folders?: TabFolderActions | undefined;
 }
 
 /** A file open as a tab of its own, after its conversation's tab. */
@@ -242,7 +248,10 @@ export interface MatterWorkbenchOptions {
   /** The file tab being read, by key; the conversation is under it. */
   currentFile?: string | null | undefined;
   onCloseFile?: ((file: WorkbenchFileTab) => void) | undefined;
-  onReorderOpenTabs?: ((rootKeys: string[]) => void) | undefined;
+  /** Receives the strip's order: root thread keys and, with `tabFolders`, folder keys. */
+  onReorderOpenTabs?: ((keys: string[]) => void) | undefined;
+  /** Folders the open tabs are kept in; their keys are in `openTabs` too. */
+  tabFolders?: WorkbenchTabFolders | undefined;
   /** Opens `search`: for the open thread (Mod+F), or as the palette (Mod+K, the search button). */
   onSearch: (mode?: SearchMode) => void;
   search?: ReactNode;
@@ -374,8 +383,13 @@ export function MatterWorkbench({
   const editorTabs = o.openTabs ?? null;
   const rootOfOpen = (thread: WorkbenchThread) => thread.rootKey && thread.rootKey !== thread.key && (o.openTabs ?? []).some(tab => tab.key === thread.rootKey) ? thread.rootKey : thread.key;
   const openKeys = groupThreads(editorTabs ?? []).map(group => group.root.key);
-  const [openOrder, setPendingOpenOrder] = usePendingOrder(openKeys);
-  const tabStrip = editorTabs ? inOrder(editorTabs, rootOfOpen, openOrder) : tabs;
+  // The strip's own order: with folders, a folder stands for the tabs in it.
+  const tabFolders = editorTabs ? o.tabFolders : undefined;
+  const folderOfTab = (rootKey: string) => tabFolders?.list.find(folder => folder.tabs.includes(rootKey));
+  const [openOrder, setPendingOpenOrder] = usePendingOrder(tabFolders?.order ?? openKeys);
+  const tabStrip = editorTabs ? inOrder(editorTabs, thread => { const root = rootOfOpen(thread); return folderOfTab(root)?.key ?? root; }, openOrder) : tabs;
+  const shownFolders = tabFolders && { ...tabFolders, order: openOrder };
+  const stripItems = tabStripItems(groupThreads(tabStrip), shownFolders);
   const reorderOpen = useRef<(keys: string[]) => void>(() => undefined);
   reorderOpen.current = keys => { setPendingOpenOrder(keys); o.onReorderOpenTabs?.(keys); };
   const commitTabOrder = useMemo(() => (keys: string[]) => (editorTabsRef.current ? reorderOpen.current : reorderWorkspace.current)(keys), []);
@@ -389,9 +403,11 @@ export function MatterWorkbench({
   const splitDropSide = (x: number, y: number, box: { left: number; top: number; width: number; height: number }) =>
     y < box.top + 8 || y > box.top + box.height || x < box.left || x > box.left + box.width ? null : x < box.left + box.width / 2 ? 'left' as const : 'right' as const;
   const splitOutside = useRef<{ move: (key: string, x: number, y: number) => void; drop: (key: string, x: number, y: number) => boolean; end: () => void }>(null!);
+  // A folder only changes places: it is no conversation to open beside another.
+  const splittable = (key: string) => key !== currentTabKey && !tabFolders?.list.some(folder => folder.key === key);
   splitOutside.current = {
     move: (key, x, y) => {
-      if (key === currentTabKey) return;
+      if (!splittable(key)) return;
       const main = rootRef.current?.querySelector<HTMLElement>('.matter-main')?.getBoundingClientRect();
       const row = rootRef.current?.querySelector<HTMLElement>('.matter-tabs-row')?.getBoundingClientRect();
       if (!main || !row) return;
@@ -400,7 +416,7 @@ export function MatterWorkbench({
       setSplitDrop(current => current && current.side === side && current.box.left === box.left && current.box.top === box.top && current.box.width === box.width && current.box.height === box.height ? current : { box, side });
     },
     drop: (key, x, y) => {
-      const side = splitDrop && key !== currentTabKey ? splitDropSide(x, y, splitDrop.box) : null;
+      const side = splitDrop && splittable(key) ? splitDropSide(x, y, splitDrop.box) : null;
       if (!side || !splitThread) return false;
       splitThread(key, side);
       return true;
@@ -415,9 +431,13 @@ export function MatterWorkbench({
   const tabScrollEdges = useTabScrollEdges(tabsRef);
   // The open conversation's tab shows whole, with its × and agent count.
   const currentFile = o.currentFile ?? null;
-  const stripCount = tabStrip.reduce((count, thread) => count + 1 + (thread.files?.length ?? 0), 0);
-  useRevealSelectedTab(tabsRef, tabScrollEdges, '.matter-thread-group', '[aria-current="page"]', `${currentFile ?? o.currentKey}:${stripCount}`);
-  const tabCloseFocus = useTabCloseFocus(tabsRef, '.matter-thread-group', '.matter-group-tab', stripCount);
+  // What the strip shows: every tab and folder, and of a folder's tabs the open one.
+  const stripKeys = stripItems.flatMap(item => {
+    const shown = item.folder ? item.groups.filter(group => group.root.key === currentTabKey) : [item.group];
+    return [...(item.folder ? [item.folder.key] : []), ...shown.flatMap(group => [group.root.key, ...(group.root.files ?? []).map(file => file.key)])];
+  }).join('\n');
+  useRevealSelectedTab(tabsRef, tabScrollEdges, '.matter-thread-group', '[aria-current="page"]', `${currentFile ?? o.currentKey}:${stripKeys}`);
+  const tabCloseFocus = useTabCloseFocus(tabsRef, '.matter-thread-group', '.matter-group-tab', stripKeys);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState(false);
   const [mobile, setMobile] = useState(
@@ -766,7 +786,8 @@ export function MatterWorkbench({
     setLastReveal(revealExplorer);
     if (revealExplorer > 0 && !o.panels) setLegacyExplorerOpen(true);
   }
-  // Closing the open conversation's tab moves to its neighbour, as an editor does.
+  // Closing the open conversation's tab moves to its neighbour, as an editor does;
+  // in a folder, to its neighbour there first (`tabAfterClosing`).
   const closeTab = (rootKey: string) => {
     tabCloseFocus.remember();
     const groups = groupThreads(tabStrip);
@@ -775,7 +796,8 @@ export function MatterWorkbench({
     if (active) {
       // Unsaved edits are asked about while the tab can still stay.
       if (!confirmWorkspaceDocumentLeave()) { tabCloseFocus.forget(); return; }
-      const neighbour = groups[at + 1] ?? groups[at - 1];
+      const next = tabAfterClosing(stripItems.map(item => item.folder ? item.groups.map(group => group.root.key) : item.group.root.key), rootKey);
+      const neighbour = groups.find(group => group.root.key === next);
       if (neighbour) navigate(neighbour.root.href);
       else if (homeHref) navigate(homeHref);
     }
@@ -890,12 +912,37 @@ export function MatterWorkbench({
   const openThreadMenuAt = (thread: WorkbenchThread, x: number, y: number, returnFocus?: HTMLElement, fromTab = false) => {
     setContextMenu({ thread, x, y, ...(returnFocus ? { returnFocus } : {}), id: Date.now(), ...(fromTab ? { fromTab } : {}) });
   };
+  // A folder's name is asked for in one window, for a new one and for a rename.
+  const [folderName, setFolderName] = useState<{ value: string; rootKey?: string; folderKey?: string } | null>(null);
+  const folderActions = (rootKey: string): TabFolderActions | undefined => tabFolders && {
+    current: folderOfTab(rootKey)?.key ?? null,
+    list: tabFolders.list.map(({ key, name }) => ({ key, name })),
+    moveTo: folderKey => tabFolders.onMove(rootKey, folderKey),
+    ...(folderOfTab(rootKey) ? { moveOut: () => tabFolders.onMove(rootKey, null) } : {}),
+    create: () => setFolderName({ value: '', rootKey }),
+  };
+  const renameFolder = (folder: { key: string; name: string }) => setFolderName({ value: folder.name, folderKey: folder.key });
+  const dissolveFolder = (key: string) => { tabCloseFocus.remember(); tabFolders?.onDissolve(key); };
+  const saveFolderName = () => {
+    const name = folderName?.value.trim();
+    if (!name) return;
+    if (folderName!.folderKey) tabFolders?.onRename(folderName!.folderKey, name);
+    else tabFolders?.onCreate(name, folderName!.rootKey);
+    setFolderName(null);
+  };
+  // A phone lists folders in its thread sheet; the one with the open conversation starts open.
+  const [sheetFolders, setSheetFolders] = useState<Record<string, boolean>>({});
+  const [sheetFolderMenu, setSheetFolderMenu] = useState<{ key: string; left: number; top: number; anchor: HTMLElement } | null>(null);
+  useEffect(() => { if (!threadsOpen) setSheetFolderMenu(null); }, [threadsOpen]);
   // Close, Close others and Close to the right for an editor tab's menu. Only a
   // thread with a tab of its own has them: an agent thread never closes its parent's.
   const tabMenuActions = (thread: WorkbenchThread): ThreadMenuContext['tab'] => {
     if (!editorTabs || !o.onCloseTab) return undefined;
-    const roots = groupThreads(tabStrip).map(group => group.root.key);
     const root = thread.key;
+    // Others and the right: of the tabs it stands with. A folder's tabs are out of
+    // sight from the strip, so closing around a tab there never takes them along.
+    const folder = folderOfTab(root);
+    const roots = groupThreads(tabStrip).map(group => group.root.key).filter(key => folderOfTab(key) === folder);
     const at = roots.indexOf(root);
     if (at < 0) return undefined;
     const others = roots.filter(key => key !== root);
@@ -912,6 +959,7 @@ export function MatterWorkbench({
       close: () => closeTab(root),
       ...(others.length ? { closeOthers: () => closeMany(others) } : {}),
       ...(right.length ? { closeRight: () => closeMany(right) } : {}),
+      ...(tabFolders ? { folders: folderActions(root) } : {}),
     };
   };
   const openThreadMenuFrom = (event: ReactMouseEvent<HTMLElement>, thread: WorkbenchThread) => {
@@ -1055,7 +1103,7 @@ export function MatterWorkbench({
       }}>
       <Bot aria-hidden="true" /><span>{agents.total}</span><ChevronRight className="matter-agent-toggle-chevron" aria-hidden="true" />
     </button>}
-    {o.renderThreadMenu?.(thread, undefined, onClose ? { close: onClose } : undefined)}
+    {o.renderThreadMenu?.(thread, undefined, onClose ? { close: onClose, folders: folderActions(thread.key) } : undefined)}
     {closeButton && <button type="button" className="matter-thread-close" data-sheet-keep="" aria-label={translate('workbench.closeTab', { title: thread.title })}
       title={translate('workbench.closeTab', { title: thread.title })} onClick={onClose}><X aria-hidden="true" /></button>}
     </div>
@@ -1382,6 +1430,7 @@ export function MatterWorkbench({
             onThreadMenu={o.renderThreadMenu && !mobile ? openThreadMenuAt : undefined}
             onPrefetch={o.onPrefetchThread}
             onClose={!mobile && editorTabs && o.onCloseTab ? closeTab : undefined}
+            folders={shownFolders && { ...shownFolders, onDissolve: dissolveFolder }} onRenameFolder={renameFolder}
             {...(!mobile && o.onCloseFile ? { currentFile, onCloseFile: (file: WorkbenchFileTab) => { tabCloseFocus.remember(); o.onCloseFile?.(file); } } : {})} />
         </nav>
         <TabScrollButtons targetRef={tabsRef} edges={tabScrollEdges} />
@@ -1470,12 +1519,37 @@ export function MatterWorkbench({
           label={translate(dock ? 'workbench.threadSheet' : 'workbench.openConversations')}
           title={translate(dock ? 'workbench.threadSheet' : 'workbench.openConversations')}
           onClose={() => setThreadsOpen(false)} footer={dock ? newThread : null}>
-          {dock && openKeys.length > 0 && <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetTabsOpen} onClick={() => setSheetTabsOpen(!sheetTabsOpen)}>
+          {dock && stripItems.length > 0 && editorTabs && <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetTabsOpen} onClick={() => setSheetTabsOpen(!sheetTabsOpen)}>
             {sheetTabsOpen ? <ChevronDown /> : <ChevronRight />}
             <span>{translate('workbench.openConversations')}</span><span className="matter-section-count">{openKeys.length}</span>
           </button>}
-          {threadsOpen && openKeys.length > 0 && (!dock || sheetTabsOpen) && <div className="matter-thread-section" data-testid="open-conversations">
-            {renderThreadGroups(tabStrip, false, o.onCloseTab ? closeTab : undefined)}
+          {threadsOpen && stripItems.length > 0 && editorTabs && (!dock || sheetTabsOpen) && <div className="matter-thread-section" data-testid="open-conversations">
+            {stripItems.map(item => {
+              const listed = (item.folder ? item.groups : [item.group]).flatMap(group => [group.root, ...group.children]);
+              const rows = renderThreadGroups(listed, false, o.onCloseTab ? closeTab : undefined);
+              if (!item.folder) return rows;
+              const { folder, groups } = item;
+              const open = sheetFolders[folder.key] ?? groups.some(group => group.root.key === currentTabKey);
+              const activity = folderActivity(folder.name, groups.map(group => threadGroupActivity(group.root, group.children).status));
+              const actions = translate('workbench.tabFolderActions', { name: folder.name });
+              return <div key={folder.key} className="matter-sheet-folder" data-folder-key={folder.key}>
+                <div className="matter-sheet-folder-row">
+                  <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={open} aria-label={activity.label}
+                    onClick={() => setSheetFolders(folders => ({ ...folders, [folder.key]: !open }))}>
+                    {open ? <ChevronDown /> : <ChevronRight />}<Folder data-icon="folder" />
+                    <span className="matter-status-dot" data-status={activity.status} aria-hidden="true" />
+                    <span className="matter-sheet-folder-name">{folder.name}</span><span className="matter-section-count">{groups.length}</span>
+                  </button>
+                  <button type="button" className="matter-sheet-folder-more" aria-label={actions} title={actions} aria-haspopup="menu" aria-expanded={sheetFolderMenu?.key === folder.key}
+                    onClick={event => {
+                      const box = event.currentTarget.getBoundingClientRect();
+                      const anchor = event.currentTarget;
+                      setSheetFolderMenu(menu => menu?.key === folder.key ? null : { key: folder.key, left: box.right - 220, top: box.bottom + 4, anchor });
+                    }}><MoreHorizontal data-icon="more" /></button>
+                </div>
+                {open && <div className="matter-sheet-folder-threads">{groups.length ? rows : <p className="matter-sidebar-hint">{translate('workbench.tabFolderEmpty')}</p>}</div>}
+              </div>;
+            })}
           </div>}
           {dock && <>
           <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetWorkspaceOpen} onClick={() => setSheetWorkspaceOpen(!sheetWorkspaceOpen)}>
@@ -1532,6 +1606,12 @@ export function MatterWorkbench({
         </PhoneSheet>
       </>}
       {!mobile && o.loadThreadGlance ? <ThreadGlanceCards root={rootRef} load={o.loadThreadGlance} /> : null}
+      {sheetFolderMenu && tabFolders?.list.filter(folder => folder.key === sheetFolderMenu.key).map(folder =>
+        <TabFolderMenu key={folder.key} folder={folder} at={sheetFolderMenu} anchor={sheetFolderMenu.anchor}
+          onRename={() => renameFolder(folder)} onDissolve={() => dissolveFolder(folder.key)} onClose={() => setSheetFolderMenu(null)} />)}
+      <RenameDialog open={folderName !== null} title={translate(folderName?.folderKey ? 'workbench.renameTabFolder' : 'workbench.newTabFolder')} label={translate('workbench.tabFolderName')}
+        value={folderName?.value ?? ''} {...(folderName?.folderKey ? {} : { submitLabel: translate('workbench.createTabFolder') })}
+        onChange={value => setFolderName(current => current && { ...current, value })} onCancel={() => setFolderName(null)} onSubmit={saveFolderName} />
       {contextMenu && o.renderThreadMenu && <Fragment key={contextMenu.id}>{o.renderThreadMenu(contextMenu.thread, {
         x: contextMenu.x, y: contextMenu.y, returnFocus: contextMenu.returnFocus,
         ...(contextMenu.fromTab ? { tab: tabMenuActions(contextMenu.thread) } : {}),

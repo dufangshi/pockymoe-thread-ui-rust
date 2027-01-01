@@ -7,7 +7,7 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-KFS2DVFV.js";
+} from "./chunk-BFIXADHF.js";
 import {
   ErrorMark,
   getLocale,
@@ -16,7 +16,7 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-5K3MRWA5.js";
+} from "./chunk-YHVSZ54W.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -1576,7 +1576,7 @@ function RenameDialog({
 
 // src/components/useTabCloseFocus.ts
 import { useCallback, useLayoutEffect as useLayoutEffect3, useMemo, useRef as useRef5 } from "react";
-function useTabCloseFocus(ref, itemSelector, focusSelector, count) {
+function useTabCloseFocus(ref, itemSelector, focusSelector, tabs) {
   const pending = useRef5(null);
   const remember = useCallback(() => {
     const strip = ref.current, focused = document.activeElement;
@@ -1598,7 +1598,7 @@ function useTabCloseFocus(ref, itemSelector, focusSelector, count) {
     const items = strip.querySelectorAll(itemSelector);
     const item = items[Math.min(close.at, items.length - 1)];
     (item?.querySelector(focusSelector) ?? item)?.focus();
-  }, [ref, itemSelector, focusSelector, count]);
+  }, [ref, itemSelector, focusSelector, tabs]);
   return useMemo(() => ({ remember, forget }), [remember, forget]);
 }
 

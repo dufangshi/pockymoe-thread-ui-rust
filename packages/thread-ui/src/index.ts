@@ -200,6 +200,8 @@ export {
 export { ThreadGlanceDetails, type LoadThreadGlance } from './components/workbench/ThreadGlance';
 export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchFileTab, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
 export { MatterWorkbench } from './components/MatterWorkbench';
+export { tabAfterClosing } from './components/tabFolders';
+export type { TabFolderActions, WorkbenchTabFolder, WorkbenchTabFolders } from './components/tabFolders';
 export type { ThreadMapProps, MapScope, MapDeviceExtras, MapDeviceMenuItem } from './components/threadMap/types';
 export { ThreadMap } from './components/threadMap/ThreadMap';
 export { ThreadMapDialog } from './components/threadMap/ThreadMapDialog';

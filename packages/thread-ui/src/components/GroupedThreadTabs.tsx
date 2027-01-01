@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { Bot, Circle, FileCode2, PencilLine, X } from 'lucide-react';
 import type { WorkbenchFileTab, WorkbenchThread } from './MatterWorkbench';
 import { MiddleName } from './copy/MiddleName';
+import { useExclusiveSecondary } from './menu/useExclusiveSecondary';
 import { navigationStatusLabel } from './StatusMark';
 
 const statusLabels: Record<string, string> = new Proxy({}, { get: (_, status) => navigationStatusLabel(String(status)) });
@@ -61,8 +62,10 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
   threads: WorkbenchThread[]; currentKey: string; openingKey?: string | null; onNavigate: (href: string) => void;
   /** Tabs that can be closed (the desktop's open conversations): a ✕, and a middle click. */
   onClose?: ((rootKey: string) => void) | undefined;
-  /** Right-click or the menu key on a tab opens the conversation's menu here. */
-  onThreadMenu?: ((thread: WorkbenchThread, x: number, y: number, returnFocus?: HTMLElement) => void) | undefined;
+  /** Right-click or the menu key on a tab, or on a row of its agent-threads list,
+      opens that thread's own menu here. `fromTab` is false for a row: it is not a
+      tab, so the menu must not offer to close one (that would be its parent's). */
+  onThreadMenu?: ((thread: WorkbenchThread, x: number, y: number, returnFocus: HTMLElement | undefined, fromTab: boolean) => void) | undefined;
   /** Warm a conversation before it is opened, so the switch shows it at once. */
   onPrefetch?: ((href: string) => void) | undefined;
   /** Lists each conversation's own file tabs after it, and the one being read. */
@@ -74,6 +77,13 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
   const trigger = useRef<HTMLButtonElement | null>(null);
   const popup = useRef<HTMLDivElement>(null);
   useEffect(() => { setMenu(null); }, [currentKey]);
+  // One menu at a time: any other menu that opens replaces this list.
+  useExclusiveSecondary(popup, Boolean(menu), () => setMenu(null));
+  // A row's menu replaces the list, so focus returns to the badge that opened it.
+  const openRowMenu = (thread: WorkbenchThread, x: number, y: number) => {
+    setMenu(null);
+    onThreadMenu?.(thread, x, y, trigger.current ?? undefined, false);
+  };
   useEffect(() => {
     if (!menu) return;
     const close = (event: PointerEvent) => {
@@ -144,12 +154,12 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
           onPointerEnter={onPrefetch ? () => onPrefetch(root.href) : undefined}
           onPointerDown={onPrefetch ? () => onPrefetch(root.href) : undefined}
           onAuxClick={onClose ? event => { if (event.button === 1) { event.preventDefault(); onClose(root.key); } } : undefined}
-          onContextMenu={onThreadMenu ? event => { if (event.defaultPrevented) return; event.preventDefault(); onThreadMenu(root, event.clientX, event.clientY, event.currentTarget); } : undefined}
+          onContextMenu={onThreadMenu ? event => { if (event.defaultPrevented) return; event.preventDefault(); onThreadMenu(root, event.clientX, event.clientY, event.currentTarget, true); } : undefined}
           onKeyDown={onThreadMenu ? event => {
             if (event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) return;
             event.preventDefault();
             const box = event.currentTarget.getBoundingClientRect();
-            onThreadMenu(root, box.left, box.bottom + 4, event.currentTarget);
+            onThreadMenu(root, box.left, box.bottom + 4, event.currentTarget, true);
           } : undefined}>
           {root.agent && <span className="matter-thread-avatar" data-agent={root.agent} aria-hidden="true" />}
           <span className="matter-status-dot" role="img" aria-label={activity.label} data-status={activity.status} />
@@ -194,7 +204,14 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
         data-opening={itemOpening || undefined}
         aria-busy={itemOpening || undefined}
         style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 4, background: thread.key === currentKey ? 'var(--theme-hover)' : undefined, color: thread.closedAt ? 'var(--theme-fg-muted)' : 'inherit' }}
-        onClick={event => { event.preventDefault(); if (itemOpening) return; setMenu(null); onNavigate(thread.href); }}>
+        onClick={event => { event.preventDefault(); if (itemOpening) return; setMenu(null); onNavigate(thread.href); }}
+        onContextMenu={onThreadMenu ? event => { if (event.defaultPrevented) return; event.preventDefault(); openRowMenu(thread, event.clientX, event.clientY); } : undefined}
+        onKeyDown={onThreadMenu ? event => {
+          if (event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) return;
+          event.preventDefault();
+          const box = event.currentTarget.getBoundingClientRect();
+          openRowMenu(thread, box.left, box.bottom + 4);
+        } : undefined}>
         {thread.agent && <span className="matter-thread-avatar" data-agent={thread.agent} aria-hidden="true" />}
         {itemOpening
           ? <span className="thread-opening-ring" role="img" aria-label={translate('workbench.openingThread')} />

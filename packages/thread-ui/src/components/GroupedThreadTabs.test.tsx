@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { GroupedThreadTabs, agentThreadCounts, groupThreads, threadGroupActivity } from './GroupedThreadTabs';
+import { closeSecondaries } from './menu/useExclusiveSecondary';
 import { AgentChip, useAgentArt } from './AgentChip';
 import { useRef } from 'react';
 import type { WorkbenchThread } from './MatterWorkbench';
@@ -115,6 +116,52 @@ describe('agent thread groups', () => {
       flushSync(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
       expect(document.querySelector('#matter-agent-threads')).toBeNull();
       expect(document.activeElement).toBe(button);
+    } finally { flushSync(() => root.unmount()); container.remove(); }
+  });
+  it.each(['pointer', 'keyboard'])('opens the menu of the agent thread itself from its row by %s, without opening it, and replaces the list', how => {
+    const container = document.createElement('nav'); document.body.append(container);
+    const root = createRoot(container), navigate = vi.fn(), onThreadMenu = vi.fn(), onClose = vi.fn();
+    const closed = { ...thread('closed', 'root'), closedAt: '2026-11-01T00:00:00Z' };
+    try {
+      flushSync(() => root.render(<GroupedThreadTabs threads={[thread('root'), thread('child', 'root'), thread('other', 'root'), closed]} currentKey="child"
+        onNavigate={navigate} onThreadMenu={onThreadMenu} onClose={onClose} />));
+      const badge = container.querySelector<HTMLButtonElement>('.matter-group-toggle')!;
+      for (const key of ['other', 'closed', 'child', 'root']) {
+        flushSync(() => badge.click());
+        const row = document.querySelector<HTMLAnchorElement>(`#matter-agent-threads a[href="/threads/${key}"]`)!;
+        const event = how === 'pointer'
+          ? new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: 50, clientY: 60 })
+          : new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'F10', shiftKey: true });
+        flushSync(() => { row.dispatchEvent(event); });
+        expect(event.defaultPrevented).toBe(true);
+        const [target, x, y, returnFocus, fromTab] = onThreadMenu.mock.lastCall!;
+        expect(target.key).toBe(key);
+        expect([x, y]).toEqual(how === 'pointer' ? [50, 60] : [0, 4]);
+        expect(returnFocus).toBe(badge);
+        expect(fromTab).toBe(false);
+        expect(document.querySelector('#matter-agent-threads')).toBeNull();
+      }
+      expect(onThreadMenu).toHaveBeenCalledTimes(4);
+      expect(navigate).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+      // The tab itself is still a tab.
+      flushSync(() => { container.querySelector('.matter-group-tab')!.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); });
+      expect(onThreadMenu.mock.lastCall![0].key).toBe('root');
+      expect(onThreadMenu.mock.lastCall![4]).toBe(true);
+    } finally { flushSync(() => root.unmount()); container.remove(); }
+  });
+  it('leaves the browser\'s menu on a row when the host has none, and closes when another menu opens', () => {
+    const container = document.createElement('nav'); document.body.append(container);
+    const root = createRoot(container);
+    try {
+      flushSync(() => root.render(<GroupedThreadTabs threads={[thread('root'), thread('child', 'root')]} currentKey="root" onNavigate={vi.fn()} />));
+      flushSync(() => container.querySelector<HTMLButtonElement>('.matter-group-toggle')!.click());
+      const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+      flushSync(() => { document.querySelector('#matter-agent-threads a')!.dispatchEvent(event); });
+      expect(event.defaultPrevented).toBe(false);
+      expect(document.querySelector('#matter-agent-threads')).not.toBeNull();
+      flushSync(() => closeSecondaries());
+      expect(document.querySelector('#matter-agent-threads')).toBeNull();
     } finally { flushSync(() => root.unmount()); container.remove(); }
   });
 });

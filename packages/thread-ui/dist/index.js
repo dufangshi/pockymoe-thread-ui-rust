@@ -22919,6 +22919,11 @@ function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate, onClos
   useEffect45(() => {
     setMenu(null);
   }, [currentKey]);
+  useExclusiveSecondary(popup, Boolean(menu), () => setMenu(null));
+  const openRowMenu = (thread, x, y) => {
+    setMenu(null);
+    onThreadMenu?.(thread, x, y, trigger.current ?? void 0, false);
+  };
   useEffect45(() => {
     if (!menu) return;
     const close = (event) => {
@@ -23024,13 +23029,13 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                 onContextMenu: onThreadMenu ? (event) => {
                   if (event.defaultPrevented) return;
                   event.preventDefault();
-                  onThreadMenu(root, event.clientX, event.clientY, event.currentTarget);
+                  onThreadMenu(root, event.clientX, event.clientY, event.currentTarget, true);
                 } : void 0,
                 onKeyDown: onThreadMenu ? (event) => {
                   if (event.key !== "ContextMenu" && !(event.key === "F10" && event.shiftKey)) return;
                   event.preventDefault();
                   const box = event.currentTarget.getBoundingClientRect();
-                  onThreadMenu(root, box.left, box.bottom + 4, event.currentTarget);
+                  onThreadMenu(root, box.left, box.bottom + 4, event.currentTarget, true);
                 } : void 0,
                 children: [
                   root.agent && /* @__PURE__ */ jsx76("span", { className: "matter-thread-avatar", "data-agent": root.agent, "aria-hidden": "true" }),
@@ -23159,6 +23164,17 @@ ${translate("workbench.hasUnsentDraft")}` : ""}`,
                 setMenu(null);
                 onNavigate(thread.href);
               },
+              onContextMenu: onThreadMenu ? (event) => {
+                if (event.defaultPrevented) return;
+                event.preventDefault();
+                openRowMenu(thread, event.clientX, event.clientY);
+              } : void 0,
+              onKeyDown: onThreadMenu ? (event) => {
+                if (event.key !== "ContextMenu" && !(event.key === "F10" && event.shiftKey)) return;
+                event.preventDefault();
+                const box = event.currentTarget.getBoundingClientRect();
+                openRowMenu(thread, box.left, box.bottom + 4);
+              } : void 0,
               children: [
                 thread.agent && /* @__PURE__ */ jsx76("span", { className: "matter-thread-avatar", "data-agent": thread.agent, "aria-hidden": "true" }),
                 itemOpening ? /* @__PURE__ */ jsx76("span", { className: "thread-opening-ring", role: "img", "aria-label": translate("workbench.openingThread") }) : /* @__PURE__ */ jsx76("span", { className: "matter-status-dot", role: "img", "aria-label": activity.label, "data-status": activity.status }),
@@ -24516,7 +24532,7 @@ function MatterWorkbench({
   const tabMenuActions = (thread) => {
     if (!editorTabs || !o.onCloseTab) return void 0;
     const roots = groupThreads(tabStrip).map((group) => group.root.key);
-    const root = rootOfOpen(thread);
+    const root = thread.key;
     const at2 = roots.indexOf(root);
     if (at2 < 0) return void 0;
     const others = roots.filter((key) => key !== root);
@@ -25120,7 +25136,7 @@ ${thread.subtitle} \xB7 ${isOpening ? translate("workbench.openingThread") : act
                     currentKey: o.currentKey,
                     openingKey: o.openingKey,
                     onNavigate: navigate,
-                    onThreadMenu: o.renderThreadMenu && !mobile ? (thread, x, y, returnFocus) => openThreadMenuAt(thread, x, y, returnFocus, true) : void 0,
+                    onThreadMenu: o.renderThreadMenu && !mobile ? openThreadMenuAt : void 0,
                     onPrefetch: o.onPrefetchThread,
                     onClose: !mobile && editorTabs && o.onCloseTab ? closeTab : void 0,
                     ...!mobile && o.onCloseFile ? { currentFile, onCloseFile: (file) => {

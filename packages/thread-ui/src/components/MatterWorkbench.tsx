@@ -890,11 +890,12 @@ export function MatterWorkbench({
   const openThreadMenuAt = (thread: WorkbenchThread, x: number, y: number, returnFocus?: HTMLElement, fromTab = false) => {
     setContextMenu({ thread, x, y, ...(returnFocus ? { returnFocus } : {}), id: Date.now(), ...(fromTab ? { fromTab } : {}) });
   };
-  // Close, Close others and Close to the right for an editor tab's menu.
+  // Close, Close others and Close to the right for an editor tab's menu. Only a
+  // thread with a tab of its own has them: an agent thread never closes its parent's.
   const tabMenuActions = (thread: WorkbenchThread): ThreadMenuContext['tab'] => {
     if (!editorTabs || !o.onCloseTab) return undefined;
     const roots = groupThreads(tabStrip).map(group => group.root.key);
-    const root = rootOfOpen(thread);
+    const root = thread.key;
     const at = roots.indexOf(root);
     if (at < 0) return undefined;
     const others = roots.filter(key => key !== root);
@@ -1378,7 +1379,7 @@ export function MatterWorkbench({
         <div className="tab-scroll-surface matter-tab-scroll" {...tabScrollEdges}>
         <nav ref={tabsRef} className="matter-thread-tabs" aria-label={translate(editorTabs ? 'workbench.openConversations' : 'workbench.workspaceThreads')}>
           <GroupedThreadTabs threads={tabStrip} currentKey={o.currentKey} openingKey={o.openingKey} onNavigate={navigate}
-            onThreadMenu={o.renderThreadMenu && !mobile ? (thread, x, y, returnFocus) => openThreadMenuAt(thread, x, y, returnFocus, true) : undefined}
+            onThreadMenu={o.renderThreadMenu && !mobile ? openThreadMenuAt : undefined}
             onPrefetch={o.onPrefetchThread}
             onClose={!mobile && editorTabs && o.onCloseTab ? closeTab : undefined}
             {...(!mobile && o.onCloseFile ? { currentFile, onCloseFile: (file: WorkbenchFileTab) => { tabCloseFocus.remember(); o.onCloseFile?.(file); } } : {})} />

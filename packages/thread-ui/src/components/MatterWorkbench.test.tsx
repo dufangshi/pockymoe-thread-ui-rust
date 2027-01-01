@@ -7,7 +7,7 @@ import { setLocale } from '../i18n';
 import { setHostPlatform } from './shortcuts';
 import { matchingCommands, matchingThreads, useWorkbenchPalette, type WorkbenchPalette } from './workbench/commandPalette';
 import { ThreadMapDialog } from './threadMap/ThreadMapDialog';
-import { canStartPhoneSidebarSwipe, MatterWorkbench, PersistentWorkbenchNavigation, PHONE_SYSTEM_EDGE_GUARD, type MatterWorkbenchOptions, type WorkbenchThread } from './MatterWorkbench';
+import { canStartPhoneSidebarSwipe, MatterWorkbench, PersistentWorkbenchNavigation, PHONE_SYSTEM_EDGE_GUARD, type MatterWorkbenchOptions, type ThreadMenuContext, type WorkbenchThread } from './MatterWorkbench';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 let host: HTMLDivElement, root: Root;
@@ -869,6 +869,36 @@ describe('desktop tabs', () => {
     act(() => { host.querySelector('[data-testid="workspace-threads"] .matter-thread-row')!.dispatchEvent(row); });
     expect(row.defaultPrevented).toBe(true);
     expect(contexts.at(-1)).toMatchObject({ key: 'local:a', x: 40, y: 200 });
+  });
+
+  it('gives an agent thread\'s menu from the tab\'s list no tab actions, so it cannot close its parent or the other tabs', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    const contexts: { key: string; context: ThreadMenuContext }[] = [];
+    const onNavigate = vi.fn(), onCloseTab = vi.fn();
+    const parent = tab('local:a'), other = tab('local:b');
+    const child = { ...tab('local:child'), rootKey: 'local:a', parentKey: 'local:a' };
+    options = { ...baseOptions, currentKey: 'local:a', workspaceThreads: [parent, child, other], openTabs: [parent, child, other], onNavigate, onCloseTab,
+      renderThreadMenu: (thread, context) => {
+        if (!context) return null;
+        contexts.push({ key: thread.key, context });
+        return <div data-testid="thread-menu">{thread.title}</div>;
+      } };
+    render();
+    const contextmenu = (node: Element) => act(() => { node.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 50, clientY: 60 })); });
+    const badge = host.querySelector<HTMLButtonElement>('.matter-thread-tabs .matter-group-toggle')!;
+    act(() => badge.click());
+    contextmenu(document.querySelector(`#matter-agent-threads a[href="${child.href}"]`)!);
+    expect(contexts.at(-1)!.key).toBe('local:child');
+    expect(contexts.at(-1)!.context.tab).toBeUndefined();
+    expect(contexts.at(-1)!.context.returnFocus).toBe(badge);
+    expect(document.querySelector('#matter-agent-threads')).toBeNull();
+    expect(host.querySelectorAll('[data-testid="thread-menu"]')).toHaveLength(1);
+    expect(onNavigate).not.toHaveBeenCalled(); expect(onCloseTab).not.toHaveBeenCalled();
+    // The parent's own tab keeps them, and they act on the parent.
+    contextmenu(host.querySelector('.matter-thread-tabs .matter-group-tab')!);
+    expect(contexts.at(-1)!.key).toBe('local:a');
+    act(() => contexts.at(-1)!.context.tab!.closeOthers!());
+    expect(onCloseTab.mock.calls).toEqual([['local:b']]);
   });
 });
 

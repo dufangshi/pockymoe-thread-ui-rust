@@ -365,7 +365,7 @@ export function useComposerToolbarProps({
           toolboxItemDisabled(item, {
             settingsBusy,
             compactBusy,
-            busy,
+            busy: busy || (item.action === 'compact' && turnRunning),
             forkBusy,
           }),
         toolboxItemClassName: () => toolboxItemClassName(menuItemClassName),
@@ -377,7 +377,7 @@ export function useComposerToolbarProps({
             compactBusy,
             goalComposeMode,
             goalStatus,
-            busy,
+            busy: busy || (item.action === 'compact' && turnRunning),
           }),
         onSetSlashPanelView,
         onViewGoals,
@@ -461,7 +461,7 @@ export function useComposerToolbarProps({
         // Native capability or the current session's advertised command enables it.
         ...(onCompact && (capabilities.compact || availableToolboxItems.some((item) => item.action === 'compact')) ? { onCompact } : {}),
         compactBusy,
-        compactDisabled: busy || settingsBusy || disabled,
+        compactDisabled: busy || turnRunning || settingsBusy || disabled,
         reasoningEffort,
         supportedEfforts,
         liveModelSwitch: capabilities.liveModelSwitch ?? false,

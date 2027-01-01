@@ -467,6 +467,7 @@ export const chatEn = {
   "chat.agentReply": "agent reply",
   "chat.openDetails": "Open details",
   "chat.compactingContext": "Compacting context",
+  "chat.compactedAwaitingUsage": "Context compacted. Waiting for a new usage reading.",
   "chat.contextCompacted": "Context compacted",
   "chat.commandOutput": "Command Output",
   "chat.toolCallDetails": "Tool Call Details",

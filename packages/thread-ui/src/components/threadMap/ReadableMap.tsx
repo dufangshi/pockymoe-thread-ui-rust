@@ -5,7 +5,7 @@ import { navigationStatusLabel, StatusMark } from '../StatusMark';
 import { formatCompactUsd } from '../timeline/tokenFormatting';
 import { AgentChip, ThreadTile } from './ThreadTile';
 import { useAgentArt } from '../AgentChip';
-import { DeviceMenu, DeviceReadings, DeviceStateMark, relativeCache } from './MapChrome';
+import { DeviceWorkspacesLink, DeviceMenu, DeviceReadings, DeviceStateMark, relativeCache } from './MapChrome';
 import { isLive, isWaiting, type MapNode, type ThreadMapThread } from './model';
 import { ReadableSelection, type MapOverflow } from './readability';
 import { MapScrollList } from './MapScrollList';
@@ -25,6 +25,7 @@ export interface ReadableMapProps {
   matches: (node: MapNode) => boolean;
   extras?: Readonly<Record<string, MapDeviceExtras>>;
   cached: ReadonlySet<string>;
+  onNavigate?: ((href: string) => void) | undefined;
   navigate: (node: MapNode, from?: Element | null) => void;
   expand: (node: MapNode) => void;
   onOpen: (thread: ThreadMapThread) => (event: MouseEvent) => void;
@@ -157,6 +158,7 @@ export function ReadableMap(props: ReadableMapProps) {
             <span className="thread-map-section-count">{node.running > 0 && <i className="thread-map-running-dot" />}{node.threads}</span>
             {box.width > 220 && node.usd > 0 && <span className="thread-map-section-usd">{formatCompactUsd(node.usd)}</span>}
           </button>
+          {isDevice && <DeviceWorkspacesLink device={node.device!} onNavigate={props.onNavigate} />}
           {isDevice && extra?.menuItems?.length ? <DeviceMenu device={node.device!} items={extra.menuItems} /> : null}
           {isDevice && extra?.metrics && <span className="thread-map-metrics">{extra.metrics}</span>}
         </div>

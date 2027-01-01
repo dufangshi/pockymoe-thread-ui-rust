@@ -413,7 +413,11 @@ export function ComposerContextControl({
   }, [compactBusy, open, load, inspectionProvider]);
 
   const disabled = state.response ? !state.response.enabled || state.response.availability === 'disabled' : false;
-  const snapshot = disabled ? null : preferredSnapshot(state.response?.snapshot, contextUsage?.details);
+  // A cache from an earlier panel opening predates the compacted session.
+  const lastSnapshot = preferredSnapshot(state.response?.snapshot, contextUsage?.details);
+  const invalidated = contextUsage?.availability === 'unavailable' && contextUsage.updatedAt
+    && !(lastSnapshot && Date.parse(lastSnapshot.updatedAt) > Date.parse(contextUsage.updatedAt));
+  const snapshot = disabled || invalidated ? null : lastSnapshot;
   const base = readingFromUsage(contextUsage);
   const analyzed = readingFromSnapshot(snapshot);
   const reading: ContextReading | null = currentReading(analyzed, base);

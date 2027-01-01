@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Ellipsis, Info } from 'lucide-react';
+import { ArrowUpRight, Ellipsis, Info } from 'lucide-react';
 import { getLocale, translate } from '../../i18n';
 import { ErrorMark } from '../copy/ErrorMark';
 import { StatusMark } from '../StatusMark';
@@ -22,6 +22,21 @@ export function relativeCache(at: string) {
   if (!Number.isFinite(ms)) return '';
   const unit = Math.abs(ms) >= 86_400_000 ? 'day' : Math.abs(ms) >= 3_600_000 ? 'hour' : 'minute';
   return new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto', style: 'short' }).format(Math.round(ms / (unit === 'day' ? 86_400_000 : unit === 'hour' ? 3_600_000 : 60_000)), unit);
+}
+
+/** The title drills into the map. This sibling opens the device's actual list. */
+export function DeviceWorkspacesLink({ device, onNavigate }: {
+  device: ThreadMapDevice;
+  onNavigate?: ((href: string) => void) | undefined;
+}) {
+  const { href, name } = device;
+  if (!href) return null;
+  const label = translate('workbench.threadMapOpenDevice', { name });
+  return <a className="thread-map-device-open" href={href} aria-label={label} title={label} onClick={event => {
+    if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    onNavigate(href);
+  }}><ArrowUpRight data-icon="open" aria-hidden="true" /></a>;
 }
 
 export function DeviceMenu({ device, items }: { device: ThreadMapDevice; items: NonNullable<MapDeviceExtras['menuItems']> }) {

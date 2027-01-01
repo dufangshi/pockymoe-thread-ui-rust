@@ -451,9 +451,14 @@ export function ThreadComposer({
     side: Boolean(onOpenSideChat),
   };
   const availableToolboxItems = useMemo(
-    () => withComposerCommands(filterToolboxItemsForCapabilities(toolboxItems, slashCapabilities), ownCommands),
+    () => withComposerCommands(filterToolboxItemsForCapabilities(toolboxItems, slashCapabilities).map(item => {
+      const missing = (item.action === 'compact' && !onCompact) || (item.action === 'fast' && !onUpdateSettings)
+        || (item.action === 'harness' && !onOpenHarness) || (item.action === 'skills' && !onOpenSkills)
+        || (item.action === 'hooks' && !onOpenHooks) || (item.action === 'mcp' && !onOpenMcp);
+      return missing ? { ...item, action: 'unsupported' as const } : item;
+    }), ownCommands),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the four flags stand for the object
-    [slashCapabilities, toolboxItems, composerLocale, ownCommands.model, ownCommands.effort, ownCommands.permission, ownCommands.side],
+    [slashCapabilities, toolboxItems, composerLocale, onCompact, onUpdateSettings, onOpenHarness, onOpenSkills, onOpenHooks, onOpenMcp, ownCommands.model, ownCommands.effort, ownCommands.permission, ownCommands.side],
   );
   const menuRef = useRef<HTMLFormElement | null>(null);
   const promptRef = useRef<PromptEditor | null>(null);
@@ -1391,6 +1396,11 @@ export function ThreadComposer({
       pendingQueueSlot={
         <>
           {isShellView ? null : requestSlot}
+          {!isShellView && (compactBusy || settingsBusy) ? (
+            <p className="thread-composer-notice" role="status" data-testid="composer-operation">
+              {translate(compactBusy ? 'chat.compactingContext' : 'chat.saving')}
+            </p>
+          ) : null}
           {notice && !isShellView ? <p className="thread-composer-notice" role="note" data-testid="composer-notice">{notice}</p> : null}
           {uploadProgress ? <ComposerUploadProgress progress={uploadProgress} onCancel={onCancelUpload} /> : null}
           {!isShellView && usageLimit?.resetsAt ? (

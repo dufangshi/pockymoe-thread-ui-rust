@@ -131,6 +131,9 @@ describe('useComposerToolbarProps', () => {
     expect(useComposerToolbarProps(native).settingsToolbarProps?.onCompact).toBe(onCompact);
     const slash: UseComposerToolbarPropsInput = { ...base, availableToolboxItems: [{ action: 'compact', command: '/compact', label: 'Compact' }] };
     expect(useComposerToolbarProps(slash).settingsToolbarProps?.onCompact).toBe(onCompact);
+    const running = useComposerToolbarProps({ ...slash, turnRunning: true });
+    expect(running.settingsToolbarProps?.compactDisabled).toBe(true);
+    expect(running.slashToolboxProps?.toolboxItemDisabled(slash.availableToolboxItems[0]!)).toBe(true);
     expect(useComposerToolbarProps({ ...native, busy: true }).settingsToolbarProps?.compactDisabled).toBe(true);
     expect(useComposerToolbarProps({ ...native, disabled: true }).settingsToolbarProps?.compactDisabled).toBe(true);
   });

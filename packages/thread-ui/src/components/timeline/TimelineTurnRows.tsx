@@ -761,7 +761,14 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     () => splitSubagentWork(withAnsweredRequests(preparedItems, turn.answeredRequests, { allLoaded: !turn.hasDeferredItems && !turn.earlierItemCount, ended: isTerminalTurnStatus(turn.status) })),
     [preparedItems, turn.answeredRequests, turn.hasDeferredItems, turn.earlierItemCount, turn.status],
   );
-  const groupedItems = useMemo(() => groupTimelineHistoryItems(ownItems), [ownItems]);
+  // A manual compact happened after the reply, outside the work the
+  // reader can fold. Preserve the position of automatic events in the log.
+  const { groupedItems, afterReply } = useMemo(() => {
+    const manual = (item: ThreadHistoryItemDto) => item.kind === 'contextCompaction' && item.id.startsWith('manual-compact:');
+    const afterReply = ownItems.filter(manual);
+    const work = afterReply.length ? ownItems.filter(item => !manual(item)) : ownItems;
+    return { groupedItems: groupTimelineHistoryItems(work), afterReply };
+  }, [ownItems]);
   const autoOpenLatestToolDetails =
     activeForRendering;
   const turnTimeLabel = formatShortTimestamp(turn.startedAt);
@@ -887,6 +894,9 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
     />
   );
   const historyNode = renderHistoryEntries(groupedItems);
+  const compactions = afterReply.map(item => (
+    <ContextCompactionItem key={item.id} item={item as ThreadHistoryItemDto & { kind: 'contextCompaction' }} />
+  ));
   const liveHookPromptNode = visibleLiveHookPrompt ? (
     <HistoryItemRow
       threadId={threadId}
@@ -1278,6 +1288,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
       <TurnBody settled={isTerminalTurnStatus(turn.status)} collapsed={effectiveCollapsed} scrollRootRef={scrollRootRef}>
         {workNode}
         {showOutside && visibleSummaryAgent ? renderSummaryAgent(visibleSummaryAgent) : null}
+        {compactions}
         {effectiveCollapsed && latestThought ? <div className="tlog-current is-thought"><LogRow key={latestThought.id} item={latestThought} /></div>
           : effectiveCollapsed && currentOperations.length ? <div className="tlog-current">{currentOperations.map(item => <LogRow key={item.id} item={item} />)}</div> : null}
         {/* The plan and status leave with the work when the turn ends. */}
@@ -1294,7 +1305,7 @@ export const ThreadTurnRow = memo(function ThreadTurnRow({
   );
 
   if (nestedPeerWork) return <AnsweredRequestsContext.Provider value={turn.answeredRequests ?? NO_ANSWERS}><SubagentWorkContext.Provider value={subagentWork}><MessageExpansionScope key={`${readingStateKey ?? threadId ?? ''}:${turn.id}`} turnId={turn.id}>
-    <div className="thread-peer-execution">{historyNode}{liveHookPromptNode}{liveOutputNode}
+    <div className="thread-peer-execution">{historyNode}{compactions}{liveHookPromptNode}{liveOutputNode}
       {turn.error ? <ErrorMark message={describeTurnError(turn.error).message} detail={describeTurnError(turn.error).detail ?? undefined} announce={false} /> : null}
     </div>
   </MessageExpansionScope></SubagentWorkContext.Provider></AnsweredRequestsContext.Provider>;

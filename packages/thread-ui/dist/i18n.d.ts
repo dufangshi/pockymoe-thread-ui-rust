@@ -6000,6 +6000,7 @@ declare const en: {
     readonly "chat.agentReply": "agent reply";
     readonly "chat.openDetails": "Open details";
     readonly "chat.compactingContext": "Compacting context";
+    readonly "chat.compactedAwaitingUsage": "Context compacted. Waiting for a new usage reading.";
     readonly "chat.contextCompacted": "Context compacted";
     readonly "chat.commandOutput": "Command Output";
     readonly "chat.toolCallDetails": "Tool Call Details";
@@ -17145,6 +17146,7 @@ declare const zhCN: {
     "chat.agentReply": "智能体回复";
     "chat.openDetails": "打开详情";
     "chat.compactingContext": "正在压缩上下文";
+    "chat.compactedAwaitingUsage": "上下文已压缩，等待新的用量数据。";
     "chat.contextCompacted": "上下文已压缩";
     "chat.commandOutput": "命令输出";
     "chat.toolCallDetails": "工具调用详情";
@@ -25447,6 +25449,7 @@ declare const resources: {
         readonly "chat.agentReply": "agent reply";
         readonly "chat.openDetails": "Open details";
         readonly "chat.compactingContext": "Compacting context";
+        readonly "chat.compactedAwaitingUsage": "Context compacted. Waiting for a new usage reading.";
         readonly "chat.contextCompacted": "Context compacted";
         readonly "chat.commandOutput": "Command Output";
         readonly "chat.toolCallDetails": "Tool Call Details";
@@ -36591,6 +36594,7 @@ declare const resources: {
         "chat.agentReply": "智能体回复";
         "chat.openDetails": "打开详情";
         "chat.compactingContext": "正在压缩上下文";
+        "chat.compactedAwaitingUsage": "上下文已压缩，等待新的用量数据。";
         "chat.contextCompacted": "上下文已压缩";
         "chat.commandOutput": "命令输出";
         "chat.toolCallDetails": "工具调用详情";

@@ -34,6 +34,18 @@ describe('ThreadMap page', () => {
   const tile = (id: string) => host.querySelector<HTMLElement>(`[data-map-id="thread:${id}"]:not(.thread-map-overflow-row)`)!;
   const link = (id: string) => tile(id).querySelector<HTMLAnchorElement>('a')!;
 
+  it('opens the selected device workspaces directly and leaves the map drill-down alone', () => {
+    const onNavigate = vi.fn();
+    const devices = makeDevices();
+    devices[0]!.href = '/devices/d/workspaces';
+    show({ devices, onNavigate });
+    const open = host.querySelector<HTMLAnchorElement>('.thread-map-device-open')!;
+    expect(open.getAttribute('aria-label')).toContain('Mac Studio');
+    click(open);
+    expect(onNavigate).toHaveBeenCalledWith('/devices/d/workspaces');
+    expect(host.querySelector('[data-map-id="device:d"]')).toBeTruthy();
+  });
+
   it('does not list a device in the bottom strip while it is still being read', () => {
     show({ presentation: 'page', devices: [...makeDevices(), { id: 'slow', name: 'Slow', state: 'loading', workspaces: [] }, { id: 'empty', name: 'Empty', state: 'ready', workspaces: [] }] });
     const strip = host.querySelector('.thread-map-offline-strip')!;

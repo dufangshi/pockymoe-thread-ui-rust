@@ -22,7 +22,7 @@ import {
 import { translate, useI18n } from '../../i18n';
 import { StatusMark, navigationStatusLabel } from '../StatusMark';
 import { formatCompactUsd } from '../timeline/tokenFormatting';
-import { DeviceMenu, DeviceStateMark } from './MapChrome';
+import { DeviceWorkspacesLink, DeviceMenu, DeviceStateMark } from './MapChrome';
 import { DenseLayout, type DenseBox } from './density';
 import { heatLevel, isLive, isWaiting, type MapNode } from './model';
 import { ReadableMap, type ReadableMapProps } from './ReadableMap';
@@ -488,6 +488,7 @@ export function DenseMap(props: ReadableMapProps) {
                   <ArrowUpCircle aria-hidden="true" />
                 </span>
               )}
+              {device && <DeviceWorkspacesLink device={node.device!} onNavigate={props.onNavigate} />}
               {device && extra?.menuItems?.length ? (
                 <DeviceMenu device={node.device!} items={extra.menuItems} />
               ) : null}

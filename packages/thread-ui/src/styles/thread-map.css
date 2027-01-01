@@ -1057,3 +1057,22 @@
 .thread-map-list-row[data-opening] {
   box-shadow: inset 0 0 0 1px var(--theme-accent-solid);
 }
+
+.thread-map-strip-device { display: flex; align-items: center; min-width: 0; max-width: 100%; }
+.thread-map-strip-device > button { min-width: 0; }
+.thread-map-device-open {
+  position: relative; z-index: 5; display: grid; flex: none; place-items: center;
+  width: 28px; height: 28px; border-radius: 5px; color: var(--theme-fg-muted);
+  pointer-events: auto;
+}
+.thread-map-device-open svg { width: 15px; height: 15px; }
+.thread-map-dense-header .thread-map-section-head { flex: 1; }
+.thread-map[data-presentation='page'] .thread-map-device-open { width: 22px; height: 21px; }
+.thread-map-device-open:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: -2px; }
+.thread-map-device-open:active { color: var(--theme-accent-solid); background: var(--theme-hover); }
+@media (hover: hover) {
+  .thread-map-device-open:hover { color: var(--theme-fg); background: var(--theme-hover); }
+}
+@media (pointer: coarse) {
+  .thread-map:not([data-presentation='page']) .thread-map-device-open { width: 40px; height: 40px; }
+}

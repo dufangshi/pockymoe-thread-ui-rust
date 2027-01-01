@@ -60,6 +60,17 @@ function expandActivity(element: HTMLElement) {
 }
 
 describe('compact history items', () => {
+  it.each([true, false])('keeps manual compaction after the reply when folded=%s', folded => {
+    const finished = turn([{ id: 'tool', kind: 'toolCall', text: 'lookup', status: 'completed' }]);
+    finished.items.push({ id: 'manual-compact:1', kind: 'contextCompaction', text: 'Context compacted', status: 'completed' });
+    const element = render(<ThreadTimeline autoCollapseCompletedTurns={folded} liveOutput="" turns={[finished]} />);
+    expect(element.querySelectorAll('[data-kind="contextCompaction"]')).toHaveLength(1);
+    const event = element.querySelector('[data-kind="contextCompaction"]')!;
+    expect(event.closest('.thread-execution-timeline')).toBeNull();
+    expect(element.textContent?.indexOf('Done.')).toBeGreaterThanOrEqual(0);
+    expect(element.textContent?.indexOf(event.textContent!)).toBeGreaterThan(element.textContent!.indexOf('Done.'));
+  });
+
   it('loads deferred detail for grouped web searches and single tool calls', async () => {
     const pending: Array<(detail: ThreadHistoryItemDetailDto) => void> = [];
     const loader = vi.fn((itemId: string) => new Promise<ThreadHistoryItemDetailDto>((resolve) => {

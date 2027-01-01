@@ -158,7 +158,8 @@ export function toolboxItemStatus(
     case 'fast':
       return { kind: 'switch', on: fastMode };
     case 'compact':
-      return compactBusy ? { kind: 'text', text: translate("chat.busy") } : null;
+      return compactBusy ? { kind: 'text', text: translate("chat.compactingContext") }
+        : busy ? { kind: 'text', text: translate("chat.idleOnly") } : null;
     case 'goal':
       return goalComposeMode
         ? { kind: 'text', text: translate("chat.composing"), active: true }
@@ -205,7 +206,7 @@ export function toolboxItemDisabled(
     case 'permission':
       return settingsBusy;
     case 'compact':
-      return compactBusy || busy;
+      return compactBusy || busy || settingsBusy;
     case 'fork':
       return busy || forkBusy;
     case 'unsupported':

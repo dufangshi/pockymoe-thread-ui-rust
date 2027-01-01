@@ -127,7 +127,7 @@ describe('composerToolbox', () => {
         goalStatus: null,
         busy: false,
       }),
-    ).toEqual({ kind: 'text', text: 'Busy' });
+    ).toEqual({ kind: 'text', text: 'Compacting context' });
     expect(
       toolboxItemStatus(item('goal'), {
         fastMode: false,

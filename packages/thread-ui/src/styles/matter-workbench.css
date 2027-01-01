@@ -932,7 +932,7 @@
 .matter-tab-folder-agents > svg[data-icon='expand'] { width: 10px; height: 10px; }
 .matter-tab-folder-agents[aria-expanded='true'] > svg[data-icon='expand'] { transform: rotate(90deg); }
 .matter-tab-folder-agents[data-running] > svg:first-child { color: #20bc87; animation: var(--status-motion-breathe); }
-.matter-tab-folder-entry:has(> a:focus) > .matter-tab-folder-close { opacity: 1; }
+.matter-tab-folder-entry:has(> a:focus-visible) > .matter-tab-folder-close { opacity: 1; }
 .matter-tab-folder-children { margin-left: 22px; padding-left: 6px; border-left: 1px solid var(--theme-border); }
 .matter-tab-folder-children .matter-agent-threads-item { min-height: 32px; }
 .matter-tab-folder-separator { flex: none; height: 1px; margin: 4px 6px; background: var(--theme-border); }

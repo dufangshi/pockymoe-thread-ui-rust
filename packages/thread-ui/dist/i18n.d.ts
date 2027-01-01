@@ -3205,8 +3205,8 @@ declare const en: {
         readonly one: "running {{count}} min";
         readonly other: "running {{count}} min";
     };
-    readonly "workbench.groupDropCreate": "Release to create a folder";
-    readonly "workbench.groupDropJoin": "Release to add to {{name}}";
+    readonly "workbench.groupDropCreate": "Drop to create a folder";
+    readonly "workbench.groupDropJoin": "Drop to add to {{name}}";
     readonly "workbench.splitDropLeft": "Open on the left";
     readonly "workbench.splitDropRight": "Open on the right";
     readonly "workbench.runningForHours": "running {{hours}} h {{minutes}} min";
@@ -22688,8 +22688,8 @@ declare const resources: {
             readonly one: "running {{count}} min";
             readonly other: "running {{count}} min";
         };
-        readonly "workbench.groupDropCreate": "Release to create a folder";
-        readonly "workbench.groupDropJoin": "Release to add to {{name}}";
+        readonly "workbench.groupDropCreate": "Drop to create a folder";
+        readonly "workbench.groupDropJoin": "Drop to add to {{name}}";
         readonly "workbench.splitDropLeft": "Open on the left";
         readonly "workbench.splitDropRight": "Open on the right";
         readonly "workbench.runningForHours": "running {{hours}} h {{minutes}} min";

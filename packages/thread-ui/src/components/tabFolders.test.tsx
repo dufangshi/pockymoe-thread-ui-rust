@@ -231,7 +231,7 @@ describe('a tab dropped onto another', () => {
     expect(over()).toBe('x');
     expect(strip().hasAttribute('data-grouping')).toBe(true);
     expect(hint()!.dataset.kind).toBe('create');
-    expect(hint()!.textContent).toBe('Release to create a folder');
+    expect(hint()!.textContent).toBe('Drop to create a folder');
     // What is pointed at stays where it was.
     expect(item('x').style.transform).toBe('');
     pointer(window, 'pointerup', 50);
@@ -258,7 +258,7 @@ describe('a tab dropped onto another', () => {
       pointer(window, 'pointermove', x);
       wait();
       expect(hint()!.dataset.kind).toBe('join');
-      expect(hint()!.textContent).toBe('Release to add to work');
+      expect(hint()!.textContent).toBe('Drop to add to work');
       pointer(window, 'pointerup', x);
       expect(options.tabFolders!.onMove).toHaveBeenCalledWith('a', 'folder:work');
       wait(0);

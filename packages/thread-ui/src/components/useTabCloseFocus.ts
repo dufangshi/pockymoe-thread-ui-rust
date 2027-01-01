@@ -11,8 +11,9 @@ import { useCallback, useLayoutEffect, useMemo, useRef, type RefObject } from 'r
     focus. The move happens only once that very tab has left the strip, so a
     close that waits (a save first, a slow host) still lands, and one that is
     called off (Keep editing) or a reorder never moves anything; `forget()`
-    drops a close that was called off. `count` is the number of tabs. */
-export function useTabCloseFocus(ref: RefObject<HTMLElement | null>, itemSelector: string, focusSelector: string, count: number) {
+    drops a close that was called off. `tabs` names the tabs shown, so the strip
+    is looked at again when one goes, also when another takes its place at once. */
+export function useTabCloseFocus(ref: RefObject<HTMLElement | null>, itemSelector: string, focusSelector: string, tabs: string | number) {
   const pending = useRef<{ item: Element; at: number } | null>(null);
   const remember = useCallback(() => {
     const strip = ref.current, focused = document.activeElement;
@@ -32,6 +33,6 @@ export function useTabCloseFocus(ref: RefObject<HTMLElement | null>, itemSelecto
     const items = strip.querySelectorAll<HTMLElement>(itemSelector);
     const item = items[Math.min(close.at, items.length - 1)];
     (item?.querySelector<HTMLElement>(focusSelector) ?? item)?.focus();
-  }, [ref, itemSelector, focusSelector, count]);
+  }, [ref, itemSelector, focusSelector, tabs]);
   return useMemo(() => ({ remember, forget }), [remember, forget]);
 }

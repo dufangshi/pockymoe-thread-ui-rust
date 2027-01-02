@@ -848,6 +848,69 @@ describe('desktop tabs', () => {
     expect(row.querySelector('.matter-section-add [aria-label="New thread"]')).not.toBeNull();
   });
 
+  describe('this workspace while its list is read', () => {
+    const show = (next: Partial<MatterWorkbenchOptions>) => {
+      vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+      phoneDock = false;
+      options = { ...baseOptions, ...next };
+      render();
+    };
+    const heading = () => [...drawer().querySelectorAll<HTMLElement>('.matter-section-heading-row')].find(row => row.textContent?.includes('This workspace'));
+    const count = () => heading()?.querySelector('.matter-section-count');
+
+    it('turns instead of counting the open thread as the whole list', () => {
+      show({ currentKey: 'a', workspaceThreads: [thread('a')], workspaceThreadsStatus: { state: 'loading', known: false } });
+      expect(count()?.textContent).toBe('');
+      expect(count()?.querySelector('.thread-opening-ring')?.getAttribute('aria-label')).toBe('Loading conversations…');
+      expect(drawer().querySelector('[data-testid="workspace-threads"] [data-thread-key="a"]')).not.toBeNull();
+      show({ workspaceThreads: [thread('a'), thread('b')], workspaceThreadsStatus: { state: 'loading', known: true } });
+      expect(count()?.textContent).toBe('2');
+      expect(count()?.querySelector('.thread-opening-ring')).not.toBeNull();
+      show({ workspaceThreads: [thread('a'), thread('b')], workspaceThreadsStatus: { state: 'ready', known: true } });
+      expect(count()?.textContent).toBe('2');
+      expect(heading()?.querySelector('.thread-opening-ring')).toBeNull();
+    });
+
+    it('ends in a reason with Retry, or in an empty list', () => {
+      const onRetry = vi.fn();
+      show({ workspaceThreads: [thread('a')], workspaceThreadsStatus: { state: 'failed', known: false, message: 'No answer', onRetry } });
+      expect(count()?.textContent).toBe('—');
+      expect(heading()?.querySelector('.thread-opening-ring')).toBeNull();
+      expect(heading()?.querySelector('.error-mark, [data-error-mark], [class*="error-mark"]')).not.toBeNull();
+      show({ workspaceThreads: [], workspaceThreadsStatus: { state: 'ready', known: true } });
+      expect(count()?.textContent).toBe('0');
+      expect(drawer().textContent).toContain('No conversations here yet');
+      show({ workspaceThreads: [] });
+      expect(heading()).toBeUndefined();
+    });
+
+    it('lists what is left of gone conversations apart, folded and uncounted', () => {
+      const left = (id: string, rest: Partial<WorkbenchThread> = {}) => ({ ...thread(id), leftover: true, rootKey: 'gone', ...rest });
+      const workspaceThreads = [thread('a'), left('x', { closedAt: '2026-11-01' }), left('y'), thread('b')];
+      const ready = { state: 'ready', known: true } as const;
+      const group = () => drawer().querySelector<HTMLElement>('[data-testid="other-agent-threads"]')!;
+      const toggle = () => group().querySelector<HTMLButtonElement>('button.matter-section-heading')!;
+      show({ workspaceThreads, workspaceThreadsStatus: ready });
+      expect(count()?.textContent).toBe('2');
+      expect(toggle().getAttribute('aria-label')).toBe('Other agent threads (2)');
+      expect(toggle().getAttribute('aria-expanded')).toBe('false');
+      expect(group().querySelector('.matter-thread-row')).toBeNull();
+      act(() => toggle().click());
+      expect([...group().querySelectorAll('.matter-thread-row')].map(row => row.getAttribute('data-thread-key'))).toEqual(['y', 'x']);
+      expect(group().querySelector('[data-reorder-key]')).toBeNull();
+      act(() => toggle().click());
+      // Work and questions inside show on the folded heading; the open thread unfolds it.
+      show({ workspaceThreads: [thread('a'), left('y', { status: 'running' }), left('z', { status: 'waiting' })], workspaceThreadsStatus: ready });
+      expect(toggle().getAttribute('aria-label')).toBe('Other agent threads (2) · 1 waiting for you · 1 running');
+      expect(toggle().querySelector('.matter-status-dot')?.getAttribute('data-status')).toBe('waiting');
+    });
+
+    it('unfolds them for the open thread', () => {
+      show({ currentKey: 'y', workspaceThreads: [thread('a'), { ...thread('y'), leftover: true, rootKey: 'gone' }], workspaceThreadsStatus: { state: 'ready', known: true } });
+      expect(drawer().querySelector('[data-testid="other-agent-threads"] [data-thread-key="y"]')?.getAttribute('aria-current')).toBe('page');
+    });
+  });
+
   it('opens the thread\'s own menu on a right-click on a tab or a row, instead of the browser\'s', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
     const contexts: { key: string; x: number; y: number; close: () => void }[] = [];

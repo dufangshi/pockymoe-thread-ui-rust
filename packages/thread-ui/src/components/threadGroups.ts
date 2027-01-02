@@ -46,9 +46,17 @@ export function groupThreads(threads: WorkbenchThread[]) {
   // legitimately have the same title.
   const unique = new Map<string, WorkbenchThread>();
   for (const thread of threads) unique.set(thread.key, thread);
-  const normalized = [...unique.values()];
-  const keys = new Set(normalized.map(t => t.key));
-  const groups = normalized.filter(t => !t.rootKey || t.rootKey === t.key || !keys.has(t.rootKey))
-    .map(root => ({ root, children: normalized.filter(t => t.key !== root.key && t.rootKey === root.key).sort((a, b) => Number(!!a.closedAt) - Number(!!b.closedAt)) }));
-  return groups;
+  // One pass: this runs for several lists on every render of the sidebar.
+  const isRoot = (thread: WorkbenchThread) => !thread.rootKey || thread.rootKey === thread.key || !unique.has(thread.rootKey);
+  const childrenOf = new Map<string, { open: WorkbenchThread[]; closed: WorkbenchThread[] }>();
+  for (const thread of unique.values()) {
+    if (isRoot(thread)) continue;
+    let children = childrenOf.get(thread.rootKey!);
+    if (!children) childrenOf.set(thread.rootKey!, children = { open: [], closed: [] });
+    (thread.closedAt ? children.closed : children.open).push(thread);
+  }
+  return [...unique.values()].filter(isRoot).map(root => {
+    const children = childrenOf.get(root.key);
+    return { root, children: children ? [...children.open, ...children.closed] : [] };
+  });
 }

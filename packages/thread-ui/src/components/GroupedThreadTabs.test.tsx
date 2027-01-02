@@ -278,3 +278,17 @@ describe('Classic harness avatars', () => {
     }
   });
 });
+
+it('groups a long list in one pass, keeping its order and closed agents last', () => {
+  let reads = 0;
+  const counted = (thread: WorkbenchThread) => new Proxy(thread, { get: (target, name) => { reads += 1; return Reflect.get(target, name); } });
+  const row = (key: string, rest: Partial<WorkbenchThread> = {}): WorkbenchThread => ({ key, title: key, subtitle: '', href: '', status: 'idle', favorite: false, ...rest });
+  const list = (roots: number) => Array.from({ length: roots }, (_, root) => [
+    row(`r${root}`), row(`r${root}-closed`, { rootKey: `r${root}`, closedAt: '2026-11-01' }), row(`r${root}-open`, { rootKey: `r${root}` }),
+  ]).flat().map(counted);
+  const work = (roots: number) => { const threads = list(roots); reads = 0; const groups = groupThreads(threads); return { groups, reads }; };
+  const small = work(100), large = work(1000);
+  expect(large.groups.map(group => group.root.key)).toEqual(Array.from({ length: 1000 }, (_, root) => `r${root}`));
+  expect(large.groups[7]!.children.map(child => child.key)).toEqual(['r7-open', 'r7-closed']);
+  expect(large.reads).toBe(small.reads * 10);
+});

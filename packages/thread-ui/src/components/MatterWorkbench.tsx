@@ -135,6 +135,19 @@ export interface WorkbenchThread {
   waitingFor?: ThreadPendingRequestDto | null;
   /** Files opened from this conversation as tabs of their own (desktop). */
   files?: WorkbenchFileTab[] | undefined;
+  /** In `workspaceThreads`: no conversation of its own but what is left of one
+      (an agent thread whose root is gone, or a closed thread standing alone).
+      Listed apart, under "Other agent threads", and not counted. */
+  leftover?: boolean;
+}
+/** How reading `workspaceThreads` stands. */
+export interface WorkbenchListStatus {
+  state: 'loading' | 'ready' | 'failed';
+  /** The rows are a real list (this or the last visit's), so their number means something. */
+  known: boolean;
+  /** Why it failed. */
+  message?: string;
+  onRetry?: () => void;
 }
 /** The latest notifications, those of a conversation's agent threads listed
     together under its root (titled), the rest alone. */
@@ -211,6 +224,8 @@ export interface MatterWorkbenchOptions {
   harnessSessionUrl?: string | null;
   threads: WorkbenchThread[];
   workspaceThreads?: WorkbenchThread[];
+  /** Without it the list stands as given, and an empty one has no section. */
+  workspaceThreadsStatus?: WorkbenchListStatus;
   /** Threads that want the reader, for the running count and its sheet: running
       ones beyond `threads` (other workspaces and devices, threads never opened)
       and finished ones the reader opened before and has not read since. */
@@ -355,8 +370,9 @@ export function MatterWorkbench({
   const listedTabs = o.workspaceThreads ?? o.threads.filter(thread => thread.key === o.currentKey);
   // Conversations keep the order the reader dragged them into, shown at once
   // while the host stores it. An agent thread stays with its root.
-  const rootOfTab = (thread: WorkbenchThread) => thread.rootKey && thread.rootKey !== thread.key && listedTabs.some(tab => tab.key === thread.rootKey) ? thread.rootKey : thread.key;
-  const [workspaceOrder, setPendingWorkspaceOrder] = usePendingOrder(groupThreads(listedTabs).map(group => group.root.key));
+  const listedKeys = new Set(listedTabs.map(tab => tab.key));
+  const rootOfTab = (thread: WorkbenchThread) => thread.rootKey && thread.rootKey !== thread.key && listedKeys.has(thread.rootKey) ? thread.rootKey : thread.key;
+  const [workspaceOrder, setPendingWorkspaceOrder] = usePendingOrder(groupThreads(listedTabs.filter(tab => !tab.leftover)).map(group => group.root.key));
   const tabs = inOrder(listedTabs, rootOfTab, workspaceOrder);
   const reorderable = Boolean(o.onReorderWorkspaceThreads && o.workspaceThreads);
   const reorderWorkspace = useRef<(keys: string[]) => void>(() => undefined);
@@ -861,10 +877,11 @@ export function MatterWorkbench({
     if ((next === 'shell') !== (o.activeView === 'shell')) o.onViewChange('shell');
   };
   const currentThread = o.threads.find(thread => thread.key === o.currentKey) ?? tabs.find(thread => thread.key === o.currentKey);
-  const knownThreads = [...o.threads, ...tabs.filter(tab => !o.threads.some(thread => thread.key === tab.key))];
+  const sidebarKeys = new Set(o.threads.map(thread => thread.key));
+  const knownThreads = [...o.threads, ...tabs.filter(tab => !sidebarKeys.has(tab.key))];
   // The account's running threads, then finished ones not read yet: what the
   // running count in the status bar counts and opens.
-  const accountThreads = [...knownThreads, ...(o.activeThreads ?? []).filter(thread => !knownThreads.some(known => known.key === thread.key))];
+  const accountThreads = [...knownThreads, ...(o.activeThreads ?? []).filter(thread => !sidebarKeys.has(thread.key) && !listedKeys.has(thread.key))];
   const runningThreads = accountThreads.filter(thread => thread.status === 'running' || thread.status === 'waiting');
   const threadByKey = new Map(accountThreads.map(thread => [thread.key, thread]));
   // An agent thread is never listed alone: its conversation's root comes first.
@@ -915,7 +932,25 @@ export function MatterWorkbench({
   // The workspace these threads share: named once, in the sidebar heading.
   const workspacePlace = workspaceThreads.length && workspaceThreads.every(thread => thread.subtitle === workspaceThreads[0]!.subtitle)
     ? workspaceThreads[0]!.subtitle || undefined : undefined;
-  const recentThreads = o.threads.filter(thread => !workspaceThreads.some(tab => tab.key === thread.key));
+  const recentThreads = o.workspaceThreads ? o.threads.filter(thread => !listedKeys.has(thread.key)) : o.threads;
+  const sheetRecents = o.threads.filter(thread => !listedKeys.has(thread.key));
+  const recentGroupCount = groupThreads(recentThreads).length;
+  // The workspace's conversations, counted once for every place that lists them,
+  // and what is left of conversations that are gone.
+  const conversationThreads = tabs.filter(thread => !thread.leftover);
+  const conversationCount = groupThreads(conversationThreads).length;
+  const leftoverGroups = groupThreads(tabs.filter(thread => thread.leftover)).sort((a, b) => Number(!!a.root.closedAt) - Number(!!b.root.closedAt));
+  const listStatus = o.workspaceThreadsStatus;
+  // A number only when the list is one: the open thread alone is not "1".
+  const workspaceCount = listStatus?.state === 'loading' ? <span className="matter-section-count" data-state="loading">
+      {listStatus.known && conversationCount}<span className="thread-opening-ring" role="img" aria-label={translate('workbench.loadingConversations')} />
+    </span>
+    : <span className="matter-section-count">{listStatus && !listStatus.known ? '—' : conversationCount}</span>;
+  const workspaceListMark = listStatus?.state === 'failed'
+    ? <ErrorMark message={listStatus.message ?? translate('workbench.threadListUnreadable')} onRetry={listStatus.onRetry} /> : null;
+  const workspaceListHint = !listStatus ? null
+    : listStatus.state === 'loading' && !listStatus.known ? <p className="matter-sidebar-hint" role="status">{translate('workbench.loadingConversations')}</p>
+      : listStatus.state === 'ready' && !tabs.length ? <p className="matter-sidebar-hint">{translate('workbench.noConversationsHere')}</p> : null;
   const attention = (thread: WorkbenchThread) => thread.status === 'waiting' ? -1 : thread.status === 'running' ? 0 : thread.status === 'unread' || thread.status === 'failed' ? 1 : 2;
   // The thread sheet lists the current thread's group first, then by attention.
   const currentRootKey = tabs.find(thread => thread.key === o.currentKey)?.rootKey ?? o.currentKey;
@@ -1147,6 +1182,29 @@ export function MatterWorkbench({
       </div>}
     </div>;
   });
+  /** Agent threads whose conversation is gone, folded at the end of the
+      workspace's list: still opened, renamed and deleted from here. */
+  const [leftoversOpen, setLeftoversOpen] = useState<boolean | null>(null);
+  const renderLeftovers = (sheet = false) => {
+    if (!leftoverGroups.length) return null;
+    const rows = leftoverGroups.flatMap(({ root, children }) => [root, ...children]);
+    const open = leftoversOpen ?? rows.some(thread => thread.key === o.currentKey);
+    const active = rows.filter(thread => !thread.closedAt);
+    const waiting = active.filter(thread => thread.status === 'waiting').length;
+    const running = active.filter(thread => thread.status === 'running').length;
+    const name = [translate('workbench.otherAgentThreadsCount', { count: leftoverGroups.length }),
+      ...(waiting ? [translate('workbench.waitingChip', { count: waiting })] : []), ...(running ? [translate('workbench.otherAgentThreadsRunning', { count: running })] : [])].join(' · ');
+    return <div className="matter-other-agents" data-testid="other-agent-threads">
+      <button type="button" className={`matter-section-heading ${sheet ? 'matter-sheet-section-heading' : ''}`} aria-expanded={open} aria-label={name}
+        title={`${name}\n${translate('workbench.otherAgentThreadsHint')}`} onClick={() => setLeftoversOpen(!open)}>
+        {open ? <ChevronDown /> : <ChevronRight />}
+        <span>{translate('workbench.otherAgentThreads')}</span>
+        {waiting || running ? <StatusMark status={waiting ? 'waiting' : 'running'} /> : null}
+        <span className="matter-section-count">{leftoverGroups.length}</span>
+      </button>
+      {open && <div role="group" aria-label={translate('workbench.otherAgentThreads')}>{renderThreadGroups(rows, false, undefined, workspacePlace)}</div>}
+    </div>;
+  };
   useLayoutEffect(() => {
     if (!hostedNavigation) return;
     navigationHost!.publish({ options: o, title, homeHref, settings, newThread, actions, threadMenu, connection, deviceMonitor, explorer: null, revealExplorer: 0,
@@ -1377,7 +1435,7 @@ export function MatterWorkbench({
             )}
           </div>
         )}
-        {workspaceThreads.length > 0 && <>
+        {(workspaceThreads.length > 0 || listStatus) && <>
           {/* New thread sits right after the count: this is where the workspace's threads are. */}
           <div className="matter-section-heading-row">
             <button
@@ -1387,15 +1445,18 @@ export function MatterWorkbench({
             >
               {workspaceOpen ? <ChevronDown /> : <ChevronRight />}
               <span>{translate("workbench.thisWorkspace")}</span>
-              <span className="matter-section-count">{groupThreads(workspaceThreads).length}</span>
+              {workspaceCount}
             </button>
+            {workspaceListMark}
             {newThread ? <div className="matter-section-add">{newThread}</div> : null}
           </div>
-          {workspaceOpen && (
+          {workspaceOpen && <div className="matter-workspace-list" aria-busy={listStatus?.state === 'loading' || undefined}>
             <div ref={workspaceListRef} className="matter-thread-section" data-testid="workspace-threads">
-              {renderThreadGroups(workspaceThreads, reorderable, undefined, workspacePlace)}
+              {renderThreadGroups(conversationThreads, reorderable, undefined, workspacePlace)}
             </div>
-          )}
+            {workspaceListHint}
+            {renderLeftovers()}
+          </div>}
         </>}
         </div>
         </div>
@@ -1407,7 +1468,7 @@ export function MatterWorkbench({
           >
             {recentsOpen ? <ChevronDown /> : <ChevronRight />}
             <span>{translate("workbench.recentChats")}</span>
-            <span className="matter-section-count" title={translate("workbench.conversationsGroups", { value1: recentThreads.length, value2: groupThreads(recentThreads).length })}>{groupThreads(recentThreads).length}</span>
+            <span className="matter-section-count" title={translate("workbench.conversationsGroups", { value1: recentThreads.length, value2: recentGroupCount })}>{recentGroupCount}</span>
           </button>
           {recentsOpen && (
             <div className="matter-thread-section matter-sidebar-scroll" data-testid="recent-chats">
@@ -1498,7 +1559,8 @@ export function MatterWorkbench({
                 ? <div className="matter-workspace-home">
                     {children}
                     <section className="matter-workspace-home-list matter-thread-section" aria-label={translate('workbench.thisWorkspace')} data-testid="workspace-home-threads">
-                      {renderThreadGroups(workspaceThreads, reorderable, undefined, workspacePlace)}
+                      {renderThreadGroups(conversationThreads, reorderable, undefined, workspacePlace)}
+                      {renderLeftovers()}
                     </section>
                   </div>
                 : children}
@@ -1583,20 +1645,20 @@ export function MatterWorkbench({
             })}
           </div>}
           {dock && <>
-          <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetWorkspaceOpen} onClick={() => setSheetWorkspaceOpen(!sheetWorkspaceOpen)}>
+          <div className="matter-section-heading-row"><button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetWorkspaceOpen} onClick={() => setSheetWorkspaceOpen(!sheetWorkspaceOpen)}>
             {sheetWorkspaceOpen ? <ChevronDown /> : <ChevronRight />}
             {/* The sheet has no sidebar heading: the workspace is named here, once. */}
             <span className="matter-sheet-workspace-label">{workspacePlace ? `${translate('workbench.thisWorkspace')} · ${workspacePlace}` : translate('workbench.thisWorkspace')}</span>
-            <span className="matter-section-count">{groupThreads(tabs).length}</span>
-          </button>
-          {sheetWorkspaceOpen && <div ref={sheetListRef} className="matter-thread-section" data-testid="sheet-workspace-threads">{renderThreadGroups(reorderable ? tabs : [...tabs].sort((a, b) => Number(inCurrentGroup(b)) - Number(inCurrentGroup(a)) || attention(a) - attention(b)), reorderable, undefined, workspacePlace)}</div>}
-          {o.threads.some(thread => !tabs.some(tab => tab.key === thread.key)) && <>
+            {workspaceCount}
+          </button>{workspaceListMark}</div>
+          {sheetWorkspaceOpen && <div className="matter-workspace-list"><div ref={sheetListRef} className="matter-thread-section" data-testid="sheet-workspace-threads">{renderThreadGroups(reorderable ? conversationThreads : [...conversationThreads].sort((a, b) => Number(inCurrentGroup(b)) - Number(inCurrentGroup(a)) || attention(a) - attention(b)), reorderable, undefined, workspacePlace)}</div>{workspaceListHint}{renderLeftovers(true)}</div>}
+          {sheetRecents.length > 0 && <>
             <button type="button" className="matter-section-heading matter-sheet-section-heading" aria-expanded={sheetRecentsOpen} onClick={() => setSheetRecentsOpen(!sheetRecentsOpen)}>
               {sheetRecentsOpen ? <ChevronDown /> : <ChevronRight />}
               <span>{translate('workbench.recentChats')}</span>
-              <span className="matter-section-count">{groupThreads(o.threads.filter(thread => !tabs.some(tab => tab.key === thread.key))).length}</span>
+              <span className="matter-section-count">{groupThreads(sheetRecents).length}</span>
             </button>
-            {sheetRecentsOpen && <div className="matter-thread-section">{renderThreadGroups(o.threads.filter(thread => !tabs.some(tab => tab.key === thread.key)))}</div>}
+            {sheetRecentsOpen && <div className="matter-thread-section">{renderThreadGroups(sheetRecents)}</div>}
           </>}
           </>}
         </PhoneSheet>}

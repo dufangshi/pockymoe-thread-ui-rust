@@ -460,9 +460,14 @@
   margin-left: auto;
   color: var(--theme-fg-muted);
 }
+/* Reading the list: the ring stands where the number will, or after last visit's. */
+.matter-section-count[data-state='loading'] { display: inline-flex; align-items: center; gap: 6px; }
 .matter-thread-section {
   margin-bottom: 14px;
 }
+/* The workspace's conversations, then what is left of gone ones, as one section. */
+.matter-workspace-list { margin-bottom: 14px; }
+.thread-ui-shell .matter-workbench .matter-workspace-list > .matter-thread-section { margin-bottom: 0; }
 .matter-sidebar-hint,
 .matter-sidebar-error {
   padding: 8px 12px;

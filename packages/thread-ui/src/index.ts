@@ -198,7 +198,7 @@ export {
   type AppShellSettingsDialogProps,
 } from './app-shell/AppShellNavigation';
 export { ThreadGlanceDetails, type LoadThreadGlance } from './components/workbench/ThreadGlance';
-export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchFileTab, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
+export type { MatterWorkbenchOptions, ThreadMenuContext, ThreadRowActions, WorkbenchFileTab, WorkbenchListStatus, WorkbenchThread, WorkbenchNotification, WorkbenchToolPanel } from './components/MatterWorkbench';
 export { MatterWorkbench } from './components/MatterWorkbench';
 export { tabAfterClosing } from './components/tabFolders';
 export type { TabFolderActions, WorkbenchTabFolder, WorkbenchTabFolders } from './components/tabFolders';

@@ -56,6 +56,6 @@
   .thread-ui-shell .matter-workbench.is-left-handed :is(.matter-phone-sheet, .matter-sidebar) .matter-thread-entry > .matter-thread-row:not(#_) { padding-left: 52px; }
   .thread-ui-shell .matter-workbench.is-left-handed .matter-phone-sheet .matter-thread-entry.is-closable:has(> .recent-thread-actions) > .matter-thread-row:not(#_) { padding-left: 96px; }
   /* Section headings and their + are finger-sized too. */
-  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar) .matter-section-heading { height: 44px; }
+  .thread-ui-shell .matter-workbench :is(.matter-phone-sheet, .matter-sidebar, .matter-workspace-home) .matter-section-heading { height: 44px; }
   .thread-ui-shell .matter-workbench .matter-sidebar .matter-section-add :is(button, a) { width: 40px; height: 40px; border-radius: 10px; }
 }

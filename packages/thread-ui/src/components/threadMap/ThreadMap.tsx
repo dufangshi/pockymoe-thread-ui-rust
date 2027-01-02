@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ArrowLeft, ArrowUpRight, ChevronRight, ChevronUp, Folder, List, Monitor, Network, RotateCw, Layers, Activity, DollarSign, X } from 'lucide-react';
 import { translate, useI18n } from '../../i18n';
-import { buildThreadMap, inScope, heatLevel, indexMap, threadWeight, type MapNode, type ThreadMapThread } from './model';
+import { buildThreadMap, inScope, heatLevel, isDeviceShell, indexMap, threadWeight, type MapNode, type ThreadMapThread } from './model';
 import { AgeGlyph, AgentChip, formatRunTime, threadDetails, ThreadTile } from './ThreadTile';
 import { useAgentArt } from '../AgentChip';
 import { Select } from '../Select';
@@ -17,6 +17,7 @@ import { DenseMap } from './DenseMap';
 import { useMapMotion } from './useMapMotion';
 import type { MapScope, ThreadMapProps } from './types';
 import { MapLayoutCache, spatialNeighbor, StableMapOrder, type SpatialTarget } from './stableLayout';
+import { DeviceFreshness, DeviceShell, ReadError, RetryButton, shellState } from './DeviceShell';
 import { DeviceWorkspacesLink, DeviceMenu, DeviceReadings, DeviceStateMark, MapLegend, relativeCache } from './MapChrome';
 
 /** Height of a device or workspace title bar. */
@@ -24,15 +25,13 @@ const HEADER = 26;
 /** A block's lines for its tooltip and label: a thread's details, or a device's or workspace's totals. */
 function describe(node: MapNode, hours: number) {
   if (node.thread) return threadDetails(node, hours);
-  const state = node.device?.state;
-  if (node.kind === 'device' && state && state !== 'ready') {
-    return [node.label, translate(state === 'offline' ? 'workbench.threadMapOffline' : state === 'loading' ? 'workbench.threadMapLoading' : 'workbench.threadMapFailed')];
-  }
+  if (isDeviceShell(node)) return [node.label, translate(shellState(node.device) === 'loading' ? 'workbench.threadMapLoading' : shellState(node.device) === 'error' ? 'workbench.threadMapFailed' : 'workbench.threadMapEmpty')];
   return [node.label, [
     translate('workbench.threadMapThreads', { count: node.threads }),
     node.running ? translate('workbench.threadMapRunningCount', { count: node.running }) : null,
     node.activeMs > 0 ? translate('workbench.threadMapRan', { hours, duration: formatRunTime(node.activeMs) }) : null,
     node.usd > 0 ? translate('workbench.threadMapCost', { usd: formatCompactUsd(node.usd) }) : null,
+    node.kind === 'device' && node.device && ['loading', 'error'].includes(node.device.state) ? translate('workbench.threadMapCached') : null,
   ].filter(Boolean).join(' · ')];
 }
 
@@ -58,14 +57,13 @@ const reducedMotion = () => typeof window !== 'undefined' && typeof window.match
  * then), tapping a thread opens it. On touch, pinching in goes up a level,
  * spreading opens the block under the fingers and dragging down dismisses.
  */
-export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading, actions, onOpen, onNavigate, onRetry, onDismiss,
+export function ThreadMap({ devices, listState = 'ready', onRetryList, currentKey, openingKey, hours = 24, heading, actions, onOpen, onNavigate, onRetry, onDismiss,
   presentation = 'dialog', phone = false, scope: controlledScope, onScopeChange, stableLayout = false,
   filterText, onFilterChange, deviceExtras, onQuickLook, revealKey, pulseKeys,
 }: ThreadMapProps) {
   const { locale } = useI18n();
   const page = presentation === 'page';
-  // A device still being read has no threads yet, but saying so would flash it here and take it away.
-  const stripped = (device: ThreadMapProps['devices'][number]) => device.state === 'offline' || page && device.state !== 'loading' && !device.workspaces.some(w => w.threads.length);
+  const hasThreads = (device: ThreadMapProps['devices'][number]) => device.workspaces.some(w => w.threads.length > 0);
   const enhanced = page || controlledScope !== undefined;
   const [localScope, setLocalScope] = useState<MapScope>('all');
   const scope = page && controlledScope === 'week' ? 'all' : controlledScope ?? localScope;
@@ -74,7 +72,6 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
   const filter = useRef<HTMLInputElement>(null);
   const [expandedWorkspaces, setExpandedWorkspaces] = useState<ReadonlySet<string>>(() => new Set());
   const [expandedDevices, setExpandedDevices] = useState<ReadonlySet<string>>(() => new Set());
-  const [cachedDevices, setCachedDevices] = useState<ReadonlySet<string>>(() => new Set());
   const [focusId, setFocusId] = useState<string | null>(null);
   const [layoutRevision, setLayoutRevision] = useState(0);
   const [frozen, setFrozen] = useState(false);
@@ -86,6 +83,8 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
     freezeTimer.current = setTimeout(() => { if (!pointerInside.current && !focusInside.current) setFrozen(false); }, 800);
   };
   useEffect(() => () => clearTimeout(freezeTimer.current), []);
+  // An offline device is on the map only while it is the one in view, from its cache.
+  const cached = useMemo(() => new Set(devices.filter(device => device.state === 'offline').map(device => device.id)), [devices]);
   const orders = useRef(new StableMapOrder()), layouts = useRef(new MapLayoutCache());
   const priorScope = useRef(scope);
   const priorLayoutRevision = useRef(layoutRevision);
@@ -94,8 +93,8 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
   const root = useMemo(() => {
     if (priorLayoutRevision.current !== layoutRevision) { orders.current.clear(); priorLayoutRevision.current = layoutRevision; }
     if (priorScope.current !== scope) { orders.current.clear(); priorScope.current = scope; }
-    const list = enhanced ? devices.filter(d => (!page || d.workspaces.some(w => w.threads.length > 0) || focusId === `device:${d.id}`) && ( d.state !== 'offline' || cachedDevices.has(d.id) && (focusId === `device:${d.id}` || focusId?.startsWith(`workspace:${d.id}:`))))
-      .map(d => d.state === 'offline' ? { ...d, state: 'ready' as const } : d) : devices;
+    const list = devices.filter(d => (!page || d.state === 'loading' || d.state === 'error' || hasThreads(d) || focusId === `device:${d.id}`) && ( d.state !== 'offline' || (focusId === `device:${d.id}` || focusId?.startsWith(`workspace:${d.id}:`))))
+      .map(d => d.state === 'offline' ? { ...d, state: 'ready' as const } : d);
     // Searching spans scopes; otherwise retain the old dialog's scope policy.
     const scoped = phone && !phoneQuery.trim() && scope !== 'all' ? list.map(device => ({
       ...device, workspaces: device.workspaces.map(workspace => ({
@@ -105,9 +104,14 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
     const source = phone ? filterPhoneDevices(scoped, phoneQuery) : list;
     const tree = buildThreadMap(source, allLabel, phone ? { keepDeviceRoot: true } : enhanced ? { scope, expandedWorkspaces, expandedDevices, keepDeviceRoot: true, dense: page } : {});
     if (phone) restorePhoneWeights(tree);
-    if (page) tree.children = tree.children.filter(node => node.threads > 0 || node.id === focusId);
-    return stableLayout ? orders.current.apply(tree, frozen) : tree;
-  }, [devices, allLabel, enhanced, page, scope, expandedWorkspaces, expandedDevices, cachedDevices, stableLayout, frozen, layoutRevision, focusId, phone, phoneQuery]);
+    if (page) tree.children = tree.children.filter(node => node.threads > 0 || isDeviceShell(node) || node.id === focusId);
+    if (!stableLayout) return tree;
+    const listed = new Set(tree.children);
+    orders.current.apply(tree, frozen);
+    // A block kept in place under the pointer still tells how its device stands now.
+    if (frozen && page) for (const node of tree.children) if (node.device && !listed.has(node)) node.device = devices.find(d => d.id === node.device!.id) ?? node.device;
+    return tree;
+  }, [devices, allLabel, enhanced, page, scope, expandedWorkspaces, expandedDevices, stableLayout, frozen, layoutRevision, focusId, phone, phoneQuery]);
   const nodes = useMemo(() => indexMap(root), [root]);
   const latest = useRef({ onOpen, onQuickLook, openingKey });
   latest.current = { onOpen, onQuickLook, openingKey };
@@ -224,7 +228,8 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
     return () => window.removeEventListener('keydown', key);
   }, []);
 
-  useMapMotion(stage, stableLayout, current.id, root, size, openGroups);
+  const arrival = devices.map(device => `${device.id}:${device.state}:${hasThreads(device)}`).join('|');
+  useMapMotion(stage, stableLayout, arrival, current.id, root, size, openGroups);
   const pendingReveal = useRef<string | null>(null);
   const pendingRevealTarget = useRef<string | null>(null);
   const pendingPulses = useRef(new Set<string>());
@@ -241,7 +246,6 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
     if (revealKey.startsWith('device:')) {
       const device = devices.find(item => `device:${item.id}` === revealKey);
       if (!device) return;
-      if (device.state === 'offline') setCachedDevices(previous => new Set([...previous, device.id]));
       setLayoutRevision(revision => revision + 1);
       setFocusId(revealKey);
       lastRevealed.current = revealKey; pendingReveal.current = revealKey; pendingRevealTarget.current = revealKey;
@@ -258,7 +262,6 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
       if (!path) continue;
       setLayoutRevision(revision => revision + 1);
       setExpandedWorkspaces(previous => new Set([...previous, `workspace:${device.id}:${workspace.id}`]));
-      if (device.state === 'offline') setCachedDevices(previous => new Set([...previous, device.id]));
       setOpenGroups(previous => new Set([...previous, ...path.slice(0, -1).map(item => item.key)]));
       setFocusId(`workspace:${device.id}:${workspace.id}`);
       lastRevealed.current = revealKey;
@@ -520,8 +523,8 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
       }
       const lines = describe(item, hours);
       const text = lines.join(' · ');
-      const state = item.device?.state;
-      const unlisted = item.kind === 'device' && state !== 'ready' && !(enhanced && item.children.length > 0);
+      const unlisted = isDeviceShell(item);
+      const state = unlisted ? shellState(item.device) : undefined;
       const extra = item.kind === 'device' ? deviceExtras?.[item.device!.id] : undefined;
       const header = extra ? 36 : HEADER;
       const inner = { x: 3, y: header, width: Math.max(0, box.width - 6), height: Math.max(0, box.height - header - 3) };
@@ -532,14 +535,18 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
         ? runningLeaves(item).slice(0, 4) : [];
       const liveInner = { ...inner, height: Math.max(0, inner.height - (item.threads > live.length ? 15 : 0)) };
       const named = box.width >= 72;
+      // Room for the state in words and a Retry of its own; else a failed block is the button.
+      const roomy = unlisted && inner.width >= 96 && inner.height >= (state === 'error' ? 56 : 20);
       const Icon = item.kind === 'device' ? Monitor : Folder;
       const zoomable = !unlisted;
       const head = <>
-        {named && (extra ? <DeviceStateMark /> : <Icon aria-hidden="true" />)}
+        {named && (extra && item.device?.state !== 'error' ? <DeviceStateMark /> : <Icon aria-hidden="true" />)}
         <span className="thread-map-section-label">{item.label}</span>
         {extra && box.width >= 280 && <DeviceReadings extra={extra} />}
         {unlisted
-          ? named && <span className="thread-map-section-count">{state === 'error' ? <RotateCw aria-hidden="true" /> : translate(state === 'offline' ? 'workbench.threadMapOffline' : 'workbench.threadMapLoading')}</span>
+          ? named && (state === 'loading'
+            ? <span className="thread-map-section-count"><span className="thread-opening-ring" aria-hidden="true" />{box.width >= 190 && translate('workbench.threadMapLoading')}</span>
+            : !roomy && <span className="thread-map-section-count">{state === 'error' ? <RotateCw aria-hidden="true" /> : translate('workbench.threadMapEmpty')}</span>)
           : named && <span className="thread-map-section-count">
             {item.running > 0 && <i className="thread-map-running-dot" aria-hidden="true" />}{item.threads}
             {item.usd > 0 && box.width >= 150 && <span className="thread-map-section-usd">{formatCompactUsd(item.usd)}</span>}
@@ -548,8 +555,8 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
       if (!preview && !live.length && zoomable) spatial.current.push({ id: item.id, rect: { ...box, x: box.x + offset.x, y: box.y + offset.y } });
       const zoom = (event: ReactMouseEvent<HTMLElement>) => navigate(item, event.currentTarget.closest('section'));
       return (
-        <section key={item.id} data-map-id={item.id} data-phone-fold={phone && !preview && !unlisted || undefined} className="thread-map-section" data-kind={item.kind} data-depth={depth} data-state={unlisted ? state : undefined}
-          data-dimmed={Boolean(query.trim()) && !hasMatch(item) || undefined} data-cached={cachedDevices.has(item.device?.id ?? '') || undefined}
+        <section key={item.id} data-map-id={item.id} data-phone-fold={phone && !preview && !unlisted || undefined} className="thread-map-section" data-kind={item.kind} data-depth={depth} data-state={state} data-device-state={state} aria-busy={state === 'loading' || undefined}
+          data-dimmed={Boolean(query.trim()) && !hasMatch(item) || undefined} data-cached={cached.has(item.device?.id ?? '') || undefined}
           data-collapsed={(!preview && !live.length) || undefined} data-live={item.running > 0 || undefined}
           data-heat={preview || live.length ? undefined : heatLevel(item.activeMs)} data-running={!preview && !live.length && item.running ? true : undefined}
           data-zoomable={zoomable || undefined} aria-label={text} style={{ left: box.x, top: box.y, width: box.width, height: box.height }}>
@@ -558,6 +565,7 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
             ? <button type="button" className="thread-map-section-head" aria-label={translate('workbench.threadMapExplore', { name: text })}
               onClick={zoom} {...hover(lines)}>{head}</button>
             : <div className="thread-map-section-head">{head}</div>}
+          {item.kind === 'device' && <DeviceFreshness device={item.device} onRetry={onRetry} compact={box.width < 260} />}
           {item.kind === 'device' && <DeviceWorkspacesLink device={item.device!} onNavigate={onNavigate} />}
           {extra?.menuItems?.length ? <DeviceMenu device={item.device!} items={extra.menuItems} /> : null}
           {extra?.metrics && <span className="thread-map-metrics">{extra.metrics}</span>}
@@ -568,17 +576,45 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
             <span className="thread-map-section-summary" aria-hidden="true">{translate('workbench.threadMapMoreThreads', { count: item.threads - live.length })}</span>
           )}
           {!preview && !live.length && !unlisted && box.height >= HEADER + 18 && (
-            <span className="thread-map-section-summary" aria-hidden="true">{phone ? `+${item.threads}` : translate('workbench.threadMapThreads', { count: item.threads })}</span>
+            <span className="thread-map-section-summary" aria-hidden="true">{item.threads === 0 ? translate('workbench.threadMapEmpty') : phone ? `+${item.threads}` : translate('workbench.threadMapThreads', { count: item.threads })}</span>
           )}
           {!preview && !live.length && zoomable && <button type="button" className="thread-map-zoom" aria-label={translate('workbench.threadMapExplore', { name: text })}
             onClick={zoom} {...hover(lines)} />}
-          {unlisted && state === 'error' && onRetry && <button type="button" className="thread-map-zoom"
+          {roomy && <DeviceShell device={item.device!} width={inner.width} height={inner.height} top={inner.y} onRetry={onRetry} />}
+          {!roomy && state === 'error' && box.height >= header + 18 && <span className="thread-map-section-summary" aria-hidden="true">{translate('workbench.threadMapFailed')}</span>}
+          {!roomy && state === 'error' && onRetry && <button type="button" className="thread-map-zoom"
             aria-label={`${translate('workbench.threadMapRetry')} · ${text}`} onClick={() => onRetry(item.device!.id)} {...hover(lines)} />}
         </section>
       );
     });
 
   const children = current.children;
+  // What the numbers leave out: devices still being read, or that failed without an earlier read.
+  const online = devices.filter(device => device.state !== 'offline');
+  const unread = online.filter(device => device.state !== 'ready' && !hasThreads(device) && (!summary.device || summary.device.id === device.id));
+  const unknown = summary.threads === 0 && (unread.length > 0 || devices.length === 0 && listState !== 'ready');
+  const loadedLabel = translate('workbench.threadMapDevicesLoaded', { done: online.length - unread.length, total: online.length });
+  const progress = <>
+    {!summary.device && online.length > 1 && unread.length > 0 && <span className="thread-map-progress" role="status" title={loadedLabel}>
+      {unread.some(device => device.state === 'loading') && <span className="thread-opening-ring" aria-hidden="true" />}
+      <span aria-hidden="true">{online.length - unread.length}/{online.length}</span><span className="sr-only">{loadedLabel}</span>
+    </span>}
+    {listState === 'error' && devices.length > 0 && <ReadError message={translate('workbench.threadMapListFailed')} onRetry={onRetryList} />}
+  </>;
+  // The device in view tells when what it shows is from an earlier read.
+  const currentDevice = current.device && devices.find(device => device.id === current.device!.id);
+  const offlineView = currentDevice?.state === 'offline' ? currentDevice : undefined;
+  const offlineRetry = offlineView && onRetry ? () => onRetry(offlineView.id) : undefined;
+  const freshness = offlineView ? <span className="thread-map-cached-label">
+      {offlineView.cachedAt ? translate('workbench.threadMapCacheAt', { ago: relativeCache(offlineView.cachedAt) }) : translate('workbench.threadMapCached')}
+      {offlineRetry && children.length > 0 && <button type="button" className="thread-map-icon-button" aria-label={`${translate('workbench.threadMapRetry')} · ${offlineView.name}`} title={translate('workbench.threadMapRetry')} onClick={offlineRetry}><RotateCw aria-hidden="true" /></button>}
+    </span>
+    : <DeviceFreshness device={currentDevice} onRetry={onRetry} />;
+  // Nothing to lay out: the list or the device in view is still read, failed, or is empty.
+  const viewState = current.device ? offlineView ? 'offline' : shellState(currentDevice) : devices.length ? 'empty' : listState === 'ready' ? 'empty' : listState;
+  const retryView = offlineRetry ?? (viewState !== 'error' ? undefined : !current.device ? onRetryList : onRetry && (() => onRetry(current.device!.id)));
+  const stripped = devices.filter(device => device.state === 'offline' || page && device.state === 'ready' && !hasThreads(device)
+    && (focusId === `device:${device.id}` || !root.children.some(node => node.id === `device:${device.id}`)));
   const bounds = { x: 0, y: 0, width: size.width, height: size.height };
   const [phoneList, setPhoneList] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
@@ -609,8 +645,9 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
       {page && <div className="thread-map-bar thread-map-dense-toolbar">
         {breadcrumb}
         <span className="thread-map-dense-summary">
+          {progress}
           {/* Nothing read yet is not "0 threads". */}
-          <span title={translate('workbench.threadMapThreads',{count:summary.threads})}><Layers aria-hidden="true"/>{summary.threads === 0 && devices.some(device => device.state === 'loading') ? '—' : summary.threads}</span>
+          <span title={unknown ? translate('workbench.threadMapLoading') : translate('workbench.threadMapThreads',{count:summary.threads})}><Layers aria-hidden="true"/>{unknown ? '—' : summary.threads}</span>
           {summary.running>0&&<span title={translate('workbench.threadMapRunningCount',{count:summary.running})}><Activity aria-hidden="true"/>{summary.running}</span>}
           {summary.usd>0&&<span title={translate('workbench.threadMapCost',{usd:formatCompactUsd(summary.usd)})}><DollarSign aria-hidden="true"/>{formatCompactUsd(summary.usd).replace(/^\$/, '')}</span>}
         </span>
@@ -619,7 +656,7 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
           {(['all','active'] as const).map((value,index)=><button key={value} type="button" aria-pressed={scope===value} aria-keyshortcuts={String(index+1)} aria-label={translate(value==='all'?'workbench.threadMapScopeAll':'workbench.threadMapScopeActive')} title={translate(value==='all'?'workbench.threadMapScopeAll':'workbench.threadMapScopeActive')} onClick={()=>setScope(value)}>{value==='all'?<Layers aria-hidden="true"/>:<Activity aria-hidden="true"/>}</button>)}
         </div>
         <button type="button" className="thread-map-icon-button" aria-label={translate('workbench.threadMapRefreshLayout')} title={translate('workbench.threadMapRefreshLayout')} onClick={()=>setLayoutRevision(n=>n+1)}><RotateCw aria-hidden="true"/></button>
-        {current.device && cachedDevices.has(current.device.id) && <span className="thread-map-cached-label">{translate('workbench.threadMapCached')}</span>}
+        {freshness}
         <MapLegend compact inline><span>{translate('workbench.threadMapLegendSize')}</span><span>{translate('workbench.threadMapLegendColor',{hours})}</span><span><StatusMark status="waiting"/>{translate('workbench.waitingForYou')}</span><span><StatusMark status="running"/>{translate('workbench.threadMapRunning')}</span></MapLegend>
         {actions}
       </div>}
@@ -627,10 +664,11 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
         <div className="thread-map-phone-header">
           {current !== root ? <button type="button" className="thread-map-icon-button" aria-label={translate('workbench.threadMapBack')} onClick={() => navigate(current.parent)}><ArrowLeft aria-hidden="true" /></button> : actions}
           <span className="thread-map-phone-title"><span>{current === root ? heading : current.label}</span><small>
-            {translate('workbench.threadMapThreads', { count: summary.threads })}
+            {unknown ? translate(unread.some(device => device.state === 'loading') || listState === 'loading' ? 'workbench.threadMapLoading' : 'workbench.threadMapFailed') : translate('workbench.threadMapThreads', { count: summary.threads })}
             {summary.running > 0 && <> · <i className="thread-map-running-dot" aria-hidden="true" />{translate('workbench.threadMapRunningCount', { count: summary.running })}</>}
             {summary.usd > 0 && <> · {translate('workbench.threadMapCost', { usd: formatCompactUsd(summary.usd) })}</>}
           </small></span>
+          {progress}{freshness}
           <PhoneMapMenu scope={scope} setScope={setScope} onRefresh={() => setLayoutRevision(n => n + 1)} list={phoneList} onToggleList={() => setPhoneList(value => !value)}
             destinations={children.map(node => ({ id: node.id, label: describe(node, hours).join(' · ') }))} onGoTo={id => {
               const node = nodes.get(id);
@@ -645,10 +683,11 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
       {!page && !phone && <div className="thread-map-bar">
         {heading}
         <span className="thread-map-summary">
-          {translate('workbench.threadMapThreads', { count: summary.threads })}
+          {unknown ? translate(unread.some(device => device.state === 'loading') || listState === 'loading' ? 'workbench.threadMapLoading' : 'workbench.threadMapFailed') : translate('workbench.threadMapThreads', { count: summary.threads })}
           {summary.running > 0 && <> · <i className="thread-map-running-dot" aria-hidden="true" />{translate('workbench.threadMapRunningCount', { count: summary.running })}</>}
           {summary.usd > 0 && <> · {translate('workbench.threadMapCost', { usd: formatCompactUsd(summary.usd) })}</>}
         </span>
+        {progress}
         {(enhanced || onFilterChange) && <label className="thread-map-filter">
           <input ref={filter} type="search" value={query} placeholder={translate('workbench.threadMapFilter')} aria-label={translate('workbench.threadMapFilter')}
             onChange={event => setFilter(event.target.value)} />
@@ -673,11 +712,10 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
             else if (node) navigate(node);
           }}>
             <option value="">{translate('workbench.threadMapGoTo')}</option>
-            {children.map(node => <option key={node.id} value={node.id} disabled={node.kind === 'device' && node.device?.state !== 'ready'}>{describe(node, hours).join(' · ')}</option>)}
+            {children.map(node => <option key={node.id} value={node.id} disabled={isDeviceShell(node)}>{describe(node, hours).join(' · ')}</option>)}
           </Select>
         </label>}
-        {current.device && cachedDevices.has(current.device.id) && <span className="thread-map-cached-label">{translate('workbench.threadMapCached')}
-          {current.device.cachedAt && <> · {relativeCache(current.device.cachedAt)}</>}</span>}
+        {freshness}
       </div>}
       <div ref={canvas} className="thread-map-canvas" role="group" tabIndex={-1} aria-label={current.label}
         onPointerEnter={() => { pointerInside.current = true; if (stableLayout) freeze(); }}
@@ -686,7 +724,7 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
         onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) { focusInside.current = false; if (stableLayout) thaw(); } }}>
         {children.length
           ? <div ref={stage} className="thread-map-stage">{page ? <DenseMap current={current} bounds={bounds} hours={hours} currentKey={currentKey} openingKey={openingKey} frozen={stableLayout && frozen}
-            version={`${scope}:${layoutRevision}`} query={query} matches={hasMatch} extras={deviceExtras} cached={cachedDevices}
+            version={`${scope}:${layoutRevision}`} query={query} matches={hasMatch} extras={deviceExtras} cached={cached}
             onNavigate={onNavigate} navigate={navigate} expand={expand} onOpen={open} onQuickLook={onQuickLook ? quickLook : undefined} hover={hover}
             register={items => { spatial.current = items; }} onRetry={onRetry} /> : phone && phoneList ? <MapScrollList label={current.label}><div className="thread-map-phone-list">{children.map(node => {
               const isOpening = Boolean(node.thread && node.thread.key === openingKey);
@@ -698,25 +736,29 @@ export function ThreadMap({ devices, currentKey, openingKey, hours = 24, heading
                 ? <div className="thread-map-strip-device" key={node.id}>{row}<DeviceWorkspacesLink device={node.device} onNavigate={onNavigate} /></div>
                 : row;
             })}</div></MapScrollList> : size.width > 0 && render(children, bounds, 0)}</div>
-          : phone && query.trim() ? <div className="thread-map-empty" role="status">{translate('workbench.threadMapNoMatches', { query })}<button type="button" onClick={() => setFilter('')}>{translate('workbench.threadMapClearSearch')}</button></div> : !(current.device && cachedDevices.has(current.device.id)) && devices.some(device => device.state === 'loading')
+          : phone && query.trim() && viewState === 'empty' ? <div className="thread-map-empty" role="status">{translate('workbench.threadMapNoMatches', { query })}<button type="button" onClick={() => setFilter('')}>{translate('workbench.threadMapClearSearch')}</button></div>
             // A short read: placeholder tiles where the map will be (ui-principles §6 loading skeleton).
-            ? <div className="thread-map-skeleton" role="status" aria-label={translate('workbench.threadMapLoading')}>
+            : viewState === 'loading' ? <div className="thread-map-skeleton" role="status" aria-label={translate('workbench.threadMapLoading')}>
               {Array.from({ length: 9 }, (_, index) => <span key={index} className="request-pulse" aria-hidden="true" />)}
               <p>{translate('workbench.threadMapLoading')}</p>
             </div>
-            : <p className="thread-map-empty" role="status">{current.device && cachedDevices.has(current.device.id) ? translate('workbench.threadMapNoCache') : translate('workbench.threadMapEmpty')}</p>}
+            : retryView || viewState === 'error' ? <div className="thread-map-empty thread-map-notice" data-state={viewState} role="status">
+              <span>{translate(viewState === 'offline' ? 'workbench.threadMapNoCache' : current.device ? 'workbench.threadMapFailed' : 'workbench.threadMapListFailed')}
+                {viewState === 'error' && currentDevice?.error && <ReadError message={translate('workbench.threadMapFailed')} detail={currentDevice.error} />}</span>
+              {retryView && <RetryButton label={translate('workbench.threadMapRetry')} onRetry={retryView} />}
+            </div>
+            : <p className="thread-map-empty" role="status">{translate(viewState === 'offline' ? 'workbench.threadMapNoCache' : 'workbench.threadMapEmpty')}</p>}
         {tip && <MapTooltip anchor={tip.target} trigger={tip.trigger} lines={tip.lines} node={tip.nodeId ? nodes.get(tip.nodeId) : undefined} hours={hours}
           extra={tip.nodeId && nodes.get(tip.nodeId)?.device ? deviceExtras?.[nodes.get(tip.nodeId)!.device!.id] : undefined}
           onHold={holdTip} onLeave={leaveTip} onClose={dismissTip} />}
       </div>
-      {enhanced && devices.some(stripped) && <div className="thread-map-offline-strip">
-        {devices.filter(stripped).map(device => <div className="thread-map-strip-device" key={device.id}><button type="button" onClick={() => {
+      {stripped.length > 0 && <div className="thread-map-offline-strip">
+        {stripped.map(device => <div className="thread-map-strip-device" data-state={device.state === 'offline' ? 'offline' : 'empty'} key={device.id}><button type="button" onClick={() => {
           setLayoutRevision(revision => revision + 1);
-          if (device.state === 'offline') setCachedDevices(previous => new Set([...previous, device.id]));
           setFocusId(`device:${device.id}`);
         }} title={[device.name,device.state==='offline'?translate('workbench.threadMapOffline'):translate('workbench.threadMapEmpty'),device.cachedAt?relativeCache(device.cachedAt):''].filter(Boolean).join(' · ')}><DeviceStateMark offline={device.state==='offline'} /><b>{device.name}</b><span>{translate(device.state === 'offline' ? 'workbench.threadMapOffline' : 'workbench.threadMapEmpty')}</span>
           {device.cachedAt && <span>{relativeCache(device.cachedAt)}</span>}
-          <small>{translate(device.workspaces.length ? 'workbench.threadMapCached' : 'workbench.threadMapNoCache')}</small>
+          {device.state === 'offline' && <small>{translate(device.workspaces.length ? 'workbench.threadMapCached' : 'workbench.threadMapNoCache')}</small>}
         </button><DeviceWorkspacesLink device={device} onNavigate={onNavigate} /></div>)}
       </div>}
       {phone && <button type="button" className="thread-map-phone-legend-toggle" aria-expanded={legendOpen} onClick={() => setLegendOpen(value => !value)}>{translate('workbench.threadMapLegend')} · {translate('workbench.threadMapLegendSize')} · {translate('workbench.threadMapLegendColor', { hours })}</button>}

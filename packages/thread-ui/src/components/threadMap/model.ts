@@ -59,8 +59,13 @@ export interface ThreadMapDevice {
   name: string;
   /** The device's workspace list. */
   href?: string | undefined;
+  /**
+   * `ready` once this connection read the thread list; activity may still be out
+   * (turns and times are null then). `loading` and `error` keep the workspaces of
+   * an earlier read, with `cachedAt`.
+   */
   state: 'ready' | 'loading' | 'offline' | 'error';
-  /** Last successful snapshot, shown when opening an offline device. */
+  /** When the workspaces were last read, for a device not read on this connection. */
   cachedAt?: string;
   error?: string | null | undefined;
   workspaces: ThreadMapWorkspace[];
@@ -76,7 +81,9 @@ export interface MapNode {
   parent?: MapNode | undefined;
   children: MapNode[];
   weight: number;
-  /** On a thread: its share of a group's area, from how recently it was used. */
+  /** On a device with no threads to show yet: the room kept for them, in threads. */
+  reserve?: number;
+  /** On a thread: its share of a group's area, from how recently it was used. On a device shell: what its reserve counts for. */
   room?: number;
   turns: number;
   activeMs: number;
@@ -109,6 +116,9 @@ export function heatLevel(activeMs: number | null | undefined) {
   if (ms <= 180 * MINUTE) return 3;
   return 4;
 }
+
+/** A device on the map without threads to show: still read, failed, or found empty. */
+export const isDeviceShell = (node: MapNode) => node.kind === 'device' && node.reserve !== undefined && !node.children.some(child => child.threads > 0);
 
 const byWeight = (a: MapNode, b: MapNode) => b.weight - a.weight || a.label.localeCompare(b.label);
 
@@ -165,6 +175,30 @@ export function roomFor(thread: ThreadMapThread, now: number): number {
   return (0.15 + 0.85 * recencyFactor(thread, now)) * activityBoost(thread);
 }
 
+/**
+ * Room for devices without threads to show. One still being read keeps about half
+ * an average device's, so its threads move the others little when they arrive;
+ * one that failed or is empty takes a sliver, enough for its name and Retry.
+ */
+export function reserveRoom(deviceNodes: readonly MapNode[]) {
+  const listed = deviceNodes.filter(node => node.threads > 0);
+  const sum = (field: 'weight' | 'threads') => listed.reduce((total, node) => total + node[field], 0);
+  const weight = sum('weight'), average = weight / Math.max(1, listed.length), threads = sum('threads') / Math.max(1, listed.length);
+  const roomOf = (node: MapNode): number => node.thread ? node.room ?? 1 : node.children.reduce((total, child) => total + roomOf(child), 0);
+  const room = listed.reduce((total, node) => total + roomOf(node), 0) / Math.max(1, listed.length);
+  for (const node of deviceNodes) {
+    if (node.threads) continue;
+    const { state, workspaces } = node.device!, loading = state === 'loading';
+    // Known threads that the scope leaves out are not a device still to be listed.
+    if (state === 'error' || loading && !workspaces.some(workspace => workspace.threads.length)) {
+      // Beside small devices the room is small too: never more than theirs.
+      node.reserve = !listed.length ? 4 : Math.max(1, Math.min(loading ? 16 : 2, threads / 2));
+      node.room = listed.length ? Math.min(node.reserve, room / 2) : node.reserve;
+    }
+    node.weight = Math.max(1, weight * 0.06, loading ? average * 0.5 : 0);
+  }
+}
+
 export function buildThreadMap(devices: readonly ThreadMapDevice[], rootLabel: string, options: MapBuildOptions = {}): MapNode {
   const blank = { children: [], weight: 0, turns: 0, activeMs: 0, threads: 0, running: 0, usd: 0, tokens: 0 };
   const root: MapNode = { ...blank, children: [], id: 'root', kind: 'root', label: rootLabel };
@@ -213,16 +247,14 @@ export function buildThreadMap(devices: readonly ThreadMapDevice[], rootLabel: s
     node.children.sort(byWeight);
     return node;
   });
-  const listed = deviceNodes.reduce((sum, node) => sum + node.weight, 0);
-  // Unlisted devices take a sliver of the map, enough for their name.
-  for (const node of deviceNodes) if (!node.weight) node.weight = Math.max(1, listed * 0.06);
+  reserveRoom(deviceNodes);
   if (!options.keepDeviceRoot && deviceNodes.length === 1 && deviceNodes[0]!.device!.state === 'ready') {
     const only = deviceNodes[0]!;
     only.kind = 'root';
     return only;
   }
   for (const node of deviceNodes) { node.parent = root; add(root, node); }
-  root.children = deviceNodes.sort((a, b) => Number(b.device!.state === 'ready') - Number(a.device!.state === 'ready') || byWeight(a, b));
+  root.children = deviceNodes.sort((a, b) => Number(b.threads > 0) - Number(a.threads > 0) || byWeight(a, b));
   return root;
 }
 

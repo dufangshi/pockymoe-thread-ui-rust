@@ -1921,8 +1921,13 @@ interface ThreadMapDevice {
     name: string;
     /** The device's workspace list. */
     href?: string | undefined;
+    /**
+     * `ready` once this connection read the thread list; activity may still be out
+     * (turns and times are null then). `loading` and `error` keep the workspaces of
+     * an earlier read, with `cachedAt`.
+     */
     state: 'ready' | 'loading' | 'offline' | 'error';
-    /** Last successful snapshot, shown when opening an offline device. */
+    /** When the workspaces were last read, for a device not read on this connection. */
     cachedAt?: string;
     error?: string | null | undefined;
     workspaces: ThreadMapWorkspace[];
@@ -1953,6 +1958,9 @@ interface MapDeviceExtras {
 }
 interface ThreadMapProps {
     devices: ThreadMapDevice[];
+    /** How reading the device list itself stands; without it the list counts as read. */
+    listState?: 'loading' | 'ready' | 'error';
+    onRetryList?: (() => void) | undefined;
     currentKey?: string | undefined;
     /** Thread key currently being opened, shown with an immediate pressed/busy ring. */
     openingKey?: string | null;
@@ -1987,7 +1995,7 @@ interface ThreadMapProps {
  * then), tapping a thread opens it. On touch, pinching in goes up a level,
  * spreading opens the block under the fingers and dragging down dismisses.
  */
-declare function ThreadMap({ devices, currentKey, openingKey, hours, heading, actions, onOpen, onNavigate, onRetry, onDismiss, presentation, phone, scope: controlledScope, onScopeChange, stableLayout, filterText, onFilterChange, deviceExtras, onQuickLook, revealKey, pulseKeys, }: ThreadMapProps): react.JSX.Element;
+declare function ThreadMap({ devices, listState, onRetryList, currentKey, openingKey, hours, heading, actions, onOpen, onNavigate, onRetry, onDismiss, presentation, phone, scope: controlledScope, onScopeChange, stableLayout, filterText, onFilterChange, deviceExtras, onQuickLook, revealKey, pulseKeys, }: ThreadMapProps): react.JSX.Element;
 
 /** Phones retain the zoomable tile map; desktops retain the dense page map. */
 declare function ThreadMapDialog({ open, onOpenChange, themeMode, effectiveTheme, hostSurface, ...map }: Omit<ComponentProps<typeof ThreadMap>, 'heading' | 'actions'> & {

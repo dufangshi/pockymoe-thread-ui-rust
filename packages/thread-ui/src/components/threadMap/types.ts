@@ -19,6 +19,9 @@ export interface MapDeviceExtras {
 }
 export interface ThreadMapProps {
   devices: ThreadMapDevice[];
+  /** How reading the device list itself stands; without it the list counts as read. */
+  listState?: 'loading' | 'ready' | 'error';
+  onRetryList?: (() => void) | undefined;
   currentKey?: string | undefined;
   /** Thread key currently being opened, shown with an immediate pressed/busy ring. */
   openingKey?: string | null;

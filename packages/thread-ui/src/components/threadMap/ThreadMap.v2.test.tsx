@@ -46,12 +46,155 @@ describe('ThreadMap page', () => {
     expect(host.querySelector('[data-map-id="device:d"]')).toBeTruthy();
   });
 
-  it('does not list a device in the bottom strip while it is still being read', () => {
-    show({ presentation: 'page', devices: [...makeDevices(), { id: 'slow', name: 'Slow', state: 'loading', workspaces: [] }, { id: 'empty', name: 'Empty', state: 'ready', workspaces: [] }] });
-    const strip = host.querySelector('.thread-map-offline-strip')!;
-    expect(strip.textContent).toContain('Empty');
-    expect(strip.textContent).not.toContain('Slow');
+  const pending = (id: string, extra: Partial<ThreadMapDevice> = {}): ThreadMapDevice => ({ id, name: `Box ${id}`, state: 'loading', workspaces: [], ...extra });
+  const block = (id: string) => host.querySelector<HTMLElement>(`[data-map-id="device:${id}"]`);
+  const overlaps = (a: HTMLElement, b: HTMLElement) => {
+    const r = (e: HTMLElement) => ({ x: parseFloat(e.style.left), y: parseFloat(e.style.top), w: parseFloat(e.style.width), h: parseFloat(e.style.height) });
+    const p = r(a), q = r(b);
+    return p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h;
+  };
+
+  it('shows every device at once, and fills a slow one in the same block when it answers', () => {
+    show({ devices: [pending('fast'), pending('slow')] });
+    expect(host.querySelector('.thread-map-skeleton')).toBeNull();
+    const slow = block('slow')!;
+    expect(slow.dataset.deviceState).toBe('loading');
+    expect(slow.textContent).toContain('Box slow'); expect(slow.textContent).toContain('Loading…');
+    expect(slow.textContent).not.toMatch(/0 threads/);
+    expect(slow.querySelector('.thread-map-device-skeleton .request-pulse')).toBeTruthy();
+    expect(host.querySelector('.thread-map-offline-strip')).toBeNull();
+    expect(host.querySelector('.thread-map-dense-summary')!.textContent).toContain('—');
+    expect(host.querySelector('.thread-map-progress')!.textContent).toBe('0/20 of 2 devices loaded');
+    show({ devices: [pending('fast', { state: 'ready', workspaces: makeDevices()[0]!.workspaces }), pending('slow')] });
+    expect(tile('a')).toBeTruthy(); expect(block('fast')!.dataset.deviceState).toBeUndefined();
+    expect(block('slow')).toBe(slow); expect(slow.dataset.deviceState).toBe('loading');
+    expect(overlaps(block('fast')!, slow)).toBe(false);
+    expect(host.querySelector('.thread-map-progress .thread-opening-ring')).toBeTruthy();
+    show({ devices: [pending('fast', { state: 'ready', workspaces: makeDevices()[0]!.workspaces }), pending('slow', { state: 'ready', workspaces: [{ id: 'w', label: 'W', threads: [thread('late', 0, { turns: null, activeMs: null })] }] })] });
+    expect(block('slow')).toBe(slow); expect(slow.dataset.deviceState).toBeUndefined();
+    expect(tile('late')).toBeTruthy(); expect(host.querySelector('.thread-map-progress')).toBeNull();
   });
+
+  it('names what a block header does and how its device stands, like the other map modes', () => {
+    show({ devices: [...makeDevices(), pending('slow'), pending('bad', { state: 'error' })] });
+    const name = (id: string) => host.querySelector(`[data-map-id="${id}"] .thread-map-section-head`)!.getAttribute('aria-label');
+    expect(name('workspace:d:w')).toBe('Open Product · 3 threads');
+    expect(name('device:d')).toBe('Open Mac Studio · Online · 4 threads');
+    expect(name('device:slow')).toBe('Open Box slow · Online · Loading…');
+    expect(name('device:bad')).toBe("Open Box bad · Couldn't load");
+  });
+
+  it('keeps blocks still under the pointer and fills a slow device in its own room', () => {
+    const fast = pending('fast', { state: 'ready', workspaces: makeDevices()[0]!.workspaces });
+    show({ stableLayout: true, devices: [fast, pending('slow'), pending('none')] });
+    act(() => { host.querySelector('.thread-map-canvas')!.dispatchEvent(new MouseEvent('pointerover', { bubbles: true })); });
+    const at = tile('a').getAttribute('style'), room = block('slow')!.getAttribute('style');
+    for (let i = 0; i < 2; i++) show({ stableLayout: true, devices: [fast, pending('slow', { state: 'ready', workspaces: [{ id: 'w', label: 'W', threads: [thread('late')] }] }), pending('none', { state: 'ready' })] });
+    expect(tile('late')).toBeTruthy(); expect(overlaps(tile('late'), block('slow')!)).toBe(true);
+    expect(tile('a').getAttribute('style')).toBe(at); expect(block('slow')!.getAttribute('style')).toBe(room);
+    // Found empty: it says so in place, and moves to the strip once the pointer has left.
+    expect(block('none')!.dataset.deviceState).toBe('empty'); expect(block('none')!.textContent).toContain('No threads yet');
+    expect(host.querySelector('.thread-map-offline-strip')).toBeNull();
+  });
+
+  it('offers Retry on a failed device without calling it online or empty', () => {
+    const onRetry = vi.fn();
+    show({ onRetry, devices: [...makeDevices(), pending('bad', { state: 'error', error: null })] });
+    const bad = block('bad')!;
+    expect(bad.dataset.deviceState).toBe('error'); expect(bad.textContent).toContain("Couldn't load");
+    expect(bad.querySelector('.thread-map-device-state')).toBeNull();
+    expect(host.querySelector('.thread-map-offline-strip')).toBeNull();
+    expect(host.querySelector('.thread-map-progress .thread-opening-ring')).toBeNull();
+    click(bad.querySelector('.thread-map-shell-retry')!); expect(onRetry).toHaveBeenCalledWith('bad');
+    click(bad.querySelector('.thread-map-section-head')!);
+    const notice = host.querySelector('.thread-map-notice')!;
+    expect(notice.textContent).toContain("Couldn't load");
+    click(notice.querySelector('.thread-map-shell-retry')!); expect(onRetry).toHaveBeenCalledTimes(2);
+  });
+
+  it('marks threads from an earlier read while it is repeated, and when that fails', () => {
+    const onRetry = vi.fn(), cachedAt = new Date(now - 3 * 3_600_000).toISOString();
+    show({ onRetry, devices: [{ ...makeDevices()[0]!, state: 'loading', cachedAt }] });
+    expect(tile('a')).toBeTruthy(); expect(block('d')!.dataset.deviceState).toBeUndefined();
+    expect(block('d')!.querySelector('.thread-map-freshness')!.getAttribute('title')).toBe('Cached 3 hr. ago · Updating; showing what was read before');
+    show({ onRetry, devices: [{ ...makeDevices()[0]!, state: 'error', cachedAt, error: 'timed out' }] });
+    expect(tile('a')).toBeTruthy();
+    click(block('d')!.querySelector('.thread-map-freshness .error-mark')!);
+    expect(document.querySelector('.error-mark-bubble')!.textContent).toContain('timed out');
+    click(document.querySelector('.error-mark-retry')!); expect(onRetry).toHaveBeenCalledWith('d');
+    click(block('d')!.querySelector('.thread-map-section-head')!);
+    expect(host.querySelector('.thread-map-dense-toolbar .thread-map-freshness')).toBeTruthy();
+    show({ onRetry, devices: makeDevices() }); expect(host.querySelector('.thread-map-freshness')).toBeNull();
+  });
+
+  it.each([['page', false], ['dialog', true], ['dialog', false]] as const)('tells a device list being read, failed and empty apart (%s, phone %s)', (presentation, phone) => {
+    const onRetryList = vi.fn(), base = { presentation, phone, devices: [], onRetryList };
+    show({ ...base, listState: 'loading' });
+    expect(host.querySelector('.thread-map-skeleton')).toBeTruthy(); expect(host.textContent).not.toMatch(/0 threads|No threads yet/);
+    show({ ...base, listState: 'error' });
+    expect(host.querySelector('.thread-map-notice')!.textContent).toContain("Couldn't load your devices"); expect(host.textContent).not.toMatch(/0 threads/);
+    click(host.querySelector('.thread-map-shell-retry')!); expect(onRetryList).toHaveBeenCalledOnce();
+    show({ ...base, listState: 'ready' }); expect(host.querySelector('.thread-map-empty')!.textContent).toBe('No threads yet');
+    show({ ...base, devices: makeDevices(), listState: 'error' });
+    expect(tile('a')).toBeTruthy(); expect(host.querySelector('.thread-map-progress ~ .error-mark, .error-mark')).toBeTruthy();
+  });
+
+  it('gives the phone map the same shells, states and offline view', () => {
+    const onRetry = vi.fn();
+    const offline = pending('off', { state: 'offline', cachedAt: new Date(now - 3 * 3_600_000).toISOString(), workspaces: [{ id: 'c', label: 'Cached work', threads: [thread('cached')] }] });
+    const devices = [...makeDevices(), pending('slow'), pending('bad', { state: 'error', error: 'refused' }), offline];
+    const phone = { presentation: 'dialog' as const, phone: true, onRetry };
+    show({ ...phone, devices });
+    expect(tile('a')).toBeTruthy(); expect(block('slow')!.dataset.deviceState).toBe('loading'); expect(block('bad')!.dataset.deviceState).toBe('error');
+    expect(host.querySelector('.thread-map-progress')!.textContent).toContain('1/3');
+    click(block('bad')!.querySelector('.thread-map-shell-retry, .thread-map-zoom')!); expect(onRetry).toHaveBeenCalledWith('bad');
+    show({ ...phone, devices, filterText: 'Thread a' });
+    expect(tile('a')).toBeTruthy(); expect(tile('b')).toBeFalsy(); expect(block('slow')).toBeTruthy(); expect(block('bad')).toBeNull();
+    show({ ...phone, devices });
+    click(host.querySelector('.thread-map-strip-device[data-state="offline"] button')!);
+    expect(tile('cached')).toBeTruthy(); expect(host.querySelector('.thread-map-cached-label')!.textContent).toBe('Cached 3 hr. ago');
+    click(host.querySelector('.thread-map-cached-label button')!); expect(onRetry).toHaveBeenLastCalledWith('off');
+  });
+
+  it.each([false, true])('moves a dialog map only when a device arrives (reduced motion %s)', reduced => {
+    vi.stubGlobal('matchMedia', () => ({ matches: reduced, addEventListener() {}, removeEventListener() {} }));
+    const animate = vi.fn(); Object.assign(HTMLElement.prototype, { animate });
+    try {
+      const phone = { presentation: 'dialog' as const, phone: true };
+      show({ ...phone, devices: [...makeDevices(), pending('slow')] });
+      show({ ...phone, devices: [...makeDevices(), pending('slow')], filterText: 'Thread b' });
+      show({ ...phone, devices: [...makeDevices(), pending('slow')] });
+      expect(animate).not.toHaveBeenCalled();
+      show({ ...phone, devices: [...makeDevices(), pending('slow', { state: 'ready', workspaces: [{ id: 'w', label: 'W', threads: [thread('late')] }] })] });
+      expect(animate.mock.calls.length > 0).toBe(!reduced);
+    } finally { Reflect.deleteProperty(HTMLElement.prototype, 'animate'); }
+  });
+
+  it.each([[1, 0, 'loading'], [1, 60, 'loading'], [1, 0, 'error'], [3, 3, 'loading'], [30, 0, 'loading']] as const)('gives a device with %s threads (%s days old) at least the room of one %s', (count, days, state) => {
+    for (const [width, height] of [[1200, 700], [800, 560]] as const) {
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width);
+      vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(height);
+      const area = (id: string) => parseFloat(block(id)!.style.width) * parseFloat(block(id)!.style.height);
+      const fast = pending('fast', { state: 'ready', workspaces: [{ id: 'w', label: 'W', threads: Array.from({ length: count }, (_, i) => thread(`t${i}`, days, { turns: 0 })) }] });
+      show({ devices: [fast, pending('slow', { state })], filterText: `${width}` });
+      act(() => resizeHandlers.forEach(callback => callback()));
+      expect(area('fast')).toBeGreaterThanOrEqual(area('slow'));
+      expect(area('slow')).toBeGreaterThan(width * height * 0.1);
+      expect(area('slow')).toBeLessThan(width * height * 0.5);
+    }
+  });
+
+  it.each([[1200, 700], [700, 500], [390, 560]])('keeps every shell readable beside full devices at %s×%s', (width, height) => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(height);
+    const big = pending('big', { state: 'ready', workspaces: [{ id: 'w', label: 'W', threads: Array.from({ length: 200 }, (_, i) => thread(`t${i}`)) }] });
+    show({ devices: [big, pending('s1'), pending('s2'), pending('bad', { state: 'error' })] });
+    const shells = [...host.querySelectorAll<HTMLElement>('[data-device-state]')];
+    expect(shells).toHaveLength(3);
+    for (const shell of shells) { expect(parseFloat(shell.style.width)).toBeGreaterThanOrEqual(149.9); expect(parseFloat(shell.style.height)).toBeGreaterThanOrEqual(57.9); }
+    expect(host.querySelector('.thread-map-dense-tile')).toBeTruthy();
+  });
+
   it('defaults to all with icon-only two-state scope and filters historical threads with 2', () => {
     const scopeChanged = vi.fn(); show({ onScopeChange: scopeChanged });
     expect(host.querySelector('button[aria-pressed="true"]')?.getAttribute('aria-label')).toBe('All');

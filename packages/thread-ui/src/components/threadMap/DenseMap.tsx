@@ -18,13 +18,15 @@ import {
   Folder,
   Layers,
   ListRestart,
+  Monitor,
 } from 'lucide-react';
 import { translate, useI18n } from '../../i18n';
 import { StatusMark, navigationStatusLabel } from '../StatusMark';
 import { formatCompactUsd } from '../timeline/tokenFormatting';
 import { DeviceWorkspacesLink, DeviceMenu, DeviceStateMark } from './MapChrome';
 import { DenseLayout, type DenseBox } from './density';
-import { heatLevel, isLive, isWaiting, type MapNode } from './model';
+import { DeviceFreshness, DeviceShell, shellState } from './DeviceShell';
+import { heatLevel, isDeviceShell, isLive, isWaiting, type MapNode } from './model';
 import { ReadableMap, type ReadableMapProps } from './ReadableMap';
 import { AgentChip, formatShortDuration, threadDetails } from './ThreadTile';
 import type { SpatialTarget } from './stableLayout';
@@ -435,12 +437,19 @@ export function DenseMap(props: ReadableMapProps) {
       }
       const device = node.kind === 'device',
         extra = device ? extras?.[node.device!.id] : undefined;
+      const shell = isDeviceShell(node) ? shellState(node.device) : undefined;
+      if (shell) targets.push({ id: node.id, rect });
+      const standing = shell
+        ? translate(shell === 'loading' ? 'workbench.threadMapLoading' : shell === 'error' ? 'workbench.threadMapFailed' : 'workbench.threadMapEmpty')
+        : translate('workbench.threadMapThreads', { count: node.threads });
       return (
         <Fragment key={node.id}>
           <section
             className="thread-map-dense-section"
             data-map-id={node.id}
             data-kind={node.kind}
+            data-device-state={shell}
+            aria-busy={shell === 'loading' || undefined}
             style={{
               left: rect.x,
               top: rect.y,
@@ -461,23 +470,37 @@ export function DenseMap(props: ReadableMapProps) {
                 type="button"
                 className="thread-map-section-head"
                 onClick={() => navigate(node)}
+                aria-label={translate('workbench.threadMapExplore', {
+                  name: [
+                    node.label,
+                    device && node.device!.state !== 'error' && translate('workbench.threadMapOnline'),
+                    standing,
+                    node.running > 0 && translate('workbench.threadMapRunningCount', { count: node.running }),
+                  ].filter(Boolean).join(' · '),
+                })}
                 {...hover([
                   node.label,
-                  translate('workbench.threadMapThreads', {
-                    count: node.threads,
-                  }),
+                  standing,
                   ...(extra?.runtimeVersion
                     ? [`v${extra.runtimeVersion.replace(/^v/, '')}`]
                     : []),
                   ...(extra?.metrics ? [extra.metrics] : []),
                 ])}
               >
-                {device ? <DeviceStateMark /> : <Folder aria-hidden="true" />}
+                {/* A failed read does not say the device is online. */}
+                {device ? node.device!.state === 'error' ? <Monitor aria-hidden="true" /> : <DeviceStateMark /> : <Folder aria-hidden="true" />}
                 <span className="thread-map-section-label">{node.label}</span>
                 {device && extra?.latencyMs != null && rect.width > 180 && (
                   <small>{Math.round(extra.latencyMs)} ms</small>
                 )}
+                {shell === 'loading' && (
+                  <span className="thread-map-shell-loading">
+                    <span className="thread-opening-ring" aria-hidden="true" />
+                    {rect.width >= 170 && translate('workbench.threadMapLoading')}
+                  </span>
+                )}
               </button>
+              {device && <DeviceFreshness device={node.device} onRetry={props.onRetry} compact={rect.width < 260} />}
               {device && extra?.updateAvailable && (
                 <span
                   className="thread-map-dense-update"
@@ -493,6 +516,7 @@ export function DenseMap(props: ReadableMapProps) {
                 <DeviceMenu device={node.device!} items={extra.menuItems} />
               ) : null}
             </div>
+            {shell && <DeviceShell device={node.device!} width={rect.width - 8} height={Math.max(0, rect.height - 26)} top={22} onRetry={props.onRetry} />}
           </section>
           {render(box.children ?? [])}
         </Fragment>

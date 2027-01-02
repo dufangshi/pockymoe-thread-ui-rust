@@ -1,4 +1,4 @@
-import type { MapNode } from './model';
+import { isDeviceShell, type MapNode } from './model';
 import { mapPriority, threadLeaves } from './readability';
 import { squarify, type MapRect } from './squarify';
 
@@ -57,8 +57,12 @@ function shape(node: MapNode): Shape {
     rank,
     room: node.thread ? (node.room ?? 1) : 0,
     loss: node.thread ? ([1e12, 1e9, 1e6, 1e3, 0, 0][rank] ?? 0) : 0,
-    fingerprint: `${node.id}:${node.parent?.id}:${node.weight}:${rank}`,
+    fingerprint: `${node.id}:${node.parent?.id}:${node.weight}:${rank}:${node.reserve ?? ''}:${node.reserve === undefined ? '' : node.room}`,
   };
+  if (isDeviceShell(node)) {
+    value.leaves = node.reserve!;
+    value.room = node.room ?? node.reserve!;
+  }
   if (!node.thread)
     for (const child of children(node)) {
       const nested = shape(child);
@@ -101,8 +105,22 @@ const frameOf = (n: MapNode) => {
 };
 const children = (n: MapNode) =>
   n.children.filter(
-    (c) => c.kind !== 'compressed' && (c.thread || c.threads > 0),
+    (c) => c.kind !== 'compressed' && (c.thread || c.threads > 0 || isDeviceShell(c)),
   );
+/** A device without threads yet still needs its name, a state and Retry. */
+export const SHELL_MIN = { width: 150, height: 58 };
+/** Where a framed node's children go, in the map's own coordinates. */
+const contentArea = (n: MapNode, rect: MapRect): MapRect => {
+  const pad = paddingOf(n),
+    gap = childGapOf(n),
+    top = header(n);
+  return {
+    x: rect.x + pad,
+    y: rect.y + top,
+    width: Math.max(0, rect.width - pad * 2 + gap),
+    height: Math.max(0, rect.height - top - pad + gap),
+  };
+};
 // Container area reflects the number of minimum readable cells plus header
 // overhead, rather than accumulated turns that can starve sparse workspaces.
 function footprint(n: MapNode, overhead = 0.6): number {
@@ -212,6 +230,8 @@ function threadPlan(items: MapNode[], bounds: MapRect): Result {
 const minimumHeights = new WeakMap<MapNode, Map<number, number>>();
 function minimumHeight(node: MapNode, cell: number): number {
   if (node.thread) return cell < 90 ? Infinity : 36;
+  if (isDeviceShell(node))
+    return cell < SHELL_MIN.width + gapOf(node) ? Infinity : SHELL_MIN.height + gapOf(node);
   const frame = frameOf(node),
     width = cell - frame.x;
   if (width < 90) return Infinity;
@@ -346,16 +366,12 @@ function layoutLevel(
         invalid = 0;
       for (const { item: node, rect: r } of candidate) {
         const rect = inside(r, gapOf(node));
-        const h = header(node),
-          pad = paddingOf(node),
-          childGap = childGapOf(node),
-          area = {
-            x: rect.x + pad,
-            y: rect.y + h,
-            width: Math.max(0, rect.width - pad * 2 + childGap),
-            height: Math.max(0, rect.height - h - pad + childGap),
-          };
-        const nested = layoutLevel(children(node), area, levels);
+        if (isDeviceShell(node)) {
+          boxes.push({ node, rect, children: [] });
+          if (rect.width < SHELL_MIN.width - 0.01 || rect.height < SHELL_MIN.height - 0.01) invalid++;
+          continue;
+        }
+        const nested = layoutLevel(children(node), contentArea(node, rect), levels);
         boxes.push({ node, rect, children: nested.boxes });
         missing += nested.missing;
         lost += nested.lost;
@@ -413,6 +429,8 @@ export class DenseLayout {
           { weight: n.weight, rank: mapPriority(n), parent: n.parent?.id },
         ]),
       );
+    for (const n of root.children)
+      if (isDeviceShell(n)) scores.set(n.id, { weight: n.reserve!, rank: 5, parent: root.id });
     const key = `${version}:${root.id}:${bounds.width}:${bounds.height}`;
     const old = this.snapshot;
     const changed =
@@ -441,8 +459,17 @@ export class DenseLayout {
         children: b.children ? rebind(b.children) : undefined,
         overflow: b.overflow?.map((n) => latest.get(n.id) ?? n),
       }));
-    if (old && old.key === key && old.boxes.length && (frozen || !changed))
-      return rebind(old.boxes);
+    if (old && old.key === key && old.boxes.length && (frozen || !changed)) {
+      // Nothing moves under the pointer, but a device whose threads have come
+      // fills the room it already has instead of waiting for the pointer to leave.
+      const boxes = rebind(old.boxes).map((b) =>
+        b.node.kind === 'device' && !b.overflow && !b.children?.length && b.node.threads > 0
+          ? { ...b, children: rebind(layoutLevel(children(b.node), contentArea(b.node, b.rect), this.levels).boxes) }
+          : b,
+      );
+      this.snapshot = { ...old, boxes };
+      return boxes;
+    }
     const result = layoutLevel(children(root), bounds, this.levels);
     const boxes = rebind(result.boxes);
     this.snapshot = { key, scores, boxes };

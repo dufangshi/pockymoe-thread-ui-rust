@@ -15,6 +15,7 @@ import {
   Folder,
   FolderKanban,
   FolderOpen,
+  FolderPlus,
   Hand,
   LayoutDashboard,
   MessageSquare,
@@ -428,6 +429,31 @@ export function MatterWorkbench({
     drop: (key: string, x: number, y: number) => splitOutside.current.drop(key, x, y),
     end: () => splitOutside.current.end(),
   }), []);
+  // A tab held over the middle of another is kept with it: in that one's folder, or
+  // in a new one that is named first. What a release does is said below the tab,
+  // where the held one cannot cover it.
+  const [groupDrop, setGroupDrop] = useState<{ key: string; x: number; top: number } | null>(null);
+  const isFolderKey = (key: string) => Boolean(tabFolders?.list.some(folder => folder.key === key));
+  const groupOnto = useRef<NonNullable<Parameters<typeof useDragReorder>[1]['group']>>(null!);
+  groupOnto.current = {
+    // Folders are one level deep, so a folder only changes places.
+    accepts: (key, target) => key !== target && !isFolderKey(key),
+    over: target => {
+      const box = target?.element.getBoundingClientRect();
+      setGroupDrop(target && box ? { key: target.key, x: Math.max(130, Math.min(box.left + box.width / 2, window.innerWidth - 130)), top: box.bottom + 6 } : null);
+    },
+    drop: (key, target) => {
+      // Either may have been closed in another window meanwhile.
+      if (!openKeys.includes(key)) return;
+      if (isFolderKey(target)) { tabCloseFocus.remember(); tabFolders?.onMove(key, target); }
+      else if (openKeys.includes(target)) setFolderName({ value: '', rootKey: target, withKey: key });
+    },
+  };
+  const tabGrouping = useMemo(() => ({
+    accepts: (key: string, target: string) => groupOnto.current.accepts(key, target),
+    over: (target: { key: string; element: HTMLElement } | null) => groupOnto.current.over(target),
+    drop: (key: string, target: string) => groupOnto.current.drop(key, target),
+  }), []);
   const tabScrollEdges = useTabScrollEdges(tabsRef);
   // The open conversation's tab shows whole, with its × and agent count.
   const currentFile = o.currentFile ?? null;
@@ -446,7 +472,7 @@ export function MatterWorkbench({
       window.matchMedia('(max-width: 639px)').matches,
   );
   useDragReorder(tabsRef, { axis: 'x', itemSelector: '.matter-thread-family, .matter-thread-group', enabled: editorTabs ? Boolean(o.onReorderOpenTabs) : reorderable, onCommit: commitTabOrder,
-    outside: !mobile && editorTabs && splitThread ? tabOutside : undefined });
+    outside: !mobile && editorTabs && splitThread ? tabOutside : undefined, group: !mobile && tabFolders ? tabGrouping : undefined });
   useEffect(() => {
     const query = window.matchMedia('(max-width: 639px)');
     const change = () => setMobile(query.matches);
@@ -913,7 +939,7 @@ export function MatterWorkbench({
     setContextMenu({ thread, x, y, ...(returnFocus ? { returnFocus } : {}), id: Date.now(), ...(fromTab ? { fromTab } : {}) });
   };
   // A folder's name is asked for in one window, for a new one and for a rename.
-  const [folderName, setFolderName] = useState<{ value: string; rootKey?: string; folderKey?: string } | null>(null);
+  const [folderName, setFolderName] = useState<{ value: string; rootKey?: string; withKey?: string; folderKey?: string } | null>(null);
   const folderActions = (rootKey: string): TabFolderActions | undefined => tabFolders && {
     current: folderOfTab(rootKey)?.key ?? null,
     list: tabFolders.list.map(({ key, name }) => ({ key, name })),
@@ -927,7 +953,7 @@ export function MatterWorkbench({
     const name = folderName?.value.trim();
     if (!name) return;
     if (folderName!.folderKey) tabFolders?.onRename(folderName!.folderKey, name);
-    else tabFolders?.onCreate(name, folderName!.rootKey);
+    else tabFolders?.onCreate(name, folderName!.rootKey, ...(folderName!.withKey ? [folderName!.withKey] : []));
     setFolderName(null);
   };
   // A phone lists folders in its thread sheet; the one with the open conversation starts open.
@@ -1501,7 +1527,12 @@ export function MatterWorkbench({
         </div>
         )}
         </PhoneDockContext.Provider>
-        {splitDrop && <div className="matter-split-drop" aria-hidden="true"
+        {groupDrop && <div className="matter-group-drop" data-kind={isFolderKey(groupDrop.key) ? 'join' : 'create'} aria-hidden="true" style={{ left: groupDrop.x, top: groupDrop.top }}>
+          {isFolderKey(groupDrop.key)
+            ? <><Folder /><span>{translate('workbench.groupDropJoin', { name: tabFolders!.list.find(folder => folder.key === groupDrop.key)!.name })}</span></>
+            : <><FolderPlus /><span>{translate('workbench.groupDropCreate')}</span></>}
+        </div>}
+        {splitDrop && !groupDrop && <div className="matter-split-drop" aria-hidden="true"
           style={{ left: splitDrop.box.left, top: splitDrop.box.top, width: splitDrop.box.width, height: splitDrop.box.height }}>
           <div className="matter-split-drop-zone" data-side="left" data-active={splitDrop.side === 'left' || undefined}>
             <span><PanelLeft />{translate('workbench.splitDropLeft')}</span>

@@ -7,7 +7,7 @@ import {
   promptLayerRoot,
   useModalFocus,
   usePromptGeneration
-} from "./chunk-BFIXADHF.js";
+} from "./chunk-2RVJAN4H.js";
 import {
   ErrorMark,
   getLocale,
@@ -16,7 +16,7 @@ import {
   translate,
   useI18n,
   useMenuKeyboard
-} from "./chunk-YHVSZ54W.js";
+} from "./chunk-VNPDJBH5.js";
 
 // src/components/copy/MiddleName.tsx
 import { jsx, jsxs } from "react/jsx-runtime";

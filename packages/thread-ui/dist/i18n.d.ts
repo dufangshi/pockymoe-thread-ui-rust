@@ -3205,6 +3205,8 @@ declare const en: {
         readonly one: "running {{count}} min";
         readonly other: "running {{count}} min";
     };
+    readonly "workbench.groupDropCreate": "Drop to create a folder";
+    readonly "workbench.groupDropJoin": "Drop to add to {{name}}";
     readonly "workbench.splitDropLeft": "Open on the left";
     readonly "workbench.splitDropRight": "Open on the right";
     readonly "workbench.runningForHours": "running {{hours}} h {{minutes}} min";
@@ -14366,6 +14368,8 @@ declare const zhCN: {
         readonly one: "已运行 {{count}} 分钟";
         readonly other: "已运行 {{count}} 分钟";
     };
+    "workbench.groupDropCreate": "松开以新建文件夹";
+    "workbench.groupDropJoin": "松开以加入「{{name}}」";
     "workbench.splitDropLeft": "在左侧分屏打开";
     "workbench.splitDropRight": "在右侧分屏打开";
     "workbench.runningForHours": "已运行 {{hours}} 小时 {{minutes}} 分钟";
@@ -22684,6 +22688,8 @@ declare const resources: {
             readonly one: "running {{count}} min";
             readonly other: "running {{count}} min";
         };
+        readonly "workbench.groupDropCreate": "Drop to create a folder";
+        readonly "workbench.groupDropJoin": "Drop to add to {{name}}";
         readonly "workbench.splitDropLeft": "Open on the left";
         readonly "workbench.splitDropRight": "Open on the right";
         readonly "workbench.runningForHours": "running {{hours}} h {{minutes}} min";
@@ -33844,6 +33850,8 @@ declare const resources: {
             readonly one: "已运行 {{count}} 分钟";
             readonly other: "已运行 {{count}} 分钟";
         };
+        "workbench.groupDropCreate": "松开以新建文件夹";
+        "workbench.groupDropJoin": "松开以加入「{{name}}」";
         "workbench.splitDropLeft": "在左侧分屏打开";
         "workbench.splitDropRight": "在右侧分屏打开";
         "workbench.runningForHours": "已运行 {{hours}} 小时 {{minutes}} 分钟";

@@ -104,8 +104,10 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
       // make the tab change width while typing.
       const showDraft = !!root.draft && !active;
       const files = onCloseFile ? root.files ?? [] : [];
+      // Where another tab is dropped to be kept with this one: in its folder when it has one.
+      const groupKey = folders ? folders.list.find(folder => folder.tabs.includes(root.key))?.key ?? root.key : undefined;
       const tab = <div key={root.key} ref={node => { if (node) groupNodes.current.set(root.key, node); else groupNodes.current.delete(root.key); }}
-        className="matter-thread-group" data-reorder-key={files.length || fromFolder ? undefined : root.key}
+        className="matter-thread-group" data-reorder-key={files.length || fromFolder ? undefined : root.key} data-group-key={groupKey}
         data-reorder-ignore={fromFolder ? '' : undefined} data-from-folder={fromFolder || undefined} data-opening={opening || undefined} style={{ display: 'flex', flexShrink: 0, minWidth: 0 }}>
         <a className="matter-group-tab" href={root.href} aria-current={active && !currentFile ? 'page' : undefined}
           data-opening={opening || undefined} aria-busy={opening || undefined}
@@ -170,7 +172,7 @@ export function GroupedThreadTabs({ threads, currentKey, openingKey, onNavigate,
       const expanded = folderMenu?.key === folder.key;
       // The folder and what stands beside it for now are one thing to drag.
       return <div key={folder.key} className="matter-thread-family matter-tab-folder-family" data-reorder-key={folder.key}>
-        <div className="matter-thread-group matter-tab-folder" data-folder-key={folder.key} data-current={open ? '' : undefined}>
+        <div className="matter-thread-group matter-tab-folder" data-folder-key={folder.key} data-group-key={folder.key} data-current={open ? '' : undefined}>
           <button type="button" className="matter-group-tab matter-tab-folder-button" data-reorder-handle="" aria-haspopup="menu" aria-expanded={expanded}
             data-opening={opening || undefined} aria-busy={opening || undefined} aria-label={activity.label} title={activity.label}
             onClick={event => { if (expanded) setFolderMenu(null); else openMenu(event.currentTarget); }}

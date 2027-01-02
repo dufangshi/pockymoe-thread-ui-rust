@@ -1,9 +1,13 @@
 /** @vitest-environment jsdom */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLocale } from '../i18n';
 import { MatterWorkbench, type MatterWorkbenchOptions, type ThreadMenuContext, type ThreadRowActions, type WorkbenchThread } from './MatterWorkbench';
+import { defaultPresentation } from './workbench/presentation';
+import { GROUP_HOVER_MS } from './workbench/useDragReorder';
 import { folderActivity, tabAfterClosing, type WorkbenchTabFolders } from './tabFolders';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -139,6 +143,26 @@ describe('a folder in the tab strip', () => {
     save();
     expect(options.tabFolders!.onCreate).toHaveBeenCalledWith('Later', 'x');
   });
+  it('marks an unsent draft in its menu, agent threads included, with the same small pencil as a tab', () => {
+    const css = readFileSync(resolve(import.meta.dirname, '../styles/matter-workbench.css'), 'utf8');
+    const style = document.createElement('style');
+    style.textContent = css.match(/^.*\.matter-tab-draft \{.*$/gm)!.join('\n');
+    document.head.append(style);
+    const shell = document.createElement('div');
+    shell.className = 'thread-ui-shell';
+    host.replaceWith(shell);
+    shell.append(host);
+    try {
+      render({ openTabs: options.openTabs!.map(thread => ['a', 'a1', 'y'].includes(thread.key) ? { ...thread, draft: 'text' } : thread) });
+      click(folderButton());
+      press(row('a'), 'ArrowRight');
+      const look = (node: Element | null) => { const { width, height, flex, color, marginLeft } = getComputedStyle(node!); return { width, height, flex, color, marginLeft }; };
+      const inTab = look(strip().querySelector('a[href="/threads/y"] .matter-tab-draft'));
+      expect(inTab).toMatchObject({ width: '12px', height: '12px' });
+      expect(shell.contains(menu())).toBe(false);
+      for (const key of ['a', 'a1']) expect(look(row(key).querySelector('.matter-tab-draft'))).toEqual(inTab);
+    } finally { shell.remove(); style.remove(); }
+  });
   it('closing the open conversation goes to its neighbour in the folder', () => {
     render({ currentKey: 'c' });
     click(strip().querySelector('[data-from-folder] .matter-tab-close'));
@@ -157,6 +181,145 @@ describe('a folder in the tab strip', () => {
     pointer(window, 'pointermove', 270);
     pointer(window, 'pointerup', 270);
     expect(options.onReorderOpenTabs).toHaveBeenCalledWith(['x', 'y', 'folder:work']);
+  });
+});
+
+describe('a tab dropped onto another', () => {
+  // x | work [b open beside it] | y | a with its file: 100 px each, 34 px high.
+  const onSplitThread = vi.fn();
+  const boxes = () => {
+    strip().getBoundingClientRect = () => new DOMRect(0, 0, 600, 34);
+    const at: Record<string, [number, number]> = { x: [0, 100], 'folder:work': [100, 200], y: [300, 100], a: [400, 200] };
+    strip().querySelectorAll<HTMLElement>('[data-reorder-key]').forEach(item => { const [left, width] = at[item.dataset.reorderKey!]!; item.getBoundingClientRect = () => new DOMRect(left, 0, width, 34); });
+    const place = (selector: string, left: number) => { strip().querySelector<HTMLElement>(selector)!.getBoundingClientRect = () => new DOMRect(left, 0, 100, 34); };
+    place('.matter-tab-folder', 100);
+    place('[data-from-folder]', 200);
+    place('[data-group-key="a"]', 400);
+  };
+  const pointer = (target: EventTarget, kind: string, x = 0, y = 10) => act(() => {
+    const event = new MouseEvent(kind, { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y });
+    Object.defineProperty(event, 'pointerType', { value: 'mouse' });
+    target.dispatchEvent(event);
+  });
+  const wait = (ms = GROUP_HOVER_MS) => act(() => { vi.advanceTimersByTime(ms); });
+  const hint = () => host.querySelector<HTMLElement>('.matter-group-drop');
+  const over = () => strip().querySelector<HTMLElement>('[data-group-over]')?.dataset.groupKey;
+  const item = (key: string) => strip().querySelector<HTMLElement>(`[data-reorder-key="${key}"]`)!;
+  const hold = (key: string, from: number) => pointer(item(key).querySelector('.matter-tab-title')!, 'pointerdown', from);
+  const untouched = () => {
+    expect(options.onReorderOpenTabs).not.toHaveBeenCalled();
+    expect(options.tabFolders!.onMove).not.toHaveBeenCalled();
+    expect(options.tabFolders!.onCreate).not.toHaveBeenCalled();
+    expect(document.querySelector('#rename-dialog-input')).toBeNull();
+  };
+  beforeEach(() => {
+    vi.useFakeTimers();
+    onSplitThread.mockClear();
+    options.tabFolders = folders({ work: ['b', 'c'] }, ['x', 'folder:work', 'y', 'a']);
+    options.panels = { deviceLabel: 'mac', workspaceLabel: 'App', primaryTitle: 'B', primaryStatus: 'idle', primaryHarness: 'codex', presentation: defaultPresentation, onPresentationChange() {}, candidates: [], onSplitThread };
+    render({ currentKey: 'b' });
+    boxes();
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('rests on the middle of a tab, says so, and asks for a name before both go into a folder in its place', () => {
+    hold('y', 350);
+    pointer(window, 'pointermove', 50);
+    wait(GROUP_HOVER_MS - 1);
+    expect(hint()).toBeNull();
+    wait(1);
+    expect(over()).toBe('x');
+    expect(strip().hasAttribute('data-grouping')).toBe(true);
+    expect(hint()!.dataset.kind).toBe('create');
+    expect(hint()!.textContent).toBe('Drop to create a folder');
+    // What is pointed at stays where it was.
+    expect(item('x').style.transform).toBe('');
+    pointer(window, 'pointerup', 50);
+    expect(hint()).toBeNull();
+    expect(over()).toBeUndefined();
+    expect(options.onReorderOpenTabs).not.toHaveBeenCalled();
+    expect(options.tabFolders!.onCreate).not.toHaveBeenCalled();
+    type('Pair');
+    save();
+    expect(options.tabFolders!.onCreate).toHaveBeenCalledWith('Pair', 'x', 'y');
+  });
+  it('changes nothing when the name is cancelled', () => {
+    hold('y', 350);
+    pointer(window, 'pointermove', 50);
+    wait();
+    pointer(window, 'pointerup', 50);
+    press(document.querySelector('#rename-dialog-input')!, 'Escape');
+    untouched();
+  });
+  it('joins a folder on its button or on its open conversation beside it, with the conversation\'s root when it has agent threads and files', () => {
+    for (const x of [150, 250]) {
+      vi.mocked(options.tabFolders!.onMove).mockClear();
+      hold('a', 450);
+      pointer(window, 'pointermove', x);
+      wait();
+      expect(hint()!.dataset.kind).toBe('join');
+      expect(hint()!.textContent).toBe('Drop to add to work');
+      pointer(window, 'pointerup', x);
+      expect(options.tabFolders!.onMove).toHaveBeenCalledWith('a', 'folder:work');
+      wait(0);
+    }
+    expect(options.onReorderOpenTabs).not.toHaveBeenCalled();
+  });
+  it('a quick drop, the edges and a file\'s tab only sort', () => {
+    hold('x', 50);
+    pointer(window, 'pointermove', 360);
+    pointer(window, 'pointerup', 360);
+    expect(options.onReorderOpenTabs).toHaveBeenLastCalledWith(['folder:work', 'y', 'x', 'a']);
+    wait(0);
+    for (const x of [310, 390, 550]) {
+      boxes();
+      hold('x', 50);
+      pointer(window, 'pointermove', x);
+      wait(2000);
+      expect(hint()).toBeNull();
+      pointer(window, 'pointercancel', x);
+    }
+  });
+  it('takes the offer back at once when the pointer leaves, along the strip or down to the conversation, which still splits', () => {
+    hold('x', 50);
+    pointer(window, 'pointermove', 350);
+    wait();
+    expect(over()).toBe('y');
+    pointer(window, 'pointermove', 385);
+    expect([over(), hint()]).toEqual([undefined, null]);
+    // Sorting goes on from where items were at first.
+    expect(item('y').style.transform).not.toBe('');
+    pointer(window, 'pointermove', 350);
+    expect(item('y').style.transform).toBe('');
+    wait();
+    expect(over()).toBe('y');
+    host.querySelector<HTMLElement>('.matter-main')!.getBoundingClientRect = () => new DOMRect(0, 0, 600, 600);
+    host.querySelector<HTMLElement>('.matter-tabs-row')!.getBoundingClientRect = () => new DOMRect(0, 0, 600, 34);
+    pointer(window, 'pointermove', 350, 300);
+    expect([over(), hint()]).toEqual([undefined, null]);
+    wait(2000);
+    expect(hint()).toBeNull();
+    pointer(window, 'pointerup', 350, 300);
+    expect(onSplitThread).toHaveBeenCalledWith('x', 'right');
+    untouched();
+  });
+  it.each(['Escape', 'pointercancel'])('%s ends the drag and changes nothing', how => {
+    hold('x', 50);
+    pointer(window, 'pointermove', 350);
+    wait();
+    if (how === 'Escape') press(document.body, how); else pointer(window, how);
+    expect([over(), hint(), strip().hasAttribute('data-reordering')]).toEqual([undefined, null, false]);
+    pointer(window, 'pointerup', 350);
+    untouched();
+    expect(onSplitThread).not.toHaveBeenCalled();
+  });
+  it('a folder is never dropped into anything', () => {
+    hold('folder:work', 150);
+    pointer(window, 'pointermove', 350);
+    wait(2000);
+    expect(hint()).toBeNull();
+    pointer(window, 'pointerup', 350);
+    expect(options.tabFolders!.onMove).not.toHaveBeenCalled();
   });
 });
 

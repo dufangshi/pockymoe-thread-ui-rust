@@ -786,8 +786,8 @@ interface WorkbenchTabFolders {
     list: WorkbenchTabFolder[];
     /** The strip, first to last: folder keys and the root keys of tabs in no folder. */
     order: string[];
-    /** With a conversation, the new folder takes its place and holds it. */
-    onCreate: (name: string, rootKey?: string) => void;
+    /** With a conversation, the new folder takes its place and holds it; then `withKey`, dropped onto it. */
+    onCreate: (name: string, rootKey?: string, withKey?: string) => void;
     /** Into a folder, or (null) out of the one it is in. */
     onMove: (rootKey: string, folderKey: string | null) => void;
     onRename: (folderKey: string, name: string) => void;

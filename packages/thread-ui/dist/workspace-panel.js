@@ -53,14 +53,14 @@ import {
   useTabScrollEdges,
   workspaceRelativeFocusPath,
   workspaceTreeNodeToGraphNode
-} from "./chunk-CFP4ICTF.js";
+} from "./chunk-M7HTNV7D.js";
 import {
   ConfirmDialog,
   CopyButton,
   confirmAsync,
   copyText,
   matchesModKey
-} from "./chunk-EDU4MXQR.js";
+} from "./chunk-6B6ROAPN.js";
 import {
   ErrorMark,
   Select,
@@ -70,7 +70,7 @@ import {
   useI18n,
   useMenuKeyboard,
   useThemeFeature
-} from "./chunk-4VKGHENC.js";
+} from "./chunk-RLZWCN5L.js";
 import "./chunk-7O5E2ZHX.js";
 
 // src/components/ThreadGraphWorkspacePanel.tsx
@@ -3751,7 +3751,7 @@ function GraphDrawioPreview({ content, name, truncated }) {
 // src/components/graph-workspace/GraphWorkspacePreviewPane.tsx
 import { Fragment as Fragment3, jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 var GraphWorkspaceMonacoEditor = lazy(
-  () => import("./GraphWorkspaceMonacoEditor-2B5PXMLL.js")
+  () => import("./GraphWorkspaceMonacoEditor-4KWY3I6H.js")
 );
 var isHostFilePath = (path) => path.startsWith("/") || /^[a-z]:[\\/]/i.test(path);
 function documentFacts(snapshot, state) {
@@ -3880,7 +3880,7 @@ function translateReadOnly(reason) {
   const key = `files.safeReason.${reason}`;
   return Object.hasOwn(en, key) ? translate(key) : reason;
 }
-var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-GDDOMBVD.js"));
+var WorkspaceDocumentDiff = lazy(() => import("./GraphWorkspaceMonacoDiff-VJEHTU6S.js"));
 var SMALL_TEXT_FILE_MAX_BYTES = 50 * 1024;
 var SMALL_TEXT_FILE_MAX_LINES = 1e3;
 var MARKDOWN_EXTENSIONS = /* @__PURE__ */ new Set(["md", "markdown"]);
@@ -5389,7 +5389,7 @@ function GraphWorkspaceExplorer({
 
 // src/components/ThreadGraphWorkspacePanel.tsx
 import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
-var GraphVisualization = lazy2(() => import("./GraphVisualization-DWFWONQH.js").then((module) => ({ default: module.GraphVisualization })));
+var GraphVisualization = lazy2(() => import("./GraphVisualization-ZTXYDMIC.js").then((module) => ({ default: module.GraphVisualization })));
 var DEFAULT_WORKSPACE_FEATURES = {
   workspace: true,
   toolUsage: false,

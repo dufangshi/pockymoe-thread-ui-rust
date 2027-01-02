@@ -6,7 +6,8 @@ import {
 } from '../timeline/tokenFormatting';
 import { formatShortDuration, promptLine } from './ThreadTile';
 import { relativeCache } from './MapChrome';
-import { isLive, isWaiting, type MapNode, type ThreadMapThread } from './model';
+import { shellState } from './DeviceShell';
+import { isDeviceShell, isLive, isWaiting, type MapNode, type ThreadMapThread } from './model';
 import { threadLeaves } from './readability';
 import type { MapDeviceExtras } from './types';
 
@@ -57,7 +58,9 @@ export function mapTipData(
   );
   const metrics: TipMetric[] = [];
   const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
-  if (!thread)
+  // Nothing read is not "0 threads".
+  const shell = isDeviceShell(node) ? shellState(node.device) : undefined;
+  if (!thread && !shell)
     metrics.push({
       kind: 'threads',
       value: formatCompactTokenCount(node.threads),
@@ -166,6 +169,8 @@ export function mapTipData(
           .join(' · ')
       : node.kind === 'workspace'
         ? (node.device?.name?.trim() ?? '')
+        : shell
+          ? translate(shell === 'loading' ? 'workbench.threadMapLoading' : shell === 'error' ? 'workbench.threadMapFailed' : 'workbench.threadMapEmpty')
         : extra?.runtimeVersion
           ? `v${extra.runtimeVersion.replace(/^v/, '')}`
           : '',

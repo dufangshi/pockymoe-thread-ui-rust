@@ -3154,6 +3154,10 @@ declare const en: {
     readonly "workbench.threadMapOffline": "Offline";
     readonly "workbench.threadMapLoading": "Loading…";
     readonly "workbench.threadMapFailed": "Couldn't load";
+    readonly "workbench.threadMapUpdating": "Updating; showing what was read before";
+    readonly "workbench.threadMapStale": "Couldn't update; showing what was read before";
+    readonly "workbench.threadMapDevicesLoaded": "{{done}} of {{total}} devices loaded";
+    readonly "workbench.threadMapListFailed": "Couldn't load your devices";
     readonly "workbench.threadMapRetry": "Retry";
     readonly "workbench.threadMapEmpty": "No threads yet";
     readonly "workbench.threadMapBack": "Up one level";
@@ -14326,6 +14330,10 @@ declare const zhCN: {
     "workbench.threadMapOffline": "离线";
     "workbench.threadMapLoading": "加载中…";
     "workbench.threadMapFailed": "加载失败";
+    "workbench.threadMapUpdating": "正在更新，先显示上次的内容";
+    "workbench.threadMapStale": "更新失败，显示的是上次的内容";
+    "workbench.threadMapDevicesLoaded": "已加载 {{done}}/{{total}} 台设备";
+    "workbench.threadMapListFailed": "设备列表加载失败";
     "workbench.threadMapRetry": "重试";
     "workbench.threadMapEmpty": "还没有线程";
     "workbench.threadMapBack": "返回上一级";
@@ -22655,6 +22663,10 @@ declare const resources: {
         readonly "workbench.threadMapOffline": "Offline";
         readonly "workbench.threadMapLoading": "Loading…";
         readonly "workbench.threadMapFailed": "Couldn't load";
+        readonly "workbench.threadMapUpdating": "Updating; showing what was read before";
+        readonly "workbench.threadMapStale": "Couldn't update; showing what was read before";
+        readonly "workbench.threadMapDevicesLoaded": "{{done}} of {{total}} devices loaded";
+        readonly "workbench.threadMapListFailed": "Couldn't load your devices";
         readonly "workbench.threadMapRetry": "Retry";
         readonly "workbench.threadMapEmpty": "No threads yet";
         readonly "workbench.threadMapBack": "Up one level";
@@ -33826,6 +33838,10 @@ declare const resources: {
         "workbench.threadMapOffline": "离线";
         "workbench.threadMapLoading": "加载中…";
         "workbench.threadMapFailed": "加载失败";
+        "workbench.threadMapUpdating": "正在更新，先显示上次的内容";
+        "workbench.threadMapStale": "更新失败，显示的是上次的内容";
+        "workbench.threadMapDevicesLoaded": "已加载 {{done}}/{{total}} 台设备";
+        "workbench.threadMapListFailed": "设备列表加载失败";
         "workbench.threadMapRetry": "重试";
         "workbench.threadMapEmpty": "还没有线程";
         "workbench.threadMapBack": "返回上一级";

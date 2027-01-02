@@ -319,7 +319,7 @@
   text-overflow: ellipsis;
   pointer-events: none;
 }
-.thread-map-section[data-state] {
+.thread-map-section[data-state='error'] {
   background:
     repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in oklab, var(--theme-border) 55%, transparent) 7px 8px),
     var(--theme-surface);
@@ -873,6 +873,27 @@
 .thread-map-scroll-thumb { position: absolute; top: 0; left: 2px; right: 2px; border-radius: var(--scrollbar-radius, 999px); background: var(--scrollbar-thumb-idle, color-mix(in oklab, var(--theme-fg) 16%, transparent)); pointer-events: auto; touch-action: none; }
 @media (hover: hover) { .thread-map-scroll-list:hover .thread-map-scroll-thumb { background: var(--scrollbar-thumb, color-mix(in oklab, var(--theme-fg) 32%, transparent)); } }
 .thread-map-scroll-thumb:active { background: var(--scrollbar-thumb-active, var(--theme-accent-solid)); }
+/* A device without threads to show: its name and how its reading stands, in the block its threads will fill. */
+.thread-map-device-shell { position: absolute; right: 3px; left: 3px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 2px 6px; box-sizing: border-box; overflow: hidden; color: var(--theme-fg-muted); font-size: 12px; pointer-events: auto; }
+.thread-map-device-shell[data-state='loading'] { pointer-events: none; }
+.thread-map-device-skeleton { display: grid; gap: 4px; width: 100%; height: 100%; }
+.thread-map-device-skeleton > span { border-radius: 4px; background: color-mix(in srgb, var(--theme-fg) 6%, transparent); }
+.thread-map-shell-retry { display: inline-flex; position: relative; flex: none; align-items: center; gap: 5px; min-height: 26px; padding: 2px 9px; border: 1px solid var(--theme-border); border-radius: 6px; background: var(--theme-surface); color: var(--theme-fg); font: inherit; font-size: 11.5px; cursor: pointer; }
+.thread-map-shell-retry svg { width: 12px; height: 12px; }
+.thread-map-shell-retry:focus-visible { outline: 2px solid var(--theme-accent-solid); outline-offset: 1px; }
+.thread-map-shell-retry:active { background: var(--theme-hover); }
+.thread-map-shell-loading, .thread-map-progress, .thread-map-freshness { display: inline-flex; position: relative; flex: none; align-items: center; gap: 4px; color: var(--theme-fg-muted); font-size: 10px; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.thread-map-shell-loading { margin-left: auto; }
+.thread-map-progress { font-size: 11px; }
+.thread-map-freshness { padding: 0 4px; pointer-events: auto; animation: thread-map-settle 160ms 300ms both; }
+:is(.thread-map-shell-loading, .thread-map-progress, .thread-map-freshness, .thread-map-section-count) > .thread-opening-ring { width: 9px; height: 9px; }
+.thread-map-notice { align-content: center; gap: 10px; }
+.thread-map-notice > span { display: inline-flex; align-items: center; gap: 4px; }
+/* A quick refresh ends before its mark is drawn. */
+@keyframes thread-map-settle { from { opacity: 0; } }
+@media (hover: hover) { .thread-map-shell-retry:hover { background: var(--theme-hover); } }
+@media (pointer: coarse) { .thread-map-shell-retry::after { content: ''; position: absolute; inset: -9px -6px; } .thread-map-notice .thread-map-shell-retry { min-height: 44px; padding: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .thread-map-freshness { animation: none; } }
 .thread-map-unlisted { border: 0; background: none; color: var(--theme-fg-muted); font: inherit; font-size: 12px; padding: 12px; }
 .thread-map[data-presentation='page'] .thread-map-canvas:has(.thread-map-list-scroll) { touch-action: pan-y; }
 .thread-map-list-agent-slot, .thread-map-list-status-slot { display: grid; flex: 0 0 16px; place-items: center; width: 16px; height: 16px; }
@@ -1060,6 +1081,13 @@
 
 .thread-map-strip-device { display: flex; align-items: center; min-width: 0; max-width: 100%; }
 .thread-map-strip-device > button { min-width: 0; }
+/* An empty device is online like the others: say so in words. */
+.thread-map[data-presentation='page'] .thread-map-strip-device[data-state='empty'] > button > span:not(.thread-map-device-state) { display: inline; }
+/* One line that scrolls sideways, so many offline devices leave the phone map its height. */
+.thread-map[data-phone] .thread-map-offline-strip { flex-wrap: nowrap; margin: 4px 8px 0; padding-top: 0; overflow-x: auto; scrollbar-width: none; }
+.thread-map[data-phone] .thread-map-strip-device { flex: none; }
+.thread-map[data-phone] .thread-map-offline-strip button { min-height: 44px; }
+.thread-map[data-phone] .thread-map-cached-label { display: inline-flex; align-items: center; padding: 0; }
 .thread-map-device-open {
   position: relative; z-index: 5; display: grid; flex: none; place-items: center;
   width: 28px; height: 28px; border-radius: 5px; color: var(--theme-fg-muted);

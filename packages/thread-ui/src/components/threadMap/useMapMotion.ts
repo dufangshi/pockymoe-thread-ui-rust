@@ -4,19 +4,26 @@ import type { MapRect } from './squarify';
 type Frame = { rect: MapRect; element: HTMLElement; parent: string | undefined };
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** FLIP from computed map geometry, with no layout reads during live updates. */
-export function useMapMotion(stage: RefObject<HTMLDivElement | null>, enabled: boolean, revision: unknown, tree: unknown, size: unknown, groups: unknown) {
+/**
+ * FLIP from computed map geometry, with no layout reads during live updates.
+ * A map that is not `live` moves only when `arrival` changes: a device's threads
+ * came or went, rather than a search or a scope.
+ */
+export function useMapMotion(stage: RefObject<HTMLDivElement | null>, live: boolean, arrival: string, revision: unknown, tree: unknown, size: unknown, groups: unknown) {
   const previous = useRef(new Map<string, Frame>());
   const level = useRef<unknown>(revision);
+  const arrived = useRef(arrival);
   useLayoutEffect(() => {
-    if (!enabled || !stage.current) return;
+    if (!stage.current) return;
+    const moves = live || previous.current.size > 0 && arrived.current !== arrival;
+    arrived.current = arrival;
     const next = new Map<string, Frame>();
     for (const element of stage.current.querySelectorAll<HTMLElement>('[data-map-id]')) {
       const rect = { x: parseFloat(element.style.left) || 0, y: parseFloat(element.style.top) || 0,
         width: parseFloat(element.style.width) || 0, height: parseFloat(element.style.height) || 0 };
       next.set(element.dataset.mapId!, { rect, element, parent: element.parentElement?.closest<HTMLElement>('[data-map-id]')?.dataset.mapId });
     }
-    if (!reduced() && level.current === revision) {
+    if (moves && !reduced() && level.current === revision) {
       for (const [id, frame] of next) {
         const old = previous.current.get(id);
         if (old && old.parent === frame.parent && frame.rect.width && frame.rect.height) {
@@ -26,7 +33,9 @@ export function useMapMotion(stage: RefObject<HTMLDivElement | null>, enabled: b
             { transform: `translate(${a.x - b.x}px, ${a.y - b.y}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: '0 0' },
             { transform: 'none', transformOrigin: '0 0' },
           ], { duration: 200, easing: 'cubic-bezier(.2,.75,.25,1)' });
-        } else if (!old) frame.element.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
+        } else if (!old) frame.element.animate?.([{ opacity: 0 }, { opacity: 1 }],
+          // Blocks first, then the threads in them.
+          { duration: 180, delay: id.startsWith('thread:') ? 60 : 0, fill: 'backwards' });
       }
       for (const [id, old] of previous.current) if (!next.has(id) && (!old.parent || next.has(old.parent))) {
         const ghost = old.element.cloneNode(true) as HTMLElement;
@@ -43,5 +52,5 @@ export function useMapMotion(stage: RefObject<HTMLDivElement | null>, enabled: b
     }
     previous.current = next;
     level.current = revision;
-  }, [stage, enabled, revision, tree, size, groups]);
+  }, [stage, live, arrival, revision, tree, size, groups]);
 }
